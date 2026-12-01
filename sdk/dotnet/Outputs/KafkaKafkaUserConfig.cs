@@ -16,6 +16,7 @@ namespace Pulumi.Aiven.Outputs
         /// <summary>
         /// Additional Cloud Regions for Backup Replication.
         /// </summary>
+        [Obsolete(@"This property is deprecated.")]
         public readonly string? AdditionalBackupRegions;
         /// <summary>
         /// Allow access to read Kafka topic messages in the Aiven Console and REST API.
@@ -60,6 +61,7 @@ namespace Pulumi.Aiven.Outputs
         /// <summary>
         /// Allow incoming connections from CIDR address block, e.g. `10.20.0.0/16`.
         /// </summary>
+        [Obsolete(@"Deprecated. Use `IpFilterString` instead.")]
         public readonly ImmutableArray<string> IpFilters;
         /// <summary>
         /// Kafka broker configuration values
@@ -244,7 +246,9 @@ namespace Pulumi.Aiven.Outputs
 
             Outputs.KafkaKafkaUserConfigTieredStorage? tieredStorage)
         {
+#pragma warning disable CS0618
             AdditionalBackupRegions = additionalBackupRegions;
+#pragma warning restore CS0618
             AivenKafkaTopicMessages = aivenKafkaTopicMessages;
             BackupIntervalHours = backupIntervalHours;
             BackupRetentionDays = backupRetentionDays;
@@ -255,7 +259,9 @@ namespace Pulumi.Aiven.Outputs
             Inkless = inkless;
             IpFilterObjects = ipFilterObjects;
             IpFilterStrings = ipFilterStrings;
+#pragma warning disable CS0618
             IpFilters = ipFilters;
+#pragma warning restore CS0618
             Kafka = kafka;
             KafkaAuthenticationMethods = kafkaAuthenticationMethods;
             KafkaConnect = kafkaConnect;

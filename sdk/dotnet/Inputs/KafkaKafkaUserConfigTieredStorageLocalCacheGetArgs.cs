@@ -16,6 +16,7 @@ namespace Pulumi.Aiven.Inputs
         /// Local cache size in bytes. Example: `1073741824`.
         /// </summary>
         [Input("size")]
+        [Obsolete(@"This property is deprecated.")]
         public Input<int>? Size { get; set; }
 
         public KafkaKafkaUserConfigTieredStorageLocalCacheGetArgs()

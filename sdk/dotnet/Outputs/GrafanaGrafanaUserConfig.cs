@@ -128,6 +128,7 @@ namespace Pulumi.Aiven.Outputs
         /// <summary>
         /// Allow incoming connections from CIDR address block, e.g. `10.20.0.0/16`.
         /// </summary>
+        [Obsolete(@"Deprecated. Use `IpFilterString` instead.")]
         public readonly ImmutableArray<string> IpFilters;
         /// <summary>
         /// Enable Grafana's /metrics endpoint.
@@ -314,7 +315,9 @@ namespace Pulumi.Aiven.Outputs
             GrafanaVersion = grafanaVersion;
             IpFilterObjects = ipFilterObjects;
             IpFilterStrings = ipFilterStrings;
+#pragma warning disable CS0618
             IpFilters = ipFilters;
+#pragma warning restore CS0618
             MetricsEnabled = metricsEnabled;
             OauthAllowInsecureEmailLookup = oauthAllowInsecureEmailLookup;
             PrivateAccess = privateAccess;

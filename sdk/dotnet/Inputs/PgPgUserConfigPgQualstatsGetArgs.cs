@@ -16,30 +16,35 @@ namespace Pulumi.Aiven.Inputs
         /// Enable / Disable pg_qualstats. Default: `False`.
         /// </summary>
         [Input("enabled")]
+        [Obsolete(@"This property is deprecated.")]
         public Input<bool>? Enabled { get; set; }
 
         /// <summary>
         /// Error estimation num threshold to save quals. Default: `0`.
         /// </summary>
         [Input("minErrEstimateNum")]
+        [Obsolete(@"This property is deprecated.")]
         public Input<int>? MinErrEstimateNum { get; set; }
 
         /// <summary>
         /// Error estimation ratio threshold to save quals. Default: `0`.
         /// </summary>
         [Input("minErrEstimateRatio")]
+        [Obsolete(@"This property is deprecated.")]
         public Input<int>? MinErrEstimateRatio { get; set; }
 
         /// <summary>
         /// Enable / Disable PgQualstats constants tracking. Default: `True`.
         /// </summary>
         [Input("trackConstants")]
+        [Obsolete(@"This property is deprecated.")]
         public Input<bool>? TrackConstants { get; set; }
 
         /// <summary>
         /// Track quals on system catalogs too. Default: `False`.
         /// </summary>
         [Input("trackPgCatalog")]
+        [Obsolete(@"This property is deprecated.")]
         public Input<bool>? TrackPgCatalog { get; set; }
 
         public PgPgUserConfigPgQualstatsGetArgs()

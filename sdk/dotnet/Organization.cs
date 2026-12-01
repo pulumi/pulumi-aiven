@@ -55,6 +55,7 @@ namespace Pulumi.Aiven
         /// Tenant identifier. **Deprecated**: This field is deprecated and will be removed in the next major release.
         /// </summary>
         [Output("tenantId")]
+        [Obsolete(@"This field is deprecated and will be removed in the next major release.")]
         public Output<string> TenantId { get; private set; } = null!;
 
         [Output("timeouts")]
@@ -145,6 +146,7 @@ namespace Pulumi.Aiven
         /// Tenant identifier. **Deprecated**: This field is deprecated and will be removed in the next major release.
         /// </summary>
         [Input("tenantId")]
+        [Obsolete(@"This field is deprecated and will be removed in the next major release.")]
         public Input<string>? TenantId { get; set; }
 
         [Input("timeouts")]

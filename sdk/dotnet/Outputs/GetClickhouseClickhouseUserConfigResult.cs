@@ -16,6 +16,7 @@ namespace Pulumi.Aiven.Outputs
         /// <summary>
         /// Additional Cloud Regions for Backup Replication.
         /// </summary>
+        [Obsolete(@"This property is deprecated.")]
         public readonly string? AdditionalBackupRegions;
         /// <summary>
         /// The hour of day (in UTC) when backup for the service is started. New backup is only started if previous backup has already completed. Example: `3`.
@@ -44,6 +45,7 @@ namespace Pulumi.Aiven.Outputs
         /// <summary>
         /// Allow incoming connections from CIDR address block, e.g. `10.20.0.0/16`.
         /// </summary>
+        [Obsolete(@"Deprecated. Use `IpFilterString` instead.")]
         public readonly ImmutableArray<string> IpFilters;
         /// <summary>
         /// Allow access to selected service ports from private networks
@@ -130,14 +132,18 @@ namespace Pulumi.Aiven.Outputs
 
             double? tieredStorageMoveFactor)
         {
+#pragma warning disable CS0618
             AdditionalBackupRegions = additionalBackupRegions;
+#pragma warning restore CS0618
             BackupHour = backupHour;
             BackupMinute = backupMinute;
             ClickhouseVersion = clickhouseVersion;
             EnableIpv6 = enableIpv6;
             IpFilterObjects = ipFilterObjects;
             IpFilterStrings = ipFilterStrings;
+#pragma warning disable CS0618
             IpFilters = ipFilters;
+#pragma warning restore CS0618
             PrivateAccess = privateAccess;
             PrivatelinkAccess = privatelinkAccess;
             ProjectToForkFrom = projectToForkFrom;

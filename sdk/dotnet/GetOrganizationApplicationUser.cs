@@ -96,6 +96,7 @@ namespace Pulumi.Aiven
         /// <summary>
         /// Alters super admin state of the organization application user. The default value is `False`. **Deprecated**: This field is no longer accepted by the API. For administrative tasks, assign application users the organization admin role instead using the `aiven.OrganizationPermission` resource.
         /// </summary>
+        [Obsolete(@"This field is no longer accepted by the API. For administrative tasks, assign application users the organization admin role instead using the `aiven.OrganizationPermission` resource.")]
         public readonly bool IsSuperAdmin;
         /// <summary>
         /// Name.
@@ -132,7 +133,9 @@ namespace Pulumi.Aiven
             CreateTime = createTime;
             Email = email;
             Id = id;
+#pragma warning disable CS0618
             IsSuperAdmin = isSuperAdmin;
+#pragma warning restore CS0618
             Name = name;
             OrganizationId = organizationId;
             Timeouts = timeouts;

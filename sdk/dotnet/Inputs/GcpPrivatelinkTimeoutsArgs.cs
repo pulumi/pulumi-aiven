@@ -22,6 +22,7 @@ namespace Pulumi.Aiven.Inputs
         /// Timeout for all operations. Deprecated, use operation-specific timeouts instead.
         /// </summary>
         [Input("default")]
+        [Obsolete(@"Use operation-specific timeouts instead. This field will be removed in the next major version.")]
         public Input<string>? Default { get; set; }
 
         /// <summary>

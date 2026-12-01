@@ -137,6 +137,7 @@ namespace Pulumi.Aiven
         /// Switch the service to use [Karapace](https://aiven.io/docs/products/kafka/karapace) for schema registry and REST proxy. This attribute is deprecated, use `SchemaRegistry` and `KafkaRest` instead.
         /// </summary>
         [Output("karapace")]
+        [Obsolete(@"Usage of this field is discouraged.")]
         public Output<bool?> Karapace { get; private set; } = null!;
 
         /// <summary>
@@ -361,6 +362,7 @@ namespace Pulumi.Aiven
         /// Switch the service to use [Karapace](https://aiven.io/docs/products/kafka/karapace) for schema registry and REST proxy. This attribute is deprecated, use `SchemaRegistry` and `KafkaRest` instead.
         /// </summary>
         [Input("karapace")]
+        [Obsolete(@"Usage of this field is discouraged.")]
         public Input<bool>? Karapace { get; set; }
 
         /// <summary>
@@ -553,6 +555,7 @@ namespace Pulumi.Aiven
         /// Switch the service to use [Karapace](https://aiven.io/docs/products/kafka/karapace) for schema registry and REST proxy. This attribute is deprecated, use `SchemaRegistry` and `KafkaRest` instead.
         /// </summary>
         [Input("karapace")]
+        [Obsolete(@"Usage of this field is discouraged.")]
         public Input<bool>? Karapace { get; set; }
 
         /// <summary>

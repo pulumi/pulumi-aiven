@@ -16,6 +16,7 @@ namespace Pulumi.Aiven.Outputs
         /// <summary>
         /// URI for Kibana dashboard frontend.
         /// </summary>
+        [Obsolete(@"This field was added by mistake and has never worked. It will be removed in future versions.")]
         public readonly string? KibanaUri;
         /// <summary>
         /// URI for OpenSearch dashboard frontend.
@@ -46,7 +47,9 @@ namespace Pulumi.Aiven.Outputs
 
             string? username)
         {
+#pragma warning disable CS0618
             KibanaUri = kibanaUri;
+#pragma warning restore CS0618
             OpensearchDashboardsUri = opensearchDashboardsUri;
             Password = password;
             Uris = uris;

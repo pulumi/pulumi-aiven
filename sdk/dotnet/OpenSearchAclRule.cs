@@ -79,7 +79,7 @@ namespace Pulumi.Aiven
     ///     };
     /// 
     ///     var osAclRule = new List&lt;Aiven.OpenSearchAclRule&gt;();
-    ///     foreach (var range in aclRules.Select((value, i) =&gt; new { Key = i.ToString(), Value = pair.Value }).ToDictionary(item =&gt; {
+    ///     foreach (var range in aclRules.Select((value, i) =&gt; new { Key = i.ToString(), Value = value }).ToDictionary(item =&gt; {
     ///         var i = item.Key;
     ///         return i.ToString(System.Globalization.CultureInfo.InvariantCulture);
     ///     }, item =&gt; {

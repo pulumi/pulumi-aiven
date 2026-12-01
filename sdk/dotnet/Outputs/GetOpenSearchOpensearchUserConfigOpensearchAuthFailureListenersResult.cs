@@ -17,6 +17,7 @@ namespace Pulumi.Aiven.Outputs
         /// <summary>
         /// IP address rate limiting settings
         /// </summary>
+        [Obsolete(@"This property is deprecated.")]
         public readonly Outputs.GetOpenSearchOpensearchUserConfigOpensearchAuthFailureListenersIpRateLimitingResult? IpRateLimiting;
 
         [OutputConstructor]
@@ -26,7 +27,9 @@ namespace Pulumi.Aiven.Outputs
             Outputs.GetOpenSearchOpensearchUserConfigOpensearchAuthFailureListenersIpRateLimitingResult? ipRateLimiting)
         {
             InternalAuthenticationBackendLimiting = internalAuthenticationBackendLimiting;
+#pragma warning disable CS0618
             IpRateLimiting = ipRateLimiting;
+#pragma warning restore CS0618
         }
     }
 }

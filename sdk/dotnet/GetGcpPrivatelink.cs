@@ -149,6 +149,7 @@ namespace Pulumi.Aiven
         /// <summary>
         /// Legacy response message retained for backward compatibility. **Deprecated**: This attribute is retained only for compatibility with state created by older provider versions and is no longer populated.
         /// </summary>
+        [Obsolete(@"This attribute is retained only for compatibility with state created by older provider versions and is no longer populated.")]
         public readonly string Message;
         /// <summary>
         /// Project name.
@@ -182,7 +183,9 @@ namespace Pulumi.Aiven
         {
             GoogleServiceAttachment = googleServiceAttachment;
             Id = id;
+#pragma warning disable CS0618
             Message = message;
+#pragma warning restore CS0618
             Project = project;
             ServiceName = serviceName;
             State = state;

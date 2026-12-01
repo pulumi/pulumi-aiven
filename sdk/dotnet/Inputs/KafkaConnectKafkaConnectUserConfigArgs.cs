@@ -16,6 +16,7 @@ namespace Pulumi.Aiven.Inputs
         /// Additional Cloud Regions for Backup Replication.
         /// </summary>
         [Input("additionalBackupRegions")]
+        [Obsolete(@"This property is deprecated.")]
         public Input<string>? AdditionalBackupRegions { get; set; }
 
         [Input("customPlugins")]

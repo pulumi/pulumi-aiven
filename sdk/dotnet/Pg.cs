@@ -55,6 +55,9 @@ namespace Pulumi.Aiven
     ///                 ips[3].StaticIpAddressId,
     ///             },
     ///         }).Result,
+    ///     }, new CustomResourceOptions
+    ///     {
+    ///         CustomTimeouts = CustomTimeouts.FromStrings(create: "20m", update: "15m"),
     ///     });
     /// 
     /// });

@@ -16,6 +16,7 @@ namespace Pulumi.Aiven.Outputs
         /// <summary>
         /// Additional Cloud Regions for Backup Replication.
         /// </summary>
+        [Obsolete(@"This property is deprecated.")]
         public readonly string? AdditionalBackupRegions;
         /// <summary>
         /// Enable to upload Custom JARs for Flink applications.
@@ -36,6 +37,7 @@ namespace Pulumi.Aiven.Outputs
         /// <summary>
         /// Allow incoming connections from CIDR address block, e.g. `10.20.0.0/16`.
         /// </summary>
+        [Obsolete(@"Deprecated. Use `IpFilterString` instead.")]
         public readonly ImmutableArray<string> IpFilters;
         /// <summary>
         /// Task slots per node. For a 3 node plan, total number of task slots is 3x this value. Example: `1`.
@@ -94,12 +96,16 @@ namespace Pulumi.Aiven.Outputs
 
             bool? staticIps)
         {
+#pragma warning disable CS0618
             AdditionalBackupRegions = additionalBackupRegions;
+#pragma warning restore CS0618
             CustomCode = customCode;
             FlinkVersion = flinkVersion;
             IpFilterObjects = ipFilterObjects;
             IpFilterStrings = ipFilterStrings;
+#pragma warning disable CS0618
             IpFilters = ipFilters;
+#pragma warning restore CS0618
             NumberOfTaskSlots = numberOfTaskSlots;
             PekkoAskTimeoutS = pekkoAskTimeoutS;
             PekkoFramesizeB = pekkoFramesizeB;

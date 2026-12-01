@@ -115,6 +115,7 @@ namespace Pulumi.Aiven
         /// The ID of the VPC in `project/project_vpc_id` format. The field conflicts with `Project`. Exactly one of the fields must be specified: `ProjectVpcId`, `CloudName` or `VpcId`. **Deprecated**: This attribute is deprecated and will be removed in a future version. Use `ProjectVpcId` instead.
         /// </summary>
         [Input("vpcId")]
+        [Obsolete(@"This attribute is deprecated and will be removed in a future version. Use `ProjectVpcId` instead.")]
         public string? VpcId { get; set; }
 
         public GetProjectVpcArgs()
@@ -150,6 +151,7 @@ namespace Pulumi.Aiven
         /// The ID of the VPC in `project/project_vpc_id` format. The field conflicts with `Project`. Exactly one of the fields must be specified: `ProjectVpcId`, `CloudName` or `VpcId`. **Deprecated**: This attribute is deprecated and will be removed in a future version. Use `ProjectVpcId` instead.
         /// </summary>
         [Input("vpcId")]
+        [Obsolete(@"This attribute is deprecated and will be removed in a future version. Use `ProjectVpcId` instead.")]
         public Input<string>? VpcId { get; set; }
 
         public GetProjectVpcInvokeArgs()
@@ -190,6 +192,7 @@ namespace Pulumi.Aiven
         /// <summary>
         /// The ID of the VPC in `project/project_vpc_id` format. The field conflicts with `Project`. Exactly one of the fields must be specified: `ProjectVpcId`, `CloudName` or `VpcId`. **Deprecated**: This attribute is deprecated and will be removed in a future version. Use `ProjectVpcId` instead.
         /// </summary>
+        [Obsolete(@"This attribute is deprecated and will be removed in a future version. Use `ProjectVpcId` instead.")]
         public readonly string? VpcId;
 
         [OutputConstructor]
@@ -217,7 +220,9 @@ namespace Pulumi.Aiven
             ProjectVpcId = projectVpcId;
             State = state;
             Timeouts = timeouts;
+#pragma warning disable CS0618
             VpcId = vpcId;
+#pragma warning restore CS0618
         }
     }
 }

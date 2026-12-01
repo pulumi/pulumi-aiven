@@ -22,6 +22,7 @@ namespace Pulumi.Aiven.Inputs
         /// Local cache configuration
         /// </summary>
         [Input("localCache")]
+        [Obsolete(@"This property is deprecated.")]
         public Input<Inputs.KafkaKafkaUserConfigTieredStorageLocalCacheGetArgs>? LocalCache { get; set; }
 
         public KafkaKafkaUserConfigTieredStorageGetArgs()

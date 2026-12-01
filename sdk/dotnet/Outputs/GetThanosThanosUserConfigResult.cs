@@ -20,6 +20,7 @@ namespace Pulumi.Aiven.Outputs
         /// <summary>
         /// Environmental variables.
         /// </summary>
+        [Obsolete(@"This property is deprecated.")]
         public readonly ImmutableDictionary<string, string>? Env;
         /// <summary>
         /// Allow incoming connections from CIDR address block, e.g. `10.20.0.0/16`
@@ -32,6 +33,7 @@ namespace Pulumi.Aiven.Outputs
         /// <summary>
         /// Allow incoming connections from CIDR address block, e.g. `10.20.0.0/16`.
         /// </summary>
+        [Obsolete(@"Deprecated. Use `IpFilterString` instead.")]
         public readonly ImmutableArray<string> IpFilters;
         /// <summary>
         /// After exceeding the limit a service alert is going to be raised (0 means not set).
@@ -119,10 +121,14 @@ namespace Pulumi.Aiven.Outputs
             ImmutableDictionary<string, string>? store)
         {
             Compactor = compactor;
+#pragma warning disable CS0618
             Env = env;
+#pragma warning restore CS0618
             IpFilterObjects = ipFilterObjects;
             IpFilterStrings = ipFilterStrings;
+#pragma warning disable CS0618
             IpFilters = ipFilters;
+#pragma warning restore CS0618
             ObjectStorageUsageAlertThresholdGb = objectStorageUsageAlertThresholdGb;
             PrivateAccess = privateAccess;
             PrivatelinkAccess = privatelinkAccess;

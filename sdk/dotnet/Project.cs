@@ -25,18 +25,21 @@ namespace Pulumi.Aiven
         /// Link a project to an existing account using its account ID. This field is deprecated. Use `ParentId` instead. To set up proper dependencies please refer to this variable as a reference.
         /// </summary>
         [Output("accountId")]
+        [Obsolete(@"Use ParentId instead. This field will be removed in the next major release.")]
         public Output<string> AccountId { get; private set; } = null!;
 
         /// <summary>
         /// If ParentId is set, grant account owner team admin access to the new project. The default value is `True`.
         /// </summary>
         [Output("addAccountOwnersAdminAccess")]
+        [Obsolete(@"This field is deprecated and will be removed in the next major release. Currently, it will always be set to true, regardless of the value set in the manifest.")]
         public Output<bool?> AddAccountOwnersAdminAccess { get; private set; } = null!;
 
         /// <summary>
         /// The number of trial or promotional credits remaining for this project.
         /// </summary>
         [Output("availableCredits")]
+        [Obsolete(@"This field is deprecated on the resource and is no longer populated. Use the `aiven.Project` data source to read this value. It will be removed in the next major release.")]
         public Output<string> AvailableCredits { get; private set; } = null!;
 
         /// <summary>
@@ -67,6 +70,7 @@ namespace Pulumi.Aiven
         /// The monthly running estimate for this project for the current billing period.
         /// </summary>
         [Output("estimatedBalance")]
+        [Obsolete(@"This field is deprecated on the resource and is no longer populated. Use the `aiven.Project` data source to read this value. It will be removed in the next major release.")]
         public Output<string> EstimatedBalance { get; private set; } = null!;
 
         /// <summary>
@@ -103,6 +107,7 @@ namespace Pulumi.Aiven
         /// Use the same billing group that is used in source project.
         /// </summary>
         [Output("useSourceProjectBillingGroup")]
+        [Obsolete(@"This field is deprecated and will be removed in the next major release.")]
         public Output<bool?> UseSourceProjectBillingGroup { get; private set; } = null!;
 
 
@@ -159,12 +164,14 @@ namespace Pulumi.Aiven
         /// Link a project to an existing account using its account ID. This field is deprecated. Use `ParentId` instead. To set up proper dependencies please refer to this variable as a reference.
         /// </summary>
         [Input("accountId")]
+        [Obsolete(@"Use ParentId instead. This field will be removed in the next major release.")]
         public Input<string>? AccountId { get; set; }
 
         /// <summary>
         /// If ParentId is set, grant account owner team admin access to the new project. The default value is `True`.
         /// </summary>
         [Input("addAccountOwnersAdminAccess")]
+        [Obsolete(@"This field is deprecated and will be removed in the next major release. Currently, it will always be set to true, regardless of the value set in the manifest.")]
         public Input<bool>? AddAccountOwnersAdminAccess { get; set; }
 
         /// <summary>
@@ -225,6 +232,7 @@ namespace Pulumi.Aiven
         /// Use the same billing group that is used in source project.
         /// </summary>
         [Input("useSourceProjectBillingGroup")]
+        [Obsolete(@"This field is deprecated and will be removed in the next major release.")]
         public Input<bool>? UseSourceProjectBillingGroup { get; set; }
 
         public ProjectArgs()
@@ -239,18 +247,21 @@ namespace Pulumi.Aiven
         /// Link a project to an existing account using its account ID. This field is deprecated. Use `ParentId` instead. To set up proper dependencies please refer to this variable as a reference.
         /// </summary>
         [Input("accountId")]
+        [Obsolete(@"Use ParentId instead. This field will be removed in the next major release.")]
         public Input<string>? AccountId { get; set; }
 
         /// <summary>
         /// If ParentId is set, grant account owner team admin access to the new project. The default value is `True`.
         /// </summary>
         [Input("addAccountOwnersAdminAccess")]
+        [Obsolete(@"This field is deprecated and will be removed in the next major release. Currently, it will always be set to true, regardless of the value set in the manifest.")]
         public Input<bool>? AddAccountOwnersAdminAccess { get; set; }
 
         /// <summary>
         /// The number of trial or promotional credits remaining for this project.
         /// </summary>
         [Input("availableCredits")]
+        [Obsolete(@"This field is deprecated on the resource and is no longer populated. Use the `aiven.Project` data source to read this value. It will be removed in the next major release.")]
         public Input<string>? AvailableCredits { get; set; }
 
         /// <summary>
@@ -291,6 +302,7 @@ namespace Pulumi.Aiven
         /// The monthly running estimate for this project for the current billing period.
         /// </summary>
         [Input("estimatedBalance")]
+        [Obsolete(@"This field is deprecated on the resource and is no longer populated. Use the `aiven.Project` data source to read this value. It will be removed in the next major release.")]
         public Input<string>? EstimatedBalance { get; set; }
 
         /// <summary>
@@ -339,6 +351,7 @@ namespace Pulumi.Aiven
         /// Use the same billing group that is used in source project.
         /// </summary>
         [Input("useSourceProjectBillingGroup")]
+        [Obsolete(@"This field is deprecated and will be removed in the next major release.")]
         public Input<bool>? UseSourceProjectBillingGroup { get; set; }
 
         public ProjectState()

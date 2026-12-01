@@ -60,6 +60,7 @@ namespace Pulumi.Aiven.Outputs
         /// <summary>
         /// Allow incoming connections from CIDR address block, e.g. `10.20.0.0/16`.
         /// </summary>
+        [Obsolete(@"Deprecated. Use `IpFilterString` instead.")]
         public readonly ImmutableArray<string> IpFilters;
         /// <summary>
         /// Migrate data from existing server
@@ -76,6 +77,7 @@ namespace Pulumi.Aiven.Outputs
         /// <summary>
         /// System-wide settings for the pg*qualstats extension
         /// </summary>
+        [Obsolete(@"This property is deprecated.")]
         public readonly Outputs.PgPgUserConfigPgQualstats? PgQualstats;
         /// <summary>
         /// Should the service which is being forked be a read replica (deprecated, use ReadReplica service integration instead).
@@ -252,11 +254,15 @@ namespace Pulumi.Aiven.Outputs
             EnableIpv6 = enableIpv6;
             IpFilterObjects = ipFilterObjects;
             IpFilterStrings = ipFilterStrings;
+#pragma warning disable CS0618
             IpFilters = ipFilters;
+#pragma warning restore CS0618
             Migration = migration;
             NodeCount = nodeCount;
             Pg = pg;
+#pragma warning disable CS0618
             PgQualstats = pgQualstats;
+#pragma warning restore CS0618
             PgReadReplica = pgReadReplica;
             PgServiceToForkFrom = pgServiceToForkFrom;
             PgStatMonitorEnable = pgStatMonitorEnable;

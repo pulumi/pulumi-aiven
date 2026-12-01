@@ -56,6 +56,7 @@ namespace Pulumi.Aiven
         /// Alters super admin state of the organization application user. The default value is `False`. **Deprecated**: This field is no longer accepted by the API. For administrative tasks, assign application users the organization admin role instead using the `aiven.OrganizationPermission` resource.
         /// </summary>
         [Output("isSuperAdmin")]
+        [Obsolete(@"This field is no longer accepted by the API. For administrative tasks, assign application users the organization admin role instead using the `aiven.OrganizationPermission` resource.")]
         public Output<bool> IsSuperAdmin { get; private set; } = null!;
 
         /// <summary>
@@ -129,6 +130,7 @@ namespace Pulumi.Aiven
         /// Alters super admin state of the organization application user. The default value is `False`. **Deprecated**: This field is no longer accepted by the API. For administrative tasks, assign application users the organization admin role instead using the `aiven.OrganizationPermission` resource.
         /// </summary>
         [Input("isSuperAdmin")]
+        [Obsolete(@"This field is no longer accepted by the API. For administrative tasks, assign application users the organization admin role instead using the `aiven.OrganizationPermission` resource.")]
         public Input<bool>? IsSuperAdmin { get; set; }
 
         /// <summary>
@@ -170,6 +172,7 @@ namespace Pulumi.Aiven
         /// Alters super admin state of the organization application user. The default value is `False`. **Deprecated**: This field is no longer accepted by the API. For administrative tasks, assign application users the organization admin role instead using the `aiven.OrganizationPermission` resource.
         /// </summary>
         [Input("isSuperAdmin")]
+        [Obsolete(@"This field is no longer accepted by the API. For administrative tasks, assign application users the organization admin role instead using the `aiven.OrganizationPermission` resource.")]
         public Input<bool>? IsSuperAdmin { get; set; }
 
         /// <summary>

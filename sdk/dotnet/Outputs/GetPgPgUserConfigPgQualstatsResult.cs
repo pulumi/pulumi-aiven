@@ -16,22 +16,27 @@ namespace Pulumi.Aiven.Outputs
         /// <summary>
         /// Enable / Disable pg_qualstats. Default: `False`.
         /// </summary>
+        [Obsolete(@"This property is deprecated.")]
         public readonly bool? Enabled;
         /// <summary>
         /// Error estimation num threshold to save quals. Default: `0`.
         /// </summary>
+        [Obsolete(@"This property is deprecated.")]
         public readonly int? MinErrEstimateNum;
         /// <summary>
         /// Error estimation ratio threshold to save quals. Default: `0`.
         /// </summary>
+        [Obsolete(@"This property is deprecated.")]
         public readonly int? MinErrEstimateRatio;
         /// <summary>
         /// Enable / Disable PgQualstats constants tracking. Default: `True`.
         /// </summary>
+        [Obsolete(@"This property is deprecated.")]
         public readonly bool? TrackConstants;
         /// <summary>
         /// Track quals on system catalogs too. Default: `False`.
         /// </summary>
+        [Obsolete(@"This property is deprecated.")]
         public readonly bool? TrackPgCatalog;
 
         [OutputConstructor]
@@ -46,11 +51,21 @@ namespace Pulumi.Aiven.Outputs
 
             bool? trackPgCatalog)
         {
+#pragma warning disable CS0618
             Enabled = enabled;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             MinErrEstimateNum = minErrEstimateNum;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             MinErrEstimateRatio = minErrEstimateRatio;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             TrackConstants = trackConstants;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             TrackPgCatalog = trackPgCatalog;
+#pragma warning restore CS0618
         }
     }
 }

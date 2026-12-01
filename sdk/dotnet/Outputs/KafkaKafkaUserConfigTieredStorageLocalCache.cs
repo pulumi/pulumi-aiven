@@ -16,12 +16,15 @@ namespace Pulumi.Aiven.Outputs
         /// <summary>
         /// Local cache size in bytes. Example: `1073741824`.
         /// </summary>
+        [Obsolete(@"This property is deprecated.")]
         public readonly int? Size;
 
         [OutputConstructor]
         private KafkaKafkaUserConfigTieredStorageLocalCache(int? size)
         {
+#pragma warning disable CS0618
             Size = size;
+#pragma warning restore CS0618
         }
     }
 }

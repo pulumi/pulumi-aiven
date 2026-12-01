@@ -50,8 +50,7 @@ namespace Pulumi.Aiven
     ///         ProjectVpcId = aivenProjectVpcId,
     ///         CloudName = region,
     ///         Plan = plan,
-    ///         StaticIps = staticIps.Select(sip =&gt; 
-    ///         {
+    ///         StaticIps = staticIps.Select(sip =&gt; {
     ///             return sip.StaticIpAddressId;
     ///         }).ToList(),
     ///     });
