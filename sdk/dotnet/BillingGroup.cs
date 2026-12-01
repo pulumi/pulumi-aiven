@@ -69,6 +69,7 @@ namespace Pulumi.Aiven
         /// Account ID. Maximum length: `36`. **Deprecated**: Use `ParentId` instead. This field will be removed in the next major release.
         /// </summary>
         [Output("accountId")]
+        [Obsolete(@"Use `ParentId` instead. This field will be removed in the next major release.")]
         public Output<string> AccountId { get; private set; } = null!;
 
         /// <summary>
@@ -220,6 +221,7 @@ namespace Pulumi.Aiven
         /// Account ID. Maximum length: `36`. **Deprecated**: Use `ParentId` instead. This field will be removed in the next major release.
         /// </summary>
         [Input("accountId")]
+        [Obsolete(@"Use `ParentId` instead. This field will be removed in the next major release.")]
         public Input<string>? AccountId { get; set; }
 
         [Input("addressLines")]
@@ -345,6 +347,7 @@ namespace Pulumi.Aiven
         /// Account ID. Maximum length: `36`. **Deprecated**: Use `ParentId` instead. This field will be removed in the next major release.
         /// </summary>
         [Input("accountId")]
+        [Obsolete(@"Use `ParentId` instead. This field will be removed in the next major release.")]
         public Input<string>? AccountId { get; set; }
 
         [Input("addressLines")]

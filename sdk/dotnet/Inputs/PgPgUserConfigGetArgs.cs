@@ -135,6 +135,7 @@ namespace Pulumi.Aiven.Inputs
         /// System-wide settings for the pg*qualstats extension
         /// </summary>
         [Input("pgQualstats")]
+        [Obsolete(@"This property is deprecated.")]
         public Input<Inputs.PgPgUserConfigPgQualstatsGetArgs>? PgQualstats { get; set; }
 
         /// <summary>

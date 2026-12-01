@@ -36,6 +36,7 @@ namespace Pulumi.Aiven.Outputs
         /// <summary>
         /// Allow incoming connections from CIDR address block, e.g. `10.20.0.0/16`.
         /// </summary>
+        [Obsolete(@"Deprecated. Use `IpFilterString` instead.")]
         public readonly ImmutableArray<string> IpFilters;
         /// <summary>
         /// Migrate data from existing server
@@ -111,7 +112,9 @@ namespace Pulumi.Aiven.Outputs
             DragonflySsl = dragonflySsl;
             IpFilterObjects = ipFilterObjects;
             IpFilterStrings = ipFilterStrings;
+#pragma warning disable CS0618
             IpFilters = ipFilters;
+#pragma warning restore CS0618
             Migration = migration;
             PrivateAccess = privateAccess;
             PrivatelinkAccess = privatelinkAccess;

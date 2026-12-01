@@ -30,23 +30,21 @@ namespace Pulumi.Aiven
         ///         Project = "example-project-name",
         ///     });
         /// 
-        ///     var kafkaServices = .Where(service =&gt; service.ServiceType == "kafka").Select(service =&gt; 
-        ///     {
+        ///     var kafkaServices = .Where(service =&gt; {
+        ///         return service.ServiceType == "kafka";
+        ///     }).Select(service =&gt; {
         ///         return service;
         ///     }).ToList();
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["serviceNames"] = .Select(service =&gt; 
-        ///         {
+        ///         ["serviceNames"] = .Select(service =&gt; {
         ///             return service.Name;
         ///         }).ToList(),
-        ///         ["serviceTypes"] = .Select(service =&gt; 
-        ///         {
+        ///         ["serviceTypes"] = .Select(service =&gt; {
         ///             return service.ServiceType;
         ///         }).ToList(),
-        ///         ["kafkaServiceNames"] = kafkaServices.Select(service =&gt; 
-        ///         {
+        ///         ["kafkaServiceNames"] = kafkaServices.Select(service =&gt; {
         ///             return service.Name;
         ///         }).ToList(),
         ///     };
@@ -75,23 +73,21 @@ namespace Pulumi.Aiven
         ///         Project = "example-project-name",
         ///     });
         /// 
-        ///     var kafkaServices = .Where(service =&gt; service.ServiceType == "kafka").Select(service =&gt; 
-        ///     {
+        ///     var kafkaServices = .Where(service =&gt; {
+        ///         return service.ServiceType == "kafka";
+        ///     }).Select(service =&gt; {
         ///         return service;
         ///     }).ToList();
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["serviceNames"] = .Select(service =&gt; 
-        ///         {
+        ///         ["serviceNames"] = .Select(service =&gt; {
         ///             return service.Name;
         ///         }).ToList(),
-        ///         ["serviceTypes"] = .Select(service =&gt; 
-        ///         {
+        ///         ["serviceTypes"] = .Select(service =&gt; {
         ///             return service.ServiceType;
         ///         }).ToList(),
-        ///         ["kafkaServiceNames"] = kafkaServices.Select(service =&gt; 
-        ///         {
+        ///         ["kafkaServiceNames"] = kafkaServices.Select(service =&gt; {
         ///             return service.Name;
         ///         }).ToList(),
         ///     };
@@ -120,23 +116,21 @@ namespace Pulumi.Aiven
         ///         Project = "example-project-name",
         ///     });
         /// 
-        ///     var kafkaServices = .Where(service =&gt; service.ServiceType == "kafka").Select(service =&gt; 
-        ///     {
+        ///     var kafkaServices = .Where(service =&gt; {
+        ///         return service.ServiceType == "kafka";
+        ///     }).Select(service =&gt; {
         ///         return service;
         ///     }).ToList();
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["serviceNames"] = .Select(service =&gt; 
-        ///         {
+        ///         ["serviceNames"] = .Select(service =&gt; {
         ///             return service.Name;
         ///         }).ToList(),
-        ///         ["serviceTypes"] = .Select(service =&gt; 
-        ///         {
+        ///         ["serviceTypes"] = .Select(service =&gt; {
         ///             return service.ServiceType;
         ///         }).ToList(),
-        ///         ["kafkaServiceNames"] = kafkaServices.Select(service =&gt; 
-        ///         {
+        ///         ["kafkaServiceNames"] = kafkaServices.Select(service =&gt; {
         ///             return service.Name;
         ///         }).ToList(),
         ///     };

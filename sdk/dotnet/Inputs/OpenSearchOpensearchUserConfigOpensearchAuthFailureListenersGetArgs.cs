@@ -19,6 +19,7 @@ namespace Pulumi.Aiven.Inputs
         /// IP address rate limiting settings
         /// </summary>
         [Input("ipRateLimiting")]
+        [Obsolete(@"This property is deprecated.")]
         public Input<Inputs.OpenSearchOpensearchUserConfigOpensearchAuthFailureListenersIpRateLimitingGetArgs>? IpRateLimiting { get; set; }
 
         public OpenSearchOpensearchUserConfigOpensearchAuthFailureListenersGetArgs()

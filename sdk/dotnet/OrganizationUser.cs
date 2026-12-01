@@ -26,6 +26,7 @@ namespace Pulumi.Aiven
         /// This is a boolean flag that determines whether an invitation was accepted or not by the user. `False` value means that the invitation was sent to the user but not yet accepted. `True` means that the user accepted the invitation and now a member of an organization.
         /// </summary>
         [Output("accepted")]
+        [Obsolete(@"This field is deprecated and will be removed in the next major release.")]
         public Output<bool> Accepted { get; private set; } = null!;
 
         /// <summary>
@@ -38,6 +39,7 @@ namespace Pulumi.Aiven
         /// The email address of the user who sent an invitation to the user.
         /// </summary>
         [Output("invitedBy")]
+        [Obsolete(@"This field is deprecated and will be removed in the next major release.")]
         public Output<string> InvitedBy { get; private set; } = null!;
 
         /// <summary>
@@ -128,6 +130,7 @@ namespace Pulumi.Aiven
         /// This is a boolean flag that determines whether an invitation was accepted or not by the user. `False` value means that the invitation was sent to the user but not yet accepted. `True` means that the user accepted the invitation and now a member of an organization.
         /// </summary>
         [Input("accepted")]
+        [Obsolete(@"This field is deprecated and will be removed in the next major release.")]
         public Input<bool>? Accepted { get; set; }
 
         /// <summary>
@@ -140,6 +143,7 @@ namespace Pulumi.Aiven
         /// The email address of the user who sent an invitation to the user.
         /// </summary>
         [Input("invitedBy")]
+        [Obsolete(@"This field is deprecated and will be removed in the next major release.")]
         public Input<string>? InvitedBy { get; set; }
 
         /// <summary>

@@ -46,6 +46,7 @@ namespace Pulumi.Aiven
         /// Account id
         /// </summary>
         [Output("accountId")]
+        [Obsolete(@"The new aiven.Organization resource won't have it, use the built-in ID field instead.")]
         public Output<string> AccountId { get; private set; } = null!;
 
         /// <summary>
@@ -58,6 +59,7 @@ namespace Pulumi.Aiven
         /// If true, user is part of the owners team for this account
         /// </summary>
         [Output("isAccountOwner")]
+        [Obsolete(@"The new aiven.Organization resource won't have it, and will not have a replacement.")]
         public Output<bool> IsAccountOwner { get; private set; } = null!;
 
         /// <summary>
@@ -70,12 +72,14 @@ namespace Pulumi.Aiven
         /// Owner team id
         /// </summary>
         [Output("ownerTeamId")]
+        [Obsolete(@"The new aiven.Organization resource won't have it, and will not have a replacement.")]
         public Output<string> OwnerTeamId { get; private set; } = null!;
 
         /// <summary>
         /// Billing group id
         /// </summary>
         [Output("primaryBillingGroupId")]
+        [Obsolete(@"The new aiven.Organization resource won't have it, and will not have a replacement.")]
         public Output<string?> PrimaryBillingGroupId { get; private set; } = null!;
 
         /// <summary>
@@ -146,6 +150,7 @@ namespace Pulumi.Aiven
         /// Billing group id
         /// </summary>
         [Input("primaryBillingGroupId")]
+        [Obsolete(@"The new aiven.Organization resource won't have it, and will not have a replacement.")]
         public Input<string>? PrimaryBillingGroupId { get; set; }
 
         public AccountArgs()
@@ -160,6 +165,7 @@ namespace Pulumi.Aiven
         /// Account id
         /// </summary>
         [Input("accountId")]
+        [Obsolete(@"The new aiven.Organization resource won't have it, use the built-in ID field instead.")]
         public Input<string>? AccountId { get; set; }
 
         /// <summary>
@@ -172,6 +178,7 @@ namespace Pulumi.Aiven
         /// If true, user is part of the owners team for this account
         /// </summary>
         [Input("isAccountOwner")]
+        [Obsolete(@"The new aiven.Organization resource won't have it, and will not have a replacement.")]
         public Input<bool>? IsAccountOwner { get; set; }
 
         /// <summary>
@@ -184,12 +191,14 @@ namespace Pulumi.Aiven
         /// Owner team id
         /// </summary>
         [Input("ownerTeamId")]
+        [Obsolete(@"The new aiven.Organization resource won't have it, and will not have a replacement.")]
         public Input<string>? OwnerTeamId { get; set; }
 
         /// <summary>
         /// Billing group id
         /// </summary>
         [Input("primaryBillingGroupId")]
+        [Obsolete(@"The new aiven.Organization resource won't have it, and will not have a replacement.")]
         public Input<string>? PrimaryBillingGroupId { get; set; }
 
         /// <summary>

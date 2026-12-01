@@ -16,6 +16,7 @@ namespace Pulumi.Aiven.Outputs
         /// <summary>
         /// PgBouncer connection details for [connection pooling](https://aiven.io/docs/products/postgresql/concepts/pg-connection-pooling).
         /// </summary>
+        [Obsolete(@"This field was added by mistake and has never worked. It will be removed in future versions.")]
         public readonly string Bouncer;
         /// <summary>
         /// Primary PostgreSQL database name.
@@ -100,7 +101,9 @@ namespace Pulumi.Aiven.Outputs
 
             string user)
         {
+#pragma warning disable CS0618
             Bouncer = bouncer;
+#pragma warning restore CS0618
             Dbname = dbname;
             Host = host;
             MaxConnections = maxConnections;

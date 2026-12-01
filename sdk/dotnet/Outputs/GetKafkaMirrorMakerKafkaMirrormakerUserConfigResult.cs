@@ -16,6 +16,7 @@ namespace Pulumi.Aiven.Outputs
         /// <summary>
         /// Additional Cloud Regions for Backup Replication.
         /// </summary>
+        [Obsolete(@"This property is deprecated.")]
         public readonly string? AdditionalBackupRegions;
         /// <summary>
         /// Allow incoming connections from CIDR address block, e.g. `10.20.0.0/16`
@@ -28,6 +29,7 @@ namespace Pulumi.Aiven.Outputs
         /// <summary>
         /// Allow incoming connections from CIDR address block, e.g. `10.20.0.0/16`.
         /// </summary>
+        [Obsolete(@"Deprecated. Use `IpFilterString` instead.")]
         public readonly ImmutableArray<string> IpFilters;
         /// <summary>
         /// Kafka MirrorMaker configuration values
@@ -70,10 +72,14 @@ namespace Pulumi.Aiven.Outputs
 
             bool? staticIps)
         {
+#pragma warning disable CS0618
             AdditionalBackupRegions = additionalBackupRegions;
+#pragma warning restore CS0618
             IpFilterObjects = ipFilterObjects;
             IpFilterStrings = ipFilterStrings;
+#pragma warning disable CS0618
             IpFilters = ipFilters;
+#pragma warning restore CS0618
             KafkaMirrormaker = kafkaMirrormaker;
             PreferredZones = preferredZones;
             SaslOauthbearerAllowedUrls = saslOauthbearerAllowedUrls;

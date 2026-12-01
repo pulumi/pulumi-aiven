@@ -65,6 +65,7 @@ namespace Pulumi.Aiven
         /// Client-side deletion protection that prevents the resource from being deleted by Terraform. **Resource can still be deleted in the Aiven Console**. The default value is `False`. **Deprecated**: Instead, use `PreventDestroy`
         /// </summary>
         [Output("terminationProtection")]
+        [Obsolete(@"Instead, use [`PreventDestroy`](https://developer.hashicorp.com/terraform/tutorials/state/resource-lifecycle#prevent-resource-deletion)")]
         public Output<bool> TerminationProtection { get; private set; } = null!;
 
         [Output("timeouts")]
@@ -138,6 +139,7 @@ namespace Pulumi.Aiven
         /// Client-side deletion protection that prevents the resource from being deleted by Terraform. **Resource can still be deleted in the Aiven Console**. The default value is `False`. **Deprecated**: Instead, use `PreventDestroy`
         /// </summary>
         [Input("terminationProtection")]
+        [Obsolete(@"Instead, use [`PreventDestroy`](https://developer.hashicorp.com/terraform/tutorials/state/resource-lifecycle#prevent-resource-deletion)")]
         public Input<bool>? TerminationProtection { get; set; }
 
         [Input("timeouts")]
@@ -173,6 +175,7 @@ namespace Pulumi.Aiven
         /// Client-side deletion protection that prevents the resource from being deleted by Terraform. **Resource can still be deleted in the Aiven Console**. The default value is `False`. **Deprecated**: Instead, use `PreventDestroy`
         /// </summary>
         [Input("terminationProtection")]
+        [Obsolete(@"Instead, use [`PreventDestroy`](https://developer.hashicorp.com/terraform/tutorials/state/resource-lifecycle#prevent-resource-deletion)")]
         public Input<bool>? TerminationProtection { get; set; }
 
         [Input("timeouts")]

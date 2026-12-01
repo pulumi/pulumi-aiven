@@ -20,6 +20,7 @@ namespace Pulumi.Aiven.Outputs
         /// <summary>
         /// Local cache configuration
         /// </summary>
+        [Obsolete(@"This property is deprecated.")]
         public readonly Outputs.KafkaKafkaUserConfigTieredStorageLocalCache? LocalCache;
 
         [OutputConstructor]
@@ -29,7 +30,9 @@ namespace Pulumi.Aiven.Outputs
             Outputs.KafkaKafkaUserConfigTieredStorageLocalCache? localCache)
         {
             Enabled = enabled;
+#pragma warning disable CS0618
             LocalCache = localCache;
+#pragma warning restore CS0618
         }
     }
 }

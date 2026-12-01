@@ -150,6 +150,7 @@ namespace Pulumi.Aiven
         /// <summary>
         /// Tenant identifier. **Deprecated**: This field is deprecated and will be removed in the next major release.
         /// </summary>
+        [Obsolete(@"This field is deprecated and will be removed in the next major release.")]
         public readonly string TenantId;
         public readonly Outputs.GetOrganizationTimeoutsResult? Timeouts;
         /// <summary>
@@ -174,7 +175,9 @@ namespace Pulumi.Aiven
             CreateTime = createTime;
             Id = id;
             Name = name;
+#pragma warning disable CS0618
             TenantId = tenantId;
+#pragma warning restore CS0618
             Timeouts = timeouts;
             UpdateTime = updateTime;
         }

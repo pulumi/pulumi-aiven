@@ -135,6 +135,7 @@ namespace Pulumi.Aiven
         /// <summary>
         /// Account ID. **Deprecated**: Use `ParentId` instead. This field will be removed in the next major release.
         /// </summary>
+        [Obsolete(@"Use `ParentId` instead. This field will be removed in the next major release.")]
         public readonly string AccountId;
         /// <summary>
         /// Address lines 1 and 2. For example, street, PO box, or building.
@@ -246,7 +247,9 @@ namespace Pulumi.Aiven
 
             string zipCode)
         {
+#pragma warning disable CS0618
             AccountId = accountId;
+#pragma warning restore CS0618
             AddressLines = addressLines;
             BillingContactEmails = billingContactEmails;
             BillingCurrency = billingCurrency;

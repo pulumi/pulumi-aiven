@@ -132,6 +132,7 @@ namespace Pulumi.Aiven
         /// Application sinks
         /// </summary>
         [Output("sinks")]
+        [Obsolete(@"This field is deprecated and will be removed in the next major release. Use `Sink` instead.")]
         public Output<ImmutableArray<Outputs.FlinkApplicationVersionSink>> Sinks { get; private set; } = null!;
 
         /// <summary>
@@ -144,6 +145,7 @@ namespace Pulumi.Aiven
         /// Application sources
         /// </summary>
         [Output("sources")]
+        [Obsolete(@"This field is deprecated and will be removed in the next major release. Use `Source` instead.")]
         public Output<ImmutableArray<Outputs.FlinkApplicationVersionSource>> Sources { get; private set; } = null!;
 
         /// <summary>

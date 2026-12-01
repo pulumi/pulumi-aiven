@@ -180,6 +180,7 @@ namespace Pulumi.Aiven
         /// <summary>
         /// Client-side deletion protection that prevents the resource from being deleted by Terraform. **Resource can still be deleted in the Aiven Console**. The default value is `False`. **Deprecated**: Instead, use `PreventDestroy`
         /// </summary>
+        [Obsolete(@"Instead, use [`PreventDestroy`](https://developer.hashicorp.com/terraform/tutorials/state/resource-lifecycle#prevent-resource-deletion)")]
         public readonly bool TerminationProtection;
         public readonly Outputs.GetPgDatabaseTimeoutsResult? Timeouts;
 
@@ -207,7 +208,9 @@ namespace Pulumi.Aiven
             LcCtype = lcCtype;
             Project = project;
             ServiceName = serviceName;
+#pragma warning disable CS0618
             TerminationProtection = terminationProtection;
+#pragma warning restore CS0618
             Timeouts = timeouts;
         }
     }

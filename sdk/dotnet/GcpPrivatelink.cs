@@ -50,6 +50,7 @@ namespace Pulumi.Aiven
         /// Legacy response message retained for backward compatibility. **Deprecated**: This attribute is retained only for compatibility with state created by older provider versions and is no longer populated.
         /// </summary>
         [Output("message")]
+        [Obsolete(@"This attribute is retained only for compatibility with state created by older provider versions and is no longer populated.")]
         public Output<string> Message { get; private set; } = null!;
 
         /// <summary>
@@ -152,6 +153,7 @@ namespace Pulumi.Aiven
         /// Legacy response message retained for backward compatibility. **Deprecated**: This attribute is retained only for compatibility with state created by older provider versions and is no longer populated.
         /// </summary>
         [Input("message")]
+        [Obsolete(@"This attribute is retained only for compatibility with state created by older provider versions and is no longer populated.")]
         public Input<string>? Message { get; set; }
 
         /// <summary>
