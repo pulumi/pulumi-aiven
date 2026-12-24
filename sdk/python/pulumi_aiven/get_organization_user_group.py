@@ -185,10 +185,10 @@ def get_organization_user_group(group_id: Optional[_builtins.str] = None,
         organization_id=pulumi.get(__ret__, 'organization_id'),
         timeouts=pulumi.get(__ret__, 'timeouts'),
         update_time=pulumi.get(__ret__, 'update_time'))
-def get_organization_user_group_output(group_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                       name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_organization_user_group_output(group_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                       name: pulumi.Input[Optional[_builtins.str]] = None,
                                        organization_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                       timeouts: pulumi.Input[Optional[Optional[Union['GetOrganizationUserGroupTimeoutsArgs', 'GetOrganizationUserGroupTimeoutsArgsDict', 'outputs.GetOrganizationUserGroupTimeoutsResult']]]] = None,
+                                       timeouts: pulumi.Input[Optional[Union['GetOrganizationUserGroupTimeoutsArgs', 'GetOrganizationUserGroupTimeoutsArgsDict', 'outputs.GetOrganizationUserGroupTimeoutsResult']]] = None,
                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetOrganizationUserGroupResult]:
     """
     Gets information about an existing user group in an organization.

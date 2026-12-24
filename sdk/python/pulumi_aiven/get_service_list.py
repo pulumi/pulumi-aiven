@@ -122,8 +122,8 @@ def get_service_list(project: Optional[_builtins.str] = None,
         services=pulumi.get(__ret__, 'services'),
         timeouts=pulumi.get(__ret__, 'timeouts'))
 def get_service_list_output(project: pulumi.Input[Optional[_builtins.str]] = None,
-                            services: pulumi.Input[Optional[Optional[Sequence[Union['GetServiceListServiceArgs', 'GetServiceListServiceArgsDict', 'outputs.GetServiceListServiceResult']]]]] = None,
-                            timeouts: pulumi.Input[Optional[Optional[Union['GetServiceListTimeoutsArgs', 'GetServiceListTimeoutsArgsDict', 'outputs.GetServiceListTimeoutsResult']]]] = None,
+                            services: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetServiceListServiceArgs', 'GetServiceListServiceArgsDict', 'outputs.GetServiceListServiceResult']]]]] = None,
+                            timeouts: pulumi.Input[Optional[Union['GetServiceListTimeoutsArgs', 'GetServiceListTimeoutsArgsDict', 'outputs.GetServiceListTimeoutsResult']]] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetServiceListResult]:
     """
     A list of all services in a project.

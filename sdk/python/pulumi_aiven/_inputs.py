@@ -43094,7 +43094,7 @@ class ValkeyValkeyUserConfigPublicAccessArgs:
 
 
 class GetAwsOrgVpcPeeringConnectionTimeoutsArgsDict(TypedDict):
-    read: NotRequired[_builtins.str]
+    read: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
     """
@@ -43102,28 +43102,28 @@ class GetAwsOrgVpcPeeringConnectionTimeoutsArgsDict(TypedDict):
 @pulumi.input_type
 class GetAwsOrgVpcPeeringConnectionTimeoutsArgs:
     def __init__(__self__, *,
-                 read: Optional[_builtins.str] = None):
+                 read: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param pulumi.Input[_builtins.str] read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         if read is not None:
             pulumi.set(__self__, "read", read)
 
     @_builtins.property
     @pulumi.getter
-    def read(self) -> Optional[_builtins.str]:
+    def read(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         return pulumi.get(self, "read")
 
     @read.setter
-    def read(self, value: Optional[_builtins.str]):
+    def read(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "read", value)
 
 
 class GetAwsPrivatelinkTimeoutsArgsDict(TypedDict):
-    read: NotRequired[_builtins.str]
+    read: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
     """
@@ -43131,28 +43131,28 @@ class GetAwsPrivatelinkTimeoutsArgsDict(TypedDict):
 @pulumi.input_type
 class GetAwsPrivatelinkTimeoutsArgs:
     def __init__(__self__, *,
-                 read: Optional[_builtins.str] = None):
+                 read: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param pulumi.Input[_builtins.str] read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         if read is not None:
             pulumi.set(__self__, "read", read)
 
     @_builtins.property
     @pulumi.getter
-    def read(self) -> Optional[_builtins.str]:
+    def read(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         return pulumi.get(self, "read")
 
     @read.setter
-    def read(self, value: Optional[_builtins.str]):
+    def read(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "read", value)
 
 
 class GetAzureOrgVpcPeeringConnectionTimeoutsArgsDict(TypedDict):
-    read: NotRequired[_builtins.str]
+    read: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
     """
@@ -43160,28 +43160,28 @@ class GetAzureOrgVpcPeeringConnectionTimeoutsArgsDict(TypedDict):
 @pulumi.input_type
 class GetAzureOrgVpcPeeringConnectionTimeoutsArgs:
     def __init__(__self__, *,
-                 read: Optional[_builtins.str] = None):
+                 read: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param pulumi.Input[_builtins.str] read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         if read is not None:
             pulumi.set(__self__, "read", read)
 
     @_builtins.property
     @pulumi.getter
-    def read(self) -> Optional[_builtins.str]:
+    def read(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         return pulumi.get(self, "read")
 
     @read.setter
-    def read(self, value: Optional[_builtins.str]):
+    def read(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "read", value)
 
 
 class GetAzurePrivatelinkTimeoutsArgsDict(TypedDict):
-    read: NotRequired[_builtins.str]
+    read: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
     """
@@ -43189,28 +43189,28 @@ class GetAzurePrivatelinkTimeoutsArgsDict(TypedDict):
 @pulumi.input_type
 class GetAzurePrivatelinkTimeoutsArgs:
     def __init__(__self__, *,
-                 read: Optional[_builtins.str] = None):
+                 read: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param pulumi.Input[_builtins.str] read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         if read is not None:
             pulumi.set(__self__, "read", read)
 
     @_builtins.property
     @pulumi.getter
-    def read(self) -> Optional[_builtins.str]:
+    def read(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         return pulumi.get(self, "read")
 
     @read.setter
-    def read(self, value: Optional[_builtins.str]):
+    def read(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "read", value)
 
 
 class GetBillingGroupTimeoutsArgsDict(TypedDict):
-    read: NotRequired[_builtins.str]
+    read: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
     """
@@ -43218,28 +43218,28 @@ class GetBillingGroupTimeoutsArgsDict(TypedDict):
 @pulumi.input_type
 class GetBillingGroupTimeoutsArgs:
     def __init__(__self__, *,
-                 read: Optional[_builtins.str] = None):
+                 read: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param pulumi.Input[_builtins.str] read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         if read is not None:
             pulumi.set(__self__, "read", read)
 
     @_builtins.property
     @pulumi.getter
-    def read(self) -> Optional[_builtins.str]:
+    def read(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         return pulumi.get(self, "read")
 
     @read.setter
-    def read(self, value: Optional[_builtins.str]):
+    def read(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "read", value)
 
 
 class GetClickhouseDatabaseTimeoutsArgsDict(TypedDict):
-    read: NotRequired[_builtins.str]
+    read: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
     """
@@ -43247,28 +43247,28 @@ class GetClickhouseDatabaseTimeoutsArgsDict(TypedDict):
 @pulumi.input_type
 class GetClickhouseDatabaseTimeoutsArgs:
     def __init__(__self__, *,
-                 read: Optional[_builtins.str] = None):
+                 read: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param pulumi.Input[_builtins.str] read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         if read is not None:
             pulumi.set(__self__, "read", read)
 
     @_builtins.property
     @pulumi.getter
-    def read(self) -> Optional[_builtins.str]:
+    def read(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         return pulumi.get(self, "read")
 
     @read.setter
-    def read(self, value: Optional[_builtins.str]):
+    def read(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "read", value)
 
 
 class GetClickhouseUserTimeoutsArgsDict(TypedDict):
-    read: NotRequired[_builtins.str]
+    read: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
     """
@@ -43276,28 +43276,28 @@ class GetClickhouseUserTimeoutsArgsDict(TypedDict):
 @pulumi.input_type
 class GetClickhouseUserTimeoutsArgs:
     def __init__(__self__, *,
-                 read: Optional[_builtins.str] = None):
+                 read: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param pulumi.Input[_builtins.str] read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         if read is not None:
             pulumi.set(__self__, "read", read)
 
     @_builtins.property
     @pulumi.getter
-    def read(self) -> Optional[_builtins.str]:
+    def read(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         return pulumi.get(self, "read")
 
     @read.setter
-    def read(self, value: Optional[_builtins.str]):
+    def read(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "read", value)
 
 
 class GetCmkAccessorAwsTimeoutsArgsDict(TypedDict):
-    read: NotRequired[_builtins.str]
+    read: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
     """
@@ -43305,28 +43305,28 @@ class GetCmkAccessorAwsTimeoutsArgsDict(TypedDict):
 @pulumi.input_type
 class GetCmkAccessorAwsTimeoutsArgs:
     def __init__(__self__, *,
-                 read: Optional[_builtins.str] = None):
+                 read: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param pulumi.Input[_builtins.str] read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         if read is not None:
             pulumi.set(__self__, "read", read)
 
     @_builtins.property
     @pulumi.getter
-    def read(self) -> Optional[_builtins.str]:
+    def read(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         return pulumi.get(self, "read")
 
     @read.setter
-    def read(self, value: Optional[_builtins.str]):
+    def read(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "read", value)
 
 
 class GetCmkAccessorAzureTimeoutsArgsDict(TypedDict):
-    read: NotRequired[_builtins.str]
+    read: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
     """
@@ -43334,28 +43334,28 @@ class GetCmkAccessorAzureTimeoutsArgsDict(TypedDict):
 @pulumi.input_type
 class GetCmkAccessorAzureTimeoutsArgs:
     def __init__(__self__, *,
-                 read: Optional[_builtins.str] = None):
+                 read: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param pulumi.Input[_builtins.str] read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         if read is not None:
             pulumi.set(__self__, "read", read)
 
     @_builtins.property
     @pulumi.getter
-    def read(self) -> Optional[_builtins.str]:
+    def read(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         return pulumi.get(self, "read")
 
     @read.setter
-    def read(self, value: Optional[_builtins.str]):
+    def read(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "read", value)
 
 
 class GetCmkAccessorGcpTimeoutsArgsDict(TypedDict):
-    read: NotRequired[_builtins.str]
+    read: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
     """
@@ -43363,28 +43363,28 @@ class GetCmkAccessorGcpTimeoutsArgsDict(TypedDict):
 @pulumi.input_type
 class GetCmkAccessorGcpTimeoutsArgs:
     def __init__(__self__, *,
-                 read: Optional[_builtins.str] = None):
+                 read: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param pulumi.Input[_builtins.str] read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         if read is not None:
             pulumi.set(__self__, "read", read)
 
     @_builtins.property
     @pulumi.getter
-    def read(self) -> Optional[_builtins.str]:
+    def read(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         return pulumi.get(self, "read")
 
     @read.setter
-    def read(self, value: Optional[_builtins.str]):
+    def read(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "read", value)
 
 
 class GetCmkAccessorOciTimeoutsArgsDict(TypedDict):
-    read: NotRequired[_builtins.str]
+    read: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
     """
@@ -43392,28 +43392,28 @@ class GetCmkAccessorOciTimeoutsArgsDict(TypedDict):
 @pulumi.input_type
 class GetCmkAccessorOciTimeoutsArgs:
     def __init__(__self__, *,
-                 read: Optional[_builtins.str] = None):
+                 read: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param pulumi.Input[_builtins.str] read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         if read is not None:
             pulumi.set(__self__, "read", read)
 
     @_builtins.property
     @pulumi.getter
-    def read(self) -> Optional[_builtins.str]:
+    def read(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         return pulumi.get(self, "read")
 
     @read.setter
-    def read(self, value: Optional[_builtins.str]):
+    def read(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "read", value)
 
 
 class GetConnectionPoolTimeoutsArgsDict(TypedDict):
-    read: NotRequired[_builtins.str]
+    read: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
     """
@@ -43421,28 +43421,28 @@ class GetConnectionPoolTimeoutsArgsDict(TypedDict):
 @pulumi.input_type
 class GetConnectionPoolTimeoutsArgs:
     def __init__(__self__, *,
-                 read: Optional[_builtins.str] = None):
+                 read: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param pulumi.Input[_builtins.str] read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         if read is not None:
             pulumi.set(__self__, "read", read)
 
     @_builtins.property
     @pulumi.getter
-    def read(self) -> Optional[_builtins.str]:
+    def read(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         return pulumi.get(self, "read")
 
     @read.setter
-    def read(self, value: Optional[_builtins.str]):
+    def read(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "read", value)
 
 
 class GetFlinkApplicationTimeoutsArgsDict(TypedDict):
-    read: NotRequired[_builtins.str]
+    read: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
     """
@@ -43450,28 +43450,28 @@ class GetFlinkApplicationTimeoutsArgsDict(TypedDict):
 @pulumi.input_type
 class GetFlinkApplicationTimeoutsArgs:
     def __init__(__self__, *,
-                 read: Optional[_builtins.str] = None):
+                 read: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param pulumi.Input[_builtins.str] read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         if read is not None:
             pulumi.set(__self__, "read", read)
 
     @_builtins.property
     @pulumi.getter
-    def read(self) -> Optional[_builtins.str]:
+    def read(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         return pulumi.get(self, "read")
 
     @read.setter
-    def read(self, value: Optional[_builtins.str]):
+    def read(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "read", value)
 
 
 class GetGcpOrgVpcPeeringConnectionTimeoutsArgsDict(TypedDict):
-    read: NotRequired[_builtins.str]
+    read: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
     """
@@ -43479,28 +43479,28 @@ class GetGcpOrgVpcPeeringConnectionTimeoutsArgsDict(TypedDict):
 @pulumi.input_type
 class GetGcpOrgVpcPeeringConnectionTimeoutsArgs:
     def __init__(__self__, *,
-                 read: Optional[_builtins.str] = None):
+                 read: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param pulumi.Input[_builtins.str] read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         if read is not None:
             pulumi.set(__self__, "read", read)
 
     @_builtins.property
     @pulumi.getter
-    def read(self) -> Optional[_builtins.str]:
+    def read(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         return pulumi.get(self, "read")
 
     @read.setter
-    def read(self, value: Optional[_builtins.str]):
+    def read(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "read", value)
 
 
 class GetGcpPrivatelinkTimeoutsArgsDict(TypedDict):
-    read: NotRequired[_builtins.str]
+    read: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
     """
@@ -43508,28 +43508,28 @@ class GetGcpPrivatelinkTimeoutsArgsDict(TypedDict):
 @pulumi.input_type
 class GetGcpPrivatelinkTimeoutsArgs:
     def __init__(__self__, *,
-                 read: Optional[_builtins.str] = None):
+                 read: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param pulumi.Input[_builtins.str] read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         if read is not None:
             pulumi.set(__self__, "read", read)
 
     @_builtins.property
     @pulumi.getter
-    def read(self) -> Optional[_builtins.str]:
+    def read(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         return pulumi.get(self, "read")
 
     @read.setter
-    def read(self, value: Optional[_builtins.str]):
+    def read(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "read", value)
 
 
 class GetKafkaAclTimeoutsArgsDict(TypedDict):
-    read: NotRequired[_builtins.str]
+    read: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
     """
@@ -43537,28 +43537,28 @@ class GetKafkaAclTimeoutsArgsDict(TypedDict):
 @pulumi.input_type
 class GetKafkaAclTimeoutsArgs:
     def __init__(__self__, *,
-                 read: Optional[_builtins.str] = None):
+                 read: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param pulumi.Input[_builtins.str] read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         if read is not None:
             pulumi.set(__self__, "read", read)
 
     @_builtins.property
     @pulumi.getter
-    def read(self) -> Optional[_builtins.str]:
+    def read(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         return pulumi.get(self, "read")
 
     @read.setter
-    def read(self, value: Optional[_builtins.str]):
+    def read(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "read", value)
 
 
 class GetKafkaSchemaRegistryAclTimeoutsArgsDict(TypedDict):
-    read: NotRequired[_builtins.str]
+    read: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
     """
@@ -43566,144 +43566,144 @@ class GetKafkaSchemaRegistryAclTimeoutsArgsDict(TypedDict):
 @pulumi.input_type
 class GetKafkaSchemaRegistryAclTimeoutsArgs:
     def __init__(__self__, *,
-                 read: Optional[_builtins.str] = None):
+                 read: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param pulumi.Input[_builtins.str] read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         if read is not None:
             pulumi.set(__self__, "read", read)
 
     @_builtins.property
     @pulumi.getter
-    def read(self) -> Optional[_builtins.str]:
+    def read(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         return pulumi.get(self, "read")
 
     @read.setter
-    def read(self, value: Optional[_builtins.str]):
+    def read(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "read", value)
 
 
 class GetKafkaTopicConfigArgsDict(TypedDict):
-    cleanup_policy: _builtins.str
+    cleanup_policy: pulumi.Input[_builtins.str]
     """
     The retention policy to use on old segments. Possible values include 'delete', 'compact', or a comma-separated list of them. The default policy ('delete') will discard old segments when their retention time or size limit has been reached. The 'compact' setting will enable log compaction on the topic. The possible values are `compact`, `compact,delete` and `delete`.
     """
-    compression_type: _builtins.str
+    compression_type: pulumi.Input[_builtins.str]
     """
     Specify the final compression type for a given topic. This configuration accepts the standard compression codecs ('gzip', 'snappy', 'lz4', 'zstd'). It additionally accepts 'uncompressed' which is equivalent to no compression; and 'producer' which means retain the original compression codec set by the producer. The possible values are `gzip`, `lz4`, `producer`, `snappy`, `uncompressed` and `zstd`.
     """
-    delete_retention_ms: _builtins.str
+    delete_retention_ms: pulumi.Input[_builtins.str]
     """
     The amount of time to retain delete tombstone markers for log compacted topics. This setting also gives a bound on the time in which a consumer must complete a read if they begin from offset 0 to ensure that they get a valid snapshot of the final stage (otherwise delete tombstones may be collected before they complete their scan).
     """
-    diskless_enable: _builtins.bool
+    diskless_enable: pulumi.Input[_builtins.bool]
     """
     Indicates whether diskless should be enabled. This is only available for BYOC services with Diskless feature enabled.
     """
-    file_delete_delay_ms: _builtins.str
+    file_delete_delay_ms: pulumi.Input[_builtins.str]
     """
     The time to wait before deleting a file from the filesystem.
     """
-    flush_messages: _builtins.str
+    flush_messages: pulumi.Input[_builtins.str]
     """
     This setting allows specifying an interval at which we will force an fsync of data written to the log. For example if this was set to 1 we would fsync after every message; if it were 5 we would fsync after every five messages. In general we recommend you not set this and use replication for durability and allow the operating system's background flush capabilities as it is more efficient.
     """
-    flush_ms: _builtins.str
+    flush_ms: pulumi.Input[_builtins.str]
     """
     This setting allows specifying a time interval at which we will force an fsync of data written to the log. For example if this was set to 1000 we would fsync after 1000 ms had passed. In general we recommend you not set this and use replication for durability and allow the operating system's background flush capabilities as it is more efficient.
     """
-    index_interval_bytes: _builtins.str
+    index_interval_bytes: pulumi.Input[_builtins.str]
     """
     This setting controls how frequently Kafka adds an index entry to its offset index. The default setting ensures that we index a message roughly every 4096 bytes. More indexing allows reads to jump closer to the exact position in the log but makes the index larger. You probably don't need to change this.
     """
-    local_retention_bytes: _builtins.str
+    local_retention_bytes: pulumi.Input[_builtins.str]
     """
     This configuration controls the maximum bytes tiered storage will retain segment files locally before it will discard old log segments to free up space. If set to -2, the limit is equal to overall retention time. If set to -1, no limit is applied but it's possible only if overall retention is also -1. The field is required with `retention_bytes`.
     """
-    local_retention_ms: _builtins.str
+    local_retention_ms: pulumi.Input[_builtins.str]
     """
     This configuration controls the maximum time tiered storage will retain segment files locally before it will discard old log segments to free up space. If set to -2, the time limit is equal to overall retention time. If set to -1, no time limit is applied but it's possible only if overall retention is also -1. The field is required with `retention_ms`.
     """
-    max_compaction_lag_ms: _builtins.str
+    max_compaction_lag_ms: pulumi.Input[_builtins.str]
     """
     The maximum time a message will remain ineligible for compaction in the log. Only applicable for logs that are being compacted.
     """
-    max_message_bytes: _builtins.str
+    max_message_bytes: pulumi.Input[_builtins.str]
     """
     The largest record batch size allowed by Kafka (after compression if compression is enabled). If this is increased and there are consumers older than 0.10.2, the consumers' fetch size must also be increased so that the they can fetch record batches this large. In the latest message format version, records are always grouped into batches for efficiency. In previous message format versions, uncompressed records are not grouped into batches and this limit only applies to a single record in that case.
     """
-    message_downconversion_enable: _builtins.bool
+    message_downconversion_enable: pulumi.Input[_builtins.bool]
     """
     This configuration controls whether down-conversion of message formats is enabled to satisfy consume requests. When set to false, broker will not perform down-conversion for consumers expecting an older message format. The broker responds with UNSUPPORTED_VERSION error for consume requests from such older clients. This configuration does not apply to any message format conversion that might be required for replication to followers.
     """
-    message_format_version: _builtins.str
+    message_format_version: pulumi.Input[_builtins.str]
     """
     Specify the message format version the broker will use to append messages to the logs. The value should be a valid ApiVersion. Some examples are: 0.8.2, 0.9.0.0, 0.10.0, check ApiVersion for more details. By setting a particular message format version, the user is certifying that all the existing messages on disk are smaller or equal than the specified version. Setting this value incorrectly will cause consumers with older versions to break as they will receive messages with a format that they don't understand. Deprecated in Kafka 4.0+: this configuration is removed and any supplied value will be ignored; for services upgraded to 4.0+, the returned value may be 'None'. The possible values are `0.10.0`, `0.10.0-IV0`, `0.10.0-IV1`, `0.10.1`, `0.10.1-IV0`, `0.10.1-IV1`, `0.10.1-IV2`, `0.10.2`, `0.10.2-IV0`, `0.11.0`, `0.11.0-IV0`, `0.11.0-IV1`, `0.11.0-IV2`, `0.8.0`, `0.8.1`, `0.8.2`, `0.9.0`, `1.0`, `1.0-IV0`, `1.1`, `1.1-IV0`, `2.0`, `2.0-IV0`, `2.0-IV1`, `2.1`, `2.1-IV0`, `2.1-IV1`, `2.1-IV2`, `2.2`, `2.2-IV0`, `2.2-IV1`, `2.3`, `2.3-IV0`, `2.3-IV1`, `2.4`, `2.4-IV0`, `2.4-IV1`, `2.5`, `2.5-IV0`, `2.6`, `2.6-IV0`, `2.7`, `2.7-IV0`, `2.7-IV1`, `2.7-IV2`, `2.8`, `2.8-IV0`, `2.8-IV1`, `3.0`, `3.0-IV0`, `3.0-IV1`, `3.1`, `3.1-IV0`, `3.2`, `3.2-IV0`, `3.3`, `3.3-IV0`, `3.3-IV1`, `3.3-IV2`, `3.3-IV3`, `3.4`, `3.4-IV0`, `3.5`, `3.5-IV0`, `3.5-IV1`, `3.5-IV2`, `3.6`, `3.6-IV0`, `3.6-IV1`, `3.6-IV2`, `3.7`, `3.7-IV0`, `3.7-IV1`, `3.7-IV2`, `3.7-IV3`, `3.7-IV4`, `3.8`, `3.8-IV0`, `3.9`, `3.9-IV0`, `3.9-IV1`, `4.0`, `4.0-IV0`, `4.1`, `4.1-IV0`, `4.2`, `4.2-IV0`, `4.3` and `4.3-IV0`.
     """
-    message_timestamp_after_max_ms: _builtins.str
+    message_timestamp_after_max_ms: pulumi.Input[_builtins.str]
     """
     The maximum difference allowed between the timestamp when a broker receives a message and the timestamp specified in the message. If message.timestamp.type=CreateTime, a message will be rejected if the difference in timestamp exceeds this threshold. Applies only for messages with timestamps later than the broker's timestamp.
     """
-    message_timestamp_before_max_ms: _builtins.str
+    message_timestamp_before_max_ms: pulumi.Input[_builtins.str]
     """
     The maximum difference allowed between the timestamp when a broker receives a message and the timestamp specified in the message. If message.timestamp.type=CreateTime, a message will be rejected if the difference in timestamp exceeds this threshold. Applies only for messages with timestamps earlier than the broker's timestamp.
     """
-    message_timestamp_difference_max_ms: _builtins.str
+    message_timestamp_difference_max_ms: pulumi.Input[_builtins.str]
     """
     The maximum difference allowed between the timestamp when a broker receives a message and the timestamp specified in the message. If message.timestamp.type=CreateTime, a message will be rejected if the difference in timestamp exceeds this threshold. This configuration is ignored if message.timestamp.type=LogAppendTime.
     """
-    message_timestamp_type: _builtins.str
+    message_timestamp_type: pulumi.Input[_builtins.str]
     """
     Define whether the timestamp in the message is message create time or log append time. The possible values are `CreateTime` and `LogAppendTime`.
     """
-    min_cleanable_dirty_ratio: _builtins.float
+    min_cleanable_dirty_ratio: pulumi.Input[_builtins.float]
     """
     This configuration controls how frequently the log compactor will attempt to clean the log (assuming log compaction is enabled). By default we will avoid cleaning a log where more than 50% of the log has been compacted. This ratio bounds the maximum space wasted in the log by duplicates (at 50% at most 50% of the log could be duplicates). A higher ratio will mean fewer, more efficient cleanings but will mean more wasted space in the log. If the max.compaction.lag.ms or the min.compaction.lag.ms configurations are also specified, then the log compactor considers the log to be eligible for compaction as soon as either: (i) the dirty ratio threshold has been met and the log has had dirty (uncompacted) records for at least the min.compaction.lag.ms duration, or (ii) if the log has had dirty (uncompacted) records for at most the max.compaction.lag.ms period.
     """
-    min_compaction_lag_ms: _builtins.str
+    min_compaction_lag_ms: pulumi.Input[_builtins.str]
     """
     The minimum time a message will remain uncompacted in the log. Only applicable for logs that are being compacted.
     """
-    min_insync_replicas: _builtins.str
+    min_insync_replicas: pulumi.Input[_builtins.str]
     """
     When a producer sets acks to 'all' (or '-1'), this configuration specifies the minimum number of replicas that must acknowledge a write for the write to be considered successful. If this minimum cannot be met, then the producer will raise an exception (either NotEnoughReplicas or NotEnoughReplicasAfterAppend). When used together, min.insync.replicas and acks allow you to enforce greater durability guarantees. A typical scenario would be to create a topic with a replication factor of 3, set min.insync.replicas to 2, and produce with acks of 'all'. This will ensure that the producer raises an exception if a majority of replicas do not receive a write.
     """
-    preallocate: _builtins.bool
+    preallocate: pulumi.Input[_builtins.bool]
     """
     True if we should preallocate the file on disk when creating a new log segment.
     """
-    remote_storage_enable: _builtins.bool
+    remote_storage_enable: pulumi.Input[_builtins.bool]
     """
     Indicates whether tiered storage should be enabled. This is only available for services with Tiered Storage feature enabled.
     """
-    retention_bytes: _builtins.str
+    retention_bytes: pulumi.Input[_builtins.str]
     """
     This configuration controls the maximum size a partition (which consists of log segments) can grow to before we will discard old log segments to free up space if we are using the 'delete' retention policy. By default there is no size limit only a time limit. Since this limit is enforced at the partition level, multiply it by the number of partitions to compute the topic retention in bytes.
     """
-    retention_ms: _builtins.str
+    retention_ms: pulumi.Input[_builtins.str]
     """
     This configuration controls the maximum time we will retain a log before we will discard old log segments to free up space if we are using the 'delete' retention policy. This represents an SLA on how soon consumers must read their data. If set to -1, no time limit is applied.
     """
-    segment_bytes: _builtins.str
+    segment_bytes: pulumi.Input[_builtins.str]
     """
     This configuration controls the segment file size for the log. Retention and cleaning is always done a file at a time so a larger segment size means fewer files but less granular control over retention. Setting this to a very low value has consequences, and the Aiven management plane ignores values less than 10 megabytes.
     """
-    segment_index_bytes: _builtins.str
+    segment_index_bytes: pulumi.Input[_builtins.str]
     """
     This configuration controls the size of the index that maps offsets to file positions. We preallocate this index file and shrink it only after log rolls. You generally should not need to change this setting.
     """
-    segment_jitter_ms: _builtins.str
+    segment_jitter_ms: pulumi.Input[_builtins.str]
     """
     The maximum random jitter subtracted from the scheduled segment roll time to avoid thundering herds of segment rolling.
     """
-    segment_ms: _builtins.str
+    segment_ms: pulumi.Input[_builtins.str]
     """
     This configuration controls the period of time after which Kafka will force the log to roll even if the segment file isn't full to ensure that retention can delete or compact old data. Setting this to a very low value has consequences, and the Aiven management plane ignores values less than 10 seconds.
     """
-    unclean_leader_election_enable: _builtins.bool
+    unclean_leader_election_enable: pulumi.Input[_builtins.bool]
     """
     Indicates whether to enable replicas not in the ISR set to be elected as leader as a last resort, even though doing so may result in data loss.
     """
@@ -43711,67 +43711,67 @@ class GetKafkaTopicConfigArgsDict(TypedDict):
 @pulumi.input_type
 class GetKafkaTopicConfigArgs:
     def __init__(__self__, *,
-                 cleanup_policy: _builtins.str,
-                 compression_type: _builtins.str,
-                 delete_retention_ms: _builtins.str,
-                 diskless_enable: _builtins.bool,
-                 file_delete_delay_ms: _builtins.str,
-                 flush_messages: _builtins.str,
-                 flush_ms: _builtins.str,
-                 index_interval_bytes: _builtins.str,
-                 local_retention_bytes: _builtins.str,
-                 local_retention_ms: _builtins.str,
-                 max_compaction_lag_ms: _builtins.str,
-                 max_message_bytes: _builtins.str,
-                 message_downconversion_enable: _builtins.bool,
-                 message_format_version: _builtins.str,
-                 message_timestamp_after_max_ms: _builtins.str,
-                 message_timestamp_before_max_ms: _builtins.str,
-                 message_timestamp_difference_max_ms: _builtins.str,
-                 message_timestamp_type: _builtins.str,
-                 min_cleanable_dirty_ratio: _builtins.float,
-                 min_compaction_lag_ms: _builtins.str,
-                 min_insync_replicas: _builtins.str,
-                 preallocate: _builtins.bool,
-                 remote_storage_enable: _builtins.bool,
-                 retention_bytes: _builtins.str,
-                 retention_ms: _builtins.str,
-                 segment_bytes: _builtins.str,
-                 segment_index_bytes: _builtins.str,
-                 segment_jitter_ms: _builtins.str,
-                 segment_ms: _builtins.str,
-                 unclean_leader_election_enable: _builtins.bool):
+                 cleanup_policy: pulumi.Input[_builtins.str],
+                 compression_type: pulumi.Input[_builtins.str],
+                 delete_retention_ms: pulumi.Input[_builtins.str],
+                 diskless_enable: pulumi.Input[_builtins.bool],
+                 file_delete_delay_ms: pulumi.Input[_builtins.str],
+                 flush_messages: pulumi.Input[_builtins.str],
+                 flush_ms: pulumi.Input[_builtins.str],
+                 index_interval_bytes: pulumi.Input[_builtins.str],
+                 local_retention_bytes: pulumi.Input[_builtins.str],
+                 local_retention_ms: pulumi.Input[_builtins.str],
+                 max_compaction_lag_ms: pulumi.Input[_builtins.str],
+                 max_message_bytes: pulumi.Input[_builtins.str],
+                 message_downconversion_enable: pulumi.Input[_builtins.bool],
+                 message_format_version: pulumi.Input[_builtins.str],
+                 message_timestamp_after_max_ms: pulumi.Input[_builtins.str],
+                 message_timestamp_before_max_ms: pulumi.Input[_builtins.str],
+                 message_timestamp_difference_max_ms: pulumi.Input[_builtins.str],
+                 message_timestamp_type: pulumi.Input[_builtins.str],
+                 min_cleanable_dirty_ratio: pulumi.Input[_builtins.float],
+                 min_compaction_lag_ms: pulumi.Input[_builtins.str],
+                 min_insync_replicas: pulumi.Input[_builtins.str],
+                 preallocate: pulumi.Input[_builtins.bool],
+                 remote_storage_enable: pulumi.Input[_builtins.bool],
+                 retention_bytes: pulumi.Input[_builtins.str],
+                 retention_ms: pulumi.Input[_builtins.str],
+                 segment_bytes: pulumi.Input[_builtins.str],
+                 segment_index_bytes: pulumi.Input[_builtins.str],
+                 segment_jitter_ms: pulumi.Input[_builtins.str],
+                 segment_ms: pulumi.Input[_builtins.str],
+                 unclean_leader_election_enable: pulumi.Input[_builtins.bool]):
         """
-        :param _builtins.str cleanup_policy: The retention policy to use on old segments. Possible values include 'delete', 'compact', or a comma-separated list of them. The default policy ('delete') will discard old segments when their retention time or size limit has been reached. The 'compact' setting will enable log compaction on the topic. The possible values are `compact`, `compact,delete` and `delete`.
-        :param _builtins.str compression_type: Specify the final compression type for a given topic. This configuration accepts the standard compression codecs ('gzip', 'snappy', 'lz4', 'zstd'). It additionally accepts 'uncompressed' which is equivalent to no compression; and 'producer' which means retain the original compression codec set by the producer. The possible values are `gzip`, `lz4`, `producer`, `snappy`, `uncompressed` and `zstd`.
-        :param _builtins.str delete_retention_ms: The amount of time to retain delete tombstone markers for log compacted topics. This setting also gives a bound on the time in which a consumer must complete a read if they begin from offset 0 to ensure that they get a valid snapshot of the final stage (otherwise delete tombstones may be collected before they complete their scan).
-        :param _builtins.bool diskless_enable: Indicates whether diskless should be enabled. This is only available for BYOC services with Diskless feature enabled.
-        :param _builtins.str file_delete_delay_ms: The time to wait before deleting a file from the filesystem.
-        :param _builtins.str flush_messages: This setting allows specifying an interval at which we will force an fsync of data written to the log. For example if this was set to 1 we would fsync after every message; if it were 5 we would fsync after every five messages. In general we recommend you not set this and use replication for durability and allow the operating system's background flush capabilities as it is more efficient.
-        :param _builtins.str flush_ms: This setting allows specifying a time interval at which we will force an fsync of data written to the log. For example if this was set to 1000 we would fsync after 1000 ms had passed. In general we recommend you not set this and use replication for durability and allow the operating system's background flush capabilities as it is more efficient.
-        :param _builtins.str index_interval_bytes: This setting controls how frequently Kafka adds an index entry to its offset index. The default setting ensures that we index a message roughly every 4096 bytes. More indexing allows reads to jump closer to the exact position in the log but makes the index larger. You probably don't need to change this.
-        :param _builtins.str local_retention_bytes: This configuration controls the maximum bytes tiered storage will retain segment files locally before it will discard old log segments to free up space. If set to -2, the limit is equal to overall retention time. If set to -1, no limit is applied but it's possible only if overall retention is also -1. The field is required with `retention_bytes`.
-        :param _builtins.str local_retention_ms: This configuration controls the maximum time tiered storage will retain segment files locally before it will discard old log segments to free up space. If set to -2, the time limit is equal to overall retention time. If set to -1, no time limit is applied but it's possible only if overall retention is also -1. The field is required with `retention_ms`.
-        :param _builtins.str max_compaction_lag_ms: The maximum time a message will remain ineligible for compaction in the log. Only applicable for logs that are being compacted.
-        :param _builtins.str max_message_bytes: The largest record batch size allowed by Kafka (after compression if compression is enabled). If this is increased and there are consumers older than 0.10.2, the consumers' fetch size must also be increased so that the they can fetch record batches this large. In the latest message format version, records are always grouped into batches for efficiency. In previous message format versions, uncompressed records are not grouped into batches and this limit only applies to a single record in that case.
-        :param _builtins.bool message_downconversion_enable: This configuration controls whether down-conversion of message formats is enabled to satisfy consume requests. When set to false, broker will not perform down-conversion for consumers expecting an older message format. The broker responds with UNSUPPORTED_VERSION error for consume requests from such older clients. This configuration does not apply to any message format conversion that might be required for replication to followers.
-        :param _builtins.str message_format_version: Specify the message format version the broker will use to append messages to the logs. The value should be a valid ApiVersion. Some examples are: 0.8.2, 0.9.0.0, 0.10.0, check ApiVersion for more details. By setting a particular message format version, the user is certifying that all the existing messages on disk are smaller or equal than the specified version. Setting this value incorrectly will cause consumers with older versions to break as they will receive messages with a format that they don't understand. Deprecated in Kafka 4.0+: this configuration is removed and any supplied value will be ignored; for services upgraded to 4.0+, the returned value may be 'None'. The possible values are `0.10.0`, `0.10.0-IV0`, `0.10.0-IV1`, `0.10.1`, `0.10.1-IV0`, `0.10.1-IV1`, `0.10.1-IV2`, `0.10.2`, `0.10.2-IV0`, `0.11.0`, `0.11.0-IV0`, `0.11.0-IV1`, `0.11.0-IV2`, `0.8.0`, `0.8.1`, `0.8.2`, `0.9.0`, `1.0`, `1.0-IV0`, `1.1`, `1.1-IV0`, `2.0`, `2.0-IV0`, `2.0-IV1`, `2.1`, `2.1-IV0`, `2.1-IV1`, `2.1-IV2`, `2.2`, `2.2-IV0`, `2.2-IV1`, `2.3`, `2.3-IV0`, `2.3-IV1`, `2.4`, `2.4-IV0`, `2.4-IV1`, `2.5`, `2.5-IV0`, `2.6`, `2.6-IV0`, `2.7`, `2.7-IV0`, `2.7-IV1`, `2.7-IV2`, `2.8`, `2.8-IV0`, `2.8-IV1`, `3.0`, `3.0-IV0`, `3.0-IV1`, `3.1`, `3.1-IV0`, `3.2`, `3.2-IV0`, `3.3`, `3.3-IV0`, `3.3-IV1`, `3.3-IV2`, `3.3-IV3`, `3.4`, `3.4-IV0`, `3.5`, `3.5-IV0`, `3.5-IV1`, `3.5-IV2`, `3.6`, `3.6-IV0`, `3.6-IV1`, `3.6-IV2`, `3.7`, `3.7-IV0`, `3.7-IV1`, `3.7-IV2`, `3.7-IV3`, `3.7-IV4`, `3.8`, `3.8-IV0`, `3.9`, `3.9-IV0`, `3.9-IV1`, `4.0`, `4.0-IV0`, `4.1`, `4.1-IV0`, `4.2`, `4.2-IV0`, `4.3` and `4.3-IV0`.
-        :param _builtins.str message_timestamp_after_max_ms: The maximum difference allowed between the timestamp when a broker receives a message and the timestamp specified in the message. If message.timestamp.type=CreateTime, a message will be rejected if the difference in timestamp exceeds this threshold. Applies only for messages with timestamps later than the broker's timestamp.
-        :param _builtins.str message_timestamp_before_max_ms: The maximum difference allowed between the timestamp when a broker receives a message and the timestamp specified in the message. If message.timestamp.type=CreateTime, a message will be rejected if the difference in timestamp exceeds this threshold. Applies only for messages with timestamps earlier than the broker's timestamp.
-        :param _builtins.str message_timestamp_difference_max_ms: The maximum difference allowed between the timestamp when a broker receives a message and the timestamp specified in the message. If message.timestamp.type=CreateTime, a message will be rejected if the difference in timestamp exceeds this threshold. This configuration is ignored if message.timestamp.type=LogAppendTime.
-        :param _builtins.str message_timestamp_type: Define whether the timestamp in the message is message create time or log append time. The possible values are `CreateTime` and `LogAppendTime`.
-        :param _builtins.float min_cleanable_dirty_ratio: This configuration controls how frequently the log compactor will attempt to clean the log (assuming log compaction is enabled). By default we will avoid cleaning a log where more than 50% of the log has been compacted. This ratio bounds the maximum space wasted in the log by duplicates (at 50% at most 50% of the log could be duplicates). A higher ratio will mean fewer, more efficient cleanings but will mean more wasted space in the log. If the max.compaction.lag.ms or the min.compaction.lag.ms configurations are also specified, then the log compactor considers the log to be eligible for compaction as soon as either: (i) the dirty ratio threshold has been met and the log has had dirty (uncompacted) records for at least the min.compaction.lag.ms duration, or (ii) if the log has had dirty (uncompacted) records for at most the max.compaction.lag.ms period.
-        :param _builtins.str min_compaction_lag_ms: The minimum time a message will remain uncompacted in the log. Only applicable for logs that are being compacted.
-        :param _builtins.str min_insync_replicas: When a producer sets acks to 'all' (or '-1'), this configuration specifies the minimum number of replicas that must acknowledge a write for the write to be considered successful. If this minimum cannot be met, then the producer will raise an exception (either NotEnoughReplicas or NotEnoughReplicasAfterAppend). When used together, min.insync.replicas and acks allow you to enforce greater durability guarantees. A typical scenario would be to create a topic with a replication factor of 3, set min.insync.replicas to 2, and produce with acks of 'all'. This will ensure that the producer raises an exception if a majority of replicas do not receive a write.
-        :param _builtins.bool preallocate: True if we should preallocate the file on disk when creating a new log segment.
-        :param _builtins.bool remote_storage_enable: Indicates whether tiered storage should be enabled. This is only available for services with Tiered Storage feature enabled.
-        :param _builtins.str retention_bytes: This configuration controls the maximum size a partition (which consists of log segments) can grow to before we will discard old log segments to free up space if we are using the 'delete' retention policy. By default there is no size limit only a time limit. Since this limit is enforced at the partition level, multiply it by the number of partitions to compute the topic retention in bytes.
-        :param _builtins.str retention_ms: This configuration controls the maximum time we will retain a log before we will discard old log segments to free up space if we are using the 'delete' retention policy. This represents an SLA on how soon consumers must read their data. If set to -1, no time limit is applied.
-        :param _builtins.str segment_bytes: This configuration controls the segment file size for the log. Retention and cleaning is always done a file at a time so a larger segment size means fewer files but less granular control over retention. Setting this to a very low value has consequences, and the Aiven management plane ignores values less than 10 megabytes.
-        :param _builtins.str segment_index_bytes: This configuration controls the size of the index that maps offsets to file positions. We preallocate this index file and shrink it only after log rolls. You generally should not need to change this setting.
-        :param _builtins.str segment_jitter_ms: The maximum random jitter subtracted from the scheduled segment roll time to avoid thundering herds of segment rolling.
-        :param _builtins.str segment_ms: This configuration controls the period of time after which Kafka will force the log to roll even if the segment file isn't full to ensure that retention can delete or compact old data. Setting this to a very low value has consequences, and the Aiven management plane ignores values less than 10 seconds.
-        :param _builtins.bool unclean_leader_election_enable: Indicates whether to enable replicas not in the ISR set to be elected as leader as a last resort, even though doing so may result in data loss.
+        :param pulumi.Input[_builtins.str] cleanup_policy: The retention policy to use on old segments. Possible values include 'delete', 'compact', or a comma-separated list of them. The default policy ('delete') will discard old segments when their retention time or size limit has been reached. The 'compact' setting will enable log compaction on the topic. The possible values are `compact`, `compact,delete` and `delete`.
+        :param pulumi.Input[_builtins.str] compression_type: Specify the final compression type for a given topic. This configuration accepts the standard compression codecs ('gzip', 'snappy', 'lz4', 'zstd'). It additionally accepts 'uncompressed' which is equivalent to no compression; and 'producer' which means retain the original compression codec set by the producer. The possible values are `gzip`, `lz4`, `producer`, `snappy`, `uncompressed` and `zstd`.
+        :param pulumi.Input[_builtins.str] delete_retention_ms: The amount of time to retain delete tombstone markers for log compacted topics. This setting also gives a bound on the time in which a consumer must complete a read if they begin from offset 0 to ensure that they get a valid snapshot of the final stage (otherwise delete tombstones may be collected before they complete their scan).
+        :param pulumi.Input[_builtins.bool] diskless_enable: Indicates whether diskless should be enabled. This is only available for BYOC services with Diskless feature enabled.
+        :param pulumi.Input[_builtins.str] file_delete_delay_ms: The time to wait before deleting a file from the filesystem.
+        :param pulumi.Input[_builtins.str] flush_messages: This setting allows specifying an interval at which we will force an fsync of data written to the log. For example if this was set to 1 we would fsync after every message; if it were 5 we would fsync after every five messages. In general we recommend you not set this and use replication for durability and allow the operating system's background flush capabilities as it is more efficient.
+        :param pulumi.Input[_builtins.str] flush_ms: This setting allows specifying a time interval at which we will force an fsync of data written to the log. For example if this was set to 1000 we would fsync after 1000 ms had passed. In general we recommend you not set this and use replication for durability and allow the operating system's background flush capabilities as it is more efficient.
+        :param pulumi.Input[_builtins.str] index_interval_bytes: This setting controls how frequently Kafka adds an index entry to its offset index. The default setting ensures that we index a message roughly every 4096 bytes. More indexing allows reads to jump closer to the exact position in the log but makes the index larger. You probably don't need to change this.
+        :param pulumi.Input[_builtins.str] local_retention_bytes: This configuration controls the maximum bytes tiered storage will retain segment files locally before it will discard old log segments to free up space. If set to -2, the limit is equal to overall retention time. If set to -1, no limit is applied but it's possible only if overall retention is also -1. The field is required with `retention_bytes`.
+        :param pulumi.Input[_builtins.str] local_retention_ms: This configuration controls the maximum time tiered storage will retain segment files locally before it will discard old log segments to free up space. If set to -2, the time limit is equal to overall retention time. If set to -1, no time limit is applied but it's possible only if overall retention is also -1. The field is required with `retention_ms`.
+        :param pulumi.Input[_builtins.str] max_compaction_lag_ms: The maximum time a message will remain ineligible for compaction in the log. Only applicable for logs that are being compacted.
+        :param pulumi.Input[_builtins.str] max_message_bytes: The largest record batch size allowed by Kafka (after compression if compression is enabled). If this is increased and there are consumers older than 0.10.2, the consumers' fetch size must also be increased so that the they can fetch record batches this large. In the latest message format version, records are always grouped into batches for efficiency. In previous message format versions, uncompressed records are not grouped into batches and this limit only applies to a single record in that case.
+        :param pulumi.Input[_builtins.bool] message_downconversion_enable: This configuration controls whether down-conversion of message formats is enabled to satisfy consume requests. When set to false, broker will not perform down-conversion for consumers expecting an older message format. The broker responds with UNSUPPORTED_VERSION error for consume requests from such older clients. This configuration does not apply to any message format conversion that might be required for replication to followers.
+        :param pulumi.Input[_builtins.str] message_format_version: Specify the message format version the broker will use to append messages to the logs. The value should be a valid ApiVersion. Some examples are: 0.8.2, 0.9.0.0, 0.10.0, check ApiVersion for more details. By setting a particular message format version, the user is certifying that all the existing messages on disk are smaller or equal than the specified version. Setting this value incorrectly will cause consumers with older versions to break as they will receive messages with a format that they don't understand. Deprecated in Kafka 4.0+: this configuration is removed and any supplied value will be ignored; for services upgraded to 4.0+, the returned value may be 'None'. The possible values are `0.10.0`, `0.10.0-IV0`, `0.10.0-IV1`, `0.10.1`, `0.10.1-IV0`, `0.10.1-IV1`, `0.10.1-IV2`, `0.10.2`, `0.10.2-IV0`, `0.11.0`, `0.11.0-IV0`, `0.11.0-IV1`, `0.11.0-IV2`, `0.8.0`, `0.8.1`, `0.8.2`, `0.9.0`, `1.0`, `1.0-IV0`, `1.1`, `1.1-IV0`, `2.0`, `2.0-IV0`, `2.0-IV1`, `2.1`, `2.1-IV0`, `2.1-IV1`, `2.1-IV2`, `2.2`, `2.2-IV0`, `2.2-IV1`, `2.3`, `2.3-IV0`, `2.3-IV1`, `2.4`, `2.4-IV0`, `2.4-IV1`, `2.5`, `2.5-IV0`, `2.6`, `2.6-IV0`, `2.7`, `2.7-IV0`, `2.7-IV1`, `2.7-IV2`, `2.8`, `2.8-IV0`, `2.8-IV1`, `3.0`, `3.0-IV0`, `3.0-IV1`, `3.1`, `3.1-IV0`, `3.2`, `3.2-IV0`, `3.3`, `3.3-IV0`, `3.3-IV1`, `3.3-IV2`, `3.3-IV3`, `3.4`, `3.4-IV0`, `3.5`, `3.5-IV0`, `3.5-IV1`, `3.5-IV2`, `3.6`, `3.6-IV0`, `3.6-IV1`, `3.6-IV2`, `3.7`, `3.7-IV0`, `3.7-IV1`, `3.7-IV2`, `3.7-IV3`, `3.7-IV4`, `3.8`, `3.8-IV0`, `3.9`, `3.9-IV0`, `3.9-IV1`, `4.0`, `4.0-IV0`, `4.1`, `4.1-IV0`, `4.2`, `4.2-IV0`, `4.3` and `4.3-IV0`.
+        :param pulumi.Input[_builtins.str] message_timestamp_after_max_ms: The maximum difference allowed between the timestamp when a broker receives a message and the timestamp specified in the message. If message.timestamp.type=CreateTime, a message will be rejected if the difference in timestamp exceeds this threshold. Applies only for messages with timestamps later than the broker's timestamp.
+        :param pulumi.Input[_builtins.str] message_timestamp_before_max_ms: The maximum difference allowed between the timestamp when a broker receives a message and the timestamp specified in the message. If message.timestamp.type=CreateTime, a message will be rejected if the difference in timestamp exceeds this threshold. Applies only for messages with timestamps earlier than the broker's timestamp.
+        :param pulumi.Input[_builtins.str] message_timestamp_difference_max_ms: The maximum difference allowed between the timestamp when a broker receives a message and the timestamp specified in the message. If message.timestamp.type=CreateTime, a message will be rejected if the difference in timestamp exceeds this threshold. This configuration is ignored if message.timestamp.type=LogAppendTime.
+        :param pulumi.Input[_builtins.str] message_timestamp_type: Define whether the timestamp in the message is message create time or log append time. The possible values are `CreateTime` and `LogAppendTime`.
+        :param pulumi.Input[_builtins.float] min_cleanable_dirty_ratio: This configuration controls how frequently the log compactor will attempt to clean the log (assuming log compaction is enabled). By default we will avoid cleaning a log where more than 50% of the log has been compacted. This ratio bounds the maximum space wasted in the log by duplicates (at 50% at most 50% of the log could be duplicates). A higher ratio will mean fewer, more efficient cleanings but will mean more wasted space in the log. If the max.compaction.lag.ms or the min.compaction.lag.ms configurations are also specified, then the log compactor considers the log to be eligible for compaction as soon as either: (i) the dirty ratio threshold has been met and the log has had dirty (uncompacted) records for at least the min.compaction.lag.ms duration, or (ii) if the log has had dirty (uncompacted) records for at most the max.compaction.lag.ms period.
+        :param pulumi.Input[_builtins.str] min_compaction_lag_ms: The minimum time a message will remain uncompacted in the log. Only applicable for logs that are being compacted.
+        :param pulumi.Input[_builtins.str] min_insync_replicas: When a producer sets acks to 'all' (or '-1'), this configuration specifies the minimum number of replicas that must acknowledge a write for the write to be considered successful. If this minimum cannot be met, then the producer will raise an exception (either NotEnoughReplicas or NotEnoughReplicasAfterAppend). When used together, min.insync.replicas and acks allow you to enforce greater durability guarantees. A typical scenario would be to create a topic with a replication factor of 3, set min.insync.replicas to 2, and produce with acks of 'all'. This will ensure that the producer raises an exception if a majority of replicas do not receive a write.
+        :param pulumi.Input[_builtins.bool] preallocate: True if we should preallocate the file on disk when creating a new log segment.
+        :param pulumi.Input[_builtins.bool] remote_storage_enable: Indicates whether tiered storage should be enabled. This is only available for services with Tiered Storage feature enabled.
+        :param pulumi.Input[_builtins.str] retention_bytes: This configuration controls the maximum size a partition (which consists of log segments) can grow to before we will discard old log segments to free up space if we are using the 'delete' retention policy. By default there is no size limit only a time limit. Since this limit is enforced at the partition level, multiply it by the number of partitions to compute the topic retention in bytes.
+        :param pulumi.Input[_builtins.str] retention_ms: This configuration controls the maximum time we will retain a log before we will discard old log segments to free up space if we are using the 'delete' retention policy. This represents an SLA on how soon consumers must read their data. If set to -1, no time limit is applied.
+        :param pulumi.Input[_builtins.str] segment_bytes: This configuration controls the segment file size for the log. Retention and cleaning is always done a file at a time so a larger segment size means fewer files but less granular control over retention. Setting this to a very low value has consequences, and the Aiven management plane ignores values less than 10 megabytes.
+        :param pulumi.Input[_builtins.str] segment_index_bytes: This configuration controls the size of the index that maps offsets to file positions. We preallocate this index file and shrink it only after log rolls. You generally should not need to change this setting.
+        :param pulumi.Input[_builtins.str] segment_jitter_ms: The maximum random jitter subtracted from the scheduled segment roll time to avoid thundering herds of segment rolling.
+        :param pulumi.Input[_builtins.str] segment_ms: This configuration controls the period of time after which Kafka will force the log to roll even if the segment file isn't full to ensure that retention can delete or compact old data. Setting this to a very low value has consequences, and the Aiven management plane ignores values less than 10 seconds.
+        :param pulumi.Input[_builtins.bool] unclean_leader_election_enable: Indicates whether to enable replicas not in the ISR set to be elected as leader as a last resort, even though doing so may result in data loss.
         """
         pulumi.set(__self__, "cleanup_policy", cleanup_policy)
         pulumi.set(__self__, "compression_type", compression_type)
@@ -43806,367 +43806,367 @@ class GetKafkaTopicConfigArgs:
 
     @_builtins.property
     @pulumi.getter(name="cleanupPolicy")
-    def cleanup_policy(self) -> _builtins.str:
+    def cleanup_policy(self) -> pulumi.Input[_builtins.str]:
         """
         The retention policy to use on old segments. Possible values include 'delete', 'compact', or a comma-separated list of them. The default policy ('delete') will discard old segments when their retention time or size limit has been reached. The 'compact' setting will enable log compaction on the topic. The possible values are `compact`, `compact,delete` and `delete`.
         """
         return pulumi.get(self, "cleanup_policy")
 
     @cleanup_policy.setter
-    def cleanup_policy(self, value: _builtins.str):
+    def cleanup_policy(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "cleanup_policy", value)
 
     @_builtins.property
     @pulumi.getter(name="compressionType")
-    def compression_type(self) -> _builtins.str:
+    def compression_type(self) -> pulumi.Input[_builtins.str]:
         """
         Specify the final compression type for a given topic. This configuration accepts the standard compression codecs ('gzip', 'snappy', 'lz4', 'zstd'). It additionally accepts 'uncompressed' which is equivalent to no compression; and 'producer' which means retain the original compression codec set by the producer. The possible values are `gzip`, `lz4`, `producer`, `snappy`, `uncompressed` and `zstd`.
         """
         return pulumi.get(self, "compression_type")
 
     @compression_type.setter
-    def compression_type(self, value: _builtins.str):
+    def compression_type(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "compression_type", value)
 
     @_builtins.property
     @pulumi.getter(name="deleteRetentionMs")
-    def delete_retention_ms(self) -> _builtins.str:
+    def delete_retention_ms(self) -> pulumi.Input[_builtins.str]:
         """
         The amount of time to retain delete tombstone markers for log compacted topics. This setting also gives a bound on the time in which a consumer must complete a read if they begin from offset 0 to ensure that they get a valid snapshot of the final stage (otherwise delete tombstones may be collected before they complete their scan).
         """
         return pulumi.get(self, "delete_retention_ms")
 
     @delete_retention_ms.setter
-    def delete_retention_ms(self, value: _builtins.str):
+    def delete_retention_ms(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "delete_retention_ms", value)
 
     @_builtins.property
     @pulumi.getter(name="disklessEnable")
-    def diskless_enable(self) -> _builtins.bool:
+    def diskless_enable(self) -> pulumi.Input[_builtins.bool]:
         """
         Indicates whether diskless should be enabled. This is only available for BYOC services with Diskless feature enabled.
         """
         return pulumi.get(self, "diskless_enable")
 
     @diskless_enable.setter
-    def diskless_enable(self, value: _builtins.bool):
+    def diskless_enable(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "diskless_enable", value)
 
     @_builtins.property
     @pulumi.getter(name="fileDeleteDelayMs")
-    def file_delete_delay_ms(self) -> _builtins.str:
+    def file_delete_delay_ms(self) -> pulumi.Input[_builtins.str]:
         """
         The time to wait before deleting a file from the filesystem.
         """
         return pulumi.get(self, "file_delete_delay_ms")
 
     @file_delete_delay_ms.setter
-    def file_delete_delay_ms(self, value: _builtins.str):
+    def file_delete_delay_ms(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "file_delete_delay_ms", value)
 
     @_builtins.property
     @pulumi.getter(name="flushMessages")
-    def flush_messages(self) -> _builtins.str:
+    def flush_messages(self) -> pulumi.Input[_builtins.str]:
         """
         This setting allows specifying an interval at which we will force an fsync of data written to the log. For example if this was set to 1 we would fsync after every message; if it were 5 we would fsync after every five messages. In general we recommend you not set this and use replication for durability and allow the operating system's background flush capabilities as it is more efficient.
         """
         return pulumi.get(self, "flush_messages")
 
     @flush_messages.setter
-    def flush_messages(self, value: _builtins.str):
+    def flush_messages(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "flush_messages", value)
 
     @_builtins.property
     @pulumi.getter(name="flushMs")
-    def flush_ms(self) -> _builtins.str:
+    def flush_ms(self) -> pulumi.Input[_builtins.str]:
         """
         This setting allows specifying a time interval at which we will force an fsync of data written to the log. For example if this was set to 1000 we would fsync after 1000 ms had passed. In general we recommend you not set this and use replication for durability and allow the operating system's background flush capabilities as it is more efficient.
         """
         return pulumi.get(self, "flush_ms")
 
     @flush_ms.setter
-    def flush_ms(self, value: _builtins.str):
+    def flush_ms(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "flush_ms", value)
 
     @_builtins.property
     @pulumi.getter(name="indexIntervalBytes")
-    def index_interval_bytes(self) -> _builtins.str:
+    def index_interval_bytes(self) -> pulumi.Input[_builtins.str]:
         """
         This setting controls how frequently Kafka adds an index entry to its offset index. The default setting ensures that we index a message roughly every 4096 bytes. More indexing allows reads to jump closer to the exact position in the log but makes the index larger. You probably don't need to change this.
         """
         return pulumi.get(self, "index_interval_bytes")
 
     @index_interval_bytes.setter
-    def index_interval_bytes(self, value: _builtins.str):
+    def index_interval_bytes(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "index_interval_bytes", value)
 
     @_builtins.property
     @pulumi.getter(name="localRetentionBytes")
-    def local_retention_bytes(self) -> _builtins.str:
+    def local_retention_bytes(self) -> pulumi.Input[_builtins.str]:
         """
         This configuration controls the maximum bytes tiered storage will retain segment files locally before it will discard old log segments to free up space. If set to -2, the limit is equal to overall retention time. If set to -1, no limit is applied but it's possible only if overall retention is also -1. The field is required with `retention_bytes`.
         """
         return pulumi.get(self, "local_retention_bytes")
 
     @local_retention_bytes.setter
-    def local_retention_bytes(self, value: _builtins.str):
+    def local_retention_bytes(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "local_retention_bytes", value)
 
     @_builtins.property
     @pulumi.getter(name="localRetentionMs")
-    def local_retention_ms(self) -> _builtins.str:
+    def local_retention_ms(self) -> pulumi.Input[_builtins.str]:
         """
         This configuration controls the maximum time tiered storage will retain segment files locally before it will discard old log segments to free up space. If set to -2, the time limit is equal to overall retention time. If set to -1, no time limit is applied but it's possible only if overall retention is also -1. The field is required with `retention_ms`.
         """
         return pulumi.get(self, "local_retention_ms")
 
     @local_retention_ms.setter
-    def local_retention_ms(self, value: _builtins.str):
+    def local_retention_ms(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "local_retention_ms", value)
 
     @_builtins.property
     @pulumi.getter(name="maxCompactionLagMs")
-    def max_compaction_lag_ms(self) -> _builtins.str:
+    def max_compaction_lag_ms(self) -> pulumi.Input[_builtins.str]:
         """
         The maximum time a message will remain ineligible for compaction in the log. Only applicable for logs that are being compacted.
         """
         return pulumi.get(self, "max_compaction_lag_ms")
 
     @max_compaction_lag_ms.setter
-    def max_compaction_lag_ms(self, value: _builtins.str):
+    def max_compaction_lag_ms(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "max_compaction_lag_ms", value)
 
     @_builtins.property
     @pulumi.getter(name="maxMessageBytes")
-    def max_message_bytes(self) -> _builtins.str:
+    def max_message_bytes(self) -> pulumi.Input[_builtins.str]:
         """
         The largest record batch size allowed by Kafka (after compression if compression is enabled). If this is increased and there are consumers older than 0.10.2, the consumers' fetch size must also be increased so that the they can fetch record batches this large. In the latest message format version, records are always grouped into batches for efficiency. In previous message format versions, uncompressed records are not grouped into batches and this limit only applies to a single record in that case.
         """
         return pulumi.get(self, "max_message_bytes")
 
     @max_message_bytes.setter
-    def max_message_bytes(self, value: _builtins.str):
+    def max_message_bytes(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "max_message_bytes", value)
 
     @_builtins.property
     @pulumi.getter(name="messageDownconversionEnable")
-    def message_downconversion_enable(self) -> _builtins.bool:
+    def message_downconversion_enable(self) -> pulumi.Input[_builtins.bool]:
         """
         This configuration controls whether down-conversion of message formats is enabled to satisfy consume requests. When set to false, broker will not perform down-conversion for consumers expecting an older message format. The broker responds with UNSUPPORTED_VERSION error for consume requests from such older clients. This configuration does not apply to any message format conversion that might be required for replication to followers.
         """
         return pulumi.get(self, "message_downconversion_enable")
 
     @message_downconversion_enable.setter
-    def message_downconversion_enable(self, value: _builtins.bool):
+    def message_downconversion_enable(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "message_downconversion_enable", value)
 
     @_builtins.property
     @pulumi.getter(name="messageFormatVersion")
-    def message_format_version(self) -> _builtins.str:
+    def message_format_version(self) -> pulumi.Input[_builtins.str]:
         """
         Specify the message format version the broker will use to append messages to the logs. The value should be a valid ApiVersion. Some examples are: 0.8.2, 0.9.0.0, 0.10.0, check ApiVersion for more details. By setting a particular message format version, the user is certifying that all the existing messages on disk are smaller or equal than the specified version. Setting this value incorrectly will cause consumers with older versions to break as they will receive messages with a format that they don't understand. Deprecated in Kafka 4.0+: this configuration is removed and any supplied value will be ignored; for services upgraded to 4.0+, the returned value may be 'None'. The possible values are `0.10.0`, `0.10.0-IV0`, `0.10.0-IV1`, `0.10.1`, `0.10.1-IV0`, `0.10.1-IV1`, `0.10.1-IV2`, `0.10.2`, `0.10.2-IV0`, `0.11.0`, `0.11.0-IV0`, `0.11.0-IV1`, `0.11.0-IV2`, `0.8.0`, `0.8.1`, `0.8.2`, `0.9.0`, `1.0`, `1.0-IV0`, `1.1`, `1.1-IV0`, `2.0`, `2.0-IV0`, `2.0-IV1`, `2.1`, `2.1-IV0`, `2.1-IV1`, `2.1-IV2`, `2.2`, `2.2-IV0`, `2.2-IV1`, `2.3`, `2.3-IV0`, `2.3-IV1`, `2.4`, `2.4-IV0`, `2.4-IV1`, `2.5`, `2.5-IV0`, `2.6`, `2.6-IV0`, `2.7`, `2.7-IV0`, `2.7-IV1`, `2.7-IV2`, `2.8`, `2.8-IV0`, `2.8-IV1`, `3.0`, `3.0-IV0`, `3.0-IV1`, `3.1`, `3.1-IV0`, `3.2`, `3.2-IV0`, `3.3`, `3.3-IV0`, `3.3-IV1`, `3.3-IV2`, `3.3-IV3`, `3.4`, `3.4-IV0`, `3.5`, `3.5-IV0`, `3.5-IV1`, `3.5-IV2`, `3.6`, `3.6-IV0`, `3.6-IV1`, `3.6-IV2`, `3.7`, `3.7-IV0`, `3.7-IV1`, `3.7-IV2`, `3.7-IV3`, `3.7-IV4`, `3.8`, `3.8-IV0`, `3.9`, `3.9-IV0`, `3.9-IV1`, `4.0`, `4.0-IV0`, `4.1`, `4.1-IV0`, `4.2`, `4.2-IV0`, `4.3` and `4.3-IV0`.
         """
         return pulumi.get(self, "message_format_version")
 
     @message_format_version.setter
-    def message_format_version(self, value: _builtins.str):
+    def message_format_version(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "message_format_version", value)
 
     @_builtins.property
     @pulumi.getter(name="messageTimestampAfterMaxMs")
-    def message_timestamp_after_max_ms(self) -> _builtins.str:
+    def message_timestamp_after_max_ms(self) -> pulumi.Input[_builtins.str]:
         """
         The maximum difference allowed between the timestamp when a broker receives a message and the timestamp specified in the message. If message.timestamp.type=CreateTime, a message will be rejected if the difference in timestamp exceeds this threshold. Applies only for messages with timestamps later than the broker's timestamp.
         """
         return pulumi.get(self, "message_timestamp_after_max_ms")
 
     @message_timestamp_after_max_ms.setter
-    def message_timestamp_after_max_ms(self, value: _builtins.str):
+    def message_timestamp_after_max_ms(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "message_timestamp_after_max_ms", value)
 
     @_builtins.property
     @pulumi.getter(name="messageTimestampBeforeMaxMs")
-    def message_timestamp_before_max_ms(self) -> _builtins.str:
+    def message_timestamp_before_max_ms(self) -> pulumi.Input[_builtins.str]:
         """
         The maximum difference allowed between the timestamp when a broker receives a message and the timestamp specified in the message. If message.timestamp.type=CreateTime, a message will be rejected if the difference in timestamp exceeds this threshold. Applies only for messages with timestamps earlier than the broker's timestamp.
         """
         return pulumi.get(self, "message_timestamp_before_max_ms")
 
     @message_timestamp_before_max_ms.setter
-    def message_timestamp_before_max_ms(self, value: _builtins.str):
+    def message_timestamp_before_max_ms(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "message_timestamp_before_max_ms", value)
 
     @_builtins.property
     @pulumi.getter(name="messageTimestampDifferenceMaxMs")
-    def message_timestamp_difference_max_ms(self) -> _builtins.str:
+    def message_timestamp_difference_max_ms(self) -> pulumi.Input[_builtins.str]:
         """
         The maximum difference allowed between the timestamp when a broker receives a message and the timestamp specified in the message. If message.timestamp.type=CreateTime, a message will be rejected if the difference in timestamp exceeds this threshold. This configuration is ignored if message.timestamp.type=LogAppendTime.
         """
         return pulumi.get(self, "message_timestamp_difference_max_ms")
 
     @message_timestamp_difference_max_ms.setter
-    def message_timestamp_difference_max_ms(self, value: _builtins.str):
+    def message_timestamp_difference_max_ms(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "message_timestamp_difference_max_ms", value)
 
     @_builtins.property
     @pulumi.getter(name="messageTimestampType")
-    def message_timestamp_type(self) -> _builtins.str:
+    def message_timestamp_type(self) -> pulumi.Input[_builtins.str]:
         """
         Define whether the timestamp in the message is message create time or log append time. The possible values are `CreateTime` and `LogAppendTime`.
         """
         return pulumi.get(self, "message_timestamp_type")
 
     @message_timestamp_type.setter
-    def message_timestamp_type(self, value: _builtins.str):
+    def message_timestamp_type(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "message_timestamp_type", value)
 
     @_builtins.property
     @pulumi.getter(name="minCleanableDirtyRatio")
-    def min_cleanable_dirty_ratio(self) -> _builtins.float:
+    def min_cleanable_dirty_ratio(self) -> pulumi.Input[_builtins.float]:
         """
         This configuration controls how frequently the log compactor will attempt to clean the log (assuming log compaction is enabled). By default we will avoid cleaning a log where more than 50% of the log has been compacted. This ratio bounds the maximum space wasted in the log by duplicates (at 50% at most 50% of the log could be duplicates). A higher ratio will mean fewer, more efficient cleanings but will mean more wasted space in the log. If the max.compaction.lag.ms or the min.compaction.lag.ms configurations are also specified, then the log compactor considers the log to be eligible for compaction as soon as either: (i) the dirty ratio threshold has been met and the log has had dirty (uncompacted) records for at least the min.compaction.lag.ms duration, or (ii) if the log has had dirty (uncompacted) records for at most the max.compaction.lag.ms period.
         """
         return pulumi.get(self, "min_cleanable_dirty_ratio")
 
     @min_cleanable_dirty_ratio.setter
-    def min_cleanable_dirty_ratio(self, value: _builtins.float):
+    def min_cleanable_dirty_ratio(self, value: pulumi.Input[_builtins.float]):
         pulumi.set(self, "min_cleanable_dirty_ratio", value)
 
     @_builtins.property
     @pulumi.getter(name="minCompactionLagMs")
-    def min_compaction_lag_ms(self) -> _builtins.str:
+    def min_compaction_lag_ms(self) -> pulumi.Input[_builtins.str]:
         """
         The minimum time a message will remain uncompacted in the log. Only applicable for logs that are being compacted.
         """
         return pulumi.get(self, "min_compaction_lag_ms")
 
     @min_compaction_lag_ms.setter
-    def min_compaction_lag_ms(self, value: _builtins.str):
+    def min_compaction_lag_ms(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "min_compaction_lag_ms", value)
 
     @_builtins.property
     @pulumi.getter(name="minInsyncReplicas")
-    def min_insync_replicas(self) -> _builtins.str:
+    def min_insync_replicas(self) -> pulumi.Input[_builtins.str]:
         """
         When a producer sets acks to 'all' (or '-1'), this configuration specifies the minimum number of replicas that must acknowledge a write for the write to be considered successful. If this minimum cannot be met, then the producer will raise an exception (either NotEnoughReplicas or NotEnoughReplicasAfterAppend). When used together, min.insync.replicas and acks allow you to enforce greater durability guarantees. A typical scenario would be to create a topic with a replication factor of 3, set min.insync.replicas to 2, and produce with acks of 'all'. This will ensure that the producer raises an exception if a majority of replicas do not receive a write.
         """
         return pulumi.get(self, "min_insync_replicas")
 
     @min_insync_replicas.setter
-    def min_insync_replicas(self, value: _builtins.str):
+    def min_insync_replicas(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "min_insync_replicas", value)
 
     @_builtins.property
     @pulumi.getter
-    def preallocate(self) -> _builtins.bool:
+    def preallocate(self) -> pulumi.Input[_builtins.bool]:
         """
         True if we should preallocate the file on disk when creating a new log segment.
         """
         return pulumi.get(self, "preallocate")
 
     @preallocate.setter
-    def preallocate(self, value: _builtins.bool):
+    def preallocate(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "preallocate", value)
 
     @_builtins.property
     @pulumi.getter(name="remoteStorageEnable")
-    def remote_storage_enable(self) -> _builtins.bool:
+    def remote_storage_enable(self) -> pulumi.Input[_builtins.bool]:
         """
         Indicates whether tiered storage should be enabled. This is only available for services with Tiered Storage feature enabled.
         """
         return pulumi.get(self, "remote_storage_enable")
 
     @remote_storage_enable.setter
-    def remote_storage_enable(self, value: _builtins.bool):
+    def remote_storage_enable(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "remote_storage_enable", value)
 
     @_builtins.property
     @pulumi.getter(name="retentionBytes")
-    def retention_bytes(self) -> _builtins.str:
+    def retention_bytes(self) -> pulumi.Input[_builtins.str]:
         """
         This configuration controls the maximum size a partition (which consists of log segments) can grow to before we will discard old log segments to free up space if we are using the 'delete' retention policy. By default there is no size limit only a time limit. Since this limit is enforced at the partition level, multiply it by the number of partitions to compute the topic retention in bytes.
         """
         return pulumi.get(self, "retention_bytes")
 
     @retention_bytes.setter
-    def retention_bytes(self, value: _builtins.str):
+    def retention_bytes(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "retention_bytes", value)
 
     @_builtins.property
     @pulumi.getter(name="retentionMs")
-    def retention_ms(self) -> _builtins.str:
+    def retention_ms(self) -> pulumi.Input[_builtins.str]:
         """
         This configuration controls the maximum time we will retain a log before we will discard old log segments to free up space if we are using the 'delete' retention policy. This represents an SLA on how soon consumers must read their data. If set to -1, no time limit is applied.
         """
         return pulumi.get(self, "retention_ms")
 
     @retention_ms.setter
-    def retention_ms(self, value: _builtins.str):
+    def retention_ms(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "retention_ms", value)
 
     @_builtins.property
     @pulumi.getter(name="segmentBytes")
-    def segment_bytes(self) -> _builtins.str:
+    def segment_bytes(self) -> pulumi.Input[_builtins.str]:
         """
         This configuration controls the segment file size for the log. Retention and cleaning is always done a file at a time so a larger segment size means fewer files but less granular control over retention. Setting this to a very low value has consequences, and the Aiven management plane ignores values less than 10 megabytes.
         """
         return pulumi.get(self, "segment_bytes")
 
     @segment_bytes.setter
-    def segment_bytes(self, value: _builtins.str):
+    def segment_bytes(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "segment_bytes", value)
 
     @_builtins.property
     @pulumi.getter(name="segmentIndexBytes")
-    def segment_index_bytes(self) -> _builtins.str:
+    def segment_index_bytes(self) -> pulumi.Input[_builtins.str]:
         """
         This configuration controls the size of the index that maps offsets to file positions. We preallocate this index file and shrink it only after log rolls. You generally should not need to change this setting.
         """
         return pulumi.get(self, "segment_index_bytes")
 
     @segment_index_bytes.setter
-    def segment_index_bytes(self, value: _builtins.str):
+    def segment_index_bytes(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "segment_index_bytes", value)
 
     @_builtins.property
     @pulumi.getter(name="segmentJitterMs")
-    def segment_jitter_ms(self) -> _builtins.str:
+    def segment_jitter_ms(self) -> pulumi.Input[_builtins.str]:
         """
         The maximum random jitter subtracted from the scheduled segment roll time to avoid thundering herds of segment rolling.
         """
         return pulumi.get(self, "segment_jitter_ms")
 
     @segment_jitter_ms.setter
-    def segment_jitter_ms(self, value: _builtins.str):
+    def segment_jitter_ms(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "segment_jitter_ms", value)
 
     @_builtins.property
     @pulumi.getter(name="segmentMs")
-    def segment_ms(self) -> _builtins.str:
+    def segment_ms(self) -> pulumi.Input[_builtins.str]:
         """
         This configuration controls the period of time after which Kafka will force the log to roll even if the segment file isn't full to ensure that retention can delete or compact old data. Setting this to a very low value has consequences, and the Aiven management plane ignores values less than 10 seconds.
         """
         return pulumi.get(self, "segment_ms")
 
     @segment_ms.setter
-    def segment_ms(self, value: _builtins.str):
+    def segment_ms(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "segment_ms", value)
 
     @_builtins.property
     @pulumi.getter(name="uncleanLeaderElectionEnable")
-    def unclean_leader_election_enable(self) -> _builtins.bool:
+    def unclean_leader_election_enable(self) -> pulumi.Input[_builtins.bool]:
         """
         Indicates whether to enable replicas not in the ISR set to be elected as leader as a last resort, even though doing so may result in data loss.
         """
         return pulumi.get(self, "unclean_leader_election_enable")
 
     @unclean_leader_election_enable.setter
-    def unclean_leader_election_enable(self, value: _builtins.bool):
+    def unclean_leader_election_enable(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "unclean_leader_election_enable", value)
 
 
 class GetKafkaTopicListTimeoutsArgsDict(TypedDict):
-    read: NotRequired[_builtins.str]
+    read: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
     """
@@ -44174,76 +44174,76 @@ class GetKafkaTopicListTimeoutsArgsDict(TypedDict):
 @pulumi.input_type
 class GetKafkaTopicListTimeoutsArgs:
     def __init__(__self__, *,
-                 read: Optional[_builtins.str] = None):
+                 read: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param pulumi.Input[_builtins.str] read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         if read is not None:
             pulumi.set(__self__, "read", read)
 
     @_builtins.property
     @pulumi.getter
-    def read(self) -> Optional[_builtins.str]:
+    def read(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         return pulumi.get(self, "read")
 
     @read.setter
-    def read(self, value: Optional[_builtins.str]):
+    def read(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "read", value)
 
 
 class GetKafkaTopicListTopicArgsDict(TypedDict):
-    cleanup_policy: _builtins.str
+    cleanup_policy: pulumi.Input[_builtins.str]
     """
     The retention policy to use on old segments. Possible values include 'delete', 'compact', or a comma-separated list of them. The default policy ('delete') will discard old segments when their retention time or size limit has been reached. The 'compact' setting will enable log compaction on the topic.
     """
-    diskless_enable: _builtins.bool
+    diskless_enable: pulumi.Input[_builtins.bool]
     """
     Indicates whether diskless should be enabled. This is only available for BYOC services with Diskless feature enabled.
     """
-    min_insync_replicas: _builtins.int
+    min_insync_replicas: pulumi.Input[_builtins.int]
     """
     When a producer sets acks to 'all' (or '-1'), this configuration specifies the minimum number of replicas that must acknowledge a write for the write to be considered successful. If this minimum cannot be met, then the producer will raise an exception (either NotEnoughReplicas or NotEnoughReplicasAfterAppend). When used together, min.insync.replicas and acks allow you to enforce greater durability guarantees. A typical scenario would be to create a topic with a replication factor of 3, set min.insync.replicas to 2, and produce with acks of 'all'. This will ensure that the producer raises an exception if a majority of replicas do not receive a write.
     """
-    owner_user_group_id: _builtins.str
+    owner_user_group_id: pulumi.Input[_builtins.str]
     """
     The user group that owns this topic.
     """
-    partitions: _builtins.int
+    partitions: pulumi.Input[_builtins.int]
     """
     Number of partitions.
     """
-    remote_storage_enable: _builtins.bool
+    remote_storage_enable: pulumi.Input[_builtins.bool]
     """
     Indicates whether tiered storage should be enabled. This is only available for services with Tiered Storage feature enabled.
     """
-    replication: _builtins.int
+    replication: pulumi.Input[_builtins.int]
     """
     Number of replicas.
     """
-    retention_bytes: _builtins.int
+    retention_bytes: pulumi.Input[_builtins.int]
     """
     This configuration controls the maximum size a partition (which consists of log segments) can grow to before we will discard old log segments to free up space if we are using the 'delete' retention policy. By default there is no size limit only a time limit. Since this limit is enforced at the partition level, multiply it by the number of partitions to compute the topic retention in bytes.
     """
-    retention_hours: _builtins.int
+    retention_hours: pulumi.Input[_builtins.int]
     """
     Retention period (hours).
     """
-    state: _builtins.str
+    state: pulumi.Input[_builtins.str]
     """
     Topic state. The possible values are `ACTIVE`, `CONFIGURING` and `DELETING`.
     """
-    topic_description: _builtins.str
+    topic_description: pulumi.Input[_builtins.str]
     """
     Topic description.
     """
-    topic_name: _builtins.str
+    topic_name: pulumi.Input[_builtins.str]
     """
     Topic name.
     """
-    tags: NotRequired[Sequence['GetKafkaTopicListTopicTagArgsDict']]
+    tags: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetKafkaTopicListTopicTagArgsDict']]]]]
     """
     Topic tags.
     """
@@ -44251,33 +44251,33 @@ class GetKafkaTopicListTopicArgsDict(TypedDict):
 @pulumi.input_type
 class GetKafkaTopicListTopicArgs:
     def __init__(__self__, *,
-                 cleanup_policy: _builtins.str,
-                 diskless_enable: _builtins.bool,
-                 min_insync_replicas: _builtins.int,
-                 owner_user_group_id: _builtins.str,
-                 partitions: _builtins.int,
-                 remote_storage_enable: _builtins.bool,
-                 replication: _builtins.int,
-                 retention_bytes: _builtins.int,
-                 retention_hours: _builtins.int,
-                 state: _builtins.str,
-                 topic_description: _builtins.str,
-                 topic_name: _builtins.str,
-                 tags: Optional[Sequence['GetKafkaTopicListTopicTagArgs']] = None):
+                 cleanup_policy: pulumi.Input[_builtins.str],
+                 diskless_enable: pulumi.Input[_builtins.bool],
+                 min_insync_replicas: pulumi.Input[_builtins.int],
+                 owner_user_group_id: pulumi.Input[_builtins.str],
+                 partitions: pulumi.Input[_builtins.int],
+                 remote_storage_enable: pulumi.Input[_builtins.bool],
+                 replication: pulumi.Input[_builtins.int],
+                 retention_bytes: pulumi.Input[_builtins.int],
+                 retention_hours: pulumi.Input[_builtins.int],
+                 state: pulumi.Input[_builtins.str],
+                 topic_description: pulumi.Input[_builtins.str],
+                 topic_name: pulumi.Input[_builtins.str],
+                 tags: pulumi.Input[Optional[Sequence[pulumi.Input['GetKafkaTopicListTopicTagArgs']]]] = None):
         """
-        :param _builtins.str cleanup_policy: The retention policy to use on old segments. Possible values include 'delete', 'compact', or a comma-separated list of them. The default policy ('delete') will discard old segments when their retention time or size limit has been reached. The 'compact' setting will enable log compaction on the topic.
-        :param _builtins.bool diskless_enable: Indicates whether diskless should be enabled. This is only available for BYOC services with Diskless feature enabled.
-        :param _builtins.int min_insync_replicas: When a producer sets acks to 'all' (or '-1'), this configuration specifies the minimum number of replicas that must acknowledge a write for the write to be considered successful. If this minimum cannot be met, then the producer will raise an exception (either NotEnoughReplicas or NotEnoughReplicasAfterAppend). When used together, min.insync.replicas and acks allow you to enforce greater durability guarantees. A typical scenario would be to create a topic with a replication factor of 3, set min.insync.replicas to 2, and produce with acks of 'all'. This will ensure that the producer raises an exception if a majority of replicas do not receive a write.
-        :param _builtins.str owner_user_group_id: The user group that owns this topic.
-        :param _builtins.int partitions: Number of partitions.
-        :param _builtins.bool remote_storage_enable: Indicates whether tiered storage should be enabled. This is only available for services with Tiered Storage feature enabled.
-        :param _builtins.int replication: Number of replicas.
-        :param _builtins.int retention_bytes: This configuration controls the maximum size a partition (which consists of log segments) can grow to before we will discard old log segments to free up space if we are using the 'delete' retention policy. By default there is no size limit only a time limit. Since this limit is enforced at the partition level, multiply it by the number of partitions to compute the topic retention in bytes.
-        :param _builtins.int retention_hours: Retention period (hours).
-        :param _builtins.str state: Topic state. The possible values are `ACTIVE`, `CONFIGURING` and `DELETING`.
-        :param _builtins.str topic_description: Topic description.
-        :param _builtins.str topic_name: Topic name.
-        :param Sequence['GetKafkaTopicListTopicTagArgs'] tags: Topic tags.
+        :param pulumi.Input[_builtins.str] cleanup_policy: The retention policy to use on old segments. Possible values include 'delete', 'compact', or a comma-separated list of them. The default policy ('delete') will discard old segments when their retention time or size limit has been reached. The 'compact' setting will enable log compaction on the topic.
+        :param pulumi.Input[_builtins.bool] diskless_enable: Indicates whether diskless should be enabled. This is only available for BYOC services with Diskless feature enabled.
+        :param pulumi.Input[_builtins.int] min_insync_replicas: When a producer sets acks to 'all' (or '-1'), this configuration specifies the minimum number of replicas that must acknowledge a write for the write to be considered successful. If this minimum cannot be met, then the producer will raise an exception (either NotEnoughReplicas or NotEnoughReplicasAfterAppend). When used together, min.insync.replicas and acks allow you to enforce greater durability guarantees. A typical scenario would be to create a topic with a replication factor of 3, set min.insync.replicas to 2, and produce with acks of 'all'. This will ensure that the producer raises an exception if a majority of replicas do not receive a write.
+        :param pulumi.Input[_builtins.str] owner_user_group_id: The user group that owns this topic.
+        :param pulumi.Input[_builtins.int] partitions: Number of partitions.
+        :param pulumi.Input[_builtins.bool] remote_storage_enable: Indicates whether tiered storage should be enabled. This is only available for services with Tiered Storage feature enabled.
+        :param pulumi.Input[_builtins.int] replication: Number of replicas.
+        :param pulumi.Input[_builtins.int] retention_bytes: This configuration controls the maximum size a partition (which consists of log segments) can grow to before we will discard old log segments to free up space if we are using the 'delete' retention policy. By default there is no size limit only a time limit. Since this limit is enforced at the partition level, multiply it by the number of partitions to compute the topic retention in bytes.
+        :param pulumi.Input[_builtins.int] retention_hours: Retention period (hours).
+        :param pulumi.Input[_builtins.str] state: Topic state. The possible values are `ACTIVE`, `CONFIGURING` and `DELETING`.
+        :param pulumi.Input[_builtins.str] topic_description: Topic description.
+        :param pulumi.Input[_builtins.str] topic_name: Topic name.
+        :param pulumi.Input[Sequence[pulumi.Input['GetKafkaTopicListTopicTagArgs']]] tags: Topic tags.
         """
         pulumi.set(__self__, "cleanup_policy", cleanup_policy)
         pulumi.set(__self__, "diskless_enable", diskless_enable)
@@ -44296,167 +44296,167 @@ class GetKafkaTopicListTopicArgs:
 
     @_builtins.property
     @pulumi.getter(name="cleanupPolicy")
-    def cleanup_policy(self) -> _builtins.str:
+    def cleanup_policy(self) -> pulumi.Input[_builtins.str]:
         """
         The retention policy to use on old segments. Possible values include 'delete', 'compact', or a comma-separated list of them. The default policy ('delete') will discard old segments when their retention time or size limit has been reached. The 'compact' setting will enable log compaction on the topic.
         """
         return pulumi.get(self, "cleanup_policy")
 
     @cleanup_policy.setter
-    def cleanup_policy(self, value: _builtins.str):
+    def cleanup_policy(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "cleanup_policy", value)
 
     @_builtins.property
     @pulumi.getter(name="disklessEnable")
-    def diskless_enable(self) -> _builtins.bool:
+    def diskless_enable(self) -> pulumi.Input[_builtins.bool]:
         """
         Indicates whether diskless should be enabled. This is only available for BYOC services with Diskless feature enabled.
         """
         return pulumi.get(self, "diskless_enable")
 
     @diskless_enable.setter
-    def diskless_enable(self, value: _builtins.bool):
+    def diskless_enable(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "diskless_enable", value)
 
     @_builtins.property
     @pulumi.getter(name="minInsyncReplicas")
-    def min_insync_replicas(self) -> _builtins.int:
+    def min_insync_replicas(self) -> pulumi.Input[_builtins.int]:
         """
         When a producer sets acks to 'all' (or '-1'), this configuration specifies the minimum number of replicas that must acknowledge a write for the write to be considered successful. If this minimum cannot be met, then the producer will raise an exception (either NotEnoughReplicas or NotEnoughReplicasAfterAppend). When used together, min.insync.replicas and acks allow you to enforce greater durability guarantees. A typical scenario would be to create a topic with a replication factor of 3, set min.insync.replicas to 2, and produce with acks of 'all'. This will ensure that the producer raises an exception if a majority of replicas do not receive a write.
         """
         return pulumi.get(self, "min_insync_replicas")
 
     @min_insync_replicas.setter
-    def min_insync_replicas(self, value: _builtins.int):
+    def min_insync_replicas(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "min_insync_replicas", value)
 
     @_builtins.property
     @pulumi.getter(name="ownerUserGroupId")
-    def owner_user_group_id(self) -> _builtins.str:
+    def owner_user_group_id(self) -> pulumi.Input[_builtins.str]:
         """
         The user group that owns this topic.
         """
         return pulumi.get(self, "owner_user_group_id")
 
     @owner_user_group_id.setter
-    def owner_user_group_id(self, value: _builtins.str):
+    def owner_user_group_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "owner_user_group_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def partitions(self) -> _builtins.int:
+    def partitions(self) -> pulumi.Input[_builtins.int]:
         """
         Number of partitions.
         """
         return pulumi.get(self, "partitions")
 
     @partitions.setter
-    def partitions(self, value: _builtins.int):
+    def partitions(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "partitions", value)
 
     @_builtins.property
     @pulumi.getter(name="remoteStorageEnable")
-    def remote_storage_enable(self) -> _builtins.bool:
+    def remote_storage_enable(self) -> pulumi.Input[_builtins.bool]:
         """
         Indicates whether tiered storage should be enabled. This is only available for services with Tiered Storage feature enabled.
         """
         return pulumi.get(self, "remote_storage_enable")
 
     @remote_storage_enable.setter
-    def remote_storage_enable(self, value: _builtins.bool):
+    def remote_storage_enable(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "remote_storage_enable", value)
 
     @_builtins.property
     @pulumi.getter
-    def replication(self) -> _builtins.int:
+    def replication(self) -> pulumi.Input[_builtins.int]:
         """
         Number of replicas.
         """
         return pulumi.get(self, "replication")
 
     @replication.setter
-    def replication(self, value: _builtins.int):
+    def replication(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "replication", value)
 
     @_builtins.property
     @pulumi.getter(name="retentionBytes")
-    def retention_bytes(self) -> _builtins.int:
+    def retention_bytes(self) -> pulumi.Input[_builtins.int]:
         """
         This configuration controls the maximum size a partition (which consists of log segments) can grow to before we will discard old log segments to free up space if we are using the 'delete' retention policy. By default there is no size limit only a time limit. Since this limit is enforced at the partition level, multiply it by the number of partitions to compute the topic retention in bytes.
         """
         return pulumi.get(self, "retention_bytes")
 
     @retention_bytes.setter
-    def retention_bytes(self, value: _builtins.int):
+    def retention_bytes(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "retention_bytes", value)
 
     @_builtins.property
     @pulumi.getter(name="retentionHours")
-    def retention_hours(self) -> _builtins.int:
+    def retention_hours(self) -> pulumi.Input[_builtins.int]:
         """
         Retention period (hours).
         """
         return pulumi.get(self, "retention_hours")
 
     @retention_hours.setter
-    def retention_hours(self, value: _builtins.int):
+    def retention_hours(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "retention_hours", value)
 
     @_builtins.property
     @pulumi.getter
-    def state(self) -> _builtins.str:
+    def state(self) -> pulumi.Input[_builtins.str]:
         """
         Topic state. The possible values are `ACTIVE`, `CONFIGURING` and `DELETING`.
         """
         return pulumi.get(self, "state")
 
     @state.setter
-    def state(self, value: _builtins.str):
+    def state(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "state", value)
 
     @_builtins.property
     @pulumi.getter(name="topicDescription")
-    def topic_description(self) -> _builtins.str:
+    def topic_description(self) -> pulumi.Input[_builtins.str]:
         """
         Topic description.
         """
         return pulumi.get(self, "topic_description")
 
     @topic_description.setter
-    def topic_description(self, value: _builtins.str):
+    def topic_description(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "topic_description", value)
 
     @_builtins.property
     @pulumi.getter(name="topicName")
-    def topic_name(self) -> _builtins.str:
+    def topic_name(self) -> pulumi.Input[_builtins.str]:
         """
         Topic name.
         """
         return pulumi.get(self, "topic_name")
 
     @topic_name.setter
-    def topic_name(self, value: _builtins.str):
+    def topic_name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "topic_name", value)
 
     @_builtins.property
     @pulumi.getter
-    def tags(self) -> Optional[Sequence['GetKafkaTopicListTopicTagArgs']]:
+    def tags(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetKafkaTopicListTopicTagArgs']]]]:
         """
         Topic tags.
         """
         return pulumi.get(self, "tags")
 
     @tags.setter
-    def tags(self, value: Optional[Sequence['GetKafkaTopicListTopicTagArgs']]):
+    def tags(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetKafkaTopicListTopicTagArgs']]]]):
         pulumi.set(self, "tags", value)
 
 
 class GetKafkaTopicListTopicTagArgsDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     Tag key.
     """
-    value: _builtins.str
+    value: pulumi.Input[_builtins.str]
     """
     Tag value.
     """
@@ -44464,46 +44464,46 @@ class GetKafkaTopicListTopicTagArgsDict(TypedDict):
 @pulumi.input_type
 class GetKafkaTopicListTopicTagArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 value: _builtins.str):
+                 key: pulumi.Input[_builtins.str],
+                 value: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str key: Tag key.
-        :param _builtins.str value: Tag value.
+        :param pulumi.Input[_builtins.str] key: Tag key.
+        :param pulumi.Input[_builtins.str] value: Tag value.
         """
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "value", value)
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         Tag key.
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def value(self) -> _builtins.str:
+    def value(self) -> pulumi.Input[_builtins.str]:
         """
         Tag value.
         """
         return pulumi.get(self, "value")
 
     @value.setter
-    def value(self, value: _builtins.str):
+    def value(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "value", value)
 
 
 class GetKafkaTopicTagArgsDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     Tag key.
     """
-    value: _builtins.str
+    value: pulumi.Input[_builtins.str]
     """
     Tag value.
     """
@@ -44511,42 +44511,42 @@ class GetKafkaTopicTagArgsDict(TypedDict):
 @pulumi.input_type
 class GetKafkaTopicTagArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 value: _builtins.str):
+                 key: pulumi.Input[_builtins.str],
+                 value: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str key: Tag key.
-        :param _builtins.str value: Tag value.
+        :param pulumi.Input[_builtins.str] key: Tag key.
+        :param pulumi.Input[_builtins.str] value: Tag value.
         """
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "value", value)
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         Tag key.
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def value(self) -> _builtins.str:
+    def value(self) -> pulumi.Input[_builtins.str]:
         """
         Tag value.
         """
         return pulumi.get(self, "value")
 
     @value.setter
-    def value(self, value: _builtins.str):
+    def value(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "value", value)
 
 
 class GetKafkaTopicTimeoutsArgsDict(TypedDict):
-    read: NotRequired[_builtins.str]
+    read: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
     """
@@ -44554,28 +44554,28 @@ class GetKafkaTopicTimeoutsArgsDict(TypedDict):
 @pulumi.input_type
 class GetKafkaTopicTimeoutsArgs:
     def __init__(__self__, *,
-                 read: Optional[_builtins.str] = None):
+                 read: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param pulumi.Input[_builtins.str] read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         if read is not None:
             pulumi.set(__self__, "read", read)
 
     @_builtins.property
     @pulumi.getter
-    def read(self) -> Optional[_builtins.str]:
+    def read(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         return pulumi.get(self, "read")
 
     @read.setter
-    def read(self, value: Optional[_builtins.str]):
+    def read(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "read", value)
 
 
 class GetKafkaUserTimeoutsArgsDict(TypedDict):
-    read: NotRequired[_builtins.str]
+    read: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
     """
@@ -44583,28 +44583,28 @@ class GetKafkaUserTimeoutsArgsDict(TypedDict):
 @pulumi.input_type
 class GetKafkaUserTimeoutsArgs:
     def __init__(__self__, *,
-                 read: Optional[_builtins.str] = None):
+                 read: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param pulumi.Input[_builtins.str] read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         if read is not None:
             pulumi.set(__self__, "read", read)
 
     @_builtins.property
     @pulumi.getter
-    def read(self) -> Optional[_builtins.str]:
+    def read(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         return pulumi.get(self, "read")
 
     @read.setter
-    def read(self, value: Optional[_builtins.str]):
+    def read(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "read", value)
 
 
 class GetMirrorMakerReplicationFlowTimeoutsArgsDict(TypedDict):
-    read: NotRequired[_builtins.str]
+    read: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
     """
@@ -44612,28 +44612,28 @@ class GetMirrorMakerReplicationFlowTimeoutsArgsDict(TypedDict):
 @pulumi.input_type
 class GetMirrorMakerReplicationFlowTimeoutsArgs:
     def __init__(__self__, *,
-                 read: Optional[_builtins.str] = None):
+                 read: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param pulumi.Input[_builtins.str] read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         if read is not None:
             pulumi.set(__self__, "read", read)
 
     @_builtins.property
     @pulumi.getter
-    def read(self) -> Optional[_builtins.str]:
+    def read(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         return pulumi.get(self, "read")
 
     @read.setter
-    def read(self, value: Optional[_builtins.str]):
+    def read(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "read", value)
 
 
 class GetMysqlDatabaseTimeoutsArgsDict(TypedDict):
-    read: NotRequired[_builtins.str]
+    read: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
     """
@@ -44641,28 +44641,28 @@ class GetMysqlDatabaseTimeoutsArgsDict(TypedDict):
 @pulumi.input_type
 class GetMysqlDatabaseTimeoutsArgs:
     def __init__(__self__, *,
-                 read: Optional[_builtins.str] = None):
+                 read: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param pulumi.Input[_builtins.str] read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         if read is not None:
             pulumi.set(__self__, "read", read)
 
     @_builtins.property
     @pulumi.getter
-    def read(self) -> Optional[_builtins.str]:
+    def read(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         return pulumi.get(self, "read")
 
     @read.setter
-    def read(self, value: Optional[_builtins.str]):
+    def read(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "read", value)
 
 
 class GetMysqlUserTimeoutsArgsDict(TypedDict):
-    read: NotRequired[_builtins.str]
+    read: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
     """
@@ -44670,28 +44670,28 @@ class GetMysqlUserTimeoutsArgsDict(TypedDict):
 @pulumi.input_type
 class GetMysqlUserTimeoutsArgs:
     def __init__(__self__, *,
-                 read: Optional[_builtins.str] = None):
+                 read: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param pulumi.Input[_builtins.str] read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         if read is not None:
             pulumi.set(__self__, "read", read)
 
     @_builtins.property
     @pulumi.getter
-    def read(self) -> Optional[_builtins.str]:
+    def read(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         return pulumi.get(self, "read")
 
     @read.setter
-    def read(self, value: Optional[_builtins.str]):
+    def read(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "read", value)
 
 
 class GetOpensearchSecurityPluginConfigTimeoutsArgsDict(TypedDict):
-    read: NotRequired[_builtins.str]
+    read: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
     """
@@ -44699,28 +44699,28 @@ class GetOpensearchSecurityPluginConfigTimeoutsArgsDict(TypedDict):
 @pulumi.input_type
 class GetOpensearchSecurityPluginConfigTimeoutsArgs:
     def __init__(__self__, *,
-                 read: Optional[_builtins.str] = None):
+                 read: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param pulumi.Input[_builtins.str] read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         if read is not None:
             pulumi.set(__self__, "read", read)
 
     @_builtins.property
     @pulumi.getter
-    def read(self) -> Optional[_builtins.str]:
+    def read(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         return pulumi.get(self, "read")
 
     @read.setter
-    def read(self, value: Optional[_builtins.str]):
+    def read(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "read", value)
 
 
 class GetOpensearchUserTimeoutsArgsDict(TypedDict):
-    read: NotRequired[_builtins.str]
+    read: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
     """
@@ -44728,28 +44728,28 @@ class GetOpensearchUserTimeoutsArgsDict(TypedDict):
 @pulumi.input_type
 class GetOpensearchUserTimeoutsArgs:
     def __init__(__self__, *,
-                 read: Optional[_builtins.str] = None):
+                 read: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param pulumi.Input[_builtins.str] read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         if read is not None:
             pulumi.set(__self__, "read", read)
 
     @_builtins.property
     @pulumi.getter
-    def read(self) -> Optional[_builtins.str]:
+    def read(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         return pulumi.get(self, "read")
 
     @read.setter
-    def read(self, value: Optional[_builtins.str]):
+    def read(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "read", value)
 
 
 class GetOrganizationAddressTimeoutsArgsDict(TypedDict):
-    read: NotRequired[_builtins.str]
+    read: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
     """
@@ -44757,28 +44757,28 @@ class GetOrganizationAddressTimeoutsArgsDict(TypedDict):
 @pulumi.input_type
 class GetOrganizationAddressTimeoutsArgs:
     def __init__(__self__, *,
-                 read: Optional[_builtins.str] = None):
+                 read: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param pulumi.Input[_builtins.str] read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         if read is not None:
             pulumi.set(__self__, "read", read)
 
     @_builtins.property
     @pulumi.getter
-    def read(self) -> Optional[_builtins.str]:
+    def read(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         return pulumi.get(self, "read")
 
     @read.setter
-    def read(self, value: Optional[_builtins.str]):
+    def read(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "read", value)
 
 
 class GetOrganizationApplicationUserTimeoutsArgsDict(TypedDict):
-    read: NotRequired[_builtins.str]
+    read: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
     """
@@ -44786,28 +44786,28 @@ class GetOrganizationApplicationUserTimeoutsArgsDict(TypedDict):
 @pulumi.input_type
 class GetOrganizationApplicationUserTimeoutsArgs:
     def __init__(__self__, *,
-                 read: Optional[_builtins.str] = None):
+                 read: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param pulumi.Input[_builtins.str] read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         if read is not None:
             pulumi.set(__self__, "read", read)
 
     @_builtins.property
     @pulumi.getter
-    def read(self) -> Optional[_builtins.str]:
+    def read(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         return pulumi.get(self, "read")
 
     @read.setter
-    def read(self, value: Optional[_builtins.str]):
+    def read(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "read", value)
 
 
 class GetOrganizationBillingGroupBillingContactEmailArgsDict(TypedDict):
-    email: _builtins.str
+    email: pulumi.Input[_builtins.str]
     """
     Email.
     """
@@ -44815,27 +44815,27 @@ class GetOrganizationBillingGroupBillingContactEmailArgsDict(TypedDict):
 @pulumi.input_type
 class GetOrganizationBillingGroupBillingContactEmailArgs:
     def __init__(__self__, *,
-                 email: _builtins.str):
+                 email: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str email: Email.
+        :param pulumi.Input[_builtins.str] email: Email.
         """
         pulumi.set(__self__, "email", email)
 
     @_builtins.property
     @pulumi.getter
-    def email(self) -> _builtins.str:
+    def email(self) -> pulumi.Input[_builtins.str]:
         """
         Email.
         """
         return pulumi.get(self, "email")
 
     @email.setter
-    def email(self, value: _builtins.str):
+    def email(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "email", value)
 
 
 class GetOrganizationBillingGroupBillingEmailArgsDict(TypedDict):
-    email: _builtins.str
+    email: pulumi.Input[_builtins.str]
     """
     Email.
     """
@@ -44843,67 +44843,67 @@ class GetOrganizationBillingGroupBillingEmailArgsDict(TypedDict):
 @pulumi.input_type
 class GetOrganizationBillingGroupBillingEmailArgs:
     def __init__(__self__, *,
-                 email: _builtins.str):
+                 email: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str email: Email.
+        :param pulumi.Input[_builtins.str] email: Email.
         """
         pulumi.set(__self__, "email", email)
 
     @_builtins.property
     @pulumi.getter
-    def email(self) -> _builtins.str:
+    def email(self) -> pulumi.Input[_builtins.str]:
         """
         Email.
         """
         return pulumi.get(self, "email")
 
     @email.setter
-    def email(self, value: _builtins.str):
+    def email(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "email", value)
 
 
 class GetOrganizationBillingGroupListBillingGroupArgsDict(TypedDict):
-    billing_address_id: _builtins.str
+    billing_address_id: pulumi.Input[_builtins.str]
     """
     Billing address ID.
     """
-    billing_group_id: _builtins.str
+    billing_group_id: pulumi.Input[_builtins.str]
     """
     Billing group ID.
     """
-    billing_group_name: _builtins.str
+    billing_group_name: pulumi.Input[_builtins.str]
     """
     Billing Group Name.
     """
-    create_time: _builtins.str
+    create_time: pulumi.Input[_builtins.str]
     """
     The date when this billing group was created.
     """
-    custom_invoice_text: _builtins.str
+    custom_invoice_text: pulumi.Input[_builtins.str]
     """
     Extra billing text.
     """
-    organization_id: _builtins.str
+    organization_id: pulumi.Input[_builtins.str]
     """
     Organization ID.
     """
-    shipping_address_id: _builtins.str
+    shipping_address_id: pulumi.Input[_builtins.str]
     """
     Shipping address ID.
     """
-    vat_id: _builtins.str
+    vat_id: pulumi.Input[_builtins.str]
     """
     VAT ID.
     """
-    billing_contact_emails: NotRequired[Sequence['GetOrganizationBillingGroupListBillingGroupBillingContactEmailArgsDict']]
+    billing_contact_emails: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetOrganizationBillingGroupListBillingGroupBillingContactEmailArgsDict']]]]]
     """
     List of billing contact emails.
     """
-    billing_emails: NotRequired[Sequence['GetOrganizationBillingGroupListBillingGroupBillingEmailArgsDict']]
+    billing_emails: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetOrganizationBillingGroupListBillingGroupBillingEmailArgsDict']]]]]
     """
     List of billing contact emails.
     """
-    payment_methods: NotRequired[Sequence['GetOrganizationBillingGroupListBillingGroupPaymentMethodArgsDict']]
+    payment_methods: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetOrganizationBillingGroupListBillingGroupPaymentMethodArgsDict']]]]]
     """
     Payment method.
     """
@@ -44911,29 +44911,29 @@ class GetOrganizationBillingGroupListBillingGroupArgsDict(TypedDict):
 @pulumi.input_type
 class GetOrganizationBillingGroupListBillingGroupArgs:
     def __init__(__self__, *,
-                 billing_address_id: _builtins.str,
-                 billing_group_id: _builtins.str,
-                 billing_group_name: _builtins.str,
-                 create_time: _builtins.str,
-                 custom_invoice_text: _builtins.str,
-                 organization_id: _builtins.str,
-                 shipping_address_id: _builtins.str,
-                 vat_id: _builtins.str,
-                 billing_contact_emails: Optional[Sequence['GetOrganizationBillingGroupListBillingGroupBillingContactEmailArgs']] = None,
-                 billing_emails: Optional[Sequence['GetOrganizationBillingGroupListBillingGroupBillingEmailArgs']] = None,
-                 payment_methods: Optional[Sequence['GetOrganizationBillingGroupListBillingGroupPaymentMethodArgs']] = None):
+                 billing_address_id: pulumi.Input[_builtins.str],
+                 billing_group_id: pulumi.Input[_builtins.str],
+                 billing_group_name: pulumi.Input[_builtins.str],
+                 create_time: pulumi.Input[_builtins.str],
+                 custom_invoice_text: pulumi.Input[_builtins.str],
+                 organization_id: pulumi.Input[_builtins.str],
+                 shipping_address_id: pulumi.Input[_builtins.str],
+                 vat_id: pulumi.Input[_builtins.str],
+                 billing_contact_emails: pulumi.Input[Optional[Sequence[pulumi.Input['GetOrganizationBillingGroupListBillingGroupBillingContactEmailArgs']]]] = None,
+                 billing_emails: pulumi.Input[Optional[Sequence[pulumi.Input['GetOrganizationBillingGroupListBillingGroupBillingEmailArgs']]]] = None,
+                 payment_methods: pulumi.Input[Optional[Sequence[pulumi.Input['GetOrganizationBillingGroupListBillingGroupPaymentMethodArgs']]]] = None):
         """
-        :param _builtins.str billing_address_id: Billing address ID.
-        :param _builtins.str billing_group_id: Billing group ID.
-        :param _builtins.str billing_group_name: Billing Group Name.
-        :param _builtins.str create_time: The date when this billing group was created.
-        :param _builtins.str custom_invoice_text: Extra billing text.
-        :param _builtins.str organization_id: Organization ID.
-        :param _builtins.str shipping_address_id: Shipping address ID.
-        :param _builtins.str vat_id: VAT ID.
-        :param Sequence['GetOrganizationBillingGroupListBillingGroupBillingContactEmailArgs'] billing_contact_emails: List of billing contact emails.
-        :param Sequence['GetOrganizationBillingGroupListBillingGroupBillingEmailArgs'] billing_emails: List of billing contact emails.
-        :param Sequence['GetOrganizationBillingGroupListBillingGroupPaymentMethodArgs'] payment_methods: Payment method.
+        :param pulumi.Input[_builtins.str] billing_address_id: Billing address ID.
+        :param pulumi.Input[_builtins.str] billing_group_id: Billing group ID.
+        :param pulumi.Input[_builtins.str] billing_group_name: Billing Group Name.
+        :param pulumi.Input[_builtins.str] create_time: The date when this billing group was created.
+        :param pulumi.Input[_builtins.str] custom_invoice_text: Extra billing text.
+        :param pulumi.Input[_builtins.str] organization_id: Organization ID.
+        :param pulumi.Input[_builtins.str] shipping_address_id: Shipping address ID.
+        :param pulumi.Input[_builtins.str] vat_id: VAT ID.
+        :param pulumi.Input[Sequence[pulumi.Input['GetOrganizationBillingGroupListBillingGroupBillingContactEmailArgs']]] billing_contact_emails: List of billing contact emails.
+        :param pulumi.Input[Sequence[pulumi.Input['GetOrganizationBillingGroupListBillingGroupBillingEmailArgs']]] billing_emails: List of billing contact emails.
+        :param pulumi.Input[Sequence[pulumi.Input['GetOrganizationBillingGroupListBillingGroupPaymentMethodArgs']]] payment_methods: Payment method.
         """
         pulumi.set(__self__, "billing_address_id", billing_address_id)
         pulumi.set(__self__, "billing_group_id", billing_group_id)
@@ -44952,139 +44952,139 @@ class GetOrganizationBillingGroupListBillingGroupArgs:
 
     @_builtins.property
     @pulumi.getter(name="billingAddressId")
-    def billing_address_id(self) -> _builtins.str:
+    def billing_address_id(self) -> pulumi.Input[_builtins.str]:
         """
         Billing address ID.
         """
         return pulumi.get(self, "billing_address_id")
 
     @billing_address_id.setter
-    def billing_address_id(self, value: _builtins.str):
+    def billing_address_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "billing_address_id", value)
 
     @_builtins.property
     @pulumi.getter(name="billingGroupId")
-    def billing_group_id(self) -> _builtins.str:
+    def billing_group_id(self) -> pulumi.Input[_builtins.str]:
         """
         Billing group ID.
         """
         return pulumi.get(self, "billing_group_id")
 
     @billing_group_id.setter
-    def billing_group_id(self, value: _builtins.str):
+    def billing_group_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "billing_group_id", value)
 
     @_builtins.property
     @pulumi.getter(name="billingGroupName")
-    def billing_group_name(self) -> _builtins.str:
+    def billing_group_name(self) -> pulumi.Input[_builtins.str]:
         """
         Billing Group Name.
         """
         return pulumi.get(self, "billing_group_name")
 
     @billing_group_name.setter
-    def billing_group_name(self, value: _builtins.str):
+    def billing_group_name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "billing_group_name", value)
 
     @_builtins.property
     @pulumi.getter(name="createTime")
-    def create_time(self) -> _builtins.str:
+    def create_time(self) -> pulumi.Input[_builtins.str]:
         """
         The date when this billing group was created.
         """
         return pulumi.get(self, "create_time")
 
     @create_time.setter
-    def create_time(self, value: _builtins.str):
+    def create_time(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "create_time", value)
 
     @_builtins.property
     @pulumi.getter(name="customInvoiceText")
-    def custom_invoice_text(self) -> _builtins.str:
+    def custom_invoice_text(self) -> pulumi.Input[_builtins.str]:
         """
         Extra billing text.
         """
         return pulumi.get(self, "custom_invoice_text")
 
     @custom_invoice_text.setter
-    def custom_invoice_text(self, value: _builtins.str):
+    def custom_invoice_text(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "custom_invoice_text", value)
 
     @_builtins.property
     @pulumi.getter(name="organizationId")
-    def organization_id(self) -> _builtins.str:
+    def organization_id(self) -> pulumi.Input[_builtins.str]:
         """
         Organization ID.
         """
         return pulumi.get(self, "organization_id")
 
     @organization_id.setter
-    def organization_id(self, value: _builtins.str):
+    def organization_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "organization_id", value)
 
     @_builtins.property
     @pulumi.getter(name="shippingAddressId")
-    def shipping_address_id(self) -> _builtins.str:
+    def shipping_address_id(self) -> pulumi.Input[_builtins.str]:
         """
         Shipping address ID.
         """
         return pulumi.get(self, "shipping_address_id")
 
     @shipping_address_id.setter
-    def shipping_address_id(self, value: _builtins.str):
+    def shipping_address_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "shipping_address_id", value)
 
     @_builtins.property
     @pulumi.getter(name="vatId")
-    def vat_id(self) -> _builtins.str:
+    def vat_id(self) -> pulumi.Input[_builtins.str]:
         """
         VAT ID.
         """
         return pulumi.get(self, "vat_id")
 
     @vat_id.setter
-    def vat_id(self, value: _builtins.str):
+    def vat_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "vat_id", value)
 
     @_builtins.property
     @pulumi.getter(name="billingContactEmails")
-    def billing_contact_emails(self) -> Optional[Sequence['GetOrganizationBillingGroupListBillingGroupBillingContactEmailArgs']]:
+    def billing_contact_emails(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetOrganizationBillingGroupListBillingGroupBillingContactEmailArgs']]]]:
         """
         List of billing contact emails.
         """
         return pulumi.get(self, "billing_contact_emails")
 
     @billing_contact_emails.setter
-    def billing_contact_emails(self, value: Optional[Sequence['GetOrganizationBillingGroupListBillingGroupBillingContactEmailArgs']]):
+    def billing_contact_emails(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetOrganizationBillingGroupListBillingGroupBillingContactEmailArgs']]]]):
         pulumi.set(self, "billing_contact_emails", value)
 
     @_builtins.property
     @pulumi.getter(name="billingEmails")
-    def billing_emails(self) -> Optional[Sequence['GetOrganizationBillingGroupListBillingGroupBillingEmailArgs']]:
+    def billing_emails(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetOrganizationBillingGroupListBillingGroupBillingEmailArgs']]]]:
         """
         List of billing contact emails.
         """
         return pulumi.get(self, "billing_emails")
 
     @billing_emails.setter
-    def billing_emails(self, value: Optional[Sequence['GetOrganizationBillingGroupListBillingGroupBillingEmailArgs']]):
+    def billing_emails(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetOrganizationBillingGroupListBillingGroupBillingEmailArgs']]]]):
         pulumi.set(self, "billing_emails", value)
 
     @_builtins.property
     @pulumi.getter(name="paymentMethods")
-    def payment_methods(self) -> Optional[Sequence['GetOrganizationBillingGroupListBillingGroupPaymentMethodArgs']]:
+    def payment_methods(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetOrganizationBillingGroupListBillingGroupPaymentMethodArgs']]]]:
         """
         Payment method.
         """
         return pulumi.get(self, "payment_methods")
 
     @payment_methods.setter
-    def payment_methods(self, value: Optional[Sequence['GetOrganizationBillingGroupListBillingGroupPaymentMethodArgs']]):
+    def payment_methods(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetOrganizationBillingGroupListBillingGroupPaymentMethodArgs']]]]):
         pulumi.set(self, "payment_methods", value)
 
 
 class GetOrganizationBillingGroupListBillingGroupBillingContactEmailArgsDict(TypedDict):
-    email: _builtins.str
+    email: pulumi.Input[_builtins.str]
     """
     Email.
     """
@@ -45092,27 +45092,27 @@ class GetOrganizationBillingGroupListBillingGroupBillingContactEmailArgsDict(Typ
 @pulumi.input_type
 class GetOrganizationBillingGroupListBillingGroupBillingContactEmailArgs:
     def __init__(__self__, *,
-                 email: _builtins.str):
+                 email: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str email: Email.
+        :param pulumi.Input[_builtins.str] email: Email.
         """
         pulumi.set(__self__, "email", email)
 
     @_builtins.property
     @pulumi.getter
-    def email(self) -> _builtins.str:
+    def email(self) -> pulumi.Input[_builtins.str]:
         """
         Email.
         """
         return pulumi.get(self, "email")
 
     @email.setter
-    def email(self, value: _builtins.str):
+    def email(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "email", value)
 
 
 class GetOrganizationBillingGroupListBillingGroupBillingEmailArgsDict(TypedDict):
-    email: _builtins.str
+    email: pulumi.Input[_builtins.str]
     """
     Email.
     """
@@ -45120,31 +45120,31 @@ class GetOrganizationBillingGroupListBillingGroupBillingEmailArgsDict(TypedDict)
 @pulumi.input_type
 class GetOrganizationBillingGroupListBillingGroupBillingEmailArgs:
     def __init__(__self__, *,
-                 email: _builtins.str):
+                 email: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str email: Email.
+        :param pulumi.Input[_builtins.str] email: Email.
         """
         pulumi.set(__self__, "email", email)
 
     @_builtins.property
     @pulumi.getter
-    def email(self) -> _builtins.str:
+    def email(self) -> pulumi.Input[_builtins.str]:
         """
         Email.
         """
         return pulumi.get(self, "email")
 
     @email.setter
-    def email(self, value: _builtins.str):
+    def email(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "email", value)
 
 
 class GetOrganizationBillingGroupListBillingGroupPaymentMethodArgsDict(TypedDict):
-    payment_method_id: _builtins.str
+    payment_method_id: pulumi.Input[_builtins.str]
     """
     Payment method ID.
     """
-    payment_method_type: _builtins.str
+    payment_method_type: pulumi.Input[_builtins.str]
     """
     An enumeration. The possible values are `aws_subscription`, `azure_subscription`, `bank_transfer`, `credit_card`, `custom` and `gcp_subscription`.
     """
@@ -45152,42 +45152,42 @@ class GetOrganizationBillingGroupListBillingGroupPaymentMethodArgsDict(TypedDict
 @pulumi.input_type
 class GetOrganizationBillingGroupListBillingGroupPaymentMethodArgs:
     def __init__(__self__, *,
-                 payment_method_id: _builtins.str,
-                 payment_method_type: _builtins.str):
+                 payment_method_id: pulumi.Input[_builtins.str],
+                 payment_method_type: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str payment_method_id: Payment method ID.
-        :param _builtins.str payment_method_type: An enumeration. The possible values are `aws_subscription`, `azure_subscription`, `bank_transfer`, `credit_card`, `custom` and `gcp_subscription`.
+        :param pulumi.Input[_builtins.str] payment_method_id: Payment method ID.
+        :param pulumi.Input[_builtins.str] payment_method_type: An enumeration. The possible values are `aws_subscription`, `azure_subscription`, `bank_transfer`, `credit_card`, `custom` and `gcp_subscription`.
         """
         pulumi.set(__self__, "payment_method_id", payment_method_id)
         pulumi.set(__self__, "payment_method_type", payment_method_type)
 
     @_builtins.property
     @pulumi.getter(name="paymentMethodId")
-    def payment_method_id(self) -> _builtins.str:
+    def payment_method_id(self) -> pulumi.Input[_builtins.str]:
         """
         Payment method ID.
         """
         return pulumi.get(self, "payment_method_id")
 
     @payment_method_id.setter
-    def payment_method_id(self, value: _builtins.str):
+    def payment_method_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "payment_method_id", value)
 
     @_builtins.property
     @pulumi.getter(name="paymentMethodType")
-    def payment_method_type(self) -> _builtins.str:
+    def payment_method_type(self) -> pulumi.Input[_builtins.str]:
         """
         An enumeration. The possible values are `aws_subscription`, `azure_subscription`, `bank_transfer`, `credit_card`, `custom` and `gcp_subscription`.
         """
         return pulumi.get(self, "payment_method_type")
 
     @payment_method_type.setter
-    def payment_method_type(self, value: _builtins.str):
+    def payment_method_type(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "payment_method_type", value)
 
 
 class GetOrganizationBillingGroupListTimeoutsArgsDict(TypedDict):
-    read: NotRequired[_builtins.str]
+    read: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
     """
@@ -45195,32 +45195,32 @@ class GetOrganizationBillingGroupListTimeoutsArgsDict(TypedDict):
 @pulumi.input_type
 class GetOrganizationBillingGroupListTimeoutsArgs:
     def __init__(__self__, *,
-                 read: Optional[_builtins.str] = None):
+                 read: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param pulumi.Input[_builtins.str] read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         if read is not None:
             pulumi.set(__self__, "read", read)
 
     @_builtins.property
     @pulumi.getter
-    def read(self) -> Optional[_builtins.str]:
+    def read(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         return pulumi.get(self, "read")
 
     @read.setter
-    def read(self, value: Optional[_builtins.str]):
+    def read(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "read", value)
 
 
 class GetOrganizationBillingGroupPaymentMethodArgsDict(TypedDict):
-    payment_method_id: _builtins.str
+    payment_method_id: pulumi.Input[_builtins.str]
     """
     Payment method ID.
     """
-    payment_method_type: _builtins.str
+    payment_method_type: pulumi.Input[_builtins.str]
     """
     An enumeration. The possible values are `aws_subscription`, `azure_subscription`, `bank_transfer`, `credit_card`, `custom` and `gcp_subscription`.
     """
@@ -45228,42 +45228,42 @@ class GetOrganizationBillingGroupPaymentMethodArgsDict(TypedDict):
 @pulumi.input_type
 class GetOrganizationBillingGroupPaymentMethodArgs:
     def __init__(__self__, *,
-                 payment_method_id: _builtins.str,
-                 payment_method_type: _builtins.str):
+                 payment_method_id: pulumi.Input[_builtins.str],
+                 payment_method_type: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str payment_method_id: Payment method ID.
-        :param _builtins.str payment_method_type: An enumeration. The possible values are `aws_subscription`, `azure_subscription`, `bank_transfer`, `credit_card`, `custom` and `gcp_subscription`.
+        :param pulumi.Input[_builtins.str] payment_method_id: Payment method ID.
+        :param pulumi.Input[_builtins.str] payment_method_type: An enumeration. The possible values are `aws_subscription`, `azure_subscription`, `bank_transfer`, `credit_card`, `custom` and `gcp_subscription`.
         """
         pulumi.set(__self__, "payment_method_id", payment_method_id)
         pulumi.set(__self__, "payment_method_type", payment_method_type)
 
     @_builtins.property
     @pulumi.getter(name="paymentMethodId")
-    def payment_method_id(self) -> _builtins.str:
+    def payment_method_id(self) -> pulumi.Input[_builtins.str]:
         """
         Payment method ID.
         """
         return pulumi.get(self, "payment_method_id")
 
     @payment_method_id.setter
-    def payment_method_id(self, value: _builtins.str):
+    def payment_method_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "payment_method_id", value)
 
     @_builtins.property
     @pulumi.getter(name="paymentMethodType")
-    def payment_method_type(self) -> _builtins.str:
+    def payment_method_type(self) -> pulumi.Input[_builtins.str]:
         """
         An enumeration. The possible values are `aws_subscription`, `azure_subscription`, `bank_transfer`, `credit_card`, `custom` and `gcp_subscription`.
         """
         return pulumi.get(self, "payment_method_type")
 
     @payment_method_type.setter
-    def payment_method_type(self, value: _builtins.str):
+    def payment_method_type(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "payment_method_type", value)
 
 
 class GetOrganizationBillingGroupTimeoutsArgsDict(TypedDict):
-    read: NotRequired[_builtins.str]
+    read: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
     """
@@ -45271,32 +45271,32 @@ class GetOrganizationBillingGroupTimeoutsArgsDict(TypedDict):
 @pulumi.input_type
 class GetOrganizationBillingGroupTimeoutsArgs:
     def __init__(__self__, *,
-                 read: Optional[_builtins.str] = None):
+                 read: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param pulumi.Input[_builtins.str] read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         if read is not None:
             pulumi.set(__self__, "read", read)
 
     @_builtins.property
     @pulumi.getter
-    def read(self) -> Optional[_builtins.str]:
+    def read(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         return pulumi.get(self, "read")
 
     @read.setter
-    def read(self, value: Optional[_builtins.str]):
+    def read(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "read", value)
 
 
 class GetOrganizationPaymentMethodListPaymentMethodArgsDict(TypedDict):
-    payment_method_id: _builtins.str
+    payment_method_id: pulumi.Input[_builtins.str]
     """
     Payment method ID.
     """
-    payment_method_type: _builtins.str
+    payment_method_type: pulumi.Input[_builtins.str]
     """
     An enumeration. The possible values are `aws_subscription`, `azure_subscription`, `bank_transfer`, `credit_card`, `custom` and `gcp_subscription`.
     """
@@ -45304,42 +45304,42 @@ class GetOrganizationPaymentMethodListPaymentMethodArgsDict(TypedDict):
 @pulumi.input_type
 class GetOrganizationPaymentMethodListPaymentMethodArgs:
     def __init__(__self__, *,
-                 payment_method_id: _builtins.str,
-                 payment_method_type: _builtins.str):
+                 payment_method_id: pulumi.Input[_builtins.str],
+                 payment_method_type: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str payment_method_id: Payment method ID.
-        :param _builtins.str payment_method_type: An enumeration. The possible values are `aws_subscription`, `azure_subscription`, `bank_transfer`, `credit_card`, `custom` and `gcp_subscription`.
+        :param pulumi.Input[_builtins.str] payment_method_id: Payment method ID.
+        :param pulumi.Input[_builtins.str] payment_method_type: An enumeration. The possible values are `aws_subscription`, `azure_subscription`, `bank_transfer`, `credit_card`, `custom` and `gcp_subscription`.
         """
         pulumi.set(__self__, "payment_method_id", payment_method_id)
         pulumi.set(__self__, "payment_method_type", payment_method_type)
 
     @_builtins.property
     @pulumi.getter(name="paymentMethodId")
-    def payment_method_id(self) -> _builtins.str:
+    def payment_method_id(self) -> pulumi.Input[_builtins.str]:
         """
         Payment method ID.
         """
         return pulumi.get(self, "payment_method_id")
 
     @payment_method_id.setter
-    def payment_method_id(self, value: _builtins.str):
+    def payment_method_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "payment_method_id", value)
 
     @_builtins.property
     @pulumi.getter(name="paymentMethodType")
-    def payment_method_type(self) -> _builtins.str:
+    def payment_method_type(self) -> pulumi.Input[_builtins.str]:
         """
         An enumeration. The possible values are `aws_subscription`, `azure_subscription`, `bank_transfer`, `credit_card`, `custom` and `gcp_subscription`.
         """
         return pulumi.get(self, "payment_method_type")
 
     @payment_method_type.setter
-    def payment_method_type(self, value: _builtins.str):
+    def payment_method_type(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "payment_method_type", value)
 
 
 class GetOrganizationPaymentMethodListTimeoutsArgsDict(TypedDict):
-    read: NotRequired[_builtins.str]
+    read: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
     """
@@ -45347,32 +45347,32 @@ class GetOrganizationPaymentMethodListTimeoutsArgsDict(TypedDict):
 @pulumi.input_type
 class GetOrganizationPaymentMethodListTimeoutsArgs:
     def __init__(__self__, *,
-                 read: Optional[_builtins.str] = None):
+                 read: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param pulumi.Input[_builtins.str] read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         if read is not None:
             pulumi.set(__self__, "read", read)
 
     @_builtins.property
     @pulumi.getter
-    def read(self) -> Optional[_builtins.str]:
+    def read(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         return pulumi.get(self, "read")
 
     @read.setter
-    def read(self, value: Optional[_builtins.str]):
+    def read(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "read", value)
 
 
 class GetOrganizationProjectTagArgsDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     Project tag key.
     """
-    value: _builtins.str
+    value: pulumi.Input[_builtins.str]
     """
     Project tag value.
     """
@@ -45380,42 +45380,42 @@ class GetOrganizationProjectTagArgsDict(TypedDict):
 @pulumi.input_type
 class GetOrganizationProjectTagArgs:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 value: _builtins.str):
+                 key: pulumi.Input[_builtins.str],
+                 value: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str key: Project tag key.
-        :param _builtins.str value: Project tag value.
+        :param pulumi.Input[_builtins.str] key: Project tag key.
+        :param pulumi.Input[_builtins.str] value: Project tag value.
         """
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "value", value)
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         Project tag key.
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def value(self) -> _builtins.str:
+    def value(self) -> pulumi.Input[_builtins.str]:
         """
         Project tag value.
         """
         return pulumi.get(self, "value")
 
     @value.setter
-    def value(self, value: _builtins.str):
+    def value(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "value", value)
 
 
 class GetOrganizationProjectTimeoutsArgsDict(TypedDict):
-    read: NotRequired[_builtins.str]
+    read: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
     """
@@ -45423,28 +45423,28 @@ class GetOrganizationProjectTimeoutsArgsDict(TypedDict):
 @pulumi.input_type
 class GetOrganizationProjectTimeoutsArgs:
     def __init__(__self__, *,
-                 read: Optional[_builtins.str] = None):
+                 read: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param pulumi.Input[_builtins.str] read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         if read is not None:
             pulumi.set(__self__, "read", read)
 
     @_builtins.property
     @pulumi.getter
-    def read(self) -> Optional[_builtins.str]:
+    def read(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         return pulumi.get(self, "read")
 
     @read.setter
-    def read(self, value: Optional[_builtins.str]):
+    def read(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "read", value)
 
 
 class GetOrganizationTimeoutsArgsDict(TypedDict):
-    read: NotRequired[_builtins.str]
+    read: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
     """
@@ -45452,28 +45452,28 @@ class GetOrganizationTimeoutsArgsDict(TypedDict):
 @pulumi.input_type
 class GetOrganizationTimeoutsArgs:
     def __init__(__self__, *,
-                 read: Optional[_builtins.str] = None):
+                 read: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param pulumi.Input[_builtins.str] read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         if read is not None:
             pulumi.set(__self__, "read", read)
 
     @_builtins.property
     @pulumi.getter
-    def read(self) -> Optional[_builtins.str]:
+    def read(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         return pulumi.get(self, "read")
 
     @read.setter
-    def read(self, value: Optional[_builtins.str]):
+    def read(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "read", value)
 
 
 class GetOrganizationUserGroupListTimeoutsArgsDict(TypedDict):
-    read: NotRequired[_builtins.str]
+    read: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
     """
@@ -45481,52 +45481,52 @@ class GetOrganizationUserGroupListTimeoutsArgsDict(TypedDict):
 @pulumi.input_type
 class GetOrganizationUserGroupListTimeoutsArgs:
     def __init__(__self__, *,
-                 read: Optional[_builtins.str] = None):
+                 read: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param pulumi.Input[_builtins.str] read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         if read is not None:
             pulumi.set(__self__, "read", read)
 
     @_builtins.property
     @pulumi.getter
-    def read(self) -> Optional[_builtins.str]:
+    def read(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         return pulumi.get(self, "read")
 
     @read.setter
-    def read(self, value: Optional[_builtins.str]):
+    def read(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "read", value)
 
 
 class GetOrganizationUserGroupListUserGroupArgsDict(TypedDict):
-    create_time: _builtins.str
+    create_time: pulumi.Input[_builtins.str]
     """
     User group creation time.
     """
-    description: _builtins.str
+    description: pulumi.Input[_builtins.str]
     """
     Description.
     """
-    managed_by_scim: _builtins.bool
+    managed_by_scim: pulumi.Input[_builtins.bool]
     """
     Managed By Scim.
     """
-    member_count: _builtins.int
+    member_count: pulumi.Input[_builtins.int]
     """
     Member Count.
     """
-    update_time: _builtins.str
+    update_time: pulumi.Input[_builtins.str]
     """
     User group last update time.
     """
-    user_group_id: _builtins.str
+    user_group_id: pulumi.Input[_builtins.str]
     """
     User Group ID.
     """
-    user_group_name: _builtins.str
+    user_group_name: pulumi.Input[_builtins.str]
     """
     User Group Name.
     """
@@ -45534,21 +45534,21 @@ class GetOrganizationUserGroupListUserGroupArgsDict(TypedDict):
 @pulumi.input_type
 class GetOrganizationUserGroupListUserGroupArgs:
     def __init__(__self__, *,
-                 create_time: _builtins.str,
-                 description: _builtins.str,
-                 managed_by_scim: _builtins.bool,
-                 member_count: _builtins.int,
-                 update_time: _builtins.str,
-                 user_group_id: _builtins.str,
-                 user_group_name: _builtins.str):
+                 create_time: pulumi.Input[_builtins.str],
+                 description: pulumi.Input[_builtins.str],
+                 managed_by_scim: pulumi.Input[_builtins.bool],
+                 member_count: pulumi.Input[_builtins.int],
+                 update_time: pulumi.Input[_builtins.str],
+                 user_group_id: pulumi.Input[_builtins.str],
+                 user_group_name: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str create_time: User group creation time.
-        :param _builtins.str description: Description.
-        :param _builtins.bool managed_by_scim: Managed By Scim.
-        :param _builtins.int member_count: Member Count.
-        :param _builtins.str update_time: User group last update time.
-        :param _builtins.str user_group_id: User Group ID.
-        :param _builtins.str user_group_name: User Group Name.
+        :param pulumi.Input[_builtins.str] create_time: User group creation time.
+        :param pulumi.Input[_builtins.str] description: Description.
+        :param pulumi.Input[_builtins.bool] managed_by_scim: Managed By Scim.
+        :param pulumi.Input[_builtins.int] member_count: Member Count.
+        :param pulumi.Input[_builtins.str] update_time: User group last update time.
+        :param pulumi.Input[_builtins.str] user_group_id: User Group ID.
+        :param pulumi.Input[_builtins.str] user_group_name: User Group Name.
         """
         pulumi.set(__self__, "create_time", create_time)
         pulumi.set(__self__, "description", description)
@@ -45560,99 +45560,99 @@ class GetOrganizationUserGroupListUserGroupArgs:
 
     @_builtins.property
     @pulumi.getter(name="createTime")
-    def create_time(self) -> _builtins.str:
+    def create_time(self) -> pulumi.Input[_builtins.str]:
         """
         User group creation time.
         """
         return pulumi.get(self, "create_time")
 
     @create_time.setter
-    def create_time(self, value: _builtins.str):
+    def create_time(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "create_time", value)
 
     @_builtins.property
     @pulumi.getter
-    def description(self) -> _builtins.str:
+    def description(self) -> pulumi.Input[_builtins.str]:
         """
         Description.
         """
         return pulumi.get(self, "description")
 
     @description.setter
-    def description(self, value: _builtins.str):
+    def description(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "description", value)
 
     @_builtins.property
     @pulumi.getter(name="managedByScim")
-    def managed_by_scim(self) -> _builtins.bool:
+    def managed_by_scim(self) -> pulumi.Input[_builtins.bool]:
         """
         Managed By Scim.
         """
         return pulumi.get(self, "managed_by_scim")
 
     @managed_by_scim.setter
-    def managed_by_scim(self, value: _builtins.bool):
+    def managed_by_scim(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "managed_by_scim", value)
 
     @_builtins.property
     @pulumi.getter(name="memberCount")
-    def member_count(self) -> _builtins.int:
+    def member_count(self) -> pulumi.Input[_builtins.int]:
         """
         Member Count.
         """
         return pulumi.get(self, "member_count")
 
     @member_count.setter
-    def member_count(self, value: _builtins.int):
+    def member_count(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "member_count", value)
 
     @_builtins.property
     @pulumi.getter(name="updateTime")
-    def update_time(self) -> _builtins.str:
+    def update_time(self) -> pulumi.Input[_builtins.str]:
         """
         User group last update time.
         """
         return pulumi.get(self, "update_time")
 
     @update_time.setter
-    def update_time(self, value: _builtins.str):
+    def update_time(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "update_time", value)
 
     @_builtins.property
     @pulumi.getter(name="userGroupId")
-    def user_group_id(self) -> _builtins.str:
+    def user_group_id(self) -> pulumi.Input[_builtins.str]:
         """
         User Group ID.
         """
         return pulumi.get(self, "user_group_id")
 
     @user_group_id.setter
-    def user_group_id(self, value: _builtins.str):
+    def user_group_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "user_group_id", value)
 
     @_builtins.property
     @pulumi.getter(name="userGroupName")
-    def user_group_name(self) -> _builtins.str:
+    def user_group_name(self) -> pulumi.Input[_builtins.str]:
         """
         User Group Name.
         """
         return pulumi.get(self, "user_group_name")
 
     @user_group_name.setter
-    def user_group_name(self, value: _builtins.str):
+    def user_group_name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "user_group_name", value)
 
 
 class GetOrganizationUserGroupMemberListMemberArgsDict(TypedDict):
-    last_activity_time: _builtins.str
+    last_activity_time: pulumi.Input[_builtins.str]
     """
     Last Activity Time.
     """
-    user_id: _builtins.str
+    user_id: pulumi.Input[_builtins.str]
     """
     User ID.
     """
-    user_infos: NotRequired[Sequence['GetOrganizationUserGroupMemberListMemberUserInfoArgsDict']]
+    user_infos: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetOrganizationUserGroupMemberListMemberUserInfoArgsDict']]]]]
     """
     OrganizationUserInfo.
     """
@@ -45660,13 +45660,13 @@ class GetOrganizationUserGroupMemberListMemberArgsDict(TypedDict):
 @pulumi.input_type
 class GetOrganizationUserGroupMemberListMemberArgs:
     def __init__(__self__, *,
-                 last_activity_time: _builtins.str,
-                 user_id: _builtins.str,
-                 user_infos: Optional[Sequence['GetOrganizationUserGroupMemberListMemberUserInfoArgs']] = None):
+                 last_activity_time: pulumi.Input[_builtins.str],
+                 user_id: pulumi.Input[_builtins.str],
+                 user_infos: pulumi.Input[Optional[Sequence[pulumi.Input['GetOrganizationUserGroupMemberListMemberUserInfoArgs']]]] = None):
         """
-        :param _builtins.str last_activity_time: Last Activity Time.
-        :param _builtins.str user_id: User ID.
-        :param Sequence['GetOrganizationUserGroupMemberListMemberUserInfoArgs'] user_infos: OrganizationUserInfo.
+        :param pulumi.Input[_builtins.str] last_activity_time: Last Activity Time.
+        :param pulumi.Input[_builtins.str] user_id: User ID.
+        :param pulumi.Input[Sequence[pulumi.Input['GetOrganizationUserGroupMemberListMemberUserInfoArgs']]] user_infos: OrganizationUserInfo.
         """
         pulumi.set(__self__, "last_activity_time", last_activity_time)
         pulumi.set(__self__, "user_id", user_id)
@@ -45675,83 +45675,83 @@ class GetOrganizationUserGroupMemberListMemberArgs:
 
     @_builtins.property
     @pulumi.getter(name="lastActivityTime")
-    def last_activity_time(self) -> _builtins.str:
+    def last_activity_time(self) -> pulumi.Input[_builtins.str]:
         """
         Last Activity Time.
         """
         return pulumi.get(self, "last_activity_time")
 
     @last_activity_time.setter
-    def last_activity_time(self, value: _builtins.str):
+    def last_activity_time(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "last_activity_time", value)
 
     @_builtins.property
     @pulumi.getter(name="userId")
-    def user_id(self) -> _builtins.str:
+    def user_id(self) -> pulumi.Input[_builtins.str]:
         """
         User ID.
         """
         return pulumi.get(self, "user_id")
 
     @user_id.setter
-    def user_id(self, value: _builtins.str):
+    def user_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "user_id", value)
 
     @_builtins.property
     @pulumi.getter(name="userInfos")
-    def user_infos(self) -> Optional[Sequence['GetOrganizationUserGroupMemberListMemberUserInfoArgs']]:
+    def user_infos(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetOrganizationUserGroupMemberListMemberUserInfoArgs']]]]:
         """
         OrganizationUserInfo.
         """
         return pulumi.get(self, "user_infos")
 
     @user_infos.setter
-    def user_infos(self, value: Optional[Sequence['GetOrganizationUserGroupMemberListMemberUserInfoArgs']]):
+    def user_infos(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetOrganizationUserGroupMemberListMemberUserInfoArgs']]]]):
         pulumi.set(self, "user_infos", value)
 
 
 class GetOrganizationUserGroupMemberListMemberUserInfoArgsDict(TypedDict):
-    city: _builtins.str
+    city: pulumi.Input[_builtins.str]
     """
     City.
     """
-    country: _builtins.str
+    country: pulumi.Input[_builtins.str]
     """
     Country.
     """
-    create_time: _builtins.str
+    create_time: pulumi.Input[_builtins.str]
     """
     Creation time.
     """
-    department: _builtins.str
+    department: pulumi.Input[_builtins.str]
     """
     Department.
     """
-    is_application_user: _builtins.bool
+    is_application_user: pulumi.Input[_builtins.bool]
     """
     Is Application User.
     """
-    job_title: _builtins.str
+    job_title: pulumi.Input[_builtins.str]
     """
     Job Title.
     """
-    managed_by_scim: _builtins.bool
+    managed_by_scim: pulumi.Input[_builtins.bool]
     """
     Managed By Scim.
     """
-    managing_organization_id: _builtins.str
+    managing_organization_id: pulumi.Input[_builtins.str]
     """
     Managing Organization ID.
     """
-    real_name: _builtins.str
+    real_name: pulumi.Input[_builtins.str]
     """
     Real Name.
     """
-    state: _builtins.str
+    state: pulumi.Input[_builtins.str]
     """
     State.
     """
-    user_email: _builtins.str
+    user_email: pulumi.Input[_builtins.str]
     """
     User Email.
     """
@@ -45759,29 +45759,29 @@ class GetOrganizationUserGroupMemberListMemberUserInfoArgsDict(TypedDict):
 @pulumi.input_type
 class GetOrganizationUserGroupMemberListMemberUserInfoArgs:
     def __init__(__self__, *,
-                 city: _builtins.str,
-                 country: _builtins.str,
-                 create_time: _builtins.str,
-                 department: _builtins.str,
-                 is_application_user: _builtins.bool,
-                 job_title: _builtins.str,
-                 managed_by_scim: _builtins.bool,
-                 managing_organization_id: _builtins.str,
-                 real_name: _builtins.str,
-                 state: _builtins.str,
-                 user_email: _builtins.str):
+                 city: pulumi.Input[_builtins.str],
+                 country: pulumi.Input[_builtins.str],
+                 create_time: pulumi.Input[_builtins.str],
+                 department: pulumi.Input[_builtins.str],
+                 is_application_user: pulumi.Input[_builtins.bool],
+                 job_title: pulumi.Input[_builtins.str],
+                 managed_by_scim: pulumi.Input[_builtins.bool],
+                 managing_organization_id: pulumi.Input[_builtins.str],
+                 real_name: pulumi.Input[_builtins.str],
+                 state: pulumi.Input[_builtins.str],
+                 user_email: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str city: City.
-        :param _builtins.str country: Country.
-        :param _builtins.str create_time: Creation time.
-        :param _builtins.str department: Department.
-        :param _builtins.bool is_application_user: Is Application User.
-        :param _builtins.str job_title: Job Title.
-        :param _builtins.bool managed_by_scim: Managed By Scim.
-        :param _builtins.str managing_organization_id: Managing Organization ID.
-        :param _builtins.str real_name: Real Name.
-        :param _builtins.str state: State.
-        :param _builtins.str user_email: User Email.
+        :param pulumi.Input[_builtins.str] city: City.
+        :param pulumi.Input[_builtins.str] country: Country.
+        :param pulumi.Input[_builtins.str] create_time: Creation time.
+        :param pulumi.Input[_builtins.str] department: Department.
+        :param pulumi.Input[_builtins.bool] is_application_user: Is Application User.
+        :param pulumi.Input[_builtins.str] job_title: Job Title.
+        :param pulumi.Input[_builtins.bool] managed_by_scim: Managed By Scim.
+        :param pulumi.Input[_builtins.str] managing_organization_id: Managing Organization ID.
+        :param pulumi.Input[_builtins.str] real_name: Real Name.
+        :param pulumi.Input[_builtins.str] state: State.
+        :param pulumi.Input[_builtins.str] user_email: User Email.
         """
         pulumi.set(__self__, "city", city)
         pulumi.set(__self__, "country", country)
@@ -45797,139 +45797,139 @@ class GetOrganizationUserGroupMemberListMemberUserInfoArgs:
 
     @_builtins.property
     @pulumi.getter
-    def city(self) -> _builtins.str:
+    def city(self) -> pulumi.Input[_builtins.str]:
         """
         City.
         """
         return pulumi.get(self, "city")
 
     @city.setter
-    def city(self, value: _builtins.str):
+    def city(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "city", value)
 
     @_builtins.property
     @pulumi.getter
-    def country(self) -> _builtins.str:
+    def country(self) -> pulumi.Input[_builtins.str]:
         """
         Country.
         """
         return pulumi.get(self, "country")
 
     @country.setter
-    def country(self, value: _builtins.str):
+    def country(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "country", value)
 
     @_builtins.property
     @pulumi.getter(name="createTime")
-    def create_time(self) -> _builtins.str:
+    def create_time(self) -> pulumi.Input[_builtins.str]:
         """
         Creation time.
         """
         return pulumi.get(self, "create_time")
 
     @create_time.setter
-    def create_time(self, value: _builtins.str):
+    def create_time(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "create_time", value)
 
     @_builtins.property
     @pulumi.getter
-    def department(self) -> _builtins.str:
+    def department(self) -> pulumi.Input[_builtins.str]:
         """
         Department.
         """
         return pulumi.get(self, "department")
 
     @department.setter
-    def department(self, value: _builtins.str):
+    def department(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "department", value)
 
     @_builtins.property
     @pulumi.getter(name="isApplicationUser")
-    def is_application_user(self) -> _builtins.bool:
+    def is_application_user(self) -> pulumi.Input[_builtins.bool]:
         """
         Is Application User.
         """
         return pulumi.get(self, "is_application_user")
 
     @is_application_user.setter
-    def is_application_user(self, value: _builtins.bool):
+    def is_application_user(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "is_application_user", value)
 
     @_builtins.property
     @pulumi.getter(name="jobTitle")
-    def job_title(self) -> _builtins.str:
+    def job_title(self) -> pulumi.Input[_builtins.str]:
         """
         Job Title.
         """
         return pulumi.get(self, "job_title")
 
     @job_title.setter
-    def job_title(self, value: _builtins.str):
+    def job_title(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "job_title", value)
 
     @_builtins.property
     @pulumi.getter(name="managedByScim")
-    def managed_by_scim(self) -> _builtins.bool:
+    def managed_by_scim(self) -> pulumi.Input[_builtins.bool]:
         """
         Managed By Scim.
         """
         return pulumi.get(self, "managed_by_scim")
 
     @managed_by_scim.setter
-    def managed_by_scim(self, value: _builtins.bool):
+    def managed_by_scim(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "managed_by_scim", value)
 
     @_builtins.property
     @pulumi.getter(name="managingOrganizationId")
-    def managing_organization_id(self) -> _builtins.str:
+    def managing_organization_id(self) -> pulumi.Input[_builtins.str]:
         """
         Managing Organization ID.
         """
         return pulumi.get(self, "managing_organization_id")
 
     @managing_organization_id.setter
-    def managing_organization_id(self, value: _builtins.str):
+    def managing_organization_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "managing_organization_id", value)
 
     @_builtins.property
     @pulumi.getter(name="realName")
-    def real_name(self) -> _builtins.str:
+    def real_name(self) -> pulumi.Input[_builtins.str]:
         """
         Real Name.
         """
         return pulumi.get(self, "real_name")
 
     @real_name.setter
-    def real_name(self, value: _builtins.str):
+    def real_name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "real_name", value)
 
     @_builtins.property
     @pulumi.getter
-    def state(self) -> _builtins.str:
+    def state(self) -> pulumi.Input[_builtins.str]:
         """
         State.
         """
         return pulumi.get(self, "state")
 
     @state.setter
-    def state(self, value: _builtins.str):
+    def state(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "state", value)
 
     @_builtins.property
     @pulumi.getter(name="userEmail")
-    def user_email(self) -> _builtins.str:
+    def user_email(self) -> pulumi.Input[_builtins.str]:
         """
         User Email.
         """
         return pulumi.get(self, "user_email")
 
     @user_email.setter
-    def user_email(self, value: _builtins.str):
+    def user_email(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "user_email", value)
 
 
 class GetOrganizationUserGroupMemberListTimeoutsArgsDict(TypedDict):
-    read: NotRequired[_builtins.str]
+    read: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
     """
@@ -45937,28 +45937,28 @@ class GetOrganizationUserGroupMemberListTimeoutsArgsDict(TypedDict):
 @pulumi.input_type
 class GetOrganizationUserGroupMemberListTimeoutsArgs:
     def __init__(__self__, *,
-                 read: Optional[_builtins.str] = None):
+                 read: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param pulumi.Input[_builtins.str] read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         if read is not None:
             pulumi.set(__self__, "read", read)
 
     @_builtins.property
     @pulumi.getter
-    def read(self) -> Optional[_builtins.str]:
+    def read(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         return pulumi.get(self, "read")
 
     @read.setter
-    def read(self, value: Optional[_builtins.str]):
+    def read(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "read", value)
 
 
 class GetOrganizationUserGroupTimeoutsArgsDict(TypedDict):
-    read: NotRequired[_builtins.str]
+    read: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
     """
@@ -45966,28 +45966,28 @@ class GetOrganizationUserGroupTimeoutsArgsDict(TypedDict):
 @pulumi.input_type
 class GetOrganizationUserGroupTimeoutsArgs:
     def __init__(__self__, *,
-                 read: Optional[_builtins.str] = None):
+                 read: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param pulumi.Input[_builtins.str] read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         if read is not None:
             pulumi.set(__self__, "read", read)
 
     @_builtins.property
     @pulumi.getter
-    def read(self) -> Optional[_builtins.str]:
+    def read(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         return pulumi.get(self, "read")
 
     @read.setter
-    def read(self, value: Optional[_builtins.str]):
+    def read(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "read", value)
 
 
 class GetOrganizationUserListTimeoutsArgsDict(TypedDict):
-    read: NotRequired[_builtins.str]
+    read: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
     """
@@ -45995,44 +45995,44 @@ class GetOrganizationUserListTimeoutsArgsDict(TypedDict):
 @pulumi.input_type
 class GetOrganizationUserListTimeoutsArgs:
     def __init__(__self__, *,
-                 read: Optional[_builtins.str] = None):
+                 read: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param pulumi.Input[_builtins.str] read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         if read is not None:
             pulumi.set(__self__, "read", read)
 
     @_builtins.property
     @pulumi.getter
-    def read(self) -> Optional[_builtins.str]:
+    def read(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         return pulumi.get(self, "read")
 
     @read.setter
-    def read(self, value: Optional[_builtins.str]):
+    def read(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "read", value)
 
 
 class GetOrganizationUserListUserArgsDict(TypedDict):
-    is_super_admin: _builtins.bool
+    is_super_admin: pulumi.Input[_builtins.bool]
     """
     Super admin state of the organization user.
     """
-    join_time: _builtins.str
+    join_time: pulumi.Input[_builtins.str]
     """
     Join time.
     """
-    last_activity_time: _builtins.str
+    last_activity_time: pulumi.Input[_builtins.str]
     """
     Last activity time.
     """
-    user_id: _builtins.str
+    user_id: pulumi.Input[_builtins.str]
     """
     User ID.
     """
-    user_infos: NotRequired[Sequence['GetOrganizationUserListUserUserInfoArgsDict']]
+    user_infos: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GetOrganizationUserListUserUserInfoArgsDict']]]]]
     """
     OrganizationUserInfo.
     """
@@ -46040,17 +46040,17 @@ class GetOrganizationUserListUserArgsDict(TypedDict):
 @pulumi.input_type
 class GetOrganizationUserListUserArgs:
     def __init__(__self__, *,
-                 is_super_admin: _builtins.bool,
-                 join_time: _builtins.str,
-                 last_activity_time: _builtins.str,
-                 user_id: _builtins.str,
-                 user_infos: Optional[Sequence['GetOrganizationUserListUserUserInfoArgs']] = None):
+                 is_super_admin: pulumi.Input[_builtins.bool],
+                 join_time: pulumi.Input[_builtins.str],
+                 last_activity_time: pulumi.Input[_builtins.str],
+                 user_id: pulumi.Input[_builtins.str],
+                 user_infos: pulumi.Input[Optional[Sequence[pulumi.Input['GetOrganizationUserListUserUserInfoArgs']]]] = None):
         """
-        :param _builtins.bool is_super_admin: Super admin state of the organization user.
-        :param _builtins.str join_time: Join time.
-        :param _builtins.str last_activity_time: Last activity time.
-        :param _builtins.str user_id: User ID.
-        :param Sequence['GetOrganizationUserListUserUserInfoArgs'] user_infos: OrganizationUserInfo.
+        :param pulumi.Input[_builtins.bool] is_super_admin: Super admin state of the organization user.
+        :param pulumi.Input[_builtins.str] join_time: Join time.
+        :param pulumi.Input[_builtins.str] last_activity_time: Last activity time.
+        :param pulumi.Input[_builtins.str] user_id: User ID.
+        :param pulumi.Input[Sequence[pulumi.Input['GetOrganizationUserListUserUserInfoArgs']]] user_infos: OrganizationUserInfo.
         """
         pulumi.set(__self__, "is_super_admin", is_super_admin)
         pulumi.set(__self__, "join_time", join_time)
@@ -46061,107 +46061,107 @@ class GetOrganizationUserListUserArgs:
 
     @_builtins.property
     @pulumi.getter(name="isSuperAdmin")
-    def is_super_admin(self) -> _builtins.bool:
+    def is_super_admin(self) -> pulumi.Input[_builtins.bool]:
         """
         Super admin state of the organization user.
         """
         return pulumi.get(self, "is_super_admin")
 
     @is_super_admin.setter
-    def is_super_admin(self, value: _builtins.bool):
+    def is_super_admin(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "is_super_admin", value)
 
     @_builtins.property
     @pulumi.getter(name="joinTime")
-    def join_time(self) -> _builtins.str:
+    def join_time(self) -> pulumi.Input[_builtins.str]:
         """
         Join time.
         """
         return pulumi.get(self, "join_time")
 
     @join_time.setter
-    def join_time(self, value: _builtins.str):
+    def join_time(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "join_time", value)
 
     @_builtins.property
     @pulumi.getter(name="lastActivityTime")
-    def last_activity_time(self) -> _builtins.str:
+    def last_activity_time(self) -> pulumi.Input[_builtins.str]:
         """
         Last activity time.
         """
         return pulumi.get(self, "last_activity_time")
 
     @last_activity_time.setter
-    def last_activity_time(self, value: _builtins.str):
+    def last_activity_time(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "last_activity_time", value)
 
     @_builtins.property
     @pulumi.getter(name="userId")
-    def user_id(self) -> _builtins.str:
+    def user_id(self) -> pulumi.Input[_builtins.str]:
         """
         User ID.
         """
         return pulumi.get(self, "user_id")
 
     @user_id.setter
-    def user_id(self, value: _builtins.str):
+    def user_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "user_id", value)
 
     @_builtins.property
     @pulumi.getter(name="userInfos")
-    def user_infos(self) -> Optional[Sequence['GetOrganizationUserListUserUserInfoArgs']]:
+    def user_infos(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GetOrganizationUserListUserUserInfoArgs']]]]:
         """
         OrganizationUserInfo.
         """
         return pulumi.get(self, "user_infos")
 
     @user_infos.setter
-    def user_infos(self, value: Optional[Sequence['GetOrganizationUserListUserUserInfoArgs']]):
+    def user_infos(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['GetOrganizationUserListUserUserInfoArgs']]]]):
         pulumi.set(self, "user_infos", value)
 
 
 class GetOrganizationUserListUserUserInfoArgsDict(TypedDict):
-    city: _builtins.str
+    city: pulumi.Input[_builtins.str]
     """
     City.
     """
-    country: _builtins.str
+    country: pulumi.Input[_builtins.str]
     """
     Country.
     """
-    create_time: _builtins.str
+    create_time: pulumi.Input[_builtins.str]
     """
     Creation time.
     """
-    department: _builtins.str
+    department: pulumi.Input[_builtins.str]
     """
     Department.
     """
-    is_application_user: _builtins.bool
+    is_application_user: pulumi.Input[_builtins.bool]
     """
     Is Application User.
     """
-    job_title: _builtins.str
+    job_title: pulumi.Input[_builtins.str]
     """
     Job Title.
     """
-    managed_by_scim: _builtins.bool
+    managed_by_scim: pulumi.Input[_builtins.bool]
     """
     Managed By Scim.
     """
-    managing_organization_id: _builtins.str
+    managing_organization_id: pulumi.Input[_builtins.str]
     """
     Managing Organization ID.
     """
-    real_name: _builtins.str
+    real_name: pulumi.Input[_builtins.str]
     """
     Real Name.
     """
-    state: _builtins.str
+    state: pulumi.Input[_builtins.str]
     """
     State.
     """
-    user_email: _builtins.str
+    user_email: pulumi.Input[_builtins.str]
     """
     User Email.
     """
@@ -46169,29 +46169,29 @@ class GetOrganizationUserListUserUserInfoArgsDict(TypedDict):
 @pulumi.input_type
 class GetOrganizationUserListUserUserInfoArgs:
     def __init__(__self__, *,
-                 city: _builtins.str,
-                 country: _builtins.str,
-                 create_time: _builtins.str,
-                 department: _builtins.str,
-                 is_application_user: _builtins.bool,
-                 job_title: _builtins.str,
-                 managed_by_scim: _builtins.bool,
-                 managing_organization_id: _builtins.str,
-                 real_name: _builtins.str,
-                 state: _builtins.str,
-                 user_email: _builtins.str):
+                 city: pulumi.Input[_builtins.str],
+                 country: pulumi.Input[_builtins.str],
+                 create_time: pulumi.Input[_builtins.str],
+                 department: pulumi.Input[_builtins.str],
+                 is_application_user: pulumi.Input[_builtins.bool],
+                 job_title: pulumi.Input[_builtins.str],
+                 managed_by_scim: pulumi.Input[_builtins.bool],
+                 managing_organization_id: pulumi.Input[_builtins.str],
+                 real_name: pulumi.Input[_builtins.str],
+                 state: pulumi.Input[_builtins.str],
+                 user_email: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str city: City.
-        :param _builtins.str country: Country.
-        :param _builtins.str create_time: Creation time.
-        :param _builtins.str department: Department.
-        :param _builtins.bool is_application_user: Is Application User.
-        :param _builtins.str job_title: Job Title.
-        :param _builtins.bool managed_by_scim: Managed By Scim.
-        :param _builtins.str managing_organization_id: Managing Organization ID.
-        :param _builtins.str real_name: Real Name.
-        :param _builtins.str state: State.
-        :param _builtins.str user_email: User Email.
+        :param pulumi.Input[_builtins.str] city: City.
+        :param pulumi.Input[_builtins.str] country: Country.
+        :param pulumi.Input[_builtins.str] create_time: Creation time.
+        :param pulumi.Input[_builtins.str] department: Department.
+        :param pulumi.Input[_builtins.bool] is_application_user: Is Application User.
+        :param pulumi.Input[_builtins.str] job_title: Job Title.
+        :param pulumi.Input[_builtins.bool] managed_by_scim: Managed By Scim.
+        :param pulumi.Input[_builtins.str] managing_organization_id: Managing Organization ID.
+        :param pulumi.Input[_builtins.str] real_name: Real Name.
+        :param pulumi.Input[_builtins.str] state: State.
+        :param pulumi.Input[_builtins.str] user_email: User Email.
         """
         pulumi.set(__self__, "city", city)
         pulumi.set(__self__, "country", country)
@@ -46207,139 +46207,139 @@ class GetOrganizationUserListUserUserInfoArgs:
 
     @_builtins.property
     @pulumi.getter
-    def city(self) -> _builtins.str:
+    def city(self) -> pulumi.Input[_builtins.str]:
         """
         City.
         """
         return pulumi.get(self, "city")
 
     @city.setter
-    def city(self, value: _builtins.str):
+    def city(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "city", value)
 
     @_builtins.property
     @pulumi.getter
-    def country(self) -> _builtins.str:
+    def country(self) -> pulumi.Input[_builtins.str]:
         """
         Country.
         """
         return pulumi.get(self, "country")
 
     @country.setter
-    def country(self, value: _builtins.str):
+    def country(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "country", value)
 
     @_builtins.property
     @pulumi.getter(name="createTime")
-    def create_time(self) -> _builtins.str:
+    def create_time(self) -> pulumi.Input[_builtins.str]:
         """
         Creation time.
         """
         return pulumi.get(self, "create_time")
 
     @create_time.setter
-    def create_time(self, value: _builtins.str):
+    def create_time(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "create_time", value)
 
     @_builtins.property
     @pulumi.getter
-    def department(self) -> _builtins.str:
+    def department(self) -> pulumi.Input[_builtins.str]:
         """
         Department.
         """
         return pulumi.get(self, "department")
 
     @department.setter
-    def department(self, value: _builtins.str):
+    def department(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "department", value)
 
     @_builtins.property
     @pulumi.getter(name="isApplicationUser")
-    def is_application_user(self) -> _builtins.bool:
+    def is_application_user(self) -> pulumi.Input[_builtins.bool]:
         """
         Is Application User.
         """
         return pulumi.get(self, "is_application_user")
 
     @is_application_user.setter
-    def is_application_user(self, value: _builtins.bool):
+    def is_application_user(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "is_application_user", value)
 
     @_builtins.property
     @pulumi.getter(name="jobTitle")
-    def job_title(self) -> _builtins.str:
+    def job_title(self) -> pulumi.Input[_builtins.str]:
         """
         Job Title.
         """
         return pulumi.get(self, "job_title")
 
     @job_title.setter
-    def job_title(self, value: _builtins.str):
+    def job_title(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "job_title", value)
 
     @_builtins.property
     @pulumi.getter(name="managedByScim")
-    def managed_by_scim(self) -> _builtins.bool:
+    def managed_by_scim(self) -> pulumi.Input[_builtins.bool]:
         """
         Managed By Scim.
         """
         return pulumi.get(self, "managed_by_scim")
 
     @managed_by_scim.setter
-    def managed_by_scim(self, value: _builtins.bool):
+    def managed_by_scim(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "managed_by_scim", value)
 
     @_builtins.property
     @pulumi.getter(name="managingOrganizationId")
-    def managing_organization_id(self) -> _builtins.str:
+    def managing_organization_id(self) -> pulumi.Input[_builtins.str]:
         """
         Managing Organization ID.
         """
         return pulumi.get(self, "managing_organization_id")
 
     @managing_organization_id.setter
-    def managing_organization_id(self, value: _builtins.str):
+    def managing_organization_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "managing_organization_id", value)
 
     @_builtins.property
     @pulumi.getter(name="realName")
-    def real_name(self) -> _builtins.str:
+    def real_name(self) -> pulumi.Input[_builtins.str]:
         """
         Real Name.
         """
         return pulumi.get(self, "real_name")
 
     @real_name.setter
-    def real_name(self, value: _builtins.str):
+    def real_name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "real_name", value)
 
     @_builtins.property
     @pulumi.getter
-    def state(self) -> _builtins.str:
+    def state(self) -> pulumi.Input[_builtins.str]:
         """
         State.
         """
         return pulumi.get(self, "state")
 
     @state.setter
-    def state(self, value: _builtins.str):
+    def state(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "state", value)
 
     @_builtins.property
     @pulumi.getter(name="userEmail")
-    def user_email(self) -> _builtins.str:
+    def user_email(self) -> pulumi.Input[_builtins.str]:
         """
         User Email.
         """
         return pulumi.get(self, "user_email")
 
     @user_email.setter
-    def user_email(self, value: _builtins.str):
+    def user_email(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "user_email", value)
 
 
 class GetOrganizationVpcTimeoutsArgsDict(TypedDict):
-    read: NotRequired[_builtins.str]
+    read: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
     """
@@ -46347,28 +46347,28 @@ class GetOrganizationVpcTimeoutsArgsDict(TypedDict):
 @pulumi.input_type
 class GetOrganizationVpcTimeoutsArgs:
     def __init__(__self__, *,
-                 read: Optional[_builtins.str] = None):
+                 read: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param pulumi.Input[_builtins.str] read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         if read is not None:
             pulumi.set(__self__, "read", read)
 
     @_builtins.property
     @pulumi.getter
-    def read(self) -> Optional[_builtins.str]:
+    def read(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         return pulumi.get(self, "read")
 
     @read.setter
-    def read(self, value: Optional[_builtins.str]):
+    def read(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "read", value)
 
 
 class GetOrganizationalUnitTimeoutsArgsDict(TypedDict):
-    read: NotRequired[_builtins.str]
+    read: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
     """
@@ -46376,28 +46376,28 @@ class GetOrganizationalUnitTimeoutsArgsDict(TypedDict):
 @pulumi.input_type
 class GetOrganizationalUnitTimeoutsArgs:
     def __init__(__self__, *,
-                 read: Optional[_builtins.str] = None):
+                 read: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param pulumi.Input[_builtins.str] read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         if read is not None:
             pulumi.set(__self__, "read", read)
 
     @_builtins.property
     @pulumi.getter
-    def read(self) -> Optional[_builtins.str]:
+    def read(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         return pulumi.get(self, "read")
 
     @read.setter
-    def read(self, value: Optional[_builtins.str]):
+    def read(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "read", value)
 
 
 class GetPgDatabaseTimeoutsArgsDict(TypedDict):
-    read: NotRequired[_builtins.str]
+    read: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
     """
@@ -46405,28 +46405,28 @@ class GetPgDatabaseTimeoutsArgsDict(TypedDict):
 @pulumi.input_type
 class GetPgDatabaseTimeoutsArgs:
     def __init__(__self__, *,
-                 read: Optional[_builtins.str] = None):
+                 read: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param pulumi.Input[_builtins.str] read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         if read is not None:
             pulumi.set(__self__, "read", read)
 
     @_builtins.property
     @pulumi.getter
-    def read(self) -> Optional[_builtins.str]:
+    def read(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         return pulumi.get(self, "read")
 
     @read.setter
-    def read(self, value: Optional[_builtins.str]):
+    def read(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "read", value)
 
 
 class GetPgUserTimeoutsArgsDict(TypedDict):
-    read: NotRequired[_builtins.str]
+    read: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
     """
@@ -46434,28 +46434,28 @@ class GetPgUserTimeoutsArgsDict(TypedDict):
 @pulumi.input_type
 class GetPgUserTimeoutsArgs:
     def __init__(__self__, *,
-                 read: Optional[_builtins.str] = None):
+                 read: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param pulumi.Input[_builtins.str] read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         if read is not None:
             pulumi.set(__self__, "read", read)
 
     @_builtins.property
     @pulumi.getter
-    def read(self) -> Optional[_builtins.str]:
+    def read(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         return pulumi.get(self, "read")
 
     @read.setter
-    def read(self, value: Optional[_builtins.str]):
+    def read(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "read", value)
 
 
 class GetProjectVpcTimeoutsArgsDict(TypedDict):
-    read: NotRequired[_builtins.str]
+    read: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
     """
@@ -46463,100 +46463,100 @@ class GetProjectVpcTimeoutsArgsDict(TypedDict):
 @pulumi.input_type
 class GetProjectVpcTimeoutsArgs:
     def __init__(__self__, *,
-                 read: Optional[_builtins.str] = None):
+                 read: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param pulumi.Input[_builtins.str] read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         if read is not None:
             pulumi.set(__self__, "read", read)
 
     @_builtins.property
     @pulumi.getter
-    def read(self) -> Optional[_builtins.str]:
+    def read(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         return pulumi.get(self, "read")
 
     @read.setter
-    def read(self, value: Optional[_builtins.str]):
+    def read(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "read", value)
 
 
 class GetServiceListServiceArgsDict(TypedDict):
-    cloud_description: _builtins.str
+    cloud_description: pulumi.Input[_builtins.str]
     """
     Cloud provider and location.
     """
-    cloud_name: _builtins.str
+    cloud_name: pulumi.Input[_builtins.str]
     """
     Target cloud.
     """
-    cmk_id: _builtins.str
+    cmk_id: pulumi.Input[_builtins.str]
     """
     Active Customer Managed Key identifier (CMK ID).
     """
-    create_time: _builtins.str
+    create_time: pulumi.Input[_builtins.str]
     """
     Service creation timestamp (ISO 8601).
     """
-    disk_space_mb: _builtins.int
+    disk_space_mb: pulumi.Input[_builtins.int]
     """
     Megabytes of disk space for data storage.
     """
-    first_use_time: _builtins.str
+    first_use_time: pulumi.Input[_builtins.str]
     """
     Timestamp when the service was first used (ISO 8601), null if it has not been used yet.
     """
-    is_cluster_plan: _builtins.bool
+    is_cluster_plan: pulumi.Input[_builtins.bool]
     """
     True when the service uses a cluster plan with dedicated node groups.
     """
-    node_count: _builtins.int
+    node_count: pulumi.Input[_builtins.int]
     """
     Number of service nodes in the active plan.
     """
-    node_cpu_count: _builtins.int
+    node_cpu_count: pulumi.Input[_builtins.int]
     """
     Number of CPUs for each node.
     """
-    node_memory_mb: _builtins.float
+    node_memory_mb: pulumi.Input[_builtins.float]
     """
     Megabytes of memory for each node.
     """
-    plan: _builtins.str
+    plan: pulumi.Input[_builtins.str]
     """
     Subscription plan.
     """
-    project_vpc_id: _builtins.str
+    project_vpc_id: pulumi.Input[_builtins.str]
     """
     Project VPC ID.
     """
-    service_name: _builtins.str
+    service_name: pulumi.Input[_builtins.str]
     """
     Service name.
     """
-    service_type: _builtins.str
+    service_type: pulumi.Input[_builtins.str]
     """
     Service type code.
     """
-    service_type_description: _builtins.str
+    service_type_description: pulumi.Input[_builtins.str]
     """
     Single line description of the service.
     """
-    service_uri: _builtins.str
+    service_uri: pulumi.Input[_builtins.str]
     """
     URI for connecting to the service (may be null).
     """
-    state: _builtins.str
+    state: pulumi.Input[_builtins.str]
     """
     State of the service. The possible values are `POWEROFF`, `REBALANCING`, `REBUILDING` and `RUNNING`.
     """
-    termination_protection: _builtins.bool
+    termination_protection: pulumi.Input[_builtins.bool]
     """
     Service is protected against termination and powering off.
     """
-    update_time: _builtins.str
+    update_time: pulumi.Input[_builtins.str]
     """
     Service last update timestamp (ISO 8601).
     """
@@ -46564,45 +46564,45 @@ class GetServiceListServiceArgsDict(TypedDict):
 @pulumi.input_type
 class GetServiceListServiceArgs:
     def __init__(__self__, *,
-                 cloud_description: _builtins.str,
-                 cloud_name: _builtins.str,
-                 cmk_id: _builtins.str,
-                 create_time: _builtins.str,
-                 disk_space_mb: _builtins.int,
-                 first_use_time: _builtins.str,
-                 is_cluster_plan: _builtins.bool,
-                 node_count: _builtins.int,
-                 node_cpu_count: _builtins.int,
-                 node_memory_mb: _builtins.float,
-                 plan: _builtins.str,
-                 project_vpc_id: _builtins.str,
-                 service_name: _builtins.str,
-                 service_type: _builtins.str,
-                 service_type_description: _builtins.str,
-                 service_uri: _builtins.str,
-                 state: _builtins.str,
-                 termination_protection: _builtins.bool,
-                 update_time: _builtins.str):
+                 cloud_description: pulumi.Input[_builtins.str],
+                 cloud_name: pulumi.Input[_builtins.str],
+                 cmk_id: pulumi.Input[_builtins.str],
+                 create_time: pulumi.Input[_builtins.str],
+                 disk_space_mb: pulumi.Input[_builtins.int],
+                 first_use_time: pulumi.Input[_builtins.str],
+                 is_cluster_plan: pulumi.Input[_builtins.bool],
+                 node_count: pulumi.Input[_builtins.int],
+                 node_cpu_count: pulumi.Input[_builtins.int],
+                 node_memory_mb: pulumi.Input[_builtins.float],
+                 plan: pulumi.Input[_builtins.str],
+                 project_vpc_id: pulumi.Input[_builtins.str],
+                 service_name: pulumi.Input[_builtins.str],
+                 service_type: pulumi.Input[_builtins.str],
+                 service_type_description: pulumi.Input[_builtins.str],
+                 service_uri: pulumi.Input[_builtins.str],
+                 state: pulumi.Input[_builtins.str],
+                 termination_protection: pulumi.Input[_builtins.bool],
+                 update_time: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str cloud_description: Cloud provider and location.
-        :param _builtins.str cloud_name: Target cloud.
-        :param _builtins.str cmk_id: Active Customer Managed Key identifier (CMK ID).
-        :param _builtins.str create_time: Service creation timestamp (ISO 8601).
-        :param _builtins.int disk_space_mb: Megabytes of disk space for data storage.
-        :param _builtins.str first_use_time: Timestamp when the service was first used (ISO 8601), null if it has not been used yet.
-        :param _builtins.bool is_cluster_plan: True when the service uses a cluster plan with dedicated node groups.
-        :param _builtins.int node_count: Number of service nodes in the active plan.
-        :param _builtins.int node_cpu_count: Number of CPUs for each node.
-        :param _builtins.float node_memory_mb: Megabytes of memory for each node.
-        :param _builtins.str plan: Subscription plan.
-        :param _builtins.str project_vpc_id: Project VPC ID.
-        :param _builtins.str service_name: Service name.
-        :param _builtins.str service_type: Service type code.
-        :param _builtins.str service_type_description: Single line description of the service.
-        :param _builtins.str service_uri: URI for connecting to the service (may be null).
-        :param _builtins.str state: State of the service. The possible values are `POWEROFF`, `REBALANCING`, `REBUILDING` and `RUNNING`.
-        :param _builtins.bool termination_protection: Service is protected against termination and powering off.
-        :param _builtins.str update_time: Service last update timestamp (ISO 8601).
+        :param pulumi.Input[_builtins.str] cloud_description: Cloud provider and location.
+        :param pulumi.Input[_builtins.str] cloud_name: Target cloud.
+        :param pulumi.Input[_builtins.str] cmk_id: Active Customer Managed Key identifier (CMK ID).
+        :param pulumi.Input[_builtins.str] create_time: Service creation timestamp (ISO 8601).
+        :param pulumi.Input[_builtins.int] disk_space_mb: Megabytes of disk space for data storage.
+        :param pulumi.Input[_builtins.str] first_use_time: Timestamp when the service was first used (ISO 8601), null if it has not been used yet.
+        :param pulumi.Input[_builtins.bool] is_cluster_plan: True when the service uses a cluster plan with dedicated node groups.
+        :param pulumi.Input[_builtins.int] node_count: Number of service nodes in the active plan.
+        :param pulumi.Input[_builtins.int] node_cpu_count: Number of CPUs for each node.
+        :param pulumi.Input[_builtins.float] node_memory_mb: Megabytes of memory for each node.
+        :param pulumi.Input[_builtins.str] plan: Subscription plan.
+        :param pulumi.Input[_builtins.str] project_vpc_id: Project VPC ID.
+        :param pulumi.Input[_builtins.str] service_name: Service name.
+        :param pulumi.Input[_builtins.str] service_type: Service type code.
+        :param pulumi.Input[_builtins.str] service_type_description: Single line description of the service.
+        :param pulumi.Input[_builtins.str] service_uri: URI for connecting to the service (may be null).
+        :param pulumi.Input[_builtins.str] state: State of the service. The possible values are `POWEROFF`, `REBALANCING`, `REBUILDING` and `RUNNING`.
+        :param pulumi.Input[_builtins.bool] termination_protection: Service is protected against termination and powering off.
+        :param pulumi.Input[_builtins.str] update_time: Service last update timestamp (ISO 8601).
         """
         pulumi.set(__self__, "cloud_description", cloud_description)
         pulumi.set(__self__, "cloud_name", cloud_name)
@@ -46626,235 +46626,235 @@ class GetServiceListServiceArgs:
 
     @_builtins.property
     @pulumi.getter(name="cloudDescription")
-    def cloud_description(self) -> _builtins.str:
+    def cloud_description(self) -> pulumi.Input[_builtins.str]:
         """
         Cloud provider and location.
         """
         return pulumi.get(self, "cloud_description")
 
     @cloud_description.setter
-    def cloud_description(self, value: _builtins.str):
+    def cloud_description(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "cloud_description", value)
 
     @_builtins.property
     @pulumi.getter(name="cloudName")
-    def cloud_name(self) -> _builtins.str:
+    def cloud_name(self) -> pulumi.Input[_builtins.str]:
         """
         Target cloud.
         """
         return pulumi.get(self, "cloud_name")
 
     @cloud_name.setter
-    def cloud_name(self, value: _builtins.str):
+    def cloud_name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "cloud_name", value)
 
     @_builtins.property
     @pulumi.getter(name="cmkId")
-    def cmk_id(self) -> _builtins.str:
+    def cmk_id(self) -> pulumi.Input[_builtins.str]:
         """
         Active Customer Managed Key identifier (CMK ID).
         """
         return pulumi.get(self, "cmk_id")
 
     @cmk_id.setter
-    def cmk_id(self, value: _builtins.str):
+    def cmk_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "cmk_id", value)
 
     @_builtins.property
     @pulumi.getter(name="createTime")
-    def create_time(self) -> _builtins.str:
+    def create_time(self) -> pulumi.Input[_builtins.str]:
         """
         Service creation timestamp (ISO 8601).
         """
         return pulumi.get(self, "create_time")
 
     @create_time.setter
-    def create_time(self, value: _builtins.str):
+    def create_time(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "create_time", value)
 
     @_builtins.property
     @pulumi.getter(name="diskSpaceMb")
-    def disk_space_mb(self) -> _builtins.int:
+    def disk_space_mb(self) -> pulumi.Input[_builtins.int]:
         """
         Megabytes of disk space for data storage.
         """
         return pulumi.get(self, "disk_space_mb")
 
     @disk_space_mb.setter
-    def disk_space_mb(self, value: _builtins.int):
+    def disk_space_mb(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "disk_space_mb", value)
 
     @_builtins.property
     @pulumi.getter(name="firstUseTime")
-    def first_use_time(self) -> _builtins.str:
+    def first_use_time(self) -> pulumi.Input[_builtins.str]:
         """
         Timestamp when the service was first used (ISO 8601), null if it has not been used yet.
         """
         return pulumi.get(self, "first_use_time")
 
     @first_use_time.setter
-    def first_use_time(self, value: _builtins.str):
+    def first_use_time(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "first_use_time", value)
 
     @_builtins.property
     @pulumi.getter(name="isClusterPlan")
-    def is_cluster_plan(self) -> _builtins.bool:
+    def is_cluster_plan(self) -> pulumi.Input[_builtins.bool]:
         """
         True when the service uses a cluster plan with dedicated node groups.
         """
         return pulumi.get(self, "is_cluster_plan")
 
     @is_cluster_plan.setter
-    def is_cluster_plan(self, value: _builtins.bool):
+    def is_cluster_plan(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "is_cluster_plan", value)
 
     @_builtins.property
     @pulumi.getter(name="nodeCount")
-    def node_count(self) -> _builtins.int:
+    def node_count(self) -> pulumi.Input[_builtins.int]:
         """
         Number of service nodes in the active plan.
         """
         return pulumi.get(self, "node_count")
 
     @node_count.setter
-    def node_count(self, value: _builtins.int):
+    def node_count(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "node_count", value)
 
     @_builtins.property
     @pulumi.getter(name="nodeCpuCount")
-    def node_cpu_count(self) -> _builtins.int:
+    def node_cpu_count(self) -> pulumi.Input[_builtins.int]:
         """
         Number of CPUs for each node.
         """
         return pulumi.get(self, "node_cpu_count")
 
     @node_cpu_count.setter
-    def node_cpu_count(self, value: _builtins.int):
+    def node_cpu_count(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "node_cpu_count", value)
 
     @_builtins.property
     @pulumi.getter(name="nodeMemoryMb")
-    def node_memory_mb(self) -> _builtins.float:
+    def node_memory_mb(self) -> pulumi.Input[_builtins.float]:
         """
         Megabytes of memory for each node.
         """
         return pulumi.get(self, "node_memory_mb")
 
     @node_memory_mb.setter
-    def node_memory_mb(self, value: _builtins.float):
+    def node_memory_mb(self, value: pulumi.Input[_builtins.float]):
         pulumi.set(self, "node_memory_mb", value)
 
     @_builtins.property
     @pulumi.getter
-    def plan(self) -> _builtins.str:
+    def plan(self) -> pulumi.Input[_builtins.str]:
         """
         Subscription plan.
         """
         return pulumi.get(self, "plan")
 
     @plan.setter
-    def plan(self, value: _builtins.str):
+    def plan(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "plan", value)
 
     @_builtins.property
     @pulumi.getter(name="projectVpcId")
-    def project_vpc_id(self) -> _builtins.str:
+    def project_vpc_id(self) -> pulumi.Input[_builtins.str]:
         """
         Project VPC ID.
         """
         return pulumi.get(self, "project_vpc_id")
 
     @project_vpc_id.setter
-    def project_vpc_id(self, value: _builtins.str):
+    def project_vpc_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "project_vpc_id", value)
 
     @_builtins.property
     @pulumi.getter(name="serviceName")
-    def service_name(self) -> _builtins.str:
+    def service_name(self) -> pulumi.Input[_builtins.str]:
         """
         Service name.
         """
         return pulumi.get(self, "service_name")
 
     @service_name.setter
-    def service_name(self, value: _builtins.str):
+    def service_name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "service_name", value)
 
     @_builtins.property
     @pulumi.getter(name="serviceType")
-    def service_type(self) -> _builtins.str:
+    def service_type(self) -> pulumi.Input[_builtins.str]:
         """
         Service type code.
         """
         return pulumi.get(self, "service_type")
 
     @service_type.setter
-    def service_type(self, value: _builtins.str):
+    def service_type(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "service_type", value)
 
     @_builtins.property
     @pulumi.getter(name="serviceTypeDescription")
-    def service_type_description(self) -> _builtins.str:
+    def service_type_description(self) -> pulumi.Input[_builtins.str]:
         """
         Single line description of the service.
         """
         return pulumi.get(self, "service_type_description")
 
     @service_type_description.setter
-    def service_type_description(self, value: _builtins.str):
+    def service_type_description(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "service_type_description", value)
 
     @_builtins.property
     @pulumi.getter(name="serviceUri")
-    def service_uri(self) -> _builtins.str:
+    def service_uri(self) -> pulumi.Input[_builtins.str]:
         """
         URI for connecting to the service (may be null).
         """
         return pulumi.get(self, "service_uri")
 
     @service_uri.setter
-    def service_uri(self, value: _builtins.str):
+    def service_uri(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "service_uri", value)
 
     @_builtins.property
     @pulumi.getter
-    def state(self) -> _builtins.str:
+    def state(self) -> pulumi.Input[_builtins.str]:
         """
         State of the service. The possible values are `POWEROFF`, `REBALANCING`, `REBUILDING` and `RUNNING`.
         """
         return pulumi.get(self, "state")
 
     @state.setter
-    def state(self, value: _builtins.str):
+    def state(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "state", value)
 
     @_builtins.property
     @pulumi.getter(name="terminationProtection")
-    def termination_protection(self) -> _builtins.bool:
+    def termination_protection(self) -> pulumi.Input[_builtins.bool]:
         """
         Service is protected against termination and powering off.
         """
         return pulumi.get(self, "termination_protection")
 
     @termination_protection.setter
-    def termination_protection(self, value: _builtins.bool):
+    def termination_protection(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "termination_protection", value)
 
     @_builtins.property
     @pulumi.getter(name="updateTime")
-    def update_time(self) -> _builtins.str:
+    def update_time(self) -> pulumi.Input[_builtins.str]:
         """
         Service last update timestamp (ISO 8601).
         """
         return pulumi.get(self, "update_time")
 
     @update_time.setter
-    def update_time(self, value: _builtins.str):
+    def update_time(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "update_time", value)
 
 
 class GetServiceListTimeoutsArgsDict(TypedDict):
-    read: NotRequired[_builtins.str]
+    read: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
     """
@@ -46862,52 +46862,52 @@ class GetServiceListTimeoutsArgsDict(TypedDict):
 @pulumi.input_type
 class GetServiceListTimeoutsArgs:
     def __init__(__self__, *,
-                 read: Optional[_builtins.str] = None):
+                 read: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param pulumi.Input[_builtins.str] read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         if read is not None:
             pulumi.set(__self__, "read", read)
 
     @_builtins.property
     @pulumi.getter
-    def read(self) -> Optional[_builtins.str]:
+    def read(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         return pulumi.get(self, "read")
 
     @read.setter
-    def read(self, value: Optional[_builtins.str]):
+    def read(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "read", value)
 
 
 class GetServicePlanBackupConfigArgsDict(TypedDict):
-    frequent_interval_minutes: _builtins.int
+    frequent_interval_minutes: pulumi.Input[_builtins.int]
     """
     Interval of taking a frequent backup in service types supporting different backup schedules.
     """
-    frequent_oldest_age_minutes: _builtins.int
+    frequent_oldest_age_minutes: pulumi.Input[_builtins.int]
     """
     Maximum age of the oldest frequent backup in service types supporting different backup schedules.
     """
-    infrequent_interval_minutes: _builtins.int
+    infrequent_interval_minutes: pulumi.Input[_builtins.int]
     """
     Interval of taking an infrequent backup in service types supporting different backup schedules.
     """
-    infrequent_oldest_age_minutes: _builtins.int
+    infrequent_oldest_age_minutes: pulumi.Input[_builtins.int]
     """
     Maximum age of the oldest infrequent backup in service types supporting different backup schedules.
     """
-    interval: _builtins.int
+    interval: pulumi.Input[_builtins.int]
     """
     The interval, in hours, at which backups are generated. For some services, like PostgreSQL, this is the interval at which full snapshots are taken and continuous incremental backup stream is maintained in addition to that.
     """
-    max_count: _builtins.int
+    max_count: pulumi.Input[_builtins.int]
     """
     Maximum number of backups to keep. Zero when no backups are created.
     """
-    recovery_mode: _builtins.str
+    recovery_mode: pulumi.Input[_builtins.str]
     """
     Mechanism how backups can be restored. 'basic' means a backup is restored as is so that the system is restored to the state it was when the backup was generated. 'pitr' means point-in-time-recovery, which allows restoring the system to any state since the first available full snapshot. The possible values are `basic` and `pitr`.
     """
@@ -46915,21 +46915,21 @@ class GetServicePlanBackupConfigArgsDict(TypedDict):
 @pulumi.input_type
 class GetServicePlanBackupConfigArgs:
     def __init__(__self__, *,
-                 frequent_interval_minutes: _builtins.int,
-                 frequent_oldest_age_minutes: _builtins.int,
-                 infrequent_interval_minutes: _builtins.int,
-                 infrequent_oldest_age_minutes: _builtins.int,
-                 interval: _builtins.int,
-                 max_count: _builtins.int,
-                 recovery_mode: _builtins.str):
+                 frequent_interval_minutes: pulumi.Input[_builtins.int],
+                 frequent_oldest_age_minutes: pulumi.Input[_builtins.int],
+                 infrequent_interval_minutes: pulumi.Input[_builtins.int],
+                 infrequent_oldest_age_minutes: pulumi.Input[_builtins.int],
+                 interval: pulumi.Input[_builtins.int],
+                 max_count: pulumi.Input[_builtins.int],
+                 recovery_mode: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.int frequent_interval_minutes: Interval of taking a frequent backup in service types supporting different backup schedules.
-        :param _builtins.int frequent_oldest_age_minutes: Maximum age of the oldest frequent backup in service types supporting different backup schedules.
-        :param _builtins.int infrequent_interval_minutes: Interval of taking an infrequent backup in service types supporting different backup schedules.
-        :param _builtins.int infrequent_oldest_age_minutes: Maximum age of the oldest infrequent backup in service types supporting different backup schedules.
-        :param _builtins.int interval: The interval, in hours, at which backups are generated. For some services, like PostgreSQL, this is the interval at which full snapshots are taken and continuous incremental backup stream is maintained in addition to that.
-        :param _builtins.int max_count: Maximum number of backups to keep. Zero when no backups are created.
-        :param _builtins.str recovery_mode: Mechanism how backups can be restored. 'basic' means a backup is restored as is so that the system is restored to the state it was when the backup was generated. 'pitr' means point-in-time-recovery, which allows restoring the system to any state since the first available full snapshot. The possible values are `basic` and `pitr`.
+        :param pulumi.Input[_builtins.int] frequent_interval_minutes: Interval of taking a frequent backup in service types supporting different backup schedules.
+        :param pulumi.Input[_builtins.int] frequent_oldest_age_minutes: Maximum age of the oldest frequent backup in service types supporting different backup schedules.
+        :param pulumi.Input[_builtins.int] infrequent_interval_minutes: Interval of taking an infrequent backup in service types supporting different backup schedules.
+        :param pulumi.Input[_builtins.int] infrequent_oldest_age_minutes: Maximum age of the oldest infrequent backup in service types supporting different backup schedules.
+        :param pulumi.Input[_builtins.int] interval: The interval, in hours, at which backups are generated. For some services, like PostgreSQL, this is the interval at which full snapshots are taken and continuous incremental backup stream is maintained in addition to that.
+        :param pulumi.Input[_builtins.int] max_count: Maximum number of backups to keep. Zero when no backups are created.
+        :param pulumi.Input[_builtins.str] recovery_mode: Mechanism how backups can be restored. 'basic' means a backup is restored as is so that the system is restored to the state it was when the backup was generated. 'pitr' means point-in-time-recovery, which allows restoring the system to any state since the first available full snapshot. The possible values are `basic` and `pitr`.
         """
         pulumi.set(__self__, "frequent_interval_minutes", frequent_interval_minutes)
         pulumi.set(__self__, "frequent_oldest_age_minutes", frequent_oldest_age_minutes)
@@ -46941,123 +46941,123 @@ class GetServicePlanBackupConfigArgs:
 
     @_builtins.property
     @pulumi.getter(name="frequentIntervalMinutes")
-    def frequent_interval_minutes(self) -> _builtins.int:
+    def frequent_interval_minutes(self) -> pulumi.Input[_builtins.int]:
         """
         Interval of taking a frequent backup in service types supporting different backup schedules.
         """
         return pulumi.get(self, "frequent_interval_minutes")
 
     @frequent_interval_minutes.setter
-    def frequent_interval_minutes(self, value: _builtins.int):
+    def frequent_interval_minutes(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "frequent_interval_minutes", value)
 
     @_builtins.property
     @pulumi.getter(name="frequentOldestAgeMinutes")
-    def frequent_oldest_age_minutes(self) -> _builtins.int:
+    def frequent_oldest_age_minutes(self) -> pulumi.Input[_builtins.int]:
         """
         Maximum age of the oldest frequent backup in service types supporting different backup schedules.
         """
         return pulumi.get(self, "frequent_oldest_age_minutes")
 
     @frequent_oldest_age_minutes.setter
-    def frequent_oldest_age_minutes(self, value: _builtins.int):
+    def frequent_oldest_age_minutes(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "frequent_oldest_age_minutes", value)
 
     @_builtins.property
     @pulumi.getter(name="infrequentIntervalMinutes")
-    def infrequent_interval_minutes(self) -> _builtins.int:
+    def infrequent_interval_minutes(self) -> pulumi.Input[_builtins.int]:
         """
         Interval of taking an infrequent backup in service types supporting different backup schedules.
         """
         return pulumi.get(self, "infrequent_interval_minutes")
 
     @infrequent_interval_minutes.setter
-    def infrequent_interval_minutes(self, value: _builtins.int):
+    def infrequent_interval_minutes(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "infrequent_interval_minutes", value)
 
     @_builtins.property
     @pulumi.getter(name="infrequentOldestAgeMinutes")
-    def infrequent_oldest_age_minutes(self) -> _builtins.int:
+    def infrequent_oldest_age_minutes(self) -> pulumi.Input[_builtins.int]:
         """
         Maximum age of the oldest infrequent backup in service types supporting different backup schedules.
         """
         return pulumi.get(self, "infrequent_oldest_age_minutes")
 
     @infrequent_oldest_age_minutes.setter
-    def infrequent_oldest_age_minutes(self, value: _builtins.int):
+    def infrequent_oldest_age_minutes(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "infrequent_oldest_age_minutes", value)
 
     @_builtins.property
     @pulumi.getter
-    def interval(self) -> _builtins.int:
+    def interval(self) -> pulumi.Input[_builtins.int]:
         """
         The interval, in hours, at which backups are generated. For some services, like PostgreSQL, this is the interval at which full snapshots are taken and continuous incremental backup stream is maintained in addition to that.
         """
         return pulumi.get(self, "interval")
 
     @interval.setter
-    def interval(self, value: _builtins.int):
+    def interval(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "interval", value)
 
     @_builtins.property
     @pulumi.getter(name="maxCount")
-    def max_count(self) -> _builtins.int:
+    def max_count(self) -> pulumi.Input[_builtins.int]:
         """
         Maximum number of backups to keep. Zero when no backups are created.
         """
         return pulumi.get(self, "max_count")
 
     @max_count.setter
-    def max_count(self, value: _builtins.int):
+    def max_count(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "max_count", value)
 
     @_builtins.property
     @pulumi.getter(name="recoveryMode")
-    def recovery_mode(self) -> _builtins.str:
+    def recovery_mode(self) -> pulumi.Input[_builtins.str]:
         """
         Mechanism how backups can be restored. 'basic' means a backup is restored as is so that the system is restored to the state it was when the backup was generated. 'pitr' means point-in-time-recovery, which allows restoring the system to any state since the first available full snapshot. The possible values are `basic` and `pitr`.
         """
         return pulumi.get(self, "recovery_mode")
 
     @recovery_mode.setter
-    def recovery_mode(self, value: _builtins.str):
+    def recovery_mode(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "recovery_mode", value)
 
 
 class GetServicePlanListServicePlanArgsDict(TypedDict):
-    is_cluster_plan: _builtins.bool
+    is_cluster_plan: pulumi.Input[_builtins.bool]
     """
     True when the plan is a cluster plan with dedicated node groups.
     """
-    managed_cluster_plan: _builtins.bool
+    managed_cluster_plan: pulumi.Input[_builtins.bool]
     """
     True when the plan's topology is set via user config and its region price is per node.
     """
-    max_memory_percent: _builtins.int
+    max_memory_percent: pulumi.Input[_builtins.int]
     """
     Maximum amount of system memory as a percentage (0-100) the service can actually use after taking into account management overhead. This is relevant for memory bound services for which some service management operations require allocating proportional amount of memory on top the basic load.
     """
-    node_count: _builtins.int
+    node_count: pulumi.Input[_builtins.int]
     """
     Number of nodes in this service plan.
     """
-    primary_count: _builtins.int
+    primary_count: pulumi.Input[_builtins.int]
     """
     Number of primary nodes in this Valkey cluster service plan.
     """
-    regions: Mapping[str, 'GetServicePlanListServicePlanRegionsArgsDict']
+    regions: pulumi.Input[Mapping[str, pulumi.Input['GetServicePlanListServicePlanRegionsArgsDict']]]
     """
     Service plan hourly price per cloud region.
     """
-    service_plan: _builtins.str
+    service_plan: pulumi.Input[_builtins.str]
     """
     Subscription plan.
     """
-    service_type: _builtins.str
+    service_type: pulumi.Input[_builtins.str]
     """
     Service type code.
     """
-    shard_count: _builtins.int
+    shard_count: pulumi.Input[_builtins.int]
     """
     Number of shards in this service plan.
     """
@@ -47065,25 +47065,25 @@ class GetServicePlanListServicePlanArgsDict(TypedDict):
 @pulumi.input_type
 class GetServicePlanListServicePlanArgs:
     def __init__(__self__, *,
-                 is_cluster_plan: _builtins.bool,
-                 managed_cluster_plan: _builtins.bool,
-                 max_memory_percent: _builtins.int,
-                 node_count: _builtins.int,
-                 primary_count: _builtins.int,
-                 regions: Mapping[str, 'GetServicePlanListServicePlanRegionsArgs'],
-                 service_plan: _builtins.str,
-                 service_type: _builtins.str,
-                 shard_count: _builtins.int):
+                 is_cluster_plan: pulumi.Input[_builtins.bool],
+                 managed_cluster_plan: pulumi.Input[_builtins.bool],
+                 max_memory_percent: pulumi.Input[_builtins.int],
+                 node_count: pulumi.Input[_builtins.int],
+                 primary_count: pulumi.Input[_builtins.int],
+                 regions: pulumi.Input[Mapping[str, pulumi.Input['GetServicePlanListServicePlanRegionsArgs']]],
+                 service_plan: pulumi.Input[_builtins.str],
+                 service_type: pulumi.Input[_builtins.str],
+                 shard_count: pulumi.Input[_builtins.int]):
         """
-        :param _builtins.bool is_cluster_plan: True when the plan is a cluster plan with dedicated node groups.
-        :param _builtins.bool managed_cluster_plan: True when the plan's topology is set via user config and its region price is per node.
-        :param _builtins.int max_memory_percent: Maximum amount of system memory as a percentage (0-100) the service can actually use after taking into account management overhead. This is relevant for memory bound services for which some service management operations require allocating proportional amount of memory on top the basic load.
-        :param _builtins.int node_count: Number of nodes in this service plan.
-        :param _builtins.int primary_count: Number of primary nodes in this Valkey cluster service plan.
-        :param Mapping[str, 'GetServicePlanListServicePlanRegionsArgs'] regions: Service plan hourly price per cloud region.
-        :param _builtins.str service_plan: Subscription plan.
-        :param _builtins.str service_type: Service type code.
-        :param _builtins.int shard_count: Number of shards in this service plan.
+        :param pulumi.Input[_builtins.bool] is_cluster_plan: True when the plan is a cluster plan with dedicated node groups.
+        :param pulumi.Input[_builtins.bool] managed_cluster_plan: True when the plan's topology is set via user config and its region price is per node.
+        :param pulumi.Input[_builtins.int] max_memory_percent: Maximum amount of system memory as a percentage (0-100) the service can actually use after taking into account management overhead. This is relevant for memory bound services for which some service management operations require allocating proportional amount of memory on top the basic load.
+        :param pulumi.Input[_builtins.int] node_count: Number of nodes in this service plan.
+        :param pulumi.Input[_builtins.int] primary_count: Number of primary nodes in this Valkey cluster service plan.
+        :param pulumi.Input[Mapping[str, pulumi.Input['GetServicePlanListServicePlanRegionsArgs']]] regions: Service plan hourly price per cloud region.
+        :param pulumi.Input[_builtins.str] service_plan: Subscription plan.
+        :param pulumi.Input[_builtins.str] service_type: Service type code.
+        :param pulumi.Input[_builtins.int] shard_count: Number of shards in this service plan.
         """
         pulumi.set(__self__, "is_cluster_plan", is_cluster_plan)
         pulumi.set(__self__, "managed_cluster_plan", managed_cluster_plan)
@@ -47097,143 +47097,143 @@ class GetServicePlanListServicePlanArgs:
 
     @_builtins.property
     @pulumi.getter(name="isClusterPlan")
-    def is_cluster_plan(self) -> _builtins.bool:
+    def is_cluster_plan(self) -> pulumi.Input[_builtins.bool]:
         """
         True when the plan is a cluster plan with dedicated node groups.
         """
         return pulumi.get(self, "is_cluster_plan")
 
     @is_cluster_plan.setter
-    def is_cluster_plan(self, value: _builtins.bool):
+    def is_cluster_plan(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "is_cluster_plan", value)
 
     @_builtins.property
     @pulumi.getter(name="managedClusterPlan")
-    def managed_cluster_plan(self) -> _builtins.bool:
+    def managed_cluster_plan(self) -> pulumi.Input[_builtins.bool]:
         """
         True when the plan's topology is set via user config and its region price is per node.
         """
         return pulumi.get(self, "managed_cluster_plan")
 
     @managed_cluster_plan.setter
-    def managed_cluster_plan(self, value: _builtins.bool):
+    def managed_cluster_plan(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "managed_cluster_plan", value)
 
     @_builtins.property
     @pulumi.getter(name="maxMemoryPercent")
-    def max_memory_percent(self) -> _builtins.int:
+    def max_memory_percent(self) -> pulumi.Input[_builtins.int]:
         """
         Maximum amount of system memory as a percentage (0-100) the service can actually use after taking into account management overhead. This is relevant for memory bound services for which some service management operations require allocating proportional amount of memory on top the basic load.
         """
         return pulumi.get(self, "max_memory_percent")
 
     @max_memory_percent.setter
-    def max_memory_percent(self, value: _builtins.int):
+    def max_memory_percent(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "max_memory_percent", value)
 
     @_builtins.property
     @pulumi.getter(name="nodeCount")
-    def node_count(self) -> _builtins.int:
+    def node_count(self) -> pulumi.Input[_builtins.int]:
         """
         Number of nodes in this service plan.
         """
         return pulumi.get(self, "node_count")
 
     @node_count.setter
-    def node_count(self, value: _builtins.int):
+    def node_count(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "node_count", value)
 
     @_builtins.property
     @pulumi.getter(name="primaryCount")
-    def primary_count(self) -> _builtins.int:
+    def primary_count(self) -> pulumi.Input[_builtins.int]:
         """
         Number of primary nodes in this Valkey cluster service plan.
         """
         return pulumi.get(self, "primary_count")
 
     @primary_count.setter
-    def primary_count(self, value: _builtins.int):
+    def primary_count(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "primary_count", value)
 
     @_builtins.property
     @pulumi.getter
-    def regions(self) -> Mapping[str, 'GetServicePlanListServicePlanRegionsArgs']:
+    def regions(self) -> pulumi.Input[Mapping[str, pulumi.Input['GetServicePlanListServicePlanRegionsArgs']]]:
         """
         Service plan hourly price per cloud region.
         """
         return pulumi.get(self, "regions")
 
     @regions.setter
-    def regions(self, value: Mapping[str, 'GetServicePlanListServicePlanRegionsArgs']):
+    def regions(self, value: pulumi.Input[Mapping[str, pulumi.Input['GetServicePlanListServicePlanRegionsArgs']]]):
         pulumi.set(self, "regions", value)
 
     @_builtins.property
     @pulumi.getter(name="servicePlan")
-    def service_plan(self) -> _builtins.str:
+    def service_plan(self) -> pulumi.Input[_builtins.str]:
         """
         Subscription plan.
         """
         return pulumi.get(self, "service_plan")
 
     @service_plan.setter
-    def service_plan(self, value: _builtins.str):
+    def service_plan(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "service_plan", value)
 
     @_builtins.property
     @pulumi.getter(name="serviceType")
-    def service_type(self) -> _builtins.str:
+    def service_type(self) -> pulumi.Input[_builtins.str]:
         """
         Service type code.
         """
         return pulumi.get(self, "service_type")
 
     @service_type.setter
-    def service_type(self, value: _builtins.str):
+    def service_type(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "service_type", value)
 
     @_builtins.property
     @pulumi.getter(name="shardCount")
-    def shard_count(self) -> _builtins.int:
+    def shard_count(self) -> pulumi.Input[_builtins.int]:
         """
         Number of shards in this service plan.
         """
         return pulumi.get(self, "shard_count")
 
     @shard_count.setter
-    def shard_count(self, value: _builtins.int):
+    def shard_count(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "shard_count", value)
 
 
 class GetServicePlanListServicePlanRegionsArgsDict(TypedDict):
-    disk_space_cap_mb: _builtins.int
+    disk_space_cap_mb: pulumi.Input[_builtins.int]
     """
     Maximum amount of disk space possible for the plan in the given region.
     """
-    disk_space_gb_price_usd: _builtins.str
+    disk_space_gb_price_usd: pulumi.Input[_builtins.str]
     """
     Hourly additional disk space price per GiB in this region.
     """
-    disk_space_mb: _builtins.int
+    disk_space_mb: pulumi.Input[_builtins.int]
     """
     Combined amount of service disk space of all service nodes in megabytes.
     """
-    disk_space_step_mb: _builtins.int
+    disk_space_step_mb: pulumi.Input[_builtins.int]
     """
     Disk space change step size.
     """
-    node_cpu_count: _builtins.int
+    node_cpu_count: pulumi.Input[_builtins.int]
     """
     Number of CPU cores on each service node.
     """
-    node_memory_mb: _builtins.int
+    node_memory_mb: pulumi.Input[_builtins.int]
     """
     Amount of memory on each service node in megabytes.
     """
-    object_storage_gb_price_usd: _builtins.str
+    object_storage_gb_price_usd: pulumi.Input[_builtins.str]
     """
     Hourly object storage price per GiB in this region.
     """
-    price_usd: _builtins.str
+    price_usd: pulumi.Input[_builtins.str]
     """
     Hourly service price in this region.
     """
@@ -47241,23 +47241,23 @@ class GetServicePlanListServicePlanRegionsArgsDict(TypedDict):
 @pulumi.input_type
 class GetServicePlanListServicePlanRegionsArgs:
     def __init__(__self__, *,
-                 disk_space_cap_mb: _builtins.int,
-                 disk_space_gb_price_usd: _builtins.str,
-                 disk_space_mb: _builtins.int,
-                 disk_space_step_mb: _builtins.int,
-                 node_cpu_count: _builtins.int,
-                 node_memory_mb: _builtins.int,
-                 object_storage_gb_price_usd: _builtins.str,
-                 price_usd: _builtins.str):
+                 disk_space_cap_mb: pulumi.Input[_builtins.int],
+                 disk_space_gb_price_usd: pulumi.Input[_builtins.str],
+                 disk_space_mb: pulumi.Input[_builtins.int],
+                 disk_space_step_mb: pulumi.Input[_builtins.int],
+                 node_cpu_count: pulumi.Input[_builtins.int],
+                 node_memory_mb: pulumi.Input[_builtins.int],
+                 object_storage_gb_price_usd: pulumi.Input[_builtins.str],
+                 price_usd: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.int disk_space_cap_mb: Maximum amount of disk space possible for the plan in the given region.
-        :param _builtins.str disk_space_gb_price_usd: Hourly additional disk space price per GiB in this region.
-        :param _builtins.int disk_space_mb: Combined amount of service disk space of all service nodes in megabytes.
-        :param _builtins.int disk_space_step_mb: Disk space change step size.
-        :param _builtins.int node_cpu_count: Number of CPU cores on each service node.
-        :param _builtins.int node_memory_mb: Amount of memory on each service node in megabytes.
-        :param _builtins.str object_storage_gb_price_usd: Hourly object storage price per GiB in this region.
-        :param _builtins.str price_usd: Hourly service price in this region.
+        :param pulumi.Input[_builtins.int] disk_space_cap_mb: Maximum amount of disk space possible for the plan in the given region.
+        :param pulumi.Input[_builtins.str] disk_space_gb_price_usd: Hourly additional disk space price per GiB in this region.
+        :param pulumi.Input[_builtins.int] disk_space_mb: Combined amount of service disk space of all service nodes in megabytes.
+        :param pulumi.Input[_builtins.int] disk_space_step_mb: Disk space change step size.
+        :param pulumi.Input[_builtins.int] node_cpu_count: Number of CPU cores on each service node.
+        :param pulumi.Input[_builtins.int] node_memory_mb: Amount of memory on each service node in megabytes.
+        :param pulumi.Input[_builtins.str] object_storage_gb_price_usd: Hourly object storage price per GiB in this region.
+        :param pulumi.Input[_builtins.str] price_usd: Hourly service price in this region.
         """
         pulumi.set(__self__, "disk_space_cap_mb", disk_space_cap_mb)
         pulumi.set(__self__, "disk_space_gb_price_usd", disk_space_gb_price_usd)
@@ -47270,103 +47270,103 @@ class GetServicePlanListServicePlanRegionsArgs:
 
     @_builtins.property
     @pulumi.getter(name="diskSpaceCapMb")
-    def disk_space_cap_mb(self) -> _builtins.int:
+    def disk_space_cap_mb(self) -> pulumi.Input[_builtins.int]:
         """
         Maximum amount of disk space possible for the plan in the given region.
         """
         return pulumi.get(self, "disk_space_cap_mb")
 
     @disk_space_cap_mb.setter
-    def disk_space_cap_mb(self, value: _builtins.int):
+    def disk_space_cap_mb(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "disk_space_cap_mb", value)
 
     @_builtins.property
     @pulumi.getter(name="diskSpaceGbPriceUsd")
-    def disk_space_gb_price_usd(self) -> _builtins.str:
+    def disk_space_gb_price_usd(self) -> pulumi.Input[_builtins.str]:
         """
         Hourly additional disk space price per GiB in this region.
         """
         return pulumi.get(self, "disk_space_gb_price_usd")
 
     @disk_space_gb_price_usd.setter
-    def disk_space_gb_price_usd(self, value: _builtins.str):
+    def disk_space_gb_price_usd(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "disk_space_gb_price_usd", value)
 
     @_builtins.property
     @pulumi.getter(name="diskSpaceMb")
-    def disk_space_mb(self) -> _builtins.int:
+    def disk_space_mb(self) -> pulumi.Input[_builtins.int]:
         """
         Combined amount of service disk space of all service nodes in megabytes.
         """
         return pulumi.get(self, "disk_space_mb")
 
     @disk_space_mb.setter
-    def disk_space_mb(self, value: _builtins.int):
+    def disk_space_mb(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "disk_space_mb", value)
 
     @_builtins.property
     @pulumi.getter(name="diskSpaceStepMb")
-    def disk_space_step_mb(self) -> _builtins.int:
+    def disk_space_step_mb(self) -> pulumi.Input[_builtins.int]:
         """
         Disk space change step size.
         """
         return pulumi.get(self, "disk_space_step_mb")
 
     @disk_space_step_mb.setter
-    def disk_space_step_mb(self, value: _builtins.int):
+    def disk_space_step_mb(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "disk_space_step_mb", value)
 
     @_builtins.property
     @pulumi.getter(name="nodeCpuCount")
-    def node_cpu_count(self) -> _builtins.int:
+    def node_cpu_count(self) -> pulumi.Input[_builtins.int]:
         """
         Number of CPU cores on each service node.
         """
         return pulumi.get(self, "node_cpu_count")
 
     @node_cpu_count.setter
-    def node_cpu_count(self, value: _builtins.int):
+    def node_cpu_count(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "node_cpu_count", value)
 
     @_builtins.property
     @pulumi.getter(name="nodeMemoryMb")
-    def node_memory_mb(self) -> _builtins.int:
+    def node_memory_mb(self) -> pulumi.Input[_builtins.int]:
         """
         Amount of memory on each service node in megabytes.
         """
         return pulumi.get(self, "node_memory_mb")
 
     @node_memory_mb.setter
-    def node_memory_mb(self, value: _builtins.int):
+    def node_memory_mb(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "node_memory_mb", value)
 
     @_builtins.property
     @pulumi.getter(name="objectStorageGbPriceUsd")
-    def object_storage_gb_price_usd(self) -> _builtins.str:
+    def object_storage_gb_price_usd(self) -> pulumi.Input[_builtins.str]:
         """
         Hourly object storage price per GiB in this region.
         """
         return pulumi.get(self, "object_storage_gb_price_usd")
 
     @object_storage_gb_price_usd.setter
-    def object_storage_gb_price_usd(self, value: _builtins.str):
+    def object_storage_gb_price_usd(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "object_storage_gb_price_usd", value)
 
     @_builtins.property
     @pulumi.getter(name="priceUsd")
-    def price_usd(self) -> _builtins.str:
+    def price_usd(self) -> pulumi.Input[_builtins.str]:
         """
         Hourly service price in this region.
         """
         return pulumi.get(self, "price_usd")
 
     @price_usd.setter
-    def price_usd(self, value: _builtins.str):
+    def price_usd(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "price_usd", value)
 
 
 class GetServicePlanListTimeoutsArgsDict(TypedDict):
-    read: NotRequired[_builtins.str]
+    read: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
     """
@@ -47374,28 +47374,28 @@ class GetServicePlanListTimeoutsArgsDict(TypedDict):
 @pulumi.input_type
 class GetServicePlanListTimeoutsArgs:
     def __init__(__self__, *,
-                 read: Optional[_builtins.str] = None):
+                 read: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param pulumi.Input[_builtins.str] read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         if read is not None:
             pulumi.set(__self__, "read", read)
 
     @_builtins.property
     @pulumi.getter
-    def read(self) -> Optional[_builtins.str]:
+    def read(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         return pulumi.get(self, "read")
 
     @read.setter
-    def read(self, value: Optional[_builtins.str]):
+    def read(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "read", value)
 
 
 class GetServicePlanTimeoutsArgsDict(TypedDict):
-    read: NotRequired[_builtins.str]
+    read: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
     """
@@ -47403,28 +47403,28 @@ class GetServicePlanTimeoutsArgsDict(TypedDict):
 @pulumi.input_type
 class GetServicePlanTimeoutsArgs:
     def __init__(__self__, *,
-                 read: Optional[_builtins.str] = None):
+                 read: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param pulumi.Input[_builtins.str] read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         if read is not None:
             pulumi.set(__self__, "read", read)
 
     @_builtins.property
     @pulumi.getter
-    def read(self) -> Optional[_builtins.str]:
+    def read(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         return pulumi.get(self, "read")
 
     @read.setter
-    def read(self, value: Optional[_builtins.str]):
+    def read(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "read", value)
 
 
 class GetTransitGatewayVpcAttachmentTimeoutsArgsDict(TypedDict):
-    read: NotRequired[_builtins.str]
+    read: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
     """
@@ -47432,28 +47432,28 @@ class GetTransitGatewayVpcAttachmentTimeoutsArgsDict(TypedDict):
 @pulumi.input_type
 class GetTransitGatewayVpcAttachmentTimeoutsArgs:
     def __init__(__self__, *,
-                 read: Optional[_builtins.str] = None):
+                 read: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param pulumi.Input[_builtins.str] read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         if read is not None:
             pulumi.set(__self__, "read", read)
 
     @_builtins.property
     @pulumi.getter
-    def read(self) -> Optional[_builtins.str]:
+    def read(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         return pulumi.get(self, "read")
 
     @read.setter
-    def read(self, value: Optional[_builtins.str]):
+    def read(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "read", value)
 
 
 class GetValkeyUserTimeoutsArgsDict(TypedDict):
-    read: NotRequired[_builtins.str]
+    read: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
     """
@@ -47461,23 +47461,23 @@ class GetValkeyUserTimeoutsArgsDict(TypedDict):
 @pulumi.input_type
 class GetValkeyUserTimeoutsArgs:
     def __init__(__self__, *,
-                 read: Optional[_builtins.str] = None):
+                 read: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param pulumi.Input[_builtins.str] read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         if read is not None:
             pulumi.set(__self__, "read", read)
 
     @_builtins.property
     @pulumi.getter
-    def read(self) -> Optional[_builtins.str]:
+    def read(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
         return pulumi.get(self, "read")
 
     @read.setter
-    def read(self, value: Optional[_builtins.str]):
+    def read(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "read", value)
 
 

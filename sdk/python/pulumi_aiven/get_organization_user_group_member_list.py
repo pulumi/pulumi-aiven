@@ -133,9 +133,9 @@ def get_organization_user_group_member_list(members: Optional[Sequence[Union['Ge
         organization_id=pulumi.get(__ret__, 'organization_id'),
         timeouts=pulumi.get(__ret__, 'timeouts'),
         user_group_id=pulumi.get(__ret__, 'user_group_id'))
-def get_organization_user_group_member_list_output(members: pulumi.Input[Optional[Optional[Sequence[Union['GetOrganizationUserGroupMemberListMemberArgs', 'GetOrganizationUserGroupMemberListMemberArgsDict', 'outputs.GetOrganizationUserGroupMemberListMemberResult']]]]] = None,
+def get_organization_user_group_member_list_output(members: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetOrganizationUserGroupMemberListMemberArgs', 'GetOrganizationUserGroupMemberListMemberArgsDict', 'outputs.GetOrganizationUserGroupMemberListMemberResult']]]]] = None,
                                                    organization_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                   timeouts: pulumi.Input[Optional[Optional[Union['GetOrganizationUserGroupMemberListTimeoutsArgs', 'GetOrganizationUserGroupMemberListTimeoutsArgsDict', 'outputs.GetOrganizationUserGroupMemberListTimeoutsResult']]]] = None,
+                                                   timeouts: pulumi.Input[Optional[Union['GetOrganizationUserGroupMemberListTimeoutsArgs', 'GetOrganizationUserGroupMemberListTimeoutsArgsDict', 'outputs.GetOrganizationUserGroupMemberListTimeoutsResult']]] = None,
                                                    user_group_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetOrganizationUserGroupMemberListResult]:
     """

@@ -232,11 +232,11 @@ def get_kafka_topic(configs: Optional[Sequence[Union['GetKafkaTopicConfigArgs', 
         timeouts=pulumi.get(__ret__, 'timeouts'),
         topic_description=pulumi.get(__ret__, 'topic_description'),
         topic_name=pulumi.get(__ret__, 'topic_name'))
-def get_kafka_topic_output(configs: pulumi.Input[Optional[Optional[Sequence[Union['GetKafkaTopicConfigArgs', 'GetKafkaTopicConfigArgsDict', 'outputs.GetKafkaTopicConfigResult']]]]] = None,
+def get_kafka_topic_output(configs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetKafkaTopicConfigArgs', 'GetKafkaTopicConfigArgsDict', 'outputs.GetKafkaTopicConfigResult']]]]] = None,
                            project: pulumi.Input[Optional[_builtins.str]] = None,
                            service_name: pulumi.Input[Optional[_builtins.str]] = None,
-                           tags: pulumi.Input[Optional[Optional[Sequence[Union['GetKafkaTopicTagArgs', 'GetKafkaTopicTagArgsDict', 'outputs.GetKafkaTopicTagResult']]]]] = None,
-                           timeouts: pulumi.Input[Optional[Optional[Union['GetKafkaTopicTimeoutsArgs', 'GetKafkaTopicTimeoutsArgsDict', 'outputs.GetKafkaTopicTimeoutsResult']]]] = None,
+                           tags: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetKafkaTopicTagArgs', 'GetKafkaTopicTagArgsDict', 'outputs.GetKafkaTopicTagResult']]]]] = None,
+                           timeouts: pulumi.Input[Optional[Union['GetKafkaTopicTimeoutsArgs', 'GetKafkaTopicTimeoutsArgsDict', 'outputs.GetKafkaTopicTimeoutsResult']]] = None,
                            topic_name: pulumi.Input[Optional[_builtins.str]] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetKafkaTopicResult]:
     """
