@@ -14,17 +14,17 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ServiceIntegrationMetricsUserConfig {
     /**
-     * @return Name of the database where to store metric datapoints. Only affects PostgreSQL destinations. Defaults to `metrics`. Note that this must be the same for all metrics integrations that write data to the same PostgreSQL service.
+     * @return Name of the database where to store metric datapoints. Only affects PostgreSQL destinations. Defaults to `metrics`. Note that this must be the same for all metrics integrations that write data to the same PostgreSQL service. Maximum length: `40`. Must match pattern: `^[_A-Za-z0-9][-_A-Za-z0-9]{0,39}$`.
      * 
      */
     private @Nullable String database;
     /**
-     * @return Number of days to keep old metrics. Only affects PostgreSQL destinations. Set to 0 for no automatic cleanup. Defaults to 30 days.
+     * @return Number of days to keep old metrics. Only affects PostgreSQL destinations. Set to 0 for no automatic cleanup. Defaults to 30 days. Maximum value: `10000`.
      * 
      */
     private @Nullable Integer retentionDays;
     /**
-     * @return Name of a user that can be used to read metrics. This will be used for Grafana integration (if enabled) to prevent Grafana users from making undesired changes. Only affects PostgreSQL destinations. Defaults to `metricsReader`. Note that this must be the same for all metrics integrations that write data to the same PostgreSQL service.
+     * @return Name of a user that can be used to read metrics. This will be used for Grafana integration (if enabled) to prevent Grafana users from making undesired changes. Only affects PostgreSQL destinations. Defaults to `metricsReader`. Note that this must be the same for all metrics integrations that write data to the same PostgreSQL service. Maximum length: `40`. Must match pattern: `^[_A-Za-z0-9][-._A-Za-z0-9]{0,39}$`.
      * 
      */
     private @Nullable String roUsername;
@@ -34,28 +34,28 @@ public final class ServiceIntegrationMetricsUserConfig {
      */
     private @Nullable ServiceIntegrationMetricsUserConfigSourceMysql sourceMysql;
     /**
-     * @return Name of the user used to write metrics. Only affects PostgreSQL destinations. Defaults to `metricsWriter`. Note that this must be the same for all metrics integrations that write data to the same PostgreSQL service.
+     * @return Name of the user used to write metrics. Only affects PostgreSQL destinations. Defaults to `metricsWriter`. Note that this must be the same for all metrics integrations that write data to the same PostgreSQL service. Maximum length: `40`. Must match pattern: `^[_A-Za-z0-9][-._A-Za-z0-9]{0,39}$`.
      * 
      */
     private @Nullable String username;
 
     private ServiceIntegrationMetricsUserConfig() {}
     /**
-     * @return Name of the database where to store metric datapoints. Only affects PostgreSQL destinations. Defaults to `metrics`. Note that this must be the same for all metrics integrations that write data to the same PostgreSQL service.
+     * @return Name of the database where to store metric datapoints. Only affects PostgreSQL destinations. Defaults to `metrics`. Note that this must be the same for all metrics integrations that write data to the same PostgreSQL service. Maximum length: `40`. Must match pattern: `^[_A-Za-z0-9][-_A-Za-z0-9]{0,39}$`.
      * 
      */
     public Optional<String> database() {
         return Optional.ofNullable(this.database);
     }
     /**
-     * @return Number of days to keep old metrics. Only affects PostgreSQL destinations. Set to 0 for no automatic cleanup. Defaults to 30 days.
+     * @return Number of days to keep old metrics. Only affects PostgreSQL destinations. Set to 0 for no automatic cleanup. Defaults to 30 days. Maximum value: `10000`.
      * 
      */
     public Optional<Integer> retentionDays() {
         return Optional.ofNullable(this.retentionDays);
     }
     /**
-     * @return Name of a user that can be used to read metrics. This will be used for Grafana integration (if enabled) to prevent Grafana users from making undesired changes. Only affects PostgreSQL destinations. Defaults to `metricsReader`. Note that this must be the same for all metrics integrations that write data to the same PostgreSQL service.
+     * @return Name of a user that can be used to read metrics. This will be used for Grafana integration (if enabled) to prevent Grafana users from making undesired changes. Only affects PostgreSQL destinations. Defaults to `metricsReader`. Note that this must be the same for all metrics integrations that write data to the same PostgreSQL service. Maximum length: `40`. Must match pattern: `^[_A-Za-z0-9][-._A-Za-z0-9]{0,39}$`.
      * 
      */
     public Optional<String> roUsername() {
@@ -69,7 +69,7 @@ public final class ServiceIntegrationMetricsUserConfig {
         return Optional.ofNullable(this.sourceMysql);
     }
     /**
-     * @return Name of the user used to write metrics. Only affects PostgreSQL destinations. Defaults to `metricsWriter`. Note that this must be the same for all metrics integrations that write data to the same PostgreSQL service.
+     * @return Name of the user used to write metrics. Only affects PostgreSQL destinations. Defaults to `metricsWriter`. Note that this must be the same for all metrics integrations that write data to the same PostgreSQL service. Maximum length: `40`. Must match pattern: `^[_A-Za-z0-9][-._A-Za-z0-9]{0,39}$`.
      * 
      */
     public Optional<String> username() {

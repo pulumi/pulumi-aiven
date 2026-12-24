@@ -14,12 +14,12 @@ namespace Pulumi.Aiven.Outputs
     public sealed class GetServiceIntegrationFlinkExternalPostgresqlUserConfigResult
     {
         /// <summary>
-        /// Enum: `Unspecified`. If stringtype is set to unspecified, parameters will be sent to the server as untyped values.
+        /// If stringtype is set to unspecified, parameters will be sent to the server as untyped values. The possible value is `Unspecified`.
         /// </summary>
-        public readonly string? Stringtype;
+        public readonly string Stringtype;
 
         [OutputConstructor]
-        private GetServiceIntegrationFlinkExternalPostgresqlUserConfigResult(string? stringtype)
+        private GetServiceIntegrationFlinkExternalPostgresqlUserConfigResult(string stringtype)
         {
             Stringtype = stringtype;
         }

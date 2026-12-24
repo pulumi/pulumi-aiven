@@ -3,6 +3,7 @@
 
 package com.pulumi.aiven.inputs;
 
+import com.pulumi.aiven.inputs.GcpPrivatelinkConnectionApprovalTimeoutsArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import java.lang.String;
@@ -16,14 +17,14 @@ public final class GcpPrivatelinkConnectionApprovalState extends com.pulumi.reso
     public static final GcpPrivatelinkConnectionApprovalState Empty = new GcpPrivatelinkConnectionApprovalState();
 
     /**
-     * Aiven internal ID for the private link connection.
+     * Privatelink connection ID.
      * 
      */
     @Import(name="privatelinkConnectionId")
     private @Nullable Output<String> privatelinkConnectionId;
 
     /**
-     * @return Aiven internal ID for the private link connection.
+     * @return Privatelink connection ID.
      * 
      */
     public Optional<Output<String>> privatelinkConnectionId() {
@@ -31,14 +32,14 @@ public final class GcpPrivatelinkConnectionApprovalState extends com.pulumi.reso
     }
 
     /**
-     * The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+     * Project name. Changing this property forces recreation of the resource.
      * 
      */
     @Import(name="project")
     private @Nullable Output<String> project;
 
     /**
-     * @return The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+     * @return Project name. Changing this property forces recreation of the resource.
      * 
      */
     public Optional<Output<String>> project() {
@@ -46,14 +47,14 @@ public final class GcpPrivatelinkConnectionApprovalState extends com.pulumi.reso
     }
 
     /**
-     * The Google Private Service Connect connection ID.
+     * Google Private Service Connect connection ID for this connection. Changing to a different nonempty ID forces recreation of the resource. An empty string keeps the currently managed connection.
      * 
      */
     @Import(name="pscConnectionId")
     private @Nullable Output<String> pscConnectionId;
 
     /**
-     * @return The Google Private Service Connect connection ID.
+     * @return Google Private Service Connect connection ID for this connection. Changing to a different nonempty ID forces recreation of the resource. An empty string keeps the currently managed connection.
      * 
      */
     public Optional<Output<String>> pscConnectionId() {
@@ -61,14 +62,14 @@ public final class GcpPrivatelinkConnectionApprovalState extends com.pulumi.reso
     }
 
     /**
-     * The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+     * Service name. Changing this property forces recreation of the resource.
      * 
      */
     @Import(name="serviceName")
     private @Nullable Output<String> serviceName;
 
     /**
-     * @return The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+     * @return Service name. Changing this property forces recreation of the resource.
      * 
      */
     public Optional<Output<String>> serviceName() {
@@ -76,29 +77,36 @@ public final class GcpPrivatelinkConnectionApprovalState extends com.pulumi.reso
     }
 
     /**
-     * The state of the connection.
+     * The Aiven connection state. The Google endpoint status has a separate value. The possible values are `active`, `connected`, `pending-user-approval` and `user-approved`.
      * 
      */
     @Import(name="state")
     private @Nullable Output<String> state;
 
     /**
-     * @return The state of the connection.
+     * @return The Aiven connection state. The Google endpoint status has a separate value. The possible values are `active`, `connected`, `pending-user-approval` and `user-approved`.
      * 
      */
     public Optional<Output<String>> state() {
         return Optional.ofNullable(this.state);
     }
 
+    @Import(name="timeouts")
+    private @Nullable Output<GcpPrivatelinkConnectionApprovalTimeoutsArgs> timeouts;
+
+    public Optional<Output<GcpPrivatelinkConnectionApprovalTimeoutsArgs>> timeouts() {
+        return Optional.ofNullable(this.timeouts);
+    }
+
     /**
-     * The Private Service Connect connection user IP address.
+     * Frontend IP address of the consumer forwarding rule. Changing this address on an approved connection fails during apply. To use a different IP, recreate the forwarding rule and approve the new connection using its new `pscConnectionId`. Must be a valid IPv4 address.
      * 
      */
     @Import(name="userIpAddress")
     private @Nullable Output<String> userIpAddress;
 
     /**
-     * @return The Private Service Connect connection user IP address.
+     * @return Frontend IP address of the consumer forwarding rule. Changing this address on an approved connection fails during apply. To use a different IP, recreate the forwarding rule and approve the new connection using its new `pscConnectionId`. Must be a valid IPv4 address.
      * 
      */
     public Optional<Output<String>> userIpAddress() {
@@ -113,6 +121,7 @@ public final class GcpPrivatelinkConnectionApprovalState extends com.pulumi.reso
         this.pscConnectionId = $.pscConnectionId;
         this.serviceName = $.serviceName;
         this.state = $.state;
+        this.timeouts = $.timeouts;
         this.userIpAddress = $.userIpAddress;
     }
 
@@ -135,7 +144,7 @@ public final class GcpPrivatelinkConnectionApprovalState extends com.pulumi.reso
         }
 
         /**
-         * @param privatelinkConnectionId Aiven internal ID for the private link connection.
+         * @param privatelinkConnectionId Privatelink connection ID.
          * 
          * @return builder
          * 
@@ -146,7 +155,7 @@ public final class GcpPrivatelinkConnectionApprovalState extends com.pulumi.reso
         }
 
         /**
-         * @param privatelinkConnectionId Aiven internal ID for the private link connection.
+         * @param privatelinkConnectionId Privatelink connection ID.
          * 
          * @return builder
          * 
@@ -156,7 +165,7 @@ public final class GcpPrivatelinkConnectionApprovalState extends com.pulumi.reso
         }
 
         /**
-         * @param project The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+         * @param project Project name. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -167,7 +176,7 @@ public final class GcpPrivatelinkConnectionApprovalState extends com.pulumi.reso
         }
 
         /**
-         * @param project The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+         * @param project Project name. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -177,7 +186,7 @@ public final class GcpPrivatelinkConnectionApprovalState extends com.pulumi.reso
         }
 
         /**
-         * @param pscConnectionId The Google Private Service Connect connection ID.
+         * @param pscConnectionId Google Private Service Connect connection ID for this connection. Changing to a different nonempty ID forces recreation of the resource. An empty string keeps the currently managed connection.
          * 
          * @return builder
          * 
@@ -188,7 +197,7 @@ public final class GcpPrivatelinkConnectionApprovalState extends com.pulumi.reso
         }
 
         /**
-         * @param pscConnectionId The Google Private Service Connect connection ID.
+         * @param pscConnectionId Google Private Service Connect connection ID for this connection. Changing to a different nonempty ID forces recreation of the resource. An empty string keeps the currently managed connection.
          * 
          * @return builder
          * 
@@ -198,7 +207,7 @@ public final class GcpPrivatelinkConnectionApprovalState extends com.pulumi.reso
         }
 
         /**
-         * @param serviceName The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+         * @param serviceName Service name. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -209,7 +218,7 @@ public final class GcpPrivatelinkConnectionApprovalState extends com.pulumi.reso
         }
 
         /**
-         * @param serviceName The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+         * @param serviceName Service name. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -219,7 +228,7 @@ public final class GcpPrivatelinkConnectionApprovalState extends com.pulumi.reso
         }
 
         /**
-         * @param state The state of the connection.
+         * @param state The Aiven connection state. The Google endpoint status has a separate value. The possible values are `active`, `connected`, `pending-user-approval` and `user-approved`.
          * 
          * @return builder
          * 
@@ -230,7 +239,7 @@ public final class GcpPrivatelinkConnectionApprovalState extends com.pulumi.reso
         }
 
         /**
-         * @param state The state of the connection.
+         * @param state The Aiven connection state. The Google endpoint status has a separate value. The possible values are `active`, `connected`, `pending-user-approval` and `user-approved`.
          * 
          * @return builder
          * 
@@ -239,8 +248,17 @@ public final class GcpPrivatelinkConnectionApprovalState extends com.pulumi.reso
             return state(Output.of(state));
         }
 
+        public Builder timeouts(@Nullable Output<GcpPrivatelinkConnectionApprovalTimeoutsArgs> timeouts) {
+            $.timeouts = timeouts;
+            return this;
+        }
+
+        public Builder timeouts(GcpPrivatelinkConnectionApprovalTimeoutsArgs timeouts) {
+            return timeouts(Output.of(timeouts));
+        }
+
         /**
-         * @param userIpAddress The Private Service Connect connection user IP address.
+         * @param userIpAddress Frontend IP address of the consumer forwarding rule. Changing this address on an approved connection fails during apply. To use a different IP, recreate the forwarding rule and approve the new connection using its new `pscConnectionId`. Must be a valid IPv4 address.
          * 
          * @return builder
          * 
@@ -251,7 +269,7 @@ public final class GcpPrivatelinkConnectionApprovalState extends com.pulumi.reso
         }
 
         /**
-         * @param userIpAddress The Private Service Connect connection user IP address.
+         * @param userIpAddress Frontend IP address of the consumer forwarding rule. Changing this address on an approved connection fails during apply. To use a different IP, recreate the forwarding rule and approve the new connection using its new `pscConnectionId`. Must be a valid IPv4 address.
          * 
          * @return builder
          * 

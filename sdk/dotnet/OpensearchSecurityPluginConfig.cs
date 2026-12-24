@@ -14,7 +14,7 @@ namespace Pulumi.Aiven
     /// 
     /// After enabling OpenSearch Security management, **you can no longer use Aiven Terraform Provider to manage access controls for that service.** To manage user authentication and access control with OpenSearch Security management enabled, use the OpenSearch Security Dashboard or OpenSearch Security API.
     /// 
-    /// **Once enabled, OpenSearch Security management cannot be disabled.** To disable it, [contact Aiven support](https://aiven.io/support-services). If this resource is missing (for example, after a service power off), it's removed from the state and a new create plan is generated.
+    /// **Once enabled, OpenSearch Security management cannot be disabled.** To disable it, [contact Aiven support](https://aiven.io/support-services). If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
     /// 
     /// ## Example Usage
     /// 
@@ -48,12 +48,14 @@ namespace Pulumi.Aiven
     /// ```sh
     /// $ pulumi import aiven:index/opensearchSecurityPluginConfig:OpensearchSecurityPluginConfig example PROJECT/SERVICE_NAME
     /// ```
+    /// 
+    /// With Terraform 1.12 or later, you can also import using resource identity:
     /// </summary>
     [AivenResourceType("aiven:index/opensearchSecurityPluginConfig:OpensearchSecurityPluginConfig")]
     public partial class OpensearchSecurityPluginConfig : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// security plugin admin defined.
+        /// Security plugin admin defined.
         /// </summary>
         [Output("adminEnabled")]
         public Output<bool> AdminEnabled { get; private set; } = null!;
@@ -181,7 +183,7 @@ namespace Pulumi.Aiven
     public sealed class OpensearchSecurityPluginConfigState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// security plugin admin defined.
+        /// Security plugin admin defined.
         /// </summary>
         [Input("adminEnabled")]
         public Input<bool>? AdminEnabled { get; set; }

@@ -148,7 +148,7 @@ def get_gcp_org_vpc_peering_connection(gcp_project_id: Optional[_builtins.str] =
     import pulumi_aiven as aiven
 
     example = aiven.get_gcp_org_vpc_peering_connection(organization_id="org1a23f456789",
-        organization_vpc_id="1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d",
+        organization_vpc_id="1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d",
         gcp_project_id="my-gcp-project",
         peer_vpc="my-vpc")
     ```
@@ -193,7 +193,7 @@ def get_gcp_org_vpc_peering_connection_output(gcp_project_id: pulumi.Input[Optio
     import pulumi_aiven as aiven
 
     example = aiven.get_gcp_org_vpc_peering_connection(organization_id="org1a23f456789",
-        organization_vpc_id="1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d",
+        organization_vpc_id="1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d",
         gcp_project_id="my-gcp-project",
         peer_vpc="my-vpc")
     ```

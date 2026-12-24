@@ -3,125 +3,69 @@
 
 package com.pulumi.aiven.outputs;
 
-import com.pulumi.aiven.outputs.GetKafkaSchemaConfigurationReference;
+import com.pulumi.aiven.outputs.GetKafkaSchemaConfigurationTimeouts;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
-import java.lang.Integer;
 import java.lang.String;
-import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
+import javax.annotation.Nullable;
 
 @CustomType
 public final class GetKafkaSchemaConfigurationResult {
     /**
-     * @return Kafka Schemas compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
+     * @return Compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
      * 
      */
     private String compatibilityLevel;
     /**
-     * @return The provider-assigned unique ID for this managed resource.
+     * @return Resource ID composed as: `project/service_name`.
      * 
      */
     private String id;
     /**
-     * @return The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+     * @return Project name.
      * 
      */
     private String project;
     /**
-     * @return Schema references.
-     * 
-     */
-    private List<GetKafkaSchemaConfigurationReference> references;
-    /**
-     * @return Kafka Schema configuration. Should be a valid Avro, JSON, or Protobuf schema, depending on the schema type.
-     * 
-     */
-    private String schema;
-    /**
-     * @return Kafka Schema configuration type. Defaults to AVRO. The possible values are `AVRO`, `JSON` and `PROTOBUF`.
-     * 
-     */
-    private String schemaType;
-    /**
-     * @return The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+     * @return Service name.
      * 
      */
     private String serviceName;
-    /**
-     * @return The Kafka Schema Subject name. Changing this property forces recreation of the resource.
-     * 
-     */
-    private String subjectName;
-    /**
-     * @return Kafka Schema configuration version.
-     * 
-     */
-    private Integer version;
+    private @Nullable GetKafkaSchemaConfigurationTimeouts timeouts;
 
     private GetKafkaSchemaConfigurationResult() {}
     /**
-     * @return Kafka Schemas compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
+     * @return Compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
      * 
      */
     public String compatibilityLevel() {
         return this.compatibilityLevel;
     }
     /**
-     * @return The provider-assigned unique ID for this managed resource.
+     * @return Resource ID composed as: `project/service_name`.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+     * @return Project name.
      * 
      */
     public String project() {
         return this.project;
     }
     /**
-     * @return Schema references.
-     * 
-     */
-    public List<GetKafkaSchemaConfigurationReference> references() {
-        return this.references;
-    }
-    /**
-     * @return Kafka Schema configuration. Should be a valid Avro, JSON, or Protobuf schema, depending on the schema type.
-     * 
-     */
-    public String schema() {
-        return this.schema;
-    }
-    /**
-     * @return Kafka Schema configuration type. Defaults to AVRO. The possible values are `AVRO`, `JSON` and `PROTOBUF`.
-     * 
-     */
-    public String schemaType() {
-        return this.schemaType;
-    }
-    /**
-     * @return The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+     * @return Service name.
      * 
      */
     public String serviceName() {
         return this.serviceName;
     }
-    /**
-     * @return The Kafka Schema Subject name. Changing this property forces recreation of the resource.
-     * 
-     */
-    public String subjectName() {
-        return this.subjectName;
-    }
-    /**
-     * @return Kafka Schema configuration version.
-     * 
-     */
-    public Integer version() {
-        return this.version;
+    public Optional<GetKafkaSchemaConfigurationTimeouts> timeouts() {
+        return Optional.ofNullable(this.timeouts);
     }
 
     public static Builder builder() {
@@ -136,24 +80,16 @@ public final class GetKafkaSchemaConfigurationResult {
         private String compatibilityLevel;
         private String id;
         private String project;
-        private List<GetKafkaSchemaConfigurationReference> references;
-        private String schema;
-        private String schemaType;
         private String serviceName;
-        private String subjectName;
-        private Integer version;
+        private @Nullable GetKafkaSchemaConfigurationTimeouts timeouts;
         public Builder() {}
         public Builder(GetKafkaSchemaConfigurationResult defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.compatibilityLevel = defaults.compatibilityLevel;
     	      this.id = defaults.id;
     	      this.project = defaults.project;
-    	      this.references = defaults.references;
-    	      this.schema = defaults.schema;
-    	      this.schemaType = defaults.schemaType;
     	      this.serviceName = defaults.serviceName;
-    	      this.subjectName = defaults.subjectName;
-    	      this.version = defaults.version;
+    	      this.timeouts = defaults.timeouts;
         }
 
         @CustomType.Setter
@@ -181,33 +117,6 @@ public final class GetKafkaSchemaConfigurationResult {
             return this;
         }
         @CustomType.Setter
-        public Builder references(List<GetKafkaSchemaConfigurationReference> references) {
-            if (references == null) {
-              throw new MissingRequiredPropertyException("GetKafkaSchemaConfigurationResult", "references");
-            }
-            this.references = references;
-            return this;
-        }
-        public Builder references(GetKafkaSchemaConfigurationReference... references) {
-            return references(List.of(references));
-        }
-        @CustomType.Setter
-        public Builder schema(String schema) {
-            if (schema == null) {
-              throw new MissingRequiredPropertyException("GetKafkaSchemaConfigurationResult", "schema");
-            }
-            this.schema = schema;
-            return this;
-        }
-        @CustomType.Setter
-        public Builder schemaType(String schemaType) {
-            if (schemaType == null) {
-              throw new MissingRequiredPropertyException("GetKafkaSchemaConfigurationResult", "schemaType");
-            }
-            this.schemaType = schemaType;
-            return this;
-        }
-        @CustomType.Setter
         public Builder serviceName(String serviceName) {
             if (serviceName == null) {
               throw new MissingRequiredPropertyException("GetKafkaSchemaConfigurationResult", "serviceName");
@@ -216,19 +125,9 @@ public final class GetKafkaSchemaConfigurationResult {
             return this;
         }
         @CustomType.Setter
-        public Builder subjectName(String subjectName) {
-            if (subjectName == null) {
-              throw new MissingRequiredPropertyException("GetKafkaSchemaConfigurationResult", "subjectName");
-            }
-            this.subjectName = subjectName;
-            return this;
-        }
-        @CustomType.Setter
-        public Builder version(Integer version) {
-            if (version == null) {
-              throw new MissingRequiredPropertyException("GetKafkaSchemaConfigurationResult", "version");
-            }
-            this.version = version;
+        public Builder timeouts(@Nullable GetKafkaSchemaConfigurationTimeouts timeouts) {
+
+            this.timeouts = timeouts;
             return this;
         }
         public GetKafkaSchemaConfigurationResult build() {
@@ -236,12 +135,8 @@ public final class GetKafkaSchemaConfigurationResult {
             _resultValue.compatibilityLevel = compatibilityLevel;
             _resultValue.id = id;
             _resultValue.project = project;
-            _resultValue.references = references;
-            _resultValue.schema = schema;
-            _resultValue.schemaType = schemaType;
             _resultValue.serviceName = serviceName;
-            _resultValue.subjectName = subjectName;
-            _resultValue.version = version;
+            _resultValue.timeouts = timeouts;
             return _resultValue;
         }
     }

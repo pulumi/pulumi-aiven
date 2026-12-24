@@ -20,14 +20,14 @@ public final class KafkaConnectCustomPluginFileState extends com.pulumi.resource
     public static final KafkaConnectCustomPluginFileState Empty = new KafkaConnectCustomPluginFileState();
 
     /**
-     * MIME type of the plugin file being uploaded. Use &#39;application/java-archive&#39; for a single JAR file or &#39;application/zip&#39; for a ZIP plugin bundle. Defaults to &#39;application/java-archive&#39; when omitted. The possible values are `application/java-archive` and `application/zip`. Changing this property forces recreation of the resource.
+     * MIME type of the plugin file being uploaded. Use `application/java-archive` for a single JAR file or `application/zip` for a ZIP plugin bundle. Defaults to `application/java-archive` when omitted. The possible values are `application/java-archive` and `application/zip`. Changing this property forces recreation of the resource.
      * 
      */
     @Import(name="contentType")
     private @Nullable Output<String> contentType;
 
     /**
-     * @return MIME type of the plugin file being uploaded. Use &#39;application/java-archive&#39; for a single JAR file or &#39;application/zip&#39; for a ZIP plugin bundle. Defaults to &#39;application/java-archive&#39; when omitted. The possible values are `application/java-archive` and `application/zip`. Changing this property forces recreation of the resource.
+     * @return MIME type of the plugin file being uploaded. Use `application/java-archive` for a single JAR file or `application/zip` for a ZIP plugin bundle. Defaults to `application/java-archive` when omitted. The possible values are `application/java-archive` and `application/zip`. Changing this property forces recreation of the resource.
      * 
      */
     public Optional<Output<String>> contentType() {
@@ -140,14 +140,14 @@ public final class KafkaConnectCustomPluginFileState extends com.pulumi.resource
     }
 
     /**
-     * Plugin classes discovered within this JAR after successful verification. Empty until file*status is READY.
+     * Plugin classes discovered within this JAR after successful verification. Empty until `fileStatus` is READY
      * 
      */
     @Import(name="pluginClasses")
     private @Nullable Output<List<KafkaConnectCustomPluginFilePluginClassArgs>> pluginClasses;
 
     /**
-     * @return Plugin classes discovered within this JAR after successful verification. Empty until file*status is READY.
+     * @return Plugin classes discovered within this JAR after successful verification. Empty until `fileStatus` is READY
      * 
      */
     public Optional<Output<List<KafkaConnectCustomPluginFilePluginClassArgs>>> pluginClasses() {
@@ -185,14 +185,14 @@ public final class KafkaConnectCustomPluginFileState extends com.pulumi.resource
     }
 
     /**
-     * User-provided name identifying this custom plugin (e.g. &#39;my-custom-connectors&#39;). Length must be between `1` and `64`. Changing this property forces recreation of the resource.
+     * User-provided name identifying this custom plugin (e.g. `my-custom-connectors`). Length must be between `1` and `64`. Changing this property forces recreation of the resource.
      * 
      */
     @Import(name="pluginName")
     private @Nullable Output<String> pluginName;
 
     /**
-     * @return User-provided name identifying this custom plugin (e.g. &#39;my-custom-connectors&#39;). Length must be between `1` and `64`. Changing this property forces recreation of the resource.
+     * @return User-provided name identifying this custom plugin (e.g. `my-custom-connectors`). Length must be between `1` and `64`. Changing this property forces recreation of the resource.
      * 
      */
     public Optional<Output<String>> pluginName() {
@@ -200,14 +200,14 @@ public final class KafkaConnectCustomPluginFileState extends com.pulumi.resource
     }
 
     /**
-     * User-provided version string for this plugin upload. Must be a valid PEP 440 version (e.g. &#39;2.7.14&#39;, &#39;1.0.0a1&#39;, &#39;2.7.14.dev0&#39;). Length must be between `1` and `32`. Changing this property forces recreation of the resource.
+     * User-provided version string for this plugin upload. Must be a valid PEP 440 version (e.g. `2.7.14`, `1.0.0a1`, `2.7.14.dev0`). Length must be between `1` and `32`. Changing this property forces recreation of the resource.
      * 
      */
     @Import(name="pluginVersion")
     private @Nullable Output<String> pluginVersion;
 
     /**
-     * @return User-provided version string for this plugin upload. Must be a valid PEP 440 version (e.g. &#39;2.7.14&#39;, &#39;1.0.0a1&#39;, &#39;2.7.14.dev0&#39;). Length must be between `1` and `32`. Changing this property forces recreation of the resource.
+     * @return User-provided version string for this plugin upload. Must be a valid PEP 440 version (e.g. `2.7.14`, `1.0.0a1`, `2.7.14.dev0`). Length must be between `1` and `32`. Changing this property forces recreation of the resource.
      * 
      */
     public Optional<Output<String>> pluginVersion() {
@@ -282,14 +282,14 @@ public final class KafkaConnectCustomPluginFileState extends com.pulumi.resource
     }
 
     /**
-     * Machine-readable error code when fileStatus is FAILED.
+     * Machine-readable error code when `fileStatus` is FAILED.
      * 
      */
     @Import(name="verifyErrorCode")
     private @Nullable Output<Integer> verifyErrorCode;
 
     /**
-     * @return Machine-readable error code when fileStatus is FAILED.
+     * @return Machine-readable error code when `fileStatus` is FAILED.
      * 
      */
     public Optional<Output<Integer>> verifyErrorCode() {
@@ -297,14 +297,14 @@ public final class KafkaConnectCustomPluginFileState extends com.pulumi.resource
     }
 
     /**
-     * Human-readable error message when fileStatus is FAILED.
+     * Human-readable error message when `fileStatus` is FAILED.
      * 
      */
     @Import(name="verifyErrorMessage")
     private @Nullable Output<String> verifyErrorMessage;
 
     /**
-     * @return Human-readable error message when fileStatus is FAILED.
+     * @return Human-readable error message when `fileStatus` is FAILED.
      * 
      */
     public Optional<Output<String>> verifyErrorMessage() {
@@ -355,7 +355,7 @@ public final class KafkaConnectCustomPluginFileState extends com.pulumi.resource
         }
 
         /**
-         * @param contentType MIME type of the plugin file being uploaded. Use &#39;application/java-archive&#39; for a single JAR file or &#39;application/zip&#39; for a ZIP plugin bundle. Defaults to &#39;application/java-archive&#39; when omitted. The possible values are `application/java-archive` and `application/zip`. Changing this property forces recreation of the resource.
+         * @param contentType MIME type of the plugin file being uploaded. Use `application/java-archive` for a single JAR file or `application/zip` for a ZIP plugin bundle. Defaults to `application/java-archive` when omitted. The possible values are `application/java-archive` and `application/zip`. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -366,7 +366,7 @@ public final class KafkaConnectCustomPluginFileState extends com.pulumi.resource
         }
 
         /**
-         * @param contentType MIME type of the plugin file being uploaded. Use &#39;application/java-archive&#39; for a single JAR file or &#39;application/zip&#39; for a ZIP plugin bundle. Defaults to &#39;application/java-archive&#39; when omitted. The possible values are `application/java-archive` and `application/zip`. Changing this property forces recreation of the resource.
+         * @param contentType MIME type of the plugin file being uploaded. Use `application/java-archive` for a single JAR file or `application/zip` for a ZIP plugin bundle. Defaults to `application/java-archive` when omitted. The possible values are `application/java-archive` and `application/zip`. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -523,7 +523,7 @@ public final class KafkaConnectCustomPluginFileState extends com.pulumi.resource
         }
 
         /**
-         * @param pluginClasses Plugin classes discovered within this JAR after successful verification. Empty until file*status is READY.
+         * @param pluginClasses Plugin classes discovered within this JAR after successful verification. Empty until `fileStatus` is READY
          * 
          * @return builder
          * 
@@ -534,7 +534,7 @@ public final class KafkaConnectCustomPluginFileState extends com.pulumi.resource
         }
 
         /**
-         * @param pluginClasses Plugin classes discovered within this JAR after successful verification. Empty until file*status is READY.
+         * @param pluginClasses Plugin classes discovered within this JAR after successful verification. Empty until `fileStatus` is READY
          * 
          * @return builder
          * 
@@ -544,7 +544,7 @@ public final class KafkaConnectCustomPluginFileState extends com.pulumi.resource
         }
 
         /**
-         * @param pluginClasses Plugin classes discovered within this JAR after successful verification. Empty until file*status is READY.
+         * @param pluginClasses Plugin classes discovered within this JAR after successful verification. Empty until `fileStatus` is READY
          * 
          * @return builder
          * 
@@ -596,7 +596,7 @@ public final class KafkaConnectCustomPluginFileState extends com.pulumi.resource
         }
 
         /**
-         * @param pluginName User-provided name identifying this custom plugin (e.g. &#39;my-custom-connectors&#39;). Length must be between `1` and `64`. Changing this property forces recreation of the resource.
+         * @param pluginName User-provided name identifying this custom plugin (e.g. `my-custom-connectors`). Length must be between `1` and `64`. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -607,7 +607,7 @@ public final class KafkaConnectCustomPluginFileState extends com.pulumi.resource
         }
 
         /**
-         * @param pluginName User-provided name identifying this custom plugin (e.g. &#39;my-custom-connectors&#39;). Length must be between `1` and `64`. Changing this property forces recreation of the resource.
+         * @param pluginName User-provided name identifying this custom plugin (e.g. `my-custom-connectors`). Length must be between `1` and `64`. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -617,7 +617,7 @@ public final class KafkaConnectCustomPluginFileState extends com.pulumi.resource
         }
 
         /**
-         * @param pluginVersion User-provided version string for this plugin upload. Must be a valid PEP 440 version (e.g. &#39;2.7.14&#39;, &#39;1.0.0a1&#39;, &#39;2.7.14.dev0&#39;). Length must be between `1` and `32`. Changing this property forces recreation of the resource.
+         * @param pluginVersion User-provided version string for this plugin upload. Must be a valid PEP 440 version (e.g. `2.7.14`, `1.0.0a1`, `2.7.14.dev0`). Length must be between `1` and `32`. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -628,7 +628,7 @@ public final class KafkaConnectCustomPluginFileState extends com.pulumi.resource
         }
 
         /**
-         * @param pluginVersion User-provided version string for this plugin upload. Must be a valid PEP 440 version (e.g. &#39;2.7.14&#39;, &#39;1.0.0a1&#39;, &#39;2.7.14.dev0&#39;). Length must be between `1` and `32`. Changing this property forces recreation of the resource.
+         * @param pluginVersion User-provided version string for this plugin upload. Must be a valid PEP 440 version (e.g. `2.7.14`, `1.0.0a1`, `2.7.14.dev0`). Length must be between `1` and `32`. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -731,7 +731,7 @@ public final class KafkaConnectCustomPluginFileState extends com.pulumi.resource
         }
 
         /**
-         * @param verifyErrorCode Machine-readable error code when fileStatus is FAILED.
+         * @param verifyErrorCode Machine-readable error code when `fileStatus` is FAILED.
          * 
          * @return builder
          * 
@@ -742,7 +742,7 @@ public final class KafkaConnectCustomPluginFileState extends com.pulumi.resource
         }
 
         /**
-         * @param verifyErrorCode Machine-readable error code when fileStatus is FAILED.
+         * @param verifyErrorCode Machine-readable error code when `fileStatus` is FAILED.
          * 
          * @return builder
          * 
@@ -752,7 +752,7 @@ public final class KafkaConnectCustomPluginFileState extends com.pulumi.resource
         }
 
         /**
-         * @param verifyErrorMessage Human-readable error message when fileStatus is FAILED.
+         * @param verifyErrorMessage Human-readable error message when `fileStatus` is FAILED.
          * 
          * @return builder
          * 
@@ -763,7 +763,7 @@ public final class KafkaConnectCustomPluginFileState extends com.pulumi.resource
         }
 
         /**
-         * @param verifyErrorMessage Human-readable error message when fileStatus is FAILED.
+         * @param verifyErrorMessage Human-readable error message when `fileStatus` is FAILED.
          * 
          * @return builder
          * 

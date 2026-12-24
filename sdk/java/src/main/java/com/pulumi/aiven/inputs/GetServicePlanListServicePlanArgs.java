@@ -94,14 +94,14 @@ public final class GetServicePlanListServicePlanArgs extends com.pulumi.resource
     }
 
     /**
-     * Service plan hourly price per cloud region.
+     * Service plan hourly price per cloud region
      * 
      */
     @Import(name="regions", required=true)
     private Output<Map<String,GetServicePlanListServicePlanRegionsArgs>> regions;
 
     /**
-     * @return Service plan hourly price per cloud region.
+     * @return Service plan hourly price per cloud region
      * 
      */
     public Output<Map<String,GetServicePlanListServicePlanRegionsArgs>> regions() {
@@ -291,7 +291,7 @@ public final class GetServicePlanListServicePlanArgs extends com.pulumi.resource
         }
 
         /**
-         * @param regions Service plan hourly price per cloud region.
+         * @param regions Service plan hourly price per cloud region
          * 
          * @return builder
          * 
@@ -302,7 +302,7 @@ public final class GetServicePlanListServicePlanArgs extends com.pulumi.resource
         }
 
         /**
-         * @param regions Service plan hourly price per cloud region.
+         * @param regions Service plan hourly price per cloud region
          * 
          * @return builder
          * 

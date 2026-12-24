@@ -17,7 +17,7 @@ import * as utilities from "./utilities";
  *
  * const example = aiven.getAwsOrgVpcPeeringConnection({
  *     organizationId: "org1a23f456789",
- *     organizationVpcId: "1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d",
+ *     organizationVpcId: "1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d",
  *     awsAccountId: "123456789012",
  *     awsVpcId: "vpc-2f09a348",
  *     awsVpcRegion: "us-east-1",
@@ -116,7 +116,7 @@ export interface GetAwsOrgVpcPeeringConnectionResult {
  *
  * const example = aiven.getAwsOrgVpcPeeringConnection({
  *     organizationId: "org1a23f456789",
- *     organizationVpcId: "1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d",
+ *     organizationVpcId: "1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d",
  *     awsAccountId: "123456789012",
  *     awsVpcId: "vpc-2f09a348",
  *     awsVpcRegion: "us-east-1",

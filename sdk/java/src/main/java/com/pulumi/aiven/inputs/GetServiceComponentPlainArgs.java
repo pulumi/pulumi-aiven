@@ -32,14 +32,14 @@ public final class GetServiceComponentPlainArgs extends com.pulumi.resources.Inv
     }
 
     /**
-     * Kafka authentication method. This is a value specific to the &#39;kafka&#39; service component. The possible values are `certificate` and `sasl`.
+     * Kafka authentication method. This is a value specific to the `kafka` service component. The possible values are `certificate` and `sasl`.
      * 
      */
     @Import(name="kafkaAuthenticationMethod")
     private @Nullable String kafkaAuthenticationMethod;
 
     /**
-     * @return Kafka authentication method. This is a value specific to the &#39;kafka&#39; service component. The possible values are `certificate` and `sasl`.
+     * @return Kafka authentication method. This is a value specific to the `kafka` service component. The possible values are `certificate` and `sasl`.
      * 
      */
     public Optional<String> kafkaAuthenticationMethod() {
@@ -137,14 +137,14 @@ public final class GetServiceComponentPlainArgs extends com.pulumi.resources.Inv
     }
 
     /**
-     * DNS usage name. The possible values are `disasterRecovery`, `haReplica`, `primary` and `replica`.
+     * DNS usage name. The possible values are `disasterRecovery`, `haReplica`, `node`, `primary`, `replica` and `shard`.
      * 
      */
     @Import(name="usage")
     private @Nullable String usage;
 
     /**
-     * @return DNS usage name. The possible values are `disasterRecovery`, `haReplica`, `primary` and `replica`.
+     * @return DNS usage name. The possible values are `disasterRecovery`, `haReplica`, `node`, `primary`, `replica` and `shard`.
      * 
      */
     public Optional<String> usage() {
@@ -195,7 +195,7 @@ public final class GetServiceComponentPlainArgs extends com.pulumi.resources.Inv
         }
 
         /**
-         * @param kafkaAuthenticationMethod Kafka authentication method. This is a value specific to the &#39;kafka&#39; service component. The possible values are `certificate` and `sasl`.
+         * @param kafkaAuthenticationMethod Kafka authentication method. This is a value specific to the `kafka` service component. The possible values are `certificate` and `sasl`.
          * 
          * @return builder
          * 
@@ -272,7 +272,7 @@ public final class GetServiceComponentPlainArgs extends com.pulumi.resources.Inv
         }
 
         /**
-         * @param usage DNS usage name. The possible values are `disasterRecovery`, `haReplica`, `primary` and `replica`.
+         * @param usage DNS usage name. The possible values are `disasterRecovery`, `haReplica`, `node`, `primary`, `replica` and `shard`.
          * 
          * @return builder
          * 

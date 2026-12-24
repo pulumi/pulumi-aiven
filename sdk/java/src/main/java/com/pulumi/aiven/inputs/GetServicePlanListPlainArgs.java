@@ -34,14 +34,14 @@ public final class GetServicePlanListPlainArgs extends com.pulumi.resources.Invo
     }
 
     /**
-     * List of plans available for this type of service.
+     * List of plans available for this type of service
      * 
      */
     @Import(name="servicePlans")
     private @Nullable List<GetServicePlanListServicePlan> servicePlans;
 
     /**
-     * @return List of plans available for this type of service.
+     * @return List of plans available for this type of service
      * 
      */
     public Optional<List<GetServicePlanListServicePlan>> servicePlans() {
@@ -109,7 +109,7 @@ public final class GetServicePlanListPlainArgs extends com.pulumi.resources.Invo
         }
 
         /**
-         * @param servicePlans List of plans available for this type of service.
+         * @param servicePlans List of plans available for this type of service
          * 
          * @return builder
          * 
@@ -120,7 +120,7 @@ public final class GetServicePlanListPlainArgs extends com.pulumi.resources.Invo
         }
 
         /**
-         * @param servicePlans List of plans available for this type of service.
+         * @param servicePlans List of plans available for this type of service
          * 
          * @return builder
          * 

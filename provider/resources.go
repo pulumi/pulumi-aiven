@@ -139,7 +139,6 @@ func Provider(ctx context.Context) tfbridge.ProviderInfo {
 			"aiven_opensearch_acl_rule":   {Tok: makeResource(mainMod, "OpenSearchAclRule")},
 			"aiven_flink":                 {Fields: map[string]*tfbridge.SchemaInfo{"flink": {CSharpName: "FlinkDetails"}}},
 
-			"aiven_dragonfly":         {Fields: map[string]*tfbridge.SchemaInfo{"dragonfly": {CSharpName: "DragonflyServer"}}},
 			"aiven_thanos": {
 				Fields: map[string]*tfbridge.SchemaInfo{"thanos": {CSharpName: "ThanosServer"}},
 			},

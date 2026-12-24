@@ -14,11 +14,11 @@ namespace Pulumi.Aiven.Outputs
     public sealed class ServiceIntegrationEndpointJolokiaUserConfig
     {
         /// <summary>
-        /// Jolokia basic authentication password. Example: `yhfBNFii4C`.
+        /// Jolokia basic authentication password. Length must be between `8` and `64`. Example: `yhfBNFii4C`.
         /// </summary>
         public readonly string? BasicAuthPassword;
         /// <summary>
-        /// Jolokia basic authentication username. Example: `Jol48k51`.
+        /// Jolokia basic authentication username. Length must be between `5` and `32`. Must match pattern: `^[a-z0-9-@_]{5,32}$`. Example: `Jol48k51`.
         /// </summary>
         public readonly string? BasicAuthUsername;
 

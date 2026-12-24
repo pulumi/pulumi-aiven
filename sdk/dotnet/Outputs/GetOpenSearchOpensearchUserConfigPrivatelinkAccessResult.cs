@@ -18,7 +18,7 @@ namespace Pulumi.Aiven.Outputs
         /// </summary>
         public readonly bool? Opensearch;
         /// <summary>
-        /// Enable opensearch_dashboards.
+        /// Enable `OpensearchDashboards`.
         /// </summary>
         public readonly bool? OpensearchDashboards;
         /// <summary>

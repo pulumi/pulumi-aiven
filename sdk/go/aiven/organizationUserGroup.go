@@ -28,14 +28,14 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			exampleOrganization, err := aiven.NewOrganization(ctx, "example", &aiven.OrganizationArgs{
-//				Name: pulumi.String("Aiven Ltd"),
-//			})
+//			example, err := aiven.GetOrganization(ctx, &aiven.LookupOrganizationArgs{
+//				Name: pulumi.StringRef("Aiven Ltd"),
+//			}, nil)
 //			if err != nil {
 //				return err
 //			}
 //			_, err = aiven.NewOrganizationUserGroup(ctx, "example", &aiven.OrganizationUserGroupArgs{
-//				OrganizationId: exampleOrganization.ID(),
+//				OrganizationId: pulumi.String(example.Id),
 //				Description:    pulumi.String("The group of admins for the organization"),
 //				Name:           pulumi.String("Admin Users"),
 //			})
@@ -53,6 +53,8 @@ import (
 // ```sh
 // $ pulumi import aiven:index/organizationUserGroup:OrganizationUserGroup example ORGANIZATION_ID/GROUP_ID
 // ```
+//
+// With Terraform 1.12 or later, you can also import using resource identity:
 type OrganizationUserGroup struct {
 	pulumi.CustomResourceState
 

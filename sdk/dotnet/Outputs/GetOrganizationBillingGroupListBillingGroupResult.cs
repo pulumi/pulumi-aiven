@@ -18,11 +18,11 @@ namespace Pulumi.Aiven.Outputs
         /// </summary>
         public readonly string BillingAddressId;
         /// <summary>
-        /// List of billing contact emails.
+        /// List of billing contact emails
         /// </summary>
         public readonly ImmutableArray<Outputs.GetOrganizationBillingGroupListBillingGroupBillingContactEmailResult> BillingContactEmails;
         /// <summary>
-        /// List of billing contact emails.
+        /// List of billing contact emails
         /// </summary>
         public readonly ImmutableArray<Outputs.GetOrganizationBillingGroupListBillingGroupBillingEmailResult> BillingEmails;
         /// <summary>
@@ -46,7 +46,7 @@ namespace Pulumi.Aiven.Outputs
         /// </summary>
         public readonly string OrganizationId;
         /// <summary>
-        /// Payment method.
+        /// Payment method
         /// </summary>
         public readonly ImmutableArray<Outputs.GetOrganizationBillingGroupListBillingGroupPaymentMethodResult> PaymentMethods;
         /// <summary>

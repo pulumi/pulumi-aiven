@@ -63,14 +63,14 @@ public final class KafkaKafkaUserConfigKafkaConnectConfigArgs extends com.pulumi
     }
 
     /**
-     * Enum: `readCommitted`, `readUncommitted`. Transaction read isolation level. read*uncommitted is the default, but read*committed can be used if consume-exactly-once behavior is desired.
+     * Enum: `readCommitted`, `readUncommitted`. Transaction read isolation level. `readUncommitted` is the default, but `readCommitted` can be used if consume-exactly-once behavior is desired.
      * 
      */
     @Import(name="consumerIsolationLevel")
     private @Nullable Output<String> consumerIsolationLevel;
 
     /**
-     * @return Enum: `readCommitted`, `readUncommitted`. Transaction read isolation level. read*uncommitted is the default, but read*committed can be used if consume-exactly-once behavior is desired.
+     * @return Enum: `readCommitted`, `readUncommitted`. Transaction read isolation level. `readUncommitted` is the default, but `readCommitted` can be used if consume-exactly-once behavior is desired.
      * 
      */
     public Optional<Output<String>> consumerIsolationLevel() {
@@ -168,14 +168,14 @@ public final class KafkaKafkaUserConfigKafkaConnectConfigArgs extends com.pulumi
     }
 
     /**
-     * This setting gives the upper bound of the batch size to be sent. If there are fewer than this many bytes accumulated for this partition, the producer will `linger` for the linger.ms time waiting for more records to show up. A batch size of zero will disable batching entirely (defaults to 16384).
+     * This setting gives the upper bound of the batch size to be sent. If there are fewer than this many bytes accumulated for this partition, the producer will `linger` for the `linger.ms` time waiting for more records to show up. A batch size of zero will disable batching entirely (defaults to 16384).
      * 
      */
     @Import(name="producerBatchSize")
     private @Nullable Output<Integer> producerBatchSize;
 
     /**
-     * @return This setting gives the upper bound of the batch size to be sent. If there are fewer than this many bytes accumulated for this partition, the producer will `linger` for the linger.ms time waiting for more records to show up. A batch size of zero will disable batching entirely (defaults to 16384).
+     * @return This setting gives the upper bound of the batch size to be sent. If there are fewer than this many bytes accumulated for this partition, the producer will `linger` for the `linger.ms` time waiting for more records to show up. A batch size of zero will disable batching entirely (defaults to 16384).
      * 
      */
     public Optional<Output<Integer>> producerBatchSize() {
@@ -213,14 +213,14 @@ public final class KafkaKafkaUserConfigKafkaConnectConfigArgs extends com.pulumi
     }
 
     /**
-     * This setting gives the upper bound on the delay for batching: once there is batch.size worth of records for a partition it will be sent immediately regardless of this setting, however if there are fewer than this many bytes accumulated for this partition the producer will `linger` for the specified time waiting for more records to show up. Defaults to 0.
+     * This setting gives the upper bound on the delay for batching: once there is `batch.size` worth of records for a partition it will be sent immediately regardless of this setting, however if there are fewer than this many bytes accumulated for this partition the producer will `linger` for the specified time waiting for more records to show up. Defaults to 0.
      * 
      */
     @Import(name="producerLingerMs")
     private @Nullable Output<Integer> producerLingerMs;
 
     /**
-     * @return This setting gives the upper bound on the delay for batching: once there is batch.size worth of records for a partition it will be sent immediately regardless of this setting, however if there are fewer than this many bytes accumulated for this partition the producer will `linger` for the specified time waiting for more records to show up. Defaults to 0.
+     * @return This setting gives the upper bound on the delay for batching: once there is `batch.size` worth of records for a partition it will be sent immediately regardless of this setting, however if there are fewer than this many bytes accumulated for this partition the producer will `linger` for the specified time waiting for more records to show up. Defaults to 0.
      * 
      */
     public Optional<Output<Integer>> producerLingerMs() {
@@ -376,7 +376,7 @@ public final class KafkaKafkaUserConfigKafkaConnectConfigArgs extends com.pulumi
         }
 
         /**
-         * @param consumerIsolationLevel Enum: `readCommitted`, `readUncommitted`. Transaction read isolation level. read*uncommitted is the default, but read*committed can be used if consume-exactly-once behavior is desired.
+         * @param consumerIsolationLevel Enum: `readCommitted`, `readUncommitted`. Transaction read isolation level. `readUncommitted` is the default, but `readCommitted` can be used if consume-exactly-once behavior is desired.
          * 
          * @return builder
          * 
@@ -387,7 +387,7 @@ public final class KafkaKafkaUserConfigKafkaConnectConfigArgs extends com.pulumi
         }
 
         /**
-         * @param consumerIsolationLevel Enum: `readCommitted`, `readUncommitted`. Transaction read isolation level. read*uncommitted is the default, but read*committed can be used if consume-exactly-once behavior is desired.
+         * @param consumerIsolationLevel Enum: `readCommitted`, `readUncommitted`. Transaction read isolation level. `readUncommitted` is the default, but `readCommitted` can be used if consume-exactly-once behavior is desired.
          * 
          * @return builder
          * 
@@ -523,7 +523,7 @@ public final class KafkaKafkaUserConfigKafkaConnectConfigArgs extends com.pulumi
         }
 
         /**
-         * @param producerBatchSize This setting gives the upper bound of the batch size to be sent. If there are fewer than this many bytes accumulated for this partition, the producer will `linger` for the linger.ms time waiting for more records to show up. A batch size of zero will disable batching entirely (defaults to 16384).
+         * @param producerBatchSize This setting gives the upper bound of the batch size to be sent. If there are fewer than this many bytes accumulated for this partition, the producer will `linger` for the `linger.ms` time waiting for more records to show up. A batch size of zero will disable batching entirely (defaults to 16384).
          * 
          * @return builder
          * 
@@ -534,7 +534,7 @@ public final class KafkaKafkaUserConfigKafkaConnectConfigArgs extends com.pulumi
         }
 
         /**
-         * @param producerBatchSize This setting gives the upper bound of the batch size to be sent. If there are fewer than this many bytes accumulated for this partition, the producer will `linger` for the linger.ms time waiting for more records to show up. A batch size of zero will disable batching entirely (defaults to 16384).
+         * @param producerBatchSize This setting gives the upper bound of the batch size to be sent. If there are fewer than this many bytes accumulated for this partition, the producer will `linger` for the `linger.ms` time waiting for more records to show up. A batch size of zero will disable batching entirely (defaults to 16384).
          * 
          * @return builder
          * 
@@ -586,7 +586,7 @@ public final class KafkaKafkaUserConfigKafkaConnectConfigArgs extends com.pulumi
         }
 
         /**
-         * @param producerLingerMs This setting gives the upper bound on the delay for batching: once there is batch.size worth of records for a partition it will be sent immediately regardless of this setting, however if there are fewer than this many bytes accumulated for this partition the producer will `linger` for the specified time waiting for more records to show up. Defaults to 0.
+         * @param producerLingerMs This setting gives the upper bound on the delay for batching: once there is `batch.size` worth of records for a partition it will be sent immediately regardless of this setting, however if there are fewer than this many bytes accumulated for this partition the producer will `linger` for the specified time waiting for more records to show up. Defaults to 0.
          * 
          * @return builder
          * 
@@ -597,7 +597,7 @@ public final class KafkaKafkaUserConfigKafkaConnectConfigArgs extends com.pulumi
         }
 
         /**
-         * @param producerLingerMs This setting gives the upper bound on the delay for batching: once there is batch.size worth of records for a partition it will be sent immediately regardless of this setting, however if there are fewer than this many bytes accumulated for this partition the producer will `linger` for the specified time waiting for more records to show up. Defaults to 0.
+         * @param producerLingerMs This setting gives the upper bound on the delay for batching: once there is `batch.size` worth of records for a partition it will be sent immediately regardless of this setting, however if there are fewer than this many bytes accumulated for this partition the producer will `linger` for the specified time waiting for more records to show up. Defaults to 0.
          * 
          * @return builder
          * 

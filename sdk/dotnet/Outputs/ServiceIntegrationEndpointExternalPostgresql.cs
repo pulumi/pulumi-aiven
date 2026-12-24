@@ -14,47 +14,47 @@ namespace Pulumi.Aiven.Outputs
     public sealed class ServiceIntegrationEndpointExternalPostgresql
     {
         /// <summary>
-        /// Default database. Example: `Testdb`.
+        /// Default database. Maximum length: `63`. Must match pattern: `^[_A-Za-z0-9][-_A-Za-z0-9]{0,62}$`. Example: `Testdb`.
         /// </summary>
         public readonly string? DefaultDatabase;
         /// <summary>
-        /// Hostname or IP address of the server. Example: `my.server.com`.
+        /// Hostname or IP address of the server. Maximum length: `255`. Example: `my.server.com`.
         /// </summary>
         public readonly string Host;
         /// <summary>
-        /// Password. Example: `jjKk45Nnd`.
+        /// Password. Maximum length: `256`. Example: `jjKk45Nnd`.
         /// </summary>
         public readonly string? Password;
         /// <summary>
-        /// Port number of the server. Example: `5432`.
+        /// Port number of the server. Value must be between `1` and `65535`. Example: `5432`.
         /// </summary>
         public readonly int Port;
         /// <summary>
-        /// Client certificate. Example: `-----BEGIN CERTIFICATE-----
+        /// Client certificate. Maximum length: `16384`. Example: `-----BEGIN CERTIFICATE-----
         /// ...
         /// -----END CERTIFICATE-----
         /// `.
         /// </summary>
         public readonly string? SslClientCertificate;
         /// <summary>
-        /// Client key. Example: `-----BEGIN PRIVATE KEY-----
+        /// Client key. Maximum length: `16384`. Example: `-----BEGIN PRIVATE KEY-----
         /// ...
         /// -----END PRIVATE KEY-----`.
         /// </summary>
         public readonly string? SslClientKey;
         /// <summary>
-        /// Enum: `Allow`, `Disable`, `Prefer`, `Require`, `verify-ca`, `verify-full`. SSL mode to use for the connection. Please note that Aiven requires TLS for all connections to external PostgreSQL services. Default: `verify-full`.
+        /// SSL mode to use for the connection. Please note that Aiven requires TLS for all connections to external PostgreSQL services. The possible values are `Require`, `verify-ca` and `verify-full`. The default value is `verify-full`.
         /// </summary>
         public readonly string? SslMode;
         /// <summary>
-        /// SSL Root Cert. Example: `-----BEGIN CERTIFICATE-----
+        /// SSL Root Cert. Maximum length: `16384`. Example: `-----BEGIN CERTIFICATE-----
         /// ...
         /// -----END CERTIFICATE-----
         /// `.
         /// </summary>
         public readonly string? SslRootCert;
         /// <summary>
-        /// User name. Example: `Myname`.
+        /// User name. Maximum length: `256`. Example: `Myname`.
         /// </summary>
         public readonly string Username;
 

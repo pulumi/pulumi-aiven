@@ -19,7 +19,7 @@ import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
- * Creates and manages an Aiven for ClickHouse user. If this resource is missing (for example, after a service power off), it&#39;s removed from the state and a new create plan is generated.
+ * Creates and manages an Aiven for ClickHouse user. If a refresh can&#39;t find this resource, it&#39;s removed from the state and a new create plan is generated.
  * 
  * ## Example Usage
  * 
@@ -71,6 +71,8 @@ import javax.annotation.Nullable;
  * ```sh
  * $ pulumi import aiven:index/clickhouseUser:ClickhouseUser example PROJECT/SERVICE_NAME/UUID
  * ```
+ * 
+ * With Terraform 1.12 or later, you can also import using resource identity:
  * 
  */
 @ResourceType(type="aiven:index/clickhouseUser:ClickhouseUser")

@@ -17,7 +17,7 @@ public final class GetServiceIntegrationEndpointAutoscalerUserConfigAutoscaling 
      */
     private Integer capGb;
     /**
-     * @return Enum: `autoscaleDisk`. Type of autoscale event.
+     * @return Type of autoscale event. The possible values are `autoscaleCpuFraction` and `autoscaleDisk`.
      * 
      */
     private String type;
@@ -31,7 +31,7 @@ public final class GetServiceIntegrationEndpointAutoscalerUserConfigAutoscaling 
         return this.capGb;
     }
     /**
-     * @return Enum: `autoscaleDisk`. Type of autoscale event.
+     * @return Type of autoscale event. The possible values are `autoscaleCpuFraction` and `autoscaleDisk`.
      * 
      */
     public String type() {

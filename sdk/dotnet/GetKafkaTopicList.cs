@@ -109,7 +109,7 @@ namespace Pulumi.Aiven
         private List<Inputs.GetKafkaTopicListTopicArgs>? _topics;
 
         /// <summary>
-        /// List of Kafka topics.
+        /// List of Kafka topics
         /// </summary>
         public List<Inputs.GetKafkaTopicListTopicArgs> Topics
         {
@@ -144,7 +144,7 @@ namespace Pulumi.Aiven
         private InputList<Inputs.GetKafkaTopicListTopicInputArgs>? _topics;
 
         /// <summary>
-        /// List of Kafka topics.
+        /// List of Kafka topics
         /// </summary>
         public InputList<Inputs.GetKafkaTopicListTopicInputArgs> Topics
         {
@@ -176,7 +176,7 @@ namespace Pulumi.Aiven
         public readonly string ServiceName;
         public readonly Outputs.GetKafkaTopicListTimeoutsResult? Timeouts;
         /// <summary>
-        /// List of Kafka topics.
+        /// List of Kafka topics
         /// </summary>
         public readonly ImmutableArray<Outputs.GetKafkaTopicListTopicResult> Topics;
 

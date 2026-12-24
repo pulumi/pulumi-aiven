@@ -14,97 +14,97 @@ namespace Pulumi.Aiven.Outputs
     public sealed class GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegrafResult
     {
         /// <summary>
-        /// Gather metrics from PERFORMANCE_SCHEMA.EVENT_WAITS.
+        /// Gather metrics from `PERFORMANCE_SCHEMA.EVENT_WAITS`.
         /// </summary>
-        public readonly bool? GatherEventWaits;
+        public readonly bool GatherEventWaits;
         /// <summary>
-        /// Gather metrics from PERFORMANCE_SCHEMA.FILE_SUMMARY_BY_EVENT_NAME.
+        /// Gather metrics from `PERFORMANCE_SCHEMA.FILE_SUMMARY_BY_EVENT_NAME`.
         /// </summary>
-        public readonly bool? GatherFileEventsStats;
+        public readonly bool GatherFileEventsStats;
         /// <summary>
-        /// Gather metrics from PERFORMANCE_SCHEMA.TABLE_IO_WAITS_SUMMARY_BY_INDEX_USAGE.
+        /// Gather metrics from `PERFORMANCE_SCHEMA.TABLE_IO_WAITS_SUMMARY_BY_INDEX_USAGE`.
         /// </summary>
-        public readonly bool? GatherIndexIoWaits;
+        public readonly bool GatherIndexIoWaits;
         /// <summary>
-        /// Gather AutoIncrement columns and max values from information schema.
+        /// Gather `AutoIncrement` columns and max values from information schema.
         /// </summary>
-        public readonly bool? GatherInfoSchemaAutoInc;
+        public readonly bool GatherInfoSchemaAutoInc;
         /// <summary>
-        /// Gather metrics from INFORMATION_SCHEMA.INNODB_METRICS.
+        /// Gather metrics from `INFORMATION_SCHEMA.INNODB_METRICS`.
         /// </summary>
-        public readonly bool? GatherInnodbMetrics;
+        public readonly bool GatherInnodbMetrics;
         /// <summary>
-        /// Gather metrics from PERFORMANCE_SCHEMA.EVENTS_STATEMENTS_SUMMARY_BY_DIGEST.
+        /// Gather metrics from `PERFORMANCE_SCHEMA.EVENTS_STATEMENTS_SUMMARY_BY_DIGEST`.
         /// </summary>
-        public readonly bool? GatherPerfEventsStatements;
+        public readonly bool GatherPerfEventsStatements;
         /// <summary>
-        /// Gather thread state counts from INFORMATION_SCHEMA.PROCESSLIST.
+        /// Gather thread state counts from `INFORMATION_SCHEMA.PROCESSLIST`.
         /// </summary>
-        public readonly bool? GatherProcessList;
+        public readonly bool GatherProcessList;
         /// <summary>
         /// Gather metrics from SHOW REPLICA STATUS command output.
         /// </summary>
-        public readonly bool? GatherReplicaStatus;
+        public readonly bool GatherReplicaStatus;
         /// <summary>
         /// Gather metrics from SHOW SLAVE STATUS command output.
         /// </summary>
-        public readonly bool? GatherSlaveStatus;
+        public readonly bool GatherSlaveStatus;
         /// <summary>
-        /// Gather metrics from PERFORMANCE_SCHEMA.TABLE_IO_WAITS_SUMMARY_BY_TABLE.
+        /// Gather metrics from `PERFORMANCE_SCHEMA.TABLE_IO_WAITS_SUMMARY_BY_TABLE`.
         /// </summary>
-        public readonly bool? GatherTableIoWaits;
+        public readonly bool GatherTableIoWaits;
         /// <summary>
-        /// Gather metrics from PERFORMANCE_SCHEMA.TABLE_LOCK_WAITS.
+        /// Gather metrics from `PERFORMANCE_SCHEMA.TABLE_LOCK_WAITS`.
         /// </summary>
-        public readonly bool? GatherTableLockWaits;
+        public readonly bool GatherTableLockWaits;
         /// <summary>
-        /// Gather metrics from INFORMATION_SCHEMA.TABLES.
+        /// Gather metrics from `INFORMATION_SCHEMA.TABLES`.
         /// </summary>
-        public readonly bool? GatherTableSchema;
+        public readonly bool GatherTableSchema;
         /// <summary>
-        /// Truncates digest text from PerfEventsStatements into this many characters. Example: `120`.
+        /// Truncates digest text from `PerfEventsStatements` into this many characters. Example: `120`.
         /// </summary>
-        public readonly int? PerfEventsStatementsDigestTextLimit;
+        public readonly int PerfEventsStatementsDigestTextLimit;
         /// <summary>
-        /// Limits metrics from perf_events_statements. Example: `250`.
+        /// Limits metrics from `PerfEventsStatements`. Example: `250`.
         /// </summary>
-        public readonly int? PerfEventsStatementsLimit;
+        public readonly int PerfEventsStatementsLimit;
         /// <summary>
-        /// Only include PerfEventsStatements whose last seen is less than this many seconds. Example: `86400`.
+        /// Only include `PerfEventsStatements` whose last seen is less than this many seconds. Example: `86400`.
         /// </summary>
-        public readonly int? PerfEventsStatementsTimeLimit;
+        public readonly int PerfEventsStatementsTimeLimit;
 
         [OutputConstructor]
         private GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegrafResult(
-            bool? gatherEventWaits,
+            bool gatherEventWaits,
 
-            bool? gatherFileEventsStats,
+            bool gatherFileEventsStats,
 
-            bool? gatherIndexIoWaits,
+            bool gatherIndexIoWaits,
 
-            bool? gatherInfoSchemaAutoInc,
+            bool gatherInfoSchemaAutoInc,
 
-            bool? gatherInnodbMetrics,
+            bool gatherInnodbMetrics,
 
-            bool? gatherPerfEventsStatements,
+            bool gatherPerfEventsStatements,
 
-            bool? gatherProcessList,
+            bool gatherProcessList,
 
-            bool? gatherReplicaStatus,
+            bool gatherReplicaStatus,
 
-            bool? gatherSlaveStatus,
+            bool gatherSlaveStatus,
 
-            bool? gatherTableIoWaits,
+            bool gatherTableIoWaits,
 
-            bool? gatherTableLockWaits,
+            bool gatherTableLockWaits,
 
-            bool? gatherTableSchema,
+            bool gatherTableSchema,
 
-            int? perfEventsStatementsDigestTextLimit,
+            int perfEventsStatementsDigestTextLimit,
 
-            int? perfEventsStatementsLimit,
+            int perfEventsStatementsLimit,
 
-            int? perfEventsStatementsTimeLimit)
+            int perfEventsStatementsTimeLimit)
         {
             GatherEventWaits = gatherEventWaits;
             GatherFileEventsStats = gatherFileEventsStats;

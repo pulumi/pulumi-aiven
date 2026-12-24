@@ -14,11 +14,11 @@ namespace Pulumi.Aiven.Outputs
     public sealed class ServiceIntegrationExternalAwsCloudwatchMetricsUserConfigDroppedMetric
     {
         /// <summary>
-        /// Identifier of a value in the metric. Example: `Used`.
+        /// Identifier of a value in the metric. Maximum length: `1000`. Example: `Used`.
         /// </summary>
         public readonly string Field;
         /// <summary>
-        /// Identifier of the metric. Example: `java.lang:Memory`.
+        /// Identifier of the metric. Maximum length: `1000`. Example: `java.lang:Memory`.
         /// </summary>
         public readonly string Metric;
 

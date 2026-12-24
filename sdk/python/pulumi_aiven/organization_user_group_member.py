@@ -189,13 +189,13 @@ class OrganizationUserGroupMember(pulumi.CustomResource):
         import pulumi
         import pulumi_aiven as aiven
 
-        example_organization = aiven.Organization("example", name="Aiven Ltd")
+        example = aiven.get_organization(name="Aiven Ltd")
         example_organization_user_group = aiven.OrganizationUserGroup("example",
-            organization_id=example_organization.id,
+            organization_id=example.id,
             description="The group of admins for the organization",
             name="Admin Users")
-        example = aiven.OrganizationUserGroupMember("example",
-            organization_id=example_organization.id,
+        example_organization_user_group_member = aiven.OrganizationUserGroupMember("example",
+            organization_id=example.id,
             group_id=example_organization_user_group.group_id,
             user_id="foo")
         ```
@@ -205,6 +205,8 @@ class OrganizationUserGroupMember(pulumi.CustomResource):
         ```sh
         $ pulumi import aiven:index/organizationUserGroupMember:OrganizationUserGroupMember example ORGANIZATION_ID/GROUP_ID/USER_ID
         ```
+
+        With Terraform 1.12 or later, you can also import using resource identity:
 
 
         :param str resource_name: The name of the resource.
@@ -228,13 +230,13 @@ class OrganizationUserGroupMember(pulumi.CustomResource):
         import pulumi
         import pulumi_aiven as aiven
 
-        example_organization = aiven.Organization("example", name="Aiven Ltd")
+        example = aiven.get_organization(name="Aiven Ltd")
         example_organization_user_group = aiven.OrganizationUserGroup("example",
-            organization_id=example_organization.id,
+            organization_id=example.id,
             description="The group of admins for the organization",
             name="Admin Users")
-        example = aiven.OrganizationUserGroupMember("example",
-            organization_id=example_organization.id,
+        example_organization_user_group_member = aiven.OrganizationUserGroupMember("example",
+            organization_id=example.id,
             group_id=example_organization_user_group.group_id,
             user_id="foo")
         ```
@@ -244,6 +246,8 @@ class OrganizationUserGroupMember(pulumi.CustomResource):
         ```sh
         $ pulumi import aiven:index/organizationUserGroupMember:OrganizationUserGroupMember example ORGANIZATION_ID/GROUP_ID/USER_ID
         ```
+
+        With Terraform 1.12 or later, you can also import using resource identity:
 
 
         :param str resource_name: The name of the resource.

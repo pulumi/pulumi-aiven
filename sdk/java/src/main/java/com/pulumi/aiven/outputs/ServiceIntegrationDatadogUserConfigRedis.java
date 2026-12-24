@@ -12,14 +12,14 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ServiceIntegrationDatadogUserConfigRedis {
     /**
-     * @return Enable commandStats option in the agent&#39;s configuration. Default: `false`.
+     * @return Enable `commandStats` option in the agent&#39;s configuration. The default value is `false`.
      * 
      */
     private @Nullable Boolean commandStatsEnabled;
 
     private ServiceIntegrationDatadogUserConfigRedis() {}
     /**
-     * @return Enable commandStats option in the agent&#39;s configuration. Default: `false`.
+     * @return Enable `commandStats` option in the agent&#39;s configuration. The default value is `false`.
      * 
      */
     public Optional<Boolean> commandStatsEnabled() {

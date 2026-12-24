@@ -77,14 +77,14 @@ public final class FlinkJarApplicationApplicationVersionFileInfoArgs extends com
     }
 
     /**
-     * In the case fileStatus is FAILED, the error code of the failure. The possible values are `1`, `2`, `3` and `4`.
+     * In the case `fileStatus` is FAILED, the error code of the failure. The possible values are `1`, `2`, `3` and `4`.
      * 
      */
     @Import(name="verifyErrorCode")
     private @Nullable Output<Integer> verifyErrorCode;
 
     /**
-     * @return In the case fileStatus is FAILED, the error code of the failure. The possible values are `1`, `2`, `3` and `4`.
+     * @return In the case `fileStatus` is FAILED, the error code of the failure. The possible values are `1`, `2`, `3` and `4`.
      * 
      */
     public Optional<Output<Integer>> verifyErrorCode() {
@@ -92,14 +92,14 @@ public final class FlinkJarApplicationApplicationVersionFileInfoArgs extends com
     }
 
     /**
-     * In the case fileStatus is FAILED, may contain details about the failure.
+     * In the case `fileStatus` is FAILED, may contain details about the failure.
      * 
      */
     @Import(name="verifyErrorMessage")
     private @Nullable Output<String> verifyErrorMessage;
 
     /**
-     * @return In the case fileStatus is FAILED, may contain details about the failure.
+     * @return In the case `fileStatus` is FAILED, may contain details about the failure.
      * 
      */
     public Optional<Output<String>> verifyErrorMessage() {
@@ -220,7 +220,7 @@ public final class FlinkJarApplicationApplicationVersionFileInfoArgs extends com
         }
 
         /**
-         * @param verifyErrorCode In the case fileStatus is FAILED, the error code of the failure. The possible values are `1`, `2`, `3` and `4`.
+         * @param verifyErrorCode In the case `fileStatus` is FAILED, the error code of the failure. The possible values are `1`, `2`, `3` and `4`.
          * 
          * @return builder
          * 
@@ -231,7 +231,7 @@ public final class FlinkJarApplicationApplicationVersionFileInfoArgs extends com
         }
 
         /**
-         * @param verifyErrorCode In the case fileStatus is FAILED, the error code of the failure. The possible values are `1`, `2`, `3` and `4`.
+         * @param verifyErrorCode In the case `fileStatus` is FAILED, the error code of the failure. The possible values are `1`, `2`, `3` and `4`.
          * 
          * @return builder
          * 
@@ -241,7 +241,7 @@ public final class FlinkJarApplicationApplicationVersionFileInfoArgs extends com
         }
 
         /**
-         * @param verifyErrorMessage In the case fileStatus is FAILED, may contain details about the failure.
+         * @param verifyErrorMessage In the case `fileStatus` is FAILED, may contain details about the failure.
          * 
          * @return builder
          * 
@@ -252,7 +252,7 @@ public final class FlinkJarApplicationApplicationVersionFileInfoArgs extends com
         }
 
         /**
-         * @param verifyErrorMessage In the case fileStatus is FAILED, may contain details about the failure.
+         * @param verifyErrorMessage In the case `fileStatus` is FAILED, may contain details about the failure.
          * 
          * @return builder
          * 

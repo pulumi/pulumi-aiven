@@ -312,7 +312,7 @@ class ConnectionPool(pulumi.CustomResource):
                  username: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Creates and manages a [connection pool](https://aiven.io/docs/products/postgresql/concepts/pg-connection-pooling) in an Aiven for PostgreSQL® service. If this resource is missing (for example, after a service power off), it's removed from the state and a new create plan is generated.
+        Creates and manages a [connection pool](https://aiven.io/docs/products/postgresql/concepts/pg-connection-pooling) in an Aiven for PostgreSQL® service. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
 
         ## Example Usage
 
@@ -347,6 +347,8 @@ class ConnectionPool(pulumi.CustomResource):
         ```sh
         $ pulumi import aiven:index/connectionPool:ConnectionPool example PROJECT/SERVICE_NAME/POOL_NAME
         ```
+
+        With Terraform 1.12 or later, you can also import using resource identity:
 
 
         :param str resource_name: The name of the resource.
@@ -366,7 +368,7 @@ class ConnectionPool(pulumi.CustomResource):
                  args: ConnectionPoolArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Creates and manages a [connection pool](https://aiven.io/docs/products/postgresql/concepts/pg-connection-pooling) in an Aiven for PostgreSQL® service. If this resource is missing (for example, after a service power off), it's removed from the state and a new create plan is generated.
+        Creates and manages a [connection pool](https://aiven.io/docs/products/postgresql/concepts/pg-connection-pooling) in an Aiven for PostgreSQL® service. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
 
         ## Example Usage
 
@@ -401,6 +403,8 @@ class ConnectionPool(pulumi.CustomResource):
         ```sh
         $ pulumi import aiven:index/connectionPool:ConnectionPool example PROJECT/SERVICE_NAME/POOL_NAME
         ```
+
+        With Terraform 1.12 or later, you can also import using resource identity:
 
 
         :param str resource_name: The name of the resource.

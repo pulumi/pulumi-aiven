@@ -32,7 +32,7 @@ public final class GetKafkaTopicListResult {
     private String serviceName;
     private @Nullable GetKafkaTopicListTimeouts timeouts;
     /**
-     * @return List of Kafka topics.
+     * @return List of Kafka topics
      * 
      */
     private @Nullable List<GetKafkaTopicListTopic> topics;
@@ -63,7 +63,7 @@ public final class GetKafkaTopicListResult {
         return Optional.ofNullable(this.timeouts);
     }
     /**
-     * @return List of Kafka topics.
+     * @return List of Kafka topics
      * 
      */
     public List<GetKafkaTopicListTopic> topics() {

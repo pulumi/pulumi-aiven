@@ -9,8 +9,6 @@ import java.lang.Double;
 import java.lang.Integer;
 import java.lang.String;
 import java.util.Objects;
-import java.util.Optional;
-import javax.annotation.Nullable;
 
 @CustomType
 public final class GetServiceIntegrationEndpointExternalElasticsearchLogsUserConfig {
@@ -21,22 +19,22 @@ public final class GetServiceIntegrationEndpointExternalElasticsearchLogsUserCon
      * `.
      * 
      */
-    private @Nullable String ca;
+    private String ca;
     /**
-     * @return Maximum number of days of logs to keep. Default: `3`.
+     * @return Maximum number of days of logs to keep. The default value is `3`.
      * 
      */
-    private @Nullable Integer indexDaysMax;
+    private Integer indexDaysMax;
     /**
-     * @return Elasticsearch index prefix. Default: `logs`.
+     * @return Elasticsearch index prefix. The default value is `logs`.
      * 
      */
     private String indexPrefix;
     /**
-     * @return Elasticsearch request timeout limit. Default: `10`.
+     * @return Elasticsearch request timeout limit. The default value is `10`.
      * 
      */
-    private @Nullable Double timeout;
+    private Double timeout;
     /**
      * @return Elasticsearch connection URL. Example: `https://user:passwd{@literal @}logs.example.com/`.
      * 
@@ -51,29 +49,29 @@ public final class GetServiceIntegrationEndpointExternalElasticsearchLogsUserCon
      * `.
      * 
      */
-    public Optional<String> ca() {
-        return Optional.ofNullable(this.ca);
+    public String ca() {
+        return this.ca;
     }
     /**
-     * @return Maximum number of days of logs to keep. Default: `3`.
+     * @return Maximum number of days of logs to keep. The default value is `3`.
      * 
      */
-    public Optional<Integer> indexDaysMax() {
-        return Optional.ofNullable(this.indexDaysMax);
+    public Integer indexDaysMax() {
+        return this.indexDaysMax;
     }
     /**
-     * @return Elasticsearch index prefix. Default: `logs`.
+     * @return Elasticsearch index prefix. The default value is `logs`.
      * 
      */
     public String indexPrefix() {
         return this.indexPrefix;
     }
     /**
-     * @return Elasticsearch request timeout limit. Default: `10`.
+     * @return Elasticsearch request timeout limit. The default value is `10`.
      * 
      */
-    public Optional<Double> timeout() {
-        return Optional.ofNullable(this.timeout);
+    public Double timeout() {
+        return this.timeout;
     }
     /**
      * @return Elasticsearch connection URL. Example: `https://user:passwd{@literal @}logs.example.com/`.
@@ -92,10 +90,10 @@ public final class GetServiceIntegrationEndpointExternalElasticsearchLogsUserCon
     }
     @CustomType.Builder
     public static final class Builder {
-        private @Nullable String ca;
-        private @Nullable Integer indexDaysMax;
+        private String ca;
+        private Integer indexDaysMax;
         private String indexPrefix;
-        private @Nullable Double timeout;
+        private Double timeout;
         private String url;
         public Builder() {}
         public Builder(GetServiceIntegrationEndpointExternalElasticsearchLogsUserConfig defaults) {
@@ -108,14 +106,18 @@ public final class GetServiceIntegrationEndpointExternalElasticsearchLogsUserCon
         }
 
         @CustomType.Setter
-        public Builder ca(@Nullable String ca) {
-
+        public Builder ca(String ca) {
+            if (ca == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationEndpointExternalElasticsearchLogsUserConfig", "ca");
+            }
             this.ca = ca;
             return this;
         }
         @CustomType.Setter
-        public Builder indexDaysMax(@Nullable Integer indexDaysMax) {
-
+        public Builder indexDaysMax(Integer indexDaysMax) {
+            if (indexDaysMax == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationEndpointExternalElasticsearchLogsUserConfig", "indexDaysMax");
+            }
             this.indexDaysMax = indexDaysMax;
             return this;
         }
@@ -128,8 +130,10 @@ public final class GetServiceIntegrationEndpointExternalElasticsearchLogsUserCon
             return this;
         }
         @CustomType.Setter
-        public Builder timeout(@Nullable Double timeout) {
-
+        public Builder timeout(Double timeout) {
+            if (timeout == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationEndpointExternalElasticsearchLogsUserConfig", "timeout");
+            }
             this.timeout = timeout;
             return this;
         }

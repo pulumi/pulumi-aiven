@@ -12,7 +12,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// Creates and manages an Aiven for Apache Kafka® Schema Registry ACL entry. If this resource is missing (for example, after a service power off), it's removed from the state and a new create plan is generated.
+// Creates and manages an Aiven for Apache Kafka® Schema Registry ACL entry. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
 //
 // ## Example Usage
 //
@@ -57,6 +57,8 @@ import (
 // ```sh
 // $ pulumi import aiven:index/kafkaSchemaRegistryAcl:KafkaSchemaRegistryAcl example PROJECT/SERVICE_NAME/ACL_ID
 // ```
+//
+// With Terraform 1.12 or later, you can also import using resource identity:
 type KafkaSchemaRegistryAcl struct {
 	pulumi.CustomResourceState
 

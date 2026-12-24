@@ -38,6 +38,8 @@ import * as utilities from "./utilities";
  * ```sh
  * $ pulumi import aiven:index/organizationApplicationUserToken:OrganizationApplicationUserToken example ORGANIZATION_ID/USER_ID/TOKEN_PREFIX
  * ```
+ *
+ * With Terraform 1.12 or later, you can also import using resource identity:
  */
 export class OrganizationApplicationUserToken extends pulumi.CustomResource {
     /**
@@ -83,11 +85,11 @@ export class OrganizationApplicationUserToken extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
-     * True for tokens explicitly created via the accessTokens API, false for tokens created via login.
+     * True for tokens explicitly created via the `accessTokens` API, false for tokens created via login.
      */
     declare public /*out*/ readonly createdManually: pulumi.Output<boolean>;
     /**
-     * true if API request was made with this access token.
+     * True if API request was made with this access token.
      */
     declare public /*out*/ readonly currentlyActive: pulumi.Output<boolean>;
     /**
@@ -99,7 +101,7 @@ export class OrganizationApplicationUserToken extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly expiryTime: pulumi.Output<string>;
     /**
-     * Extend token expiration time when token is used. Only applicable if max*age*seconds is specified. The default value is `false`. Changing this property forces recreation of the resource.
+     * Extend token expiration time when token is used. Only applicable if `maxAgeSeconds` is specified. The default value is `false`. Changing this property forces recreation of the resource.
      */
     declare public readonly extendWhenUsed: pulumi.Output<boolean>;
     /**
@@ -127,7 +129,7 @@ export class OrganizationApplicationUserToken extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly lastUserAgentHumanReadable: pulumi.Output<string>;
     /**
-     * Time the token remains valid since creation (or since last use if extend*when*used is true). Value must be between `600` and `315360000`. Changing this property forces recreation of the resource.
+     * Time the token remains valid since creation (or since last use if `extendWhenUsed` is true). Value must be between `600` and `315360000`. Changing this property forces recreation of the resource.
      */
     declare public readonly maxAgeSeconds: pulumi.Output<number | undefined>;
     /**
@@ -222,11 +224,11 @@ export interface OrganizationApplicationUserTokenState {
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
-     * True for tokens explicitly created via the accessTokens API, false for tokens created via login.
+     * True for tokens explicitly created via the `accessTokens` API, false for tokens created via login.
      */
     createdManually?: pulumi.Input<boolean | undefined>;
     /**
-     * true if API request was made with this access token.
+     * True if API request was made with this access token.
      */
     currentlyActive?: pulumi.Input<boolean | undefined>;
     /**
@@ -238,7 +240,7 @@ export interface OrganizationApplicationUserTokenState {
      */
     expiryTime?: pulumi.Input<string | undefined>;
     /**
-     * Extend token expiration time when token is used. Only applicable if max*age*seconds is specified. The default value is `false`. Changing this property forces recreation of the resource.
+     * Extend token expiration time when token is used. Only applicable if `maxAgeSeconds` is specified. The default value is `false`. Changing this property forces recreation of the resource.
      */
     extendWhenUsed?: pulumi.Input<boolean | undefined>;
     /**
@@ -266,7 +268,7 @@ export interface OrganizationApplicationUserTokenState {
      */
     lastUserAgentHumanReadable?: pulumi.Input<string | undefined>;
     /**
-     * Time the token remains valid since creation (or since last use if extend*when*used is true). Value must be between `600` and `315360000`. Changing this property forces recreation of the resource.
+     * Time the token remains valid since creation (or since last use if `extendWhenUsed` is true). Value must be between `600` and `315360000`. Changing this property forces recreation of the resource.
      */
     maxAgeSeconds?: pulumi.Input<number | undefined>;
     /**
@@ -297,7 +299,7 @@ export interface OrganizationApplicationUserTokenArgs {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * Extend token expiration time when token is used. Only applicable if max*age*seconds is specified. The default value is `false`. Changing this property forces recreation of the resource.
+     * Extend token expiration time when token is used. Only applicable if `maxAgeSeconds` is specified. The default value is `false`. Changing this property forces recreation of the resource.
      */
     extendWhenUsed?: pulumi.Input<boolean | undefined>;
     /**
@@ -305,7 +307,7 @@ export interface OrganizationApplicationUserTokenArgs {
      */
     ipAllowlists?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Time the token remains valid since creation (or since last use if extend*when*used is true). Value must be between `600` and `315360000`. Changing this property forces recreation of the resource.
+     * Time the token remains valid since creation (or since last use if `extendWhenUsed` is true). Value must be between `600` and `315360000`. Changing this property forces recreation of the resource.
      */
     maxAgeSeconds?: pulumi.Input<number | undefined>;
     /**

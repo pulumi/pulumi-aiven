@@ -16,14 +16,14 @@ public final class ServiceIntegrationEndpointAutoscalerUserConfigAutoscalingArgs
     public static final ServiceIntegrationEndpointAutoscalerUserConfigAutoscalingArgs Empty = new ServiceIntegrationEndpointAutoscalerUserConfigAutoscalingArgs();
 
     /**
-     * The maximum total disk size (in gb) to allow autoscaler to scale up to. Example: `300`.
+     * The maximum total disk size (in gb) to allow autoscaler to scale up to. Value must be between `50` and `9007199254740991`. Example: `300`.
      * 
      */
     @Import(name="capGb", required=true)
     private Output<Integer> capGb;
 
     /**
-     * @return The maximum total disk size (in gb) to allow autoscaler to scale up to. Example: `300`.
+     * @return The maximum total disk size (in gb) to allow autoscaler to scale up to. Value must be between `50` and `9007199254740991`. Example: `300`.
      * 
      */
     public Output<Integer> capGb() {
@@ -31,14 +31,14 @@ public final class ServiceIntegrationEndpointAutoscalerUserConfigAutoscalingArgs
     }
 
     /**
-     * Enum: `autoscaleDisk`. Type of autoscale event.
+     * Type of autoscale event. The possible values are `autoscaleCpuFraction` and `autoscaleDisk`.
      * 
      */
     @Import(name="type", required=true)
     private Output<String> type;
 
     /**
-     * @return Enum: `autoscaleDisk`. Type of autoscale event.
+     * @return Type of autoscale event. The possible values are `autoscaleCpuFraction` and `autoscaleDisk`.
      * 
      */
     public Output<String> type() {
@@ -71,7 +71,7 @@ public final class ServiceIntegrationEndpointAutoscalerUserConfigAutoscalingArgs
         }
 
         /**
-         * @param capGb The maximum total disk size (in gb) to allow autoscaler to scale up to. Example: `300`.
+         * @param capGb The maximum total disk size (in gb) to allow autoscaler to scale up to. Value must be between `50` and `9007199254740991`. Example: `300`.
          * 
          * @return builder
          * 
@@ -82,7 +82,7 @@ public final class ServiceIntegrationEndpointAutoscalerUserConfigAutoscalingArgs
         }
 
         /**
-         * @param capGb The maximum total disk size (in gb) to allow autoscaler to scale up to. Example: `300`.
+         * @param capGb The maximum total disk size (in gb) to allow autoscaler to scale up to. Value must be between `50` and `9007199254740991`. Example: `300`.
          * 
          * @return builder
          * 
@@ -92,7 +92,7 @@ public final class ServiceIntegrationEndpointAutoscalerUserConfigAutoscalingArgs
         }
 
         /**
-         * @param type Enum: `autoscaleDisk`. Type of autoscale event.
+         * @param type Type of autoscale event. The possible values are `autoscaleCpuFraction` and `autoscaleDisk`.
          * 
          * @return builder
          * 
@@ -103,7 +103,7 @@ public final class ServiceIntegrationEndpointAutoscalerUserConfigAutoscalingArgs
         }
 
         /**
-         * @param type Enum: `autoscaleDisk`. Type of autoscale event.
+         * @param type Type of autoscale event. The possible values are `autoscaleCpuFraction` and `autoscaleDisk`.
          * 
          * @return builder
          * 

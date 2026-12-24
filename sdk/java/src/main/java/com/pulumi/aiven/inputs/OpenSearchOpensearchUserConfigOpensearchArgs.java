@@ -74,14 +74,14 @@ public final class OpenSearchOpensearchUserConfigOpensearchArgs extends com.pulu
     }
 
     /**
-     * Defines a limit of how much total remote data can be referenced as a ratio of the size of the disk reserved for the file cache. This is designed to be a safeguard to prevent oversubscribing a cluster. Defaults to 0.
+     * Defines a limit of how much total remote data can be referenced as a ratio of the size of the disk reserved for the file cache. This is designed to be a safeguard to prevent oversubscribing a cluster. Must be at least 1. When unset, the OpenSearch default applies. Example: `5`.
      * 
      */
     @Import(name="clusterFilecacheRemoteDataRatio")
     private @Nullable Output<Double> clusterFilecacheRemoteDataRatio;
 
     /**
-     * @return Defines a limit of how much total remote data can be referenced as a ratio of the size of the disk reserved for the file cache. This is designed to be a safeguard to prevent oversubscribing a cluster. Defaults to 0.
+     * @return Defines a limit of how much total remote data can be referenced as a ratio of the size of the disk reserved for the file cache. This is designed to be a safeguard to prevent oversubscribing a cluster. Must be at least 1. When unset, the OpenSearch default applies. Example: `5`.
      * 
      */
     public Optional<Output<Double>> clusterFilecacheRemoteDataRatio() {
@@ -126,14 +126,14 @@ public final class OpenSearchOpensearchUserConfigOpensearchArgs extends com.pulu
     }
 
     /**
-     * How many concurrent incoming/outgoing shard recoveries (normally replicas) are allowed to happen on a node. Defaults to node cpu count * 2.
+     * How many concurrent incoming/outgoing shard recoveries (normally replicas) are allowed to happen on a node. Defaults to node cpu count `*` 2.
      * 
      */
     @Import(name="clusterRoutingAllocationNodeConcurrentRecoveries")
     private @Nullable Output<Integer> clusterRoutingAllocationNodeConcurrentRecoveries;
 
     /**
-     * @return How many concurrent incoming/outgoing shard recoveries (normally replicas) are allowed to happen on a node. Defaults to node cpu count * 2.
+     * @return How many concurrent incoming/outgoing shard recoveries (normally replicas) are allowed to happen on a node. Defaults to node cpu count `*` 2.
      * 
      */
     public Optional<Output<Integer>> clusterRoutingAllocationNodeConcurrentRecoveries() {
@@ -223,14 +223,14 @@ public final class OpenSearchOpensearchUserConfigOpensearchArgs extends com.pulu
     }
 
     /**
-     * Enable searchable snapshots.
+     * (DEPRECATED) Enable searchable snapshots.
      * 
      */
     @Import(name="enableSearchableSnapshots")
     private @Nullable Output<Boolean> enableSearchableSnapshots;
 
     /**
-     * @return Enable searchable snapshots.
+     * @return (DEPRECATED) Enable searchable snapshots.
      * 
      */
     public Optional<Output<Boolean>> enableSearchableSnapshots() {
@@ -343,14 +343,14 @@ public final class OpenSearchOpensearchUserConfigOpensearchArgs extends com.pulu
     }
 
     /**
-     * Absolute value. Default is unbound. Doesn&#39;t work without indices.memory.index*buffer*size. Maximum amount of heap used for query cache, an absolute indices.memory.index*buffer*size maximum hard limit.
+     * Absolute value. Default is unbound. Doesn&#39;t work without `indices.memory.index_buffer_size`. Maximum amount of heap used for query cache, an absolute `indices.memory.index_buffer_size` maximum hard limit.
      * 
      */
     @Import(name="indicesMemoryMaxIndexBufferSize")
     private @Nullable Output<Integer> indicesMemoryMaxIndexBufferSize;
 
     /**
-     * @return Absolute value. Default is unbound. Doesn&#39;t work without indices.memory.index*buffer*size. Maximum amount of heap used for query cache, an absolute indices.memory.index*buffer*size maximum hard limit.
+     * @return Absolute value. Default is unbound. Doesn&#39;t work without `indices.memory.index_buffer_size`. Maximum amount of heap used for query cache, an absolute `indices.memory.index_buffer_size` maximum hard limit.
      * 
      */
     public Optional<Output<Integer>> indicesMemoryMaxIndexBufferSize() {
@@ -358,14 +358,14 @@ public final class OpenSearchOpensearchUserConfigOpensearchArgs extends com.pulu
     }
 
     /**
-     * Absolute value. Default is 48mb. Doesn&#39;t work without indices.memory.index*buffer*size. Minimum amount of heap used for query cache, an absolute indices.memory.index*buffer*size minimal hard limit.
+     * Absolute value. Default is 48mb. Doesn&#39;t work without `indices.memory.index_buffer_size`. Minimum amount of heap used for query cache, an absolute `indices.memory.index_buffer_size` minimal hard limit.
      * 
      */
     @Import(name="indicesMemoryMinIndexBufferSize")
     private @Nullable Output<Integer> indicesMemoryMinIndexBufferSize;
 
     /**
-     * @return Absolute value. Default is 48mb. Doesn&#39;t work without indices.memory.index*buffer*size. Minimum amount of heap used for query cache, an absolute indices.memory.index*buffer*size minimal hard limit.
+     * @return Absolute value. Default is 48mb. Doesn&#39;t work without `indices.memory.index_buffer_size`. Minimum amount of heap used for query cache, an absolute `indices.memory.index_buffer_size` minimal hard limit.
      * 
      */
     public Optional<Output<Integer>> indicesMemoryMinIndexBufferSize() {
@@ -598,14 +598,14 @@ public final class OpenSearchOpensearchUserConfigOpensearchArgs extends com.pulu
     }
 
     /**
-     * When set to true, the setting allows admins to control access and permissions to the connector API using backend_roles. Defaults to false.
+     * When set to true, the setting allows admins to control access and permissions to the connector API using `backendRoles`. Defaults to false.
      * 
      */
     @Import(name="mlCommonsConnectorAccessControlEnabled")
     private @Nullable Output<Boolean> mlCommonsConnectorAccessControlEnabled;
 
     /**
-     * @return When set to true, the setting allows admins to control access and permissions to the connector API using backend_roles. Defaults to false.
+     * @return When set to true, the setting allows admins to control access and permissions to the connector API using `backendRoles`. Defaults to false.
      * 
      */
     public Optional<Output<Boolean>> mlCommonsConnectorAccessControlEnabled() {
@@ -733,14 +733,14 @@ public final class OpenSearchOpensearchUserConfigOpensearchArgs extends com.pulu
     }
 
     /**
-     * Compatibility mode sets OpenSearch to report its version as 7.10 so clients continue to work. Default is false. Deprecated and ignored for service version 3.3 and higher.
+     * Compatibility mode sets OpenSearch to report its version as `7.10` so clients continue to work. Default is false. Deprecated and ignored for service version `3.3` and higher.
      * 
      */
     @Import(name="overrideMainResponseVersion")
     private @Nullable Output<Boolean> overrideMainResponseVersion;
 
     /**
-     * @return Compatibility mode sets OpenSearch to report its version as 7.10 so clients continue to work. Default is false. Deprecated and ignored for service version 3.3 and higher.
+     * @return Compatibility mode sets OpenSearch to report its version as `7.10` so clients continue to work. Default is false. Deprecated and ignored for service version `3.3` and higher.
      * 
      */
     public Optional<Output<Boolean>> overrideMainResponseVersion() {
@@ -812,6 +812,36 @@ public final class OpenSearchOpensearchUserConfigOpensearchArgs extends com.pulu
      */
     public Optional<Output<OpenSearchOpensearchUserConfigOpensearchSearchBackpressureArgs>> searchBackpressure() {
         return Optional.ofNullable(this.searchBackpressure);
+    }
+
+    /**
+     * Hard limit for search requests. When it is reached, the search task is cancelled and the request fails. OpenSearch default value is used when this is not defined. Example: `5m`.
+     * 
+     */
+    @Import(name="searchCancelAfterTimeInterval")
+    private @Nullable Output<String> searchCancelAfterTimeInterval;
+
+    /**
+     * @return Hard limit for search requests. When it is reached, the search task is cancelled and the request fails. OpenSearch default value is used when this is not defined. Example: `5m`.
+     * 
+     */
+    public Optional<Output<String>> searchCancelAfterTimeInterval() {
+        return Optional.ofNullable(this.searchCancelAfterTimeInterval);
+    }
+
+    /**
+     * Soft timeout for search requests that don&#39;t set their own timeout. When it is reached, the search returns partial results with `timed_out: true`, and the search task keeps running unless it is cancelled. OpenSearch default value is used when this is not defined. Example: `30s`.
+     * 
+     */
+    @Import(name="searchDefaultSearchTimeout")
+    private @Nullable Output<String> searchDefaultSearchTimeout;
+
+    /**
+     * @return Soft timeout for search requests that don&#39;t set their own timeout. When it is reached, the search returns partial results with `timed_out: true`, and the search task keeps running unless it is cancelled. OpenSearch default value is used when this is not defined. Example: `30s`.
+     * 
+     */
+    public Optional<Output<String>> searchDefaultSearchTimeout() {
+        return Optional.ofNullable(this.searchDefaultSearchTimeout);
     }
 
     @Import(name="searchInsightsTopQueries")
@@ -1088,6 +1118,8 @@ public final class OpenSearchOpensearchUserConfigOpensearchArgs extends com.pulu
         this.remoteStore = $.remoteStore;
         this.scriptMaxCompilationsRate = $.scriptMaxCompilationsRate;
         this.searchBackpressure = $.searchBackpressure;
+        this.searchCancelAfterTimeInterval = $.searchCancelAfterTimeInterval;
+        this.searchDefaultSearchTimeout = $.searchDefaultSearchTimeout;
         this.searchInsightsTopQueries = $.searchInsightsTopQueries;
         this.searchMaxBuckets = $.searchMaxBuckets;
         this.segrep = $.segrep;
@@ -1187,7 +1219,7 @@ public final class OpenSearchOpensearchUserConfigOpensearchArgs extends com.pulu
         }
 
         /**
-         * @param clusterFilecacheRemoteDataRatio Defines a limit of how much total remote data can be referenced as a ratio of the size of the disk reserved for the file cache. This is designed to be a safeguard to prevent oversubscribing a cluster. Defaults to 0.
+         * @param clusterFilecacheRemoteDataRatio Defines a limit of how much total remote data can be referenced as a ratio of the size of the disk reserved for the file cache. This is designed to be a safeguard to prevent oversubscribing a cluster. Must be at least 1. When unset, the OpenSearch default applies. Example: `5`.
          * 
          * @return builder
          * 
@@ -1198,7 +1230,7 @@ public final class OpenSearchOpensearchUserConfigOpensearchArgs extends com.pulu
         }
 
         /**
-         * @param clusterFilecacheRemoteDataRatio Defines a limit of how much total remote data can be referenced as a ratio of the size of the disk reserved for the file cache. This is designed to be a safeguard to prevent oversubscribing a cluster. Defaults to 0.
+         * @param clusterFilecacheRemoteDataRatio Defines a limit of how much total remote data can be referenced as a ratio of the size of the disk reserved for the file cache. This is designed to be a safeguard to prevent oversubscribing a cluster. Must be at least 1. When unset, the OpenSearch default applies. Example: `5`.
          * 
          * @return builder
          * 
@@ -1259,7 +1291,7 @@ public final class OpenSearchOpensearchUserConfigOpensearchArgs extends com.pulu
         }
 
         /**
-         * @param clusterRoutingAllocationNodeConcurrentRecoveries How many concurrent incoming/outgoing shard recoveries (normally replicas) are allowed to happen on a node. Defaults to node cpu count * 2.
+         * @param clusterRoutingAllocationNodeConcurrentRecoveries How many concurrent incoming/outgoing shard recoveries (normally replicas) are allowed to happen on a node. Defaults to node cpu count `*` 2.
          * 
          * @return builder
          * 
@@ -1270,7 +1302,7 @@ public final class OpenSearchOpensearchUserConfigOpensearchArgs extends com.pulu
         }
 
         /**
-         * @param clusterRoutingAllocationNodeConcurrentRecoveries How many concurrent incoming/outgoing shard recoveries (normally replicas) are allowed to happen on a node. Defaults to node cpu count * 2.
+         * @param clusterRoutingAllocationNodeConcurrentRecoveries How many concurrent incoming/outgoing shard recoveries (normally replicas) are allowed to happen on a node. Defaults to node cpu count `*` 2.
          * 
          * @return builder
          * 
@@ -1394,7 +1426,7 @@ public final class OpenSearchOpensearchUserConfigOpensearchArgs extends com.pulu
         }
 
         /**
-         * @param enableSearchableSnapshots Enable searchable snapshots.
+         * @param enableSearchableSnapshots (DEPRECATED) Enable searchable snapshots.
          * 
          * @return builder
          * 
@@ -1405,7 +1437,7 @@ public final class OpenSearchOpensearchUserConfigOpensearchArgs extends com.pulu
         }
 
         /**
-         * @param enableSearchableSnapshots Enable searchable snapshots.
+         * @param enableSearchableSnapshots (DEPRECATED) Enable searchable snapshots.
          * 
          * @return builder
          * 
@@ -1562,7 +1594,7 @@ public final class OpenSearchOpensearchUserConfigOpensearchArgs extends com.pulu
         }
 
         /**
-         * @param indicesMemoryMaxIndexBufferSize Absolute value. Default is unbound. Doesn&#39;t work without indices.memory.index*buffer*size. Maximum amount of heap used for query cache, an absolute indices.memory.index*buffer*size maximum hard limit.
+         * @param indicesMemoryMaxIndexBufferSize Absolute value. Default is unbound. Doesn&#39;t work without `indices.memory.index_buffer_size`. Maximum amount of heap used for query cache, an absolute `indices.memory.index_buffer_size` maximum hard limit.
          * 
          * @return builder
          * 
@@ -1573,7 +1605,7 @@ public final class OpenSearchOpensearchUserConfigOpensearchArgs extends com.pulu
         }
 
         /**
-         * @param indicesMemoryMaxIndexBufferSize Absolute value. Default is unbound. Doesn&#39;t work without indices.memory.index*buffer*size. Maximum amount of heap used for query cache, an absolute indices.memory.index*buffer*size maximum hard limit.
+         * @param indicesMemoryMaxIndexBufferSize Absolute value. Default is unbound. Doesn&#39;t work without `indices.memory.index_buffer_size`. Maximum amount of heap used for query cache, an absolute `indices.memory.index_buffer_size` maximum hard limit.
          * 
          * @return builder
          * 
@@ -1583,7 +1615,7 @@ public final class OpenSearchOpensearchUserConfigOpensearchArgs extends com.pulu
         }
 
         /**
-         * @param indicesMemoryMinIndexBufferSize Absolute value. Default is 48mb. Doesn&#39;t work without indices.memory.index*buffer*size. Minimum amount of heap used for query cache, an absolute indices.memory.index*buffer*size minimal hard limit.
+         * @param indicesMemoryMinIndexBufferSize Absolute value. Default is 48mb. Doesn&#39;t work without `indices.memory.index_buffer_size`. Minimum amount of heap used for query cache, an absolute `indices.memory.index_buffer_size` minimal hard limit.
          * 
          * @return builder
          * 
@@ -1594,7 +1626,7 @@ public final class OpenSearchOpensearchUserConfigOpensearchArgs extends com.pulu
         }
 
         /**
-         * @param indicesMemoryMinIndexBufferSize Absolute value. Default is 48mb. Doesn&#39;t work without indices.memory.index*buffer*size. Minimum amount of heap used for query cache, an absolute indices.memory.index*buffer*size minimal hard limit.
+         * @param indicesMemoryMinIndexBufferSize Absolute value. Default is 48mb. Doesn&#39;t work without `indices.memory.index_buffer_size`. Minimum amount of heap used for query cache, an absolute `indices.memory.index_buffer_size` minimal hard limit.
          * 
          * @return builder
          * 
@@ -1919,7 +1951,7 @@ public final class OpenSearchOpensearchUserConfigOpensearchArgs extends com.pulu
         }
 
         /**
-         * @param mlCommonsConnectorAccessControlEnabled When set to true, the setting allows admins to control access and permissions to the connector API using backend_roles. Defaults to false.
+         * @param mlCommonsConnectorAccessControlEnabled When set to true, the setting allows admins to control access and permissions to the connector API using `backendRoles`. Defaults to false.
          * 
          * @return builder
          * 
@@ -1930,7 +1962,7 @@ public final class OpenSearchOpensearchUserConfigOpensearchArgs extends com.pulu
         }
 
         /**
-         * @param mlCommonsConnectorAccessControlEnabled When set to true, the setting allows admins to control access and permissions to the connector API using backend_roles. Defaults to false.
+         * @param mlCommonsConnectorAccessControlEnabled When set to true, the setting allows admins to control access and permissions to the connector API using `backendRoles`. Defaults to false.
          * 
          * @return builder
          * 
@@ -2118,7 +2150,7 @@ public final class OpenSearchOpensearchUserConfigOpensearchArgs extends com.pulu
         }
 
         /**
-         * @param overrideMainResponseVersion Compatibility mode sets OpenSearch to report its version as 7.10 so clients continue to work. Default is false. Deprecated and ignored for service version 3.3 and higher.
+         * @param overrideMainResponseVersion Compatibility mode sets OpenSearch to report its version as `7.10` so clients continue to work. Default is false. Deprecated and ignored for service version `3.3` and higher.
          * 
          * @return builder
          * 
@@ -2129,7 +2161,7 @@ public final class OpenSearchOpensearchUserConfigOpensearchArgs extends com.pulu
         }
 
         /**
-         * @param overrideMainResponseVersion Compatibility mode sets OpenSearch to report its version as 7.10 so clients continue to work. Default is false. Deprecated and ignored for service version 3.3 and higher.
+         * @param overrideMainResponseVersion Compatibility mode sets OpenSearch to report its version as `7.10` so clients continue to work. Default is false. Deprecated and ignored for service version `3.3` and higher.
          * 
          * @return builder
          * 
@@ -2239,6 +2271,48 @@ public final class OpenSearchOpensearchUserConfigOpensearchArgs extends com.pulu
          */
         public Builder searchBackpressure(OpenSearchOpensearchUserConfigOpensearchSearchBackpressureArgs searchBackpressure) {
             return searchBackpressure(Output.of(searchBackpressure));
+        }
+
+        /**
+         * @param searchCancelAfterTimeInterval Hard limit for search requests. When it is reached, the search task is cancelled and the request fails. OpenSearch default value is used when this is not defined. Example: `5m`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder searchCancelAfterTimeInterval(@Nullable Output<String> searchCancelAfterTimeInterval) {
+            $.searchCancelAfterTimeInterval = searchCancelAfterTimeInterval;
+            return this;
+        }
+
+        /**
+         * @param searchCancelAfterTimeInterval Hard limit for search requests. When it is reached, the search task is cancelled and the request fails. OpenSearch default value is used when this is not defined. Example: `5m`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder searchCancelAfterTimeInterval(String searchCancelAfterTimeInterval) {
+            return searchCancelAfterTimeInterval(Output.of(searchCancelAfterTimeInterval));
+        }
+
+        /**
+         * @param searchDefaultSearchTimeout Soft timeout for search requests that don&#39;t set their own timeout. When it is reached, the search returns partial results with `timed_out: true`, and the search task keeps running unless it is cancelled. OpenSearch default value is used when this is not defined. Example: `30s`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder searchDefaultSearchTimeout(@Nullable Output<String> searchDefaultSearchTimeout) {
+            $.searchDefaultSearchTimeout = searchDefaultSearchTimeout;
+            return this;
+        }
+
+        /**
+         * @param searchDefaultSearchTimeout Soft timeout for search requests that don&#39;t set their own timeout. When it is reached, the search returns partial results with `timed_out: true`, and the search task keeps running unless it is cancelled. OpenSearch default value is used when this is not defined. Example: `30s`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder searchDefaultSearchTimeout(String searchDefaultSearchTimeout) {
+            return searchDefaultSearchTimeout(Output.of(searchDefaultSearchTimeout));
         }
 
         public Builder searchInsightsTopQueries(@Nullable Output<OpenSearchOpensearchUserConfigOpensearchSearchInsightsTopQueriesArgs> searchInsightsTopQueries) {

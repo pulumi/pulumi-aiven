@@ -28,14 +28,14 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			exampleOrganization, err := aiven.NewOrganization(ctx, "example", &aiven.OrganizationArgs{
-//				Name: pulumi.String("Aiven Ltd"),
-//			})
+//			example, err := aiven.GetOrganization(ctx, &aiven.LookupOrganizationArgs{
+//				Name: pulumi.StringRef("Aiven Ltd"),
+//			}, nil)
 //			if err != nil {
 //				return err
 //			}
 //			exampleOrganizationAddress, err := aiven.NewOrganizationAddress(ctx, "example", &aiven.OrganizationAddressArgs{
-//				OrganizationId: exampleOrganization.ID(),
+//				OrganizationId: pulumi.String(example.Id),
 //				AddressLines: pulumi.StringArray{
 //					pulumi.String("Street 1"),
 //					pulumi.String("Street 2"),
@@ -62,7 +62,7 @@ import (
 //						Email: pulumi.String("jane@example.com"),
 //					},
 //				},
-//				OrganizationId:    exampleOrganization.ID(),
+//				OrganizationId:    pulumi.String(example.Id),
 //				BillingAddressId:  exampleOrganizationAddress.AddressId,
 //				ShippingAddressId: exampleOrganizationAddress.AddressId,
 //				BillingGroupName:  pulumi.String("Default billing group for the organization"),
@@ -77,10 +77,10 @@ import (
 //						Value: pulumi.String("foo"),
 //					},
 //				},
-//				OrganizationId: exampleOrganization.ID(),
-//				ProjectId:      pulumi.String("project-1"),
+//				OrganizationId: pulumi.String(example.Id),
+//				ProjectId:      pulumi.String("my-project"),
 //				BillingGroupId: exampleOrganizationBillingGroup.BillingGroupId,
-//				ParentId:       exampleOrganization.ID(),
+//				ParentId:       pulumi.String(example.Id),
 //				BasePort:       pulumi.Int(10000),
 //				TechnicalEmails: pulumi.StringArray{
 //					pulumi.String("foo@example.com"),
@@ -100,12 +100,14 @@ import (
 // ```sh
 // $ pulumi import aiven:index/organizationProject:OrganizationProject example ORGANIZATION_ID/PROJECT_ID
 // ```
+//
+// With Terraform 1.12 or later, you can also import using resource identity:
 type OrganizationProject struct {
 	pulumi.CustomResourceState
 
 	// Valid port number (10000-30000) to use as a base for service port allocation. Value must be between `10000` and `30000`.
 	BasePort pulumi.IntOutput `pulumi:"basePort"`
-	// Billing group ID to assign to the project. It's required when moving projects between organizations. Minimum length: `1`.
+	// Billing group ID to assign to the project. It's required when moving projects between organizations. Must be a valid UUID.
 	BillingGroupId pulumi.StringOutput `pulumi:"billingGroupId"`
 	// PEM encoded certificate.
 	CaCert pulumi.StringOutput `pulumi:"caCert"`
@@ -115,7 +117,7 @@ type OrganizationProject struct {
 	ParentId pulumi.StringOutput `pulumi:"parentId"`
 	// The name of the project. Names must be globally unique among all Aiven customers. Names must begin with a letter (a-z), and consist of letters, numbers, and dashes. It's recommended to use a random string or your organization name as a prefix or suffix. Changing this property forces recreation of the resource. Maximum length: `63`. Changing this property forces recreation of the resource.
 	ProjectId pulumi.StringOutput `pulumi:"projectId"`
-	// Tags are key-value pairs that allow you to categorize projects.
+	// Tags are key-value pairs that allow you to categorize projects
 	Tags OrganizationProjectTagArrayOutput `pulumi:"tags"`
 	// The email addresses for [project contacts](https://aiven.io/docs/platform/howto/technical-emails), who will receive important alerts and updates about this project and its services. You can also set email contacts at the service level. It's good practice to keep these up-to-date to be aware of any potential issues with your project.
 	TechnicalEmails pulumi.StringArrayOutput             `pulumi:"technicalEmails"`
@@ -170,7 +172,7 @@ func GetOrganizationProject(ctx *pulumi.Context,
 type organizationProjectState struct {
 	// Valid port number (10000-30000) to use as a base for service port allocation. Value must be between `10000` and `30000`.
 	BasePort *int `pulumi:"basePort"`
-	// Billing group ID to assign to the project. It's required when moving projects between organizations. Minimum length: `1`.
+	// Billing group ID to assign to the project. It's required when moving projects between organizations. Must be a valid UUID.
 	BillingGroupId *string `pulumi:"billingGroupId"`
 	// PEM encoded certificate.
 	CaCert *string `pulumi:"caCert"`
@@ -180,7 +182,7 @@ type organizationProjectState struct {
 	ParentId *string `pulumi:"parentId"`
 	// The name of the project. Names must be globally unique among all Aiven customers. Names must begin with a letter (a-z), and consist of letters, numbers, and dashes. It's recommended to use a random string or your organization name as a prefix or suffix. Changing this property forces recreation of the resource. Maximum length: `63`. Changing this property forces recreation of the resource.
 	ProjectId *string `pulumi:"projectId"`
-	// Tags are key-value pairs that allow you to categorize projects.
+	// Tags are key-value pairs that allow you to categorize projects
 	Tags []OrganizationProjectTag `pulumi:"tags"`
 	// The email addresses for [project contacts](https://aiven.io/docs/platform/howto/technical-emails), who will receive important alerts and updates about this project and its services. You can also set email contacts at the service level. It's good practice to keep these up-to-date to be aware of any potential issues with your project.
 	TechnicalEmails []string                     `pulumi:"technicalEmails"`
@@ -190,7 +192,7 @@ type organizationProjectState struct {
 type OrganizationProjectState struct {
 	// Valid port number (10000-30000) to use as a base for service port allocation. Value must be between `10000` and `30000`.
 	BasePort pulumi.IntPtrInput
-	// Billing group ID to assign to the project. It's required when moving projects between organizations. Minimum length: `1`.
+	// Billing group ID to assign to the project. It's required when moving projects between organizations. Must be a valid UUID.
 	BillingGroupId pulumi.StringPtrInput
 	// PEM encoded certificate.
 	CaCert pulumi.StringPtrInput
@@ -200,7 +202,7 @@ type OrganizationProjectState struct {
 	ParentId pulumi.StringPtrInput
 	// The name of the project. Names must be globally unique among all Aiven customers. Names must begin with a letter (a-z), and consist of letters, numbers, and dashes. It's recommended to use a random string or your organization name as a prefix or suffix. Changing this property forces recreation of the resource. Maximum length: `63`. Changing this property forces recreation of the resource.
 	ProjectId pulumi.StringPtrInput
-	// Tags are key-value pairs that allow you to categorize projects.
+	// Tags are key-value pairs that allow you to categorize projects
 	Tags OrganizationProjectTagArrayInput
 	// The email addresses for [project contacts](https://aiven.io/docs/platform/howto/technical-emails), who will receive important alerts and updates about this project and its services. You can also set email contacts at the service level. It's good practice to keep these up-to-date to be aware of any potential issues with your project.
 	TechnicalEmails pulumi.StringArrayInput
@@ -220,7 +222,7 @@ func OrganizationProjectExists(ctx *pulumi.Context,
 type organizationProjectArgs struct {
 	// Valid port number (10000-30000) to use as a base for service port allocation. Value must be between `10000` and `30000`.
 	BasePort *int `pulumi:"basePort"`
-	// Billing group ID to assign to the project. It's required when moving projects between organizations. Minimum length: `1`.
+	// Billing group ID to assign to the project. It's required when moving projects between organizations. Must be a valid UUID.
 	BillingGroupId string `pulumi:"billingGroupId"`
 	// ID of an organization. Maximum length: `36`.
 	OrganizationId string `pulumi:"organizationId"`
@@ -228,7 +230,7 @@ type organizationProjectArgs struct {
 	ParentId string `pulumi:"parentId"`
 	// The name of the project. Names must be globally unique among all Aiven customers. Names must begin with a letter (a-z), and consist of letters, numbers, and dashes. It's recommended to use a random string or your organization name as a prefix or suffix. Changing this property forces recreation of the resource. Maximum length: `63`. Changing this property forces recreation of the resource.
 	ProjectId string `pulumi:"projectId"`
-	// Tags are key-value pairs that allow you to categorize projects.
+	// Tags are key-value pairs that allow you to categorize projects
 	Tags []OrganizationProjectTag `pulumi:"tags"`
 	// The email addresses for [project contacts](https://aiven.io/docs/platform/howto/technical-emails), who will receive important alerts and updates about this project and its services. You can also set email contacts at the service level. It's good practice to keep these up-to-date to be aware of any potential issues with your project.
 	TechnicalEmails []string                     `pulumi:"technicalEmails"`
@@ -239,7 +241,7 @@ type organizationProjectArgs struct {
 type OrganizationProjectArgs struct {
 	// Valid port number (10000-30000) to use as a base for service port allocation. Value must be between `10000` and `30000`.
 	BasePort pulumi.IntPtrInput
-	// Billing group ID to assign to the project. It's required when moving projects between organizations. Minimum length: `1`.
+	// Billing group ID to assign to the project. It's required when moving projects between organizations. Must be a valid UUID.
 	BillingGroupId pulumi.StringInput
 	// ID of an organization. Maximum length: `36`.
 	OrganizationId pulumi.StringInput
@@ -247,7 +249,7 @@ type OrganizationProjectArgs struct {
 	ParentId pulumi.StringInput
 	// The name of the project. Names must be globally unique among all Aiven customers. Names must begin with a letter (a-z), and consist of letters, numbers, and dashes. It's recommended to use a random string or your organization name as a prefix or suffix. Changing this property forces recreation of the resource. Maximum length: `63`. Changing this property forces recreation of the resource.
 	ProjectId pulumi.StringInput
-	// Tags are key-value pairs that allow you to categorize projects.
+	// Tags are key-value pairs that allow you to categorize projects
 	Tags OrganizationProjectTagArrayInput
 	// The email addresses for [project contacts](https://aiven.io/docs/platform/howto/technical-emails), who will receive important alerts and updates about this project and its services. You can also set email contacts at the service level. It's good practice to keep these up-to-date to be aware of any potential issues with your project.
 	TechnicalEmails pulumi.StringArrayInput
@@ -346,7 +348,7 @@ func (o OrganizationProjectOutput) BasePort() pulumi.IntOutput {
 	return o.ApplyT(func(v *OrganizationProject) pulumi.IntOutput { return v.BasePort }).(pulumi.IntOutput)
 }
 
-// Billing group ID to assign to the project. It's required when moving projects between organizations. Minimum length: `1`.
+// Billing group ID to assign to the project. It's required when moving projects between organizations. Must be a valid UUID.
 func (o OrganizationProjectOutput) BillingGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *OrganizationProject) pulumi.StringOutput { return v.BillingGroupId }).(pulumi.StringOutput)
 }
@@ -371,7 +373,7 @@ func (o OrganizationProjectOutput) ProjectId() pulumi.StringOutput {
 	return o.ApplyT(func(v *OrganizationProject) pulumi.StringOutput { return v.ProjectId }).(pulumi.StringOutput)
 }
 
-// Tags are key-value pairs that allow you to categorize projects.
+// Tags are key-value pairs that allow you to categorize projects
 func (o OrganizationProjectOutput) Tags() OrganizationProjectTagArrayOutput {
 	return o.ApplyT(func(v *OrganizationProject) OrganizationProjectTagArrayOutput { return v.Tags }).(OrganizationProjectTagArrayOutput)
 }

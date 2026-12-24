@@ -3,10 +3,13 @@
 
 package com.pulumi.aiven.inputs;
 
+import com.pulumi.aiven.inputs.GetAwsVpcPeeringConnectionTimeouts;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
 import java.util.Objects;
+import java.util.Optional;
+import javax.annotation.Nullable;
 
 
 public final class GetAwsVpcPeeringConnectionPlainArgs extends com.pulumi.resources.InvokeArgs {
@@ -14,14 +17,14 @@ public final class GetAwsVpcPeeringConnectionPlainArgs extends com.pulumi.resour
     public static final GetAwsVpcPeeringConnectionPlainArgs Empty = new GetAwsVpcPeeringConnectionPlainArgs();
 
     /**
-     * AWS account ID. Changing this property forces recreation of the resource.
+     * AWS account ID.
      * 
      */
     @Import(name="awsAccountId", required=true)
     private String awsAccountId;
 
     /**
-     * @return AWS account ID. Changing this property forces recreation of the resource.
+     * @return AWS account ID.
      * 
      */
     public String awsAccountId() {
@@ -29,14 +32,14 @@ public final class GetAwsVpcPeeringConnectionPlainArgs extends com.pulumi.resour
     }
 
     /**
-     * AWS VPC ID. Changing this property forces recreation of the resource.
+     * AWS VPC ID.
      * 
      */
     @Import(name="awsVpcId", required=true)
     private String awsVpcId;
 
     /**
-     * @return AWS VPC ID. Changing this property forces recreation of the resource.
+     * @return AWS VPC ID.
      * 
      */
     public String awsVpcId() {
@@ -44,14 +47,14 @@ public final class GetAwsVpcPeeringConnectionPlainArgs extends com.pulumi.resour
     }
 
     /**
-     * The AWS region of the peered VPC, if different from the Aiven VPC region. Changing this property forces recreation of the resource.
+     * The AWS region of the peered VPC. This argument must be nonempty. When upgrading a configuration that uses `&#34;&#34;`, set the existing connection&#39;s `awsVpcRegion` from Terraform state.
      * 
      */
     @Import(name="awsVpcRegion", required=true)
     private String awsVpcRegion;
 
     /**
-     * @return The AWS region of the peered VPC, if different from the Aiven VPC region. Changing this property forces recreation of the resource.
+     * @return The AWS region of the peered VPC. This argument must be nonempty. When upgrading a configuration that uses `&#34;&#34;`, set the existing connection&#39;s `awsVpcRegion` from Terraform state.
      * 
      */
     public String awsVpcRegion() {
@@ -59,18 +62,55 @@ public final class GetAwsVpcPeeringConnectionPlainArgs extends com.pulumi.resour
     }
 
     /**
-     * The ID of the Aiven VPC. Changing this property forces recreation of the resource.
+     * The name of the project the Aiven VPC belongs to. The field is required with `projectVpcId`.
      * 
      */
-    @Import(name="vpcId", required=true)
-    private String vpcId;
+    @Import(name="project")
+    private @Nullable String project;
 
     /**
-     * @return The ID of the Aiven VPC. Changing this property forces recreation of the resource.
+     * @return The name of the project the Aiven VPC belongs to. The field is required with `projectVpcId`.
      * 
      */
-    public String vpcId() {
-        return this.vpcId;
+    public Optional<String> project() {
+        return Optional.ofNullable(this.project);
+    }
+
+    /**
+     * The ID of the Aiven VPC. The field is required with `project`. The field conflicts with `vpcId`.
+     * 
+     */
+    @Import(name="projectVpcId")
+    private @Nullable String projectVpcId;
+
+    /**
+     * @return The ID of the Aiven VPC. The field is required with `project`. The field conflicts with `vpcId`.
+     * 
+     */
+    public Optional<String> projectVpcId() {
+        return Optional.ofNullable(this.projectVpcId);
+    }
+
+    @Import(name="timeouts")
+    private @Nullable GetAwsVpcPeeringConnectionTimeouts timeouts;
+
+    public Optional<GetAwsVpcPeeringConnectionTimeouts> timeouts() {
+        return Optional.ofNullable(this.timeouts);
+    }
+
+    /**
+     * The ID of the Aiven VPC, in the `PROJECT/PROJECT_VPC_ID` format. Exactly one of the fields must be specified: `project` or `vpcId`.
+     * 
+     */
+    @Import(name="vpcId")
+    private @Nullable String vpcId;
+
+    /**
+     * @return The ID of the Aiven VPC, in the `PROJECT/PROJECT_VPC_ID` format. Exactly one of the fields must be specified: `project` or `vpcId`.
+     * 
+     */
+    public Optional<String> vpcId() {
+        return Optional.ofNullable(this.vpcId);
     }
 
     private GetAwsVpcPeeringConnectionPlainArgs() {}
@@ -79,6 +119,9 @@ public final class GetAwsVpcPeeringConnectionPlainArgs extends com.pulumi.resour
         this.awsAccountId = $.awsAccountId;
         this.awsVpcId = $.awsVpcId;
         this.awsVpcRegion = $.awsVpcRegion;
+        this.project = $.project;
+        this.projectVpcId = $.projectVpcId;
+        this.timeouts = $.timeouts;
         this.vpcId = $.vpcId;
     }
 
@@ -101,7 +144,7 @@ public final class GetAwsVpcPeeringConnectionPlainArgs extends com.pulumi.resour
         }
 
         /**
-         * @param awsAccountId AWS account ID. Changing this property forces recreation of the resource.
+         * @param awsAccountId AWS account ID.
          * 
          * @return builder
          * 
@@ -112,7 +155,7 @@ public final class GetAwsVpcPeeringConnectionPlainArgs extends com.pulumi.resour
         }
 
         /**
-         * @param awsVpcId AWS VPC ID. Changing this property forces recreation of the resource.
+         * @param awsVpcId AWS VPC ID.
          * 
          * @return builder
          * 
@@ -123,7 +166,7 @@ public final class GetAwsVpcPeeringConnectionPlainArgs extends com.pulumi.resour
         }
 
         /**
-         * @param awsVpcRegion The AWS region of the peered VPC, if different from the Aiven VPC region. Changing this property forces recreation of the resource.
+         * @param awsVpcRegion The AWS region of the peered VPC. This argument must be nonempty. When upgrading a configuration that uses `&#34;&#34;`, set the existing connection&#39;s `awsVpcRegion` from Terraform state.
          * 
          * @return builder
          * 
@@ -134,12 +177,39 @@ public final class GetAwsVpcPeeringConnectionPlainArgs extends com.pulumi.resour
         }
 
         /**
-         * @param vpcId The ID of the Aiven VPC. Changing this property forces recreation of the resource.
+         * @param project The name of the project the Aiven VPC belongs to. The field is required with `projectVpcId`.
          * 
          * @return builder
          * 
          */
-        public Builder vpcId(String vpcId) {
+        public Builder project(@Nullable String project) {
+            $.project = project;
+            return this;
+        }
+
+        /**
+         * @param projectVpcId The ID of the Aiven VPC. The field is required with `project`. The field conflicts with `vpcId`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder projectVpcId(@Nullable String projectVpcId) {
+            $.projectVpcId = projectVpcId;
+            return this;
+        }
+
+        public Builder timeouts(@Nullable GetAwsVpcPeeringConnectionTimeouts timeouts) {
+            $.timeouts = timeouts;
+            return this;
+        }
+
+        /**
+         * @param vpcId The ID of the Aiven VPC, in the `PROJECT/PROJECT_VPC_ID` format. Exactly one of the fields must be specified: `project` or `vpcId`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder vpcId(@Nullable String vpcId) {
             $.vpcId = vpcId;
             return this;
         }
@@ -153,9 +223,6 @@ public final class GetAwsVpcPeeringConnectionPlainArgs extends com.pulumi.resour
             }
             if ($.awsVpcRegion == null) {
                 throw new MissingRequiredPropertyException("GetAwsVpcPeeringConnectionPlainArgs", "awsVpcRegion");
-            }
-            if ($.vpcId == null) {
-                throw new MissingRequiredPropertyException("GetAwsVpcPeeringConnectionPlainArgs", "vpcId");
             }
             return $;
         }

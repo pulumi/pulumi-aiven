@@ -22,11 +22,11 @@ namespace Pulumi.Aiven.Outputs
         /// </summary>
         public readonly bool? Kafka;
         /// <summary>
-        /// Enable kafka_connect.
+        /// Enable `KafkaConnect`.
         /// </summary>
         public readonly bool? KafkaConnect;
         /// <summary>
-        /// Enable kafka_rest.
+        /// Enable `KafkaRest`.
         /// </summary>
         public readonly bool? KafkaRest;
         /// <summary>
@@ -34,7 +34,7 @@ namespace Pulumi.Aiven.Outputs
         /// </summary>
         public readonly bool? Prometheus;
         /// <summary>
-        /// Enable schema_registry.
+        /// Enable `SchemaRegistry`.
         /// </summary>
         public readonly bool? SchemaRegistry;
 

@@ -14,7 +14,7 @@ namespace Pulumi.Aiven.Outputs
     public sealed class GetServiceIntegrationExternalAwsCloudwatchMetricsUserConfigResult
     {
         /// <summary>
-        /// Metrics to not send to AWS CloudWatch (takes precedence over extra_metrics)
+        /// Metrics to not send to AWS CloudWatch (takes precedence over `ExtraMetrics`)
         /// </summary>
         public readonly ImmutableArray<Outputs.GetServiceIntegrationExternalAwsCloudwatchMetricsUserConfigDroppedMetricResult> DroppedMetrics;
         /// <summary>

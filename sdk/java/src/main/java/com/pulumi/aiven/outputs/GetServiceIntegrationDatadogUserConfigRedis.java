@@ -4,26 +4,25 @@
 package com.pulumi.aiven.outputs;
 
 import com.pulumi.core.annotations.CustomType;
+import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Boolean;
 import java.util.Objects;
-import java.util.Optional;
-import javax.annotation.Nullable;
 
 @CustomType
 public final class GetServiceIntegrationDatadogUserConfigRedis {
     /**
-     * @return Enable commandStats option in the agent&#39;s configuration. Default: `false`.
+     * @return Enable `commandStats` option in the agent&#39;s configuration. The default value is `false`.
      * 
      */
-    private @Nullable Boolean commandStatsEnabled;
+    private Boolean commandStatsEnabled;
 
     private GetServiceIntegrationDatadogUserConfigRedis() {}
     /**
-     * @return Enable commandStats option in the agent&#39;s configuration. Default: `false`.
+     * @return Enable `commandStats` option in the agent&#39;s configuration. The default value is `false`.
      * 
      */
-    public Optional<Boolean> commandStatsEnabled() {
-        return Optional.ofNullable(this.commandStatsEnabled);
+    public Boolean commandStatsEnabled() {
+        return this.commandStatsEnabled;
     }
 
     public static Builder builder() {
@@ -35,7 +34,7 @@ public final class GetServiceIntegrationDatadogUserConfigRedis {
     }
     @CustomType.Builder
     public static final class Builder {
-        private @Nullable Boolean commandStatsEnabled;
+        private Boolean commandStatsEnabled;
         public Builder() {}
         public Builder(GetServiceIntegrationDatadogUserConfigRedis defaults) {
     	      Objects.requireNonNull(defaults);
@@ -43,8 +42,10 @@ public final class GetServiceIntegrationDatadogUserConfigRedis {
         }
 
         @CustomType.Setter
-        public Builder commandStatsEnabled(@Nullable Boolean commandStatsEnabled) {
-
+        public Builder commandStatsEnabled(Boolean commandStatsEnabled) {
+            if (commandStatsEnabled == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationDatadogUserConfigRedis", "commandStatsEnabled");
+            }
             this.commandStatsEnabled = commandStatsEnabled;
             return this;
         }

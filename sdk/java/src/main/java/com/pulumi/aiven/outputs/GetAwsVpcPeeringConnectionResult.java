@@ -3,21 +3,24 @@
 
 package com.pulumi.aiven.outputs;
 
+import com.pulumi.aiven.outputs.GetAwsVpcPeeringConnectionTimeouts;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
+import javax.annotation.Nullable;
 
 @CustomType
 public final class GetAwsVpcPeeringConnectionResult {
     /**
-     * @return AWS account ID. Changing this property forces recreation of the resource.
+     * @return AWS account ID.
      * 
      */
     private String awsAccountId;
     /**
-     * @return AWS VPC ID. Changing this property forces recreation of the resource.
+     * @return AWS VPC ID.
      * 
      */
     private String awsVpcId;
@@ -27,17 +30,32 @@ public final class GetAwsVpcPeeringConnectionResult {
      */
     private String awsVpcPeeringConnectionId;
     /**
-     * @return The AWS region of the peered VPC, if different from the Aiven VPC region. Changing this property forces recreation of the resource.
+     * @return The AWS region of the peered VPC. This argument must be nonempty. When upgrading a configuration that uses `&#34;&#34;`, set the existing connection&#39;s `awsVpcRegion` from Terraform state.
      * 
      */
     private String awsVpcRegion;
     /**
-     * @return The provider-assigned unique ID for this managed resource.
+     * @return VPC peering connection creation timestamp. Re-creating a connection updates this timestamp even when its ID stays the same. May be `null` for legacy connections whose creation time is unknown.
+     * 
+     */
+    private String createTime;
+    /**
+     * @return Resource ID composed as: `project/project_vpc_id/aws_account_id/aws_vpc_id/aws_vpc_region`.
      * 
      */
     private String id;
     /**
-     * @return The state of the peering connection.
+     * @return The name of the project the Aiven VPC belongs to. The field is required with `projectVpcId`.
+     * 
+     */
+    private String project;
+    /**
+     * @return The ID of the Aiven VPC. The field is required with `project`. The field conflicts with `vpcId`.
+     * 
+     */
+    private String projectVpcId;
+    /**
+     * @return Project VPC peering connection state. The possible values are `ACTIVE`, `APPROVED`, `APPROVED_PEER_REQUESTED`, `DELETED`, `DELETED_BY_PEER`, `DELETING`, `ERROR`, `INVALID_SPECIFICATION`, `PENDING_PEER` and `REJECTED_BY_PEER`.
      * 
      */
     private String state;
@@ -46,22 +64,23 @@ public final class GetAwsVpcPeeringConnectionResult {
      * 
      */
     private Map<String,String> stateInfo;
+    private @Nullable GetAwsVpcPeeringConnectionTimeouts timeouts;
     /**
-     * @return The ID of the Aiven VPC. Changing this property forces recreation of the resource.
+     * @return The ID of the Aiven VPC, in the `PROJECT/PROJECT_VPC_ID` format. Exactly one of the fields must be specified: `project` or `vpcId`.
      * 
      */
     private String vpcId;
 
     private GetAwsVpcPeeringConnectionResult() {}
     /**
-     * @return AWS account ID. Changing this property forces recreation of the resource.
+     * @return AWS account ID.
      * 
      */
     public String awsAccountId() {
         return this.awsAccountId;
     }
     /**
-     * @return AWS VPC ID. Changing this property forces recreation of the resource.
+     * @return AWS VPC ID.
      * 
      */
     public String awsVpcId() {
@@ -75,21 +94,42 @@ public final class GetAwsVpcPeeringConnectionResult {
         return this.awsVpcPeeringConnectionId;
     }
     /**
-     * @return The AWS region of the peered VPC, if different from the Aiven VPC region. Changing this property forces recreation of the resource.
+     * @return The AWS region of the peered VPC. This argument must be nonempty. When upgrading a configuration that uses `&#34;&#34;`, set the existing connection&#39;s `awsVpcRegion` from Terraform state.
      * 
      */
     public String awsVpcRegion() {
         return this.awsVpcRegion;
     }
     /**
-     * @return The provider-assigned unique ID for this managed resource.
+     * @return VPC peering connection creation timestamp. Re-creating a connection updates this timestamp even when its ID stays the same. May be `null` for legacy connections whose creation time is unknown.
+     * 
+     */
+    public String createTime() {
+        return this.createTime;
+    }
+    /**
+     * @return Resource ID composed as: `project/project_vpc_id/aws_account_id/aws_vpc_id/aws_vpc_region`.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The state of the peering connection.
+     * @return The name of the project the Aiven VPC belongs to. The field is required with `projectVpcId`.
+     * 
+     */
+    public String project() {
+        return this.project;
+    }
+    /**
+     * @return The ID of the Aiven VPC. The field is required with `project`. The field conflicts with `vpcId`.
+     * 
+     */
+    public String projectVpcId() {
+        return this.projectVpcId;
+    }
+    /**
+     * @return Project VPC peering connection state. The possible values are `ACTIVE`, `APPROVED`, `APPROVED_PEER_REQUESTED`, `DELETED`, `DELETED_BY_PEER`, `DELETING`, `ERROR`, `INVALID_SPECIFICATION`, `PENDING_PEER` and `REJECTED_BY_PEER`.
      * 
      */
     public String state() {
@@ -102,8 +142,11 @@ public final class GetAwsVpcPeeringConnectionResult {
     public Map<String,String> stateInfo() {
         return this.stateInfo;
     }
+    public Optional<GetAwsVpcPeeringConnectionTimeouts> timeouts() {
+        return Optional.ofNullable(this.timeouts);
+    }
     /**
-     * @return The ID of the Aiven VPC. Changing this property forces recreation of the resource.
+     * @return The ID of the Aiven VPC, in the `PROJECT/PROJECT_VPC_ID` format. Exactly one of the fields must be specified: `project` or `vpcId`.
      * 
      */
     public String vpcId() {
@@ -123,9 +166,13 @@ public final class GetAwsVpcPeeringConnectionResult {
         private String awsVpcId;
         private String awsVpcPeeringConnectionId;
         private String awsVpcRegion;
+        private String createTime;
         private String id;
+        private String project;
+        private String projectVpcId;
         private String state;
         private Map<String,String> stateInfo;
+        private @Nullable GetAwsVpcPeeringConnectionTimeouts timeouts;
         private String vpcId;
         public Builder() {}
         public Builder(GetAwsVpcPeeringConnectionResult defaults) {
@@ -134,9 +181,13 @@ public final class GetAwsVpcPeeringConnectionResult {
     	      this.awsVpcId = defaults.awsVpcId;
     	      this.awsVpcPeeringConnectionId = defaults.awsVpcPeeringConnectionId;
     	      this.awsVpcRegion = defaults.awsVpcRegion;
+    	      this.createTime = defaults.createTime;
     	      this.id = defaults.id;
+    	      this.project = defaults.project;
+    	      this.projectVpcId = defaults.projectVpcId;
     	      this.state = defaults.state;
     	      this.stateInfo = defaults.stateInfo;
+    	      this.timeouts = defaults.timeouts;
     	      this.vpcId = defaults.vpcId;
         }
 
@@ -173,11 +224,35 @@ public final class GetAwsVpcPeeringConnectionResult {
             return this;
         }
         @CustomType.Setter
+        public Builder createTime(String createTime) {
+            if (createTime == null) {
+              throw new MissingRequiredPropertyException("GetAwsVpcPeeringConnectionResult", "createTime");
+            }
+            this.createTime = createTime;
+            return this;
+        }
+        @CustomType.Setter
         public Builder id(String id) {
             if (id == null) {
               throw new MissingRequiredPropertyException("GetAwsVpcPeeringConnectionResult", "id");
             }
             this.id = id;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder project(String project) {
+            if (project == null) {
+              throw new MissingRequiredPropertyException("GetAwsVpcPeeringConnectionResult", "project");
+            }
+            this.project = project;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder projectVpcId(String projectVpcId) {
+            if (projectVpcId == null) {
+              throw new MissingRequiredPropertyException("GetAwsVpcPeeringConnectionResult", "projectVpcId");
+            }
+            this.projectVpcId = projectVpcId;
             return this;
         }
         @CustomType.Setter
@@ -197,6 +272,12 @@ public final class GetAwsVpcPeeringConnectionResult {
             return this;
         }
         @CustomType.Setter
+        public Builder timeouts(@Nullable GetAwsVpcPeeringConnectionTimeouts timeouts) {
+
+            this.timeouts = timeouts;
+            return this;
+        }
+        @CustomType.Setter
         public Builder vpcId(String vpcId) {
             if (vpcId == null) {
               throw new MissingRequiredPropertyException("GetAwsVpcPeeringConnectionResult", "vpcId");
@@ -210,9 +291,13 @@ public final class GetAwsVpcPeeringConnectionResult {
             _resultValue.awsVpcId = awsVpcId;
             _resultValue.awsVpcPeeringConnectionId = awsVpcPeeringConnectionId;
             _resultValue.awsVpcRegion = awsVpcRegion;
+            _resultValue.createTime = createTime;
             _resultValue.id = id;
+            _resultValue.project = project;
+            _resultValue.projectVpcId = projectVpcId;
             _resultValue.state = state;
             _resultValue.stateInfo = stateInfo;
+            _resultValue.timeouts = timeouts;
             _resultValue.vpcId = vpcId;
             return _resultValue;
         }

@@ -12,26 +12,26 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetThanosThanosUserConfigPrivatelinkAccess {
     /**
-     * @return Enable query_frontend.
+     * @return Enable `queryFrontend`.
      * 
      */
     private @Nullable Boolean queryFrontend;
     /**
-     * @return Enable receiver_routing.
+     * @return Enable `receiverRouting`.
      * 
      */
     private @Nullable Boolean receiverRouting;
 
     private GetThanosThanosUserConfigPrivatelinkAccess() {}
     /**
-     * @return Enable query_frontend.
+     * @return Enable `queryFrontend`.
      * 
      */
     public Optional<Boolean> queryFrontend() {
         return Optional.ofNullable(this.queryFrontend);
     }
     /**
-     * @return Enable receiver_routing.
+     * @return Enable `receiverRouting`.
      * 
      */
     public Optional<Boolean> receiverRouting() {

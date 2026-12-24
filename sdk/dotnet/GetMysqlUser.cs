@@ -162,7 +162,7 @@ namespace Pulumi.Aiven
         /// </summary>
         public readonly string AccessKey;
         /// <summary>
-        /// Service specific authentication details. Currently only used for MySQL where accepted options are 'mysql*native*password' and 'caching*sha2*password', latter being default when this is not explicitly set. The possible values are `CachingSha2Password` and `MysqlNativePassword`.
+        /// Service specific authentication details. Currently only used for MySQL where accepted options are `MysqlNativePassword` and `CachingSha2Password`, latter being default when this is not explicitly set. The possible values are `CachingSha2Password` and `MysqlNativePassword`.
         /// </summary>
         public readonly string Authentication;
         /// <summary>
@@ -178,7 +178,7 @@ namespace Pulumi.Aiven
         /// </summary>
         public readonly string Password;
         /// <summary>
-        /// The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. 'unknown' is reported when the hash is missing or uses an unrecognised format. The possible values are `Md5`, `scram-sha-256` and `Unknown`.
+        /// The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. `Unknown` is reported when the hash is missing or uses an unrecognised format. The possible values are `Md5`, `scram-sha-256` and `Unknown`.
         /// </summary>
         public readonly string PasswordEncryptionType;
         /// <summary>

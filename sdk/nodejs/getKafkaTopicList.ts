@@ -45,7 +45,7 @@ export interface GetKafkaTopicListArgs {
     serviceName: string;
     timeouts?: inputs.GetKafkaTopicListTimeouts;
     /**
-     * List of Kafka topics.
+     * List of Kafka topics
      */
     topics?: inputs.GetKafkaTopicListTopic[];
 }
@@ -68,7 +68,7 @@ export interface GetKafkaTopicListResult {
     readonly serviceName: string;
     readonly timeouts?: outputs.GetKafkaTopicListTimeouts;
     /**
-     * List of Kafka topics.
+     * List of Kafka topics
      */
     readonly topics?: outputs.GetKafkaTopicListTopic[];
 }
@@ -111,7 +111,7 @@ export interface GetKafkaTopicListOutputArgs {
     serviceName: pulumi.Input<string>;
     timeouts?: pulumi.Input<inputs.GetKafkaTopicListTimeoutsArgs | undefined>;
     /**
-     * List of Kafka topics.
+     * List of Kafka topics
      */
     topics?: pulumi.Input<pulumi.Input<inputs.GetKafkaTopicListTopicArgs>[] | undefined>;
 }

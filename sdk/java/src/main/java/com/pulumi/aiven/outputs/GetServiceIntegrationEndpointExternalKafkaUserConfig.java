@@ -7,8 +7,6 @@ import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
 import java.util.Objects;
-import java.util.Optional;
-import javax.annotation.Nullable;
 
 @CustomType
 public final class GetServiceIntegrationEndpointExternalKafkaUserConfig {
@@ -18,22 +16,22 @@ public final class GetServiceIntegrationEndpointExternalKafkaUserConfig {
      */
     private String bootstrapServers;
     /**
-     * @return Enum: `PLAIN`, `SCRAM-SHA-256`, `SCRAM-SHA-512`. SASL mechanism used for connections to the Kafka server.
+     * @return SASL mechanism used for connections to the Kafka server. The possible values are `PLAIN`, `SCRAM-SHA-256` and `SCRAM-SHA-512`.
      * 
      */
-    private @Nullable String saslMechanism;
+    private String saslMechanism;
     /**
      * @return Password for SASL PLAIN mechanism in the Kafka server. Example: `admin`.
      * 
      */
-    private @Nullable String saslPlainPassword;
+    private String saslPlainPassword;
     /**
      * @return Username for SASL PLAIN mechanism in the Kafka server. Example: `admin`.
      * 
      */
-    private @Nullable String saslPlainUsername;
+    private String saslPlainUsername;
     /**
-     * @return Enum: `PLAINTEXT`, `SASL_PLAINTEXT`, `SASL_SSL`, `SSL`. Security protocol.
+     * @return Security protocol. The possible values are `PLAINTEXT`, `SASL_PLAINTEXT`, `SASL_SSL` and `SSL`.
      * 
      */
     private String securityProtocol;
@@ -44,7 +42,7 @@ public final class GetServiceIntegrationEndpointExternalKafkaUserConfig {
      * `.
      * 
      */
-    private @Nullable String sslCaCert;
+    private String sslCaCert;
     /**
      * @return PEM-encoded client certificate. Example: `-----BEGIN CERTIFICATE-----
      * ...
@@ -52,7 +50,7 @@ public final class GetServiceIntegrationEndpointExternalKafkaUserConfig {
      * `.
      * 
      */
-    private @Nullable String sslClientCert;
+    private String sslClientCert;
     /**
      * @return PEM-encoded client key. Example: `-----BEGIN PRIVATE KEY-----
      * ...
@@ -60,12 +58,12 @@ public final class GetServiceIntegrationEndpointExternalKafkaUserConfig {
      * `.
      * 
      */
-    private @Nullable String sslClientKey;
+    private String sslClientKey;
     /**
-     * @return Enum: `https`. The endpoint identification algorithm to validate server hostname using server certificate.
+     * @return The endpoint identification algorithm to validate server hostname using server certificate. The possible value is `https`.
      * 
      */
-    private @Nullable String sslEndpointIdentificationAlgorithm;
+    private String sslEndpointIdentificationAlgorithm;
 
     private GetServiceIntegrationEndpointExternalKafkaUserConfig() {}
     /**
@@ -76,28 +74,28 @@ public final class GetServiceIntegrationEndpointExternalKafkaUserConfig {
         return this.bootstrapServers;
     }
     /**
-     * @return Enum: `PLAIN`, `SCRAM-SHA-256`, `SCRAM-SHA-512`. SASL mechanism used for connections to the Kafka server.
+     * @return SASL mechanism used for connections to the Kafka server. The possible values are `PLAIN`, `SCRAM-SHA-256` and `SCRAM-SHA-512`.
      * 
      */
-    public Optional<String> saslMechanism() {
-        return Optional.ofNullable(this.saslMechanism);
+    public String saslMechanism() {
+        return this.saslMechanism;
     }
     /**
      * @return Password for SASL PLAIN mechanism in the Kafka server. Example: `admin`.
      * 
      */
-    public Optional<String> saslPlainPassword() {
-        return Optional.ofNullable(this.saslPlainPassword);
+    public String saslPlainPassword() {
+        return this.saslPlainPassword;
     }
     /**
      * @return Username for SASL PLAIN mechanism in the Kafka server. Example: `admin`.
      * 
      */
-    public Optional<String> saslPlainUsername() {
-        return Optional.ofNullable(this.saslPlainUsername);
+    public String saslPlainUsername() {
+        return this.saslPlainUsername;
     }
     /**
-     * @return Enum: `PLAINTEXT`, `SASL_PLAINTEXT`, `SASL_SSL`, `SSL`. Security protocol.
+     * @return Security protocol. The possible values are `PLAINTEXT`, `SASL_PLAINTEXT`, `SASL_SSL` and `SSL`.
      * 
      */
     public String securityProtocol() {
@@ -110,8 +108,8 @@ public final class GetServiceIntegrationEndpointExternalKafkaUserConfig {
      * `.
      * 
      */
-    public Optional<String> sslCaCert() {
-        return Optional.ofNullable(this.sslCaCert);
+    public String sslCaCert() {
+        return this.sslCaCert;
     }
     /**
      * @return PEM-encoded client certificate. Example: `-----BEGIN CERTIFICATE-----
@@ -120,8 +118,8 @@ public final class GetServiceIntegrationEndpointExternalKafkaUserConfig {
      * `.
      * 
      */
-    public Optional<String> sslClientCert() {
-        return Optional.ofNullable(this.sslClientCert);
+    public String sslClientCert() {
+        return this.sslClientCert;
     }
     /**
      * @return PEM-encoded client key. Example: `-----BEGIN PRIVATE KEY-----
@@ -130,15 +128,15 @@ public final class GetServiceIntegrationEndpointExternalKafkaUserConfig {
      * `.
      * 
      */
-    public Optional<String> sslClientKey() {
-        return Optional.ofNullable(this.sslClientKey);
+    public String sslClientKey() {
+        return this.sslClientKey;
     }
     /**
-     * @return Enum: `https`. The endpoint identification algorithm to validate server hostname using server certificate.
+     * @return The endpoint identification algorithm to validate server hostname using server certificate. The possible value is `https`.
      * 
      */
-    public Optional<String> sslEndpointIdentificationAlgorithm() {
-        return Optional.ofNullable(this.sslEndpointIdentificationAlgorithm);
+    public String sslEndpointIdentificationAlgorithm() {
+        return this.sslEndpointIdentificationAlgorithm;
     }
 
     public static Builder builder() {
@@ -151,14 +149,14 @@ public final class GetServiceIntegrationEndpointExternalKafkaUserConfig {
     @CustomType.Builder
     public static final class Builder {
         private String bootstrapServers;
-        private @Nullable String saslMechanism;
-        private @Nullable String saslPlainPassword;
-        private @Nullable String saslPlainUsername;
+        private String saslMechanism;
+        private String saslPlainPassword;
+        private String saslPlainUsername;
         private String securityProtocol;
-        private @Nullable String sslCaCert;
-        private @Nullable String sslClientCert;
-        private @Nullable String sslClientKey;
-        private @Nullable String sslEndpointIdentificationAlgorithm;
+        private String sslCaCert;
+        private String sslClientCert;
+        private String sslClientKey;
+        private String sslEndpointIdentificationAlgorithm;
         public Builder() {}
         public Builder(GetServiceIntegrationEndpointExternalKafkaUserConfig defaults) {
     	      Objects.requireNonNull(defaults);
@@ -182,20 +180,26 @@ public final class GetServiceIntegrationEndpointExternalKafkaUserConfig {
             return this;
         }
         @CustomType.Setter
-        public Builder saslMechanism(@Nullable String saslMechanism) {
-
+        public Builder saslMechanism(String saslMechanism) {
+            if (saslMechanism == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationEndpointExternalKafkaUserConfig", "saslMechanism");
+            }
             this.saslMechanism = saslMechanism;
             return this;
         }
         @CustomType.Setter
-        public Builder saslPlainPassword(@Nullable String saslPlainPassword) {
-
+        public Builder saslPlainPassword(String saslPlainPassword) {
+            if (saslPlainPassword == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationEndpointExternalKafkaUserConfig", "saslPlainPassword");
+            }
             this.saslPlainPassword = saslPlainPassword;
             return this;
         }
         @CustomType.Setter
-        public Builder saslPlainUsername(@Nullable String saslPlainUsername) {
-
+        public Builder saslPlainUsername(String saslPlainUsername) {
+            if (saslPlainUsername == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationEndpointExternalKafkaUserConfig", "saslPlainUsername");
+            }
             this.saslPlainUsername = saslPlainUsername;
             return this;
         }
@@ -208,26 +212,34 @@ public final class GetServiceIntegrationEndpointExternalKafkaUserConfig {
             return this;
         }
         @CustomType.Setter
-        public Builder sslCaCert(@Nullable String sslCaCert) {
-
+        public Builder sslCaCert(String sslCaCert) {
+            if (sslCaCert == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationEndpointExternalKafkaUserConfig", "sslCaCert");
+            }
             this.sslCaCert = sslCaCert;
             return this;
         }
         @CustomType.Setter
-        public Builder sslClientCert(@Nullable String sslClientCert) {
-
+        public Builder sslClientCert(String sslClientCert) {
+            if (sslClientCert == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationEndpointExternalKafkaUserConfig", "sslClientCert");
+            }
             this.sslClientCert = sslClientCert;
             return this;
         }
         @CustomType.Setter
-        public Builder sslClientKey(@Nullable String sslClientKey) {
-
+        public Builder sslClientKey(String sslClientKey) {
+            if (sslClientKey == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationEndpointExternalKafkaUserConfig", "sslClientKey");
+            }
             this.sslClientKey = sslClientKey;
             return this;
         }
         @CustomType.Setter
-        public Builder sslEndpointIdentificationAlgorithm(@Nullable String sslEndpointIdentificationAlgorithm) {
-
+        public Builder sslEndpointIdentificationAlgorithm(String sslEndpointIdentificationAlgorithm) {
+            if (sslEndpointIdentificationAlgorithm == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationEndpointExternalKafkaUserConfig", "sslEndpointIdentificationAlgorithm");
+            }
             this.sslEndpointIdentificationAlgorithm = sslEndpointIdentificationAlgorithm;
             return this;
         }

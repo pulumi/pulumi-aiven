@@ -19,7 +19,7 @@ import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
- * Creates and manages an Aiven for PostgreSQL® service user. The built-in admin user belongs to the service itself. Write-only password management is not supported. If this resource is missing (for example, after a service power off), it&#39;s removed from the state and a new create plan is generated.
+ * Creates and manages an Aiven for PostgreSQL® service user. The built-in admin user belongs to the service itself. Write-only password management is not supported. If a refresh can&#39;t find this resource, it&#39;s removed from the state and a new create plan is generated.
  * 
  * ## Example Usage
  * 
@@ -73,6 +73,8 @@ import javax.annotation.Nullable;
  * $ pulumi import aiven:index/pgUser:PgUser example PROJECT/SERVICE_NAME/USERNAME
  * ```
  * 
+ * With Terraform 1.12 or later, you can also import using resource identity:
+ * 
  */
 @ResourceType(type="aiven:index/pgUser:PgUser")
 public class PgUser extends com.pulumi.resources.CustomResource {
@@ -119,14 +121,14 @@ public class PgUser extends com.pulumi.resources.CustomResource {
         return this.password;
     }
     /**
-     * The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. &#39;unknown&#39; is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
+     * The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. `unknown` is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
      * 
      */
     @Export(name="passwordEncryptionType", refs={String.class}, tree="[0]")
     private Output<String> passwordEncryptionType;
 
     /**
-     * @return The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. &#39;unknown&#39; is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
+     * @return The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. `unknown` is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
      * 
      */
     public Output<String> passwordEncryptionType() {

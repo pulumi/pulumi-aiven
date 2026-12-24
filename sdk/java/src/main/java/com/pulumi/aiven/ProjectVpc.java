@@ -16,7 +16,7 @@ import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
- * Creates and manages a VPC for an Aiven project. If this resource is missing (for example, after a service power off), it&#39;s removed from the state and a new create plan is generated.
+ * Creates and manages a VPC for an Aiven project. If a refresh can&#39;t find this resource, it&#39;s removed from the state and a new create plan is generated.
  * 
  * ## Example Usage
  * 
@@ -27,17 +27,6 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
- * import com.pulumi.aiven.Organization;
- * import com.pulumi.aiven.OrganizationArgs;
- * import com.pulumi.aiven.OrganizationAddress;
- * import com.pulumi.aiven.OrganizationAddressArgs;
- * import com.pulumi.aiven.OrganizationBillingGroup;
- * import com.pulumi.aiven.OrganizationBillingGroupArgs;
- * import com.pulumi.aiven.inputs.OrganizationBillingGroupPaymentMethodArgs;
- * import com.pulumi.aiven.inputs.OrganizationBillingGroupBillingContactEmailArgs;
- * import com.pulumi.aiven.inputs.OrganizationBillingGroupBillingEmailArgs;
- * import com.pulumi.aiven.OrganizationProject;
- * import com.pulumi.aiven.OrganizationProjectArgs;
  * import com.pulumi.aiven.ProjectVpc;
  * import com.pulumi.aiven.ProjectVpcArgs;
  * import java.util.ArrayList;
@@ -47,58 +36,20 @@ import javax.annotation.Nullable;
  * import java.nio.file.Files;
  * import java.nio.file.Paths;
  * 
- * public class App }{{@code
- *     public static void main(String[] args) }{{@code
+ * public class App {
+ *     public static void main(String[] args) {
  *         Pulumi.run(App::stack);
- *     }}{@code
+ *     }
  * 
- *     public static void stack(Context ctx) }{{@code
- *         var exampleOrganization = new Organization("exampleOrganization", OrganizationArgs.builder()
- *             .name("Aiven Ltd")
- *             .build());
- * 
- *         var exampleOrganizationAddress = new OrganizationAddress("exampleOrganizationAddress", OrganizationAddressArgs.builder()
- *             .organizationId(exampleOrganization.id())
- *             .addressLines(            
- *                 "Street 1",
- *                 "Street 2")
- *             .city("Helsinki")
- *             .countryCode("FI")
- *             .name("Aiven Oy")
- *             .build());
- * 
- *         var exampleOrganizationBillingGroup = new OrganizationBillingGroup("exampleOrganizationBillingGroup", OrganizationBillingGroupArgs.builder()
- *             .paymentMethod(OrganizationBillingGroupPaymentMethodArgs.builder()
- *                 .paymentMethodId("pm4b1ff1ceeaa")
- *                 .paymentMethodType("credit_card")
- *                 .build())
- *             .billingContactEmails(OrganizationBillingGroupBillingContactEmailArgs.builder()
- *                 .email("jane}{@literal @}{@code example.com")
- *                 .build())
- *             .billingEmails(OrganizationBillingGroupBillingEmailArgs.builder()
- *                 .email("jane}{@literal @}{@code example.com")
- *                 .build())
- *             .organizationId(exampleOrganization.id())
- *             .billingAddressId(exampleOrganizationAddress.addressId())
- *             .shippingAddressId(exampleOrganizationAddress.addressId())
- *             .billingGroupName("Default billing group for the organization")
- *             .build());
- * 
- *         var exampleOrganizationProject = new OrganizationProject("exampleOrganizationProject", OrganizationProjectArgs.builder()
- *             .organizationId(exampleOrganization.id())
- *             .projectId("project-1")
- *             .billingGroupId(exampleOrganizationBillingGroup.billingGroupId())
- *             .parentId(exampleOrganization.id())
- *             .build());
- * 
+ *     public static void stack(Context ctx) {
  *         var example = new ProjectVpc("example", ProjectVpcArgs.builder()
- *             .project(exampleOrganizationProject.projectId())
+ *             .project("my-project")
  *             .cloudName("aws-eu-central-1")
  *             .networkCidr("192.168.6.0/24")
  *             .build());
  * 
- *     }}{@code
- * }}{@code
+ *     }
+ * }
  * }
  * </pre>
  * 
@@ -107,6 +58,8 @@ import javax.annotation.Nullable;
  * ```sh
  * $ pulumi import aiven:index/projectVpc:ProjectVpc example PROJECT/PROJECT_VPC_ID
  * ```
+ * 
+ * With Terraform 1.12 or later, you can also import using resource identity:
  * 
  */
 @ResourceType(type="aiven:index/projectVpc:ProjectVpc")
@@ -126,14 +79,14 @@ public class ProjectVpc extends com.pulumi.resources.CustomResource {
         return this.cloudName;
     }
     /**
-     * IPv4 network range CIDR. Maximum length: `18`. Changing this property forces recreation of the resource.
+     * IPv4 network range CIDR. Must be a valid IPv4 CIDR block, for example `10.0.0.0/24`. Changing this property forces recreation of the resource.
      * 
      */
     @Export(name="networkCidr", refs={String.class}, tree="[0]")
     private Output<String> networkCidr;
 
     /**
-     * @return IPv4 network range CIDR. Maximum length: `18`. Changing this property forces recreation of the resource.
+     * @return IPv4 network range CIDR. Must be a valid IPv4 CIDR block, for example `10.0.0.0/24`. Changing this property forces recreation of the resource.
      * 
      */
     public Output<String> networkCidr() {

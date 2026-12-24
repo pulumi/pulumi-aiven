@@ -35,11 +35,11 @@ class OrganizationBillingGroupArgs:
         The set of arguments for constructing a OrganizationBillingGroup resource.
 
         :param pulumi.Input[_builtins.str] billing_address_id: Billing address ID. Maximum length: `36`.
-        :param pulumi.Input[Sequence[pulumi.Input['OrganizationBillingGroupBillingContactEmailArgs']]] billing_contact_emails: List of billing contact emails.
-        :param pulumi.Input[Sequence[pulumi.Input['OrganizationBillingGroupBillingEmailArgs']]] billing_emails: List of billing contact emails.
+        :param pulumi.Input[Sequence[pulumi.Input['OrganizationBillingGroupBillingContactEmailArgs']]] billing_contact_emails: List of billing contact emails
+        :param pulumi.Input[Sequence[pulumi.Input['OrganizationBillingGroupBillingEmailArgs']]] billing_emails: List of billing contact emails
         :param pulumi.Input[_builtins.str] billing_group_name: Billing Group Name. Length must be between `1` and `128`.
         :param pulumi.Input[_builtins.str] organization_id: ID of an organization. Maximum length: `36`. Changing this property forces recreation of the resource.
-        :param pulumi.Input['OrganizationBillingGroupPaymentMethodArgs'] payment_method: Payment method.
+        :param pulumi.Input['OrganizationBillingGroupPaymentMethodArgs'] payment_method: Payment method
         :param pulumi.Input[_builtins.str] shipping_address_id: Shipping address ID. Maximum length: `36`.
         :param pulumi.Input[_builtins.str] custom_invoice_text: Extra billing text. Maximum length: `256`.
         :param pulumi.Input[_builtins.str] vat_id: VAT ID.
@@ -74,7 +74,7 @@ class OrganizationBillingGroupArgs:
     @pulumi.getter(name="billingContactEmails")
     def billing_contact_emails(self) -> pulumi.Input[Sequence[pulumi.Input['OrganizationBillingGroupBillingContactEmailArgs']]]:
         """
-        List of billing contact emails.
+        List of billing contact emails
         """
         return pulumi.get(self, "billing_contact_emails")
 
@@ -86,7 +86,7 @@ class OrganizationBillingGroupArgs:
     @pulumi.getter(name="billingEmails")
     def billing_emails(self) -> pulumi.Input[Sequence[pulumi.Input['OrganizationBillingGroupBillingEmailArgs']]]:
         """
-        List of billing contact emails.
+        List of billing contact emails
         """
         return pulumi.get(self, "billing_emails")
 
@@ -122,7 +122,7 @@ class OrganizationBillingGroupArgs:
     @pulumi.getter(name="paymentMethod")
     def payment_method(self) -> pulumi.Input['OrganizationBillingGroupPaymentMethodArgs']:
         """
-        Payment method.
+        Payment method
         """
         return pulumi.get(self, "payment_method")
 
@@ -195,14 +195,14 @@ class _OrganizationBillingGroupState:
         Input properties used for looking up and filtering OrganizationBillingGroup resources.
 
         :param pulumi.Input[_builtins.str] billing_address_id: Billing address ID. Maximum length: `36`.
-        :param pulumi.Input[Sequence[pulumi.Input['OrganizationBillingGroupBillingContactEmailArgs']]] billing_contact_emails: List of billing contact emails.
-        :param pulumi.Input[Sequence[pulumi.Input['OrganizationBillingGroupBillingEmailArgs']]] billing_emails: List of billing contact emails.
+        :param pulumi.Input[Sequence[pulumi.Input['OrganizationBillingGroupBillingContactEmailArgs']]] billing_contact_emails: List of billing contact emails
+        :param pulumi.Input[Sequence[pulumi.Input['OrganizationBillingGroupBillingEmailArgs']]] billing_emails: List of billing contact emails
         :param pulumi.Input[_builtins.str] billing_group_id: Billing group ID.
         :param pulumi.Input[_builtins.str] billing_group_name: Billing Group Name. Length must be between `1` and `128`.
         :param pulumi.Input[_builtins.str] create_time: The date when this billing group was created.
         :param pulumi.Input[_builtins.str] custom_invoice_text: Extra billing text. Maximum length: `256`.
         :param pulumi.Input[_builtins.str] organization_id: ID of an organization. Maximum length: `36`. Changing this property forces recreation of the resource.
-        :param pulumi.Input['OrganizationBillingGroupPaymentMethodArgs'] payment_method: Payment method.
+        :param pulumi.Input['OrganizationBillingGroupPaymentMethodArgs'] payment_method: Payment method
         :param pulumi.Input[_builtins.str] shipping_address_id: Shipping address ID. Maximum length: `36`.
         :param pulumi.Input[_builtins.str] vat_id: VAT ID.
         """
@@ -247,7 +247,7 @@ class _OrganizationBillingGroupState:
     @pulumi.getter(name="billingContactEmails")
     def billing_contact_emails(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['OrganizationBillingGroupBillingContactEmailArgs']]]]:
         """
-        List of billing contact emails.
+        List of billing contact emails
         """
         return pulumi.get(self, "billing_contact_emails")
 
@@ -259,7 +259,7 @@ class _OrganizationBillingGroupState:
     @pulumi.getter(name="billingEmails")
     def billing_emails(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['OrganizationBillingGroupBillingEmailArgs']]]]:
         """
-        List of billing contact emails.
+        List of billing contact emails
         """
         return pulumi.get(self, "billing_emails")
 
@@ -331,7 +331,7 @@ class _OrganizationBillingGroupState:
     @pulumi.getter(name="paymentMethod")
     def payment_method(self) -> pulumi.Input[Optional['OrganizationBillingGroupPaymentMethodArgs']]:
         """
-        Payment method.
+        Payment method
         """
         return pulumi.get(self, "payment_method")
 
@@ -399,9 +399,9 @@ class OrganizationBillingGroup(pulumi.CustomResource):
         import pulumi
         import pulumi_aiven as aiven
 
-        example_organization = aiven.Organization("example", name="Aiven Ltd")
+        example = aiven.get_organization(name="Aiven Ltd")
         example_organization_address = aiven.OrganizationAddress("example",
-            organization_id=example_organization.id,
+            organization_id=example.id,
             address_lines=[
                 "Street 1",
                 "Street 2",
@@ -409,7 +409,7 @@ class OrganizationBillingGroup(pulumi.CustomResource):
             city="Helsinki",
             country_code="FI",
             name="Aiven Oy")
-        example = aiven.OrganizationBillingGroup("example",
+        example_organization_billing_group = aiven.OrganizationBillingGroup("example",
             payment_method={
                 "payment_method_id": "pm4b1ff1ceeaa",
                 "payment_method_type": "credit_card",
@@ -420,7 +420,7 @@ class OrganizationBillingGroup(pulumi.CustomResource):
             billing_emails=[{
                 "email": "jane@example.com",
             }],
-            organization_id=example_organization.id,
+            organization_id=example.id,
             billing_address_id=example_organization_address.address_id,
             shipping_address_id=example_organization_address.address_id,
             billing_group_name="Default billing group for the organization",
@@ -434,16 +434,18 @@ class OrganizationBillingGroup(pulumi.CustomResource):
         $ pulumi import aiven:index/organizationBillingGroup:OrganizationBillingGroup example ORGANIZATION_ID/BILLING_GROUP_ID
         ```
 
+        With Terraform 1.12 or later, you can also import using resource identity:
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] billing_address_id: Billing address ID. Maximum length: `36`.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['OrganizationBillingGroupBillingContactEmailArgs', 'OrganizationBillingGroupBillingContactEmailArgsDict', 'outputs.OrganizationBillingGroupBillingContactEmail']]]] billing_contact_emails: List of billing contact emails.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['OrganizationBillingGroupBillingEmailArgs', 'OrganizationBillingGroupBillingEmailArgsDict', 'outputs.OrganizationBillingGroupBillingEmail']]]] billing_emails: List of billing contact emails.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['OrganizationBillingGroupBillingContactEmailArgs', 'OrganizationBillingGroupBillingContactEmailArgsDict', 'outputs.OrganizationBillingGroupBillingContactEmail']]]] billing_contact_emails: List of billing contact emails
+        :param pulumi.Input[Sequence[pulumi.Input[Union['OrganizationBillingGroupBillingEmailArgs', 'OrganizationBillingGroupBillingEmailArgsDict', 'outputs.OrganizationBillingGroupBillingEmail']]]] billing_emails: List of billing contact emails
         :param pulumi.Input[_builtins.str] billing_group_name: Billing Group Name. Length must be between `1` and `128`.
         :param pulumi.Input[_builtins.str] custom_invoice_text: Extra billing text. Maximum length: `256`.
         :param pulumi.Input[_builtins.str] organization_id: ID of an organization. Maximum length: `36`. Changing this property forces recreation of the resource.
-        :param pulumi.Input[Union['OrganizationBillingGroupPaymentMethodArgs', 'OrganizationBillingGroupPaymentMethodArgsDict', 'outputs.OrganizationBillingGroupPaymentMethod']] payment_method: Payment method.
+        :param pulumi.Input[Union['OrganizationBillingGroupPaymentMethodArgs', 'OrganizationBillingGroupPaymentMethodArgsDict', 'outputs.OrganizationBillingGroupPaymentMethod']] payment_method: Payment method
         :param pulumi.Input[_builtins.str] shipping_address_id: Shipping address ID. Maximum length: `36`.
         :param pulumi.Input[_builtins.str] vat_id: VAT ID.
         """
@@ -462,9 +464,9 @@ class OrganizationBillingGroup(pulumi.CustomResource):
         import pulumi
         import pulumi_aiven as aiven
 
-        example_organization = aiven.Organization("example", name="Aiven Ltd")
+        example = aiven.get_organization(name="Aiven Ltd")
         example_organization_address = aiven.OrganizationAddress("example",
-            organization_id=example_organization.id,
+            organization_id=example.id,
             address_lines=[
                 "Street 1",
                 "Street 2",
@@ -472,7 +474,7 @@ class OrganizationBillingGroup(pulumi.CustomResource):
             city="Helsinki",
             country_code="FI",
             name="Aiven Oy")
-        example = aiven.OrganizationBillingGroup("example",
+        example_organization_billing_group = aiven.OrganizationBillingGroup("example",
             payment_method={
                 "payment_method_id": "pm4b1ff1ceeaa",
                 "payment_method_type": "credit_card",
@@ -483,7 +485,7 @@ class OrganizationBillingGroup(pulumi.CustomResource):
             billing_emails=[{
                 "email": "jane@example.com",
             }],
-            organization_id=example_organization.id,
+            organization_id=example.id,
             billing_address_id=example_organization_address.address_id,
             shipping_address_id=example_organization_address.address_id,
             billing_group_name="Default billing group for the organization",
@@ -496,6 +498,8 @@ class OrganizationBillingGroup(pulumi.CustomResource):
         ```sh
         $ pulumi import aiven:index/organizationBillingGroup:OrganizationBillingGroup example ORGANIZATION_ID/BILLING_GROUP_ID
         ```
+
+        With Terraform 1.12 or later, you can also import using resource identity:
 
 
         :param str resource_name: The name of the resource.
@@ -588,14 +592,14 @@ class OrganizationBillingGroup(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] billing_address_id: Billing address ID. Maximum length: `36`.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['OrganizationBillingGroupBillingContactEmailArgs', 'OrganizationBillingGroupBillingContactEmailArgsDict', 'outputs.OrganizationBillingGroupBillingContactEmail']]]] billing_contact_emails: List of billing contact emails.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['OrganizationBillingGroupBillingEmailArgs', 'OrganizationBillingGroupBillingEmailArgsDict', 'outputs.OrganizationBillingGroupBillingEmail']]]] billing_emails: List of billing contact emails.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['OrganizationBillingGroupBillingContactEmailArgs', 'OrganizationBillingGroupBillingContactEmailArgsDict', 'outputs.OrganizationBillingGroupBillingContactEmail']]]] billing_contact_emails: List of billing contact emails
+        :param pulumi.Input[Sequence[pulumi.Input[Union['OrganizationBillingGroupBillingEmailArgs', 'OrganizationBillingGroupBillingEmailArgsDict', 'outputs.OrganizationBillingGroupBillingEmail']]]] billing_emails: List of billing contact emails
         :param pulumi.Input[_builtins.str] billing_group_id: Billing group ID.
         :param pulumi.Input[_builtins.str] billing_group_name: Billing Group Name. Length must be between `1` and `128`.
         :param pulumi.Input[_builtins.str] create_time: The date when this billing group was created.
         :param pulumi.Input[_builtins.str] custom_invoice_text: Extra billing text. Maximum length: `256`.
         :param pulumi.Input[_builtins.str] organization_id: ID of an organization. Maximum length: `36`. Changing this property forces recreation of the resource.
-        :param pulumi.Input[Union['OrganizationBillingGroupPaymentMethodArgs', 'OrganizationBillingGroupPaymentMethodArgsDict', 'outputs.OrganizationBillingGroupPaymentMethod']] payment_method: Payment method.
+        :param pulumi.Input[Union['OrganizationBillingGroupPaymentMethodArgs', 'OrganizationBillingGroupPaymentMethodArgsDict', 'outputs.OrganizationBillingGroupPaymentMethod']] payment_method: Payment method
         :param pulumi.Input[_builtins.str] shipping_address_id: Shipping address ID. Maximum length: `36`.
         :param pulumi.Input[_builtins.str] vat_id: VAT ID.
         """
@@ -659,7 +663,7 @@ class OrganizationBillingGroup(pulumi.CustomResource):
     @pulumi.getter(name="billingContactEmails")
     def billing_contact_emails(self) -> pulumi.Output[Sequence['outputs.OrganizationBillingGroupBillingContactEmail']]:
         """
-        List of billing contact emails.
+        List of billing contact emails
         """
         return pulumi.get(self, "billing_contact_emails")
 
@@ -667,7 +671,7 @@ class OrganizationBillingGroup(pulumi.CustomResource):
     @pulumi.getter(name="billingEmails")
     def billing_emails(self) -> pulumi.Output[Sequence['outputs.OrganizationBillingGroupBillingEmail']]:
         """
-        List of billing contact emails.
+        List of billing contact emails
         """
         return pulumi.get(self, "billing_emails")
 
@@ -715,7 +719,7 @@ class OrganizationBillingGroup(pulumi.CustomResource):
     @pulumi.getter(name="paymentMethod")
     def payment_method(self) -> pulumi.Output['outputs.OrganizationBillingGroupPaymentMethod']:
         """
-        Payment method.
+        Payment method
         """
         return pulumi.get(self, "payment_method")
 

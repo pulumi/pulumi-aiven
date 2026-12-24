@@ -26,7 +26,7 @@ public final class GetServiceListResult {
      */
     private String project;
     /**
-     * @return List of services under the project.
+     * @return List of services under the project
      * 
      */
     private @Nullable List<GetServiceListService> services;
@@ -48,7 +48,7 @@ public final class GetServiceListResult {
         return this.project;
     }
     /**
-     * @return List of services under the project.
+     * @return List of services under the project
      * 
      */
     public List<GetServiceListService> services() {

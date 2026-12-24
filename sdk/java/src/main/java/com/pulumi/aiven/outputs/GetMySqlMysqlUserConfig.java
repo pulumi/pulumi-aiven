@@ -47,7 +47,7 @@ public final class GetMySqlMysqlUserConfig {
      */
     private @Nullable Integer backupMinute;
     /**
-     * @return Warning: reducing this value can make a large batch of binary logs eligible for purge at once. Depending on the volume, this can sometimes stall the MySQL commit path and block writes until the purge completes. To stay on the safe side, prefer lowering the value gradually in small decrements during a low-traffic window rather than dropping it drastically in one step. Example: `600`.
+     * @return By default, the longest retention you can set is 86400 seconds (24 hours). To keep binary logs for longer, up to 1814400 seconds (21 days), contact Aiven support. If the service has enough disk space for the additional binary logs, Aiven raises the limit for the whole project. Warning: reducing this value can make a large batch of binary logs eligible for purge at once. Depending on the volume, this can sometimes stall the MySQL commit path and block writes until the purge completes. To stay on the safe side, prefer lowering the value gradually in small decrements during a low-traffic window rather than dropping it drastically in one step. Example: `600`.
      * 
      */
     private @Nullable Integer binlogRetentionPeriod;
@@ -75,7 +75,7 @@ public final class GetMySqlMysqlUserConfig {
      */
     private @Nullable GetMySqlMysqlUserConfigMigration migration;
     /**
-     * @return mysql.conf configuration values
+     * @return `mysql.conf` configuration values
      * 
      */
     private @Nullable GetMySqlMysqlUserConfigMysql mysql;
@@ -167,7 +167,7 @@ public final class GetMySqlMysqlUserConfig {
         return Optional.ofNullable(this.backupMinute);
     }
     /**
-     * @return Warning: reducing this value can make a large batch of binary logs eligible for purge at once. Depending on the volume, this can sometimes stall the MySQL commit path and block writes until the purge completes. To stay on the safe side, prefer lowering the value gradually in small decrements during a low-traffic window rather than dropping it drastically in one step. Example: `600`.
+     * @return By default, the longest retention you can set is 86400 seconds (24 hours). To keep binary logs for longer, up to 1814400 seconds (21 days), contact Aiven support. If the service has enough disk space for the additional binary logs, Aiven raises the limit for the whole project. Warning: reducing this value can make a large batch of binary logs eligible for purge at once. Depending on the volume, this can sometimes stall the MySQL commit path and block writes until the purge completes. To stay on the safe side, prefer lowering the value gradually in small decrements during a low-traffic window rather than dropping it drastically in one step. Example: `600`.
      * 
      */
     public Optional<Integer> binlogRetentionPeriod() {
@@ -205,7 +205,7 @@ public final class GetMySqlMysqlUserConfig {
         return Optional.ofNullable(this.migration);
     }
     /**
-     * @return mysql.conf configuration values
+     * @return `mysql.conf` configuration values
      * 
      */
     public Optional<GetMySqlMysqlUserConfigMysql> mysql() {

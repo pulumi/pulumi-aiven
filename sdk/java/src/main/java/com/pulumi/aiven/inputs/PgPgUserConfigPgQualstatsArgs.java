@@ -17,7 +17,7 @@ public final class PgPgUserConfigPgQualstatsArgs extends com.pulumi.resources.Re
     public static final PgPgUserConfigPgQualstatsArgs Empty = new PgPgUserConfigPgQualstatsArgs();
 
     /**
-     * Enable / Disable pg_qualstats. Default: `false`.
+     * Enable / Disable `pgQualstats`. Default: `false`.
      * 
      * @deprecated This property is deprecated.
      * 
@@ -27,7 +27,7 @@ public final class PgPgUserConfigPgQualstatsArgs extends com.pulumi.resources.Re
     private @Nullable Output<Boolean> enabled;
 
     /**
-     * @return Enable / Disable pg_qualstats. Default: `false`.
+     * @return Enable / Disable `pgQualstats`. Default: `false`.
      * 
      * @deprecated This property is deprecated.
      * 
@@ -80,7 +80,7 @@ public final class PgPgUserConfigPgQualstatsArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * Enable / Disable pgQualstats constants tracking. Default: `true`.
+     * Enable / Disable `pgQualstats` constants tracking. Default: `true`.
      * 
      * @deprecated This property is deprecated.
      * 
@@ -90,7 +90,7 @@ public final class PgPgUserConfigPgQualstatsArgs extends com.pulumi.resources.Re
     private @Nullable Output<Boolean> trackConstants;
 
     /**
-     * @return Enable / Disable pgQualstats constants tracking. Default: `true`.
+     * @return Enable / Disable `pgQualstats` constants tracking. Default: `true`.
      * 
      * @deprecated This property is deprecated.
      * 
@@ -150,7 +150,7 @@ public final class PgPgUserConfigPgQualstatsArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param enabled Enable / Disable pg_qualstats. Default: `false`.
+         * @param enabled Enable / Disable `pgQualstats`. Default: `false`.
          * 
          * @return builder
          * 
@@ -164,7 +164,7 @@ public final class PgPgUserConfigPgQualstatsArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param enabled Enable / Disable pg_qualstats. Default: `false`.
+         * @param enabled Enable / Disable `pgQualstats`. Default: `false`.
          * 
          * @return builder
          * 
@@ -231,7 +231,7 @@ public final class PgPgUserConfigPgQualstatsArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param trackConstants Enable / Disable pgQualstats constants tracking. Default: `true`.
+         * @param trackConstants Enable / Disable `pgQualstats` constants tracking. Default: `true`.
          * 
          * @return builder
          * 
@@ -245,7 +245,7 @@ public final class PgPgUserConfigPgQualstatsArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param trackConstants Enable / Disable pgQualstats constants tracking. Default: `true`.
+         * @param trackConstants Enable / Disable `pgQualstats` constants tracking. Default: `true`.
          * 
          * @return builder
          * 

@@ -40,7 +40,7 @@ public final class OpenSearchOpensearchUserConfig {
      */
     private @Nullable OpenSearchOpensearchUserConfigAzureMigration azureMigration;
     /**
-     * @return Serve the web frontend using a custom CNAME pointing to the Aiven DNS name. When you set a custom domain for a service deployed in a VPC, the service certificate is only created for the public-* hostname and the custom domain. Example: `grafana.example.org`.
+     * @return Serve the web frontend using a custom CNAME pointing to the Aiven DNS name. When you set a custom domain for a service deployed in a VPC, the service certificate is only created for the `public-*` hostname and the custom domain. Example: `grafana.example.org`.
      * 
      */
     private @Nullable String customDomain;
@@ -93,12 +93,12 @@ public final class OpenSearchOpensearchUserConfig {
      */
     private @Nullable OpenSearchOpensearchUserConfigJwt jwt;
     /**
-     * @return Aiven automation resets index.refresh_interval to default value for every index to be sure that indices are always visible to search. If it doesn&#39;t fit your case, you can disable this by setting up this flag to true.
+     * @return Aiven automation resets `index.refresh_interval` to default value for every index to be sure that indices are always visible to search. If it doesn&#39;t fit your case, you can disable this by setting up this flag to true.
      * 
      */
     private @Nullable Boolean keepIndexRefreshInterval;
     /**
-     * @return Use indexPatterns instead. Default: `0`.
+     * @return Use `indexPatterns` instead. Default: `0`.
      * 
      */
     private @Nullable Integer maxIndexCount;
@@ -189,7 +189,7 @@ public final class OpenSearchOpensearchUserConfig {
         return Optional.ofNullable(this.azureMigration);
     }
     /**
-     * @return Serve the web frontend using a custom CNAME pointing to the Aiven DNS name. When you set a custom domain for a service deployed in a VPC, the service certificate is only created for the public-* hostname and the custom domain. Example: `grafana.example.org`.
+     * @return Serve the web frontend using a custom CNAME pointing to the Aiven DNS name. When you set a custom domain for a service deployed in a VPC, the service certificate is only created for the `public-*` hostname and the custom domain. Example: `grafana.example.org`.
      * 
      */
     public Optional<String> customDomain() {
@@ -262,14 +262,14 @@ public final class OpenSearchOpensearchUserConfig {
         return Optional.ofNullable(this.jwt);
     }
     /**
-     * @return Aiven automation resets index.refresh_interval to default value for every index to be sure that indices are always visible to search. If it doesn&#39;t fit your case, you can disable this by setting up this flag to true.
+     * @return Aiven automation resets `index.refresh_interval` to default value for every index to be sure that indices are always visible to search. If it doesn&#39;t fit your case, you can disable this by setting up this flag to true.
      * 
      */
     public Optional<Boolean> keepIndexRefreshInterval() {
         return Optional.ofNullable(this.keepIndexRefreshInterval);
     }
     /**
-     * @return Use indexPatterns instead. Default: `0`.
+     * @return Use `indexPatterns` instead. Default: `0`.
      * 
      */
     public Optional<Integer> maxIndexCount() {

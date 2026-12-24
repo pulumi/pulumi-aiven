@@ -10,7 +10,7 @@ using Pulumi.Serialization;
 namespace Pulumi.Aiven
 {
     /// <summary>
-    /// Creates and manages a VPC for an Aiven project. If this resource is missing (for example, after a service power off), it's removed from the state and a new create plan is generated.
+    /// Creates and manages a VPC for an Aiven project. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
     /// 
     /// ## Example Usage
     /// 
@@ -22,62 +22,9 @@ namespace Pulumi.Aiven
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var exampleOrganization = new Aiven.Organization("example", new()
-    ///     {
-    ///         Name = "Aiven Ltd",
-    ///     });
-    /// 
-    ///     var exampleOrganizationAddress = new Aiven.OrganizationAddress("example", new()
-    ///     {
-    ///         OrganizationId = exampleOrganization.Id,
-    ///         AddressLines = new[]
-    ///         {
-    ///             "Street 1",
-    ///             "Street 2",
-    ///         },
-    ///         City = "Helsinki",
-    ///         CountryCode = "FI",
-    ///         Name = "Aiven Oy",
-    ///     });
-    /// 
-    ///     var exampleOrganizationBillingGroup = new Aiven.OrganizationBillingGroup("example", new()
-    ///     {
-    ///         PaymentMethod = new Aiven.Inputs.OrganizationBillingGroupPaymentMethodArgs
-    ///         {
-    ///             PaymentMethodId = "pm4b1ff1ceeaa",
-    ///             PaymentMethodType = "credit_card",
-    ///         },
-    ///         BillingContactEmails = new[]
-    ///         {
-    ///             new Aiven.Inputs.OrganizationBillingGroupBillingContactEmailArgs
-    ///             {
-    ///                 Email = "jane@example.com",
-    ///             },
-    ///         },
-    ///         BillingEmails = new[]
-    ///         {
-    ///             new Aiven.Inputs.OrganizationBillingGroupBillingEmailArgs
-    ///             {
-    ///                 Email = "jane@example.com",
-    ///             },
-    ///         },
-    ///         OrganizationId = exampleOrganization.Id,
-    ///         BillingAddressId = exampleOrganizationAddress.AddressId,
-    ///         ShippingAddressId = exampleOrganizationAddress.AddressId,
-    ///         BillingGroupName = "Default billing group for the organization",
-    ///     });
-    /// 
-    ///     var exampleOrganizationProject = new Aiven.OrganizationProject("example", new()
-    ///     {
-    ///         OrganizationId = exampleOrganization.Id,
-    ///         ProjectId = "project-1",
-    ///         BillingGroupId = exampleOrganizationBillingGroup.BillingGroupId,
-    ///         ParentId = exampleOrganization.Id,
-    ///     });
-    /// 
     ///     var example = new Aiven.ProjectVpc("example", new()
     ///     {
-    ///         Project = exampleOrganizationProject.ProjectId,
+    ///         Project = "my-project",
     ///         CloudName = "aws-eu-central-1",
     ///         NetworkCidr = "192.168.6.0/24",
     ///     });
@@ -90,6 +37,8 @@ namespace Pulumi.Aiven
     /// ```sh
     /// $ pulumi import aiven:index/projectVpc:ProjectVpc example PROJECT/PROJECT_VPC_ID
     /// ```
+    /// 
+    /// With Terraform 1.12 or later, you can also import using resource identity:
     /// </summary>
     [AivenResourceType("aiven:index/projectVpc:ProjectVpc")]
     public partial class ProjectVpc : global::Pulumi.CustomResource
@@ -101,7 +50,7 @@ namespace Pulumi.Aiven
         public Output<string> CloudName { get; private set; } = null!;
 
         /// <summary>
-        /// IPv4 network range CIDR. Maximum length: `18`. Changing this property forces recreation of the resource.
+        /// IPv4 network range CIDR. Must be a valid IPv4 CIDR block, for example `10.0.0.0/24`. Changing this property forces recreation of the resource.
         /// </summary>
         [Output("networkCidr")]
         public Output<string> NetworkCidr { get; private set; } = null!;
@@ -180,7 +129,7 @@ namespace Pulumi.Aiven
         public Input<string> CloudName { get; set; } = null!;
 
         /// <summary>
-        /// IPv4 network range CIDR. Maximum length: `18`. Changing this property forces recreation of the resource.
+        /// IPv4 network range CIDR. Must be a valid IPv4 CIDR block, for example `10.0.0.0/24`. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("networkCidr", required: true)]
         public Input<string> NetworkCidr { get; set; } = null!;
@@ -209,7 +158,7 @@ namespace Pulumi.Aiven
         public Input<string>? CloudName { get; set; }
 
         /// <summary>
-        /// IPv4 network range CIDR. Maximum length: `18`. Changing this property forces recreation of the resource.
+        /// IPv4 network range CIDR. Must be a valid IPv4 CIDR block, for example `10.0.0.0/24`. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("networkCidr")]
         public Input<string>? NetworkCidr { get; set; }

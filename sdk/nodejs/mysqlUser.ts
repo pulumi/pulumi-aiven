@@ -7,7 +7,7 @@ import * as outputs from "./types/output";
 import * as utilities from "./utilities";
 
 /**
- * Creates and manages an Aiven for MySQL® service user. If this resource is missing (for example, after a service power off), it's removed from the state and a new create plan is generated.
+ * Creates and manages an Aiven for MySQL® service user. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
  *
  * ## Example Usage
  *
@@ -39,6 +39,8 @@ import * as utilities from "./utilities";
  * ```sh
  * $ pulumi import aiven:index/mysqlUser:MysqlUser example PROJECT/SERVICE_NAME/USERNAME
  * ```
+ *
+ * With Terraform 1.12 or later, you can also import using resource identity:
  */
 export class MysqlUser extends pulumi.CustomResource {
     /**
@@ -88,7 +90,7 @@ export class MysqlUser extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly accessKey: pulumi.Output<string>;
     /**
-     * Service specific authentication details. Currently only used for MySQL where accepted options are 'mysql_native_password' and 'caching_sha2_password', latter being default when this is not explicitly set. The possible values are `cachingSha2Password` and `mysqlNativePassword`.
+     * Service specific authentication details. Currently only used for MySQL where accepted options are `mysqlNativePassword` and `cachingSha2Password`, latter being default when this is not explicitly set. The possible values are `cachingSha2Password` and `mysqlNativePassword`.
      */
     declare public readonly authentication: pulumi.Output<string>;
     /**
@@ -100,7 +102,7 @@ export class MysqlUser extends pulumi.CustomResource {
      */
     declare public readonly password: pulumi.Output<string>;
     /**
-     * The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. 'unknown' is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
+     * The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. `unknown` is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
      */
     declare public /*out*/ readonly passwordEncryptionType: pulumi.Output<string>;
     /**
@@ -201,7 +203,7 @@ export interface MysqlUserState {
      */
     accessKey?: pulumi.Input<string | undefined>;
     /**
-     * Service specific authentication details. Currently only used for MySQL where accepted options are 'mysql_native_password' and 'caching_sha2_password', latter being default when this is not explicitly set. The possible values are `cachingSha2Password` and `mysqlNativePassword`.
+     * Service specific authentication details. Currently only used for MySQL where accepted options are `mysqlNativePassword` and `cachingSha2Password`, latter being default when this is not explicitly set. The possible values are `cachingSha2Password` and `mysqlNativePassword`.
      */
     authentication?: pulumi.Input<string | undefined>;
     /**
@@ -213,7 +215,7 @@ export interface MysqlUserState {
      */
     password?: pulumi.Input<string | undefined>;
     /**
-     * The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. 'unknown' is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
+     * The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. `unknown` is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
      */
     passwordEncryptionType?: pulumi.Input<string | undefined>;
     /**
@@ -249,7 +251,7 @@ export interface MysqlUserState {
  */
 export interface MysqlUserArgs {
     /**
-     * Service specific authentication details. Currently only used for MySQL where accepted options are 'mysql_native_password' and 'caching_sha2_password', latter being default when this is not explicitly set. The possible values are `cachingSha2Password` and `mysqlNativePassword`.
+     * Service specific authentication details. Currently only used for MySQL where accepted options are `mysqlNativePassword` and `cachingSha2Password`, latter being default when this is not explicitly set. The possible values are `cachingSha2Password` and `mysqlNativePassword`.
      */
     authentication?: pulumi.Input<string | undefined>;
     /**

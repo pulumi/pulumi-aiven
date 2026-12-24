@@ -109,7 +109,7 @@ namespace Pulumi.Aiven
         public Inputs.GetOpensearchUserTimeoutsArgs? Timeouts { get; set; }
 
         /// <summary>
-        /// Account username.
+        /// Service username.
         /// </summary>
         [Input("username", required: true)]
         public string Username { get; set; } = null!;
@@ -138,7 +138,7 @@ namespace Pulumi.Aiven
         public Input<Inputs.GetOpensearchUserTimeoutsInputArgs>? Timeouts { get; set; }
 
         /// <summary>
-        /// Account username.
+        /// Service username.
         /// </summary>
         [Input("username", required: true)]
         public Input<string> Username { get; set; } = null!;
@@ -162,7 +162,7 @@ namespace Pulumi.Aiven
         /// </summary>
         public readonly string Password;
         /// <summary>
-        /// The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. 'unknown' is reported when the hash is missing or uses an unrecognised format. The possible values are `Md5`, `scram-sha-256` and `Unknown`.
+        /// The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. `Unknown` is reported when the hash is missing or uses an unrecognised format. The possible values are `Md5`, `scram-sha-256` and `Unknown`.
         /// </summary>
         public readonly string PasswordEncryptionType;
         /// <summary>
@@ -179,7 +179,7 @@ namespace Pulumi.Aiven
         /// </summary>
         public readonly string Type;
         /// <summary>
-        /// Account username.
+        /// Service username.
         /// </summary>
         public readonly string Username;
 

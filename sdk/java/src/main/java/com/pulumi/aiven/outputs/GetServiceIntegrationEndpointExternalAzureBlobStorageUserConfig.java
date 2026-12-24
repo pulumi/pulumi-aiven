@@ -7,8 +7,6 @@ import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
 import java.util.Objects;
-import java.util.Optional;
-import javax.annotation.Nullable;
 
 @CustomType
 public final class GetServiceIntegrationEndpointExternalAzureBlobStorageUserConfig {
@@ -16,7 +14,7 @@ public final class GetServiceIntegrationEndpointExternalAzureBlobStorageUserConf
      * @return Blob path. Example: `path/to/blob/file.csv`.
      * 
      */
-    private @Nullable String blobPath;
+    private String blobPath;
     /**
      * @return Azure Blob Storage connection string. Example: `AccountName=IDENT;AccountKey=SECRET`.
      * 
@@ -33,8 +31,8 @@ public final class GetServiceIntegrationEndpointExternalAzureBlobStorageUserConf
      * @return Blob path. Example: `path/to/blob/file.csv`.
      * 
      */
-    public Optional<String> blobPath() {
-        return Optional.ofNullable(this.blobPath);
+    public String blobPath() {
+        return this.blobPath;
     }
     /**
      * @return Azure Blob Storage connection string. Example: `AccountName=IDENT;AccountKey=SECRET`.
@@ -60,7 +58,7 @@ public final class GetServiceIntegrationEndpointExternalAzureBlobStorageUserConf
     }
     @CustomType.Builder
     public static final class Builder {
-        private @Nullable String blobPath;
+        private String blobPath;
         private String connectionString;
         private String container;
         public Builder() {}
@@ -72,8 +70,10 @@ public final class GetServiceIntegrationEndpointExternalAzureBlobStorageUserConf
         }
 
         @CustomType.Setter
-        public Builder blobPath(@Nullable String blobPath) {
-
+        public Builder blobPath(String blobPath) {
+            if (blobPath == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationEndpointExternalAzureBlobStorageUserConfig", "blobPath");
+            }
             this.blobPath = blobPath;
             return this;
         }

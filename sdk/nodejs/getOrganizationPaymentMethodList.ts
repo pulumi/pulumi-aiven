@@ -38,7 +38,7 @@ export interface GetOrganizationPaymentMethodListArgs {
      */
     organizationId: string;
     /**
-     * Payment Methods.
+     * Payment Methods
      */
     paymentMethods?: inputs.GetOrganizationPaymentMethodListPaymentMethod[];
     timeouts?: inputs.GetOrganizationPaymentMethodListTimeouts;
@@ -57,7 +57,7 @@ export interface GetOrganizationPaymentMethodListResult {
      */
     readonly organizationId: string;
     /**
-     * Payment Methods.
+     * Payment Methods
      */
     readonly paymentMethods?: outputs.GetOrganizationPaymentMethodListPaymentMethod[];
     readonly timeouts?: outputs.GetOrganizationPaymentMethodListTimeouts;
@@ -94,7 +94,7 @@ export interface GetOrganizationPaymentMethodListOutputArgs {
      */
     organizationId: pulumi.Input<string>;
     /**
-     * Payment Methods.
+     * Payment Methods
      */
     paymentMethods?: pulumi.Input<pulumi.Input<inputs.GetOrganizationPaymentMethodListPaymentMethodArgs>[] | undefined>;
     timeouts?: pulumi.Input<inputs.GetOrganizationPaymentMethodListTimeoutsArgs | undefined>;

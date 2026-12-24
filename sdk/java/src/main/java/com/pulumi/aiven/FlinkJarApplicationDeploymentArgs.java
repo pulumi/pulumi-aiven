@@ -21,14 +21,14 @@ public final class FlinkJarApplicationDeploymentArgs extends com.pulumi.resource
     public static final FlinkJarApplicationDeploymentArgs Empty = new FlinkJarApplicationDeploymentArgs();
 
     /**
-     * Application Id. Changing this property forces recreation of the resource.
+     * Application Id. Must be a valid UUID. Changing this property forces recreation of the resource.
      * 
      */
     @Import(name="applicationId", required=true)
     private Output<String> applicationId;
 
     /**
-     * @return Application Id. Changing this property forces recreation of the resource.
+     * @return Application Id. Must be a valid UUID. Changing this property forces recreation of the resource.
      * 
      */
     public Output<String> applicationId() {
@@ -51,14 +51,14 @@ public final class FlinkJarApplicationDeploymentArgs extends com.pulumi.resource
     }
 
     /**
-     * Reading of Flink parallel execution documentation is recommended before setting this value to other than 1. Please do not set this value higher than (total number of nodes x number*of*task_slots), or every new job created will fail. Value must be between `1` and `128`. Changing this property forces recreation of the resource.
+     * Reading of Flink parallel execution documentation is recommended before setting this value to other than 1. Please do not set this value higher than (total number of nodes x `numberOfTaskSlots`), or every new job created will fail. Value must be between `1` and `128`. Changing this property forces recreation of the resource.
      * 
      */
     @Import(name="parallelism")
     private @Nullable Output<Integer> parallelism;
 
     /**
-     * @return Reading of Flink parallel execution documentation is recommended before setting this value to other than 1. Please do not set this value higher than (total number of nodes x number*of*task_slots), or every new job created will fail. Value must be between `1` and `128`. Changing this property forces recreation of the resource.
+     * @return Reading of Flink parallel execution documentation is recommended before setting this value to other than 1. Please do not set this value higher than (total number of nodes x `numberOfTaskSlots`), or every new job created will fail. Value must be between `1` and `128`. Changing this property forces recreation of the resource.
      * 
      */
     public Optional<Output<Integer>> parallelism() {
@@ -148,14 +148,14 @@ public final class FlinkJarApplicationDeploymentArgs extends com.pulumi.resource
     }
 
     /**
-     * ApplicationVersion ID. Length must be exactly `36`. Changing this property forces recreation of the resource.
+     * ApplicationVersion ID. Must be a valid UUID. Changing this property forces recreation of the resource.
      * 
      */
     @Import(name="versionId", required=true)
     private Output<String> versionId;
 
     /**
-     * @return ApplicationVersion ID. Length must be exactly `36`. Changing this property forces recreation of the resource.
+     * @return ApplicationVersion ID. Must be a valid UUID. Changing this property forces recreation of the resource.
      * 
      */
     public Output<String> versionId() {
@@ -196,7 +196,7 @@ public final class FlinkJarApplicationDeploymentArgs extends com.pulumi.resource
         }
 
         /**
-         * @param applicationId Application Id. Changing this property forces recreation of the resource.
+         * @param applicationId Application Id. Must be a valid UUID. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -207,7 +207,7 @@ public final class FlinkJarApplicationDeploymentArgs extends com.pulumi.resource
         }
 
         /**
-         * @param applicationId Application Id. Changing this property forces recreation of the resource.
+         * @param applicationId Application Id. Must be a valid UUID. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -238,7 +238,7 @@ public final class FlinkJarApplicationDeploymentArgs extends com.pulumi.resource
         }
 
         /**
-         * @param parallelism Reading of Flink parallel execution documentation is recommended before setting this value to other than 1. Please do not set this value higher than (total number of nodes x number*of*task_slots), or every new job created will fail. Value must be between `1` and `128`. Changing this property forces recreation of the resource.
+         * @param parallelism Reading of Flink parallel execution documentation is recommended before setting this value to other than 1. Please do not set this value higher than (total number of nodes x `numberOfTaskSlots`), or every new job created will fail. Value must be between `1` and `128`. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -249,7 +249,7 @@ public final class FlinkJarApplicationDeploymentArgs extends com.pulumi.resource
         }
 
         /**
-         * @param parallelism Reading of Flink parallel execution documentation is recommended before setting this value to other than 1. Please do not set this value higher than (total number of nodes x number*of*task_slots), or every new job created will fail. Value must be between `1` and `128`. Changing this property forces recreation of the resource.
+         * @param parallelism Reading of Flink parallel execution documentation is recommended before setting this value to other than 1. Please do not set this value higher than (total number of nodes x `numberOfTaskSlots`), or every new job created will fail. Value must be between `1` and `128`. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -383,7 +383,7 @@ public final class FlinkJarApplicationDeploymentArgs extends com.pulumi.resource
         }
 
         /**
-         * @param versionId ApplicationVersion ID. Length must be exactly `36`. Changing this property forces recreation of the resource.
+         * @param versionId ApplicationVersion ID. Must be a valid UUID. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -394,7 +394,7 @@ public final class FlinkJarApplicationDeploymentArgs extends com.pulumi.resource
         }
 
         /**
-         * @param versionId ApplicationVersion ID. Length must be exactly `36`. Changing this property forces recreation of the resource.
+         * @param versionId ApplicationVersion ID. Must be a valid UUID. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 

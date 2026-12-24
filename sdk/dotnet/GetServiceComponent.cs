@@ -112,7 +112,7 @@ namespace Pulumi.Aiven
         public string Component { get; set; } = null!;
 
         /// <summary>
-        /// Kafka authentication method. This is a value specific to the 'kafka' service component. The possible values are `Certificate` and `Sasl`.
+        /// Kafka authentication method. This is a value specific to the `Kafka` service component. The possible values are `Certificate` and `Sasl`.
         /// </summary>
         [Input("kafkaAuthenticationMethod")]
         public string? KafkaAuthenticationMethod { get; set; }
@@ -154,7 +154,7 @@ namespace Pulumi.Aiven
         public bool? Ssl { get; set; }
 
         /// <summary>
-        /// DNS usage name. The possible values are `DisasterRecovery`, `HaReplica`, `Primary` and `Replica`.
+        /// DNS usage name. The possible values are `DisasterRecovery`, `HaReplica`, `Node`, `Primary`, `Replica` and `Shard`.
         /// </summary>
         [Input("usage")]
         public string? Usage { get; set; }
@@ -174,7 +174,7 @@ namespace Pulumi.Aiven
         public Input<string> Component { get; set; } = null!;
 
         /// <summary>
-        /// Kafka authentication method. This is a value specific to the 'kafka' service component. The possible values are `Certificate` and `Sasl`.
+        /// Kafka authentication method. This is a value specific to the `Kafka` service component. The possible values are `Certificate` and `Sasl`.
         /// </summary>
         [Input("kafkaAuthenticationMethod")]
         public Input<string>? KafkaAuthenticationMethod { get; set; }
@@ -216,7 +216,7 @@ namespace Pulumi.Aiven
         public Input<bool>? Ssl { get; set; }
 
         /// <summary>
-        /// DNS usage name. The possible values are `DisasterRecovery`, `HaReplica`, `Primary` and `Replica`.
+        /// DNS usage name. The possible values are `DisasterRecovery`, `HaReplica`, `Node`, `Primary`, `Replica` and `Shard`.
         /// </summary>
         [Input("usage")]
         public Input<string>? Usage { get; set; }
@@ -244,7 +244,7 @@ namespace Pulumi.Aiven
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Kafka authentication method. This is a value specific to the 'kafka' service component. The possible values are `Certificate` and `Sasl`.
+        /// Kafka authentication method. This is a value specific to the `Kafka` service component. The possible values are `Certificate` and `Sasl`.
         /// </summary>
         public readonly string? KafkaAuthenticationMethod;
         /// <summary>
@@ -276,7 +276,7 @@ namespace Pulumi.Aiven
         /// </summary>
         public readonly bool? Ssl;
         /// <summary>
-        /// DNS usage name. The possible values are `DisasterRecovery`, `HaReplica`, `Primary` and `Replica`.
+        /// DNS usage name. The possible values are `DisasterRecovery`, `HaReplica`, `Node`, `Primary`, `Replica` and `Shard`.
         /// </summary>
         public readonly string? Usage;
 

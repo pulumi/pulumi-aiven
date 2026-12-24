@@ -12,7 +12,9 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// Creates and manages an AWS Transit Gateway VPC attachment for an Aiven project VPC. If this resource is missing (for example, after a service power off), it's removed from the state and a new create plan is generated.
+// Creates and manages an AWS Transit Gateway VPC attachment for an Aiven project VPC. Configure either `vpcId` or both `project` and `projectVpcId` to select the Aiven VPC.
+//
+// Legacy configurations using an AWS VPC ID (`vpc-*`) as `peerVpc` create ordinary AWS VPC peerings. When `peerRegion` is omitted, the initial lookup requires a single matching connection across all regions. The provider saves its region for subsequent refresh and deletion, including replacement cleanup. Use `AwsVpcPeeringConnection` for new AWS VPC peerings. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
 //
 // ## Example Usage
 //
@@ -28,59 +30,8 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			exampleOrganization, err := aiven.NewOrganization(ctx, "example", &aiven.OrganizationArgs{
-//				Name: pulumi.String("Aiven Ltd"),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			exampleOrganizationAddress, err := aiven.NewOrganizationAddress(ctx, "example", &aiven.OrganizationAddressArgs{
-//				OrganizationId: exampleOrganization.ID(),
-//				AddressLines: pulumi.StringArray{
-//					pulumi.String("Street 1"),
-//					pulumi.String("Street 2"),
-//				},
-//				City:        pulumi.String("Helsinki"),
-//				CountryCode: pulumi.String("FI"),
-//				Name:        pulumi.String("Aiven Oy"),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			exampleOrganizationBillingGroup, err := aiven.NewOrganizationBillingGroup(ctx, "example", &aiven.OrganizationBillingGroupArgs{
-//				PaymentMethod: &aiven.OrganizationBillingGroupPaymentMethodArgs{
-//					PaymentMethodId:   pulumi.String("pm4b1ff1ceeaa"),
-//					PaymentMethodType: pulumi.String("credit_card"),
-//				},
-//				BillingContactEmails: aiven.OrganizationBillingGroupBillingContactEmailArray{
-//					&aiven.OrganizationBillingGroupBillingContactEmailArgs{
-//						Email: pulumi.String("jane@example.com"),
-//					},
-//				},
-//				BillingEmails: aiven.OrganizationBillingGroupBillingEmailArray{
-//					&aiven.OrganizationBillingGroupBillingEmailArgs{
-//						Email: pulumi.String("jane@example.com"),
-//					},
-//				},
-//				OrganizationId:    exampleOrganization.ID(),
-//				BillingAddressId:  exampleOrganizationAddress.AddressId,
-//				ShippingAddressId: exampleOrganizationAddress.AddressId,
-//				BillingGroupName:  pulumi.String("Default billing group for the organization"),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			exampleOrganizationProject, err := aiven.NewOrganizationProject(ctx, "example", &aiven.OrganizationProjectArgs{
-//				OrganizationId: exampleOrganization.ID(),
-//				ProjectId:      pulumi.String("project-1"),
-//				BillingGroupId: exampleOrganizationBillingGroup.BillingGroupId,
-//				ParentId:       exampleOrganization.ID(),
-//			})
-//			if err != nil {
-//				return err
-//			}
 //			exampleProjectVpc, err := aiven.NewProjectVpc(ctx, "example", &aiven.ProjectVpcArgs{
-//				Project:     exampleOrganizationProject.ProjectId,
+//				Project:     pulumi.String("my-project"),
 //				CloudName:   pulumi.String("aws-eu-central-1"),
 //				NetworkCidr: pulumi.String("192.168.6.0/24"),
 //			})
@@ -88,7 +39,8 @@ import (
 //				return err
 //			}
 //			_, err = aiven.NewTransitGatewayVpcAttachment(ctx, "example", &aiven.TransitGatewayVpcAttachmentArgs{
-//				VpcId:            exampleProjectVpc.ID(),
+//				Project:          exampleProjectVpc.Project,
+//				ProjectVpcId:     exampleProjectVpc.ProjectVpcId,
 //				PeerCloudAccount: pulumi.String("123456789012"),
 //				PeerVpc:          pulumi.String("tgw-0123456789abcdef0"),
 //				PeerRegion:       pulumi.String("us-east-1"),
@@ -107,12 +59,11 @@ import (
 //
 // ## Import
 //
-// Import is supported using one of the following formats:
-//
 // ```sh
-// $ pulumi import aiven:index/transitGatewayVpcAttachment:TransitGatewayVpcAttachment example PROJECT/VPC_ID/PEER_CLOUD_ACCOUNT/PEER_VPC
-// $ pulumi import aiven:index/transitGatewayVpcAttachment:TransitGatewayVpcAttachment example PROJECT/VPC_ID/PEER_CLOUD_ACCOUNT/PEER_VPC/PEER_REGION
+// $ pulumi import aiven:index/transitGatewayVpcAttachment:TransitGatewayVpcAttachment example PROJECT/PROJECT_VPC_ID/PEER_CLOUD_ACCOUNT/PEER_VPC/PEER_REGION
 // ```
+//
+// With Terraform 1.12 or later, you can also import using resource identity:
 type TransitGatewayVpcAttachment struct {
 	pulumi.CustomResourceState
 
@@ -124,6 +75,10 @@ type TransitGatewayVpcAttachment struct {
 	PeerVpc pulumi.StringOutput `pulumi:"peerVpc"`
 	// Legacy AWS VPC peering connection ID (`pcx-*`) for ordinary AWS VPC peering connections, if available. This is not the AWS Transit Gateway attachment ID; TGW attachment details are exposed in `stateInfo`.
 	PeeringConnectionId pulumi.StringOutput `pulumi:"peeringConnectionId"`
+	// The name of the project the Aiven VPC belongs to. Changing the Aiven VPC forces recreation of the resource. The field is required with `projectVpcId`.
+	Project pulumi.StringOutput `pulumi:"project"`
+	// The ID of the Aiven VPC. Changing the Aiven VPC forces recreation of the resource. The field is required with `project`. The field conflicts with `vpcId`. Must be a valid UUID. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
+	ProjectVpcId pulumi.StringOutput `pulumi:"projectVpcId"`
 	// Project VPC peering connection state. The possible values are `ACTIVE`, `APPROVED`, `APPROVED_PEER_REQUESTED`, `DELETED`, `DELETED_BY_PEER`, `DELETING`, `ERROR`, `INVALID_SPECIFICATION`, `PENDING_PEER` and `REJECTED_BY_PEER`.
 	State pulumi.StringOutput `pulumi:"state"`
 	// State-specific help or error information.
@@ -131,7 +86,7 @@ type TransitGatewayVpcAttachment struct {
 	Timeouts  TransitGatewayVpcAttachmentTimeoutsPtrOutput `pulumi:"timeouts"`
 	// List of private IPv4 ranges to route through the peering connection.
 	UserPeerNetworkCidrs pulumi.StringArrayOutput `pulumi:"userPeerNetworkCidrs"`
-	// Aiven project VPC ID in the `PROJECT/VPC_ID` format. Changing this property forces recreation of the resource.
+	// Aiven project VPC ID in the `PROJECT/PROJECT_VPC_ID` format. Changing the Aiven VPC forces recreation of the resource; switching to `project` and `projectVpcId` doesn't. Exactly one of the fields must be specified: `project` or `vpcId`. Must match pattern: `^[^/]*/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
 	VpcId pulumi.StringOutput `pulumi:"vpcId"`
 }
 
@@ -147,9 +102,6 @@ func NewTransitGatewayVpcAttachment(ctx *pulumi.Context,
 	}
 	if args.PeerVpc == nil {
 		return nil, errors.New("invalid value for required argument 'PeerVpc'")
-	}
-	if args.VpcId == nil {
-		return nil, errors.New("invalid value for required argument 'VpcId'")
 	}
 	opts = internal.PkgResourceDefaultOpts(opts)
 	var resource TransitGatewayVpcAttachment
@@ -182,6 +134,10 @@ type transitGatewayVpcAttachmentState struct {
 	PeerVpc *string `pulumi:"peerVpc"`
 	// Legacy AWS VPC peering connection ID (`pcx-*`) for ordinary AWS VPC peering connections, if available. This is not the AWS Transit Gateway attachment ID; TGW attachment details are exposed in `stateInfo`.
 	PeeringConnectionId *string `pulumi:"peeringConnectionId"`
+	// The name of the project the Aiven VPC belongs to. Changing the Aiven VPC forces recreation of the resource. The field is required with `projectVpcId`.
+	Project *string `pulumi:"project"`
+	// The ID of the Aiven VPC. Changing the Aiven VPC forces recreation of the resource. The field is required with `project`. The field conflicts with `vpcId`. Must be a valid UUID. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
+	ProjectVpcId *string `pulumi:"projectVpcId"`
 	// Project VPC peering connection state. The possible values are `ACTIVE`, `APPROVED`, `APPROVED_PEER_REQUESTED`, `DELETED`, `DELETED_BY_PEER`, `DELETING`, `ERROR`, `INVALID_SPECIFICATION`, `PENDING_PEER` and `REJECTED_BY_PEER`.
 	State *string `pulumi:"state"`
 	// State-specific help or error information.
@@ -189,7 +145,7 @@ type transitGatewayVpcAttachmentState struct {
 	Timeouts  *TransitGatewayVpcAttachmentTimeouts `pulumi:"timeouts"`
 	// List of private IPv4 ranges to route through the peering connection.
 	UserPeerNetworkCidrs []string `pulumi:"userPeerNetworkCidrs"`
-	// Aiven project VPC ID in the `PROJECT/VPC_ID` format. Changing this property forces recreation of the resource.
+	// Aiven project VPC ID in the `PROJECT/PROJECT_VPC_ID` format. Changing the Aiven VPC forces recreation of the resource; switching to `project` and `projectVpcId` doesn't. Exactly one of the fields must be specified: `project` or `vpcId`. Must match pattern: `^[^/]*/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
 	VpcId *string `pulumi:"vpcId"`
 }
 
@@ -202,6 +158,10 @@ type TransitGatewayVpcAttachmentState struct {
 	PeerVpc pulumi.StringPtrInput
 	// Legacy AWS VPC peering connection ID (`pcx-*`) for ordinary AWS VPC peering connections, if available. This is not the AWS Transit Gateway attachment ID; TGW attachment details are exposed in `stateInfo`.
 	PeeringConnectionId pulumi.StringPtrInput
+	// The name of the project the Aiven VPC belongs to. Changing the Aiven VPC forces recreation of the resource. The field is required with `projectVpcId`.
+	Project pulumi.StringPtrInput
+	// The ID of the Aiven VPC. Changing the Aiven VPC forces recreation of the resource. The field is required with `project`. The field conflicts with `vpcId`. Must be a valid UUID. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
+	ProjectVpcId pulumi.StringPtrInput
 	// Project VPC peering connection state. The possible values are `ACTIVE`, `APPROVED`, `APPROVED_PEER_REQUESTED`, `DELETED`, `DELETED_BY_PEER`, `DELETING`, `ERROR`, `INVALID_SPECIFICATION`, `PENDING_PEER` and `REJECTED_BY_PEER`.
 	State pulumi.StringPtrInput
 	// State-specific help or error information.
@@ -209,7 +169,7 @@ type TransitGatewayVpcAttachmentState struct {
 	Timeouts  TransitGatewayVpcAttachmentTimeoutsPtrInput
 	// List of private IPv4 ranges to route through the peering connection.
 	UserPeerNetworkCidrs pulumi.StringArrayInput
-	// Aiven project VPC ID in the `PROJECT/VPC_ID` format. Changing this property forces recreation of the resource.
+	// Aiven project VPC ID in the `PROJECT/PROJECT_VPC_ID` format. Changing the Aiven VPC forces recreation of the resource; switching to `project` and `projectVpcId` doesn't. Exactly one of the fields must be specified: `project` or `vpcId`. Must match pattern: `^[^/]*/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
 	VpcId pulumi.StringPtrInput
 }
 
@@ -229,12 +189,16 @@ type transitGatewayVpcAttachmentArgs struct {
 	// AWS region of the Transit Gateway. When omitted, the Aiven project VPC region is used. Maximum length: `1024`. Changing this property forces recreation of the resource.
 	PeerRegion *string `pulumi:"peerRegion"`
 	// AWS Transit Gateway ID. Maximum length: `1024`. Changing this property forces recreation of the resource.
-	PeerVpc  string                               `pulumi:"peerVpc"`
-	Timeouts *TransitGatewayVpcAttachmentTimeouts `pulumi:"timeouts"`
+	PeerVpc string `pulumi:"peerVpc"`
+	// The name of the project the Aiven VPC belongs to. Changing the Aiven VPC forces recreation of the resource. The field is required with `projectVpcId`.
+	Project *string `pulumi:"project"`
+	// The ID of the Aiven VPC. Changing the Aiven VPC forces recreation of the resource. The field is required with `project`. The field conflicts with `vpcId`. Must be a valid UUID. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
+	ProjectVpcId *string                              `pulumi:"projectVpcId"`
+	Timeouts     *TransitGatewayVpcAttachmentTimeouts `pulumi:"timeouts"`
 	// List of private IPv4 ranges to route through the peering connection.
 	UserPeerNetworkCidrs []string `pulumi:"userPeerNetworkCidrs"`
-	// Aiven project VPC ID in the `PROJECT/VPC_ID` format. Changing this property forces recreation of the resource.
-	VpcId string `pulumi:"vpcId"`
+	// Aiven project VPC ID in the `PROJECT/PROJECT_VPC_ID` format. Changing the Aiven VPC forces recreation of the resource; switching to `project` and `projectVpcId` doesn't. Exactly one of the fields must be specified: `project` or `vpcId`. Must match pattern: `^[^/]*/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
+	VpcId *string `pulumi:"vpcId"`
 }
 
 // The set of arguments for constructing a TransitGatewayVpcAttachment resource.
@@ -244,12 +208,16 @@ type TransitGatewayVpcAttachmentArgs struct {
 	// AWS region of the Transit Gateway. When omitted, the Aiven project VPC region is used. Maximum length: `1024`. Changing this property forces recreation of the resource.
 	PeerRegion pulumi.StringPtrInput
 	// AWS Transit Gateway ID. Maximum length: `1024`. Changing this property forces recreation of the resource.
-	PeerVpc  pulumi.StringInput
-	Timeouts TransitGatewayVpcAttachmentTimeoutsPtrInput
+	PeerVpc pulumi.StringInput
+	// The name of the project the Aiven VPC belongs to. Changing the Aiven VPC forces recreation of the resource. The field is required with `projectVpcId`.
+	Project pulumi.StringPtrInput
+	// The ID of the Aiven VPC. Changing the Aiven VPC forces recreation of the resource. The field is required with `project`. The field conflicts with `vpcId`. Must be a valid UUID. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
+	ProjectVpcId pulumi.StringPtrInput
+	Timeouts     TransitGatewayVpcAttachmentTimeoutsPtrInput
 	// List of private IPv4 ranges to route through the peering connection.
 	UserPeerNetworkCidrs pulumi.StringArrayInput
-	// Aiven project VPC ID in the `PROJECT/VPC_ID` format. Changing this property forces recreation of the resource.
-	VpcId pulumi.StringInput
+	// Aiven project VPC ID in the `PROJECT/PROJECT_VPC_ID` format. Changing the Aiven VPC forces recreation of the resource; switching to `project` and `projectVpcId` doesn't. Exactly one of the fields must be specified: `project` or `vpcId`. Must match pattern: `^[^/]*/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
+	VpcId pulumi.StringPtrInput
 }
 
 func (TransitGatewayVpcAttachmentArgs) ElementType() reflect.Type {
@@ -359,6 +327,16 @@ func (o TransitGatewayVpcAttachmentOutput) PeeringConnectionId() pulumi.StringOu
 	return o.ApplyT(func(v *TransitGatewayVpcAttachment) pulumi.StringOutput { return v.PeeringConnectionId }).(pulumi.StringOutput)
 }
 
+// The name of the project the Aiven VPC belongs to. Changing the Aiven VPC forces recreation of the resource. The field is required with `projectVpcId`.
+func (o TransitGatewayVpcAttachmentOutput) Project() pulumi.StringOutput {
+	return o.ApplyT(func(v *TransitGatewayVpcAttachment) pulumi.StringOutput { return v.Project }).(pulumi.StringOutput)
+}
+
+// The ID of the Aiven VPC. Changing the Aiven VPC forces recreation of the resource. The field is required with `project`. The field conflicts with `vpcId`. Must be a valid UUID. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
+func (o TransitGatewayVpcAttachmentOutput) ProjectVpcId() pulumi.StringOutput {
+	return o.ApplyT(func(v *TransitGatewayVpcAttachment) pulumi.StringOutput { return v.ProjectVpcId }).(pulumi.StringOutput)
+}
+
 // Project VPC peering connection state. The possible values are `ACTIVE`, `APPROVED`, `APPROVED_PEER_REQUESTED`, `DELETED`, `DELETED_BY_PEER`, `DELETING`, `ERROR`, `INVALID_SPECIFICATION`, `PENDING_PEER` and `REJECTED_BY_PEER`.
 func (o TransitGatewayVpcAttachmentOutput) State() pulumi.StringOutput {
 	return o.ApplyT(func(v *TransitGatewayVpcAttachment) pulumi.StringOutput { return v.State }).(pulumi.StringOutput)
@@ -378,7 +356,7 @@ func (o TransitGatewayVpcAttachmentOutput) UserPeerNetworkCidrs() pulumi.StringA
 	return o.ApplyT(func(v *TransitGatewayVpcAttachment) pulumi.StringArrayOutput { return v.UserPeerNetworkCidrs }).(pulumi.StringArrayOutput)
 }
 
-// Aiven project VPC ID in the `PROJECT/VPC_ID` format. Changing this property forces recreation of the resource.
+// Aiven project VPC ID in the `PROJECT/PROJECT_VPC_ID` format. Changing the Aiven VPC forces recreation of the resource; switching to `project` and `projectVpcId` doesn't. Exactly one of the fields must be specified: `project` or `vpcId`. Must match pattern: `^[^/]*/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
 func (o TransitGatewayVpcAttachmentOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v *TransitGatewayVpcAttachment) pulumi.StringOutput { return v.VpcId }).(pulumi.StringOutput)
 }

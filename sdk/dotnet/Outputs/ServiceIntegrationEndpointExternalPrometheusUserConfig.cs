@@ -14,15 +14,15 @@ namespace Pulumi.Aiven.Outputs
     public sealed class ServiceIntegrationEndpointExternalPrometheusUserConfig
     {
         /// <summary>
-        /// Prometheus basic authentication password. Example: `fhyFNBjj3R`.
+        /// Prometheus basic authentication password. Length must be between `8` and `256`. Example: `fhyFNBjj3R`.
         /// </summary>
         public readonly string? BasicAuthPassword;
         /// <summary>
-        /// Prometheus basic authentication username. Example: `Prom4851`.
+        /// Prometheus basic authentication username. Length must be between `5` and `32`. Must match pattern: `^[a-z0-9-@_]{5,32}$`. Example: `Prom4851`.
         /// </summary>
         public readonly string? BasicAuthUsername;
         /// <summary>
-        /// Prometheus enabled write endpoint. Example: `https://write.example.com/`.
+        /// Prometheus enabled write endpoint. Maximum length: `2048`. Example: `https://write.example.com/`.
         /// </summary>
         public readonly string? ServiceUri;
 

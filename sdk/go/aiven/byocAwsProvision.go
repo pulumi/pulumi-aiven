@@ -33,14 +33,14 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			exampleOrganization, err := aiven.NewOrganization(ctx, "example", &aiven.OrganizationArgs{
-//				Name: pulumi.String("Aiven Ltd"),
-//			})
+//			example, err := aiven.GetOrganization(ctx, &aiven.LookupOrganizationArgs{
+//				Name: pulumi.StringRef("Aiven Ltd"),
+//			}, nil)
 //			if err != nil {
 //				return err
 //			}
 //			exampleByocAwsEntity, err := aiven.NewByocAwsEntity(ctx, "example", &aiven.ByocAwsEntityArgs{
-//				OrganizationId:  exampleOrganization.ID(),
+//				OrganizationId:  pulumi.String(example.Id),
 //				CloudProvider:   pulumi.String("aws"),
 //				CloudRegion:     pulumi.String("eu-west-1"),
 //				DeploymentModel: pulumi.String("standard"),
@@ -51,7 +51,7 @@ import (
 //				return err
 //			}
 //			_, err = aiven.NewByocAwsProvision(ctx, "example", &aiven.ByocAwsProvisionArgs{
-//				OrganizationId:           exampleOrganization.ID(),
+//				OrganizationId:           pulumi.String(example.Id),
 //				CustomCloudEnvironmentId: exampleByocAwsEntity.CustomCloudEnvironmentId,
 //				AwsIamRoleArn:            pulumi.String("arn:aws:iam::012345678901:root"),
 //			})
@@ -69,6 +69,8 @@ import (
 // ```sh
 // $ pulumi import aiven:index/byocAwsProvision:ByocAwsProvision example ORGANIZATION_ID/CUSTOM_CLOUD_ENVIRONMENT_ID
 // ```
+//
+// With Terraform 1.12 or later, you can also import using resource identity:
 type ByocAwsProvision struct {
 	pulumi.CustomResourceState
 
@@ -78,7 +80,7 @@ type ByocAwsProvision struct {
 	AivenAwsAssumeRoleExternalId pulumi.StringOutput `pulumi:"aivenAwsAssumeRoleExternalId"`
 	// Amazon Resource Name. Maximum length: `2048`. Changing this property forces recreation of the resource.
 	AwsIamRoleArn pulumi.StringOutput `pulumi:"awsIamRoleArn"`
-	// ID of a custom cloud environment. Length must be exactly `36`. Changing this property forces recreation of the resource.
+	// ID of a custom cloud environment. Must be a valid UUID. Changing this property forces recreation of the resource.
 	CustomCloudEnvironmentId pulumi.StringOutput `pulumi:"customCloudEnvironmentId"`
 	// Cloud names that can be used to provision a service on this BYOC.
 	CustomCloudNames pulumi.StringArrayOutput `pulumi:"customCloudNames"`
@@ -134,7 +136,7 @@ type byocAwsProvisionState struct {
 	AivenAwsAssumeRoleExternalId *string `pulumi:"aivenAwsAssumeRoleExternalId"`
 	// Amazon Resource Name. Maximum length: `2048`. Changing this property forces recreation of the resource.
 	AwsIamRoleArn *string `pulumi:"awsIamRoleArn"`
-	// ID of a custom cloud environment. Length must be exactly `36`. Changing this property forces recreation of the resource.
+	// ID of a custom cloud environment. Must be a valid UUID. Changing this property forces recreation of the resource.
 	CustomCloudEnvironmentId *string `pulumi:"customCloudEnvironmentId"`
 	// Cloud names that can be used to provision a service on this BYOC.
 	CustomCloudNames []string `pulumi:"customCloudNames"`
@@ -152,7 +154,7 @@ type ByocAwsProvisionState struct {
 	AivenAwsAssumeRoleExternalId pulumi.StringPtrInput
 	// Amazon Resource Name. Maximum length: `2048`. Changing this property forces recreation of the resource.
 	AwsIamRoleArn pulumi.StringPtrInput
-	// ID of a custom cloud environment. Length must be exactly `36`. Changing this property forces recreation of the resource.
+	// ID of a custom cloud environment. Must be a valid UUID. Changing this property forces recreation of the resource.
 	CustomCloudEnvironmentId pulumi.StringPtrInput
 	// Cloud names that can be used to provision a service on this BYOC.
 	CustomCloudNames pulumi.StringArrayInput
@@ -176,7 +178,7 @@ func ByocAwsProvisionExists(ctx *pulumi.Context,
 type byocAwsProvisionArgs struct {
 	// Amazon Resource Name. Maximum length: `2048`. Changing this property forces recreation of the resource.
 	AwsIamRoleArn string `pulumi:"awsIamRoleArn"`
-	// ID of a custom cloud environment. Length must be exactly `36`. Changing this property forces recreation of the resource.
+	// ID of a custom cloud environment. Must be a valid UUID. Changing this property forces recreation of the resource.
 	CustomCloudEnvironmentId string `pulumi:"customCloudEnvironmentId"`
 	// ID of an organization. Changing this property forces recreation of the resource.
 	OrganizationId string                    `pulumi:"organizationId"`
@@ -187,7 +189,7 @@ type byocAwsProvisionArgs struct {
 type ByocAwsProvisionArgs struct {
 	// Amazon Resource Name. Maximum length: `2048`. Changing this property forces recreation of the resource.
 	AwsIamRoleArn pulumi.StringInput
-	// ID of a custom cloud environment. Length must be exactly `36`. Changing this property forces recreation of the resource.
+	// ID of a custom cloud environment. Must be a valid UUID. Changing this property forces recreation of the resource.
 	CustomCloudEnvironmentId pulumi.StringInput
 	// ID of an organization. Changing this property forces recreation of the resource.
 	OrganizationId pulumi.StringInput
@@ -296,7 +298,7 @@ func (o ByocAwsProvisionOutput) AwsIamRoleArn() pulumi.StringOutput {
 	return o.ApplyT(func(v *ByocAwsProvision) pulumi.StringOutput { return v.AwsIamRoleArn }).(pulumi.StringOutput)
 }
 
-// ID of a custom cloud environment. Length must be exactly `36`. Changing this property forces recreation of the resource.
+// ID of a custom cloud environment. Must be a valid UUID. Changing this property forces recreation of the resource.
 func (o ByocAwsProvisionOutput) CustomCloudEnvironmentId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ByocAwsProvision) pulumi.StringOutput { return v.CustomCloudEnvironmentId }).(pulumi.StringOutput)
 }

@@ -2,6 +2,8 @@
 // *** Do not edit by hand unless you're certain you know what you are doing! ***
 
 import * as pulumi from "@pulumi/pulumi";
+import * as inputs from "./types/input";
+import * as outputs from "./types/output";
 import * as utilities from "./utilities";
 
 /**
@@ -13,16 +15,12 @@ import * as utilities from "./utilities";
  * import * as pulumi from "@pulumi/pulumi";
  * import * as aiven from "@pulumi/aiven";
  *
- * const exampleVpc = new aiven.ProjectVpc("example_vpc", {
- *     project: exampleProject.project,
- *     cloudName: "google-europe-west1",
- *     networkCidr: "192.168.1.0/24",
- * });
- * const awsToAivenPeering = aiven.getAwsVpcPeeringConnectionOutput({
- *     vpcId: exampleVpc.id,
- *     awsAccountId: awsId,
- *     awsVpcId: "vpc-1a2b3c4d5e6f7g8h9",
- *     awsVpcRegion: "aws-us-east-2",
+ * const example = aiven.getAwsVpcPeeringConnection({
+ *     project: "my-project",
+ *     projectVpcId: "1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d",
+ *     awsAccountId: "123456789012",
+ *     awsVpcId: "vpc-0123456789abcdef0",
+ *     awsVpcRegion: "eu-west-1",
  * });
  * ```
  */
@@ -32,6 +30,9 @@ export function getAwsVpcPeeringConnection(args: GetAwsVpcPeeringConnectionArgs,
         "awsAccountId": args.awsAccountId,
         "awsVpcId": args.awsVpcId,
         "awsVpcRegion": args.awsVpcRegion,
+        "project": args.project,
+        "projectVpcId": args.projectVpcId,
+        "timeouts": args.timeouts,
         "vpcId": args.vpcId,
     }, opts);
 }
@@ -41,21 +42,30 @@ export function getAwsVpcPeeringConnection(args: GetAwsVpcPeeringConnectionArgs,
  */
 export interface GetAwsVpcPeeringConnectionArgs {
     /**
-     * AWS account ID. Changing this property forces recreation of the resource.
+     * AWS account ID.
      */
     awsAccountId: string;
     /**
-     * AWS VPC ID. Changing this property forces recreation of the resource.
+     * AWS VPC ID.
      */
     awsVpcId: string;
     /**
-     * The AWS region of the peered VPC, if different from the Aiven VPC region. Changing this property forces recreation of the resource.
+     * The AWS region of the peered VPC. This argument must be nonempty. When upgrading a configuration that uses `""`, set the existing connection's `awsVpcRegion` from Terraform state.
      */
     awsVpcRegion: string;
     /**
-     * The ID of the Aiven VPC. Changing this property forces recreation of the resource.
+     * The name of the project the Aiven VPC belongs to. The field is required with `projectVpcId`.
      */
-    vpcId: string;
+    project?: string;
+    /**
+     * The ID of the Aiven VPC. The field is required with `project`. The field conflicts with `vpcId`.
+     */
+    projectVpcId?: string;
+    timeouts?: inputs.GetAwsVpcPeeringConnectionTimeouts;
+    /**
+     * The ID of the Aiven VPC, in the `PROJECT/PROJECT_VPC_ID` format. Exactly one of the fields must be specified: `project` or `vpcId`.
+     */
+    vpcId?: string;
 }
 
 /**
@@ -63,11 +73,11 @@ export interface GetAwsVpcPeeringConnectionArgs {
  */
 export interface GetAwsVpcPeeringConnectionResult {
     /**
-     * AWS account ID. Changing this property forces recreation of the resource.
+     * AWS account ID.
      */
     readonly awsAccountId: string;
     /**
-     * AWS VPC ID. Changing this property forces recreation of the resource.
+     * AWS VPC ID.
      */
     readonly awsVpcId: string;
     /**
@@ -75,23 +85,36 @@ export interface GetAwsVpcPeeringConnectionResult {
      */
     readonly awsVpcPeeringConnectionId: string;
     /**
-     * The AWS region of the peered VPC, if different from the Aiven VPC region. Changing this property forces recreation of the resource.
+     * The AWS region of the peered VPC. This argument must be nonempty. When upgrading a configuration that uses `""`, set the existing connection's `awsVpcRegion` from Terraform state.
      */
     readonly awsVpcRegion: string;
     /**
-     * The provider-assigned unique ID for this managed resource.
+     * VPC peering connection creation timestamp. Re-creating a connection updates this timestamp even when its ID stays the same. May be `null` for legacy connections whose creation time is unknown.
+     */
+    readonly createTime: string;
+    /**
+     * Resource ID composed as: `project/project_vpc_id/aws_account_id/aws_vpc_id/aws_vpc_region`.
      */
     readonly id: string;
     /**
-     * The state of the peering connection.
+     * The name of the project the Aiven VPC belongs to. The field is required with `projectVpcId`.
+     */
+    readonly project: string;
+    /**
+     * The ID of the Aiven VPC. The field is required with `project`. The field conflicts with `vpcId`.
+     */
+    readonly projectVpcId: string;
+    /**
+     * Project VPC peering connection state. The possible values are `ACTIVE`, `APPROVED`, `APPROVED_PEER_REQUESTED`, `DELETED`, `DELETED_BY_PEER`, `DELETING`, `ERROR`, `INVALID_SPECIFICATION`, `PENDING_PEER` and `REJECTED_BY_PEER`.
      */
     readonly state: string;
     /**
      * State-specific help or error information.
      */
     readonly stateInfo: {[key: string]: string};
+    readonly timeouts?: outputs.GetAwsVpcPeeringConnectionTimeouts;
     /**
-     * The ID of the Aiven VPC. Changing this property forces recreation of the resource.
+     * The ID of the Aiven VPC, in the `PROJECT/PROJECT_VPC_ID` format. Exactly one of the fields must be specified: `project` or `vpcId`.
      */
     readonly vpcId: string;
 }
@@ -104,16 +127,12 @@ export interface GetAwsVpcPeeringConnectionResult {
  * import * as pulumi from "@pulumi/pulumi";
  * import * as aiven from "@pulumi/aiven";
  *
- * const exampleVpc = new aiven.ProjectVpc("example_vpc", {
- *     project: exampleProject.project,
- *     cloudName: "google-europe-west1",
- *     networkCidr: "192.168.1.0/24",
- * });
- * const awsToAivenPeering = aiven.getAwsVpcPeeringConnectionOutput({
- *     vpcId: exampleVpc.id,
- *     awsAccountId: awsId,
- *     awsVpcId: "vpc-1a2b3c4d5e6f7g8h9",
- *     awsVpcRegion: "aws-us-east-2",
+ * const example = aiven.getAwsVpcPeeringConnection({
+ *     project: "my-project",
+ *     projectVpcId: "1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d",
+ *     awsAccountId: "123456789012",
+ *     awsVpcId: "vpc-0123456789abcdef0",
+ *     awsVpcRegion: "eu-west-1",
  * });
  * ```
  */
@@ -123,6 +142,9 @@ export function getAwsVpcPeeringConnectionOutput(args: GetAwsVpcPeeringConnectio
         "awsAccountId": args.awsAccountId,
         "awsVpcId": args.awsVpcId,
         "awsVpcRegion": args.awsVpcRegion,
+        "project": args.project,
+        "projectVpcId": args.projectVpcId,
+        "timeouts": args.timeouts,
         "vpcId": args.vpcId,
     }, opts);
 }
@@ -132,19 +154,28 @@ export function getAwsVpcPeeringConnectionOutput(args: GetAwsVpcPeeringConnectio
  */
 export interface GetAwsVpcPeeringConnectionOutputArgs {
     /**
-     * AWS account ID. Changing this property forces recreation of the resource.
+     * AWS account ID.
      */
     awsAccountId: pulumi.Input<string>;
     /**
-     * AWS VPC ID. Changing this property forces recreation of the resource.
+     * AWS VPC ID.
      */
     awsVpcId: pulumi.Input<string>;
     /**
-     * The AWS region of the peered VPC, if different from the Aiven VPC region. Changing this property forces recreation of the resource.
+     * The AWS region of the peered VPC. This argument must be nonempty. When upgrading a configuration that uses `""`, set the existing connection's `awsVpcRegion` from Terraform state.
      */
     awsVpcRegion: pulumi.Input<string>;
     /**
-     * The ID of the Aiven VPC. Changing this property forces recreation of the resource.
+     * The name of the project the Aiven VPC belongs to. The field is required with `projectVpcId`.
      */
-    vpcId: pulumi.Input<string>;
+    project?: pulumi.Input<string | undefined>;
+    /**
+     * The ID of the Aiven VPC. The field is required with `project`. The field conflicts with `vpcId`.
+     */
+    projectVpcId?: pulumi.Input<string | undefined>;
+    timeouts?: pulumi.Input<inputs.GetAwsVpcPeeringConnectionTimeoutsArgs | undefined>;
+    /**
+     * The ID of the Aiven VPC, in the `PROJECT/PROJECT_VPC_ID` format. Exactly one of the fields must be specified: `project` or `vpcId`.
+     */
+    vpcId?: pulumi.Input<string | undefined>;
 }

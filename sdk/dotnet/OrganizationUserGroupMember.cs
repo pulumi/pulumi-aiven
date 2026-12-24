@@ -22,21 +22,21 @@ namespace Pulumi.Aiven
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var exampleOrganization = new Aiven.Organization("example", new()
+    ///     var example = Aiven.GetOrganization.Invoke(new()
     ///     {
     ///         Name = "Aiven Ltd",
     ///     });
     /// 
     ///     var exampleOrganizationUserGroup = new Aiven.OrganizationUserGroup("example", new()
     ///     {
-    ///         OrganizationId = exampleOrganization.Id,
+    ///         OrganizationId = example.Apply(getOrganizationResult =&gt; getOrganizationResult.Id),
     ///         Description = "The group of admins for the organization",
     ///         Name = "Admin Users",
     ///     });
     /// 
-    ///     var example = new Aiven.OrganizationUserGroupMember("example", new()
+    ///     var exampleOrganizationUserGroupMember = new Aiven.OrganizationUserGroupMember("example", new()
     ///     {
-    ///         OrganizationId = exampleOrganization.Id,
+    ///         OrganizationId = example.Apply(getOrganizationResult =&gt; getOrganizationResult.Id),
     ///         GroupId = exampleOrganizationUserGroup.GroupId,
     ///         UserId = "foo",
     ///     });
@@ -49,6 +49,8 @@ namespace Pulumi.Aiven
     /// ```sh
     /// $ pulumi import aiven:index/organizationUserGroupMember:OrganizationUserGroupMember example ORGANIZATION_ID/GROUP_ID/USER_ID
     /// ```
+    /// 
+    /// With Terraform 1.12 or later, you can also import using resource identity:
     /// </summary>
     [AivenResourceType("aiven:index/organizationUserGroupMember:OrganizationUserGroupMember")]
     public partial class OrganizationUserGroupMember : global::Pulumi.CustomResource

@@ -21,14 +21,14 @@ public final class GetKafkaTopicArgs extends com.pulumi.resources.InvokeArgs {
     public static final GetKafkaTopicArgs Empty = new GetKafkaTopicArgs();
 
     /**
-     * [Advanced parameters](https://aiven.io/docs/products/kafka/reference/advanced-params) to configure topics. Removing the block won&#39;t reset the topic configuration to default values. Instead, the topic will retain its last known configuration.
+     * [Advanced parameters](https://aiven.io/docs/products/kafka/reference/advanced-params) to configure topics. Removing the block won&#39;t reset the topic configuration to default values. Instead, the topic will retain its last known configuration
      * 
      */
     @Import(name="configs")
     private @Nullable Output<List<GetKafkaTopicConfigArgs>> configs;
 
     /**
-     * @return [Advanced parameters](https://aiven.io/docs/products/kafka/reference/advanced-params) to configure topics. Removing the block won&#39;t reset the topic configuration to default values. Instead, the topic will retain its last known configuration.
+     * @return [Advanced parameters](https://aiven.io/docs/products/kafka/reference/advanced-params) to configure topics. Removing the block won&#39;t reset the topic configuration to default values. Instead, the topic will retain its last known configuration
      * 
      */
     public Optional<Output<List<GetKafkaTopicConfigArgs>>> configs() {
@@ -66,14 +66,14 @@ public final class GetKafkaTopicArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * Topic tags.
+     * Topic tags
      * 
      */
     @Import(name="tags")
     private @Nullable Output<List<GetKafkaTopicTagArgs>> tags;
 
     /**
-     * @return Topic tags.
+     * @return Topic tags
      * 
      */
     public Optional<Output<List<GetKafkaTopicTagArgs>>> tags() {
@@ -132,7 +132,7 @@ public final class GetKafkaTopicArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param configs [Advanced parameters](https://aiven.io/docs/products/kafka/reference/advanced-params) to configure topics. Removing the block won&#39;t reset the topic configuration to default values. Instead, the topic will retain its last known configuration.
+         * @param configs [Advanced parameters](https://aiven.io/docs/products/kafka/reference/advanced-params) to configure topics. Removing the block won&#39;t reset the topic configuration to default values. Instead, the topic will retain its last known configuration
          * 
          * @return builder
          * 
@@ -143,7 +143,7 @@ public final class GetKafkaTopicArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param configs [Advanced parameters](https://aiven.io/docs/products/kafka/reference/advanced-params) to configure topics. Removing the block won&#39;t reset the topic configuration to default values. Instead, the topic will retain its last known configuration.
+         * @param configs [Advanced parameters](https://aiven.io/docs/products/kafka/reference/advanced-params) to configure topics. Removing the block won&#39;t reset the topic configuration to default values. Instead, the topic will retain its last known configuration
          * 
          * @return builder
          * 
@@ -153,7 +153,7 @@ public final class GetKafkaTopicArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param configs [Advanced parameters](https://aiven.io/docs/products/kafka/reference/advanced-params) to configure topics. Removing the block won&#39;t reset the topic configuration to default values. Instead, the topic will retain its last known configuration.
+         * @param configs [Advanced parameters](https://aiven.io/docs/products/kafka/reference/advanced-params) to configure topics. Removing the block won&#39;t reset the topic configuration to default values. Instead, the topic will retain its last known configuration
          * 
          * @return builder
          * 
@@ -205,7 +205,7 @@ public final class GetKafkaTopicArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param tags Topic tags.
+         * @param tags Topic tags
          * 
          * @return builder
          * 
@@ -216,7 +216,7 @@ public final class GetKafkaTopicArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param tags Topic tags.
+         * @param tags Topic tags
          * 
          * @return builder
          * 
@@ -226,7 +226,7 @@ public final class GetKafkaTopicArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param tags Topic tags.
+         * @param tags Topic tags
          * 
          * @return builder
          * 

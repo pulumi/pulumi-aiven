@@ -10,7 +10,7 @@ using Pulumi.Serialization;
 namespace Pulumi.Aiven
 {
     /// <summary>
-    /// Creates and manages an [Aiven for MySQL®](https://aiven.io/docs/products/mysql) database. If this resource is missing (for example, after a service power off), it's removed from the state and a new create plan is generated.
+    /// Creates and manages an [Aiven for MySQL®](https://aiven.io/docs/products/mysql) database. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
     /// 
     /// ## Example Usage
     /// 
@@ -44,6 +44,8 @@ namespace Pulumi.Aiven
     /// ```sh
     /// $ pulumi import aiven:index/mysqlDatabase:MysqlDatabase example PROJECT/SERVICE_NAME/DATABASE_NAME
     /// ```
+    /// 
+    /// With Terraform 1.12 or later, you can also import using resource identity:
     /// </summary>
     [AivenResourceType("aiven:index/mysqlDatabase:MysqlDatabase")]
     public partial class MysqlDatabase : global::Pulumi.CustomResource
@@ -67,7 +69,7 @@ namespace Pulumi.Aiven
         public Output<string> ServiceName { get; private set; } = null!;
 
         /// <summary>
-        /// Client-side deletion protection that prevents the resource from being deleted by Terraform. **Resource can still be deleted in the Aiven Console**. The default value is `False`. **Deprecated**: Instead, use `PreventDestroy`
+        /// Client-side deletion protection that prevents the resource from being deleted by Terraform. **Resource can still be deleted in the Aiven Console**. The default value is `False`. **Deprecated**: Instead, use `PreventDestroy`.
         /// </summary>
         [Output("terminationProtection")]
         [Obsolete(@"Instead, use [`PreventDestroy`](https://developer.hashicorp.com/terraform/tutorials/state/resource-lifecycle#prevent-resource-deletion)")]
@@ -141,7 +143,7 @@ namespace Pulumi.Aiven
         public Input<string> ServiceName { get; set; } = null!;
 
         /// <summary>
-        /// Client-side deletion protection that prevents the resource from being deleted by Terraform. **Resource can still be deleted in the Aiven Console**. The default value is `False`. **Deprecated**: Instead, use `PreventDestroy`
+        /// Client-side deletion protection that prevents the resource from being deleted by Terraform. **Resource can still be deleted in the Aiven Console**. The default value is `False`. **Deprecated**: Instead, use `PreventDestroy`.
         /// </summary>
         [Input("terminationProtection")]
         [Obsolete(@"Instead, use [`PreventDestroy`](https://developer.hashicorp.com/terraform/tutorials/state/resource-lifecycle#prevent-resource-deletion)")]
@@ -177,7 +179,7 @@ namespace Pulumi.Aiven
         public Input<string>? ServiceName { get; set; }
 
         /// <summary>
-        /// Client-side deletion protection that prevents the resource from being deleted by Terraform. **Resource can still be deleted in the Aiven Console**. The default value is `False`. **Deprecated**: Instead, use `PreventDestroy`
+        /// Client-side deletion protection that prevents the resource from being deleted by Terraform. **Resource can still be deleted in the Aiven Console**. The default value is `False`. **Deprecated**: Instead, use `PreventDestroy`.
         /// </summary>
         [Input("terminationProtection")]
         [Obsolete(@"Instead, use [`PreventDestroy`](https://developer.hashicorp.com/terraform/tutorials/state/resource-lifecycle#prevent-resource-deletion)")]

@@ -86,7 +86,7 @@ class GetMysqlUserResult:
     @pulumi.getter
     def authentication(self) -> _builtins.str:
         """
-        Service specific authentication details. Currently only used for MySQL where accepted options are 'mysql*native*password' and 'caching*sha2*password', latter being default when this is not explicitly set. The possible values are `caching_sha2_password` and `mysql_native_password`.
+        Service specific authentication details. Currently only used for MySQL where accepted options are `mysql_native_password` and `caching_sha2_password`, latter being default when this is not explicitly set. The possible values are `caching_sha2_password` and `mysql_native_password`.
         """
         return pulumi.get(self, "authentication")
 
@@ -118,7 +118,7 @@ class GetMysqlUserResult:
     @pulumi.getter(name="passwordEncryptionType")
     def password_encryption_type(self) -> _builtins.str:
         """
-        The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. 'unknown' is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
+        The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. `unknown` is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
         """
         return pulumi.get(self, "password_encryption_type")
 

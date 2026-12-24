@@ -17,7 +17,7 @@ import * as utilities from "./utilities";
  *
  * const example = aiven.getOrganizationBillingGroup({
  *     organizationId: "org1a23f456789",
- *     billingGroupId: "1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d",
+ *     billingGroupId: "1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d",
  * });
  * ```
  */
@@ -38,11 +38,11 @@ export function getOrganizationBillingGroup(args: GetOrganizationBillingGroupArg
  */
 export interface GetOrganizationBillingGroupArgs {
     /**
-     * List of billing contact emails.
+     * List of billing contact emails
      */
     billingContactEmails?: inputs.GetOrganizationBillingGroupBillingContactEmail[];
     /**
-     * List of billing contact emails.
+     * List of billing contact emails
      */
     billingEmails?: inputs.GetOrganizationBillingGroupBillingEmail[];
     /**
@@ -54,7 +54,7 @@ export interface GetOrganizationBillingGroupArgs {
      */
     organizationId: string;
     /**
-     * Payment method.
+     * Payment method
      */
     paymentMethods?: inputs.GetOrganizationBillingGroupPaymentMethod[];
     timeouts?: inputs.GetOrganizationBillingGroupTimeouts;
@@ -69,11 +69,11 @@ export interface GetOrganizationBillingGroupResult {
      */
     readonly billingAddressId: string;
     /**
-     * List of billing contact emails.
+     * List of billing contact emails
      */
     readonly billingContactEmails?: outputs.GetOrganizationBillingGroupBillingContactEmail[];
     /**
-     * List of billing contact emails.
+     * List of billing contact emails
      */
     readonly billingEmails?: outputs.GetOrganizationBillingGroupBillingEmail[];
     /**
@@ -101,7 +101,7 @@ export interface GetOrganizationBillingGroupResult {
      */
     readonly organizationId: string;
     /**
-     * Payment method.
+     * Payment method
      */
     readonly paymentMethods?: outputs.GetOrganizationBillingGroupPaymentMethod[];
     /**
@@ -125,7 +125,7 @@ export interface GetOrganizationBillingGroupResult {
  *
  * const example = aiven.getOrganizationBillingGroup({
  *     organizationId: "org1a23f456789",
- *     billingGroupId: "1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d",
+ *     billingGroupId: "1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d",
  * });
  * ```
  */
@@ -146,11 +146,11 @@ export function getOrganizationBillingGroupOutput(args: GetOrganizationBillingGr
  */
 export interface GetOrganizationBillingGroupOutputArgs {
     /**
-     * List of billing contact emails.
+     * List of billing contact emails
      */
     billingContactEmails?: pulumi.Input<pulumi.Input<inputs.GetOrganizationBillingGroupBillingContactEmailArgs>[] | undefined>;
     /**
-     * List of billing contact emails.
+     * List of billing contact emails
      */
     billingEmails?: pulumi.Input<pulumi.Input<inputs.GetOrganizationBillingGroupBillingEmailArgs>[] | undefined>;
     /**
@@ -162,7 +162,7 @@ export interface GetOrganizationBillingGroupOutputArgs {
      */
     organizationId: pulumi.Input<string>;
     /**
-     * Payment method.
+     * Payment method
      */
     paymentMethods?: pulumi.Input<pulumi.Input<inputs.GetOrganizationBillingGroupPaymentMethodArgs>[] | undefined>;
     timeouts?: pulumi.Input<inputs.GetOrganizationBillingGroupTimeoutsArgs | undefined>;

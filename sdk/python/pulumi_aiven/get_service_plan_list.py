@@ -65,7 +65,7 @@ class GetServicePlanListResult:
     @pulumi.getter(name="servicePlans")
     def service_plans(self) -> Optional[Sequence['outputs.GetServicePlanListServicePlanResult']]:
         """
-        List of plans available for this type of service.
+        List of plans available for this type of service
         """
         return pulumi.get(self, "service_plans")
 
@@ -106,7 +106,7 @@ def get_service_plan_list(project: Optional[_builtins.str] = None,
 
 
     :param _builtins.str project: Project name.
-    :param Sequence[Union['GetServicePlanListServicePlanArgs', 'GetServicePlanListServicePlanArgsDict', 'outputs.GetServicePlanListServicePlanResult']] service_plans: List of plans available for this type of service.
+    :param Sequence[Union['GetServicePlanListServicePlanArgs', 'GetServicePlanListServicePlanArgsDict', 'outputs.GetServicePlanListServicePlanResult']] service_plans: List of plans available for this type of service
     :param _builtins.str service_type: Service type.
     """
     __args__ = dict()
@@ -133,7 +133,7 @@ def get_service_plan_list_output(project: pulumi.Input[Optional[_builtins.str]] 
 
 
     :param _builtins.str project: Project name.
-    :param Sequence[Union['GetServicePlanListServicePlanArgs', 'GetServicePlanListServicePlanArgsDict', 'outputs.GetServicePlanListServicePlanResult']] service_plans: List of plans available for this type of service.
+    :param Sequence[Union['GetServicePlanListServicePlanArgs', 'GetServicePlanListServicePlanArgsDict', 'outputs.GetServicePlanListServicePlanResult']] service_plans: List of plans available for this type of service
     :param _builtins.str service_type: Service type.
     """
     __args__ = dict()

@@ -14,19 +14,19 @@ namespace Pulumi.Aiven.Outputs
     public sealed class GetServiceIntegrationClickhousePostgresqlUserConfigDatabaseResult
     {
         /// <summary>
-        /// PostgreSQL database to expose. Default: `Defaultdb`.
+        /// PostgreSQL database to expose. The default value is `Defaultdb`.
         /// </summary>
-        public readonly string? Database;
+        public readonly string Database;
         /// <summary>
-        /// PostgreSQL schema to expose. Default: `Public`.
+        /// PostgreSQL schema to expose. The default value is `Public`.
         /// </summary>
-        public readonly string? Schema;
+        public readonly string Schema;
 
         [OutputConstructor]
         private GetServiceIntegrationClickhousePostgresqlUserConfigDatabaseResult(
-            string? database,
+            string database,
 
-            string? schema)
+            string schema)
         {
             Database = database;
             Schema = schema;

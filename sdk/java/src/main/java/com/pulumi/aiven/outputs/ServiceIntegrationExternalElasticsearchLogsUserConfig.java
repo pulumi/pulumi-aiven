@@ -12,14 +12,14 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ServiceIntegrationExternalElasticsearchLogsUserConfig {
     /**
-     * @return The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent.
+     * @return The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent. The possible values are `HOSTNAME`, `PRIORITY`, `REALTIME_TIMESTAMP`, `SYSTEMD_UNIT` and `serviceName`.
      * 
      */
     private @Nullable List<String> selectedLogFields;
 
     private ServiceIntegrationExternalElasticsearchLogsUserConfig() {}
     /**
-     * @return The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent.
+     * @return The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent. The possible values are `HOSTNAME`, `PRIORITY`, `REALTIME_TIMESTAMP`, `SYSTEMD_UNIT` and `serviceName`.
      * 
      */
     public List<String> selectedLogFields() {

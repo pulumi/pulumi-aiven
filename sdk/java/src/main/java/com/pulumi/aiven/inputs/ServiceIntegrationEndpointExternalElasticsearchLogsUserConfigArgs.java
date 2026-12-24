@@ -19,7 +19,7 @@ public final class ServiceIntegrationEndpointExternalElasticsearchLogsUserConfig
     public static final ServiceIntegrationEndpointExternalElasticsearchLogsUserConfigArgs Empty = new ServiceIntegrationEndpointExternalElasticsearchLogsUserConfigArgs();
 
     /**
-     * PEM encoded CA certificate. Example: `-----BEGIN CERTIFICATE-----
+     * PEM encoded CA certificate. Maximum length: `16384`. Example: `-----BEGIN CERTIFICATE-----
      * ...
      * -----END CERTIFICATE-----
      * `.
@@ -29,7 +29,7 @@ public final class ServiceIntegrationEndpointExternalElasticsearchLogsUserConfig
     private @Nullable Output<String> ca;
 
     /**
-     * @return PEM encoded CA certificate. Example: `-----BEGIN CERTIFICATE-----
+     * @return PEM encoded CA certificate. Maximum length: `16384`. Example: `-----BEGIN CERTIFICATE-----
      * ...
      * -----END CERTIFICATE-----
      * `.
@@ -40,14 +40,14 @@ public final class ServiceIntegrationEndpointExternalElasticsearchLogsUserConfig
     }
 
     /**
-     * Maximum number of days of logs to keep. Default: `3`.
+     * Maximum number of days of logs to keep. Value must be between `1` and `10000`. The default value is `3`.
      * 
      */
     @Import(name="indexDaysMax")
     private @Nullable Output<Integer> indexDaysMax;
 
     /**
-     * @return Maximum number of days of logs to keep. Default: `3`.
+     * @return Maximum number of days of logs to keep. Value must be between `1` and `10000`. The default value is `3`.
      * 
      */
     public Optional<Output<Integer>> indexDaysMax() {
@@ -55,14 +55,14 @@ public final class ServiceIntegrationEndpointExternalElasticsearchLogsUserConfig
     }
 
     /**
-     * Elasticsearch index prefix. Default: `logs`.
+     * Elasticsearch index prefix. Length must be between `1` and `1000`. Must match pattern: `^[a-z0-9][a-z0-9-_.]+$`. The default value is `logs`.
      * 
      */
     @Import(name="indexPrefix", required=true)
     private Output<String> indexPrefix;
 
     /**
-     * @return Elasticsearch index prefix. Default: `logs`.
+     * @return Elasticsearch index prefix. Length must be between `1` and `1000`. Must match pattern: `^[a-z0-9][a-z0-9-_.]+$`. The default value is `logs`.
      * 
      */
     public Output<String> indexPrefix() {
@@ -70,14 +70,14 @@ public final class ServiceIntegrationEndpointExternalElasticsearchLogsUserConfig
     }
 
     /**
-     * Elasticsearch request timeout limit. Default: `10`.
+     * Elasticsearch request timeout limit. Value must be between `10` and `120`. The default value is `10`.
      * 
      */
     @Import(name="timeout")
     private @Nullable Output<Double> timeout;
 
     /**
-     * @return Elasticsearch request timeout limit. Default: `10`.
+     * @return Elasticsearch request timeout limit. Value must be between `10` and `120`. The default value is `10`.
      * 
      */
     public Optional<Output<Double>> timeout() {
@@ -85,14 +85,14 @@ public final class ServiceIntegrationEndpointExternalElasticsearchLogsUserConfig
     }
 
     /**
-     * Elasticsearch connection URL. Example: `https://user:passwd{@literal @}logs.example.com/`.
+     * Elasticsearch connection URL. Length must be between `12` and `2048`. Example: `https://user:passwd{@literal @}logs.example.com/`.
      * 
      */
     @Import(name="url", required=true)
     private Output<String> url;
 
     /**
-     * @return Elasticsearch connection URL. Example: `https://user:passwd{@literal @}logs.example.com/`.
+     * @return Elasticsearch connection URL. Length must be between `12` and `2048`. Example: `https://user:passwd{@literal @}logs.example.com/`.
      * 
      */
     public Output<String> url() {
@@ -128,7 +128,7 @@ public final class ServiceIntegrationEndpointExternalElasticsearchLogsUserConfig
         }
 
         /**
-         * @param ca PEM encoded CA certificate. Example: `-----BEGIN CERTIFICATE-----
+         * @param ca PEM encoded CA certificate. Maximum length: `16384`. Example: `-----BEGIN CERTIFICATE-----
          * ...
          * -----END CERTIFICATE-----
          * `.
@@ -142,7 +142,7 @@ public final class ServiceIntegrationEndpointExternalElasticsearchLogsUserConfig
         }
 
         /**
-         * @param ca PEM encoded CA certificate. Example: `-----BEGIN CERTIFICATE-----
+         * @param ca PEM encoded CA certificate. Maximum length: `16384`. Example: `-----BEGIN CERTIFICATE-----
          * ...
          * -----END CERTIFICATE-----
          * `.
@@ -155,7 +155,7 @@ public final class ServiceIntegrationEndpointExternalElasticsearchLogsUserConfig
         }
 
         /**
-         * @param indexDaysMax Maximum number of days of logs to keep. Default: `3`.
+         * @param indexDaysMax Maximum number of days of logs to keep. Value must be between `1` and `10000`. The default value is `3`.
          * 
          * @return builder
          * 
@@ -166,7 +166,7 @@ public final class ServiceIntegrationEndpointExternalElasticsearchLogsUserConfig
         }
 
         /**
-         * @param indexDaysMax Maximum number of days of logs to keep. Default: `3`.
+         * @param indexDaysMax Maximum number of days of logs to keep. Value must be between `1` and `10000`. The default value is `3`.
          * 
          * @return builder
          * 
@@ -176,7 +176,7 @@ public final class ServiceIntegrationEndpointExternalElasticsearchLogsUserConfig
         }
 
         /**
-         * @param indexPrefix Elasticsearch index prefix. Default: `logs`.
+         * @param indexPrefix Elasticsearch index prefix. Length must be between `1` and `1000`. Must match pattern: `^[a-z0-9][a-z0-9-_.]+$`. The default value is `logs`.
          * 
          * @return builder
          * 
@@ -187,7 +187,7 @@ public final class ServiceIntegrationEndpointExternalElasticsearchLogsUserConfig
         }
 
         /**
-         * @param indexPrefix Elasticsearch index prefix. Default: `logs`.
+         * @param indexPrefix Elasticsearch index prefix. Length must be between `1` and `1000`. Must match pattern: `^[a-z0-9][a-z0-9-_.]+$`. The default value is `logs`.
          * 
          * @return builder
          * 
@@ -197,7 +197,7 @@ public final class ServiceIntegrationEndpointExternalElasticsearchLogsUserConfig
         }
 
         /**
-         * @param timeout Elasticsearch request timeout limit. Default: `10`.
+         * @param timeout Elasticsearch request timeout limit. Value must be between `10` and `120`. The default value is `10`.
          * 
          * @return builder
          * 
@@ -208,7 +208,7 @@ public final class ServiceIntegrationEndpointExternalElasticsearchLogsUserConfig
         }
 
         /**
-         * @param timeout Elasticsearch request timeout limit. Default: `10`.
+         * @param timeout Elasticsearch request timeout limit. Value must be between `10` and `120`. The default value is `10`.
          * 
          * @return builder
          * 
@@ -218,7 +218,7 @@ public final class ServiceIntegrationEndpointExternalElasticsearchLogsUserConfig
         }
 
         /**
-         * @param url Elasticsearch connection URL. Example: `https://user:passwd{@literal @}logs.example.com/`.
+         * @param url Elasticsearch connection URL. Length must be between `12` and `2048`. Example: `https://user:passwd{@literal @}logs.example.com/`.
          * 
          * @return builder
          * 
@@ -229,7 +229,7 @@ public final class ServiceIntegrationEndpointExternalElasticsearchLogsUserConfig
         }
 
         /**
-         * @param url Elasticsearch connection URL. Example: `https://user:passwd{@literal @}logs.example.com/`.
+         * @param url Elasticsearch connection URL. Length must be between `12` and `2048`. Example: `https://user:passwd{@literal @}logs.example.com/`.
          * 
          * @return builder
          * 

@@ -10,7 +10,7 @@ using Pulumi.Serialization;
 namespace Pulumi.Aiven
 {
     /// <summary>
-    /// Creates and manages an [Aiven for Apache Flink® jar application](https://aiven.io/docs/products/flink/howto/create-jar-application). Requires the `aiven.Flink` service to have `flink_user_config.custom_code` enabled, which allows uploading and deploying custom JARs. If this resource is missing (for example, after a service power off), it's removed from the state and a new create plan is generated.
+    /// Creates and manages an [Aiven for Apache Flink® jar application](https://aiven.io/docs/products/flink/howto/create-jar-application). Requires the `aiven.Flink` service to have `flink_user_config.custom_code` enabled, which allows uploading and deploying custom JARs. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
     /// 
     /// &gt; **Beta resource in limited availability**
     /// This feature is in the limited availability stage and may change without notice. To enable this feature, contact the [sales team](http://aiven.io/contact). Once it's enabled, set the `PROVIDER_AIVEN_ENABLE_BETA` environment variable to use the resource.
@@ -47,6 +47,8 @@ namespace Pulumi.Aiven
     /// ```sh
     /// $ pulumi import aiven:index/flinkJarApplication:FlinkJarApplication example PROJECT/SERVICE_NAME/APPLICATION_ID
     /// ```
+    /// 
+    /// With Terraform 1.12 or later, you can also import using resource identity:
     /// </summary>
     [AivenResourceType("aiven:index/flinkJarApplication:FlinkJarApplication")]
     public partial class FlinkJarApplication : global::Pulumi.CustomResource
@@ -58,7 +60,7 @@ namespace Pulumi.Aiven
         public Output<string> ApplicationId { get; private set; } = null!;
 
         /// <summary>
-        /// JarApplicationVersions.
+        /// JarApplicationVersions
         /// </summary>
         [Output("applicationVersions")]
         public Output<ImmutableArray<Outputs.FlinkJarApplicationApplicationVersion>> ApplicationVersions { get; private set; } = null!;
@@ -76,7 +78,7 @@ namespace Pulumi.Aiven
         public Output<string> CreatedBy { get; private set; } = null!;
 
         /// <summary>
-        /// Flink JarApplicationDeployment.
+        /// Flink JarApplicationDeployment
         /// </summary>
         [Output("currentDeployments")]
         public Output<ImmutableArray<Outputs.FlinkJarApplicationCurrentDeployment>> CurrentDeployments { get; private set; } = null!;
@@ -199,7 +201,7 @@ namespace Pulumi.Aiven
         private InputList<Inputs.FlinkJarApplicationApplicationVersionGetArgs>? _applicationVersions;
 
         /// <summary>
-        /// JarApplicationVersions.
+        /// JarApplicationVersions
         /// </summary>
         public InputList<Inputs.FlinkJarApplicationApplicationVersionGetArgs> ApplicationVersions
         {
@@ -223,7 +225,7 @@ namespace Pulumi.Aiven
         private InputList<Inputs.FlinkJarApplicationCurrentDeploymentGetArgs>? _currentDeployments;
 
         /// <summary>
-        /// Flink JarApplicationDeployment.
+        /// Flink JarApplicationDeployment
         /// </summary>
         public InputList<Inputs.FlinkJarApplicationCurrentDeploymentGetArgs> CurrentDeployments
         {

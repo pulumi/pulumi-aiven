@@ -16,12 +16,20 @@ namespace Pulumi.Aiven.Outputs
         /// <summary>
         /// Per-service override for escaping embedded newlines in log messages. When set, it overrides the rsyslog endpoint setting for this service. When unset, the endpoint setting applies.
         /// </summary>
-        public readonly bool? EscapeNewlines;
+        public readonly bool EscapeNewlines;
+        /// <summary>
+        /// Per-service override for octet-counted framing (RFC 6587 section `3.4.1`). When set, it overrides the rsyslog endpoint setting for this service. When unset, the endpoint setting applies.
+        /// </summary>
+        public readonly bool OctetCountedFraming;
 
         [OutputConstructor]
-        private GetServiceIntegrationRsyslogUserConfigResult(bool? escapeNewlines)
+        private GetServiceIntegrationRsyslogUserConfigResult(
+            bool escapeNewlines,
+
+            bool octetCountedFraming)
         {
             EscapeNewlines = escapeNewlines;
+            OctetCountedFraming = octetCountedFraming;
         }
     }
 }

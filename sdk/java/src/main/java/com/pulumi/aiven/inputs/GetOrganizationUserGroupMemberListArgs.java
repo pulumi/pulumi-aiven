@@ -20,14 +20,14 @@ public final class GetOrganizationUserGroupMemberListArgs extends com.pulumi.res
     public static final GetOrganizationUserGroupMemberListArgs Empty = new GetOrganizationUserGroupMemberListArgs();
 
     /**
-     * User group members.
+     * User group members
      * 
      */
     @Import(name="members")
     private @Nullable Output<List<GetOrganizationUserGroupMemberListMemberArgs>> members;
 
     /**
-     * @return User group members.
+     * @return User group members
      * 
      */
     public Optional<Output<List<GetOrganizationUserGroupMemberListMemberArgs>>> members() {
@@ -99,7 +99,7 @@ public final class GetOrganizationUserGroupMemberListArgs extends com.pulumi.res
         }
 
         /**
-         * @param members User group members.
+         * @param members User group members
          * 
          * @return builder
          * 
@@ -110,7 +110,7 @@ public final class GetOrganizationUserGroupMemberListArgs extends com.pulumi.res
         }
 
         /**
-         * @param members User group members.
+         * @param members User group members
          * 
          * @return builder
          * 
@@ -120,7 +120,7 @@ public final class GetOrganizationUserGroupMemberListArgs extends com.pulumi.res
         }
 
         /**
-         * @param members User group members.
+         * @param members User group members
          * 
          * @return builder
          * 

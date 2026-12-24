@@ -35,14 +35,14 @@ public final class GetOrganizationBillingGroupListBillingGroup extends com.pulum
     }
 
     /**
-     * List of billing contact emails.
+     * List of billing contact emails
      * 
      */
     @Import(name="billingContactEmails")
     private @Nullable List<GetOrganizationBillingGroupListBillingGroupBillingContactEmail> billingContactEmails;
 
     /**
-     * @return List of billing contact emails.
+     * @return List of billing contact emails
      * 
      */
     public Optional<List<GetOrganizationBillingGroupListBillingGroupBillingContactEmail>> billingContactEmails() {
@@ -50,14 +50,14 @@ public final class GetOrganizationBillingGroupListBillingGroup extends com.pulum
     }
 
     /**
-     * List of billing contact emails.
+     * List of billing contact emails
      * 
      */
     @Import(name="billingEmails")
     private @Nullable List<GetOrganizationBillingGroupListBillingGroupBillingEmail> billingEmails;
 
     /**
-     * @return List of billing contact emails.
+     * @return List of billing contact emails
      * 
      */
     public Optional<List<GetOrganizationBillingGroupListBillingGroupBillingEmail>> billingEmails() {
@@ -140,14 +140,14 @@ public final class GetOrganizationBillingGroupListBillingGroup extends com.pulum
     }
 
     /**
-     * Payment method.
+     * Payment method
      * 
      */
     @Import(name="paymentMethods")
     private @Nullable List<GetOrganizationBillingGroupListBillingGroupPaymentMethod> paymentMethods;
 
     /**
-     * @return Payment method.
+     * @return Payment method
      * 
      */
     public Optional<List<GetOrganizationBillingGroupListBillingGroupPaymentMethod>> paymentMethods() {
@@ -230,7 +230,7 @@ public final class GetOrganizationBillingGroupListBillingGroup extends com.pulum
         }
 
         /**
-         * @param billingContactEmails List of billing contact emails.
+         * @param billingContactEmails List of billing contact emails
          * 
          * @return builder
          * 
@@ -241,7 +241,7 @@ public final class GetOrganizationBillingGroupListBillingGroup extends com.pulum
         }
 
         /**
-         * @param billingContactEmails List of billing contact emails.
+         * @param billingContactEmails List of billing contact emails
          * 
          * @return builder
          * 
@@ -251,7 +251,7 @@ public final class GetOrganizationBillingGroupListBillingGroup extends com.pulum
         }
 
         /**
-         * @param billingEmails List of billing contact emails.
+         * @param billingEmails List of billing contact emails
          * 
          * @return builder
          * 
@@ -262,7 +262,7 @@ public final class GetOrganizationBillingGroupListBillingGroup extends com.pulum
         }
 
         /**
-         * @param billingEmails List of billing contact emails.
+         * @param billingEmails List of billing contact emails
          * 
          * @return builder
          * 
@@ -327,7 +327,7 @@ public final class GetOrganizationBillingGroupListBillingGroup extends com.pulum
         }
 
         /**
-         * @param paymentMethods Payment method.
+         * @param paymentMethods Payment method
          * 
          * @return builder
          * 
@@ -338,7 +338,7 @@ public final class GetOrganizationBillingGroupListBillingGroup extends com.pulum
         }
 
         /**
-         * @param paymentMethods Payment method.
+         * @param paymentMethods Payment method
          * 
          * @return builder
          * 

@@ -3,36 +3,54 @@
 
 package com.pulumi.aiven.outputs;
 
+import com.pulumi.aiven.outputs.GetGcpVpcPeeringConnectionTimeouts;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
+import javax.annotation.Nullable;
 
 @CustomType
 public final class GetGcpVpcPeeringConnectionResult {
     /**
-     * @return Google Cloud project ID. Changing this property forces recreation of the resource.
+     * @return VPC peering connection creation timestamp. Re-creating a connection updates this timestamp even when its ID stays the same. May be `null` for legacy connections whose creation time is unknown.
+     * 
+     */
+    private String createTime;
+    /**
+     * @return Google Cloud project ID.
      * 
      */
     private String gcpProjectId;
     /**
-     * @return The provider-assigned unique ID for this managed resource.
+     * @return Resource ID composed as: `project/project_vpc_id/gcp_project_id/peer_vpc`.
      * 
      */
     private String id;
     /**
-     * @return Google Cloud VPC network name. Changing this property forces recreation of the resource.
+     * @return Google Cloud VPC network name.
      * 
      */
     private String peerVpc;
+    /**
+     * @return The name of the project the Aiven VPC belongs to. The field is required with `projectVpcId`.
+     * 
+     */
+    private String project;
+    /**
+     * @return The ID of the Aiven VPC. The field is required with `project`. The field conflicts with `vpcId`.
+     * 
+     */
+    private String projectVpcId;
     /**
      * @return Computed Google Cloud network peering link.
      * 
      */
     private String selfLink;
     /**
-     * @return State of the peering connection.
+     * @return Project VPC peering connection state. The possible values are `ACTIVE`, `APPROVED`, `APPROVED_PEER_REQUESTED`, `DELETED`, `DELETED_BY_PEER`, `DELETING`, `ERROR`, `INVALID_SPECIFICATION`, `PENDING_PEER` and `REJECTED_BY_PEER`.
      * 
      */
     private String state;
@@ -41,33 +59,55 @@ public final class GetGcpVpcPeeringConnectionResult {
      * 
      */
     private Map<String,String> stateInfo;
+    private @Nullable GetGcpVpcPeeringConnectionTimeouts timeouts;
     /**
-     * @return The VPC the peering connection belongs to. Changing this property forces recreation of the resource.
+     * @return The VPC the peering connection belongs to, in the `PROJECT/PROJECT_VPC_ID` format. Exactly one of the fields must be specified: `project` or `vpcId`.
      * 
      */
     private String vpcId;
 
     private GetGcpVpcPeeringConnectionResult() {}
     /**
-     * @return Google Cloud project ID. Changing this property forces recreation of the resource.
+     * @return VPC peering connection creation timestamp. Re-creating a connection updates this timestamp even when its ID stays the same. May be `null` for legacy connections whose creation time is unknown.
+     * 
+     */
+    public String createTime() {
+        return this.createTime;
+    }
+    /**
+     * @return Google Cloud project ID.
      * 
      */
     public String gcpProjectId() {
         return this.gcpProjectId;
     }
     /**
-     * @return The provider-assigned unique ID for this managed resource.
+     * @return Resource ID composed as: `project/project_vpc_id/gcp_project_id/peer_vpc`.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Google Cloud VPC network name. Changing this property forces recreation of the resource.
+     * @return Google Cloud VPC network name.
      * 
      */
     public String peerVpc() {
         return this.peerVpc;
+    }
+    /**
+     * @return The name of the project the Aiven VPC belongs to. The field is required with `projectVpcId`.
+     * 
+     */
+    public String project() {
+        return this.project;
+    }
+    /**
+     * @return The ID of the Aiven VPC. The field is required with `project`. The field conflicts with `vpcId`.
+     * 
+     */
+    public String projectVpcId() {
+        return this.projectVpcId;
     }
     /**
      * @return Computed Google Cloud network peering link.
@@ -77,7 +117,7 @@ public final class GetGcpVpcPeeringConnectionResult {
         return this.selfLink;
     }
     /**
-     * @return State of the peering connection.
+     * @return Project VPC peering connection state. The possible values are `ACTIVE`, `APPROVED`, `APPROVED_PEER_REQUESTED`, `DELETED`, `DELETED_BY_PEER`, `DELETING`, `ERROR`, `INVALID_SPECIFICATION`, `PENDING_PEER` and `REJECTED_BY_PEER`.
      * 
      */
     public String state() {
@@ -90,8 +130,11 @@ public final class GetGcpVpcPeeringConnectionResult {
     public Map<String,String> stateInfo() {
         return this.stateInfo;
     }
+    public Optional<GetGcpVpcPeeringConnectionTimeouts> timeouts() {
+        return Optional.ofNullable(this.timeouts);
+    }
     /**
-     * @return The VPC the peering connection belongs to. Changing this property forces recreation of the resource.
+     * @return The VPC the peering connection belongs to, in the `PROJECT/PROJECT_VPC_ID` format. Exactly one of the fields must be specified: `project` or `vpcId`.
      * 
      */
     public String vpcId() {
@@ -107,25 +150,41 @@ public final class GetGcpVpcPeeringConnectionResult {
     }
     @CustomType.Builder
     public static final class Builder {
+        private String createTime;
         private String gcpProjectId;
         private String id;
         private String peerVpc;
+        private String project;
+        private String projectVpcId;
         private String selfLink;
         private String state;
         private Map<String,String> stateInfo;
+        private @Nullable GetGcpVpcPeeringConnectionTimeouts timeouts;
         private String vpcId;
         public Builder() {}
         public Builder(GetGcpVpcPeeringConnectionResult defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.createTime = defaults.createTime;
     	      this.gcpProjectId = defaults.gcpProjectId;
     	      this.id = defaults.id;
     	      this.peerVpc = defaults.peerVpc;
+    	      this.project = defaults.project;
+    	      this.projectVpcId = defaults.projectVpcId;
     	      this.selfLink = defaults.selfLink;
     	      this.state = defaults.state;
     	      this.stateInfo = defaults.stateInfo;
+    	      this.timeouts = defaults.timeouts;
     	      this.vpcId = defaults.vpcId;
         }
 
+        @CustomType.Setter
+        public Builder createTime(String createTime) {
+            if (createTime == null) {
+              throw new MissingRequiredPropertyException("GetGcpVpcPeeringConnectionResult", "createTime");
+            }
+            this.createTime = createTime;
+            return this;
+        }
         @CustomType.Setter
         public Builder gcpProjectId(String gcpProjectId) {
             if (gcpProjectId == null) {
@@ -148,6 +207,22 @@ public final class GetGcpVpcPeeringConnectionResult {
               throw new MissingRequiredPropertyException("GetGcpVpcPeeringConnectionResult", "peerVpc");
             }
             this.peerVpc = peerVpc;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder project(String project) {
+            if (project == null) {
+              throw new MissingRequiredPropertyException("GetGcpVpcPeeringConnectionResult", "project");
+            }
+            this.project = project;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder projectVpcId(String projectVpcId) {
+            if (projectVpcId == null) {
+              throw new MissingRequiredPropertyException("GetGcpVpcPeeringConnectionResult", "projectVpcId");
+            }
+            this.projectVpcId = projectVpcId;
             return this;
         }
         @CustomType.Setter
@@ -175,6 +250,12 @@ public final class GetGcpVpcPeeringConnectionResult {
             return this;
         }
         @CustomType.Setter
+        public Builder timeouts(@Nullable GetGcpVpcPeeringConnectionTimeouts timeouts) {
+
+            this.timeouts = timeouts;
+            return this;
+        }
+        @CustomType.Setter
         public Builder vpcId(String vpcId) {
             if (vpcId == null) {
               throw new MissingRequiredPropertyException("GetGcpVpcPeeringConnectionResult", "vpcId");
@@ -184,12 +265,16 @@ public final class GetGcpVpcPeeringConnectionResult {
         }
         public GetGcpVpcPeeringConnectionResult build() {
             final var _resultValue = new GetGcpVpcPeeringConnectionResult();
+            _resultValue.createTime = createTime;
             _resultValue.gcpProjectId = gcpProjectId;
             _resultValue.id = id;
             _resultValue.peerVpc = peerVpc;
+            _resultValue.project = project;
+            _resultValue.projectVpcId = projectVpcId;
             _resultValue.selfLink = selfLink;
             _resultValue.state = state;
             _resultValue.stateInfo = stateInfo;
+            _resultValue.timeouts = timeouts;
             _resultValue.vpcId = vpcId;
             return _resultValue;
         }

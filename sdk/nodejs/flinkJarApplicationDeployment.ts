@@ -7,7 +7,7 @@ import * as outputs from "./types/output";
 import * as utilities from "./utilities";
 
 /**
- * Creates and manages the deployment of an [Aiven for Apache Flink® jar application](https://aiven.io/docs/products/flink/howto/create-jar-application). If this resource is missing (for example, after a service power off), it's removed from the state and a new create plan is generated.
+ * Creates and manages the deployment of an [Aiven for Apache Flink® jar application](https://aiven.io/docs/products/flink/howto/create-jar-application). If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
  *
  * > **Beta resource in limited availability**
  * This feature is in the limited availability stage and may change without notice. To enable this feature, contact the [sales team](http://aiven.io/contact). Once it's enabled, set the `PROVIDER_AIVEN_ENABLE_BETA` environment variable to use the resource.
@@ -52,6 +52,8 @@ import * as utilities from "./utilities";
  * ```sh
  * $ pulumi import aiven:index/flinkJarApplicationDeployment:FlinkJarApplicationDeployment example PROJECT/SERVICE_NAME/APPLICATION_ID/DEPLOYMENT_ID
  * ```
+ *
+ * With Terraform 1.12 or later, you can also import using resource identity:
  */
 export class FlinkJarApplicationDeployment extends pulumi.CustomResource {
     /**
@@ -93,7 +95,7 @@ export class FlinkJarApplicationDeployment extends pulumi.CustomResource {
     }
 
     /**
-     * Application Id. Changing this property forces recreation of the resource.
+     * Application Id. Must be a valid UUID. Changing this property forces recreation of the resource.
      */
     declare public readonly applicationId: pulumi.Output<string>;
     /**
@@ -125,7 +127,7 @@ export class FlinkJarApplicationDeployment extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly lastSavepoint: pulumi.Output<string>;
     /**
-     * Reading of Flink parallel execution documentation is recommended before setting this value to other than 1. Please do not set this value higher than (total number of nodes x number*of*task_slots), or every new job created will fail. Value must be between `1` and `128`. Changing this property forces recreation of the resource.
+     * Reading of Flink parallel execution documentation is recommended before setting this value to other than 1. Please do not set this value higher than (total number of nodes x `numberOfTaskSlots`), or every new job created will fail. Value must be between `1` and `128`. Changing this property forces recreation of the resource.
      */
     declare public readonly parallelism: pulumi.Output<number>;
     /**
@@ -154,7 +156,7 @@ export class FlinkJarApplicationDeployment extends pulumi.CustomResource {
     declare public /*out*/ readonly status: pulumi.Output<string>;
     declare public readonly timeouts: pulumi.Output<outputs.FlinkJarApplicationDeploymentTimeouts | undefined>;
     /**
-     * ApplicationVersion ID. Length must be exactly `36`. Changing this property forces recreation of the resource.
+     * ApplicationVersion ID. Must be a valid UUID. Changing this property forces recreation of the resource.
      */
     declare public readonly versionId: pulumi.Output<string>;
 
@@ -230,7 +232,7 @@ export class FlinkJarApplicationDeployment extends pulumi.CustomResource {
  */
 export interface FlinkJarApplicationDeploymentState {
     /**
-     * Application Id. Changing this property forces recreation of the resource.
+     * Application Id. Must be a valid UUID. Changing this property forces recreation of the resource.
      */
     applicationId?: pulumi.Input<string | undefined>;
     /**
@@ -262,7 +264,7 @@ export interface FlinkJarApplicationDeploymentState {
      */
     lastSavepoint?: pulumi.Input<string | undefined>;
     /**
-     * Reading of Flink parallel execution documentation is recommended before setting this value to other than 1. Please do not set this value higher than (total number of nodes x number*of*task_slots), or every new job created will fail. Value must be between `1` and `128`. Changing this property forces recreation of the resource.
+     * Reading of Flink parallel execution documentation is recommended before setting this value to other than 1. Please do not set this value higher than (total number of nodes x `numberOfTaskSlots`), or every new job created will fail. Value must be between `1` and `128`. Changing this property forces recreation of the resource.
      */
     parallelism?: pulumi.Input<number | undefined>;
     /**
@@ -291,7 +293,7 @@ export interface FlinkJarApplicationDeploymentState {
     status?: pulumi.Input<string | undefined>;
     timeouts?: pulumi.Input<inputs.FlinkJarApplicationDeploymentTimeouts | undefined>;
     /**
-     * ApplicationVersion ID. Length must be exactly `36`. Changing this property forces recreation of the resource.
+     * ApplicationVersion ID. Must be a valid UUID. Changing this property forces recreation of the resource.
      */
     versionId?: pulumi.Input<string | undefined>;
 }
@@ -301,7 +303,7 @@ export interface FlinkJarApplicationDeploymentState {
  */
 export interface FlinkJarApplicationDeploymentArgs {
     /**
-     * Application Id. Changing this property forces recreation of the resource.
+     * Application Id. Must be a valid UUID. Changing this property forces recreation of the resource.
      */
     applicationId: pulumi.Input<string>;
     /**
@@ -309,7 +311,7 @@ export interface FlinkJarApplicationDeploymentArgs {
      */
     entryClass?: pulumi.Input<string | undefined>;
     /**
-     * Reading of Flink parallel execution documentation is recommended before setting this value to other than 1. Please do not set this value higher than (total number of nodes x number*of*task_slots), or every new job created will fail. Value must be between `1` and `128`. Changing this property forces recreation of the resource.
+     * Reading of Flink parallel execution documentation is recommended before setting this value to other than 1. Please do not set this value higher than (total number of nodes x `numberOfTaskSlots`), or every new job created will fail. Value must be between `1` and `128`. Changing this property forces recreation of the resource.
      */
     parallelism?: pulumi.Input<number | undefined>;
     /**
@@ -334,7 +336,7 @@ export interface FlinkJarApplicationDeploymentArgs {
     startingSavepoint?: pulumi.Input<string | undefined>;
     timeouts?: pulumi.Input<inputs.FlinkJarApplicationDeploymentTimeouts | undefined>;
     /**
-     * ApplicationVersion ID. Length must be exactly `36`. Changing this property forces recreation of the resource.
+     * ApplicationVersion ID. Must be a valid UUID. Changing this property forces recreation of the resource.
      */
     versionId: pulumi.Input<string>;
 }

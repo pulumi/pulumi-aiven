@@ -18,7 +18,7 @@ import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
- * Creates and manages an [Aiven for Valkey™](https://aiven.io/docs/products/valkey) service user. If this resource is missing (for example, after a service power off), it&#39;s removed from the state and a new create plan is generated.
+ * Creates and manages an [Aiven for Valkey™](https://aiven.io/docs/products/valkey) service user. If a refresh can&#39;t find this resource, it&#39;s removed from the state and a new create plan is generated.
  * 
  * ## Example Usage
  * 
@@ -68,6 +68,7 @@ import javax.annotation.Nullable;
  *                 "+expire",
  *                 "-flushall",
  *                 "-flushdb")
+ *             .valkeyAclDatabases("0")
  *             .valkeyAclKeys("session:*")
  *             .build());
  * 
@@ -81,6 +82,8 @@ import javax.annotation.Nullable;
  * ```sh
  * $ pulumi import aiven:index/valkeyUser:ValkeyUser example PROJECT/SERVICE_NAME/USERNAME
  * ```
+ * 
+ * With Terraform 1.12 or later, you can also import using resource identity:
  * 
  */
 @ResourceType(type="aiven:index/valkeyUser:ValkeyUser")
@@ -100,14 +103,14 @@ public class ValkeyUser extends com.pulumi.resources.CustomResource {
         return this.password;
     }
     /**
-     * The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. &#39;unknown&#39; is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
+     * The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. `unknown` is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
      * 
      */
     @Export(name="passwordEncryptionType", refs={String.class}, tree="[0]")
     private Output<String> passwordEncryptionType;
 
     /**
-     * @return The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. &#39;unknown&#39; is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
+     * @return The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. `unknown` is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
      * 
      */
     public Output<String> passwordEncryptionType() {
@@ -246,6 +249,20 @@ public class ValkeyUser extends com.pulumi.resources.CustomResource {
      */
     public Output<Optional<List<String>>> valkeyAclCommands() {
         return Codegen.optional(this.valkeyAclCommands);
+    }
+    /**
+     * Database ids the user can access. Requires Valkey `9.1` or later. Leave empty to grant all databases, or set the only item to `alldbs` to grant all databases or `resetdbs` to grant none.
+     * 
+     */
+    @Export(name="valkeyAclDatabases", refs={List.class,String.class}, tree="[0,1]")
+    private Output</* @Nullable */ List<String>> valkeyAclDatabases;
+
+    /**
+     * @return Database ids the user can access. Requires Valkey `9.1` or later. Leave empty to grant all databases, or set the only item to `alldbs` to grant all databases or `resetdbs` to grant none.
+     * 
+     */
+    public Output<Optional<List<String>>> valkeyAclDatabases() {
+        return Codegen.optional(this.valkeyAclDatabases);
     }
     /**
      * Key access rules. Entries are defined as standard glob patterns. The field is required with `valkeyAclCategories` and `valkeyAclCommands`.

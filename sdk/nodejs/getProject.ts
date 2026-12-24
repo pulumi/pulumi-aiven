@@ -46,7 +46,7 @@ export interface GetProjectResult {
      */
     readonly accountId: string;
     /**
-     * If parentId is set, grant account owner team admin access to the new project. The default value is `true`.
+     * If `parentId` is set, grant account owner team admin access to the new project. The default value is `true`.
      */
     readonly addAccountOwnersAdminAccess: boolean;
     /**

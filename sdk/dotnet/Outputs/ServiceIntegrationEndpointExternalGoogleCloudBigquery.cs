@@ -14,11 +14,11 @@ namespace Pulumi.Aiven.Outputs
     public sealed class ServiceIntegrationEndpointExternalGoogleCloudBigquery
     {
         /// <summary>
-        /// GCP project id. Example: `snappy-photon-12345`.
+        /// GCP project id. Length must be between `6` and `30`. Example: `snappy-photon-12345`.
         /// </summary>
         public readonly string ProjectId;
         /// <summary>
-        /// This is a JSON object with the fields documented in https://cloud.google.com/iam/docs/creating-managing-service-account-keys. Example: `{"type": "ServiceAccount", ...`.
+        /// This is a JSON object with the fields documented in https://cloud.google.com/iam/docs/creating-managing-service-account-keys. Maximum length: `4096`. Example: `{"type": "ServiceAccount", ...`.
         /// </summary>
         public readonly string ServiceAccountCredentials;
 

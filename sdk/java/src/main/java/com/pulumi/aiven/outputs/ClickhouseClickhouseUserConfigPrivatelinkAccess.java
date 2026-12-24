@@ -17,17 +17,17 @@ public final class ClickhouseClickhouseUserConfigPrivatelinkAccess {
      */
     private @Nullable Boolean clickhouse;
     /**
-     * @return Enable clickhouse_arrowflight.
+     * @return Enable `clickhouseArrowflight`.
      * 
      */
     private @Nullable Boolean clickhouseArrowflight;
     /**
-     * @return Enable clickhouse_https.
+     * @return Enable `clickhouseHttps`.
      * 
      */
     private @Nullable Boolean clickhouseHttps;
     /**
-     * @return Enable clickhouse_mysql.
+     * @return Enable `clickhouseMysql`.
      * 
      */
     private @Nullable Boolean clickhouseMysql;
@@ -46,21 +46,21 @@ public final class ClickhouseClickhouseUserConfigPrivatelinkAccess {
         return Optional.ofNullable(this.clickhouse);
     }
     /**
-     * @return Enable clickhouse_arrowflight.
+     * @return Enable `clickhouseArrowflight`.
      * 
      */
     public Optional<Boolean> clickhouseArrowflight() {
         return Optional.ofNullable(this.clickhouseArrowflight);
     }
     /**
-     * @return Enable clickhouse_https.
+     * @return Enable `clickhouseHttps`.
      * 
      */
     public Optional<Boolean> clickhouseHttps() {
         return Optional.ofNullable(this.clickhouseHttps);
     }
     /**
-     * @return Enable clickhouse_mysql.
+     * @return Enable `clickhouseMysql`.
      * 
      */
     public Optional<Boolean> clickhouseMysql() {

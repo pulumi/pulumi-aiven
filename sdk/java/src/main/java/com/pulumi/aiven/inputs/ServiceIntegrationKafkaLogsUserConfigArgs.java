@@ -18,14 +18,14 @@ public final class ServiceIntegrationKafkaLogsUserConfigArgs extends com.pulumi.
     public static final ServiceIntegrationKafkaLogsUserConfigArgs Empty = new ServiceIntegrationKafkaLogsUserConfigArgs();
 
     /**
-     * Topic name. Example: `mytopic`.
+     * Topic name. Length must be between `1` and `249`. Example: `mytopic`.
      * 
      */
     @Import(name="kafkaTopic", required=true)
     private Output<String> kafkaTopic;
 
     /**
-     * @return Topic name. Example: `mytopic`.
+     * @return Topic name. Length must be between `1` and `249`. Example: `mytopic`.
      * 
      */
     public Output<String> kafkaTopic() {
@@ -33,14 +33,14 @@ public final class ServiceIntegrationKafkaLogsUserConfigArgs extends com.pulumi.
     }
 
     /**
-     * The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent.
+     * The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent. The possible values are `HOSTNAME`, `PRIORITY`, `REALTIME_TIMESTAMP`, `SYSTEMD_UNIT` and `serviceName`.
      * 
      */
     @Import(name="selectedLogFields")
     private @Nullable Output<List<String>> selectedLogFields;
 
     /**
-     * @return The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent.
+     * @return The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent. The possible values are `HOSTNAME`, `PRIORITY`, `REALTIME_TIMESTAMP`, `SYSTEMD_UNIT` and `serviceName`.
      * 
      */
     public Optional<Output<List<String>>> selectedLogFields() {
@@ -73,7 +73,7 @@ public final class ServiceIntegrationKafkaLogsUserConfigArgs extends com.pulumi.
         }
 
         /**
-         * @param kafkaTopic Topic name. Example: `mytopic`.
+         * @param kafkaTopic Topic name. Length must be between `1` and `249`. Example: `mytopic`.
          * 
          * @return builder
          * 
@@ -84,7 +84,7 @@ public final class ServiceIntegrationKafkaLogsUserConfigArgs extends com.pulumi.
         }
 
         /**
-         * @param kafkaTopic Topic name. Example: `mytopic`.
+         * @param kafkaTopic Topic name. Length must be between `1` and `249`. Example: `mytopic`.
          * 
          * @return builder
          * 
@@ -94,7 +94,7 @@ public final class ServiceIntegrationKafkaLogsUserConfigArgs extends com.pulumi.
         }
 
         /**
-         * @param selectedLogFields The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent.
+         * @param selectedLogFields The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent. The possible values are `HOSTNAME`, `PRIORITY`, `REALTIME_TIMESTAMP`, `SYSTEMD_UNIT` and `serviceName`.
          * 
          * @return builder
          * 
@@ -105,7 +105,7 @@ public final class ServiceIntegrationKafkaLogsUserConfigArgs extends com.pulumi.
         }
 
         /**
-         * @param selectedLogFields The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent.
+         * @param selectedLogFields The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent. The possible values are `HOSTNAME`, `PRIORITY`, `REALTIME_TIMESTAMP`, `SYSTEMD_UNIT` and `serviceName`.
          * 
          * @return builder
          * 
@@ -115,7 +115,7 @@ public final class ServiceIntegrationKafkaLogsUserConfigArgs extends com.pulumi.
         }
 
         /**
-         * @param selectedLogFields The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent.
+         * @param selectedLogFields The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent. The possible values are `HOSTNAME`, `PRIORITY`, `REALTIME_TIMESTAMP`, `SYSTEMD_UNIT` and `serviceName`.
          * 
          * @return builder
          * 

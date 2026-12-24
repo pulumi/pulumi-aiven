@@ -46,14 +46,14 @@ public final class KafkaKafkaUserConfigPrivatelinkAccessArgs extends com.pulumi.
     }
 
     /**
-     * Enable kafka_connect.
+     * Enable `kafkaConnect`.
      * 
      */
     @Import(name="kafkaConnect")
     private @Nullable Output<Boolean> kafkaConnect;
 
     /**
-     * @return Enable kafka_connect.
+     * @return Enable `kafkaConnect`.
      * 
      */
     public Optional<Output<Boolean>> kafkaConnect() {
@@ -61,14 +61,14 @@ public final class KafkaKafkaUserConfigPrivatelinkAccessArgs extends com.pulumi.
     }
 
     /**
-     * Enable kafka_rest.
+     * Enable `kafkaRest`.
      * 
      */
     @Import(name="kafkaRest")
     private @Nullable Output<Boolean> kafkaRest;
 
     /**
-     * @return Enable kafka_rest.
+     * @return Enable `kafkaRest`.
      * 
      */
     public Optional<Output<Boolean>> kafkaRest() {
@@ -91,14 +91,14 @@ public final class KafkaKafkaUserConfigPrivatelinkAccessArgs extends com.pulumi.
     }
 
     /**
-     * Enable schema_registry.
+     * Enable `schemaRegistry`.
      * 
      */
     @Import(name="schemaRegistry")
     private @Nullable Output<Boolean> schemaRegistry;
 
     /**
-     * @return Enable schema_registry.
+     * @return Enable `schemaRegistry`.
      * 
      */
     public Optional<Output<Boolean>> schemaRegistry() {
@@ -177,7 +177,7 @@ public final class KafkaKafkaUserConfigPrivatelinkAccessArgs extends com.pulumi.
         }
 
         /**
-         * @param kafkaConnect Enable kafka_connect.
+         * @param kafkaConnect Enable `kafkaConnect`.
          * 
          * @return builder
          * 
@@ -188,7 +188,7 @@ public final class KafkaKafkaUserConfigPrivatelinkAccessArgs extends com.pulumi.
         }
 
         /**
-         * @param kafkaConnect Enable kafka_connect.
+         * @param kafkaConnect Enable `kafkaConnect`.
          * 
          * @return builder
          * 
@@ -198,7 +198,7 @@ public final class KafkaKafkaUserConfigPrivatelinkAccessArgs extends com.pulumi.
         }
 
         /**
-         * @param kafkaRest Enable kafka_rest.
+         * @param kafkaRest Enable `kafkaRest`.
          * 
          * @return builder
          * 
@@ -209,7 +209,7 @@ public final class KafkaKafkaUserConfigPrivatelinkAccessArgs extends com.pulumi.
         }
 
         /**
-         * @param kafkaRest Enable kafka_rest.
+         * @param kafkaRest Enable `kafkaRest`.
          * 
          * @return builder
          * 
@@ -240,7 +240,7 @@ public final class KafkaKafkaUserConfigPrivatelinkAccessArgs extends com.pulumi.
         }
 
         /**
-         * @param schemaRegistry Enable schema_registry.
+         * @param schemaRegistry Enable `schemaRegistry`.
          * 
          * @return builder
          * 
@@ -251,7 +251,7 @@ public final class KafkaKafkaUserConfigPrivatelinkAccessArgs extends com.pulumi.
         }
 
         /**
-         * @param schemaRegistry Enable schema_registry.
+         * @param schemaRegistry Enable `schemaRegistry`.
          * 
          * @return builder
          * 

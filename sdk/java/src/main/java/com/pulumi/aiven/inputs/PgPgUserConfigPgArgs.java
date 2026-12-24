@@ -19,14 +19,14 @@ public final class PgPgUserConfigPgArgs extends com.pulumi.resources.ResourceArg
     public static final PgPgUserConfigPgArgs Empty = new PgPgUserConfigPgArgs();
 
     /**
-     * Specifies a fraction of the table size to add to autovacuum*analyze*threshold when deciding whether to trigger an ANALYZE (e.g. `0.2` for 20% of the table size). The default is `0.2`.
+     * Specifies a fraction of the table size to add to `autovacuumAnalyzeThreshold` when deciding whether to trigger an ANALYZE (e.g. `0.2` for 20% of the table size). The default is `0.2`.
      * 
      */
     @Import(name="autovacuumAnalyzeScaleFactor")
     private @Nullable Output<Double> autovacuumAnalyzeScaleFactor;
 
     /**
-     * @return Specifies a fraction of the table size to add to autovacuum*analyze*threshold when deciding whether to trigger an ANALYZE (e.g. `0.2` for 20% of the table size). The default is `0.2`.
+     * @return Specifies a fraction of the table size to add to `autovacuumAnalyzeThreshold` when deciding whether to trigger an ANALYZE (e.g. `0.2` for 20% of the table size). The default is `0.2`.
      * 
      */
     public Optional<Output<Double>> autovacuumAnalyzeScaleFactor() {
@@ -49,14 +49,14 @@ public final class PgPgUserConfigPgArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Specifies the maximum age (in transactions) that a table&#39;s pg_class.relfrozenxid field can attain before a VACUUM operation is forced to prevent transaction ID wraparound within the table. The system launches autovacuum processes to prevent wraparound even when autovacuum is otherwise disabled. Changing this parameter causes a service restart.
+     * Specifies the maximum age (in transactions) that a table&#39;s `pg_class.relfrozenxid` field can attain before a VACUUM operation is forced to prevent transaction ID wraparound within the table. The system launches autovacuum processes to prevent wraparound even when autovacuum is otherwise disabled. Changing this parameter causes a service restart.
      * 
      */
     @Import(name="autovacuumFreezeMaxAge")
     private @Nullable Output<Integer> autovacuumFreezeMaxAge;
 
     /**
-     * @return Specifies the maximum age (in transactions) that a table&#39;s pg_class.relfrozenxid field can attain before a VACUUM operation is forced to prevent transaction ID wraparound within the table. The system launches autovacuum processes to prevent wraparound even when autovacuum is otherwise disabled. Changing this parameter causes a service restart.
+     * @return Specifies the maximum age (in transactions) that a table&#39;s `pg_class.relfrozenxid` field can attain before a VACUUM operation is forced to prevent transaction ID wraparound within the table. The system launches autovacuum processes to prevent wraparound even when autovacuum is otherwise disabled. Changing this parameter causes a service restart.
      * 
      */
     public Optional<Output<Integer>> autovacuumFreezeMaxAge() {
@@ -94,14 +94,14 @@ public final class PgPgUserConfigPgArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Specifies the cost delay value that will be used in automatic VACUUM operations. If `-1` is specified, the regular vacuum*cost*delay value will be used. The default is `2` (upstream default).
+     * Specifies the cost delay value that will be used in automatic VACUUM operations. If `-1` is specified, the regular `vacuumCostDelay` value will be used. The default is `2` (upstream default).
      * 
      */
     @Import(name="autovacuumVacuumCostDelay")
     private @Nullable Output<Integer> autovacuumVacuumCostDelay;
 
     /**
-     * @return Specifies the cost delay value that will be used in automatic VACUUM operations. If `-1` is specified, the regular vacuum*cost*delay value will be used. The default is `2` (upstream default).
+     * @return Specifies the cost delay value that will be used in automatic VACUUM operations. If `-1` is specified, the regular `vacuumCostDelay` value will be used. The default is `2` (upstream default).
      * 
      */
     public Optional<Output<Integer>> autovacuumVacuumCostDelay() {
@@ -109,14 +109,14 @@ public final class PgPgUserConfigPgArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Specifies the cost limit value that will be used in automatic VACUUM operations. If `-1` is specified, the regular vacuum*cost*limit value will be used. The default is `-1` (upstream default).
+     * Specifies the cost limit value that will be used in automatic VACUUM operations. If `-1` is specified, the regular `vacuumCostLimit` value will be used. The default is `-1` (upstream default).
      * 
      */
     @Import(name="autovacuumVacuumCostLimit")
     private @Nullable Output<Integer> autovacuumVacuumCostLimit;
 
     /**
-     * @return Specifies the cost limit value that will be used in automatic VACUUM operations. If `-1` is specified, the regular vacuum*cost*limit value will be used. The default is `-1` (upstream default).
+     * @return Specifies the cost limit value that will be used in automatic VACUUM operations. If `-1` is specified, the regular `vacuumCostLimit` value will be used. The default is `-1` (upstream default).
      * 
      */
     public Optional<Output<Integer>> autovacuumVacuumCostLimit() {
@@ -124,14 +124,14 @@ public final class PgPgUserConfigPgArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Specifies a fraction of the table size to add to autovacuum*vacuum*threshold when deciding whether to trigger a VACUUM (e.g. `0.2` for 20% of the table size). The default is `0.2`.
+     * Specifies a fraction of the table size to add to `autovacuumVacuumThreshold` when deciding whether to trigger a VACUUM (e.g. `0.2` for 20% of the table size). The default is `0.2`.
      * 
      */
     @Import(name="autovacuumVacuumScaleFactor")
     private @Nullable Output<Double> autovacuumVacuumScaleFactor;
 
     /**
-     * @return Specifies a fraction of the table size to add to autovacuum*vacuum*threshold when deciding whether to trigger a VACUUM (e.g. `0.2` for 20% of the table size). The default is `0.2`.
+     * @return Specifies a fraction of the table size to add to `autovacuumVacuumThreshold` when deciding whether to trigger a VACUUM (e.g. `0.2` for 20% of the table size). The default is `0.2`.
      * 
      */
     public Optional<Output<Double>> autovacuumVacuumScaleFactor() {
@@ -169,14 +169,14 @@ public final class PgPgUserConfigPgArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Whenever more than bgwriter*flush*after bytes have been written by the background writer, attempt to force the OS to issue these writes to the underlying storage. Specified in kilobytes. Setting of 0 disables forced writeback. The default is `512`. Example: `512`.
+     * Whenever more than `bgwriterFlushAfter` bytes have been written by the background writer, attempt to force the OS to issue these writes to the underlying storage. Specified in kilobytes. Setting of 0 disables forced writeback. The default is `512`. Example: `512`.
      * 
      */
     @Import(name="bgwriterFlushAfter")
     private @Nullable Output<Integer> bgwriterFlushAfter;
 
     /**
-     * @return Whenever more than bgwriter*flush*after bytes have been written by the background writer, attempt to force the OS to issue these writes to the underlying storage. Specified in kilobytes. Setting of 0 disables forced writeback. The default is `512`. Example: `512`.
+     * @return Whenever more than `bgwriterFlushAfter` bytes have been written by the background writer, attempt to force the OS to issue these writes to the underlying storage. Specified in kilobytes. Setting of 0 disables forced writeback. The default is `512`. Example: `512`.
      * 
      */
     public Optional<Output<Integer>> bgwriterFlushAfter() {
@@ -199,14 +199,14 @@ public final class PgPgUserConfigPgArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The average recent need for new buffers is multiplied by bgwriter*lru*multiplier to arrive at an estimate of the number that will be needed during the next round, (up to bgwriter*lru*maxpages). 1.0 represents a “just in time” policy of writing exactly the number of buffers predicted to be needed. Larger values provide some cushion against spikes in demand, while smaller values intentionally leave writes to be done by server processes. The default is `2.0`. Example: `2`.
+     * The average recent need for new buffers is multiplied by `bgwriterLruMultiplier` to arrive at an estimate of the number that will be needed during the next round, (up to `bgwriterLruMaxpages`). `1.0` represents a “just in time” policy of writing exactly the number of buffers predicted to be needed. Larger values provide some cushion against spikes in demand, while smaller values intentionally leave writes to be done by server processes. The default is `2.0`. Example: `2`.
      * 
      */
     @Import(name="bgwriterLruMultiplier")
     private @Nullable Output<Double> bgwriterLruMultiplier;
 
     /**
-     * @return The average recent need for new buffers is multiplied by bgwriter*lru*multiplier to arrive at an estimate of the number that will be needed during the next round, (up to bgwriter*lru*maxpages). 1.0 represents a “just in time” policy of writing exactly the number of buffers predicted to be needed. Larger values provide some cushion against spikes in demand, while smaller values intentionally leave writes to be done by server processes. The default is `2.0`. Example: `2`.
+     * @return The average recent need for new buffers is multiplied by `bgwriterLruMultiplier` to arrive at an estimate of the number that will be needed during the next round, (up to `bgwriterLruMaxpages`). `1.0` represents a “just in time” policy of writing exactly the number of buffers predicted to be needed. Larger values provide some cushion against spikes in demand, while smaller values intentionally leave writes to be done by server processes. The default is `2.0`. Example: `2`.
      * 
      */
     public Optional<Output<Double>> bgwriterLruMultiplier() {
@@ -274,14 +274,14 @@ public final class PgPgUserConfigPgArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * EXPERIMENTAL: Controls the largest I/O size in operations that combine I/O in 8kB units, and silently limits the user-settable parameter io*combine*limit. Version 18 and up only. Changing this parameter causes a service restart. Default: `16`.
+     * EXPERIMENTAL: Controls the largest I/O size in operations that combine I/O in 8kB units, and silently limits the user-settable parameter `ioCombineLimit`. Version 18 and up only. Changing this parameter causes a service restart. Default: `16`.
      * 
      */
     @Import(name="ioMaxCombineLimit")
     private @Nullable Output<Integer> ioMaxCombineLimit;
 
     /**
-     * @return EXPERIMENTAL: Controls the largest I/O size in operations that combine I/O in 8kB units, and silently limits the user-settable parameter io*combine*limit. Version 18 and up only. Changing this parameter causes a service restart. Default: `16`.
+     * @return EXPERIMENTAL: Controls the largest I/O size in operations that combine I/O in 8kB units, and silently limits the user-settable parameter `ioCombineLimit`. Version 18 and up only. Changing this parameter causes a service restart. Default: `16`.
      * 
      */
     public Optional<Output<Integer>> ioMaxCombineLimit() {
@@ -319,14 +319,14 @@ public final class PgPgUserConfigPgArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * EXPERIMENTAL: Number of IO worker processes, for io_method=worker. Version 18 and up only.
+     * EXPERIMENTAL: Number of IO worker processes, for `io_method=worker`. Version 18 and up only.
      * 
      */
     @Import(name="ioWorkers")
     private @Nullable Output<Integer> ioWorkers;
 
     /**
-     * @return EXPERIMENTAL: Number of IO worker processes, for io_method=worker. Version 18 and up only.
+     * @return EXPERIMENTAL: Number of IO worker processes, for `io_method=worker`. Version 18 and up only.
      * 
      */
     public Optional<Output<Integer>> ioWorkers() {
@@ -394,14 +394,14 @@ public final class PgPgUserConfigPgArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Log statements that take more than this number of milliseconds to run, -1 disables.
+     * Log statements that take more than this number of milliseconds to run, `-1` disables.
      * 
      */
     @Import(name="logMinDurationStatement")
     private @Nullable Output<Integer> logMinDurationStatement;
 
     /**
-     * @return Log statements that take more than this number of milliseconds to run, -1 disables.
+     * @return Log statements that take more than this number of milliseconds to run, `-1` disables.
      * 
      */
     public Optional<Output<Integer>> logMinDurationStatement() {
@@ -409,14 +409,14 @@ public final class PgPgUserConfigPgArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Log statements for each temporary file created larger than this number of kilobytes, -1 disables.
+     * Log statements for each temporary file created larger than this number of kilobytes, `-1` disables.
      * 
      */
     @Import(name="logTempFiles")
     private @Nullable Output<Integer> logTempFiles;
 
     /**
-     * @return Log statements for each temporary file created larger than this number of kilobytes, -1 disables.
+     * @return Log statements for each temporary file created larger than this number of kilobytes, `-1` disables.
      * 
      */
     public Optional<Output<Integer>> logTempFiles() {
@@ -469,14 +469,14 @@ public final class PgPgUserConfigPgArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * PostgreSQL maximum logical replication workers (taken from the pool defined by max*worker*processes). The default is `4` (upstream default). Changing this parameter causes a service restart.
+     * PostgreSQL maximum logical replication workers (taken from the pool defined by `maxWorkerProcesses`). The default is `4` (upstream default). Changing this parameter causes a service restart.
      * 
      */
     @Import(name="maxLogicalReplicationWorkers")
     private @Nullable Output<Integer> maxLogicalReplicationWorkers;
 
     /**
-     * @return PostgreSQL maximum logical replication workers (taken from the pool defined by max*worker*processes). The default is `4` (upstream default). Changing this parameter causes a service restart.
+     * @return PostgreSQL maximum logical replication workers (taken from the pool defined by `maxWorkerProcesses`). The default is `4` (upstream default). Changing this parameter causes a service restart.
      * 
      */
     public Optional<Output<Integer>> maxLogicalReplicationWorkers() {
@@ -559,14 +559,14 @@ public final class PgPgUserConfigPgArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * PostgreSQL maximum WAL size (MB) reserved for replication slots. If `-1` is specified, replication slots may retain an unlimited amount of WAL files. The default is `-1` (upstream default). wal*keep*size minimum WAL size setting takes precedence over this.
+     * PostgreSQL maximum WAL size (MB) reserved for replication slots. If `-1` is specified, replication slots may retain an unlimited amount of WAL files. The default is `-1` (upstream default). `walKeepSize` minimum WAL size setting takes precedence over this.
      * 
      */
     @Import(name="maxSlotWalKeepSize")
     private @Nullable Output<Integer> maxSlotWalKeepSize;
 
     /**
-     * @return PostgreSQL maximum WAL size (MB) reserved for replication slots. If `-1` is specified, replication slots may retain an unlimited amount of WAL files. The default is `-1` (upstream default). wal*keep*size minimum WAL size setting takes precedence over this.
+     * @return PostgreSQL maximum WAL size (MB) reserved for replication slots. If `-1` is specified, replication slots may retain an unlimited amount of WAL files. The default is `-1` (upstream default). `walKeepSize` minimum WAL size setting takes precedence over this.
      * 
      */
     public Optional<Output<Integer>> maxSlotWalKeepSize() {
@@ -679,14 +679,14 @@ public final class PgPgUserConfigPgArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Sets the time interval in seconds to run pg_partman&#39;s scheduled tasks. The default is `3600`. Example: `3600`.
+     * Sets the time interval in seconds to run `pgPartman`&#39;s scheduled tasks. The default is `3600`. Example: `3600`.
      * 
      */
     @Import(name="pgPartmanBgwDotInterval")
     private @Nullable Output<Integer> pgPartmanBgwDotInterval;
 
     /**
-     * @return Sets the time interval in seconds to run pg_partman&#39;s scheduled tasks. The default is `3600`. Example: `3600`.
+     * @return Sets the time interval in seconds to run `pgPartman`&#39;s scheduled tasks. The default is `3600`. Example: `3600`.
      * 
      */
     public Optional<Output<Integer>> pgPartmanBgwDotInterval() {
@@ -694,14 +694,14 @@ public final class PgPgUserConfigPgArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Controls which role to use for pg_partman&#39;s scheduled background tasks. Example: `myrolename`.
+     * Controls which role to use for `pgPartman`&#39;s scheduled background tasks. Example: `myrolename`.
      * 
      */
     @Import(name="pgPartmanBgwDotRole")
     private @Nullable Output<String> pgPartmanBgwDotRole;
 
     /**
-     * @return Controls which role to use for pg_partman&#39;s scheduled background tasks. Example: `myrolename`.
+     * @return Controls which role to use for `pgPartman`&#39;s scheduled background tasks. Example: `myrolename`.
      * 
      */
     public Optional<Output<String>> pgPartmanBgwDotRole() {
@@ -784,14 +784,14 @@ public final class PgPgUserConfigPgArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * PostgreSQL temporary file limit in KiB, -1 for unlimited.
+     * PostgreSQL temporary file limit in KiB, `-1` for unlimited.
      * 
      */
     @Import(name="tempFileLimit")
     private @Nullable Output<Integer> tempFileLimit;
 
     /**
-     * @return PostgreSQL temporary file limit in KiB, -1 for unlimited.
+     * @return PostgreSQL temporary file limit in KiB, `-1` for unlimited.
      * 
      */
     public Optional<Output<Integer>> tempFileLimit() {
@@ -986,7 +986,7 @@ public final class PgPgUserConfigPgArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param autovacuumAnalyzeScaleFactor Specifies a fraction of the table size to add to autovacuum*analyze*threshold when deciding whether to trigger an ANALYZE (e.g. `0.2` for 20% of the table size). The default is `0.2`.
+         * @param autovacuumAnalyzeScaleFactor Specifies a fraction of the table size to add to `autovacuumAnalyzeThreshold` when deciding whether to trigger an ANALYZE (e.g. `0.2` for 20% of the table size). The default is `0.2`.
          * 
          * @return builder
          * 
@@ -997,7 +997,7 @@ public final class PgPgUserConfigPgArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param autovacuumAnalyzeScaleFactor Specifies a fraction of the table size to add to autovacuum*analyze*threshold when deciding whether to trigger an ANALYZE (e.g. `0.2` for 20% of the table size). The default is `0.2`.
+         * @param autovacuumAnalyzeScaleFactor Specifies a fraction of the table size to add to `autovacuumAnalyzeThreshold` when deciding whether to trigger an ANALYZE (e.g. `0.2` for 20% of the table size). The default is `0.2`.
          * 
          * @return builder
          * 
@@ -1028,7 +1028,7 @@ public final class PgPgUserConfigPgArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param autovacuumFreezeMaxAge Specifies the maximum age (in transactions) that a table&#39;s pg_class.relfrozenxid field can attain before a VACUUM operation is forced to prevent transaction ID wraparound within the table. The system launches autovacuum processes to prevent wraparound even when autovacuum is otherwise disabled. Changing this parameter causes a service restart.
+         * @param autovacuumFreezeMaxAge Specifies the maximum age (in transactions) that a table&#39;s `pg_class.relfrozenxid` field can attain before a VACUUM operation is forced to prevent transaction ID wraparound within the table. The system launches autovacuum processes to prevent wraparound even when autovacuum is otherwise disabled. Changing this parameter causes a service restart.
          * 
          * @return builder
          * 
@@ -1039,7 +1039,7 @@ public final class PgPgUserConfigPgArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param autovacuumFreezeMaxAge Specifies the maximum age (in transactions) that a table&#39;s pg_class.relfrozenxid field can attain before a VACUUM operation is forced to prevent transaction ID wraparound within the table. The system launches autovacuum processes to prevent wraparound even when autovacuum is otherwise disabled. Changing this parameter causes a service restart.
+         * @param autovacuumFreezeMaxAge Specifies the maximum age (in transactions) that a table&#39;s `pg_class.relfrozenxid` field can attain before a VACUUM operation is forced to prevent transaction ID wraparound within the table. The system launches autovacuum processes to prevent wraparound even when autovacuum is otherwise disabled. Changing this parameter causes a service restart.
          * 
          * @return builder
          * 
@@ -1091,7 +1091,7 @@ public final class PgPgUserConfigPgArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param autovacuumVacuumCostDelay Specifies the cost delay value that will be used in automatic VACUUM operations. If `-1` is specified, the regular vacuum*cost*delay value will be used. The default is `2` (upstream default).
+         * @param autovacuumVacuumCostDelay Specifies the cost delay value that will be used in automatic VACUUM operations. If `-1` is specified, the regular `vacuumCostDelay` value will be used. The default is `2` (upstream default).
          * 
          * @return builder
          * 
@@ -1102,7 +1102,7 @@ public final class PgPgUserConfigPgArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param autovacuumVacuumCostDelay Specifies the cost delay value that will be used in automatic VACUUM operations. If `-1` is specified, the regular vacuum*cost*delay value will be used. The default is `2` (upstream default).
+         * @param autovacuumVacuumCostDelay Specifies the cost delay value that will be used in automatic VACUUM operations. If `-1` is specified, the regular `vacuumCostDelay` value will be used. The default is `2` (upstream default).
          * 
          * @return builder
          * 
@@ -1112,7 +1112,7 @@ public final class PgPgUserConfigPgArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param autovacuumVacuumCostLimit Specifies the cost limit value that will be used in automatic VACUUM operations. If `-1` is specified, the regular vacuum*cost*limit value will be used. The default is `-1` (upstream default).
+         * @param autovacuumVacuumCostLimit Specifies the cost limit value that will be used in automatic VACUUM operations. If `-1` is specified, the regular `vacuumCostLimit` value will be used. The default is `-1` (upstream default).
          * 
          * @return builder
          * 
@@ -1123,7 +1123,7 @@ public final class PgPgUserConfigPgArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param autovacuumVacuumCostLimit Specifies the cost limit value that will be used in automatic VACUUM operations. If `-1` is specified, the regular vacuum*cost*limit value will be used. The default is `-1` (upstream default).
+         * @param autovacuumVacuumCostLimit Specifies the cost limit value that will be used in automatic VACUUM operations. If `-1` is specified, the regular `vacuumCostLimit` value will be used. The default is `-1` (upstream default).
          * 
          * @return builder
          * 
@@ -1133,7 +1133,7 @@ public final class PgPgUserConfigPgArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param autovacuumVacuumScaleFactor Specifies a fraction of the table size to add to autovacuum*vacuum*threshold when deciding whether to trigger a VACUUM (e.g. `0.2` for 20% of the table size). The default is `0.2`.
+         * @param autovacuumVacuumScaleFactor Specifies a fraction of the table size to add to `autovacuumVacuumThreshold` when deciding whether to trigger a VACUUM (e.g. `0.2` for 20% of the table size). The default is `0.2`.
          * 
          * @return builder
          * 
@@ -1144,7 +1144,7 @@ public final class PgPgUserConfigPgArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param autovacuumVacuumScaleFactor Specifies a fraction of the table size to add to autovacuum*vacuum*threshold when deciding whether to trigger a VACUUM (e.g. `0.2` for 20% of the table size). The default is `0.2`.
+         * @param autovacuumVacuumScaleFactor Specifies a fraction of the table size to add to `autovacuumVacuumThreshold` when deciding whether to trigger a VACUUM (e.g. `0.2` for 20% of the table size). The default is `0.2`.
          * 
          * @return builder
          * 
@@ -1196,7 +1196,7 @@ public final class PgPgUserConfigPgArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param bgwriterFlushAfter Whenever more than bgwriter*flush*after bytes have been written by the background writer, attempt to force the OS to issue these writes to the underlying storage. Specified in kilobytes. Setting of 0 disables forced writeback. The default is `512`. Example: `512`.
+         * @param bgwriterFlushAfter Whenever more than `bgwriterFlushAfter` bytes have been written by the background writer, attempt to force the OS to issue these writes to the underlying storage. Specified in kilobytes. Setting of 0 disables forced writeback. The default is `512`. Example: `512`.
          * 
          * @return builder
          * 
@@ -1207,7 +1207,7 @@ public final class PgPgUserConfigPgArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param bgwriterFlushAfter Whenever more than bgwriter*flush*after bytes have been written by the background writer, attempt to force the OS to issue these writes to the underlying storage. Specified in kilobytes. Setting of 0 disables forced writeback. The default is `512`. Example: `512`.
+         * @param bgwriterFlushAfter Whenever more than `bgwriterFlushAfter` bytes have been written by the background writer, attempt to force the OS to issue these writes to the underlying storage. Specified in kilobytes. Setting of 0 disables forced writeback. The default is `512`. Example: `512`.
          * 
          * @return builder
          * 
@@ -1238,7 +1238,7 @@ public final class PgPgUserConfigPgArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param bgwriterLruMultiplier The average recent need for new buffers is multiplied by bgwriter*lru*multiplier to arrive at an estimate of the number that will be needed during the next round, (up to bgwriter*lru*maxpages). 1.0 represents a “just in time” policy of writing exactly the number of buffers predicted to be needed. Larger values provide some cushion against spikes in demand, while smaller values intentionally leave writes to be done by server processes. The default is `2.0`. Example: `2`.
+         * @param bgwriterLruMultiplier The average recent need for new buffers is multiplied by `bgwriterLruMultiplier` to arrive at an estimate of the number that will be needed during the next round, (up to `bgwriterLruMaxpages`). `1.0` represents a “just in time” policy of writing exactly the number of buffers predicted to be needed. Larger values provide some cushion against spikes in demand, while smaller values intentionally leave writes to be done by server processes. The default is `2.0`. Example: `2`.
          * 
          * @return builder
          * 
@@ -1249,7 +1249,7 @@ public final class PgPgUserConfigPgArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param bgwriterLruMultiplier The average recent need for new buffers is multiplied by bgwriter*lru*multiplier to arrive at an estimate of the number that will be needed during the next round, (up to bgwriter*lru*maxpages). 1.0 represents a “just in time” policy of writing exactly the number of buffers predicted to be needed. Larger values provide some cushion against spikes in demand, while smaller values intentionally leave writes to be done by server processes. The default is `2.0`. Example: `2`.
+         * @param bgwriterLruMultiplier The average recent need for new buffers is multiplied by `bgwriterLruMultiplier` to arrive at an estimate of the number that will be needed during the next round, (up to `bgwriterLruMaxpages`). `1.0` represents a “just in time” policy of writing exactly the number of buffers predicted to be needed. Larger values provide some cushion against spikes in demand, while smaller values intentionally leave writes to be done by server processes. The default is `2.0`. Example: `2`.
          * 
          * @return builder
          * 
@@ -1343,7 +1343,7 @@ public final class PgPgUserConfigPgArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param ioMaxCombineLimit EXPERIMENTAL: Controls the largest I/O size in operations that combine I/O in 8kB units, and silently limits the user-settable parameter io*combine*limit. Version 18 and up only. Changing this parameter causes a service restart. Default: `16`.
+         * @param ioMaxCombineLimit EXPERIMENTAL: Controls the largest I/O size in operations that combine I/O in 8kB units, and silently limits the user-settable parameter `ioCombineLimit`. Version 18 and up only. Changing this parameter causes a service restart. Default: `16`.
          * 
          * @return builder
          * 
@@ -1354,7 +1354,7 @@ public final class PgPgUserConfigPgArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param ioMaxCombineLimit EXPERIMENTAL: Controls the largest I/O size in operations that combine I/O in 8kB units, and silently limits the user-settable parameter io*combine*limit. Version 18 and up only. Changing this parameter causes a service restart. Default: `16`.
+         * @param ioMaxCombineLimit EXPERIMENTAL: Controls the largest I/O size in operations that combine I/O in 8kB units, and silently limits the user-settable parameter `ioCombineLimit`. Version 18 and up only. Changing this parameter causes a service restart. Default: `16`.
          * 
          * @return builder
          * 
@@ -1406,7 +1406,7 @@ public final class PgPgUserConfigPgArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param ioWorkers EXPERIMENTAL: Number of IO worker processes, for io_method=worker. Version 18 and up only.
+         * @param ioWorkers EXPERIMENTAL: Number of IO worker processes, for `io_method=worker`. Version 18 and up only.
          * 
          * @return builder
          * 
@@ -1417,7 +1417,7 @@ public final class PgPgUserConfigPgArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param ioWorkers EXPERIMENTAL: Number of IO worker processes, for io_method=worker. Version 18 and up only.
+         * @param ioWorkers EXPERIMENTAL: Number of IO worker processes, for `io_method=worker`. Version 18 and up only.
          * 
          * @return builder
          * 
@@ -1511,7 +1511,7 @@ public final class PgPgUserConfigPgArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param logMinDurationStatement Log statements that take more than this number of milliseconds to run, -1 disables.
+         * @param logMinDurationStatement Log statements that take more than this number of milliseconds to run, `-1` disables.
          * 
          * @return builder
          * 
@@ -1522,7 +1522,7 @@ public final class PgPgUserConfigPgArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param logMinDurationStatement Log statements that take more than this number of milliseconds to run, -1 disables.
+         * @param logMinDurationStatement Log statements that take more than this number of milliseconds to run, `-1` disables.
          * 
          * @return builder
          * 
@@ -1532,7 +1532,7 @@ public final class PgPgUserConfigPgArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param logTempFiles Log statements for each temporary file created larger than this number of kilobytes, -1 disables.
+         * @param logTempFiles Log statements for each temporary file created larger than this number of kilobytes, `-1` disables.
          * 
          * @return builder
          * 
@@ -1543,7 +1543,7 @@ public final class PgPgUserConfigPgArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param logTempFiles Log statements for each temporary file created larger than this number of kilobytes, -1 disables.
+         * @param logTempFiles Log statements for each temporary file created larger than this number of kilobytes, `-1` disables.
          * 
          * @return builder
          * 
@@ -1616,7 +1616,7 @@ public final class PgPgUserConfigPgArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param maxLogicalReplicationWorkers PostgreSQL maximum logical replication workers (taken from the pool defined by max*worker*processes). The default is `4` (upstream default). Changing this parameter causes a service restart.
+         * @param maxLogicalReplicationWorkers PostgreSQL maximum logical replication workers (taken from the pool defined by `maxWorkerProcesses`). The default is `4` (upstream default). Changing this parameter causes a service restart.
          * 
          * @return builder
          * 
@@ -1627,7 +1627,7 @@ public final class PgPgUserConfigPgArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param maxLogicalReplicationWorkers PostgreSQL maximum logical replication workers (taken from the pool defined by max*worker*processes). The default is `4` (upstream default). Changing this parameter causes a service restart.
+         * @param maxLogicalReplicationWorkers PostgreSQL maximum logical replication workers (taken from the pool defined by `maxWorkerProcesses`). The default is `4` (upstream default). Changing this parameter causes a service restart.
          * 
          * @return builder
          * 
@@ -1742,7 +1742,7 @@ public final class PgPgUserConfigPgArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param maxSlotWalKeepSize PostgreSQL maximum WAL size (MB) reserved for replication slots. If `-1` is specified, replication slots may retain an unlimited amount of WAL files. The default is `-1` (upstream default). wal*keep*size minimum WAL size setting takes precedence over this.
+         * @param maxSlotWalKeepSize PostgreSQL maximum WAL size (MB) reserved for replication slots. If `-1` is specified, replication slots may retain an unlimited amount of WAL files. The default is `-1` (upstream default). `walKeepSize` minimum WAL size setting takes precedence over this.
          * 
          * @return builder
          * 
@@ -1753,7 +1753,7 @@ public final class PgPgUserConfigPgArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param maxSlotWalKeepSize PostgreSQL maximum WAL size (MB) reserved for replication slots. If `-1` is specified, replication slots may retain an unlimited amount of WAL files. The default is `-1` (upstream default). wal*keep*size minimum WAL size setting takes precedence over this.
+         * @param maxSlotWalKeepSize PostgreSQL maximum WAL size (MB) reserved for replication slots. If `-1` is specified, replication slots may retain an unlimited amount of WAL files. The default is `-1` (upstream default). `walKeepSize` minimum WAL size setting takes precedence over this.
          * 
          * @return builder
          * 
@@ -1910,7 +1910,7 @@ public final class PgPgUserConfigPgArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param pgPartmanBgwDotInterval Sets the time interval in seconds to run pg_partman&#39;s scheduled tasks. The default is `3600`. Example: `3600`.
+         * @param pgPartmanBgwDotInterval Sets the time interval in seconds to run `pgPartman`&#39;s scheduled tasks. The default is `3600`. Example: `3600`.
          * 
          * @return builder
          * 
@@ -1921,7 +1921,7 @@ public final class PgPgUserConfigPgArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param pgPartmanBgwDotInterval Sets the time interval in seconds to run pg_partman&#39;s scheduled tasks. The default is `3600`. Example: `3600`.
+         * @param pgPartmanBgwDotInterval Sets the time interval in seconds to run `pgPartman`&#39;s scheduled tasks. The default is `3600`. Example: `3600`.
          * 
          * @return builder
          * 
@@ -1931,7 +1931,7 @@ public final class PgPgUserConfigPgArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param pgPartmanBgwDotRole Controls which role to use for pg_partman&#39;s scheduled background tasks. Example: `myrolename`.
+         * @param pgPartmanBgwDotRole Controls which role to use for `pgPartman`&#39;s scheduled background tasks. Example: `myrolename`.
          * 
          * @return builder
          * 
@@ -1942,7 +1942,7 @@ public final class PgPgUserConfigPgArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param pgPartmanBgwDotRole Controls which role to use for pg_partman&#39;s scheduled background tasks. Example: `myrolename`.
+         * @param pgPartmanBgwDotRole Controls which role to use for `pgPartman`&#39;s scheduled background tasks. Example: `myrolename`.
          * 
          * @return builder
          * 
@@ -2057,7 +2057,7 @@ public final class PgPgUserConfigPgArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param tempFileLimit PostgreSQL temporary file limit in KiB, -1 for unlimited.
+         * @param tempFileLimit PostgreSQL temporary file limit in KiB, `-1` for unlimited.
          * 
          * @return builder
          * 
@@ -2068,7 +2068,7 @@ public final class PgPgUserConfigPgArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param tempFileLimit PostgreSQL temporary file limit in KiB, -1 for unlimited.
+         * @param tempFileLimit PostgreSQL temporary file limit in KiB, `-1` for unlimited.
          * 
          * @return builder
          * 

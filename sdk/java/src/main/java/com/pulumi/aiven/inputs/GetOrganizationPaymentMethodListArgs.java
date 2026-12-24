@@ -35,14 +35,14 @@ public final class GetOrganizationPaymentMethodListArgs extends com.pulumi.resou
     }
 
     /**
-     * Payment Methods.
+     * Payment Methods
      * 
      */
     @Import(name="paymentMethods")
     private @Nullable Output<List<GetOrganizationPaymentMethodListPaymentMethodArgs>> paymentMethods;
 
     /**
-     * @return Payment Methods.
+     * @return Payment Methods
      * 
      */
     public Optional<Output<List<GetOrganizationPaymentMethodListPaymentMethodArgs>>> paymentMethods() {
@@ -104,7 +104,7 @@ public final class GetOrganizationPaymentMethodListArgs extends com.pulumi.resou
         }
 
         /**
-         * @param paymentMethods Payment Methods.
+         * @param paymentMethods Payment Methods
          * 
          * @return builder
          * 
@@ -115,7 +115,7 @@ public final class GetOrganizationPaymentMethodListArgs extends com.pulumi.resou
         }
 
         /**
-         * @param paymentMethods Payment Methods.
+         * @param paymentMethods Payment Methods
          * 
          * @return builder
          * 
@@ -125,7 +125,7 @@ public final class GetOrganizationPaymentMethodListArgs extends com.pulumi.resou
         }
 
         /**
-         * @param paymentMethods Payment Methods.
+         * @param paymentMethods Payment Methods
          * 
          * @return builder
          * 

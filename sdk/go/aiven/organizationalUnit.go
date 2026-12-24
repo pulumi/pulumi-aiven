@@ -28,14 +28,14 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			exampleOrganization, err := aiven.NewOrganization(ctx, "example", &aiven.OrganizationArgs{
-//				Name: pulumi.String("Aiven Ltd"),
-//			})
+//			example, err := aiven.GetOrganization(ctx, &aiven.LookupOrganizationArgs{
+//				Name: pulumi.StringRef("Aiven Ltd"),
+//			}, nil)
 //			if err != nil {
 //				return err
 //			}
 //			_, err = aiven.NewOrganizationalUnit(ctx, "example", &aiven.OrganizationalUnitArgs{
-//				ParentId: exampleOrganization.ID(),
+//				ParentId: pulumi.String(example.Id),
 //				Name:     pulumi.String("Aiven Ltd"),
 //			})
 //			if err != nil {
@@ -52,6 +52,8 @@ import (
 // ```sh
 // $ pulumi import aiven:index/organizationalUnit:OrganizationalUnit example ORGANIZATIONAL_UNIT_ID
 // ```
+//
+// With Terraform 1.12 or later, you can also import using resource identity:
 type OrganizationalUnit struct {
 	pulumi.CustomResourceState
 

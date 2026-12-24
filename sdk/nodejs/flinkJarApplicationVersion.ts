@@ -7,7 +7,7 @@ import * as outputs from "./types/output";
 import * as utilities from "./utilities";
 
 /**
- * Creates and manages a version of an [Aiven for Apache Flink® jar application](https://aiven.io/docs/products/flink/howto/create-jar-application). The jar file is uploaded to the pre-signed URL the API returns, and editing the file creates a new version. Requires the `aiven.Flink` service to have `flink_user_config.custom_code` enabled, which allows uploading and deploying custom JARs. If this resource is missing (for example, after a service power off), it's removed from the state and a new create plan is generated.
+ * Creates and manages a version of an [Aiven for Apache Flink® jar application](https://aiven.io/docs/products/flink/howto/create-jar-application). The jar file is uploaded to the pre-signed URL the API returns, and editing the file creates a new version. Requires the `aiven.Flink` service to have `flink_user_config.custom_code` enabled, which allows uploading and deploying custom JARs. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
  *
  * > **Beta resource in limited availability**
  * This feature is in the limited availability stage and may change without notice. To enable this feature, contact the [sales team](http://aiven.io/contact). Once it's enabled, set the `PROVIDER_AIVEN_ENABLE_BETA` environment variable to use the resource.
@@ -41,6 +41,8 @@ import * as utilities from "./utilities";
  * ```sh
  * $ pulumi import aiven:index/flinkJarApplicationVersion:FlinkJarApplicationVersion example PROJECT/SERVICE_NAME/APPLICATION_ID/APPLICATION_VERSION_ID
  * ```
+ *
+ * With Terraform 1.12 or later, you can also import using resource identity:
  */
 export class FlinkJarApplicationVersion extends pulumi.CustomResource {
     /**
@@ -82,7 +84,7 @@ export class FlinkJarApplicationVersion extends pulumi.CustomResource {
     }
 
     /**
-     * Application Id. Changing this property forces recreation of the resource.
+     * Application Id. Must be a valid UUID. Changing this property forces recreation of the resource.
      */
     declare public readonly applicationId: pulumi.Output<string>;
     /**
@@ -98,7 +100,7 @@ export class FlinkJarApplicationVersion extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly createdBy: pulumi.Output<string>;
     /**
-     * Flink JarApplicationVersion FileInfo.
+     * Flink JarApplicationVersion FileInfo
      */
     declare public /*out*/ readonly fileInfos: pulumi.Output<outputs.FlinkJarApplicationVersionFileInfo[]>;
     /**
@@ -183,7 +185,7 @@ export class FlinkJarApplicationVersion extends pulumi.CustomResource {
  */
 export interface FlinkJarApplicationVersionState {
     /**
-     * Application Id. Changing this property forces recreation of the resource.
+     * Application Id. Must be a valid UUID. Changing this property forces recreation of the resource.
      */
     applicationId?: pulumi.Input<string | undefined>;
     /**
@@ -199,7 +201,7 @@ export interface FlinkJarApplicationVersionState {
      */
     createdBy?: pulumi.Input<string | undefined>;
     /**
-     * Flink JarApplicationVersion FileInfo.
+     * Flink JarApplicationVersion FileInfo
      */
     fileInfos?: pulumi.Input<pulumi.Input<inputs.FlinkJarApplicationVersionFileInfo>[] | undefined>;
     /**
@@ -230,7 +232,7 @@ export interface FlinkJarApplicationVersionState {
  */
 export interface FlinkJarApplicationVersionArgs {
     /**
-     * Application Id. Changing this property forces recreation of the resource.
+     * Application Id. Must be a valid UUID. Changing this property forces recreation of the resource.
      */
     applicationId: pulumi.Input<string>;
     /**

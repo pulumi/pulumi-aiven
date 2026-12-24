@@ -27,7 +27,7 @@ public final class GetOrganizationUserGroupListResult {
     private String organizationId;
     private @Nullable GetOrganizationUserGroupListTimeouts timeouts;
     /**
-     * @return User Groups.
+     * @return User Groups
      * 
      */
     private @Nullable List<GetOrganizationUserGroupListUserGroup> userGroups;
@@ -51,7 +51,7 @@ public final class GetOrganizationUserGroupListResult {
         return Optional.ofNullable(this.timeouts);
     }
     /**
-     * @return User Groups.
+     * @return User Groups
      * 
      */
     public List<GetOrganizationUserGroupListUserGroup> userGroups() {

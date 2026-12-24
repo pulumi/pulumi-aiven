@@ -12,7 +12,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// Creates and manages an AWS VPC peering connection with an Aiven Organization VPC. If this resource is missing (for example, after a service power off), it's removed from the state and a new create plan is generated.
+// Creates and manages an AWS VPC peering connection with an Aiven Organization VPC. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
 //
 // ## Example Usage
 //
@@ -28,14 +28,14 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			exampleOrganization, err := aiven.NewOrganization(ctx, "example", &aiven.OrganizationArgs{
-//				Name: pulumi.String("Aiven Ltd"),
-//			})
+//			example, err := aiven.GetOrganization(ctx, &aiven.LookupOrganizationArgs{
+//				Name: pulumi.StringRef("Aiven Ltd"),
+//			}, nil)
 //			if err != nil {
 //				return err
 //			}
 //			exampleOrganizationVpc, err := aiven.NewOrganizationVpc(ctx, "example", &aiven.OrganizationVpcArgs{
-//				OrganizationId: exampleOrganization.ID(),
+//				OrganizationId: pulumi.String(example.Id),
 //				CloudName:      pulumi.String("aws-eu-west-1"),
 //				NetworkCidr:    pulumi.String("10.0.0.0/24"),
 //			})
@@ -43,7 +43,7 @@ import (
 //				return err
 //			}
 //			_, err = aiven.NewAwsOrgVpcPeeringConnection(ctx, "example", &aiven.AwsOrgVpcPeeringConnectionArgs{
-//				OrganizationId:    exampleOrganization.ID(),
+//				OrganizationId:    pulumi.String(example.Id),
 //				OrganizationVpcId: exampleOrganizationVpc.OrganizationVpcId,
 //				AwsAccountId:      pulumi.String("123456789012"),
 //				AwsVpcId:          pulumi.String("vpc-2f09a348"),
@@ -63,6 +63,8 @@ import (
 // ```sh
 // $ pulumi import aiven:index/awsOrgVpcPeeringConnection:AwsOrgVpcPeeringConnection example ORGANIZATION_ID/ORGANIZATION_VPC_ID/AWS_ACCOUNT_ID/AWS_VPC_ID/AWS_VPC_REGION
 // ```
+//
+// With Terraform 1.12 or later, you can also import using resource identity:
 type AwsOrgVpcPeeringConnection struct {
 	pulumi.CustomResourceState
 
@@ -76,7 +78,7 @@ type AwsOrgVpcPeeringConnection struct {
 	AwsVpcRegion pulumi.StringOutput `pulumi:"awsVpcRegion"`
 	// ID of an organization. Changing this property forces recreation of the resource.
 	OrganizationId pulumi.StringOutput `pulumi:"organizationId"`
-	// Organization VPC ID. Changing this property forces recreation of the resource.
+	// Organization VPC ID. Must be a valid UUID. Changing this property forces recreation of the resource.
 	OrganizationVpcId pulumi.StringOutput `pulumi:"organizationVpcId"`
 	// Organization peering connection ID.
 	PeeringConnectionId pulumi.StringOutput `pulumi:"peeringConnectionId"`
@@ -140,7 +142,7 @@ type awsOrgVpcPeeringConnectionState struct {
 	AwsVpcRegion *string `pulumi:"awsVpcRegion"`
 	// ID of an organization. Changing this property forces recreation of the resource.
 	OrganizationId *string `pulumi:"organizationId"`
-	// Organization VPC ID. Changing this property forces recreation of the resource.
+	// Organization VPC ID. Must be a valid UUID. Changing this property forces recreation of the resource.
 	OrganizationVpcId *string `pulumi:"organizationVpcId"`
 	// Organization peering connection ID.
 	PeeringConnectionId *string `pulumi:"peeringConnectionId"`
@@ -160,7 +162,7 @@ type AwsOrgVpcPeeringConnectionState struct {
 	AwsVpcRegion pulumi.StringPtrInput
 	// ID of an organization. Changing this property forces recreation of the resource.
 	OrganizationId pulumi.StringPtrInput
-	// Organization VPC ID. Changing this property forces recreation of the resource.
+	// Organization VPC ID. Must be a valid UUID. Changing this property forces recreation of the resource.
 	OrganizationVpcId pulumi.StringPtrInput
 	// Organization peering connection ID.
 	PeeringConnectionId pulumi.StringPtrInput
@@ -188,7 +190,7 @@ type awsOrgVpcPeeringConnectionArgs struct {
 	AwsVpcRegion string `pulumi:"awsVpcRegion"`
 	// ID of an organization. Changing this property forces recreation of the resource.
 	OrganizationId string `pulumi:"organizationId"`
-	// Organization VPC ID. Changing this property forces recreation of the resource.
+	// Organization VPC ID. Must be a valid UUID. Changing this property forces recreation of the resource.
 	OrganizationVpcId string                              `pulumi:"organizationVpcId"`
 	Timeouts          *AwsOrgVpcPeeringConnectionTimeouts `pulumi:"timeouts"`
 }
@@ -203,7 +205,7 @@ type AwsOrgVpcPeeringConnectionArgs struct {
 	AwsVpcRegion pulumi.StringInput
 	// ID of an organization. Changing this property forces recreation of the resource.
 	OrganizationId pulumi.StringInput
-	// Organization VPC ID. Changing this property forces recreation of the resource.
+	// Organization VPC ID. Must be a valid UUID. Changing this property forces recreation of the resource.
 	OrganizationVpcId pulumi.StringInput
 	Timeouts          AwsOrgVpcPeeringConnectionTimeoutsPtrInput
 }
@@ -320,7 +322,7 @@ func (o AwsOrgVpcPeeringConnectionOutput) OrganizationId() pulumi.StringOutput {
 	return o.ApplyT(func(v *AwsOrgVpcPeeringConnection) pulumi.StringOutput { return v.OrganizationId }).(pulumi.StringOutput)
 }
 
-// Organization VPC ID. Changing this property forces recreation of the resource.
+// Organization VPC ID. Must be a valid UUID. Changing this property forces recreation of the resource.
 func (o AwsOrgVpcPeeringConnectionOutput) OrganizationVpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v *AwsOrgVpcPeeringConnection) pulumi.StringOutput { return v.OrganizationVpcId }).(pulumi.StringOutput)
 }

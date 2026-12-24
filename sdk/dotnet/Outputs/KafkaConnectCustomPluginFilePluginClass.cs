@@ -34,11 +34,11 @@ namespace Pulumi.Aiven.Outputs
         /// </summary>
         public readonly string? DocUrl;
         /// <summary>
-        /// Fully qualified connector class name. Immutable after creation.
+        /// Fully qualified plugin class name. Immutable after creation.
         /// </summary>
         public readonly string? PluginClass;
         /// <summary>
-        /// Type of plugin class: source, sink, transformation. The possible values are `Sink`, `Source` and `Transformation`.
+        /// Type of plugin class: source, sink, transformation, predicate, converter, `HeaderConverter`. The possible values are `Converter`, `HeaderConverter`, `Predicate`, `Sink`, `Source` and `Transformation`.
         /// </summary>
         public readonly string? PluginClassType;
         /// <summary>

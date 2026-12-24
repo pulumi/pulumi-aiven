@@ -5,6 +5,7 @@ package com.pulumi.aiven.outputs;
 
 import com.pulumi.aiven.outputs.GetServiceIntegrationMetricsUserConfigSourceMysql;
 import com.pulumi.core.annotations.CustomType;
+import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Integer;
 import java.lang.String;
 import java.util.Objects;
@@ -17,17 +18,17 @@ public final class GetServiceIntegrationMetricsUserConfig {
      * @return Name of the database where to store metric datapoints. Only affects PostgreSQL destinations. Defaults to `metrics`. Note that this must be the same for all metrics integrations that write data to the same PostgreSQL service.
      * 
      */
-    private @Nullable String database;
+    private String database;
     /**
      * @return Number of days to keep old metrics. Only affects PostgreSQL destinations. Set to 0 for no automatic cleanup. Defaults to 30 days.
      * 
      */
-    private @Nullable Integer retentionDays;
+    private Integer retentionDays;
     /**
      * @return Name of a user that can be used to read metrics. This will be used for Grafana integration (if enabled) to prevent Grafana users from making undesired changes. Only affects PostgreSQL destinations. Defaults to `metricsReader`. Note that this must be the same for all metrics integrations that write data to the same PostgreSQL service.
      * 
      */
-    private @Nullable String roUsername;
+    private String roUsername;
     /**
      * @return Configuration options for metrics where source service is MySQL
      * 
@@ -37,29 +38,29 @@ public final class GetServiceIntegrationMetricsUserConfig {
      * @return Name of the user used to write metrics. Only affects PostgreSQL destinations. Defaults to `metricsWriter`. Note that this must be the same for all metrics integrations that write data to the same PostgreSQL service.
      * 
      */
-    private @Nullable String username;
+    private String username;
 
     private GetServiceIntegrationMetricsUserConfig() {}
     /**
      * @return Name of the database where to store metric datapoints. Only affects PostgreSQL destinations. Defaults to `metrics`. Note that this must be the same for all metrics integrations that write data to the same PostgreSQL service.
      * 
      */
-    public Optional<String> database() {
-        return Optional.ofNullable(this.database);
+    public String database() {
+        return this.database;
     }
     /**
      * @return Number of days to keep old metrics. Only affects PostgreSQL destinations. Set to 0 for no automatic cleanup. Defaults to 30 days.
      * 
      */
-    public Optional<Integer> retentionDays() {
-        return Optional.ofNullable(this.retentionDays);
+    public Integer retentionDays() {
+        return this.retentionDays;
     }
     /**
      * @return Name of a user that can be used to read metrics. This will be used for Grafana integration (if enabled) to prevent Grafana users from making undesired changes. Only affects PostgreSQL destinations. Defaults to `metricsReader`. Note that this must be the same for all metrics integrations that write data to the same PostgreSQL service.
      * 
      */
-    public Optional<String> roUsername() {
-        return Optional.ofNullable(this.roUsername);
+    public String roUsername() {
+        return this.roUsername;
     }
     /**
      * @return Configuration options for metrics where source service is MySQL
@@ -72,8 +73,8 @@ public final class GetServiceIntegrationMetricsUserConfig {
      * @return Name of the user used to write metrics. Only affects PostgreSQL destinations. Defaults to `metricsWriter`. Note that this must be the same for all metrics integrations that write data to the same PostgreSQL service.
      * 
      */
-    public Optional<String> username() {
-        return Optional.ofNullable(this.username);
+    public String username() {
+        return this.username;
     }
 
     public static Builder builder() {
@@ -85,11 +86,11 @@ public final class GetServiceIntegrationMetricsUserConfig {
     }
     @CustomType.Builder
     public static final class Builder {
-        private @Nullable String database;
-        private @Nullable Integer retentionDays;
-        private @Nullable String roUsername;
+        private String database;
+        private Integer retentionDays;
+        private String roUsername;
         private @Nullable GetServiceIntegrationMetricsUserConfigSourceMysql sourceMysql;
-        private @Nullable String username;
+        private String username;
         public Builder() {}
         public Builder(GetServiceIntegrationMetricsUserConfig defaults) {
     	      Objects.requireNonNull(defaults);
@@ -101,20 +102,26 @@ public final class GetServiceIntegrationMetricsUserConfig {
         }
 
         @CustomType.Setter
-        public Builder database(@Nullable String database) {
-
+        public Builder database(String database) {
+            if (database == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationMetricsUserConfig", "database");
+            }
             this.database = database;
             return this;
         }
         @CustomType.Setter
-        public Builder retentionDays(@Nullable Integer retentionDays) {
-
+        public Builder retentionDays(Integer retentionDays) {
+            if (retentionDays == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationMetricsUserConfig", "retentionDays");
+            }
             this.retentionDays = retentionDays;
             return this;
         }
         @CustomType.Setter
-        public Builder roUsername(@Nullable String roUsername) {
-
+        public Builder roUsername(String roUsername) {
+            if (roUsername == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationMetricsUserConfig", "roUsername");
+            }
             this.roUsername = roUsername;
             return this;
         }
@@ -125,8 +132,10 @@ public final class GetServiceIntegrationMetricsUserConfig {
             return this;
         }
         @CustomType.Setter
-        public Builder username(@Nullable String username) {
-
+        public Builder username(String username) {
+            if (username == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationMetricsUserConfig", "username");
+            }
             this.username = username;
             return this;
         }

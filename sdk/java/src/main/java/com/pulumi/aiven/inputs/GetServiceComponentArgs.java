@@ -33,14 +33,14 @@ public final class GetServiceComponentArgs extends com.pulumi.resources.InvokeAr
     }
 
     /**
-     * Kafka authentication method. This is a value specific to the &#39;kafka&#39; service component. The possible values are `certificate` and `sasl`.
+     * Kafka authentication method. This is a value specific to the `kafka` service component. The possible values are `certificate` and `sasl`.
      * 
      */
     @Import(name="kafkaAuthenticationMethod")
     private @Nullable Output<String> kafkaAuthenticationMethod;
 
     /**
-     * @return Kafka authentication method. This is a value specific to the &#39;kafka&#39; service component. The possible values are `certificate` and `sasl`.
+     * @return Kafka authentication method. This is a value specific to the `kafka` service component. The possible values are `certificate` and `sasl`.
      * 
      */
     public Optional<Output<String>> kafkaAuthenticationMethod() {
@@ -138,14 +138,14 @@ public final class GetServiceComponentArgs extends com.pulumi.resources.InvokeAr
     }
 
     /**
-     * DNS usage name. The possible values are `disasterRecovery`, `haReplica`, `primary` and `replica`.
+     * DNS usage name. The possible values are `disasterRecovery`, `haReplica`, `node`, `primary`, `replica` and `shard`.
      * 
      */
     @Import(name="usage")
     private @Nullable Output<String> usage;
 
     /**
-     * @return DNS usage name. The possible values are `disasterRecovery`, `haReplica`, `primary` and `replica`.
+     * @return DNS usage name. The possible values are `disasterRecovery`, `haReplica`, `node`, `primary`, `replica` and `shard`.
      * 
      */
     public Optional<Output<String>> usage() {
@@ -206,7 +206,7 @@ public final class GetServiceComponentArgs extends com.pulumi.resources.InvokeAr
         }
 
         /**
-         * @param kafkaAuthenticationMethod Kafka authentication method. This is a value specific to the &#39;kafka&#39; service component. The possible values are `certificate` and `sasl`.
+         * @param kafkaAuthenticationMethod Kafka authentication method. This is a value specific to the `kafka` service component. The possible values are `certificate` and `sasl`.
          * 
          * @return builder
          * 
@@ -217,7 +217,7 @@ public final class GetServiceComponentArgs extends com.pulumi.resources.InvokeAr
         }
 
         /**
-         * @param kafkaAuthenticationMethod Kafka authentication method. This is a value specific to the &#39;kafka&#39; service component. The possible values are `certificate` and `sasl`.
+         * @param kafkaAuthenticationMethod Kafka authentication method. This is a value specific to the `kafka` service component. The possible values are `certificate` and `sasl`.
          * 
          * @return builder
          * 
@@ -353,7 +353,7 @@ public final class GetServiceComponentArgs extends com.pulumi.resources.InvokeAr
         }
 
         /**
-         * @param usage DNS usage name. The possible values are `disasterRecovery`, `haReplica`, `primary` and `replica`.
+         * @param usage DNS usage name. The possible values are `disasterRecovery`, `haReplica`, `node`, `primary`, `replica` and `shard`.
          * 
          * @return builder
          * 
@@ -364,7 +364,7 @@ public final class GetServiceComponentArgs extends com.pulumi.resources.InvokeAr
         }
 
         /**
-         * @param usage DNS usage name. The possible values are `disasterRecovery`, `haReplica`, `primary` and `replica`.
+         * @param usage DNS usage name. The possible values are `disasterRecovery`, `haReplica`, `node`, `primary`, `replica` and `shard`.
          * 
          * @return builder
          * 

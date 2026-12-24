@@ -14,31 +14,31 @@ namespace Pulumi.Aiven.Outputs
     public sealed class GetServiceIntegrationKafkaConnectUserConfigKafkaConnectResult
     {
         /// <summary>
-        /// The name of the topic where connector and task configuration data are stored.This must be the same for all workers with the same group_id. Example: `__connect_configs`.
+        /// The name of the topic where connector and task configuration data are stored.This must be the same for all workers with the same `GroupId`. Example: `__connect_configs`.
         /// </summary>
-        public readonly string? ConfigStorageTopic;
+        public readonly string ConfigStorageTopic;
         /// <summary>
         /// A unique string that identifies the Connect cluster group this worker belongs to. Example: `Connect`.
         /// </summary>
-        public readonly string? GroupId;
+        public readonly string GroupId;
         /// <summary>
-        /// The name of the topic where connector and task configuration offsets are stored.This must be the same for all workers with the same group_id. Example: `__connect_offsets`.
+        /// The name of the topic where connector and task configuration offsets are stored.This must be the same for all workers with the same `GroupId`. Example: `__connect_offsets`.
         /// </summary>
-        public readonly string? OffsetStorageTopic;
+        public readonly string OffsetStorageTopic;
         /// <summary>
-        /// The name of the topic where connector and task configuration status updates are stored.This must be the same for all workers with the same group_id. Example: `__connect_status`.
+        /// The name of the topic where connector and task configuration status updates are stored.This must be the same for all workers with the same `GroupId`. Example: `__connect_status`.
         /// </summary>
-        public readonly string? StatusStorageTopic;
+        public readonly string StatusStorageTopic;
 
         [OutputConstructor]
         private GetServiceIntegrationKafkaConnectUserConfigKafkaConnectResult(
-            string? configStorageTopic,
+            string configStorageTopic,
 
-            string? groupId,
+            string groupId,
 
-            string? offsetStorageTopic,
+            string offsetStorageTopic,
 
-            string? statusStorageTopic)
+            string statusStorageTopic)
         {
             ConfigStorageTopic = configStorageTopic;
             GroupId = groupId;

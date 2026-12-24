@@ -12,7 +12,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// Creates and manages an Aiven for Apache Kafka® [topic](https://aiven.io/docs/products/kafka/concepts). If this resource is missing (for example, after a service power off), it's removed from the state and a new create plan is generated.
+// Creates and manages an Aiven for Apache Kafka® [topic](https://aiven.io/docs/products/kafka/concepts). If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
 //
 // ## Example Usage
 //
@@ -36,14 +36,8 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			exampleOrganization, err := aiven.NewOrganization(ctx, "example", &aiven.OrganizationArgs{
-//				Name: pulumi.String("Aiven Ltd"),
-//			})
-//			if err != nil {
-//				return err
-//			}
 //			exampleOrganizationUserGroup, err := aiven.NewOrganizationUserGroup(ctx, "example", &aiven.OrganizationUserGroupArgs{
-//				OrganizationId: exampleOrganization.ID(),
+//				OrganizationId: pulumi.String("org1a23f456789"),
 //				Description:    pulumi.String("The group of admins for the organization"),
 //				Name:           pulumi.String("Admin Users"),
 //			})
@@ -111,10 +105,12 @@ import (
 // ```sh
 // $ pulumi import aiven:index/kafkaTopic:KafkaTopic example PROJECT/SERVICE_NAME/TOPIC_NAME
 // ```
+//
+// With Terraform 1.12 or later, you can also import using resource identity:
 type KafkaTopic struct {
 	pulumi.CustomResourceState
 
-	// [Advanced parameters](https://aiven.io/docs/products/kafka/reference/advanced-params) to configure topics. Removing the block won't reset the topic configuration to default values. Instead, the topic will retain its last known configuration.
+	// [Advanced parameters](https://aiven.io/docs/products/kafka/reference/advanced-params) to configure topics. Removing the block won't reset the topic configuration to default values. Instead, the topic will retain its last known configuration
 	Config KafkaTopicConfigPtrOutput `pulumi:"config"`
 	// The user group that owns this topic. Length must be between `1` and `36`.
 	OwnerUserGroupId pulumi.StringPtrOutput `pulumi:"ownerUserGroupId"`
@@ -126,9 +122,9 @@ type KafkaTopic struct {
 	Replication pulumi.IntOutput `pulumi:"replication"`
 	// Service name. Changing this property forces recreation of the resource.
 	ServiceName pulumi.StringOutput `pulumi:"serviceName"`
-	// Topic tags.
+	// Topic tags
 	Tags KafkaTopicTagArrayOutput `pulumi:"tags"`
-	// Client-side deletion protection that prevents the resource from being deleted by Terraform. **Resource can still be deleted in the Aiven Console**. The default value is `false`. **Deprecated**: Instead, use `preventDestroy`
+	// Client-side deletion protection that prevents the resource from being deleted by Terraform. **Resource can still be deleted in the Aiven Console**. The default value is `false`. **Deprecated**: Instead, use `preventDestroy`.
 	//
 	// Deprecated: Instead, use [`preventDestroy`](https://developer.hashicorp.com/terraform/tutorials/state/resource-lifecycle#prevent-resource-deletion)
 	TerminationProtection pulumi.BoolOutput           `pulumi:"terminationProtection"`
@@ -184,7 +180,7 @@ func GetKafkaTopic(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering KafkaTopic resources.
 type kafkaTopicState struct {
-	// [Advanced parameters](https://aiven.io/docs/products/kafka/reference/advanced-params) to configure topics. Removing the block won't reset the topic configuration to default values. Instead, the topic will retain its last known configuration.
+	// [Advanced parameters](https://aiven.io/docs/products/kafka/reference/advanced-params) to configure topics. Removing the block won't reset the topic configuration to default values. Instead, the topic will retain its last known configuration
 	Config *KafkaTopicConfig `pulumi:"config"`
 	// The user group that owns this topic. Length must be between `1` and `36`.
 	OwnerUserGroupId *string `pulumi:"ownerUserGroupId"`
@@ -196,9 +192,9 @@ type kafkaTopicState struct {
 	Replication *int `pulumi:"replication"`
 	// Service name. Changing this property forces recreation of the resource.
 	ServiceName *string `pulumi:"serviceName"`
-	// Topic tags.
+	// Topic tags
 	Tags []KafkaTopicTag `pulumi:"tags"`
-	// Client-side deletion protection that prevents the resource from being deleted by Terraform. **Resource can still be deleted in the Aiven Console**. The default value is `false`. **Deprecated**: Instead, use `preventDestroy`
+	// Client-side deletion protection that prevents the resource from being deleted by Terraform. **Resource can still be deleted in the Aiven Console**. The default value is `false`. **Deprecated**: Instead, use `preventDestroy`.
 	//
 	// Deprecated: Instead, use [`preventDestroy`](https://developer.hashicorp.com/terraform/tutorials/state/resource-lifecycle#prevent-resource-deletion)
 	TerminationProtection *bool               `pulumi:"terminationProtection"`
@@ -210,7 +206,7 @@ type kafkaTopicState struct {
 }
 
 type KafkaTopicState struct {
-	// [Advanced parameters](https://aiven.io/docs/products/kafka/reference/advanced-params) to configure topics. Removing the block won't reset the topic configuration to default values. Instead, the topic will retain its last known configuration.
+	// [Advanced parameters](https://aiven.io/docs/products/kafka/reference/advanced-params) to configure topics. Removing the block won't reset the topic configuration to default values. Instead, the topic will retain its last known configuration
 	Config KafkaTopicConfigPtrInput
 	// The user group that owns this topic. Length must be between `1` and `36`.
 	OwnerUserGroupId pulumi.StringPtrInput
@@ -222,9 +218,9 @@ type KafkaTopicState struct {
 	Replication pulumi.IntPtrInput
 	// Service name. Changing this property forces recreation of the resource.
 	ServiceName pulumi.StringPtrInput
-	// Topic tags.
+	// Topic tags
 	Tags KafkaTopicTagArrayInput
-	// Client-side deletion protection that prevents the resource from being deleted by Terraform. **Resource can still be deleted in the Aiven Console**. The default value is `false`. **Deprecated**: Instead, use `preventDestroy`
+	// Client-side deletion protection that prevents the resource from being deleted by Terraform. **Resource can still be deleted in the Aiven Console**. The default value is `false`. **Deprecated**: Instead, use `preventDestroy`.
 	//
 	// Deprecated: Instead, use [`preventDestroy`](https://developer.hashicorp.com/terraform/tutorials/state/resource-lifecycle#prevent-resource-deletion)
 	TerminationProtection pulumi.BoolPtrInput
@@ -246,7 +242,7 @@ func KafkaTopicExists(ctx *pulumi.Context,
 }
 
 type kafkaTopicArgs struct {
-	// [Advanced parameters](https://aiven.io/docs/products/kafka/reference/advanced-params) to configure topics. Removing the block won't reset the topic configuration to default values. Instead, the topic will retain its last known configuration.
+	// [Advanced parameters](https://aiven.io/docs/products/kafka/reference/advanced-params) to configure topics. Removing the block won't reset the topic configuration to default values. Instead, the topic will retain its last known configuration
 	Config *KafkaTopicConfig `pulumi:"config"`
 	// The user group that owns this topic. Length must be between `1` and `36`.
 	OwnerUserGroupId *string `pulumi:"ownerUserGroupId"`
@@ -258,9 +254,9 @@ type kafkaTopicArgs struct {
 	Replication int `pulumi:"replication"`
 	// Service name. Changing this property forces recreation of the resource.
 	ServiceName string `pulumi:"serviceName"`
-	// Topic tags.
+	// Topic tags
 	Tags []KafkaTopicTag `pulumi:"tags"`
-	// Client-side deletion protection that prevents the resource from being deleted by Terraform. **Resource can still be deleted in the Aiven Console**. The default value is `false`. **Deprecated**: Instead, use `preventDestroy`
+	// Client-side deletion protection that prevents the resource from being deleted by Terraform. **Resource can still be deleted in the Aiven Console**. The default value is `false`. **Deprecated**: Instead, use `preventDestroy`.
 	//
 	// Deprecated: Instead, use [`preventDestroy`](https://developer.hashicorp.com/terraform/tutorials/state/resource-lifecycle#prevent-resource-deletion)
 	TerminationProtection *bool               `pulumi:"terminationProtection"`
@@ -273,7 +269,7 @@ type kafkaTopicArgs struct {
 
 // The set of arguments for constructing a KafkaTopic resource.
 type KafkaTopicArgs struct {
-	// [Advanced parameters](https://aiven.io/docs/products/kafka/reference/advanced-params) to configure topics. Removing the block won't reset the topic configuration to default values. Instead, the topic will retain its last known configuration.
+	// [Advanced parameters](https://aiven.io/docs/products/kafka/reference/advanced-params) to configure topics. Removing the block won't reset the topic configuration to default values. Instead, the topic will retain its last known configuration
 	Config KafkaTopicConfigPtrInput
 	// The user group that owns this topic. Length must be between `1` and `36`.
 	OwnerUserGroupId pulumi.StringPtrInput
@@ -285,9 +281,9 @@ type KafkaTopicArgs struct {
 	Replication pulumi.IntInput
 	// Service name. Changing this property forces recreation of the resource.
 	ServiceName pulumi.StringInput
-	// Topic tags.
+	// Topic tags
 	Tags KafkaTopicTagArrayInput
-	// Client-side deletion protection that prevents the resource from being deleted by Terraform. **Resource can still be deleted in the Aiven Console**. The default value is `false`. **Deprecated**: Instead, use `preventDestroy`
+	// Client-side deletion protection that prevents the resource from being deleted by Terraform. **Resource can still be deleted in the Aiven Console**. The default value is `false`. **Deprecated**: Instead, use `preventDestroy`.
 	//
 	// Deprecated: Instead, use [`preventDestroy`](https://developer.hashicorp.com/terraform/tutorials/state/resource-lifecycle#prevent-resource-deletion)
 	TerminationProtection pulumi.BoolPtrInput
@@ -385,7 +381,7 @@ func (o KafkaTopicOutput) ToKafkaTopicOutputWithContext(ctx context.Context) Kaf
 	return o
 }
 
-// [Advanced parameters](https://aiven.io/docs/products/kafka/reference/advanced-params) to configure topics. Removing the block won't reset the topic configuration to default values. Instead, the topic will retain its last known configuration.
+// [Advanced parameters](https://aiven.io/docs/products/kafka/reference/advanced-params) to configure topics. Removing the block won't reset the topic configuration to default values. Instead, the topic will retain its last known configuration
 func (o KafkaTopicOutput) Config() KafkaTopicConfigPtrOutput {
 	return o.ApplyT(func(v *KafkaTopic) KafkaTopicConfigPtrOutput { return v.Config }).(KafkaTopicConfigPtrOutput)
 }
@@ -415,12 +411,12 @@ func (o KafkaTopicOutput) ServiceName() pulumi.StringOutput {
 	return o.ApplyT(func(v *KafkaTopic) pulumi.StringOutput { return v.ServiceName }).(pulumi.StringOutput)
 }
 
-// Topic tags.
+// Topic tags
 func (o KafkaTopicOutput) Tags() KafkaTopicTagArrayOutput {
 	return o.ApplyT(func(v *KafkaTopic) KafkaTopicTagArrayOutput { return v.Tags }).(KafkaTopicTagArrayOutput)
 }
 
-// Client-side deletion protection that prevents the resource from being deleted by Terraform. **Resource can still be deleted in the Aiven Console**. The default value is `false`. **Deprecated**: Instead, use `preventDestroy`
+// Client-side deletion protection that prevents the resource from being deleted by Terraform. **Resource can still be deleted in the Aiven Console**. The default value is `false`. **Deprecated**: Instead, use `preventDestroy`.
 //
 // Deprecated: Instead, use [`preventDestroy`](https://developer.hashicorp.com/terraform/tutorials/state/resource-lifecycle#prevent-resource-deletion)
 func (o KafkaTopicOutput) TerminationProtection() pulumi.BoolOutput {

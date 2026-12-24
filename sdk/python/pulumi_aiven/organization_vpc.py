@@ -262,7 +262,7 @@ class OrganizationVpc(pulumi.CustomResource):
                  timeouts: pulumi.Input[Optional[Union['OrganizationVpcTimeoutsArgs', 'OrganizationVpcTimeoutsArgsDict', 'outputs.OrganizationVpcTimeouts']]] = None,
                  __props__=None):
         """
-        Creates and manages a VPC for an Aiven organization. If this resource is missing (for example, after a service power off), it's removed from the state and a new create plan is generated.
+        Creates and manages a VPC for an Aiven organization. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
 
         ## Example Usage
 
@@ -270,9 +270,9 @@ class OrganizationVpc(pulumi.CustomResource):
         import pulumi
         import pulumi_aiven as aiven
 
-        example_organization = aiven.Organization("example", name="Aiven Ltd")
-        example = aiven.OrganizationVpc("example",
-            organization_id=example_organization.id,
+        example = aiven.get_organization(name="Aiven Ltd")
+        example_organization_vpc = aiven.OrganizationVpc("example",
+            organization_id=example.id,
             cloud_name="aws-eu-west-1",
             network_cidr="10.0.0.0/24",
             display_name="My organization VPC")
@@ -283,6 +283,8 @@ class OrganizationVpc(pulumi.CustomResource):
         ```sh
         $ pulumi import aiven:index/organizationVpc:OrganizationVpc example ORGANIZATION_ID/ORGANIZATION_VPC_ID
         ```
+
+        With Terraform 1.12 or later, you can also import using resource identity:
 
 
         :param str resource_name: The name of the resource.
@@ -299,7 +301,7 @@ class OrganizationVpc(pulumi.CustomResource):
                  args: OrganizationVpcArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Creates and manages a VPC for an Aiven organization. If this resource is missing (for example, after a service power off), it's removed from the state and a new create plan is generated.
+        Creates and manages a VPC for an Aiven organization. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
 
         ## Example Usage
 
@@ -307,9 +309,9 @@ class OrganizationVpc(pulumi.CustomResource):
         import pulumi
         import pulumi_aiven as aiven
 
-        example_organization = aiven.Organization("example", name="Aiven Ltd")
-        example = aiven.OrganizationVpc("example",
-            organization_id=example_organization.id,
+        example = aiven.get_organization(name="Aiven Ltd")
+        example_organization_vpc = aiven.OrganizationVpc("example",
+            organization_id=example.id,
             cloud_name="aws-eu-west-1",
             network_cidr="10.0.0.0/24",
             display_name="My organization VPC")
@@ -320,6 +322,8 @@ class OrganizationVpc(pulumi.CustomResource):
         ```sh
         $ pulumi import aiven:index/organizationVpc:OrganizationVpc example ORGANIZATION_ID/ORGANIZATION_VPC_ID
         ```
+
+        With Terraform 1.12 or later, you can also import using resource identity:
 
 
         :param str resource_name: The name of the resource.

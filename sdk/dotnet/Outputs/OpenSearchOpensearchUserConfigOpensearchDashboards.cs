@@ -18,7 +18,7 @@ namespace Pulumi.Aiven.Outputs
         /// </summary>
         public readonly bool? Enabled;
         /// <summary>
-        /// Limits the maximum amount of memory (in MiB) the OpenSearch Dashboards process can use. This sets the max*old*space_size option of the nodejs running the OpenSearch Dashboards. Note: the memory reserved by OpenSearch Dashboards is not available for OpenSearch. Default: `128`.
+        /// Limits the maximum amount of memory (in MiB) the OpenSearch Dashboards process can use. This sets the `MaxOldSpaceSize` option of the nodejs running the OpenSearch Dashboards. Note: the memory reserved by OpenSearch Dashboards is not available for OpenSearch. Default: `128`.
         /// </summary>
         public readonly int? MaxOldSpaceSize;
         /// <summary>

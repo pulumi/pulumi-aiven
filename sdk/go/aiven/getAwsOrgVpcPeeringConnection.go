@@ -29,7 +29,7 @@ import (
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := aiven.GetAwsOrgVpcPeeringConnection(ctx, &aiven.LookupAwsOrgVpcPeeringConnectionArgs{
 //				OrganizationId:    "org1a23f456789",
-//				OrganizationVpcId: "1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d",
+//				OrganizationVpcId: "1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d",
 //				AwsAccountId:      "123456789012",
 //				AwsVpcId:          "vpc-2f09a348",
 //				AwsVpcRegion:      "us-east-1",

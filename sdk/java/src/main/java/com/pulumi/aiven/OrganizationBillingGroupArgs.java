@@ -37,14 +37,14 @@ public final class OrganizationBillingGroupArgs extends com.pulumi.resources.Res
     }
 
     /**
-     * List of billing contact emails.
+     * List of billing contact emails
      * 
      */
     @Import(name="billingContactEmails", required=true)
     private Output<List<OrganizationBillingGroupBillingContactEmailArgs>> billingContactEmails;
 
     /**
-     * @return List of billing contact emails.
+     * @return List of billing contact emails
      * 
      */
     public Output<List<OrganizationBillingGroupBillingContactEmailArgs>> billingContactEmails() {
@@ -52,14 +52,14 @@ public final class OrganizationBillingGroupArgs extends com.pulumi.resources.Res
     }
 
     /**
-     * List of billing contact emails.
+     * List of billing contact emails
      * 
      */
     @Import(name="billingEmails", required=true)
     private Output<List<OrganizationBillingGroupBillingEmailArgs>> billingEmails;
 
     /**
-     * @return List of billing contact emails.
+     * @return List of billing contact emails
      * 
      */
     public Output<List<OrganizationBillingGroupBillingEmailArgs>> billingEmails() {
@@ -112,14 +112,14 @@ public final class OrganizationBillingGroupArgs extends com.pulumi.resources.Res
     }
 
     /**
-     * Payment method.
+     * Payment method
      * 
      */
     @Import(name="paymentMethod", required=true)
     private Output<OrganizationBillingGroupPaymentMethodArgs> paymentMethod;
 
     /**
-     * @return Payment method.
+     * @return Payment method
      * 
      */
     public Output<OrganizationBillingGroupPaymentMethodArgs> paymentMethod() {
@@ -218,7 +218,7 @@ public final class OrganizationBillingGroupArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param billingContactEmails List of billing contact emails.
+         * @param billingContactEmails List of billing contact emails
          * 
          * @return builder
          * 
@@ -229,7 +229,7 @@ public final class OrganizationBillingGroupArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param billingContactEmails List of billing contact emails.
+         * @param billingContactEmails List of billing contact emails
          * 
          * @return builder
          * 
@@ -239,7 +239,7 @@ public final class OrganizationBillingGroupArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param billingContactEmails List of billing contact emails.
+         * @param billingContactEmails List of billing contact emails
          * 
          * @return builder
          * 
@@ -249,7 +249,7 @@ public final class OrganizationBillingGroupArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param billingEmails List of billing contact emails.
+         * @param billingEmails List of billing contact emails
          * 
          * @return builder
          * 
@@ -260,7 +260,7 @@ public final class OrganizationBillingGroupArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param billingEmails List of billing contact emails.
+         * @param billingEmails List of billing contact emails
          * 
          * @return builder
          * 
@@ -270,7 +270,7 @@ public final class OrganizationBillingGroupArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param billingEmails List of billing contact emails.
+         * @param billingEmails List of billing contact emails
          * 
          * @return builder
          * 
@@ -343,7 +343,7 @@ public final class OrganizationBillingGroupArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param paymentMethod Payment method.
+         * @param paymentMethod Payment method
          * 
          * @return builder
          * 
@@ -354,7 +354,7 @@ public final class OrganizationBillingGroupArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param paymentMethod Payment method.
+         * @param paymentMethod Payment method
          * 
          * @return builder
          * 

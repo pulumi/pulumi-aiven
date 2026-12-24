@@ -16,7 +16,7 @@ import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
- * Creates and manages a VPC for an Aiven organization. If this resource is missing (for example, after a service power off), it&#39;s removed from the state and a new create plan is generated.
+ * Creates and manages a VPC for an Aiven organization. If a refresh can&#39;t find this resource, it&#39;s removed from the state and a new create plan is generated.
  * 
  * ## Example Usage
  * 
@@ -27,8 +27,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
- * import com.pulumi.aiven.Organization;
- * import com.pulumi.aiven.OrganizationArgs;
+ * import com.pulumi.aiven.AivenFunctions;
+ * import com.pulumi.aiven.inputs.GetOrganizationArgs;
  * import com.pulumi.aiven.OrganizationVpc;
  * import com.pulumi.aiven.OrganizationVpcArgs;
  * import java.util.ArrayList;
@@ -44,12 +44,12 @@ import javax.annotation.Nullable;
  *     }
  * 
  *     public static void stack(Context ctx) {
- *         var exampleOrganization = new Organization("exampleOrganization", OrganizationArgs.builder()
+ *         final var example = AivenFunctions.getOrganization(GetOrganizationArgs.builder()
  *             .name("Aiven Ltd")
  *             .build());
  * 
- *         var example = new OrganizationVpc("example", OrganizationVpcArgs.builder()
- *             .organizationId(exampleOrganization.id())
+ *         var exampleOrganizationVpc = new OrganizationVpc("exampleOrganizationVpc", OrganizationVpcArgs.builder()
+ *             .organizationId(example.id())
  *             .cloudName("aws-eu-west-1")
  *             .networkCidr("10.0.0.0/24")
  *             .displayName("My organization VPC")
@@ -65,6 +65,8 @@ import javax.annotation.Nullable;
  * ```sh
  * $ pulumi import aiven:index/organizationVpc:OrganizationVpc example ORGANIZATION_ID/ORGANIZATION_VPC_ID
  * ```
+ * 
+ * With Terraform 1.12 or later, you can also import using resource identity:
  * 
  */
 @ResourceType(type="aiven:index/organizationVpc:OrganizationVpc")

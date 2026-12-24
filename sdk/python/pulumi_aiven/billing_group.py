@@ -48,11 +48,11 @@ class BillingGroupArgs:
         :param pulumi.Input[_builtins.str] billing_currency: Billing currency. The possible values are `AUD`, `CAD`, `CHF`, `DKK`, `EUR`, `GBP`, `JPY`, `NOK`, `NZD`, `SEK`, `SGD` and `USD`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] billing_emails: List of project billing email addresses.
         :param pulumi.Input[_builtins.str] billing_extra_text: Extra text to be included in all project invoices, e.g. purchase order or cost center number. Maximum length: `1000`.
-        :param pulumi.Input[_builtins.str] card_id: Credit card ID. Maximum length: `64`.
+        :param pulumi.Input[_builtins.str] card_id: Credit card ID.
         :param pulumi.Input[_builtins.str] city: Address city. Maximum length: `50`.
         :param pulumi.Input[_builtins.str] company: Name of a company. Maximum length: `83`.
-        :param pulumi.Input[_builtins.str] copy_from_billing_group: Billing group ID. Length must be exactly `36`. Changing this property forces recreation of the resource.
-        :param pulumi.Input[_builtins.str] country_code: Two letter country code for billing country. Maximum length: `2`.
+        :param pulumi.Input[_builtins.str] copy_from_billing_group: Billing group ID.
+        :param pulumi.Input[_builtins.str] country_code: Two letter ISO country code. Maximum length: `2`.
         :param pulumi.Input[_builtins.str] name: Billing group name. Maximum length: `128`.
         :param pulumi.Input[_builtins.str] state: Address state or province. Maximum length: `30`.
         :param pulumi.Input[_builtins.str] vat_id: EU VAT Identification Number. Maximum length: `64`.
@@ -184,7 +184,7 @@ class BillingGroupArgs:
     @pulumi.getter(name="cardId")
     def card_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Credit card ID. Maximum length: `64`.
+        Credit card ID.
         """
         return pulumi.get(self, "card_id")
 
@@ -220,7 +220,7 @@ class BillingGroupArgs:
     @pulumi.getter(name="copyFromBillingGroup")
     def copy_from_billing_group(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Billing group ID. Length must be exactly `36`. Changing this property forces recreation of the resource.
+        Billing group ID.
         """
         return pulumi.get(self, "copy_from_billing_group")
 
@@ -232,7 +232,7 @@ class BillingGroupArgs:
     @pulumi.getter(name="countryCode")
     def country_code(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Two letter country code for billing country. Maximum length: `2`.
+        Two letter ISO country code. Maximum length: `2`.
         """
         return pulumi.get(self, "country_code")
 
@@ -329,11 +329,11 @@ class _BillingGroupState:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] billing_emails: List of project billing email addresses.
         :param pulumi.Input[_builtins.str] billing_extra_text: Extra text to be included in all project invoices, e.g. purchase order or cost center number. Maximum length: `1000`.
         :param pulumi.Input[_builtins.str] billing_group_id: The [ID of the billing group](https://aiven.io/docs/platform/reference/get-resource-IDs#get-a-billing-group-id). To set up proper dependencies please refer to this variable as a reference.
-        :param pulumi.Input[_builtins.str] card_id: Credit card ID. Maximum length: `64`.
+        :param pulumi.Input[_builtins.str] card_id: Credit card ID.
         :param pulumi.Input[_builtins.str] city: Address city. Maximum length: `50`.
         :param pulumi.Input[_builtins.str] company: Name of a company. Maximum length: `83`.
-        :param pulumi.Input[_builtins.str] copy_from_billing_group: Billing group ID. Length must be exactly `36`. Changing this property forces recreation of the resource.
-        :param pulumi.Input[_builtins.str] country_code: Two letter country code for billing country. Maximum length: `2`.
+        :param pulumi.Input[_builtins.str] copy_from_billing_group: Billing group ID.
+        :param pulumi.Input[_builtins.str] country_code: Two letter ISO country code. Maximum length: `2`.
         :param pulumi.Input[_builtins.str] name: Billing group name. Maximum length: `128`.
         :param pulumi.Input[_builtins.str] parent_id: Link a billing group to an existing organization by using its ID.
         :param pulumi.Input[_builtins.str] state: Address state or province. Maximum length: `30`.
@@ -469,7 +469,7 @@ class _BillingGroupState:
     @pulumi.getter(name="cardId")
     def card_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Credit card ID. Maximum length: `64`.
+        Credit card ID.
         """
         return pulumi.get(self, "card_id")
 
@@ -505,7 +505,7 @@ class _BillingGroupState:
     @pulumi.getter(name="copyFromBillingGroup")
     def copy_from_billing_group(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Billing group ID. Length must be exactly `36`. Changing this property forces recreation of the resource.
+        Billing group ID.
         """
         return pulumi.get(self, "copy_from_billing_group")
 
@@ -517,7 +517,7 @@ class _BillingGroupState:
     @pulumi.getter(name="countryCode")
     def country_code(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Two letter country code for billing country. Maximum length: `2`.
+        Two letter ISO country code. Maximum length: `2`.
         """
         return pulumi.get(self, "country_code")
 
@@ -620,10 +620,10 @@ class BillingGroup(pulumi.CustomResource):
                  zip_code: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Creates and manages [billing groups](https://aiven.io/docs/platform/concepts/billing-groups) and assigns them to projects.
+        Reads and deletes existing [billing groups](https://aiven.io/docs/platform/concepts/billing-groups).
 
         > **This resource is deprecated**
-        Use `OrganizationBillingGroup` instead. This resource will be removed in the next major release.
+        Use `OrganizationBillingGroup` instead. This resource can't be created or updated, and will be removed in the next major release.
 
         ## Example Usage
 
@@ -633,20 +633,20 @@ class BillingGroup(pulumi.CustomResource):
 
         example = aiven.BillingGroup("example",
             parent_id="foo",
-            name="my billing group",
-            card_id="9330c086-8781-11e5-89ff-5404a64abfef",
-            vat_id="FI27957435",
-            address_lines=["Main Street 1"],
+            name="foo",
+            card_id="foo",
+            vat_id="foo",
+            address_lines=["foo"],
             billing_contact_emails=["jane@example.com"],
-            billing_currency="USD",
+            billing_currency="AUD",
             billing_emails=["test@example.com"],
-            billing_extra_text="Purchase order: PO100018",
-            city="Helsinki",
-            company="My Company",
-            copy_from_billing_group="ffb3f0cd-5532-4eb9-8867-f2cac5823492",
+            billing_extra_text="foo",
+            city="foo",
+            company="foo",
+            copy_from_billing_group="foo",
             country_code="FI",
             state="foo",
-            zip_code="01234")
+            zip_code="foo")
         ```
 
         ## Import
@@ -654,6 +654,8 @@ class BillingGroup(pulumi.CustomResource):
         ```sh
         $ pulumi import aiven:index/billingGroup:BillingGroup example BILLING_GROUP_ID
         ```
+
+        With Terraform 1.12 or later, you can also import using resource identity:
 
 
         :param str resource_name: The name of the resource.
@@ -664,11 +666,11 @@ class BillingGroup(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] billing_currency: Billing currency. The possible values are `AUD`, `CAD`, `CHF`, `DKK`, `EUR`, `GBP`, `JPY`, `NOK`, `NZD`, `SEK`, `SGD` and `USD`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] billing_emails: List of project billing email addresses.
         :param pulumi.Input[_builtins.str] billing_extra_text: Extra text to be included in all project invoices, e.g. purchase order or cost center number. Maximum length: `1000`.
-        :param pulumi.Input[_builtins.str] card_id: Credit card ID. Maximum length: `64`.
+        :param pulumi.Input[_builtins.str] card_id: Credit card ID.
         :param pulumi.Input[_builtins.str] city: Address city. Maximum length: `50`.
         :param pulumi.Input[_builtins.str] company: Name of a company. Maximum length: `83`.
-        :param pulumi.Input[_builtins.str] copy_from_billing_group: Billing group ID. Length must be exactly `36`. Changing this property forces recreation of the resource.
-        :param pulumi.Input[_builtins.str] country_code: Two letter country code for billing country. Maximum length: `2`.
+        :param pulumi.Input[_builtins.str] copy_from_billing_group: Billing group ID.
+        :param pulumi.Input[_builtins.str] country_code: Two letter ISO country code. Maximum length: `2`.
         :param pulumi.Input[_builtins.str] name: Billing group name. Maximum length: `128`.
         :param pulumi.Input[_builtins.str] parent_id: Link a billing group to an existing organization by using its ID.
         :param pulumi.Input[_builtins.str] state: Address state or province. Maximum length: `30`.
@@ -682,10 +684,10 @@ class BillingGroup(pulumi.CustomResource):
                  args: BillingGroupArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Creates and manages [billing groups](https://aiven.io/docs/platform/concepts/billing-groups) and assigns them to projects.
+        Reads and deletes existing [billing groups](https://aiven.io/docs/platform/concepts/billing-groups).
 
         > **This resource is deprecated**
-        Use `OrganizationBillingGroup` instead. This resource will be removed in the next major release.
+        Use `OrganizationBillingGroup` instead. This resource can't be created or updated, and will be removed in the next major release.
 
         ## Example Usage
 
@@ -695,20 +697,20 @@ class BillingGroup(pulumi.CustomResource):
 
         example = aiven.BillingGroup("example",
             parent_id="foo",
-            name="my billing group",
-            card_id="9330c086-8781-11e5-89ff-5404a64abfef",
-            vat_id="FI27957435",
-            address_lines=["Main Street 1"],
+            name="foo",
+            card_id="foo",
+            vat_id="foo",
+            address_lines=["foo"],
             billing_contact_emails=["jane@example.com"],
-            billing_currency="USD",
+            billing_currency="AUD",
             billing_emails=["test@example.com"],
-            billing_extra_text="Purchase order: PO100018",
-            city="Helsinki",
-            company="My Company",
-            copy_from_billing_group="ffb3f0cd-5532-4eb9-8867-f2cac5823492",
+            billing_extra_text="foo",
+            city="foo",
+            company="foo",
+            copy_from_billing_group="foo",
             country_code="FI",
             state="foo",
-            zip_code="01234")
+            zip_code="foo")
         ```
 
         ## Import
@@ -716,6 +718,8 @@ class BillingGroup(pulumi.CustomResource):
         ```sh
         $ pulumi import aiven:index/billingGroup:BillingGroup example BILLING_GROUP_ID
         ```
+
+        With Terraform 1.12 or later, you can also import using resource identity:
 
 
         :param str resource_name: The name of the resource.
@@ -821,11 +825,11 @@ class BillingGroup(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] billing_emails: List of project billing email addresses.
         :param pulumi.Input[_builtins.str] billing_extra_text: Extra text to be included in all project invoices, e.g. purchase order or cost center number. Maximum length: `1000`.
         :param pulumi.Input[_builtins.str] billing_group_id: The [ID of the billing group](https://aiven.io/docs/platform/reference/get-resource-IDs#get-a-billing-group-id). To set up proper dependencies please refer to this variable as a reference.
-        :param pulumi.Input[_builtins.str] card_id: Credit card ID. Maximum length: `64`.
+        :param pulumi.Input[_builtins.str] card_id: Credit card ID.
         :param pulumi.Input[_builtins.str] city: Address city. Maximum length: `50`.
         :param pulumi.Input[_builtins.str] company: Name of a company. Maximum length: `83`.
-        :param pulumi.Input[_builtins.str] copy_from_billing_group: Billing group ID. Length must be exactly `36`. Changing this property forces recreation of the resource.
-        :param pulumi.Input[_builtins.str] country_code: Two letter country code for billing country. Maximum length: `2`.
+        :param pulumi.Input[_builtins.str] copy_from_billing_group: Billing group ID.
+        :param pulumi.Input[_builtins.str] country_code: Two letter ISO country code. Maximum length: `2`.
         :param pulumi.Input[_builtins.str] name: Billing group name. Maximum length: `128`.
         :param pulumi.Input[_builtins.str] parent_id: Link a billing group to an existing organization by using its ID.
         :param pulumi.Input[_builtins.str] state: Address state or province. Maximum length: `30`.
@@ -959,7 +963,7 @@ class BillingGroup(pulumi.CustomResource):
     @pulumi.getter(name="cardId")
     def card_id(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Credit card ID. Maximum length: `64`.
+        Credit card ID.
         """
         return pulumi.get(self, "card_id")
 
@@ -983,7 +987,7 @@ class BillingGroup(pulumi.CustomResource):
     @pulumi.getter(name="copyFromBillingGroup")
     def copy_from_billing_group(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Billing group ID. Length must be exactly `36`. Changing this property forces recreation of the resource.
+        Billing group ID.
         """
         return pulumi.get(self, "copy_from_billing_group")
 
@@ -991,7 +995,7 @@ class BillingGroup(pulumi.CustomResource):
     @pulumi.getter(name="countryCode")
     def country_code(self) -> pulumi.Output[_builtins.str]:
         """
-        Two letter country code for billing country. Maximum length: `2`.
+        Two letter ISO country code. Maximum length: `2`.
         """
         return pulumi.get(self, "country_code")
 

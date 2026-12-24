@@ -62,7 +62,7 @@ class GetServiceListResult:
     @pulumi.getter
     def services(self) -> Optional[Sequence['outputs.GetServiceListServiceResult']]:
         """
-        List of services under the project.
+        List of services under the project
         """
         return pulumi.get(self, "services")
 
@@ -107,7 +107,7 @@ def get_service_list(project: Optional[_builtins.str] = None,
 
 
     :param _builtins.str project: Project name.
-    :param Sequence[Union['GetServiceListServiceArgs', 'GetServiceListServiceArgsDict', 'outputs.GetServiceListServiceResult']] services: List of services under the project.
+    :param Sequence[Union['GetServiceListServiceArgs', 'GetServiceListServiceArgsDict', 'outputs.GetServiceListServiceResult']] services: List of services under the project
     """
     __args__ = dict()
     __args__['project'] = project
@@ -144,7 +144,7 @@ def get_service_list_output(project: pulumi.Input[Optional[_builtins.str]] = Non
 
 
     :param _builtins.str project: Project name.
-    :param Sequence[Union['GetServiceListServiceArgs', 'GetServiceListServiceArgsDict', 'outputs.GetServiceListServiceResult']] services: List of services under the project.
+    :param Sequence[Union['GetServiceListServiceArgs', 'GetServiceListServiceArgsDict', 'outputs.GetServiceListServiceResult']] services: List of services under the project
     """
     __args__ = dict()
     __args__['project'] = project

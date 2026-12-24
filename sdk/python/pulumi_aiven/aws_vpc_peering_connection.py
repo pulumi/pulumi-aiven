@@ -13,6 +13,8 @@ if sys.version_info >= (3, 11):
 else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
 from . import _utilities
+from . import outputs
+from ._inputs import *
 
 __all__ = ['AwsVpcPeeringConnectionArgs', 'AwsVpcPeeringConnection']
 
@@ -22,25 +24,37 @@ class AwsVpcPeeringConnectionArgs:
                  aws_account_id: pulumi.Input[_builtins.str],
                  aws_vpc_id: pulumi.Input[_builtins.str],
                  aws_vpc_region: pulumi.Input[_builtins.str],
-                 vpc_id: pulumi.Input[_builtins.str]):
+                 project: pulumi.Input[Optional[_builtins.str]] = None,
+                 project_vpc_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 timeouts: pulumi.Input[Optional['AwsVpcPeeringConnectionTimeoutsArgs']] = None,
+                 vpc_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a AwsVpcPeeringConnection resource.
 
-        :param pulumi.Input[_builtins.str] aws_account_id: AWS account ID. Changing this property forces recreation of the resource.
-        :param pulumi.Input[_builtins.str] aws_vpc_id: AWS VPC ID. Changing this property forces recreation of the resource.
-        :param pulumi.Input[_builtins.str] aws_vpc_region: The AWS region of the peered VPC, if different from the Aiven VPC region. Changing this property forces recreation of the resource.
-        :param pulumi.Input[_builtins.str] vpc_id: The ID of the Aiven VPC. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] aws_account_id: AWS account ID. Maximum length: `1024`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] aws_vpc_id: AWS VPC ID. Maximum length: `1024`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] aws_vpc_region: The AWS region of the peered VPC. This argument must be nonempty. When upgrading a configuration that uses `""`, set the existing connection's `aws_vpc_region` from Terraform state. Length must be between `1` and `1024`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] project: The name of the project the Aiven VPC belongs to. Changing the Aiven VPC forces recreation of the resource. The field is required with `project_vpc_id`.
+        :param pulumi.Input[_builtins.str] project_vpc_id: The ID of the Aiven VPC. Changing the Aiven VPC forces recreation of the resource. The field is required with `project`. The field conflicts with `vpc_id`. Must be a valid UUID. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
+        :param pulumi.Input[_builtins.str] vpc_id: The ID of the Aiven VPC, in the `PROJECT/PROJECT_VPC_ID` format. Changing the Aiven VPC forces recreation of the resource; switching to `project` and `project_vpc_id` doesn't. Exactly one of the fields must be specified: `project` or `vpc_id`. Must match pattern: `^[^/]*/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
         """
         pulumi.set(__self__, "aws_account_id", aws_account_id)
         pulumi.set(__self__, "aws_vpc_id", aws_vpc_id)
         pulumi.set(__self__, "aws_vpc_region", aws_vpc_region)
-        pulumi.set(__self__, "vpc_id", vpc_id)
+        if project is not None:
+            pulumi.set(__self__, "project", project)
+        if project_vpc_id is not None:
+            pulumi.set(__self__, "project_vpc_id", project_vpc_id)
+        if timeouts is not None:
+            pulumi.set(__self__, "timeouts", timeouts)
+        if vpc_id is not None:
+            pulumi.set(__self__, "vpc_id", vpc_id)
 
     @_builtins.property
     @pulumi.getter(name="awsAccountId")
     def aws_account_id(self) -> pulumi.Input[_builtins.str]:
         """
-        AWS account ID. Changing this property forces recreation of the resource.
+        AWS account ID. Maximum length: `1024`. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "aws_account_id")
 
@@ -52,7 +66,7 @@ class AwsVpcPeeringConnectionArgs:
     @pulumi.getter(name="awsVpcId")
     def aws_vpc_id(self) -> pulumi.Input[_builtins.str]:
         """
-        AWS VPC ID. Changing this property forces recreation of the resource.
+        AWS VPC ID. Maximum length: `1024`. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "aws_vpc_id")
 
@@ -64,7 +78,7 @@ class AwsVpcPeeringConnectionArgs:
     @pulumi.getter(name="awsVpcRegion")
     def aws_vpc_region(self) -> pulumi.Input[_builtins.str]:
         """
-        The AWS region of the peered VPC, if different from the Aiven VPC region. Changing this property forces recreation of the resource.
+        The AWS region of the peered VPC. This argument must be nonempty. When upgrading a configuration that uses `""`, set the existing connection's `aws_vpc_region` from Terraform state. Length must be between `1` and `1024`. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "aws_vpc_region")
 
@@ -73,15 +87,48 @@ class AwsVpcPeeringConnectionArgs:
         pulumi.set(self, "aws_vpc_region", value)
 
     @_builtins.property
-    @pulumi.getter(name="vpcId")
-    def vpc_id(self) -> pulumi.Input[_builtins.str]:
+    @pulumi.getter
+    def project(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the Aiven VPC. Changing this property forces recreation of the resource.
+        The name of the project the Aiven VPC belongs to. Changing the Aiven VPC forces recreation of the resource. The field is required with `project_vpc_id`.
+        """
+        return pulumi.get(self, "project")
+
+    @project.setter
+    def project(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "project", value)
+
+    @_builtins.property
+    @pulumi.getter(name="projectVpcId")
+    def project_vpc_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The ID of the Aiven VPC. Changing the Aiven VPC forces recreation of the resource. The field is required with `project`. The field conflicts with `vpc_id`. Must be a valid UUID. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
+        """
+        return pulumi.get(self, "project_vpc_id")
+
+    @project_vpc_id.setter
+    def project_vpc_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "project_vpc_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def timeouts(self) -> pulumi.Input[Optional['AwsVpcPeeringConnectionTimeoutsArgs']]:
+        return pulumi.get(self, "timeouts")
+
+    @timeouts.setter
+    def timeouts(self, value: pulumi.Input[Optional['AwsVpcPeeringConnectionTimeoutsArgs']]):
+        pulumi.set(self, "timeouts", value)
+
+    @_builtins.property
+    @pulumi.getter(name="vpcId")
+    def vpc_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The ID of the Aiven VPC, in the `PROJECT/PROJECT_VPC_ID` format. Changing the Aiven VPC forces recreation of the resource; switching to `project` and `project_vpc_id` doesn't. Exactly one of the fields must be specified: `project` or `vpc_id`. Must match pattern: `^[^/]*/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
         """
         return pulumi.get(self, "vpc_id")
 
     @vpc_id.setter
-    def vpc_id(self, value: pulumi.Input[_builtins.str]):
+    def vpc_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "vpc_id", value)
 
 
@@ -92,19 +139,26 @@ class _AwsVpcPeeringConnectionState:
                  aws_vpc_id: pulumi.Input[Optional[_builtins.str]] = None,
                  aws_vpc_peering_connection_id: pulumi.Input[Optional[_builtins.str]] = None,
                  aws_vpc_region: pulumi.Input[Optional[_builtins.str]] = None,
+                 create_time: pulumi.Input[Optional[_builtins.str]] = None,
+                 project: pulumi.Input[Optional[_builtins.str]] = None,
+                 project_vpc_id: pulumi.Input[Optional[_builtins.str]] = None,
                  state: pulumi.Input[Optional[_builtins.str]] = None,
                  state_info: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 timeouts: pulumi.Input[Optional['AwsVpcPeeringConnectionTimeoutsArgs']] = None,
                  vpc_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering AwsVpcPeeringConnection resources.
 
-        :param pulumi.Input[_builtins.str] aws_account_id: AWS account ID. Changing this property forces recreation of the resource.
-        :param pulumi.Input[_builtins.str] aws_vpc_id: AWS VPC ID. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] aws_account_id: AWS account ID. Maximum length: `1024`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] aws_vpc_id: AWS VPC ID. Maximum length: `1024`. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] aws_vpc_peering_connection_id: The ID of the AWS VPC peering connection.
-        :param pulumi.Input[_builtins.str] aws_vpc_region: The AWS region of the peered VPC, if different from the Aiven VPC region. Changing this property forces recreation of the resource.
-        :param pulumi.Input[_builtins.str] state: The state of the peering connection.
+        :param pulumi.Input[_builtins.str] aws_vpc_region: The AWS region of the peered VPC. This argument must be nonempty. When upgrading a configuration that uses `""`, set the existing connection's `aws_vpc_region` from Terraform state. Length must be between `1` and `1024`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] create_time: VPC peering connection creation timestamp. Re-creating a connection updates this timestamp even when its ID stays the same. May be `null` for legacy connections whose creation time is unknown.
+        :param pulumi.Input[_builtins.str] project: The name of the project the Aiven VPC belongs to. Changing the Aiven VPC forces recreation of the resource. The field is required with `project_vpc_id`.
+        :param pulumi.Input[_builtins.str] project_vpc_id: The ID of the Aiven VPC. Changing the Aiven VPC forces recreation of the resource. The field is required with `project`. The field conflicts with `vpc_id`. Must be a valid UUID. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
+        :param pulumi.Input[_builtins.str] state: Project VPC peering connection state. The possible values are `ACTIVE`, `APPROVED`, `APPROVED_PEER_REQUESTED`, `DELETED`, `DELETED_BY_PEER`, `DELETING`, `ERROR`, `INVALID_SPECIFICATION`, `PENDING_PEER` and `REJECTED_BY_PEER`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] state_info: State-specific help or error information.
-        :param pulumi.Input[_builtins.str] vpc_id: The ID of the Aiven VPC. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] vpc_id: The ID of the Aiven VPC, in the `PROJECT/PROJECT_VPC_ID` format. Changing the Aiven VPC forces recreation of the resource; switching to `project` and `project_vpc_id` doesn't. Exactly one of the fields must be specified: `project` or `vpc_id`. Must match pattern: `^[^/]*/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
         """
         if aws_account_id is not None:
             pulumi.set(__self__, "aws_account_id", aws_account_id)
@@ -114,10 +168,18 @@ class _AwsVpcPeeringConnectionState:
             pulumi.set(__self__, "aws_vpc_peering_connection_id", aws_vpc_peering_connection_id)
         if aws_vpc_region is not None:
             pulumi.set(__self__, "aws_vpc_region", aws_vpc_region)
+        if create_time is not None:
+            pulumi.set(__self__, "create_time", create_time)
+        if project is not None:
+            pulumi.set(__self__, "project", project)
+        if project_vpc_id is not None:
+            pulumi.set(__self__, "project_vpc_id", project_vpc_id)
         if state is not None:
             pulumi.set(__self__, "state", state)
         if state_info is not None:
             pulumi.set(__self__, "state_info", state_info)
+        if timeouts is not None:
+            pulumi.set(__self__, "timeouts", timeouts)
         if vpc_id is not None:
             pulumi.set(__self__, "vpc_id", vpc_id)
 
@@ -125,7 +187,7 @@ class _AwsVpcPeeringConnectionState:
     @pulumi.getter(name="awsAccountId")
     def aws_account_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        AWS account ID. Changing this property forces recreation of the resource.
+        AWS account ID. Maximum length: `1024`. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "aws_account_id")
 
@@ -137,7 +199,7 @@ class _AwsVpcPeeringConnectionState:
     @pulumi.getter(name="awsVpcId")
     def aws_vpc_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        AWS VPC ID. Changing this property forces recreation of the resource.
+        AWS VPC ID. Maximum length: `1024`. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "aws_vpc_id")
 
@@ -161,7 +223,7 @@ class _AwsVpcPeeringConnectionState:
     @pulumi.getter(name="awsVpcRegion")
     def aws_vpc_region(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The AWS region of the peered VPC, if different from the Aiven VPC region. Changing this property forces recreation of the resource.
+        The AWS region of the peered VPC. This argument must be nonempty. When upgrading a configuration that uses `""`, set the existing connection's `aws_vpc_region` from Terraform state. Length must be between `1` and `1024`. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "aws_vpc_region")
 
@@ -170,10 +232,46 @@ class _AwsVpcPeeringConnectionState:
         pulumi.set(self, "aws_vpc_region", value)
 
     @_builtins.property
+    @pulumi.getter(name="createTime")
+    def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        VPC peering connection creation timestamp. Re-creating a connection updates this timestamp even when its ID stays the same. May be `null` for legacy connections whose creation time is unknown.
+        """
+        return pulumi.get(self, "create_time")
+
+    @create_time.setter
+    def create_time(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "create_time", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def project(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The name of the project the Aiven VPC belongs to. Changing the Aiven VPC forces recreation of the resource. The field is required with `project_vpc_id`.
+        """
+        return pulumi.get(self, "project")
+
+    @project.setter
+    def project(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "project", value)
+
+    @_builtins.property
+    @pulumi.getter(name="projectVpcId")
+    def project_vpc_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The ID of the Aiven VPC. Changing the Aiven VPC forces recreation of the resource. The field is required with `project`. The field conflicts with `vpc_id`. Must be a valid UUID. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
+        """
+        return pulumi.get(self, "project_vpc_id")
+
+    @project_vpc_id.setter
+    def project_vpc_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "project_vpc_id", value)
+
+    @_builtins.property
     @pulumi.getter
     def state(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The state of the peering connection.
+        Project VPC peering connection state. The possible values are `ACTIVE`, `APPROVED`, `APPROVED_PEER_REQUESTED`, `DELETED`, `DELETED_BY_PEER`, `DELETING`, `ERROR`, `INVALID_SPECIFICATION`, `PENDING_PEER` and `REJECTED_BY_PEER`.
         """
         return pulumi.get(self, "state")
 
@@ -194,10 +292,19 @@ class _AwsVpcPeeringConnectionState:
         pulumi.set(self, "state_info", value)
 
     @_builtins.property
+    @pulumi.getter
+    def timeouts(self) -> pulumi.Input[Optional['AwsVpcPeeringConnectionTimeoutsArgs']]:
+        return pulumi.get(self, "timeouts")
+
+    @timeouts.setter
+    def timeouts(self, value: pulumi.Input[Optional['AwsVpcPeeringConnectionTimeoutsArgs']]):
+        pulumi.set(self, "timeouts", value)
+
+    @_builtins.property
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the Aiven VPC. Changing this property forces recreation of the resource.
+        The ID of the Aiven VPC, in the `PROJECT/PROJECT_VPC_ID` format. Changing the Aiven VPC forces recreation of the resource; switching to `project` and `project_vpc_id` doesn't. Exactly one of the fields must be specified: `project` or `vpc_id`. Must match pattern: `^[^/]*/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -215,10 +322,19 @@ class AwsVpcPeeringConnection(pulumi.CustomResource):
                  aws_account_id: pulumi.Input[Optional[_builtins.str]] = None,
                  aws_vpc_id: pulumi.Input[Optional[_builtins.str]] = None,
                  aws_vpc_region: pulumi.Input[Optional[_builtins.str]] = None,
+                 project: pulumi.Input[Optional[_builtins.str]] = None,
+                 project_vpc_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 timeouts: pulumi.Input[Optional[Union['AwsVpcPeeringConnectionTimeoutsArgs', 'AwsVpcPeeringConnectionTimeoutsArgsDict', 'outputs.AwsVpcPeeringConnectionTimeouts']]] = None,
                  vpc_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Creates and manages an AWS VPC peering connection with an Aiven VPC.
+        Creates and manages an AWS VPC peering connection with an Aiven VPC. Configure either `vpc_id` or both `project` and `project_vpc_id` to select the Aiven VPC.
+
+        On Terraform `1.12` or later, prefer resource identity for new imports to specify each part of the connection key explicitly. Existing resources gain identity during refresh without reimporting; their string IDs remain unchanged. References to `id` and string imports remain supported.
+
+        Terraform `1.12` and `1.13` cannot read saved resource identity with an older provider that doesn't support it. Upgrade Terraform to `1.14` or later before downgrading to such a provider.
+
+        If creation succeeds but the readiness check fails, Terraform keeps the connection in state for replacement. To retry with the same peer identifiers, use destroy-before-create for the recovery apply. With `create_before_destroy`, the existing connection prevents creation of its replacement. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
 
         ## Example Usage
 
@@ -226,30 +342,35 @@ class AwsVpcPeeringConnection(pulumi.CustomResource):
         import pulumi
         import pulumi_aiven as aiven
 
-        example_vpc = aiven.ProjectVpc("example_vpc",
-            project=example_project["project"],
-            cloud_name="aws-us-east-2",
-            network_cidr="192.168.1.0/24")
-        aws_to_aiven_peering = aiven.AwsVpcPeeringConnection("aws_to_aiven_peering",
-            vpc_id=example_vpc.id,
-            aws_account_id=aws_id,
-            aws_vpc_id="vpc-1a2b3c4d5e6f7g8h9",
-            aws_vpc_region="aws-us-east-2")
+        example_project_vpc = aiven.ProjectVpc("example",
+            project="my-project",
+            cloud_name="aws-eu-central-1",
+            network_cidr="192.168.6.0/24")
+        example = aiven.AwsVpcPeeringConnection("example",
+            project=example_project_vpc.project,
+            project_vpc_id=example_project_vpc.project_vpc_id,
+            aws_account_id="123456789012",
+            aws_vpc_id="vpc-0123456789abcdef0",
+            aws_vpc_region="eu-west-1")
         ```
 
         ## Import
 
         ```sh
-        $ pulumi import aiven:index/awsVpcPeeringConnection:AwsVpcPeeringConnection aws_to_aiven_peering PROJECT/VPC_ID/AWS_ACCOUNT_ID/AWS_VPC_ID/AWS_VPC_REGION
+        $ pulumi import aiven:index/awsVpcPeeringConnection:AwsVpcPeeringConnection example PROJECT/PROJECT_VPC_ID/AWS_ACCOUNT_ID/AWS_VPC_ID/AWS_VPC_REGION
         ```
+
+        With Terraform 1.12 or later, you can also import using resource identity:
 
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] aws_account_id: AWS account ID. Changing this property forces recreation of the resource.
-        :param pulumi.Input[_builtins.str] aws_vpc_id: AWS VPC ID. Changing this property forces recreation of the resource.
-        :param pulumi.Input[_builtins.str] aws_vpc_region: The AWS region of the peered VPC, if different from the Aiven VPC region. Changing this property forces recreation of the resource.
-        :param pulumi.Input[_builtins.str] vpc_id: The ID of the Aiven VPC. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] aws_account_id: AWS account ID. Maximum length: `1024`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] aws_vpc_id: AWS VPC ID. Maximum length: `1024`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] aws_vpc_region: The AWS region of the peered VPC. This argument must be nonempty. When upgrading a configuration that uses `""`, set the existing connection's `aws_vpc_region` from Terraform state. Length must be between `1` and `1024`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] project: The name of the project the Aiven VPC belongs to. Changing the Aiven VPC forces recreation of the resource. The field is required with `project_vpc_id`.
+        :param pulumi.Input[_builtins.str] project_vpc_id: The ID of the Aiven VPC. Changing the Aiven VPC forces recreation of the resource. The field is required with `project`. The field conflicts with `vpc_id`. Must be a valid UUID. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
+        :param pulumi.Input[_builtins.str] vpc_id: The ID of the Aiven VPC, in the `PROJECT/PROJECT_VPC_ID` format. Changing the Aiven VPC forces recreation of the resource; switching to `project` and `project_vpc_id` doesn't. Exactly one of the fields must be specified: `project` or `vpc_id`. Must match pattern: `^[^/]*/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
         """
         ...
     @overload
@@ -258,7 +379,13 @@ class AwsVpcPeeringConnection(pulumi.CustomResource):
                  args: AwsVpcPeeringConnectionArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Creates and manages an AWS VPC peering connection with an Aiven VPC.
+        Creates and manages an AWS VPC peering connection with an Aiven VPC. Configure either `vpc_id` or both `project` and `project_vpc_id` to select the Aiven VPC.
+
+        On Terraform `1.12` or later, prefer resource identity for new imports to specify each part of the connection key explicitly. Existing resources gain identity during refresh without reimporting; their string IDs remain unchanged. References to `id` and string imports remain supported.
+
+        Terraform `1.12` and `1.13` cannot read saved resource identity with an older provider that doesn't support it. Upgrade Terraform to `1.14` or later before downgrading to such a provider.
+
+        If creation succeeds but the readiness check fails, Terraform keeps the connection in state for replacement. To retry with the same peer identifiers, use destroy-before-create for the recovery apply. With `create_before_destroy`, the existing connection prevents creation of its replacement. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
 
         ## Example Usage
 
@@ -266,22 +393,25 @@ class AwsVpcPeeringConnection(pulumi.CustomResource):
         import pulumi
         import pulumi_aiven as aiven
 
-        example_vpc = aiven.ProjectVpc("example_vpc",
-            project=example_project["project"],
-            cloud_name="aws-us-east-2",
-            network_cidr="192.168.1.0/24")
-        aws_to_aiven_peering = aiven.AwsVpcPeeringConnection("aws_to_aiven_peering",
-            vpc_id=example_vpc.id,
-            aws_account_id=aws_id,
-            aws_vpc_id="vpc-1a2b3c4d5e6f7g8h9",
-            aws_vpc_region="aws-us-east-2")
+        example_project_vpc = aiven.ProjectVpc("example",
+            project="my-project",
+            cloud_name="aws-eu-central-1",
+            network_cidr="192.168.6.0/24")
+        example = aiven.AwsVpcPeeringConnection("example",
+            project=example_project_vpc.project,
+            project_vpc_id=example_project_vpc.project_vpc_id,
+            aws_account_id="123456789012",
+            aws_vpc_id="vpc-0123456789abcdef0",
+            aws_vpc_region="eu-west-1")
         ```
 
         ## Import
 
         ```sh
-        $ pulumi import aiven:index/awsVpcPeeringConnection:AwsVpcPeeringConnection aws_to_aiven_peering PROJECT/VPC_ID/AWS_ACCOUNT_ID/AWS_VPC_ID/AWS_VPC_REGION
+        $ pulumi import aiven:index/awsVpcPeeringConnection:AwsVpcPeeringConnection example PROJECT/PROJECT_VPC_ID/AWS_ACCOUNT_ID/AWS_VPC_ID/AWS_VPC_REGION
         ```
+
+        With Terraform 1.12 or later, you can also import using resource identity:
 
 
         :param str resource_name: The name of the resource.
@@ -302,6 +432,9 @@ class AwsVpcPeeringConnection(pulumi.CustomResource):
                  aws_account_id: pulumi.Input[Optional[_builtins.str]] = None,
                  aws_vpc_id: pulumi.Input[Optional[_builtins.str]] = None,
                  aws_vpc_region: pulumi.Input[Optional[_builtins.str]] = None,
+                 project: pulumi.Input[Optional[_builtins.str]] = None,
+                 project_vpc_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 timeouts: pulumi.Input[Optional[Union['AwsVpcPeeringConnectionTimeoutsArgs', 'AwsVpcPeeringConnectionTimeoutsArgsDict', 'outputs.AwsVpcPeeringConnectionTimeouts']]] = None,
                  vpc_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
@@ -321,10 +454,12 @@ class AwsVpcPeeringConnection(pulumi.CustomResource):
             if aws_vpc_region is None and not opts.urn:
                 raise TypeError("Missing required property 'aws_vpc_region'")
             __props__.__dict__["aws_vpc_region"] = aws_vpc_region
-            if vpc_id is None and not opts.urn:
-                raise TypeError("Missing required property 'vpc_id'")
+            __props__.__dict__["project"] = project
+            __props__.__dict__["project_vpc_id"] = project_vpc_id
+            __props__.__dict__["timeouts"] = timeouts
             __props__.__dict__["vpc_id"] = vpc_id
             __props__.__dict__["aws_vpc_peering_connection_id"] = None
+            __props__.__dict__["create_time"] = None
             __props__.__dict__["state"] = None
             __props__.__dict__["state_info"] = None
         super(AwsVpcPeeringConnection, __self__).__init__(
@@ -341,8 +476,12 @@ class AwsVpcPeeringConnection(pulumi.CustomResource):
             aws_vpc_id: pulumi.Input[Optional[_builtins.str]] = None,
             aws_vpc_peering_connection_id: pulumi.Input[Optional[_builtins.str]] = None,
             aws_vpc_region: pulumi.Input[Optional[_builtins.str]] = None,
+            create_time: pulumi.Input[Optional[_builtins.str]] = None,
+            project: pulumi.Input[Optional[_builtins.str]] = None,
+            project_vpc_id: pulumi.Input[Optional[_builtins.str]] = None,
             state: pulumi.Input[Optional[_builtins.str]] = None,
             state_info: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            timeouts: pulumi.Input[Optional[Union['AwsVpcPeeringConnectionTimeoutsArgs', 'AwsVpcPeeringConnectionTimeoutsArgsDict', 'outputs.AwsVpcPeeringConnectionTimeouts']]] = None,
             vpc_id: pulumi.Input[Optional[_builtins.str]] = None) -> 'AwsVpcPeeringConnection':
         """
         Get an existing AwsVpcPeeringConnection resource's state with the given name, id, and optional extra
@@ -351,13 +490,16 @@ class AwsVpcPeeringConnection(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] aws_account_id: AWS account ID. Changing this property forces recreation of the resource.
-        :param pulumi.Input[_builtins.str] aws_vpc_id: AWS VPC ID. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] aws_account_id: AWS account ID. Maximum length: `1024`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] aws_vpc_id: AWS VPC ID. Maximum length: `1024`. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] aws_vpc_peering_connection_id: The ID of the AWS VPC peering connection.
-        :param pulumi.Input[_builtins.str] aws_vpc_region: The AWS region of the peered VPC, if different from the Aiven VPC region. Changing this property forces recreation of the resource.
-        :param pulumi.Input[_builtins.str] state: The state of the peering connection.
+        :param pulumi.Input[_builtins.str] aws_vpc_region: The AWS region of the peered VPC. This argument must be nonempty. When upgrading a configuration that uses `""`, set the existing connection's `aws_vpc_region` from Terraform state. Length must be between `1` and `1024`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] create_time: VPC peering connection creation timestamp. Re-creating a connection updates this timestamp even when its ID stays the same. May be `null` for legacy connections whose creation time is unknown.
+        :param pulumi.Input[_builtins.str] project: The name of the project the Aiven VPC belongs to. Changing the Aiven VPC forces recreation of the resource. The field is required with `project_vpc_id`.
+        :param pulumi.Input[_builtins.str] project_vpc_id: The ID of the Aiven VPC. Changing the Aiven VPC forces recreation of the resource. The field is required with `project`. The field conflicts with `vpc_id`. Must be a valid UUID. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
+        :param pulumi.Input[_builtins.str] state: Project VPC peering connection state. The possible values are `ACTIVE`, `APPROVED`, `APPROVED_PEER_REQUESTED`, `DELETED`, `DELETED_BY_PEER`, `DELETING`, `ERROR`, `INVALID_SPECIFICATION`, `PENDING_PEER` and `REJECTED_BY_PEER`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] state_info: State-specific help or error information.
-        :param pulumi.Input[_builtins.str] vpc_id: The ID of the Aiven VPC. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] vpc_id: The ID of the Aiven VPC, in the `PROJECT/PROJECT_VPC_ID` format. Changing the Aiven VPC forces recreation of the resource; switching to `project` and `project_vpc_id` doesn't. Exactly one of the fields must be specified: `project` or `vpc_id`. Must match pattern: `^[^/]*/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -367,8 +509,12 @@ class AwsVpcPeeringConnection(pulumi.CustomResource):
         __props__.__dict__["aws_vpc_id"] = aws_vpc_id
         __props__.__dict__["aws_vpc_peering_connection_id"] = aws_vpc_peering_connection_id
         __props__.__dict__["aws_vpc_region"] = aws_vpc_region
+        __props__.__dict__["create_time"] = create_time
+        __props__.__dict__["project"] = project
+        __props__.__dict__["project_vpc_id"] = project_vpc_id
         __props__.__dict__["state"] = state
         __props__.__dict__["state_info"] = state_info
+        __props__.__dict__["timeouts"] = timeouts
         __props__.__dict__["vpc_id"] = vpc_id
         return AwsVpcPeeringConnection(resource_name, opts=opts, __props__=__props__)
 
@@ -379,16 +525,24 @@ class AwsVpcPeeringConnection(pulumi.CustomResource):
             aws_vpc_id: pulumi.Input[Optional[_builtins.str]] = None,
             aws_vpc_peering_connection_id: pulumi.Input[Optional[_builtins.str]] = None,
             aws_vpc_region: pulumi.Input[Optional[_builtins.str]] = None,
+            create_time: pulumi.Input[Optional[_builtins.str]] = None,
+            project: pulumi.Input[Optional[_builtins.str]] = None,
+            project_vpc_id: pulumi.Input[Optional[_builtins.str]] = None,
             state: pulumi.Input[Optional[_builtins.str]] = None,
             state_info: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            timeouts: pulumi.Input[Optional[Union['AwsVpcPeeringConnectionTimeoutsArgs', 'AwsVpcPeeringConnectionTimeoutsArgsDict', 'outputs.AwsVpcPeeringConnectionTimeouts']]] = None,
             vpc_id: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["awsAccountId"] = aws_account_id
         __props__["awsVpcId"] = aws_vpc_id
         __props__["awsVpcPeeringConnectionId"] = aws_vpc_peering_connection_id
         __props__["awsVpcRegion"] = aws_vpc_region
+        __props__["createTime"] = create_time
+        __props__["project"] = project
+        __props__["projectVpcId"] = project_vpc_id
         __props__["state"] = state
         __props__["stateInfo"] = state_info
+        __props__["timeouts"] = timeouts
         __props__["vpcId"] = vpc_id
         return pulumi.runtime.exists_resource(None, 'aiven:index/awsVpcPeeringConnection:AwsVpcPeeringConnection', id, __props__, opts or pulumi.ResourceOptions())
 
@@ -396,7 +550,7 @@ class AwsVpcPeeringConnection(pulumi.CustomResource):
     @pulumi.getter(name="awsAccountId")
     def aws_account_id(self) -> pulumi.Output[_builtins.str]:
         """
-        AWS account ID. Changing this property forces recreation of the resource.
+        AWS account ID. Maximum length: `1024`. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "aws_account_id")
 
@@ -404,7 +558,7 @@ class AwsVpcPeeringConnection(pulumi.CustomResource):
     @pulumi.getter(name="awsVpcId")
     def aws_vpc_id(self) -> pulumi.Output[_builtins.str]:
         """
-        AWS VPC ID. Changing this property forces recreation of the resource.
+        AWS VPC ID. Maximum length: `1024`. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "aws_vpc_id")
 
@@ -420,15 +574,39 @@ class AwsVpcPeeringConnection(pulumi.CustomResource):
     @pulumi.getter(name="awsVpcRegion")
     def aws_vpc_region(self) -> pulumi.Output[_builtins.str]:
         """
-        The AWS region of the peered VPC, if different from the Aiven VPC region. Changing this property forces recreation of the resource.
+        The AWS region of the peered VPC. This argument must be nonempty. When upgrading a configuration that uses `""`, set the existing connection's `aws_vpc_region` from Terraform state. Length must be between `1` and `1024`. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "aws_vpc_region")
+
+    @_builtins.property
+    @pulumi.getter(name="createTime")
+    def create_time(self) -> pulumi.Output[_builtins.str]:
+        """
+        VPC peering connection creation timestamp. Re-creating a connection updates this timestamp even when its ID stays the same. May be `null` for legacy connections whose creation time is unknown.
+        """
+        return pulumi.get(self, "create_time")
+
+    @_builtins.property
+    @pulumi.getter
+    def project(self) -> pulumi.Output[_builtins.str]:
+        """
+        The name of the project the Aiven VPC belongs to. Changing the Aiven VPC forces recreation of the resource. The field is required with `project_vpc_id`.
+        """
+        return pulumi.get(self, "project")
+
+    @_builtins.property
+    @pulumi.getter(name="projectVpcId")
+    def project_vpc_id(self) -> pulumi.Output[_builtins.str]:
+        """
+        The ID of the Aiven VPC. Changing the Aiven VPC forces recreation of the resource. The field is required with `project`. The field conflicts with `vpc_id`. Must be a valid UUID. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
+        """
+        return pulumi.get(self, "project_vpc_id")
 
     @_builtins.property
     @pulumi.getter
     def state(self) -> pulumi.Output[_builtins.str]:
         """
-        The state of the peering connection.
+        Project VPC peering connection state. The possible values are `ACTIVE`, `APPROVED`, `APPROVED_PEER_REQUESTED`, `DELETED`, `DELETED_BY_PEER`, `DELETING`, `ERROR`, `INVALID_SPECIFICATION`, `PENDING_PEER` and `REJECTED_BY_PEER`.
         """
         return pulumi.get(self, "state")
 
@@ -441,10 +619,15 @@ class AwsVpcPeeringConnection(pulumi.CustomResource):
         return pulumi.get(self, "state_info")
 
     @_builtins.property
+    @pulumi.getter
+    def timeouts(self) -> pulumi.Output[Optional['outputs.AwsVpcPeeringConnectionTimeouts']]:
+        return pulumi.get(self, "timeouts")
+
+    @_builtins.property
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the Aiven VPC. Changing this property forces recreation of the resource.
+        The ID of the Aiven VPC, in the `PROJECT/PROJECT_VPC_ID` format. Changing the Aiven VPC forces recreation of the resource; switching to `project` and `project_vpc_id` doesn't. Exactly one of the fields must be specified: `project` or `vpc_id`. Must match pattern: `^[^/]*/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
         """
         return pulumi.get(self, "vpc_id")
 

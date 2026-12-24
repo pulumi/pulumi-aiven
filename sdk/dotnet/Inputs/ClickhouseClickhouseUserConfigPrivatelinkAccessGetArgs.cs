@@ -19,19 +19,19 @@ namespace Pulumi.Aiven.Inputs
         public Input<bool>? Clickhouse { get; set; }
 
         /// <summary>
-        /// Enable clickhouse_arrowflight.
+        /// Enable `ClickhouseArrowflight`.
         /// </summary>
         [Input("clickhouseArrowflight")]
         public Input<bool>? ClickhouseArrowflight { get; set; }
 
         /// <summary>
-        /// Enable clickhouse_https.
+        /// Enable `ClickhouseHttps`.
         /// </summary>
         [Input("clickhouseHttps")]
         public Input<bool>? ClickhouseHttps { get; set; }
 
         /// <summary>
-        /// Enable clickhouse_mysql.
+        /// Enable `ClickhouseMysql`.
         /// </summary>
         [Input("clickhouseMysql")]
         public Input<bool>? ClickhouseMysql { get; set; }

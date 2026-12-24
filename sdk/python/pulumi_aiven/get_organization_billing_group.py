@@ -81,7 +81,7 @@ class GetOrganizationBillingGroupResult:
     @pulumi.getter(name="billingContactEmails")
     def billing_contact_emails(self) -> Optional[Sequence['outputs.GetOrganizationBillingGroupBillingContactEmailResult']]:
         """
-        List of billing contact emails.
+        List of billing contact emails
         """
         return pulumi.get(self, "billing_contact_emails")
 
@@ -89,7 +89,7 @@ class GetOrganizationBillingGroupResult:
     @pulumi.getter(name="billingEmails")
     def billing_emails(self) -> Optional[Sequence['outputs.GetOrganizationBillingGroupBillingEmailResult']]:
         """
-        List of billing contact emails.
+        List of billing contact emails
         """
         return pulumi.get(self, "billing_emails")
 
@@ -145,7 +145,7 @@ class GetOrganizationBillingGroupResult:
     @pulumi.getter(name="paymentMethods")
     def payment_methods(self) -> Optional[Sequence['outputs.GetOrganizationBillingGroupPaymentMethodResult']]:
         """
-        Payment method.
+        Payment method
         """
         return pulumi.get(self, "payment_methods")
 
@@ -209,15 +209,15 @@ def get_organization_billing_group(billing_contact_emails: Optional[Sequence[Uni
     import pulumi_aiven as aiven
 
     example = aiven.get_organization_billing_group(organization_id="org1a23f456789",
-        billing_group_id="1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d")
+        billing_group_id="1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
     ```
 
 
-    :param Sequence[Union['GetOrganizationBillingGroupBillingContactEmailArgs', 'GetOrganizationBillingGroupBillingContactEmailArgsDict', 'outputs.GetOrganizationBillingGroupBillingContactEmailResult']] billing_contact_emails: List of billing contact emails.
-    :param Sequence[Union['GetOrganizationBillingGroupBillingEmailArgs', 'GetOrganizationBillingGroupBillingEmailArgsDict', 'outputs.GetOrganizationBillingGroupBillingEmailResult']] billing_emails: List of billing contact emails.
+    :param Sequence[Union['GetOrganizationBillingGroupBillingContactEmailArgs', 'GetOrganizationBillingGroupBillingContactEmailArgsDict', 'outputs.GetOrganizationBillingGroupBillingContactEmailResult']] billing_contact_emails: List of billing contact emails
+    :param Sequence[Union['GetOrganizationBillingGroupBillingEmailArgs', 'GetOrganizationBillingGroupBillingEmailArgsDict', 'outputs.GetOrganizationBillingGroupBillingEmailResult']] billing_emails: List of billing contact emails
     :param _builtins.str billing_group_id: Billing group ID.
     :param _builtins.str organization_id: ID of an organization.
-    :param Sequence[Union['GetOrganizationBillingGroupPaymentMethodArgs', 'GetOrganizationBillingGroupPaymentMethodArgsDict', 'outputs.GetOrganizationBillingGroupPaymentMethodResult']] payment_methods: Payment method.
+    :param Sequence[Union['GetOrganizationBillingGroupPaymentMethodArgs', 'GetOrganizationBillingGroupPaymentMethodArgsDict', 'outputs.GetOrganizationBillingGroupPaymentMethodResult']] payment_methods: Payment method
     """
     __args__ = dict()
     __args__['billingContactEmails'] = billing_contact_emails
@@ -260,15 +260,15 @@ def get_organization_billing_group_output(billing_contact_emails: pulumi.Input[O
     import pulumi_aiven as aiven
 
     example = aiven.get_organization_billing_group(organization_id="org1a23f456789",
-        billing_group_id="1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d")
+        billing_group_id="1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
     ```
 
 
-    :param Sequence[Union['GetOrganizationBillingGroupBillingContactEmailArgs', 'GetOrganizationBillingGroupBillingContactEmailArgsDict', 'outputs.GetOrganizationBillingGroupBillingContactEmailResult']] billing_contact_emails: List of billing contact emails.
-    :param Sequence[Union['GetOrganizationBillingGroupBillingEmailArgs', 'GetOrganizationBillingGroupBillingEmailArgsDict', 'outputs.GetOrganizationBillingGroupBillingEmailResult']] billing_emails: List of billing contact emails.
+    :param Sequence[Union['GetOrganizationBillingGroupBillingContactEmailArgs', 'GetOrganizationBillingGroupBillingContactEmailArgsDict', 'outputs.GetOrganizationBillingGroupBillingContactEmailResult']] billing_contact_emails: List of billing contact emails
+    :param Sequence[Union['GetOrganizationBillingGroupBillingEmailArgs', 'GetOrganizationBillingGroupBillingEmailArgsDict', 'outputs.GetOrganizationBillingGroupBillingEmailResult']] billing_emails: List of billing contact emails
     :param _builtins.str billing_group_id: Billing group ID.
     :param _builtins.str organization_id: ID of an organization.
-    :param Sequence[Union['GetOrganizationBillingGroupPaymentMethodArgs', 'GetOrganizationBillingGroupPaymentMethodArgsDict', 'outputs.GetOrganizationBillingGroupPaymentMethodResult']] payment_methods: Payment method.
+    :param Sequence[Union['GetOrganizationBillingGroupPaymentMethodArgs', 'GetOrganizationBillingGroupPaymentMethodArgsDict', 'outputs.GetOrganizationBillingGroupPaymentMethodResult']] payment_methods: Payment method
     """
     __args__ = dict()
     __args__['billingContactEmails'] = billing_contact_emails

@@ -71,32 +71,36 @@ namespace Pulumi.Aiven.Outputs
         /// </summary>
         public readonly int? NodeCount;
         /// <summary>
-        /// postgresql.conf configuration values
+        /// `postgresql.conf` configuration values
         /// </summary>
         public readonly Outputs.PgPgUserConfigPg? Pg;
         /// <summary>
-        /// System-wide settings for the pg*qualstats extension
+        /// System-wide settings for the `PgCron` extension
+        /// </summary>
+        public readonly Outputs.PgPgUserConfigPgCron? PgCron;
+        /// <summary>
+        /// System-wide settings for the `PgQualstats` extension
         /// </summary>
         [Obsolete(@"This property is deprecated.")]
         public readonly Outputs.PgPgUserConfigPgQualstats? PgQualstats;
         /// <summary>
-        /// Should the service which is being forked be a read replica (deprecated, use ReadReplica service integration instead).
+        /// Should the service which is being forked be a read replica (deprecated, use `ReadReplica` service integration instead).
         /// </summary>
         public readonly bool? PgReadReplica;
         /// <summary>
-        /// Name of the PG Service from which to fork (deprecated, use service*to*fork_from). This has effect only when a new service is being created. Example: `Anotherservicename`.
+        /// Name of the PG Service from which to fork (deprecated, use `ServiceToForkFrom`). This has effect only when a new service is being created. Example: `Anotherservicename`.
         /// </summary>
         public readonly string? PgServiceToForkFrom;
         /// <summary>
-        /// Enable the pg*stat*monitor extension. Changing this parameter causes a service restart. When this extension is enabled, pg*stat*statements results for utility commands are unreliable. Default: `False`.
+        /// Enable the `PgStatMonitor` extension. Changing this parameter causes a service restart. When this extension is enabled, `PgStatStatements` results for utility commands are unreliable. Default: `False`.
         /// </summary>
         public readonly bool? PgStatMonitorEnable;
         /// <summary>
-        /// Enable the pg*stat*plans extension. Changing this parameter causes a service restart. Tracks execution plans for SQL queries. Default: `False`.
+        /// Enable the `PgStatPlans` extension. Changing this parameter causes a service restart. Tracks execution plans for SQL queries. Default: `False`.
         /// </summary>
         public readonly bool? PgStatPlansEnable;
         /// <summary>
-        /// Enum: `10`, `11`, `12`, `13`, `14`, `15`, `16`, `17`, `18`, and newer. PostgreSQL major version.
+        /// Enum: `10`, `11`, `12`, `13`, `14`, `15`, `16`, `17`, `18`, `19`, and newer. PostgreSQL major version.
         /// </summary>
         public readonly string? PgVersion;
         /// <summary>
@@ -140,7 +144,7 @@ namespace Pulumi.Aiven.Outputs
         /// </summary>
         public readonly string? ServiceToForkFrom;
         /// <summary>
-        /// Percentage of total RAM that the database server uses for shared memory buffers. Valid range is 20-60 (float), which corresponds to 20% - 60%. This setting adjusts the SharedBuffers configuration value. Changing this parameter causes a service restart. Example: `41.5`.
+        /// Percentage of total RAM that the database server uses for shared memory buffers. Valid range is 20-60 (float), which corresponds to 20% - 60%. This setting adjusts the `SharedBuffers` configuration value. Changing this parameter causes a service restart. Example: `41.5`.
         /// </summary>
         public readonly double? SharedBuffersPercentage;
         /// <summary>
@@ -149,7 +153,7 @@ namespace Pulumi.Aiven.Outputs
         public readonly bool? StaticIps;
         public readonly ImmutableArray<Outputs.PgPgUserConfigSwitchoverWindow> SwitchoverWindows;
         /// <summary>
-        /// Enum: `Off`, `Quorum`. Use synchronous*commit instead. Any change to this setting will automatically update synchronous*commit. Setting the value to quorum changes synchronous*commit to remote*write, while setting it to off changes SynchronousCommit to off.
+        /// Enum: `Off`, `Quorum`. Use `SynchronousCommit` instead. Any change to this setting will automatically update `SynchronousCommit`. Setting the value to quorum changes `SynchronousCommit` to `RemoteWrite`, while setting it to off changes `SynchronousCommit` to off.
         /// </summary>
         public readonly string? SynchronousReplication;
         /// <summary>
@@ -196,6 +200,8 @@ namespace Pulumi.Aiven.Outputs
             int? nodeCount,
 
             Outputs.PgPgUserConfigPg? pg,
+
+            Outputs.PgPgUserConfigPgCron? pgCron,
 
             Outputs.PgPgUserConfigPgQualstats? pgQualstats,
 
@@ -260,6 +266,7 @@ namespace Pulumi.Aiven.Outputs
             Migration = migration;
             NodeCount = nodeCount;
             Pg = pg;
+            PgCron = pgCron;
 #pragma warning disable CS0618
             PgQualstats = pgQualstats;
 #pragma warning restore CS0618

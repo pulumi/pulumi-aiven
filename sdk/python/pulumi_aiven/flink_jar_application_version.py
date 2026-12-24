@@ -29,7 +29,7 @@ class FlinkJarApplicationVersionArgs:
         """
         The set of arguments for constructing a FlinkJarApplicationVersion resource.
 
-        :param pulumi.Input[_builtins.str] application_id: Application Id. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] application_id: Application Id. Must be a valid UUID. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] project: Project name. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] service_name: Service name. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] source: The path to the jar file to upload.
@@ -45,7 +45,7 @@ class FlinkJarApplicationVersionArgs:
     @pulumi.getter(name="applicationId")
     def application_id(self) -> pulumi.Input[_builtins.str]:
         """
-        Application Id. Changing this property forces recreation of the resource.
+        Application Id. Must be a valid UUID. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "application_id")
 
@@ -116,11 +116,11 @@ class _FlinkJarApplicationVersionState:
         """
         Input properties used for looking up and filtering FlinkJarApplicationVersion resources.
 
-        :param pulumi.Input[_builtins.str] application_id: Application Id. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] application_id: Application Id. Must be a valid UUID. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] application_version_id: ApplicationVersion ID.
         :param pulumi.Input[_builtins.str] created_at: The creation timestamp of this entity in ISO 8601 format, always in UTC.
         :param pulumi.Input[_builtins.str] created_by: The creator of this entity.
-        :param pulumi.Input[Sequence[pulumi.Input['FlinkJarApplicationVersionFileInfoArgs']]] file_infos: Flink JarApplicationVersion FileInfo.
+        :param pulumi.Input[Sequence[pulumi.Input['FlinkJarApplicationVersionFileInfoArgs']]] file_infos: Flink JarApplicationVersion FileInfo
         :param pulumi.Input[_builtins.str] file_sha256: The sha256 checksum of the uploaded jar file.
         :param pulumi.Input[_builtins.str] project: Project name. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] service_name: Service name. Changing this property forces recreation of the resource.
@@ -154,7 +154,7 @@ class _FlinkJarApplicationVersionState:
     @pulumi.getter(name="applicationId")
     def application_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Application Id. Changing this property forces recreation of the resource.
+        Application Id. Must be a valid UUID. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "application_id")
 
@@ -202,7 +202,7 @@ class _FlinkJarApplicationVersionState:
     @pulumi.getter(name="fileInfos")
     def file_infos(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['FlinkJarApplicationVersionFileInfoArgs']]]]:
         """
-        Flink JarApplicationVersion FileInfo.
+        Flink JarApplicationVersion FileInfo
         """
         return pulumi.get(self, "file_infos")
 
@@ -293,7 +293,7 @@ class FlinkJarApplicationVersion(pulumi.CustomResource):
                  timeouts: pulumi.Input[Optional[Union['FlinkJarApplicationVersionTimeoutsArgs', 'FlinkJarApplicationVersionTimeoutsArgsDict', 'outputs.FlinkJarApplicationVersionTimeouts']]] = None,
                  __props__=None):
         """
-        Creates and manages a version of an [Aiven for Apache Flink® jar application](https://aiven.io/docs/products/flink/howto/create-jar-application). The jar file is uploaded to the pre-signed URL the API returns, and editing the file creates a new version. Requires the `Flink` service to have `flink_user_config.custom_code` enabled, which allows uploading and deploying custom JARs. If this resource is missing (for example, after a service power off), it's removed from the state and a new create plan is generated.
+        Creates and manages a version of an [Aiven for Apache Flink® jar application](https://aiven.io/docs/products/flink/howto/create-jar-application). The jar file is uploaded to the pre-signed URL the API returns, and editing the file creates a new version. Requires the `Flink` service to have `flink_user_config.custom_code` enabled, which allows uploading and deploying custom JARs. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
 
         > **Beta resource in limited availability**
         This feature is in the limited availability stage and may change without notice. To enable this feature, contact the [sales team](http://aiven.io/contact). Once it's enabled, set the `PROVIDER_AIVEN_ENABLE_BETA` environment variable to use the resource.
@@ -325,10 +325,12 @@ class FlinkJarApplicationVersion(pulumi.CustomResource):
         $ pulumi import aiven:index/flinkJarApplicationVersion:FlinkJarApplicationVersion example PROJECT/SERVICE_NAME/APPLICATION_ID/APPLICATION_VERSION_ID
         ```
 
+        With Terraform 1.12 or later, you can also import using resource identity:
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] application_id: Application Id. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] application_id: Application Id. Must be a valid UUID. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] project: Project name. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] service_name: Service name. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] source: The path to the jar file to upload.
@@ -340,7 +342,7 @@ class FlinkJarApplicationVersion(pulumi.CustomResource):
                  args: FlinkJarApplicationVersionArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Creates and manages a version of an [Aiven for Apache Flink® jar application](https://aiven.io/docs/products/flink/howto/create-jar-application). The jar file is uploaded to the pre-signed URL the API returns, and editing the file creates a new version. Requires the `Flink` service to have `flink_user_config.custom_code` enabled, which allows uploading and deploying custom JARs. If this resource is missing (for example, after a service power off), it's removed from the state and a new create plan is generated.
+        Creates and manages a version of an [Aiven for Apache Flink® jar application](https://aiven.io/docs/products/flink/howto/create-jar-application). The jar file is uploaded to the pre-signed URL the API returns, and editing the file creates a new version. Requires the `Flink` service to have `flink_user_config.custom_code` enabled, which allows uploading and deploying custom JARs. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
 
         > **Beta resource in limited availability**
         This feature is in the limited availability stage and may change without notice. To enable this feature, contact the [sales team](http://aiven.io/contact). Once it's enabled, set the `PROVIDER_AIVEN_ENABLE_BETA` environment variable to use the resource.
@@ -371,6 +373,8 @@ class FlinkJarApplicationVersion(pulumi.CustomResource):
         ```sh
         $ pulumi import aiven:index/flinkJarApplicationVersion:FlinkJarApplicationVersion example PROJECT/SERVICE_NAME/APPLICATION_ID/APPLICATION_VERSION_ID
         ```
+
+        With Terraform 1.12 or later, you can also import using resource identity:
 
 
         :param str resource_name: The name of the resource.
@@ -449,11 +453,11 @@ class FlinkJarApplicationVersion(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] application_id: Application Id. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] application_id: Application Id. Must be a valid UUID. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] application_version_id: ApplicationVersion ID.
         :param pulumi.Input[_builtins.str] created_at: The creation timestamp of this entity in ISO 8601 format, always in UTC.
         :param pulumi.Input[_builtins.str] created_by: The creator of this entity.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['FlinkJarApplicationVersionFileInfoArgs', 'FlinkJarApplicationVersionFileInfoArgsDict', 'outputs.FlinkJarApplicationVersionFileInfo']]]] file_infos: Flink JarApplicationVersion FileInfo.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['FlinkJarApplicationVersionFileInfoArgs', 'FlinkJarApplicationVersionFileInfoArgsDict', 'outputs.FlinkJarApplicationVersionFileInfo']]]] file_infos: Flink JarApplicationVersion FileInfo
         :param pulumi.Input[_builtins.str] file_sha256: The sha256 checksum of the uploaded jar file.
         :param pulumi.Input[_builtins.str] project: Project name. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] service_name: Service name. Changing this property forces recreation of the resource.
@@ -509,7 +513,7 @@ class FlinkJarApplicationVersion(pulumi.CustomResource):
     @pulumi.getter(name="applicationId")
     def application_id(self) -> pulumi.Output[_builtins.str]:
         """
-        Application Id. Changing this property forces recreation of the resource.
+        Application Id. Must be a valid UUID. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "application_id")
 
@@ -541,7 +545,7 @@ class FlinkJarApplicationVersion(pulumi.CustomResource):
     @pulumi.getter(name="fileInfos")
     def file_infos(self) -> pulumi.Output[Sequence['outputs.FlinkJarApplicationVersionFileInfo']]:
         """
-        Flink JarApplicationVersion FileInfo.
+        Flink JarApplicationVersion FileInfo
         """
         return pulumi.get(self, "file_infos")
 

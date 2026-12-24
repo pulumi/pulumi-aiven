@@ -22,7 +22,7 @@ public final class GetMirrorMakerReplicationFlowResult {
      */
     private List<String> configPropertiesExcludes;
     /**
-     * @return Adds a diskless_az= hint to the replication flow&#39;s Kafka client.id so that diskless Kafka clusters serve the flow from brokers in the same availability zone.
+     * @return Adds a `diskless_az=` hint to the replication flow&#39;s Kafka `client.id` so that diskless Kafka clusters serve the flow from brokers in the same availability zone.
      * 
      */
     private Boolean disklessAzEnabled;
@@ -127,7 +127,7 @@ public final class GetMirrorMakerReplicationFlowResult {
         return this.configPropertiesExcludes;
     }
     /**
-     * @return Adds a diskless_az= hint to the replication flow&#39;s Kafka client.id so that diskless Kafka clusters serve the flow from brokers in the same availability zone.
+     * @return Adds a `diskless_az=` hint to the replication flow&#39;s Kafka `client.id` so that diskless Kafka clusters serve the flow from brokers in the same availability zone.
      * 
      */
     public Boolean disklessAzEnabled() {

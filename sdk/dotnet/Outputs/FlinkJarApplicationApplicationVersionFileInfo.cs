@@ -30,11 +30,11 @@ namespace Pulumi.Aiven.Outputs
         /// </summary>
         public readonly string? Url;
         /// <summary>
-        /// In the case FileStatus is FAILED, the error code of the failure. The possible values are `1`, `2`, `3` and `4`.
+        /// In the case `FileStatus` is FAILED, the error code of the failure. The possible values are `1`, `2`, `3` and `4`.
         /// </summary>
         public readonly int? VerifyErrorCode;
         /// <summary>
-        /// In the case FileStatus is FAILED, may contain details about the failure.
+        /// In the case `FileStatus` is FAILED, may contain details about the failure.
         /// </summary>
         public readonly string? VerifyErrorMessage;
 

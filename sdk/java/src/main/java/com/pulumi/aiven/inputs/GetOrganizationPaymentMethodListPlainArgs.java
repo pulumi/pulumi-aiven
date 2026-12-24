@@ -34,14 +34,14 @@ public final class GetOrganizationPaymentMethodListPlainArgs extends com.pulumi.
     }
 
     /**
-     * Payment Methods.
+     * Payment Methods
      * 
      */
     @Import(name="paymentMethods")
     private @Nullable List<GetOrganizationPaymentMethodListPaymentMethod> paymentMethods;
 
     /**
-     * @return Payment Methods.
+     * @return Payment Methods
      * 
      */
     public Optional<List<GetOrganizationPaymentMethodListPaymentMethod>> paymentMethods() {
@@ -93,7 +93,7 @@ public final class GetOrganizationPaymentMethodListPlainArgs extends com.pulumi.
         }
 
         /**
-         * @param paymentMethods Payment Methods.
+         * @param paymentMethods Payment Methods
          * 
          * @return builder
          * 
@@ -104,7 +104,7 @@ public final class GetOrganizationPaymentMethodListPlainArgs extends com.pulumi.
         }
 
         /**
-         * @param paymentMethods Payment Methods.
+         * @param paymentMethods Payment Methods
          * 
          * @return builder
          * 

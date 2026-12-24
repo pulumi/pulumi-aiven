@@ -3,11 +3,36 @@
 
 package com.pulumi.aiven.inputs;
 
+import com.pulumi.aiven.inputs.GetServiceIntegrationEndpointAutoscalerUserConfigArgs;
+import com.pulumi.aiven.inputs.GetServiceIntegrationEndpointDatadogUserConfigArgs;
+import com.pulumi.aiven.inputs.GetServiceIntegrationEndpointExternalAwsCloudwatchLogsUserConfigArgs;
+import com.pulumi.aiven.inputs.GetServiceIntegrationEndpointExternalAwsCloudwatchMetricsUserConfigArgs;
+import com.pulumi.aiven.inputs.GetServiceIntegrationEndpointExternalAwsS3UserConfigArgs;
+import com.pulumi.aiven.inputs.GetServiceIntegrationEndpointExternalAzureBlobStorageUserConfigArgs;
+import com.pulumi.aiven.inputs.GetServiceIntegrationEndpointExternalClickhouseUserConfigArgs;
+import com.pulumi.aiven.inputs.GetServiceIntegrationEndpointExternalElasticsearchLogsUserConfigArgs;
+import com.pulumi.aiven.inputs.GetServiceIntegrationEndpointExternalGoogleCloudBigqueryArgs;
+import com.pulumi.aiven.inputs.GetServiceIntegrationEndpointExternalGoogleCloudLoggingUserConfigArgs;
+import com.pulumi.aiven.inputs.GetServiceIntegrationEndpointExternalKafkaUserConfigArgs;
+import com.pulumi.aiven.inputs.GetServiceIntegrationEndpointExternalMysqlUserConfigArgs;
+import com.pulumi.aiven.inputs.GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfigArgs;
+import com.pulumi.aiven.inputs.GetServiceIntegrationEndpointExternalOpensearchLogsUserConfigArgs;
+import com.pulumi.aiven.inputs.GetServiceIntegrationEndpointExternalPostgresqlArgs;
+import com.pulumi.aiven.inputs.GetServiceIntegrationEndpointExternalPrometheusUserConfigArgs;
+import com.pulumi.aiven.inputs.GetServiceIntegrationEndpointExternalSchemaRegistryUserConfigArgs;
+import com.pulumi.aiven.inputs.GetServiceIntegrationEndpointJolokiaUserConfigArgs;
+import com.pulumi.aiven.inputs.GetServiceIntegrationEndpointOpentelemetryUserConfigArgs;
+import com.pulumi.aiven.inputs.GetServiceIntegrationEndpointPrometheusUserConfigArgs;
+import com.pulumi.aiven.inputs.GetServiceIntegrationEndpointRsyslogUserConfigArgs;
+import com.pulumi.aiven.inputs.GetServiceIntegrationEndpointTimeoutsArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
+import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
+import javax.annotation.Nullable;
 
 
 public final class GetServiceIntegrationEndpointArgs extends com.pulumi.resources.InvokeArgs {
@@ -15,40 +40,400 @@ public final class GetServiceIntegrationEndpointArgs extends com.pulumi.resource
     public static final GetServiceIntegrationEndpointArgs Empty = new GetServiceIntegrationEndpointArgs();
 
     /**
-     * Name of the service integration endpoint.
+     * Autoscaler user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
      * 
      */
-    @Import(name="endpointName", required=true)
-    private Output<String> endpointName;
+    @Import(name="autoscalerUserConfigs")
+    private @Nullable Output<List<GetServiceIntegrationEndpointAutoscalerUserConfigArgs>> autoscalerUserConfigs;
 
     /**
-     * @return Name of the service integration endpoint.
+     * @return Autoscaler user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
      * 
      */
-    public Output<String> endpointName() {
-        return this.endpointName;
+    public Optional<Output<List<GetServiceIntegrationEndpointAutoscalerUserConfigArgs>>> autoscalerUserConfigs() {
+        return Optional.ofNullable(this.autoscalerUserConfigs);
     }
 
     /**
-     * Project the service integration endpoint is in.
+     * Datadog user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+     * 
+     */
+    @Import(name="datadogUserConfigs")
+    private @Nullable Output<List<GetServiceIntegrationEndpointDatadogUserConfigArgs>> datadogUserConfigs;
+
+    /**
+     * @return Datadog user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+     * 
+     */
+    public Optional<Output<List<GetServiceIntegrationEndpointDatadogUserConfigArgs>>> datadogUserConfigs() {
+        return Optional.ofNullable(this.datadogUserConfigs);
+    }
+
+    /**
+     * Integration endpoint ID. Exactly one of the fields must be specified: `endpointId` or `endpointName`.
+     * 
+     */
+    @Import(name="endpointId")
+    private @Nullable Output<String> endpointId;
+
+    /**
+     * @return Integration endpoint ID. Exactly one of the fields must be specified: `endpointId` or `endpointName`.
+     * 
+     */
+    public Optional<Output<String>> endpointId() {
+        return Optional.ofNullable(this.endpointId);
+    }
+
+    /**
+     * Integration endpoint name. Exactly one of the fields must be specified: `endpointId` or `endpointName`.
+     * 
+     */
+    @Import(name="endpointName")
+    private @Nullable Output<String> endpointName;
+
+    /**
+     * @return Integration endpoint name. Exactly one of the fields must be specified: `endpointId` or `endpointName`.
+     * 
+     */
+    public Optional<Output<String>> endpointName() {
+        return Optional.ofNullable(this.endpointName);
+    }
+
+    /**
+     * ExternalAwsCloudwatchLogs user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+     * 
+     */
+    @Import(name="externalAwsCloudwatchLogsUserConfigs")
+    private @Nullable Output<List<GetServiceIntegrationEndpointExternalAwsCloudwatchLogsUserConfigArgs>> externalAwsCloudwatchLogsUserConfigs;
+
+    /**
+     * @return ExternalAwsCloudwatchLogs user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+     * 
+     */
+    public Optional<Output<List<GetServiceIntegrationEndpointExternalAwsCloudwatchLogsUserConfigArgs>>> externalAwsCloudwatchLogsUserConfigs() {
+        return Optional.ofNullable(this.externalAwsCloudwatchLogsUserConfigs);
+    }
+
+    /**
+     * ExternalAwsCloudwatchMetrics user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+     * 
+     */
+    @Import(name="externalAwsCloudwatchMetricsUserConfigs")
+    private @Nullable Output<List<GetServiceIntegrationEndpointExternalAwsCloudwatchMetricsUserConfigArgs>> externalAwsCloudwatchMetricsUserConfigs;
+
+    /**
+     * @return ExternalAwsCloudwatchMetrics user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+     * 
+     */
+    public Optional<Output<List<GetServiceIntegrationEndpointExternalAwsCloudwatchMetricsUserConfigArgs>>> externalAwsCloudwatchMetricsUserConfigs() {
+        return Optional.ofNullable(this.externalAwsCloudwatchMetricsUserConfigs);
+    }
+
+    /**
+     * ExternalAwsS3 user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+     * 
+     */
+    @Import(name="externalAwsS3UserConfigs")
+    private @Nullable Output<List<GetServiceIntegrationEndpointExternalAwsS3UserConfigArgs>> externalAwsS3UserConfigs;
+
+    /**
+     * @return ExternalAwsS3 user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+     * 
+     */
+    public Optional<Output<List<GetServiceIntegrationEndpointExternalAwsS3UserConfigArgs>>> externalAwsS3UserConfigs() {
+        return Optional.ofNullable(this.externalAwsS3UserConfigs);
+    }
+
+    /**
+     * ExternalAzureBlobStorage user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+     * 
+     */
+    @Import(name="externalAzureBlobStorageUserConfigs")
+    private @Nullable Output<List<GetServiceIntegrationEndpointExternalAzureBlobStorageUserConfigArgs>> externalAzureBlobStorageUserConfigs;
+
+    /**
+     * @return ExternalAzureBlobStorage user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+     * 
+     */
+    public Optional<Output<List<GetServiceIntegrationEndpointExternalAzureBlobStorageUserConfigArgs>>> externalAzureBlobStorageUserConfigs() {
+        return Optional.ofNullable(this.externalAzureBlobStorageUserConfigs);
+    }
+
+    /**
+     * ExternalClickhouse user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+     * 
+     */
+    @Import(name="externalClickhouseUserConfigs")
+    private @Nullable Output<List<GetServiceIntegrationEndpointExternalClickhouseUserConfigArgs>> externalClickhouseUserConfigs;
+
+    /**
+     * @return ExternalClickhouse user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+     * 
+     */
+    public Optional<Output<List<GetServiceIntegrationEndpointExternalClickhouseUserConfigArgs>>> externalClickhouseUserConfigs() {
+        return Optional.ofNullable(this.externalClickhouseUserConfigs);
+    }
+
+    /**
+     * ExternalElasticsearchLogs user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+     * 
+     */
+    @Import(name="externalElasticsearchLogsUserConfigs")
+    private @Nullable Output<List<GetServiceIntegrationEndpointExternalElasticsearchLogsUserConfigArgs>> externalElasticsearchLogsUserConfigs;
+
+    /**
+     * @return ExternalElasticsearchLogs user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+     * 
+     */
+    public Optional<Output<List<GetServiceIntegrationEndpointExternalElasticsearchLogsUserConfigArgs>>> externalElasticsearchLogsUserConfigs() {
+        return Optional.ofNullable(this.externalElasticsearchLogsUserConfigs);
+    }
+
+    /**
+     * ExternalGoogleCloudBigquery user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+     * 
+     */
+    @Import(name="externalGoogleCloudBigqueries")
+    private @Nullable Output<List<GetServiceIntegrationEndpointExternalGoogleCloudBigqueryArgs>> externalGoogleCloudBigqueries;
+
+    /**
+     * @return ExternalGoogleCloudBigquery user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+     * 
+     */
+    public Optional<Output<List<GetServiceIntegrationEndpointExternalGoogleCloudBigqueryArgs>>> externalGoogleCloudBigqueries() {
+        return Optional.ofNullable(this.externalGoogleCloudBigqueries);
+    }
+
+    /**
+     * ExternalGoogleCloudLogging user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+     * 
+     */
+    @Import(name="externalGoogleCloudLoggingUserConfigs")
+    private @Nullable Output<List<GetServiceIntegrationEndpointExternalGoogleCloudLoggingUserConfigArgs>> externalGoogleCloudLoggingUserConfigs;
+
+    /**
+     * @return ExternalGoogleCloudLogging user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+     * 
+     */
+    public Optional<Output<List<GetServiceIntegrationEndpointExternalGoogleCloudLoggingUserConfigArgs>>> externalGoogleCloudLoggingUserConfigs() {
+        return Optional.ofNullable(this.externalGoogleCloudLoggingUserConfigs);
+    }
+
+    /**
+     * ExternalKafka user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+     * 
+     */
+    @Import(name="externalKafkaUserConfigs")
+    private @Nullable Output<List<GetServiceIntegrationEndpointExternalKafkaUserConfigArgs>> externalKafkaUserConfigs;
+
+    /**
+     * @return ExternalKafka user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+     * 
+     */
+    public Optional<Output<List<GetServiceIntegrationEndpointExternalKafkaUserConfigArgs>>> externalKafkaUserConfigs() {
+        return Optional.ofNullable(this.externalKafkaUserConfigs);
+    }
+
+    /**
+     * ExternalMysql user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+     * 
+     */
+    @Import(name="externalMysqlUserConfigs")
+    private @Nullable Output<List<GetServiceIntegrationEndpointExternalMysqlUserConfigArgs>> externalMysqlUserConfigs;
+
+    /**
+     * @return ExternalMysql user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+     * 
+     */
+    public Optional<Output<List<GetServiceIntegrationEndpointExternalMysqlUserConfigArgs>>> externalMysqlUserConfigs() {
+        return Optional.ofNullable(this.externalMysqlUserConfigs);
+    }
+
+    /**
+     * ExternalObjectStorageConfig user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+     * 
+     */
+    @Import(name="externalObjectStorageConfigUserConfigs")
+    private @Nullable Output<List<GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfigArgs>> externalObjectStorageConfigUserConfigs;
+
+    /**
+     * @return ExternalObjectStorageConfig user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+     * 
+     */
+    public Optional<Output<List<GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfigArgs>>> externalObjectStorageConfigUserConfigs() {
+        return Optional.ofNullable(this.externalObjectStorageConfigUserConfigs);
+    }
+
+    /**
+     * ExternalOpensearchLogs user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+     * 
+     */
+    @Import(name="externalOpensearchLogsUserConfigs")
+    private @Nullable Output<List<GetServiceIntegrationEndpointExternalOpensearchLogsUserConfigArgs>> externalOpensearchLogsUserConfigs;
+
+    /**
+     * @return ExternalOpensearchLogs user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+     * 
+     */
+    public Optional<Output<List<GetServiceIntegrationEndpointExternalOpensearchLogsUserConfigArgs>>> externalOpensearchLogsUserConfigs() {
+        return Optional.ofNullable(this.externalOpensearchLogsUserConfigs);
+    }
+
+    /**
+     * ExternalPostgresql user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+     * 
+     */
+    @Import(name="externalPostgresqls")
+    private @Nullable Output<List<GetServiceIntegrationEndpointExternalPostgresqlArgs>> externalPostgresqls;
+
+    /**
+     * @return ExternalPostgresql user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+     * 
+     */
+    public Optional<Output<List<GetServiceIntegrationEndpointExternalPostgresqlArgs>>> externalPostgresqls() {
+        return Optional.ofNullable(this.externalPostgresqls);
+    }
+
+    /**
+     * ExternalPrometheus user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+     * 
+     */
+    @Import(name="externalPrometheusUserConfigs")
+    private @Nullable Output<List<GetServiceIntegrationEndpointExternalPrometheusUserConfigArgs>> externalPrometheusUserConfigs;
+
+    /**
+     * @return ExternalPrometheus user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+     * 
+     */
+    public Optional<Output<List<GetServiceIntegrationEndpointExternalPrometheusUserConfigArgs>>> externalPrometheusUserConfigs() {
+        return Optional.ofNullable(this.externalPrometheusUserConfigs);
+    }
+
+    /**
+     * ExternalSchemaRegistry user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+     * 
+     */
+    @Import(name="externalSchemaRegistryUserConfigs")
+    private @Nullable Output<List<GetServiceIntegrationEndpointExternalSchemaRegistryUserConfigArgs>> externalSchemaRegistryUserConfigs;
+
+    /**
+     * @return ExternalSchemaRegistry user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+     * 
+     */
+    public Optional<Output<List<GetServiceIntegrationEndpointExternalSchemaRegistryUserConfigArgs>>> externalSchemaRegistryUserConfigs() {
+        return Optional.ofNullable(this.externalSchemaRegistryUserConfigs);
+    }
+
+    /**
+     * Jolokia user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+     * 
+     */
+    @Import(name="jolokiaUserConfigs")
+    private @Nullable Output<List<GetServiceIntegrationEndpointJolokiaUserConfigArgs>> jolokiaUserConfigs;
+
+    /**
+     * @return Jolokia user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+     * 
+     */
+    public Optional<Output<List<GetServiceIntegrationEndpointJolokiaUserConfigArgs>>> jolokiaUserConfigs() {
+        return Optional.ofNullable(this.jolokiaUserConfigs);
+    }
+
+    /**
+     * Opentelemetry user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+     * 
+     */
+    @Import(name="opentelemetryUserConfigs")
+    private @Nullable Output<List<GetServiceIntegrationEndpointOpentelemetryUserConfigArgs>> opentelemetryUserConfigs;
+
+    /**
+     * @return Opentelemetry user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+     * 
+     */
+    public Optional<Output<List<GetServiceIntegrationEndpointOpentelemetryUserConfigArgs>>> opentelemetryUserConfigs() {
+        return Optional.ofNullable(this.opentelemetryUserConfigs);
+    }
+
+    /**
+     * Project name.
      * 
      */
     @Import(name="project", required=true)
     private Output<String> project;
 
     /**
-     * @return Project the service integration endpoint is in.
+     * @return Project name.
      * 
      */
     public Output<String> project() {
         return this.project;
     }
 
+    /**
+     * Prometheus user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+     * 
+     */
+    @Import(name="prometheusUserConfigs")
+    private @Nullable Output<List<GetServiceIntegrationEndpointPrometheusUserConfigArgs>> prometheusUserConfigs;
+
+    /**
+     * @return Prometheus user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+     * 
+     */
+    public Optional<Output<List<GetServiceIntegrationEndpointPrometheusUserConfigArgs>>> prometheusUserConfigs() {
+        return Optional.ofNullable(this.prometheusUserConfigs);
+    }
+
+    /**
+     * Rsyslog user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+     * 
+     */
+    @Import(name="rsyslogUserConfigs")
+    private @Nullable Output<List<GetServiceIntegrationEndpointRsyslogUserConfigArgs>> rsyslogUserConfigs;
+
+    /**
+     * @return Rsyslog user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+     * 
+     */
+    public Optional<Output<List<GetServiceIntegrationEndpointRsyslogUserConfigArgs>>> rsyslogUserConfigs() {
+        return Optional.ofNullable(this.rsyslogUserConfigs);
+    }
+
+    @Import(name="timeouts")
+    private @Nullable Output<GetServiceIntegrationEndpointTimeoutsArgs> timeouts;
+
+    public Optional<Output<GetServiceIntegrationEndpointTimeoutsArgs>> timeouts() {
+        return Optional.ofNullable(this.timeouts);
+    }
+
     private GetServiceIntegrationEndpointArgs() {}
 
     private GetServiceIntegrationEndpointArgs(GetServiceIntegrationEndpointArgs $) {
+        this.autoscalerUserConfigs = $.autoscalerUserConfigs;
+        this.datadogUserConfigs = $.datadogUserConfigs;
+        this.endpointId = $.endpointId;
         this.endpointName = $.endpointName;
+        this.externalAwsCloudwatchLogsUserConfigs = $.externalAwsCloudwatchLogsUserConfigs;
+        this.externalAwsCloudwatchMetricsUserConfigs = $.externalAwsCloudwatchMetricsUserConfigs;
+        this.externalAwsS3UserConfigs = $.externalAwsS3UserConfigs;
+        this.externalAzureBlobStorageUserConfigs = $.externalAzureBlobStorageUserConfigs;
+        this.externalClickhouseUserConfigs = $.externalClickhouseUserConfigs;
+        this.externalElasticsearchLogsUserConfigs = $.externalElasticsearchLogsUserConfigs;
+        this.externalGoogleCloudBigqueries = $.externalGoogleCloudBigqueries;
+        this.externalGoogleCloudLoggingUserConfigs = $.externalGoogleCloudLoggingUserConfigs;
+        this.externalKafkaUserConfigs = $.externalKafkaUserConfigs;
+        this.externalMysqlUserConfigs = $.externalMysqlUserConfigs;
+        this.externalObjectStorageConfigUserConfigs = $.externalObjectStorageConfigUserConfigs;
+        this.externalOpensearchLogsUserConfigs = $.externalOpensearchLogsUserConfigs;
+        this.externalPostgresqls = $.externalPostgresqls;
+        this.externalPrometheusUserConfigs = $.externalPrometheusUserConfigs;
+        this.externalSchemaRegistryUserConfigs = $.externalSchemaRegistryUserConfigs;
+        this.jolokiaUserConfigs = $.jolokiaUserConfigs;
+        this.opentelemetryUserConfigs = $.opentelemetryUserConfigs;
         this.project = $.project;
+        this.prometheusUserConfigs = $.prometheusUserConfigs;
+        this.rsyslogUserConfigs = $.rsyslogUserConfigs;
+        this.timeouts = $.timeouts;
     }
 
     public static Builder builder() {
@@ -70,18 +455,101 @@ public final class GetServiceIntegrationEndpointArgs extends com.pulumi.resource
         }
 
         /**
-         * @param endpointName Name of the service integration endpoint.
+         * @param autoscalerUserConfigs Autoscaler user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
          * 
          * @return builder
          * 
          */
-        public Builder endpointName(Output<String> endpointName) {
+        public Builder autoscalerUserConfigs(@Nullable Output<List<GetServiceIntegrationEndpointAutoscalerUserConfigArgs>> autoscalerUserConfigs) {
+            $.autoscalerUserConfigs = autoscalerUserConfigs;
+            return this;
+        }
+
+        /**
+         * @param autoscalerUserConfigs Autoscaler user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder autoscalerUserConfigs(List<GetServiceIntegrationEndpointAutoscalerUserConfigArgs> autoscalerUserConfigs) {
+            return autoscalerUserConfigs(Output.of(autoscalerUserConfigs));
+        }
+
+        /**
+         * @param autoscalerUserConfigs Autoscaler user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder autoscalerUserConfigs(GetServiceIntegrationEndpointAutoscalerUserConfigArgs... autoscalerUserConfigs) {
+            return autoscalerUserConfigs(List.of(autoscalerUserConfigs));
+        }
+
+        /**
+         * @param datadogUserConfigs Datadog user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder datadogUserConfigs(@Nullable Output<List<GetServiceIntegrationEndpointDatadogUserConfigArgs>> datadogUserConfigs) {
+            $.datadogUserConfigs = datadogUserConfigs;
+            return this;
+        }
+
+        /**
+         * @param datadogUserConfigs Datadog user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder datadogUserConfigs(List<GetServiceIntegrationEndpointDatadogUserConfigArgs> datadogUserConfigs) {
+            return datadogUserConfigs(Output.of(datadogUserConfigs));
+        }
+
+        /**
+         * @param datadogUserConfigs Datadog user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder datadogUserConfigs(GetServiceIntegrationEndpointDatadogUserConfigArgs... datadogUserConfigs) {
+            return datadogUserConfigs(List.of(datadogUserConfigs));
+        }
+
+        /**
+         * @param endpointId Integration endpoint ID. Exactly one of the fields must be specified: `endpointId` or `endpointName`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder endpointId(@Nullable Output<String> endpointId) {
+            $.endpointId = endpointId;
+            return this;
+        }
+
+        /**
+         * @param endpointId Integration endpoint ID. Exactly one of the fields must be specified: `endpointId` or `endpointName`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder endpointId(String endpointId) {
+            return endpointId(Output.of(endpointId));
+        }
+
+        /**
+         * @param endpointName Integration endpoint name. Exactly one of the fields must be specified: `endpointId` or `endpointName`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder endpointName(@Nullable Output<String> endpointName) {
             $.endpointName = endpointName;
             return this;
         }
 
         /**
-         * @param endpointName Name of the service integration endpoint.
+         * @param endpointName Integration endpoint name. Exactly one of the fields must be specified: `endpointId` or `endpointName`.
          * 
          * @return builder
          * 
@@ -91,7 +559,534 @@ public final class GetServiceIntegrationEndpointArgs extends com.pulumi.resource
         }
 
         /**
-         * @param project Project the service integration endpoint is in.
+         * @param externalAwsCloudwatchLogsUserConfigs ExternalAwsCloudwatchLogs user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder externalAwsCloudwatchLogsUserConfigs(@Nullable Output<List<GetServiceIntegrationEndpointExternalAwsCloudwatchLogsUserConfigArgs>> externalAwsCloudwatchLogsUserConfigs) {
+            $.externalAwsCloudwatchLogsUserConfigs = externalAwsCloudwatchLogsUserConfigs;
+            return this;
+        }
+
+        /**
+         * @param externalAwsCloudwatchLogsUserConfigs ExternalAwsCloudwatchLogs user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder externalAwsCloudwatchLogsUserConfigs(List<GetServiceIntegrationEndpointExternalAwsCloudwatchLogsUserConfigArgs> externalAwsCloudwatchLogsUserConfigs) {
+            return externalAwsCloudwatchLogsUserConfigs(Output.of(externalAwsCloudwatchLogsUserConfigs));
+        }
+
+        /**
+         * @param externalAwsCloudwatchLogsUserConfigs ExternalAwsCloudwatchLogs user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder externalAwsCloudwatchLogsUserConfigs(GetServiceIntegrationEndpointExternalAwsCloudwatchLogsUserConfigArgs... externalAwsCloudwatchLogsUserConfigs) {
+            return externalAwsCloudwatchLogsUserConfigs(List.of(externalAwsCloudwatchLogsUserConfigs));
+        }
+
+        /**
+         * @param externalAwsCloudwatchMetricsUserConfigs ExternalAwsCloudwatchMetrics user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder externalAwsCloudwatchMetricsUserConfigs(@Nullable Output<List<GetServiceIntegrationEndpointExternalAwsCloudwatchMetricsUserConfigArgs>> externalAwsCloudwatchMetricsUserConfigs) {
+            $.externalAwsCloudwatchMetricsUserConfigs = externalAwsCloudwatchMetricsUserConfigs;
+            return this;
+        }
+
+        /**
+         * @param externalAwsCloudwatchMetricsUserConfigs ExternalAwsCloudwatchMetrics user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder externalAwsCloudwatchMetricsUserConfigs(List<GetServiceIntegrationEndpointExternalAwsCloudwatchMetricsUserConfigArgs> externalAwsCloudwatchMetricsUserConfigs) {
+            return externalAwsCloudwatchMetricsUserConfigs(Output.of(externalAwsCloudwatchMetricsUserConfigs));
+        }
+
+        /**
+         * @param externalAwsCloudwatchMetricsUserConfigs ExternalAwsCloudwatchMetrics user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder externalAwsCloudwatchMetricsUserConfigs(GetServiceIntegrationEndpointExternalAwsCloudwatchMetricsUserConfigArgs... externalAwsCloudwatchMetricsUserConfigs) {
+            return externalAwsCloudwatchMetricsUserConfigs(List.of(externalAwsCloudwatchMetricsUserConfigs));
+        }
+
+        /**
+         * @param externalAwsS3UserConfigs ExternalAwsS3 user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder externalAwsS3UserConfigs(@Nullable Output<List<GetServiceIntegrationEndpointExternalAwsS3UserConfigArgs>> externalAwsS3UserConfigs) {
+            $.externalAwsS3UserConfigs = externalAwsS3UserConfigs;
+            return this;
+        }
+
+        /**
+         * @param externalAwsS3UserConfigs ExternalAwsS3 user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder externalAwsS3UserConfigs(List<GetServiceIntegrationEndpointExternalAwsS3UserConfigArgs> externalAwsS3UserConfigs) {
+            return externalAwsS3UserConfigs(Output.of(externalAwsS3UserConfigs));
+        }
+
+        /**
+         * @param externalAwsS3UserConfigs ExternalAwsS3 user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder externalAwsS3UserConfigs(GetServiceIntegrationEndpointExternalAwsS3UserConfigArgs... externalAwsS3UserConfigs) {
+            return externalAwsS3UserConfigs(List.of(externalAwsS3UserConfigs));
+        }
+
+        /**
+         * @param externalAzureBlobStorageUserConfigs ExternalAzureBlobStorage user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder externalAzureBlobStorageUserConfigs(@Nullable Output<List<GetServiceIntegrationEndpointExternalAzureBlobStorageUserConfigArgs>> externalAzureBlobStorageUserConfigs) {
+            $.externalAzureBlobStorageUserConfigs = externalAzureBlobStorageUserConfigs;
+            return this;
+        }
+
+        /**
+         * @param externalAzureBlobStorageUserConfigs ExternalAzureBlobStorage user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder externalAzureBlobStorageUserConfigs(List<GetServiceIntegrationEndpointExternalAzureBlobStorageUserConfigArgs> externalAzureBlobStorageUserConfigs) {
+            return externalAzureBlobStorageUserConfigs(Output.of(externalAzureBlobStorageUserConfigs));
+        }
+
+        /**
+         * @param externalAzureBlobStorageUserConfigs ExternalAzureBlobStorage user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder externalAzureBlobStorageUserConfigs(GetServiceIntegrationEndpointExternalAzureBlobStorageUserConfigArgs... externalAzureBlobStorageUserConfigs) {
+            return externalAzureBlobStorageUserConfigs(List.of(externalAzureBlobStorageUserConfigs));
+        }
+
+        /**
+         * @param externalClickhouseUserConfigs ExternalClickhouse user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder externalClickhouseUserConfigs(@Nullable Output<List<GetServiceIntegrationEndpointExternalClickhouseUserConfigArgs>> externalClickhouseUserConfigs) {
+            $.externalClickhouseUserConfigs = externalClickhouseUserConfigs;
+            return this;
+        }
+
+        /**
+         * @param externalClickhouseUserConfigs ExternalClickhouse user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder externalClickhouseUserConfigs(List<GetServiceIntegrationEndpointExternalClickhouseUserConfigArgs> externalClickhouseUserConfigs) {
+            return externalClickhouseUserConfigs(Output.of(externalClickhouseUserConfigs));
+        }
+
+        /**
+         * @param externalClickhouseUserConfigs ExternalClickhouse user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder externalClickhouseUserConfigs(GetServiceIntegrationEndpointExternalClickhouseUserConfigArgs... externalClickhouseUserConfigs) {
+            return externalClickhouseUserConfigs(List.of(externalClickhouseUserConfigs));
+        }
+
+        /**
+         * @param externalElasticsearchLogsUserConfigs ExternalElasticsearchLogs user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder externalElasticsearchLogsUserConfigs(@Nullable Output<List<GetServiceIntegrationEndpointExternalElasticsearchLogsUserConfigArgs>> externalElasticsearchLogsUserConfigs) {
+            $.externalElasticsearchLogsUserConfigs = externalElasticsearchLogsUserConfigs;
+            return this;
+        }
+
+        /**
+         * @param externalElasticsearchLogsUserConfigs ExternalElasticsearchLogs user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder externalElasticsearchLogsUserConfigs(List<GetServiceIntegrationEndpointExternalElasticsearchLogsUserConfigArgs> externalElasticsearchLogsUserConfigs) {
+            return externalElasticsearchLogsUserConfigs(Output.of(externalElasticsearchLogsUserConfigs));
+        }
+
+        /**
+         * @param externalElasticsearchLogsUserConfigs ExternalElasticsearchLogs user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder externalElasticsearchLogsUserConfigs(GetServiceIntegrationEndpointExternalElasticsearchLogsUserConfigArgs... externalElasticsearchLogsUserConfigs) {
+            return externalElasticsearchLogsUserConfigs(List.of(externalElasticsearchLogsUserConfigs));
+        }
+
+        /**
+         * @param externalGoogleCloudBigqueries ExternalGoogleCloudBigquery user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder externalGoogleCloudBigqueries(@Nullable Output<List<GetServiceIntegrationEndpointExternalGoogleCloudBigqueryArgs>> externalGoogleCloudBigqueries) {
+            $.externalGoogleCloudBigqueries = externalGoogleCloudBigqueries;
+            return this;
+        }
+
+        /**
+         * @param externalGoogleCloudBigqueries ExternalGoogleCloudBigquery user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder externalGoogleCloudBigqueries(List<GetServiceIntegrationEndpointExternalGoogleCloudBigqueryArgs> externalGoogleCloudBigqueries) {
+            return externalGoogleCloudBigqueries(Output.of(externalGoogleCloudBigqueries));
+        }
+
+        /**
+         * @param externalGoogleCloudBigqueries ExternalGoogleCloudBigquery user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder externalGoogleCloudBigqueries(GetServiceIntegrationEndpointExternalGoogleCloudBigqueryArgs... externalGoogleCloudBigqueries) {
+            return externalGoogleCloudBigqueries(List.of(externalGoogleCloudBigqueries));
+        }
+
+        /**
+         * @param externalGoogleCloudLoggingUserConfigs ExternalGoogleCloudLogging user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder externalGoogleCloudLoggingUserConfigs(@Nullable Output<List<GetServiceIntegrationEndpointExternalGoogleCloudLoggingUserConfigArgs>> externalGoogleCloudLoggingUserConfigs) {
+            $.externalGoogleCloudLoggingUserConfigs = externalGoogleCloudLoggingUserConfigs;
+            return this;
+        }
+
+        /**
+         * @param externalGoogleCloudLoggingUserConfigs ExternalGoogleCloudLogging user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder externalGoogleCloudLoggingUserConfigs(List<GetServiceIntegrationEndpointExternalGoogleCloudLoggingUserConfigArgs> externalGoogleCloudLoggingUserConfigs) {
+            return externalGoogleCloudLoggingUserConfigs(Output.of(externalGoogleCloudLoggingUserConfigs));
+        }
+
+        /**
+         * @param externalGoogleCloudLoggingUserConfigs ExternalGoogleCloudLogging user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder externalGoogleCloudLoggingUserConfigs(GetServiceIntegrationEndpointExternalGoogleCloudLoggingUserConfigArgs... externalGoogleCloudLoggingUserConfigs) {
+            return externalGoogleCloudLoggingUserConfigs(List.of(externalGoogleCloudLoggingUserConfigs));
+        }
+
+        /**
+         * @param externalKafkaUserConfigs ExternalKafka user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder externalKafkaUserConfigs(@Nullable Output<List<GetServiceIntegrationEndpointExternalKafkaUserConfigArgs>> externalKafkaUserConfigs) {
+            $.externalKafkaUserConfigs = externalKafkaUserConfigs;
+            return this;
+        }
+
+        /**
+         * @param externalKafkaUserConfigs ExternalKafka user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder externalKafkaUserConfigs(List<GetServiceIntegrationEndpointExternalKafkaUserConfigArgs> externalKafkaUserConfigs) {
+            return externalKafkaUserConfigs(Output.of(externalKafkaUserConfigs));
+        }
+
+        /**
+         * @param externalKafkaUserConfigs ExternalKafka user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder externalKafkaUserConfigs(GetServiceIntegrationEndpointExternalKafkaUserConfigArgs... externalKafkaUserConfigs) {
+            return externalKafkaUserConfigs(List.of(externalKafkaUserConfigs));
+        }
+
+        /**
+         * @param externalMysqlUserConfigs ExternalMysql user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder externalMysqlUserConfigs(@Nullable Output<List<GetServiceIntegrationEndpointExternalMysqlUserConfigArgs>> externalMysqlUserConfigs) {
+            $.externalMysqlUserConfigs = externalMysqlUserConfigs;
+            return this;
+        }
+
+        /**
+         * @param externalMysqlUserConfigs ExternalMysql user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder externalMysqlUserConfigs(List<GetServiceIntegrationEndpointExternalMysqlUserConfigArgs> externalMysqlUserConfigs) {
+            return externalMysqlUserConfigs(Output.of(externalMysqlUserConfigs));
+        }
+
+        /**
+         * @param externalMysqlUserConfigs ExternalMysql user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder externalMysqlUserConfigs(GetServiceIntegrationEndpointExternalMysqlUserConfigArgs... externalMysqlUserConfigs) {
+            return externalMysqlUserConfigs(List.of(externalMysqlUserConfigs));
+        }
+
+        /**
+         * @param externalObjectStorageConfigUserConfigs ExternalObjectStorageConfig user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder externalObjectStorageConfigUserConfigs(@Nullable Output<List<GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfigArgs>> externalObjectStorageConfigUserConfigs) {
+            $.externalObjectStorageConfigUserConfigs = externalObjectStorageConfigUserConfigs;
+            return this;
+        }
+
+        /**
+         * @param externalObjectStorageConfigUserConfigs ExternalObjectStorageConfig user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder externalObjectStorageConfigUserConfigs(List<GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfigArgs> externalObjectStorageConfigUserConfigs) {
+            return externalObjectStorageConfigUserConfigs(Output.of(externalObjectStorageConfigUserConfigs));
+        }
+
+        /**
+         * @param externalObjectStorageConfigUserConfigs ExternalObjectStorageConfig user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder externalObjectStorageConfigUserConfigs(GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfigArgs... externalObjectStorageConfigUserConfigs) {
+            return externalObjectStorageConfigUserConfigs(List.of(externalObjectStorageConfigUserConfigs));
+        }
+
+        /**
+         * @param externalOpensearchLogsUserConfigs ExternalOpensearchLogs user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder externalOpensearchLogsUserConfigs(@Nullable Output<List<GetServiceIntegrationEndpointExternalOpensearchLogsUserConfigArgs>> externalOpensearchLogsUserConfigs) {
+            $.externalOpensearchLogsUserConfigs = externalOpensearchLogsUserConfigs;
+            return this;
+        }
+
+        /**
+         * @param externalOpensearchLogsUserConfigs ExternalOpensearchLogs user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder externalOpensearchLogsUserConfigs(List<GetServiceIntegrationEndpointExternalOpensearchLogsUserConfigArgs> externalOpensearchLogsUserConfigs) {
+            return externalOpensearchLogsUserConfigs(Output.of(externalOpensearchLogsUserConfigs));
+        }
+
+        /**
+         * @param externalOpensearchLogsUserConfigs ExternalOpensearchLogs user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder externalOpensearchLogsUserConfigs(GetServiceIntegrationEndpointExternalOpensearchLogsUserConfigArgs... externalOpensearchLogsUserConfigs) {
+            return externalOpensearchLogsUserConfigs(List.of(externalOpensearchLogsUserConfigs));
+        }
+
+        /**
+         * @param externalPostgresqls ExternalPostgresql user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder externalPostgresqls(@Nullable Output<List<GetServiceIntegrationEndpointExternalPostgresqlArgs>> externalPostgresqls) {
+            $.externalPostgresqls = externalPostgresqls;
+            return this;
+        }
+
+        /**
+         * @param externalPostgresqls ExternalPostgresql user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder externalPostgresqls(List<GetServiceIntegrationEndpointExternalPostgresqlArgs> externalPostgresqls) {
+            return externalPostgresqls(Output.of(externalPostgresqls));
+        }
+
+        /**
+         * @param externalPostgresqls ExternalPostgresql user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder externalPostgresqls(GetServiceIntegrationEndpointExternalPostgresqlArgs... externalPostgresqls) {
+            return externalPostgresqls(List.of(externalPostgresqls));
+        }
+
+        /**
+         * @param externalPrometheusUserConfigs ExternalPrometheus user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder externalPrometheusUserConfigs(@Nullable Output<List<GetServiceIntegrationEndpointExternalPrometheusUserConfigArgs>> externalPrometheusUserConfigs) {
+            $.externalPrometheusUserConfigs = externalPrometheusUserConfigs;
+            return this;
+        }
+
+        /**
+         * @param externalPrometheusUserConfigs ExternalPrometheus user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder externalPrometheusUserConfigs(List<GetServiceIntegrationEndpointExternalPrometheusUserConfigArgs> externalPrometheusUserConfigs) {
+            return externalPrometheusUserConfigs(Output.of(externalPrometheusUserConfigs));
+        }
+
+        /**
+         * @param externalPrometheusUserConfigs ExternalPrometheus user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder externalPrometheusUserConfigs(GetServiceIntegrationEndpointExternalPrometheusUserConfigArgs... externalPrometheusUserConfigs) {
+            return externalPrometheusUserConfigs(List.of(externalPrometheusUserConfigs));
+        }
+
+        /**
+         * @param externalSchemaRegistryUserConfigs ExternalSchemaRegistry user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder externalSchemaRegistryUserConfigs(@Nullable Output<List<GetServiceIntegrationEndpointExternalSchemaRegistryUserConfigArgs>> externalSchemaRegistryUserConfigs) {
+            $.externalSchemaRegistryUserConfigs = externalSchemaRegistryUserConfigs;
+            return this;
+        }
+
+        /**
+         * @param externalSchemaRegistryUserConfigs ExternalSchemaRegistry user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder externalSchemaRegistryUserConfigs(List<GetServiceIntegrationEndpointExternalSchemaRegistryUserConfigArgs> externalSchemaRegistryUserConfigs) {
+            return externalSchemaRegistryUserConfigs(Output.of(externalSchemaRegistryUserConfigs));
+        }
+
+        /**
+         * @param externalSchemaRegistryUserConfigs ExternalSchemaRegistry user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder externalSchemaRegistryUserConfigs(GetServiceIntegrationEndpointExternalSchemaRegistryUserConfigArgs... externalSchemaRegistryUserConfigs) {
+            return externalSchemaRegistryUserConfigs(List.of(externalSchemaRegistryUserConfigs));
+        }
+
+        /**
+         * @param jolokiaUserConfigs Jolokia user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder jolokiaUserConfigs(@Nullable Output<List<GetServiceIntegrationEndpointJolokiaUserConfigArgs>> jolokiaUserConfigs) {
+            $.jolokiaUserConfigs = jolokiaUserConfigs;
+            return this;
+        }
+
+        /**
+         * @param jolokiaUserConfigs Jolokia user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder jolokiaUserConfigs(List<GetServiceIntegrationEndpointJolokiaUserConfigArgs> jolokiaUserConfigs) {
+            return jolokiaUserConfigs(Output.of(jolokiaUserConfigs));
+        }
+
+        /**
+         * @param jolokiaUserConfigs Jolokia user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder jolokiaUserConfigs(GetServiceIntegrationEndpointJolokiaUserConfigArgs... jolokiaUserConfigs) {
+            return jolokiaUserConfigs(List.of(jolokiaUserConfigs));
+        }
+
+        /**
+         * @param opentelemetryUserConfigs Opentelemetry user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder opentelemetryUserConfigs(@Nullable Output<List<GetServiceIntegrationEndpointOpentelemetryUserConfigArgs>> opentelemetryUserConfigs) {
+            $.opentelemetryUserConfigs = opentelemetryUserConfigs;
+            return this;
+        }
+
+        /**
+         * @param opentelemetryUserConfigs Opentelemetry user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder opentelemetryUserConfigs(List<GetServiceIntegrationEndpointOpentelemetryUserConfigArgs> opentelemetryUserConfigs) {
+            return opentelemetryUserConfigs(Output.of(opentelemetryUserConfigs));
+        }
+
+        /**
+         * @param opentelemetryUserConfigs Opentelemetry user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder opentelemetryUserConfigs(GetServiceIntegrationEndpointOpentelemetryUserConfigArgs... opentelemetryUserConfigs) {
+            return opentelemetryUserConfigs(List.of(opentelemetryUserConfigs));
+        }
+
+        /**
+         * @param project Project name.
          * 
          * @return builder
          * 
@@ -102,7 +1097,7 @@ public final class GetServiceIntegrationEndpointArgs extends com.pulumi.resource
         }
 
         /**
-         * @param project Project the service integration endpoint is in.
+         * @param project Project name.
          * 
          * @return builder
          * 
@@ -111,10 +1106,78 @@ public final class GetServiceIntegrationEndpointArgs extends com.pulumi.resource
             return project(Output.of(project));
         }
 
+        /**
+         * @param prometheusUserConfigs Prometheus user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder prometheusUserConfigs(@Nullable Output<List<GetServiceIntegrationEndpointPrometheusUserConfigArgs>> prometheusUserConfigs) {
+            $.prometheusUserConfigs = prometheusUserConfigs;
+            return this;
+        }
+
+        /**
+         * @param prometheusUserConfigs Prometheus user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder prometheusUserConfigs(List<GetServiceIntegrationEndpointPrometheusUserConfigArgs> prometheusUserConfigs) {
+            return prometheusUserConfigs(Output.of(prometheusUserConfigs));
+        }
+
+        /**
+         * @param prometheusUserConfigs Prometheus user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder prometheusUserConfigs(GetServiceIntegrationEndpointPrometheusUserConfigArgs... prometheusUserConfigs) {
+            return prometheusUserConfigs(List.of(prometheusUserConfigs));
+        }
+
+        /**
+         * @param rsyslogUserConfigs Rsyslog user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder rsyslogUserConfigs(@Nullable Output<List<GetServiceIntegrationEndpointRsyslogUserConfigArgs>> rsyslogUserConfigs) {
+            $.rsyslogUserConfigs = rsyslogUserConfigs;
+            return this;
+        }
+
+        /**
+         * @param rsyslogUserConfigs Rsyslog user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder rsyslogUserConfigs(List<GetServiceIntegrationEndpointRsyslogUserConfigArgs> rsyslogUserConfigs) {
+            return rsyslogUserConfigs(Output.of(rsyslogUserConfigs));
+        }
+
+        /**
+         * @param rsyslogUserConfigs Rsyslog user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder rsyslogUserConfigs(GetServiceIntegrationEndpointRsyslogUserConfigArgs... rsyslogUserConfigs) {
+            return rsyslogUserConfigs(List.of(rsyslogUserConfigs));
+        }
+
+        public Builder timeouts(@Nullable Output<GetServiceIntegrationEndpointTimeoutsArgs> timeouts) {
+            $.timeouts = timeouts;
+            return this;
+        }
+
+        public Builder timeouts(GetServiceIntegrationEndpointTimeoutsArgs timeouts) {
+            return timeouts(Output.of(timeouts));
+        }
+
         public GetServiceIntegrationEndpointArgs build() {
-            if ($.endpointName == null) {
-                throw new MissingRequiredPropertyException("GetServiceIntegrationEndpointArgs", "endpointName");
-            }
             if ($.project == null) {
                 throw new MissingRequiredPropertyException("GetServiceIntegrationEndpointArgs", "project");
             }

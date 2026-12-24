@@ -18,6 +18,12 @@ namespace Pulumi.Aiven.Inputs
         [Input("escapeNewlines")]
         public Input<bool>? EscapeNewlines { get; set; }
 
+        /// <summary>
+        /// Per-service override for octet-counted framing (RFC 6587 section `3.4.1`). When set, it overrides the rsyslog endpoint setting for this service. When unset, the endpoint setting applies.
+        /// </summary>
+        [Input("octetCountedFraming")]
+        public Input<bool>? OctetCountedFraming { get; set; }
+
         public ServiceIntegrationRsyslogUserConfigArgs()
         {
         }

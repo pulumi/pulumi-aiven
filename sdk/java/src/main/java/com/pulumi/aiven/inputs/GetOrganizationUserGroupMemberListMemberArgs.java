@@ -49,14 +49,14 @@ public final class GetOrganizationUserGroupMemberListMemberArgs extends com.pulu
     }
 
     /**
-     * OrganizationUserInfo.
+     * OrganizationUserInfo
      * 
      */
     @Import(name="userInfos")
     private @Nullable Output<List<GetOrganizationUserGroupMemberListMemberUserInfoArgs>> userInfos;
 
     /**
-     * @return OrganizationUserInfo.
+     * @return OrganizationUserInfo
      * 
      */
     public Optional<Output<List<GetOrganizationUserGroupMemberListMemberUserInfoArgs>>> userInfos() {
@@ -132,7 +132,7 @@ public final class GetOrganizationUserGroupMemberListMemberArgs extends com.pulu
         }
 
         /**
-         * @param userInfos OrganizationUserInfo.
+         * @param userInfos OrganizationUserInfo
          * 
          * @return builder
          * 
@@ -143,7 +143,7 @@ public final class GetOrganizationUserGroupMemberListMemberArgs extends com.pulu
         }
 
         /**
-         * @param userInfos OrganizationUserInfo.
+         * @param userInfos OrganizationUserInfo
          * 
          * @return builder
          * 
@@ -153,7 +153,7 @@ public final class GetOrganizationUserGroupMemberListMemberArgs extends com.pulu
         }
 
         /**
-         * @param userInfos OrganizationUserInfo.
+         * @param userInfos OrganizationUserInfo
          * 
          * @return builder
          * 

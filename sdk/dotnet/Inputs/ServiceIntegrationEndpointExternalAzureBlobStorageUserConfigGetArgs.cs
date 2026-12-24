@@ -13,7 +13,7 @@ namespace Pulumi.Aiven.Inputs
     public sealed class ServiceIntegrationEndpointExternalAzureBlobStorageUserConfigGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Blob path. Example: `path/to/blob/file.csv`.
+        /// Blob path. Maximum length: `1024`. Example: `path/to/blob/file.csv`.
         /// </summary>
         [Input("blobPath")]
         public Input<string>? BlobPath { get; set; }
@@ -22,7 +22,7 @@ namespace Pulumi.Aiven.Inputs
         private Input<string>? _connectionString;
 
         /// <summary>
-        /// Azure Blob Storage connection string. Example: `AccountName=IDENT;AccountKey=SECRET`.
+        /// Azure Blob Storage connection string. Maximum length: `4096`. Must match pattern: `^([a-zA-Z0-9]+)=([^;]+)(?:;([a-zA-Z0-9]+)=([^;]+))*(;)?$`. Example: `AccountName=IDENT;AccountKey=SECRET`.
         /// </summary>
         public Input<string>? ConnectionString
         {
@@ -35,7 +35,7 @@ namespace Pulumi.Aiven.Inputs
         }
 
         /// <summary>
-        /// Container. Example: `container-dev`.
+        /// Container. Maximum length: `256`. Example: `container-dev`.
         /// </summary>
         [Input("container", required: true)]
         public Input<string> Container { get; set; } = null!;

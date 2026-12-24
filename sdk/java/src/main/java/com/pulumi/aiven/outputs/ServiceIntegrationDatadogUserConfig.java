@@ -24,12 +24,12 @@ public final class ServiceIntegrationDatadogUserConfig {
      */
     private @Nullable Boolean datadogDbmEnabled;
     /**
-     * @return Enable collection of PL/pgSQL function metrics from pg*stat*user_functions. Requires `trackFunctions` to be set to `pl` or `all` in the service configuration.
+     * @return Enable collection of PL/pgSQL function metrics from `pgStatUserFunctions`. Requires `trackFunctions` to be set to `pl` or `all` in the service configuration.
      * 
      */
     private @Nullable Boolean datadogFunctionMetricsEnabled;
     /**
-     * @return Database the Datadog PostgreSQL check connects to. Relation metrics are collected only from this database. The main service database is used when unset. Database Monitoring collects query statistics from every database regardless of this option. Example: `defaultdb`.
+     * @return Database the Datadog PostgreSQL check connects to. Relation metrics are collected only from this database. The main service database is used when unset. Database Monitoring collects query statistics from every database regardless of this option. Maximum length: `63`. Must match pattern: `^[_A-Za-z0-9][-_A-Za-z0-9]{0,62}$`. Example: `defaultdb`.
      * 
      */
     private @Nullable String datadogPgDbname;
@@ -69,17 +69,17 @@ public final class ServiceIntegrationDatadogUserConfig {
      */
     private @Nullable List<String> includeTopics;
     /**
-     * @return List of custom metrics.
+     * @return List of custom metrics. The possible values are `kafka.log.log_end_offset`, `kafka.log.log_size` and `kafka.log.log_start_offset`.
      * 
      */
     private @Nullable List<String> kafkaCustomMetrics;
     /**
-     * @return Maximum number of JMX metrics to send. Example: `2000`.
+     * @return Maximum number of JMX metrics to send. Value must be between `10` and `100000`. Example: `2000`.
      * 
      */
     private @Nullable Integer maxJmxMetrics;
     /**
-     * @return List of custom metrics.
+     * @return List of custom metrics. The possible value is `kafka_mirrormaker_summary.replication_lag`.
      * 
      */
     private @Nullable List<String> mirrormakerCustomMetrics;
@@ -103,14 +103,14 @@ public final class ServiceIntegrationDatadogUserConfig {
         return Optional.ofNullable(this.datadogDbmEnabled);
     }
     /**
-     * @return Enable collection of PL/pgSQL function metrics from pg*stat*user_functions. Requires `trackFunctions` to be set to `pl` or `all` in the service configuration.
+     * @return Enable collection of PL/pgSQL function metrics from `pgStatUserFunctions`. Requires `trackFunctions` to be set to `pl` or `all` in the service configuration.
      * 
      */
     public Optional<Boolean> datadogFunctionMetricsEnabled() {
         return Optional.ofNullable(this.datadogFunctionMetricsEnabled);
     }
     /**
-     * @return Database the Datadog PostgreSQL check connects to. Relation metrics are collected only from this database. The main service database is used when unset. Database Monitoring collects query statistics from every database regardless of this option. Example: `defaultdb`.
+     * @return Database the Datadog PostgreSQL check connects to. Relation metrics are collected only from this database. The main service database is used when unset. Database Monitoring collects query statistics from every database regardless of this option. Maximum length: `63`. Must match pattern: `^[_A-Za-z0-9][-_A-Za-z0-9]{0,62}$`. Example: `defaultdb`.
      * 
      */
     public Optional<String> datadogPgDbname() {
@@ -166,21 +166,21 @@ public final class ServiceIntegrationDatadogUserConfig {
         return this.includeTopics == null ? List.of() : this.includeTopics;
     }
     /**
-     * @return List of custom metrics.
+     * @return List of custom metrics. The possible values are `kafka.log.log_end_offset`, `kafka.log.log_size` and `kafka.log.log_start_offset`.
      * 
      */
     public List<String> kafkaCustomMetrics() {
         return this.kafkaCustomMetrics == null ? List.of() : this.kafkaCustomMetrics;
     }
     /**
-     * @return Maximum number of JMX metrics to send. Example: `2000`.
+     * @return Maximum number of JMX metrics to send. Value must be between `10` and `100000`. Example: `2000`.
      * 
      */
     public Optional<Integer> maxJmxMetrics() {
         return Optional.ofNullable(this.maxJmxMetrics);
     }
     /**
-     * @return List of custom metrics.
+     * @return List of custom metrics. The possible value is `kafka_mirrormaker_summary.replication_lag`.
      * 
      */
     public List<String> mirrormakerCustomMetrics() {

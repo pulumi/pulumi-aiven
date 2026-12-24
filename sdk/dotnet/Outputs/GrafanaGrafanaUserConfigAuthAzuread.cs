@@ -38,6 +38,14 @@ namespace Pulumi.Aiven.Outputs
         /// </summary>
         public readonly string ClientSecret;
         /// <summary>
+        /// Map Azure AD groups to Grafana organizations and roles. Each entry is `&lt;group object ID&gt;:&lt;organization ID&gt;:&lt;role&gt;`. Use `*` as the group to match all users, or as the organization to match all organizations. The role defaults to Viewer. Users matching at least one entry are removed from organizations they are not mapped to.
+        /// </summary>
+        public readonly ImmutableArray<string> OrgMappings;
+        /// <summary>
+        /// Stop automatically syncing user organizations and roles at sign-in.
+        /// </summary>
+        public readonly bool? SkipOrgRoleSync;
+        /// <summary>
         /// Token URL. Example: `https://login.microsoftonline.com/&lt;AZURE_TENANT_ID&gt;/oauth2/v2.0/token`.
         /// </summary>
         public readonly string TokenUrl;
@@ -56,6 +64,10 @@ namespace Pulumi.Aiven.Outputs
 
             string clientSecret,
 
+            ImmutableArray<string> orgMappings,
+
+            bool? skipOrgRoleSync,
+
             string tokenUrl)
         {
             AllowSignUp = allowSignUp;
@@ -64,6 +76,8 @@ namespace Pulumi.Aiven.Outputs
             AuthUrl = authUrl;
             ClientId = clientId;
             ClientSecret = clientSecret;
+            OrgMappings = orgMappings;
+            SkipOrgRoleSync = skipOrgRoleSync;
             TokenUrl = tokenUrl;
         }
     }

@@ -12,7 +12,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// Creates and manages a VPC for an Aiven project. If this resource is missing (for example, after a service power off), it's removed from the state and a new create plan is generated.
+// Creates and manages a VPC for an Aiven project. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
 //
 // ## Example Usage
 //
@@ -28,59 +28,8 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			exampleOrganization, err := aiven.NewOrganization(ctx, "example", &aiven.OrganizationArgs{
-//				Name: pulumi.String("Aiven Ltd"),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			exampleOrganizationAddress, err := aiven.NewOrganizationAddress(ctx, "example", &aiven.OrganizationAddressArgs{
-//				OrganizationId: exampleOrganization.ID(),
-//				AddressLines: pulumi.StringArray{
-//					pulumi.String("Street 1"),
-//					pulumi.String("Street 2"),
-//				},
-//				City:        pulumi.String("Helsinki"),
-//				CountryCode: pulumi.String("FI"),
-//				Name:        pulumi.String("Aiven Oy"),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			exampleOrganizationBillingGroup, err := aiven.NewOrganizationBillingGroup(ctx, "example", &aiven.OrganizationBillingGroupArgs{
-//				PaymentMethod: &aiven.OrganizationBillingGroupPaymentMethodArgs{
-//					PaymentMethodId:   pulumi.String("pm4b1ff1ceeaa"),
-//					PaymentMethodType: pulumi.String("credit_card"),
-//				},
-//				BillingContactEmails: aiven.OrganizationBillingGroupBillingContactEmailArray{
-//					&aiven.OrganizationBillingGroupBillingContactEmailArgs{
-//						Email: pulumi.String("jane@example.com"),
-//					},
-//				},
-//				BillingEmails: aiven.OrganizationBillingGroupBillingEmailArray{
-//					&aiven.OrganizationBillingGroupBillingEmailArgs{
-//						Email: pulumi.String("jane@example.com"),
-//					},
-//				},
-//				OrganizationId:    exampleOrganization.ID(),
-//				BillingAddressId:  exampleOrganizationAddress.AddressId,
-//				ShippingAddressId: exampleOrganizationAddress.AddressId,
-//				BillingGroupName:  pulumi.String("Default billing group for the organization"),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			exampleOrganizationProject, err := aiven.NewOrganizationProject(ctx, "example", &aiven.OrganizationProjectArgs{
-//				OrganizationId: exampleOrganization.ID(),
-//				ProjectId:      pulumi.String("project-1"),
-//				BillingGroupId: exampleOrganizationBillingGroup.BillingGroupId,
-//				ParentId:       exampleOrganization.ID(),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			_, err = aiven.NewProjectVpc(ctx, "example", &aiven.ProjectVpcArgs{
-//				Project:     exampleOrganizationProject.ProjectId,
+//			_, err := aiven.NewProjectVpc(ctx, "example", &aiven.ProjectVpcArgs{
+//				Project:     pulumi.String("my-project"),
 //				CloudName:   pulumi.String("aws-eu-central-1"),
 //				NetworkCidr: pulumi.String("192.168.6.0/24"),
 //			})
@@ -98,12 +47,14 @@ import (
 // ```sh
 // $ pulumi import aiven:index/projectVpc:ProjectVpc example PROJECT/PROJECT_VPC_ID
 // ```
+//
+// With Terraform 1.12 or later, you can also import using resource identity:
 type ProjectVpc struct {
 	pulumi.CustomResourceState
 
 	// Target cloud. Maximum length: `256`. Changing this property forces recreation of the resource.
 	CloudName pulumi.StringOutput `pulumi:"cloudName"`
-	// IPv4 network range CIDR. Maximum length: `18`. Changing this property forces recreation of the resource.
+	// IPv4 network range CIDR. Must be a valid IPv4 CIDR block, for example `10.0.0.0/24`. Changing this property forces recreation of the resource.
 	NetworkCidr pulumi.StringOutput `pulumi:"networkCidr"`
 	// Project name. Changing this property forces recreation of the resource.
 	Project pulumi.StringOutput `pulumi:"project"`
@@ -155,7 +106,7 @@ func GetProjectVpc(ctx *pulumi.Context,
 type projectVpcState struct {
 	// Target cloud. Maximum length: `256`. Changing this property forces recreation of the resource.
 	CloudName *string `pulumi:"cloudName"`
-	// IPv4 network range CIDR. Maximum length: `18`. Changing this property forces recreation of the resource.
+	// IPv4 network range CIDR. Must be a valid IPv4 CIDR block, for example `10.0.0.0/24`. Changing this property forces recreation of the resource.
 	NetworkCidr *string `pulumi:"networkCidr"`
 	// Project name. Changing this property forces recreation of the resource.
 	Project *string `pulumi:"project"`
@@ -169,7 +120,7 @@ type projectVpcState struct {
 type ProjectVpcState struct {
 	// Target cloud. Maximum length: `256`. Changing this property forces recreation of the resource.
 	CloudName pulumi.StringPtrInput
-	// IPv4 network range CIDR. Maximum length: `18`. Changing this property forces recreation of the resource.
+	// IPv4 network range CIDR. Must be a valid IPv4 CIDR block, for example `10.0.0.0/24`. Changing this property forces recreation of the resource.
 	NetworkCidr pulumi.StringPtrInput
 	// Project name. Changing this property forces recreation of the resource.
 	Project pulumi.StringPtrInput
@@ -193,7 +144,7 @@ func ProjectVpcExists(ctx *pulumi.Context,
 type projectVpcArgs struct {
 	// Target cloud. Maximum length: `256`. Changing this property forces recreation of the resource.
 	CloudName string `pulumi:"cloudName"`
-	// IPv4 network range CIDR. Maximum length: `18`. Changing this property forces recreation of the resource.
+	// IPv4 network range CIDR. Must be a valid IPv4 CIDR block, for example `10.0.0.0/24`. Changing this property forces recreation of the resource.
 	NetworkCidr string `pulumi:"networkCidr"`
 	// Project name. Changing this property forces recreation of the resource.
 	Project  string              `pulumi:"project"`
@@ -204,7 +155,7 @@ type projectVpcArgs struct {
 type ProjectVpcArgs struct {
 	// Target cloud. Maximum length: `256`. Changing this property forces recreation of the resource.
 	CloudName pulumi.StringInput
-	// IPv4 network range CIDR. Maximum length: `18`. Changing this property forces recreation of the resource.
+	// IPv4 network range CIDR. Must be a valid IPv4 CIDR block, for example `10.0.0.0/24`. Changing this property forces recreation of the resource.
 	NetworkCidr pulumi.StringInput
 	// Project name. Changing this property forces recreation of the resource.
 	Project  pulumi.StringInput
@@ -303,7 +254,7 @@ func (o ProjectVpcOutput) CloudName() pulumi.StringOutput {
 	return o.ApplyT(func(v *ProjectVpc) pulumi.StringOutput { return v.CloudName }).(pulumi.StringOutput)
 }
 
-// IPv4 network range CIDR. Maximum length: `18`. Changing this property forces recreation of the resource.
+// IPv4 network range CIDR. Must be a valid IPv4 CIDR block, for example `10.0.0.0/24`. Changing this property forces recreation of the resource.
 func (o ProjectVpcOutput) NetworkCidr() pulumi.StringOutput {
 	return o.ApplyT(func(v *ProjectVpc) pulumi.StringOutput { return v.NetworkCidr }).(pulumi.StringOutput)
 }

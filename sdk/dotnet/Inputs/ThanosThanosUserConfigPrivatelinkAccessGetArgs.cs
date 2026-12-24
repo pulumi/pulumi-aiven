@@ -13,13 +13,13 @@ namespace Pulumi.Aiven.Inputs
     public sealed class ThanosThanosUserConfigPrivatelinkAccessGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Enable query_frontend.
+        /// Enable `QueryFrontend`.
         /// </summary>
         [Input("queryFrontend")]
         public Input<bool>? QueryFrontend { get; set; }
 
         /// <summary>
-        /// Enable receiver_routing.
+        /// Enable `ReceiverRouting`.
         /// </summary>
         [Input("receiverRouting")]
         public Input<bool>? ReceiverRouting { get; set; }

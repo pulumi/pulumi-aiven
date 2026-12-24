@@ -12,50 +12,50 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThreshold {
     /**
-     * @return Debug threshold for total request took time. The value should be in the form count and unit, where unit one of (s,m,h,d,nanos,ms,micros) or -1. Default is -1.
+     * @return Debug threshold for total request took time. The value should be in the form count and unit, where unit one of (s,m,h,d,nanos,ms,micros) or `-1`. Default is `-1`.
      * 
      */
     private @Nullable String debug;
     /**
-     * @return Info threshold for total request took time. The value should be in the form count and unit, where unit one of (s,m,h,d,nanos,ms,micros) or -1. Default is -1.
+     * @return Info threshold for total request took time. The value should be in the form count and unit, where unit one of (s,m,h,d,nanos,ms,micros) or `-1`. Default is `-1`.
      * 
      */
     private @Nullable String info;
     /**
-     * @return Trace threshold for total request took time. The value should be in the form count and unit, where unit one of (s,m,h,d,nanos,ms,micros) or -1. Default is -1.
+     * @return Trace threshold for total request took time. The value should be in the form count and unit, where unit one of (s,m,h,d,nanos,ms,micros) or `-1`. Default is `-1`.
      * 
      */
     private @Nullable String trace;
     /**
-     * @return Warning threshold for total request took time. The value should be in the form count and unit, where unit one of (s,m,h,d,nanos,ms,micros) or -1. Default is -1.
+     * @return Warning threshold for total request took time. The value should be in the form count and unit, where unit one of (s,m,h,d,nanos,ms,micros) or `-1`. Default is `-1`.
      * 
      */
     private @Nullable String warn;
 
     private GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThreshold() {}
     /**
-     * @return Debug threshold for total request took time. The value should be in the form count and unit, where unit one of (s,m,h,d,nanos,ms,micros) or -1. Default is -1.
+     * @return Debug threshold for total request took time. The value should be in the form count and unit, where unit one of (s,m,h,d,nanos,ms,micros) or `-1`. Default is `-1`.
      * 
      */
     public Optional<String> debug() {
         return Optional.ofNullable(this.debug);
     }
     /**
-     * @return Info threshold for total request took time. The value should be in the form count and unit, where unit one of (s,m,h,d,nanos,ms,micros) or -1. Default is -1.
+     * @return Info threshold for total request took time. The value should be in the form count and unit, where unit one of (s,m,h,d,nanos,ms,micros) or `-1`. Default is `-1`.
      * 
      */
     public Optional<String> info() {
         return Optional.ofNullable(this.info);
     }
     /**
-     * @return Trace threshold for total request took time. The value should be in the form count and unit, where unit one of (s,m,h,d,nanos,ms,micros) or -1. Default is -1.
+     * @return Trace threshold for total request took time. The value should be in the form count and unit, where unit one of (s,m,h,d,nanos,ms,micros) or `-1`. Default is `-1`.
      * 
      */
     public Optional<String> trace() {
         return Optional.ofNullable(this.trace);
     }
     /**
-     * @return Warning threshold for total request took time. The value should be in the form count and unit, where unit one of (s,m,h,d,nanos,ms,micros) or -1. Default is -1.
+     * @return Warning threshold for total request took time. The value should be in the form count and unit, where unit one of (s,m,h,d,nanos,ms,micros) or `-1`. Default is `-1`.
      * 
      */
     public Optional<String> warn() {

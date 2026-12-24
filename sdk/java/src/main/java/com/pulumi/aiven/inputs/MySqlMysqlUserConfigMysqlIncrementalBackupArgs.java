@@ -18,14 +18,14 @@ public final class MySqlMysqlUserConfigMysqlIncrementalBackupArgs extends com.pu
     public static final MySqlMysqlUserConfigMysqlIncrementalBackupArgs Empty = new MySqlMysqlUserConfigMysqlIncrementalBackupArgs();
 
     /**
-     * Enable periodic incremental backups. When enabled, full*backup*week_schedule must be set. Incremental backups only store changes since the last backup, making them faster and more storage-efficient than full backups. This is particularly useful for large databases where daily full backups would be too time-consuming or expensive.
+     * Enable periodic incremental backups. When enabled, `fullBackupWeekSchedule` must be set. Incremental backups only store changes since the last backup, making them faster and more storage-efficient than full backups. This is particularly useful for large databases where daily full backups would be too time-consuming or expensive.
      * 
      */
     @Import(name="enabled", required=true)
     private Output<Boolean> enabled;
 
     /**
-     * @return Enable periodic incremental backups. When enabled, full*backup*week_schedule must be set. Incremental backups only store changes since the last backup, making them faster and more storage-efficient than full backups. This is particularly useful for large databases where daily full backups would be too time-consuming or expensive.
+     * @return Enable periodic incremental backups. When enabled, `fullBackupWeekSchedule` must be set. Incremental backups only store changes since the last backup, making them faster and more storage-efficient than full backups. This is particularly useful for large databases where daily full backups would be too time-consuming or expensive.
      * 
      */
     public Output<Boolean> enabled() {
@@ -73,7 +73,7 @@ public final class MySqlMysqlUserConfigMysqlIncrementalBackupArgs extends com.pu
         }
 
         /**
-         * @param enabled Enable periodic incremental backups. When enabled, full*backup*week_schedule must be set. Incremental backups only store changes since the last backup, making them faster and more storage-efficient than full backups. This is particularly useful for large databases where daily full backups would be too time-consuming or expensive.
+         * @param enabled Enable periodic incremental backups. When enabled, `fullBackupWeekSchedule` must be set. Incremental backups only store changes since the last backup, making them faster and more storage-efficient than full backups. This is particularly useful for large databases where daily full backups would be too time-consuming or expensive.
          * 
          * @return builder
          * 
@@ -84,7 +84,7 @@ public final class MySqlMysqlUserConfigMysqlIncrementalBackupArgs extends com.pu
         }
 
         /**
-         * @param enabled Enable periodic incremental backups. When enabled, full*backup*week_schedule must be set. Incremental backups only store changes since the last backup, making them faster and more storage-efficient than full backups. This is particularly useful for large databases where daily full backups would be too time-consuming or expensive.
+         * @param enabled Enable periodic incremental backups. When enabled, `fullBackupWeekSchedule` must be set. Incremental backups only store changes since the last backup, making them faster and more storage-efficient than full backups. This is particularly useful for large databases where daily full backups would be too time-consuming or expensive.
          * 
          * @return builder
          * 

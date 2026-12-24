@@ -14,27 +14,27 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ServiceIntegrationEndpointExternalPostgresql {
     /**
-     * @return Default database. Example: `testdb`.
+     * @return Default database. Maximum length: `63`. Must match pattern: `^[_A-Za-z0-9][-_A-Za-z0-9]{0,62}$`. Example: `testdb`.
      * 
      */
     private @Nullable String defaultDatabase;
     /**
-     * @return Hostname or IP address of the server. Example: `my.server.com`.
+     * @return Hostname or IP address of the server. Maximum length: `255`. Example: `my.server.com`.
      * 
      */
     private String host;
     /**
-     * @return Password. Example: `jjKk45Nnd`.
+     * @return Password. Maximum length: `256`. Example: `jjKk45Nnd`.
      * 
      */
     private @Nullable String password;
     /**
-     * @return Port number of the server. Example: `5432`.
+     * @return Port number of the server. Value must be between `1` and `65535`. Example: `5432`.
      * 
      */
     private Integer port;
     /**
-     * @return Client certificate. Example: `-----BEGIN CERTIFICATE-----
+     * @return Client certificate. Maximum length: `16384`. Example: `-----BEGIN CERTIFICATE-----
      * ...
      * -----END CERTIFICATE-----
      * `.
@@ -42,19 +42,19 @@ public final class ServiceIntegrationEndpointExternalPostgresql {
      */
     private @Nullable String sslClientCertificate;
     /**
-     * @return Client key. Example: `-----BEGIN PRIVATE KEY-----
+     * @return Client key. Maximum length: `16384`. Example: `-----BEGIN PRIVATE KEY-----
      * ...
      * -----END PRIVATE KEY-----`.
      * 
      */
     private @Nullable String sslClientKey;
     /**
-     * @return Enum: `allow`, `disable`, `prefer`, `require`, `verify-ca`, `verify-full`. SSL mode to use for the connection. Please note that Aiven requires TLS for all connections to external PostgreSQL services. Default: `verify-full`.
+     * @return SSL mode to use for the connection. Please note that Aiven requires TLS for all connections to external PostgreSQL services. The possible values are `require`, `verify-ca` and `verify-full`. The default value is `verify-full`.
      * 
      */
     private @Nullable String sslMode;
     /**
-     * @return SSL Root Cert. Example: `-----BEGIN CERTIFICATE-----
+     * @return SSL Root Cert. Maximum length: `16384`. Example: `-----BEGIN CERTIFICATE-----
      * ...
      * -----END CERTIFICATE-----
      * `.
@@ -62,42 +62,42 @@ public final class ServiceIntegrationEndpointExternalPostgresql {
      */
     private @Nullable String sslRootCert;
     /**
-     * @return User name. Example: `myname`.
+     * @return User name. Maximum length: `256`. Example: `myname`.
      * 
      */
     private String username;
 
     private ServiceIntegrationEndpointExternalPostgresql() {}
     /**
-     * @return Default database. Example: `testdb`.
+     * @return Default database. Maximum length: `63`. Must match pattern: `^[_A-Za-z0-9][-_A-Za-z0-9]{0,62}$`. Example: `testdb`.
      * 
      */
     public Optional<String> defaultDatabase() {
         return Optional.ofNullable(this.defaultDatabase);
     }
     /**
-     * @return Hostname or IP address of the server. Example: `my.server.com`.
+     * @return Hostname or IP address of the server. Maximum length: `255`. Example: `my.server.com`.
      * 
      */
     public String host() {
         return this.host;
     }
     /**
-     * @return Password. Example: `jjKk45Nnd`.
+     * @return Password. Maximum length: `256`. Example: `jjKk45Nnd`.
      * 
      */
     public Optional<String> password() {
         return Optional.ofNullable(this.password);
     }
     /**
-     * @return Port number of the server. Example: `5432`.
+     * @return Port number of the server. Value must be between `1` and `65535`. Example: `5432`.
      * 
      */
     public Integer port() {
         return this.port;
     }
     /**
-     * @return Client certificate. Example: `-----BEGIN CERTIFICATE-----
+     * @return Client certificate. Maximum length: `16384`. Example: `-----BEGIN CERTIFICATE-----
      * ...
      * -----END CERTIFICATE-----
      * `.
@@ -107,7 +107,7 @@ public final class ServiceIntegrationEndpointExternalPostgresql {
         return Optional.ofNullable(this.sslClientCertificate);
     }
     /**
-     * @return Client key. Example: `-----BEGIN PRIVATE KEY-----
+     * @return Client key. Maximum length: `16384`. Example: `-----BEGIN PRIVATE KEY-----
      * ...
      * -----END PRIVATE KEY-----`.
      * 
@@ -116,14 +116,14 @@ public final class ServiceIntegrationEndpointExternalPostgresql {
         return Optional.ofNullable(this.sslClientKey);
     }
     /**
-     * @return Enum: `allow`, `disable`, `prefer`, `require`, `verify-ca`, `verify-full`. SSL mode to use for the connection. Please note that Aiven requires TLS for all connections to external PostgreSQL services. Default: `verify-full`.
+     * @return SSL mode to use for the connection. Please note that Aiven requires TLS for all connections to external PostgreSQL services. The possible values are `require`, `verify-ca` and `verify-full`. The default value is `verify-full`.
      * 
      */
     public Optional<String> sslMode() {
         return Optional.ofNullable(this.sslMode);
     }
     /**
-     * @return SSL Root Cert. Example: `-----BEGIN CERTIFICATE-----
+     * @return SSL Root Cert. Maximum length: `16384`. Example: `-----BEGIN CERTIFICATE-----
      * ...
      * -----END CERTIFICATE-----
      * `.
@@ -133,7 +133,7 @@ public final class ServiceIntegrationEndpointExternalPostgresql {
         return Optional.ofNullable(this.sslRootCert);
     }
     /**
-     * @return User name. Example: `myname`.
+     * @return User name. Maximum length: `256`. Example: `myname`.
      * 
      */
     public String username() {

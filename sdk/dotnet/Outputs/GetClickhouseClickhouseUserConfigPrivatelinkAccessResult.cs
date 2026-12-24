@@ -18,15 +18,15 @@ namespace Pulumi.Aiven.Outputs
         /// </summary>
         public readonly bool? Clickhouse;
         /// <summary>
-        /// Enable clickhouse_arrowflight.
+        /// Enable `ClickhouseArrowflight`.
         /// </summary>
         public readonly bool? ClickhouseArrowflight;
         /// <summary>
-        /// Enable clickhouse_https.
+        /// Enable `ClickhouseHttps`.
         /// </summary>
         public readonly bool? ClickhouseHttps;
         /// <summary>
-        /// Enable clickhouse_mysql.
+        /// Enable `ClickhouseMysql`.
         /// </summary>
         public readonly bool? ClickhouseMysql;
         /// <summary>

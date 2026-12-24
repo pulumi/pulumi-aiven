@@ -13,7 +13,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetServiceIntegrationExternalAwsCloudwatchMetricsUserConfig {
     /**
-     * @return Metrics to not send to AWS CloudWatch (takes precedence over extra_metrics)
+     * @return Metrics to not send to AWS CloudWatch (takes precedence over `extraMetrics`)
      * 
      */
     private @Nullable List<GetServiceIntegrationExternalAwsCloudwatchMetricsUserConfigDroppedMetric> droppedMetrics;
@@ -25,7 +25,7 @@ public final class GetServiceIntegrationExternalAwsCloudwatchMetricsUserConfig {
 
     private GetServiceIntegrationExternalAwsCloudwatchMetricsUserConfig() {}
     /**
-     * @return Metrics to not send to AWS CloudWatch (takes precedence over extra_metrics)
+     * @return Metrics to not send to AWS CloudWatch (takes precedence over `extraMetrics`)
      * 
      */
     public List<GetServiceIntegrationExternalAwsCloudwatchMetricsUserConfigDroppedMetric> droppedMetrics() {

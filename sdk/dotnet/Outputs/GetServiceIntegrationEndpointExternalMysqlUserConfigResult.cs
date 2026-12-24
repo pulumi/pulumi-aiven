@@ -26,16 +26,16 @@ namespace Pulumi.Aiven.Outputs
         /// </summary>
         public readonly int Port;
         /// <summary>
-        /// Enum: `verify-full`. SSL Mode. Default: `verify-full`.
+        /// SSL Mode. The possible value is `verify-full`. The default value is `verify-full`.
         /// </summary>
-        public readonly string? SslMode;
+        public readonly string SslMode;
         /// <summary>
         /// SSL Root Cert. Example: `-----BEGIN CERTIFICATE-----
         /// ...
         /// -----END CERTIFICATE-----
         /// `.
         /// </summary>
-        public readonly string? SslRootCert;
+        public readonly string SslRootCert;
         /// <summary>
         /// User name. Example: `Myname`.
         /// </summary>
@@ -49,9 +49,9 @@ namespace Pulumi.Aiven.Outputs
 
             int port,
 
-            string? sslMode,
+            string sslMode,
 
-            string? sslRootCert,
+            string sslRootCert,
 
             string username)
         {

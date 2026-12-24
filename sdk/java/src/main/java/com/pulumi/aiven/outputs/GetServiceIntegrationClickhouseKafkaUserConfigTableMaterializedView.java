@@ -9,46 +9,44 @@ import java.lang.Integer;
 import java.lang.String;
 import java.util.List;
 import java.util.Objects;
-import java.util.Optional;
-import javax.annotation.Nullable;
 
 @CustomType
 public final class GetServiceIntegrationClickhouseKafkaUserConfigTableMaterializedView {
     /**
-     * @return The database to create the materialized view in. Must not be the Kafka integration database as it is not replicated and may be dropped. Default: `default`.
+     * @return The database to create the materialized view in. Must not be the Kafka integration database as it is not replicated and may be dropped. The default value is `default`.
      * 
      */
-    private @Nullable String databaseName;
+    private String databaseName;
     /**
-     * @return Enum: `AggregatingMergeTree`, `CollapsingMergeTree`, `MergeTree`, `ReplacingMergeTree`, `SummingMergeTree`, `VersionedCollapsingMergeTree`. The MergeTree-family engine for the materialized view&#39;s target table. Default: `MergeTree`.
+     * @return The MergeTree-family engine for the materialized view&#39;s target table. The possible values are `AggregatingMergeTree`, `CollapsingMergeTree`, `MergeTree`, `ReplacingMergeTree`, `SummingMergeTree` and `VersionedCollapsingMergeTree`. The default value is `MergeTree`.
      * 
      */
-    private @Nullable String engine;
+    private String engine;
     /**
      * @return Column names passed as engine arguments, e.g. the sign column for CollapsingMergeTree or the sign and version columns for VersionedCollapsingMergeTree.
      * 
      */
-    private @Nullable List<String> engineParams;
+    private List<String> engineParams;
     /**
-     * @return Number of days after which data is moved from local disk to remote storage (tiered storage). Must be specified together with ttl_column. Example: `7`.
+     * @return Number of days after which data is moved from local disk to remote storage (tiered storage). Must be specified together with `ttlColumn`. Example: `7`.
      * 
      */
-    private @Nullable Integer localDiskTtlDays;
+    private Integer localDiskTtlDays;
     /**
      * @return Columns for the ORDER BY clause of the target table. Determines the sort order and primary index.
      * 
      */
     private List<String> orderBies;
     /**
-     * @return Date or DateTime column used for both row deletion TTL and local disk tiered storage TTL. Must be specified when ttlDays or localDiskTtlDays is set. Example: `createdAt`.
+     * @return Date or DateTime column used for both row deletion TTL and local disk tiered storage TTL. Must be specified when `ttlDays` or `localDiskTtlDays` is set. Example: `createdAt`.
      * 
      */
-    private @Nullable String ttlColumn;
+    private String ttlColumn;
     /**
-     * @return Number of days after which rows are deleted, calculated from the TTL column value. Must be specified together with ttl_column. Example: `30`.
+     * @return Number of days after which rows are deleted, calculated from the TTL column value. Must be specified together with `ttlColumn`. Example: `30`.
      * 
      */
-    private @Nullable Integer ttlDays;
+    private Integer ttlDays;
     /**
      * @return The name of the materialized view to create. Example: `eventsMv`.
      * 
@@ -57,32 +55,32 @@ public final class GetServiceIntegrationClickhouseKafkaUserConfigTableMaterializ
 
     private GetServiceIntegrationClickhouseKafkaUserConfigTableMaterializedView() {}
     /**
-     * @return The database to create the materialized view in. Must not be the Kafka integration database as it is not replicated and may be dropped. Default: `default`.
+     * @return The database to create the materialized view in. Must not be the Kafka integration database as it is not replicated and may be dropped. The default value is `default`.
      * 
      */
-    public Optional<String> databaseName() {
-        return Optional.ofNullable(this.databaseName);
+    public String databaseName() {
+        return this.databaseName;
     }
     /**
-     * @return Enum: `AggregatingMergeTree`, `CollapsingMergeTree`, `MergeTree`, `ReplacingMergeTree`, `SummingMergeTree`, `VersionedCollapsingMergeTree`. The MergeTree-family engine for the materialized view&#39;s target table. Default: `MergeTree`.
+     * @return The MergeTree-family engine for the materialized view&#39;s target table. The possible values are `AggregatingMergeTree`, `CollapsingMergeTree`, `MergeTree`, `ReplacingMergeTree`, `SummingMergeTree` and `VersionedCollapsingMergeTree`. The default value is `MergeTree`.
      * 
      */
-    public Optional<String> engine() {
-        return Optional.ofNullable(this.engine);
+    public String engine() {
+        return this.engine;
     }
     /**
      * @return Column names passed as engine arguments, e.g. the sign column for CollapsingMergeTree or the sign and version columns for VersionedCollapsingMergeTree.
      * 
      */
     public List<String> engineParams() {
-        return this.engineParams == null ? List.of() : this.engineParams;
+        return this.engineParams;
     }
     /**
-     * @return Number of days after which data is moved from local disk to remote storage (tiered storage). Must be specified together with ttl_column. Example: `7`.
+     * @return Number of days after which data is moved from local disk to remote storage (tiered storage). Must be specified together with `ttlColumn`. Example: `7`.
      * 
      */
-    public Optional<Integer> localDiskTtlDays() {
-        return Optional.ofNullable(this.localDiskTtlDays);
+    public Integer localDiskTtlDays() {
+        return this.localDiskTtlDays;
     }
     /**
      * @return Columns for the ORDER BY clause of the target table. Determines the sort order and primary index.
@@ -92,18 +90,18 @@ public final class GetServiceIntegrationClickhouseKafkaUserConfigTableMaterializ
         return this.orderBies;
     }
     /**
-     * @return Date or DateTime column used for both row deletion TTL and local disk tiered storage TTL. Must be specified when ttlDays or localDiskTtlDays is set. Example: `createdAt`.
+     * @return Date or DateTime column used for both row deletion TTL and local disk tiered storage TTL. Must be specified when `ttlDays` or `localDiskTtlDays` is set. Example: `createdAt`.
      * 
      */
-    public Optional<String> ttlColumn() {
-        return Optional.ofNullable(this.ttlColumn);
+    public String ttlColumn() {
+        return this.ttlColumn;
     }
     /**
-     * @return Number of days after which rows are deleted, calculated from the TTL column value. Must be specified together with ttl_column. Example: `30`.
+     * @return Number of days after which rows are deleted, calculated from the TTL column value. Must be specified together with `ttlColumn`. Example: `30`.
      * 
      */
-    public Optional<Integer> ttlDays() {
-        return Optional.ofNullable(this.ttlDays);
+    public Integer ttlDays() {
+        return this.ttlDays;
     }
     /**
      * @return The name of the materialized view to create. Example: `eventsMv`.
@@ -122,13 +120,13 @@ public final class GetServiceIntegrationClickhouseKafkaUserConfigTableMaterializ
     }
     @CustomType.Builder
     public static final class Builder {
-        private @Nullable String databaseName;
-        private @Nullable String engine;
-        private @Nullable List<String> engineParams;
-        private @Nullable Integer localDiskTtlDays;
+        private String databaseName;
+        private String engine;
+        private List<String> engineParams;
+        private Integer localDiskTtlDays;
         private List<String> orderBies;
-        private @Nullable String ttlColumn;
-        private @Nullable Integer ttlDays;
+        private String ttlColumn;
+        private Integer ttlDays;
         private String viewName;
         public Builder() {}
         public Builder(GetServiceIntegrationClickhouseKafkaUserConfigTableMaterializedView defaults) {
@@ -144,20 +142,26 @@ public final class GetServiceIntegrationClickhouseKafkaUserConfigTableMaterializ
         }
 
         @CustomType.Setter
-        public Builder databaseName(@Nullable String databaseName) {
-
+        public Builder databaseName(String databaseName) {
+            if (databaseName == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationClickhouseKafkaUserConfigTableMaterializedView", "databaseName");
+            }
             this.databaseName = databaseName;
             return this;
         }
         @CustomType.Setter
-        public Builder engine(@Nullable String engine) {
-
+        public Builder engine(String engine) {
+            if (engine == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationClickhouseKafkaUserConfigTableMaterializedView", "engine");
+            }
             this.engine = engine;
             return this;
         }
         @CustomType.Setter
-        public Builder engineParams(@Nullable List<String> engineParams) {
-
+        public Builder engineParams(List<String> engineParams) {
+            if (engineParams == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationClickhouseKafkaUserConfigTableMaterializedView", "engineParams");
+            }
             this.engineParams = engineParams;
             return this;
         }
@@ -165,8 +169,10 @@ public final class GetServiceIntegrationClickhouseKafkaUserConfigTableMaterializ
             return engineParams(List.of(engineParams));
         }
         @CustomType.Setter
-        public Builder localDiskTtlDays(@Nullable Integer localDiskTtlDays) {
-
+        public Builder localDiskTtlDays(Integer localDiskTtlDays) {
+            if (localDiskTtlDays == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationClickhouseKafkaUserConfigTableMaterializedView", "localDiskTtlDays");
+            }
             this.localDiskTtlDays = localDiskTtlDays;
             return this;
         }
@@ -182,14 +188,18 @@ public final class GetServiceIntegrationClickhouseKafkaUserConfigTableMaterializ
             return orderBies(List.of(orderBies));
         }
         @CustomType.Setter
-        public Builder ttlColumn(@Nullable String ttlColumn) {
-
+        public Builder ttlColumn(String ttlColumn) {
+            if (ttlColumn == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationClickhouseKafkaUserConfigTableMaterializedView", "ttlColumn");
+            }
             this.ttlColumn = ttlColumn;
             return this;
         }
         @CustomType.Setter
-        public Builder ttlDays(@Nullable Integer ttlDays) {
-
+        public Builder ttlDays(Integer ttlDays) {
+            if (ttlDays == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationClickhouseKafkaUserConfigTableMaterializedView", "ttlDays");
+            }
             this.ttlDays = ttlDays;
             return this;
         }

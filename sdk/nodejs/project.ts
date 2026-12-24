@@ -61,7 +61,7 @@ export class Project extends pulumi.CustomResource {
      */
     declare public readonly accountId: pulumi.Output<string>;
     /**
-     * If parentId is set, grant account owner team admin access to the new project. The default value is `true`.
+     * If `parentId` is set, grant account owner team admin access to the new project. The default value is `true`.
      *
      * @deprecated This field is deprecated and will be removed in the next major release. Currently, it will always be set to true, regardless of the value set in the manifest.
      */
@@ -186,7 +186,7 @@ export interface ProjectState {
      */
     accountId?: pulumi.Input<string | undefined>;
     /**
-     * If parentId is set, grant account owner team admin access to the new project. The default value is `true`.
+     * If `parentId` is set, grant account owner team admin access to the new project. The default value is `true`.
      *
      * @deprecated This field is deprecated and will be removed in the next major release. Currently, it will always be set to true, regardless of the value set in the manifest.
      */
@@ -258,7 +258,7 @@ export interface ProjectArgs {
      */
     accountId?: pulumi.Input<string | undefined>;
     /**
-     * If parentId is set, grant account owner team admin access to the new project. The default value is `true`.
+     * If `parentId` is set, grant account owner team admin access to the new project. The default value is `true`.
      *
      * @deprecated This field is deprecated and will be removed in the next major release. Currently, it will always be set to true, regardless of the value set in the manifest.
      */

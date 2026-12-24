@@ -8,6 +8,7 @@ import com.pulumi.aiven.outputs.GetServiceIntegrationDatadogUserConfigDatadogTag
 import com.pulumi.aiven.outputs.GetServiceIntegrationDatadogUserConfigOpensearch;
 import com.pulumi.aiven.outputs.GetServiceIntegrationDatadogUserConfigRedis;
 import com.pulumi.core.annotations.CustomType;
+import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Boolean;
 import java.lang.Integer;
 import java.lang.String;
@@ -22,17 +23,17 @@ public final class GetServiceIntegrationDatadogUserConfig {
      * @return Enable Datadog Database Monitoring.
      * 
      */
-    private @Nullable Boolean datadogDbmEnabled;
+    private Boolean datadogDbmEnabled;
     /**
-     * @return Enable collection of PL/pgSQL function metrics from pg_stat_user_functions. Requires `trackFunctions` to be set to `pl` or `all` in the service configuration.
+     * @return Enable collection of PL/pgSQL function metrics from `pgStatUserFunctions`. Requires `trackFunctions` to be set to `pl` or `all` in the service configuration.
      * 
      */
-    private @Nullable Boolean datadogFunctionMetricsEnabled;
+    private Boolean datadogFunctionMetricsEnabled;
     /**
      * @return Database the Datadog PostgreSQL check connects to. Relation metrics are collected only from this database. The main service database is used when unset. Database Monitoring collects query statistics from every database regardless of this option. Example: `defaultdb`.
      * 
      */
-    private @Nullable String datadogPgDbname;
+    private String datadogPgDbname;
     /**
      * @return Relations to collect PostgreSQL relation metrics for, such as table size, index statistics, row counts, vacuum ages and locks. No relation metrics are collected when unset
      * 
@@ -42,7 +43,7 @@ public final class GetServiceIntegrationDatadogUserConfig {
      * @return Enable Datadog PgBouncer Metric Tracking.
      * 
      */
-    private @Nullable Boolean datadogPgbouncerEnabled;
+    private Boolean datadogPgbouncerEnabled;
     /**
      * @return Custom tags provided by user
      * 
@@ -52,37 +53,37 @@ public final class GetServiceIntegrationDatadogUserConfig {
      * @return List of custom metrics.
      * 
      */
-    private @Nullable List<String> excludeConsumerGroups;
+    private List<String> excludeConsumerGroups;
     /**
      * @return List of topics to exclude.
      * 
      */
-    private @Nullable List<String> excludeTopics;
+    private List<String> excludeTopics;
     /**
      * @return List of custom metrics.
      * 
      */
-    private @Nullable List<String> includeConsumerGroups;
+    private List<String> includeConsumerGroups;
     /**
      * @return List of topics to include.
      * 
      */
-    private @Nullable List<String> includeTopics;
+    private List<String> includeTopics;
     /**
-     * @return List of custom metrics.
+     * @return List of custom metrics. The possible values are `kafka.log.log_end_offset`, `kafka.log.log_size` and `kafka.log.log_start_offset`.
      * 
      */
-    private @Nullable List<String> kafkaCustomMetrics;
+    private List<String> kafkaCustomMetrics;
     /**
      * @return Maximum number of JMX metrics to send. Example: `2000`.
      * 
      */
-    private @Nullable Integer maxJmxMetrics;
+    private Integer maxJmxMetrics;
     /**
-     * @return List of custom metrics.
+     * @return List of custom metrics. The possible value is `kafka_mirrormaker_summary.replication_lag`.
      * 
      */
-    private @Nullable List<String> mirrormakerCustomMetrics;
+    private List<String> mirrormakerCustomMetrics;
     /**
      * @return Datadog Opensearch Options
      * 
@@ -99,22 +100,22 @@ public final class GetServiceIntegrationDatadogUserConfig {
      * @return Enable Datadog Database Monitoring.
      * 
      */
-    public Optional<Boolean> datadogDbmEnabled() {
-        return Optional.ofNullable(this.datadogDbmEnabled);
+    public Boolean datadogDbmEnabled() {
+        return this.datadogDbmEnabled;
     }
     /**
-     * @return Enable collection of PL/pgSQL function metrics from pg_stat_user_functions. Requires `trackFunctions` to be set to `pl` or `all` in the service configuration.
+     * @return Enable collection of PL/pgSQL function metrics from `pgStatUserFunctions`. Requires `trackFunctions` to be set to `pl` or `all` in the service configuration.
      * 
      */
-    public Optional<Boolean> datadogFunctionMetricsEnabled() {
-        return Optional.ofNullable(this.datadogFunctionMetricsEnabled);
+    public Boolean datadogFunctionMetricsEnabled() {
+        return this.datadogFunctionMetricsEnabled;
     }
     /**
      * @return Database the Datadog PostgreSQL check connects to. Relation metrics are collected only from this database. The main service database is used when unset. Database Monitoring collects query statistics from every database regardless of this option. Example: `defaultdb`.
      * 
      */
-    public Optional<String> datadogPgDbname() {
-        return Optional.ofNullable(this.datadogPgDbname);
+    public String datadogPgDbname() {
+        return this.datadogPgDbname;
     }
     /**
      * @return Relations to collect PostgreSQL relation metrics for, such as table size, index statistics, row counts, vacuum ages and locks. No relation metrics are collected when unset
@@ -127,8 +128,8 @@ public final class GetServiceIntegrationDatadogUserConfig {
      * @return Enable Datadog PgBouncer Metric Tracking.
      * 
      */
-    public Optional<Boolean> datadogPgbouncerEnabled() {
-        return Optional.ofNullable(this.datadogPgbouncerEnabled);
+    public Boolean datadogPgbouncerEnabled() {
+        return this.datadogPgbouncerEnabled;
     }
     /**
      * @return Custom tags provided by user
@@ -142,49 +143,49 @@ public final class GetServiceIntegrationDatadogUserConfig {
      * 
      */
     public List<String> excludeConsumerGroups() {
-        return this.excludeConsumerGroups == null ? List.of() : this.excludeConsumerGroups;
+        return this.excludeConsumerGroups;
     }
     /**
      * @return List of topics to exclude.
      * 
      */
     public List<String> excludeTopics() {
-        return this.excludeTopics == null ? List.of() : this.excludeTopics;
+        return this.excludeTopics;
     }
     /**
      * @return List of custom metrics.
      * 
      */
     public List<String> includeConsumerGroups() {
-        return this.includeConsumerGroups == null ? List.of() : this.includeConsumerGroups;
+        return this.includeConsumerGroups;
     }
     /**
      * @return List of topics to include.
      * 
      */
     public List<String> includeTopics() {
-        return this.includeTopics == null ? List.of() : this.includeTopics;
+        return this.includeTopics;
     }
     /**
-     * @return List of custom metrics.
+     * @return List of custom metrics. The possible values are `kafka.log.log_end_offset`, `kafka.log.log_size` and `kafka.log.log_start_offset`.
      * 
      */
     public List<String> kafkaCustomMetrics() {
-        return this.kafkaCustomMetrics == null ? List.of() : this.kafkaCustomMetrics;
+        return this.kafkaCustomMetrics;
     }
     /**
      * @return Maximum number of JMX metrics to send. Example: `2000`.
      * 
      */
-    public Optional<Integer> maxJmxMetrics() {
-        return Optional.ofNullable(this.maxJmxMetrics);
+    public Integer maxJmxMetrics() {
+        return this.maxJmxMetrics;
     }
     /**
-     * @return List of custom metrics.
+     * @return List of custom metrics. The possible value is `kafka_mirrormaker_summary.replication_lag`.
      * 
      */
     public List<String> mirrormakerCustomMetrics() {
-        return this.mirrormakerCustomMetrics == null ? List.of() : this.mirrormakerCustomMetrics;
+        return this.mirrormakerCustomMetrics;
     }
     /**
      * @return Datadog Opensearch Options
@@ -210,19 +211,19 @@ public final class GetServiceIntegrationDatadogUserConfig {
     }
     @CustomType.Builder
     public static final class Builder {
-        private @Nullable Boolean datadogDbmEnabled;
-        private @Nullable Boolean datadogFunctionMetricsEnabled;
-        private @Nullable String datadogPgDbname;
+        private Boolean datadogDbmEnabled;
+        private Boolean datadogFunctionMetricsEnabled;
+        private String datadogPgDbname;
         private @Nullable List<GetServiceIntegrationDatadogUserConfigDatadogPgRelation> datadogPgRelations;
-        private @Nullable Boolean datadogPgbouncerEnabled;
+        private Boolean datadogPgbouncerEnabled;
         private @Nullable List<GetServiceIntegrationDatadogUserConfigDatadogTag> datadogTags;
-        private @Nullable List<String> excludeConsumerGroups;
-        private @Nullable List<String> excludeTopics;
-        private @Nullable List<String> includeConsumerGroups;
-        private @Nullable List<String> includeTopics;
-        private @Nullable List<String> kafkaCustomMetrics;
-        private @Nullable Integer maxJmxMetrics;
-        private @Nullable List<String> mirrormakerCustomMetrics;
+        private List<String> excludeConsumerGroups;
+        private List<String> excludeTopics;
+        private List<String> includeConsumerGroups;
+        private List<String> includeTopics;
+        private List<String> kafkaCustomMetrics;
+        private Integer maxJmxMetrics;
+        private List<String> mirrormakerCustomMetrics;
         private @Nullable GetServiceIntegrationDatadogUserConfigOpensearch opensearch;
         private @Nullable GetServiceIntegrationDatadogUserConfigRedis redis;
         public Builder() {}
@@ -246,20 +247,26 @@ public final class GetServiceIntegrationDatadogUserConfig {
         }
 
         @CustomType.Setter
-        public Builder datadogDbmEnabled(@Nullable Boolean datadogDbmEnabled) {
-
+        public Builder datadogDbmEnabled(Boolean datadogDbmEnabled) {
+            if (datadogDbmEnabled == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationDatadogUserConfig", "datadogDbmEnabled");
+            }
             this.datadogDbmEnabled = datadogDbmEnabled;
             return this;
         }
         @CustomType.Setter
-        public Builder datadogFunctionMetricsEnabled(@Nullable Boolean datadogFunctionMetricsEnabled) {
-
+        public Builder datadogFunctionMetricsEnabled(Boolean datadogFunctionMetricsEnabled) {
+            if (datadogFunctionMetricsEnabled == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationDatadogUserConfig", "datadogFunctionMetricsEnabled");
+            }
             this.datadogFunctionMetricsEnabled = datadogFunctionMetricsEnabled;
             return this;
         }
         @CustomType.Setter
-        public Builder datadogPgDbname(@Nullable String datadogPgDbname) {
-
+        public Builder datadogPgDbname(String datadogPgDbname) {
+            if (datadogPgDbname == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationDatadogUserConfig", "datadogPgDbname");
+            }
             this.datadogPgDbname = datadogPgDbname;
             return this;
         }
@@ -273,8 +280,10 @@ public final class GetServiceIntegrationDatadogUserConfig {
             return datadogPgRelations(List.of(datadogPgRelations));
         }
         @CustomType.Setter
-        public Builder datadogPgbouncerEnabled(@Nullable Boolean datadogPgbouncerEnabled) {
-
+        public Builder datadogPgbouncerEnabled(Boolean datadogPgbouncerEnabled) {
+            if (datadogPgbouncerEnabled == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationDatadogUserConfig", "datadogPgbouncerEnabled");
+            }
             this.datadogPgbouncerEnabled = datadogPgbouncerEnabled;
             return this;
         }
@@ -288,8 +297,10 @@ public final class GetServiceIntegrationDatadogUserConfig {
             return datadogTags(List.of(datadogTags));
         }
         @CustomType.Setter
-        public Builder excludeConsumerGroups(@Nullable List<String> excludeConsumerGroups) {
-
+        public Builder excludeConsumerGroups(List<String> excludeConsumerGroups) {
+            if (excludeConsumerGroups == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationDatadogUserConfig", "excludeConsumerGroups");
+            }
             this.excludeConsumerGroups = excludeConsumerGroups;
             return this;
         }
@@ -297,8 +308,10 @@ public final class GetServiceIntegrationDatadogUserConfig {
             return excludeConsumerGroups(List.of(excludeConsumerGroups));
         }
         @CustomType.Setter
-        public Builder excludeTopics(@Nullable List<String> excludeTopics) {
-
+        public Builder excludeTopics(List<String> excludeTopics) {
+            if (excludeTopics == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationDatadogUserConfig", "excludeTopics");
+            }
             this.excludeTopics = excludeTopics;
             return this;
         }
@@ -306,8 +319,10 @@ public final class GetServiceIntegrationDatadogUserConfig {
             return excludeTopics(List.of(excludeTopics));
         }
         @CustomType.Setter
-        public Builder includeConsumerGroups(@Nullable List<String> includeConsumerGroups) {
-
+        public Builder includeConsumerGroups(List<String> includeConsumerGroups) {
+            if (includeConsumerGroups == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationDatadogUserConfig", "includeConsumerGroups");
+            }
             this.includeConsumerGroups = includeConsumerGroups;
             return this;
         }
@@ -315,8 +330,10 @@ public final class GetServiceIntegrationDatadogUserConfig {
             return includeConsumerGroups(List.of(includeConsumerGroups));
         }
         @CustomType.Setter
-        public Builder includeTopics(@Nullable List<String> includeTopics) {
-
+        public Builder includeTopics(List<String> includeTopics) {
+            if (includeTopics == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationDatadogUserConfig", "includeTopics");
+            }
             this.includeTopics = includeTopics;
             return this;
         }
@@ -324,8 +341,10 @@ public final class GetServiceIntegrationDatadogUserConfig {
             return includeTopics(List.of(includeTopics));
         }
         @CustomType.Setter
-        public Builder kafkaCustomMetrics(@Nullable List<String> kafkaCustomMetrics) {
-
+        public Builder kafkaCustomMetrics(List<String> kafkaCustomMetrics) {
+            if (kafkaCustomMetrics == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationDatadogUserConfig", "kafkaCustomMetrics");
+            }
             this.kafkaCustomMetrics = kafkaCustomMetrics;
             return this;
         }
@@ -333,14 +352,18 @@ public final class GetServiceIntegrationDatadogUserConfig {
             return kafkaCustomMetrics(List.of(kafkaCustomMetrics));
         }
         @CustomType.Setter
-        public Builder maxJmxMetrics(@Nullable Integer maxJmxMetrics) {
-
+        public Builder maxJmxMetrics(Integer maxJmxMetrics) {
+            if (maxJmxMetrics == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationDatadogUserConfig", "maxJmxMetrics");
+            }
             this.maxJmxMetrics = maxJmxMetrics;
             return this;
         }
         @CustomType.Setter
-        public Builder mirrormakerCustomMetrics(@Nullable List<String> mirrormakerCustomMetrics) {
-
+        public Builder mirrormakerCustomMetrics(List<String> mirrormakerCustomMetrics) {
+            if (mirrormakerCustomMetrics == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationDatadogUserConfig", "mirrormakerCustomMetrics");
+            }
             this.mirrormakerCustomMetrics = mirrormakerCustomMetrics;
             return this;
         }

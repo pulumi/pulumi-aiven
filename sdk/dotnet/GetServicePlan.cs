@@ -46,7 +46,7 @@ namespace Pulumi.Aiven
         private List<Inputs.GetServicePlanBackupConfigArgs>? _backupConfigs;
 
         /// <summary>
-        /// Backup configuration for this service plan.
+        /// Backup configuration for this service plan
         /// </summary>
         public List<Inputs.GetServicePlanBackupConfigArgs> BackupConfigs
         {
@@ -93,7 +93,7 @@ namespace Pulumi.Aiven
         private InputList<Inputs.GetServicePlanBackupConfigInputArgs>? _backupConfigs;
 
         /// <summary>
-        /// Backup configuration for this service plan.
+        /// Backup configuration for this service plan
         /// </summary>
         public InputList<Inputs.GetServicePlanBackupConfigInputArgs> BackupConfigs
         {
@@ -139,7 +139,7 @@ namespace Pulumi.Aiven
     public sealed class GetServicePlanResult
     {
         /// <summary>
-        /// Backup configuration for this service plan.
+        /// Backup configuration for this service plan
         /// </summary>
         public readonly ImmutableArray<Outputs.GetServicePlanBackupConfigResult> BackupConfigs;
         /// <summary>

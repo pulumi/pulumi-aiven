@@ -46,6 +46,8 @@ import (
 // ```sh
 // $ pulumi import aiven:index/organizationApplicationUser:OrganizationApplicationUser example ORGANIZATION_ID/USER_ID
 // ```
+//
+// With Terraform 1.12 or later, you can also import using resource identity:
 type OrganizationApplicationUser struct {
 	pulumi.CustomResourceState
 

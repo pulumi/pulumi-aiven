@@ -16,14 +16,14 @@ public final class ServiceIntegrationEndpointPrometheusUserConfigArgs extends co
     public static final ServiceIntegrationEndpointPrometheusUserConfigArgs Empty = new ServiceIntegrationEndpointPrometheusUserConfigArgs();
 
     /**
-     * Prometheus basic authentication password. Example: `fhyFNBjj3R`.
+     * Prometheus basic authentication password. Length must be between `8` and `256`. Example: `fhyFNBjj3R`.
      * 
      */
     @Import(name="basicAuthPassword")
     private @Nullable Output<String> basicAuthPassword;
 
     /**
-     * @return Prometheus basic authentication password. Example: `fhyFNBjj3R`.
+     * @return Prometheus basic authentication password. Length must be between `8` and `256`. Example: `fhyFNBjj3R`.
      * 
      */
     public Optional<Output<String>> basicAuthPassword() {
@@ -31,14 +31,14 @@ public final class ServiceIntegrationEndpointPrometheusUserConfigArgs extends co
     }
 
     /**
-     * Prometheus basic authentication username. Example: `prom4851`.
+     * Prometheus basic authentication username. Length must be between `5` and `32`. Must match pattern: `^[a-z0-9-{@literal @}_]{5,32}$`. Example: `prom4851`.
      * 
      */
     @Import(name="basicAuthUsername")
     private @Nullable Output<String> basicAuthUsername;
 
     /**
-     * @return Prometheus basic authentication username. Example: `prom4851`.
+     * @return Prometheus basic authentication username. Length must be between `5` and `32`. Must match pattern: `^[a-z0-9-{@literal @}_]{5,32}$`. Example: `prom4851`.
      * 
      */
     public Optional<Output<String>> basicAuthUsername() {
@@ -71,7 +71,7 @@ public final class ServiceIntegrationEndpointPrometheusUserConfigArgs extends co
         }
 
         /**
-         * @param basicAuthPassword Prometheus basic authentication password. Example: `fhyFNBjj3R`.
+         * @param basicAuthPassword Prometheus basic authentication password. Length must be between `8` and `256`. Example: `fhyFNBjj3R`.
          * 
          * @return builder
          * 
@@ -82,7 +82,7 @@ public final class ServiceIntegrationEndpointPrometheusUserConfigArgs extends co
         }
 
         /**
-         * @param basicAuthPassword Prometheus basic authentication password. Example: `fhyFNBjj3R`.
+         * @param basicAuthPassword Prometheus basic authentication password. Length must be between `8` and `256`. Example: `fhyFNBjj3R`.
          * 
          * @return builder
          * 
@@ -92,7 +92,7 @@ public final class ServiceIntegrationEndpointPrometheusUserConfigArgs extends co
         }
 
         /**
-         * @param basicAuthUsername Prometheus basic authentication username. Example: `prom4851`.
+         * @param basicAuthUsername Prometheus basic authentication username. Length must be between `5` and `32`. Must match pattern: `^[a-z0-9-{@literal @}_]{5,32}$`. Example: `prom4851`.
          * 
          * @return builder
          * 
@@ -103,7 +103,7 @@ public final class ServiceIntegrationEndpointPrometheusUserConfigArgs extends co
         }
 
         /**
-         * @param basicAuthUsername Prometheus basic authentication username. Example: `prom4851`.
+         * @param basicAuthUsername Prometheus basic authentication username. Length must be between `5` and `32`. Must match pattern: `^[a-z0-9-{@literal @}_]{5,32}$`. Example: `prom4851`.
          * 
          * @return builder
          * 

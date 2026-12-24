@@ -19,180 +19,180 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetServiceIntegrationClickhouseKafkaUserConfigTable {
     /**
-     * @return Enum: `beginning`, `earliest`, `end`, `largest`, `latest`, `smallest`. Determines where to start reading from Kafka when no offset is stored or the stored offset is out of range. `earliest` starts from the beginning, `latest` starts from the end. Default: `earliest`.
+     * @return Determines where to start reading from Kafka when no offset is stored or the stored offset is out of range. `earliest` starts from the beginning, `latest` starts from the end. The possible values are `beginning`, `earliest`, `end`, `largest`, `latest` and `smallest`. The default value is `earliest`.
      * 
      */
-    private @Nullable String autoOffsetReset;
+    private String autoOffsetReset;
     /**
-     * @return When set to a non-zero value and there are no committed offsets, the consumer starts from the offset corresponding to (now - auto_offset_reset_by_duration_ms). This overrides autoOffsetReset when set. Requires ClickHouse &gt;= 25.8. Default: `0`.
+     * @return When set to a non-zero value and there are no committed offsets, the consumer starts from the offset corresponding to (now - `autoOffsetResetByDurationMs`). This overrides `autoOffsetReset` when set. Requires ClickHouse &gt;= `25.8`. The default value is `0`.
      * 
      */
-    private @Nullable Integer autoOffsetResetByDurationMs;
+    private Integer autoOffsetResetByDurationMs;
     /**
      * @return Array of column definitions that specify the structure of the ClickHouse table. Each column maps to a field in the Kafka messages
      * 
      */
-    private List<GetServiceIntegrationClickhouseKafkaUserConfigTableColumn> columns;
+    private @Nullable List<GetServiceIntegrationClickhouseKafkaUserConfigTableColumn> columns;
     /**
-     * @return Enum: `Avro`, `AvroConfluent`, `CSV`, `JSONAsString`, `JSONCompactEachRow`, `JSONCompactStringsEachRow`, `JSONEachRow`, `JSONStringsEachRow`, `MsgPack`, `Parquet`, `RawBLOB`, `TSKV`, `TSV`, `TabSeparated`. The format of the messages in the Kafka topics. Determines how ClickHouse parses and serializes the data (e.g., JSON, CSV, Avro). Default: `JSONEachRow`.
+     * @return The format of the messages in the Kafka topics. Determines how ClickHouse parses and serializes the data (e.g., JSON, CSV, Avro). The possible values are `Avro`, `AvroConfluent`, `CSV`, `JSONAsString`, `JSONCompactEachRow`, `JSONCompactStringsEachRow`, `JSONEachRow`, `JSONStringsEachRow`, `MsgPack`, `Parquet`, `RawBLOB`, `TSKV`, `TSV` and `TabSeparated`. The default value is `JSONEachRow`.
      * 
      */
     private String dataFormat;
     /**
-     * @return Enum: `basic`, `bestEffort`, `bestEffortUs`. Specifies how ClickHouse should parse DateTime values from text-based input formats. `basic` uses simple parsing, `bestEffort` attempts more flexible parsing. Default: `basic`.
+     * @return Specifies how ClickHouse should parse DateTime values from text-based input formats. `basic` uses simple parsing, `bestEffort` attempts more flexible parsing. The possible values are `basic`, `bestEffort` and `bestEffortUs`. The default value is `basic`.
      * 
      */
-    private @Nullable String dateTimeInputFormat;
+    private String dateTimeInputFormat;
     /**
-     * @return The Kafka consumer group name. Multiple consumers with the same group name will share the workload and maintain offset positions. Default: `clickhouse`.
+     * @return The Kafka consumer group name. Multiple consumers with the same group name will share the workload and maintain offset positions. The default value is `clickhouse`.
      * 
      */
     private String groupName;
     /**
-     * @return Enum: `deadLetterQueue`, `default`, `stream`. Defines how ClickHouse should handle errors when processing Kafka messages. `default` stops on errors, `stream` continues processing and logs errors, `deadLetterQueue` saves error data to system.dead_letter_queue (requires ClickHouse 25.8+). Default: `default`.
+     * @return Defines how ClickHouse should handle errors when processing Kafka messages. `default` stops on errors, `stream` continues processing and logs errors, `deadLetterQueue` saves error data to `system.dead_letter_queue` (requires ClickHouse 25.8+). The possible values are `deadLetterQueue`, `default` and `stream`. The default value is `default`.
      * 
      */
-    private @Nullable String handleErrorMode;
+    private String handleErrorMode;
     /**
      * @return Optional materialized view that persists data from the Kafka engine table into a MergeTree-family table. When specified, a ClickHouse materialized view is created that automatically reads from the Kafka table and inserts into a durable target table
      * 
      */
     private @Nullable GetServiceIntegrationClickhouseKafkaUserConfigTableMaterializedView materializedView;
     /**
-     * @return Maximum number of rows to collect before flushing data between Kafka and ClickHouse. Default: `0`.
+     * @return Maximum number of rows to collect before flushing data between Kafka and ClickHouse. The default value is `0`.
      * 
      */
-    private @Nullable Integer maxBlockSize;
+    private Integer maxBlockSize;
     /**
-     * @return Maximum number of rows that can be processed from a single Kafka message for row-based formats. Useful for controlling memory usage. Default: `1`.
+     * @return Maximum number of rows that can be processed from a single Kafka message for row-based formats. Useful for controlling memory usage. The default value is `1`.
      * 
      */
-    private @Nullable Integer maxRowsPerMessage;
+    private Integer maxRowsPerMessage;
     /**
      * @return The name of the ClickHouse table to be created. This table can consume data from and write data to the specified Kafka topics. Example: `events`.
      * 
      */
     private String name;
     /**
-     * @return Number of Kafka consumers to run per table per replica. Increasing this can improve throughput but may increase resource usage. Default: `1`.
+     * @return Number of Kafka consumers to run per table per replica. Increasing this can improve throughput but may increase resource usage. The default value is `1`.
      * 
      */
-    private @Nullable Integer numConsumers;
+    private Integer numConsumers;
     /**
-     * @return Maximum number of messages to fetch in a single Kafka poll operation for reading. Default: `0`.
+     * @return Maximum number of messages to fetch in a single Kafka poll operation for reading. The default value is `0`.
      * 
      */
-    private @Nullable Integer pollMaxBatchSize;
+    private Integer pollMaxBatchSize;
     /**
-     * @return Timeout in milliseconds for a single poll from Kafka. Takes the value of the streamFlushIntervalMs server setting by default (500ms). Default: `0`.
+     * @return Timeout in milliseconds for a single poll from Kafka. Takes the value of the `streamFlushIntervalMs` server setting by default (500ms). The default value is `0`.
      * 
      */
-    private @Nullable Integer pollMaxTimeoutMs;
+    private Integer pollMaxTimeoutMs;
     /**
-     * @return The maximum number of messages in a batch sent to Kafka. If the number of messages exceeds this value, the batch is sent. Default: `10000`.
+     * @return The maximum number of messages in a batch sent to Kafka. If the number of messages exceeds this value, the batch is sent. The default value is `10000`.
      * 
      */
-    private @Nullable Integer producerBatchNumMessages;
+    private Integer producerBatchNumMessages;
     /**
-     * @return The maximum size in bytes of a batch of messages sent to Kafka. If the batch size is exceeded, the batch is sent.
+     * @return The maximum size in bytes of a batch of messages sent to Kafka. If the batch size is exceeded, the batch is sent. The default value is `1000000`.
      * 
      */
-    private @Nullable Integer producerBatchSize;
+    private Integer producerBatchSize;
     /**
-     * @return Enum: `gzip`, `lz4`, `none`, `snappy`, `zstd`. The compression codec to use when sending a batch of messages to Kafka. Default: `none`.
+     * @return The compression codec to use when sending a batch of messages to Kafka. The possible values are `gzip`, `lz4`, `none`, `snappy` and `zstd`. The default value is `none`.
      * 
      */
-    private @Nullable String producerCompressionCodec;
+    private String producerCompressionCodec;
     /**
-     * @return The compression level to use when sending a batch of messages to Kafka. Usable range is algorithm-dependent: [0-9] for gzip; [0-12] for lz4; only 0 for snappy; -1 = codec-dependent default compression level. Default: `-1`.
+     * @return The compression level to use when sending a batch of messages to Kafka. Usable range is algorithm-dependent: [0-9] for gzip; [0-12] for lz4; only 0 for snappy; `-1` = codec-dependent default compression level. The default value is `-1`.
      * 
      */
-    private @Nullable Integer producerCompressionLevel;
+    private Integer producerCompressionLevel;
     /**
-     * @return The time in milliseconds to wait for additional messages before sending a batch. If the time is exceeded, the batch is sent. Default: `5`.
+     * @return The time in milliseconds to wait for additional messages before sending a batch. If the time is exceeded, the batch is sent. The default value is `5`.
      * 
      */
-    private @Nullable Integer producerLingerMs;
+    private Integer producerLingerMs;
     /**
-     * @return The maximum size of the buffer in kilobytes before sending.
+     * @return The maximum size of the buffer in kilobytes before sending. The default value is `1048576`.
      * 
      */
-    private @Nullable Integer producerQueueBufferingMaxKbytes;
+    private Integer producerQueueBufferingMaxKbytes;
     /**
-     * @return The maximum number of messages to buffer before sending. Default: `100000`.
+     * @return The maximum number of messages to buffer before sending. The default value is `100000`.
      * 
      */
-    private @Nullable Integer producerQueueBufferingMaxMessages;
+    private Integer producerQueueBufferingMaxMessages;
     /**
-     * @return The number of acknowledgements the leader broker must receive from ISR brokers before responding to the request: 0=Broker does not send any response/ack to client, -1 will block until message is committed by all in sync replicas (ISRs). Default: `-1`.
+     * @return The number of acknowledgements the leader broker must receive from ISR brokers before responding to the request: 0=Broker does not send any response/ack to client, `-1` will block until message is committed by all in sync replicas (ISRs). The default value is `-1`.
      * 
      */
-    private @Nullable Integer producerRequestRequiredAcks;
+    private Integer producerRequestRequiredAcks;
     /**
-     * @return Number of broken messages to skip before stopping processing when reading from Kafka. Useful for handling corrupted data without failing the entire integration. Default: `0`.
+     * @return Number of broken messages to skip before stopping processing when reading from Kafka. Useful for handling corrupted data without failing the entire integration. The default value is `0`.
      * 
      */
-    private @Nullable Integer skipBrokenMessages;
+    private Integer skipBrokenMessages;
     /**
-     * @return When enabled, each consumer runs in its own thread, providing better isolation and potentially better performance for high-throughput scenarios. Default: `false`.
+     * @return When enabled, each consumer runs in its own thread, providing better isolation and potentially better performance for high-throughput scenarios. The default value is `false`.
      * 
      */
-    private @Nullable Boolean threadPerConsumer;
+    private Boolean threadPerConsumer;
     /**
      * @return Array of Kafka topics that this table will read data from or write data to. Messages from all specified topics will be inserted into this table, and data inserted into this table will be published to the topics
      * 
      */
-    private List<GetServiceIntegrationClickhouseKafkaUserConfigTableTopic> topics;
+    private @Nullable List<GetServiceIntegrationClickhouseKafkaUserConfigTableTopic> topics;
 
     private GetServiceIntegrationClickhouseKafkaUserConfigTable() {}
     /**
-     * @return Enum: `beginning`, `earliest`, `end`, `largest`, `latest`, `smallest`. Determines where to start reading from Kafka when no offset is stored or the stored offset is out of range. `earliest` starts from the beginning, `latest` starts from the end. Default: `earliest`.
+     * @return Determines where to start reading from Kafka when no offset is stored or the stored offset is out of range. `earliest` starts from the beginning, `latest` starts from the end. The possible values are `beginning`, `earliest`, `end`, `largest`, `latest` and `smallest`. The default value is `earliest`.
      * 
      */
-    public Optional<String> autoOffsetReset() {
-        return Optional.ofNullable(this.autoOffsetReset);
+    public String autoOffsetReset() {
+        return this.autoOffsetReset;
     }
     /**
-     * @return When set to a non-zero value and there are no committed offsets, the consumer starts from the offset corresponding to (now - auto_offset_reset_by_duration_ms). This overrides autoOffsetReset when set. Requires ClickHouse &gt;= 25.8. Default: `0`.
+     * @return When set to a non-zero value and there are no committed offsets, the consumer starts from the offset corresponding to (now - `autoOffsetResetByDurationMs`). This overrides `autoOffsetReset` when set. Requires ClickHouse &gt;= `25.8`. The default value is `0`.
      * 
      */
-    public Optional<Integer> autoOffsetResetByDurationMs() {
-        return Optional.ofNullable(this.autoOffsetResetByDurationMs);
+    public Integer autoOffsetResetByDurationMs() {
+        return this.autoOffsetResetByDurationMs;
     }
     /**
      * @return Array of column definitions that specify the structure of the ClickHouse table. Each column maps to a field in the Kafka messages
      * 
      */
     public List<GetServiceIntegrationClickhouseKafkaUserConfigTableColumn> columns() {
-        return this.columns;
+        return this.columns == null ? List.of() : this.columns;
     }
     /**
-     * @return Enum: `Avro`, `AvroConfluent`, `CSV`, `JSONAsString`, `JSONCompactEachRow`, `JSONCompactStringsEachRow`, `JSONEachRow`, `JSONStringsEachRow`, `MsgPack`, `Parquet`, `RawBLOB`, `TSKV`, `TSV`, `TabSeparated`. The format of the messages in the Kafka topics. Determines how ClickHouse parses and serializes the data (e.g., JSON, CSV, Avro). Default: `JSONEachRow`.
+     * @return The format of the messages in the Kafka topics. Determines how ClickHouse parses and serializes the data (e.g., JSON, CSV, Avro). The possible values are `Avro`, `AvroConfluent`, `CSV`, `JSONAsString`, `JSONCompactEachRow`, `JSONCompactStringsEachRow`, `JSONEachRow`, `JSONStringsEachRow`, `MsgPack`, `Parquet`, `RawBLOB`, `TSKV`, `TSV` and `TabSeparated`. The default value is `JSONEachRow`.
      * 
      */
     public String dataFormat() {
         return this.dataFormat;
     }
     /**
-     * @return Enum: `basic`, `bestEffort`, `bestEffortUs`. Specifies how ClickHouse should parse DateTime values from text-based input formats. `basic` uses simple parsing, `bestEffort` attempts more flexible parsing. Default: `basic`.
+     * @return Specifies how ClickHouse should parse DateTime values from text-based input formats. `basic` uses simple parsing, `bestEffort` attempts more flexible parsing. The possible values are `basic`, `bestEffort` and `bestEffortUs`. The default value is `basic`.
      * 
      */
-    public Optional<String> dateTimeInputFormat() {
-        return Optional.ofNullable(this.dateTimeInputFormat);
+    public String dateTimeInputFormat() {
+        return this.dateTimeInputFormat;
     }
     /**
-     * @return The Kafka consumer group name. Multiple consumers with the same group name will share the workload and maintain offset positions. Default: `clickhouse`.
+     * @return The Kafka consumer group name. Multiple consumers with the same group name will share the workload and maintain offset positions. The default value is `clickhouse`.
      * 
      */
     public String groupName() {
         return this.groupName;
     }
     /**
-     * @return Enum: `deadLetterQueue`, `default`, `stream`. Defines how ClickHouse should handle errors when processing Kafka messages. `default` stops on errors, `stream` continues processing and logs errors, `deadLetterQueue` saves error data to system.dead_letter_queue (requires ClickHouse 25.8+). Default: `default`.
+     * @return Defines how ClickHouse should handle errors when processing Kafka messages. `default` stops on errors, `stream` continues processing and logs errors, `deadLetterQueue` saves error data to `system.dead_letter_queue` (requires ClickHouse 25.8+). The possible values are `deadLetterQueue`, `default` and `stream`. The default value is `default`.
      * 
      */
-    public Optional<String> handleErrorMode() {
-        return Optional.ofNullable(this.handleErrorMode);
+    public String handleErrorMode() {
+        return this.handleErrorMode;
     }
     /**
      * @return Optional materialized view that persists data from the Kafka engine table into a MergeTree-family table. When specified, a ClickHouse materialized view is created that automatically reads from the Kafka table and inserts into a durable target table
@@ -202,18 +202,18 @@ public final class GetServiceIntegrationClickhouseKafkaUserConfigTable {
         return Optional.ofNullable(this.materializedView);
     }
     /**
-     * @return Maximum number of rows to collect before flushing data between Kafka and ClickHouse. Default: `0`.
+     * @return Maximum number of rows to collect before flushing data between Kafka and ClickHouse. The default value is `0`.
      * 
      */
-    public Optional<Integer> maxBlockSize() {
-        return Optional.ofNullable(this.maxBlockSize);
+    public Integer maxBlockSize() {
+        return this.maxBlockSize;
     }
     /**
-     * @return Maximum number of rows that can be processed from a single Kafka message for row-based formats. Useful for controlling memory usage. Default: `1`.
+     * @return Maximum number of rows that can be processed from a single Kafka message for row-based formats. Useful for controlling memory usage. The default value is `1`.
      * 
      */
-    public Optional<Integer> maxRowsPerMessage() {
-        return Optional.ofNullable(this.maxRowsPerMessage);
+    public Integer maxRowsPerMessage() {
+        return this.maxRowsPerMessage;
     }
     /**
      * @return The name of the ClickHouse table to be created. This table can consume data from and write data to the specified Kafka topics. Example: `events`.
@@ -223,102 +223,102 @@ public final class GetServiceIntegrationClickhouseKafkaUserConfigTable {
         return this.name;
     }
     /**
-     * @return Number of Kafka consumers to run per table per replica. Increasing this can improve throughput but may increase resource usage. Default: `1`.
+     * @return Number of Kafka consumers to run per table per replica. Increasing this can improve throughput but may increase resource usage. The default value is `1`.
      * 
      */
-    public Optional<Integer> numConsumers() {
-        return Optional.ofNullable(this.numConsumers);
+    public Integer numConsumers() {
+        return this.numConsumers;
     }
     /**
-     * @return Maximum number of messages to fetch in a single Kafka poll operation for reading. Default: `0`.
+     * @return Maximum number of messages to fetch in a single Kafka poll operation for reading. The default value is `0`.
      * 
      */
-    public Optional<Integer> pollMaxBatchSize() {
-        return Optional.ofNullable(this.pollMaxBatchSize);
+    public Integer pollMaxBatchSize() {
+        return this.pollMaxBatchSize;
     }
     /**
-     * @return Timeout in milliseconds for a single poll from Kafka. Takes the value of the streamFlushIntervalMs server setting by default (500ms). Default: `0`.
+     * @return Timeout in milliseconds for a single poll from Kafka. Takes the value of the `streamFlushIntervalMs` server setting by default (500ms). The default value is `0`.
      * 
      */
-    public Optional<Integer> pollMaxTimeoutMs() {
-        return Optional.ofNullable(this.pollMaxTimeoutMs);
+    public Integer pollMaxTimeoutMs() {
+        return this.pollMaxTimeoutMs;
     }
     /**
-     * @return The maximum number of messages in a batch sent to Kafka. If the number of messages exceeds this value, the batch is sent. Default: `10000`.
+     * @return The maximum number of messages in a batch sent to Kafka. If the number of messages exceeds this value, the batch is sent. The default value is `10000`.
      * 
      */
-    public Optional<Integer> producerBatchNumMessages() {
-        return Optional.ofNullable(this.producerBatchNumMessages);
+    public Integer producerBatchNumMessages() {
+        return this.producerBatchNumMessages;
     }
     /**
-     * @return The maximum size in bytes of a batch of messages sent to Kafka. If the batch size is exceeded, the batch is sent.
+     * @return The maximum size in bytes of a batch of messages sent to Kafka. If the batch size is exceeded, the batch is sent. The default value is `1000000`.
      * 
      */
-    public Optional<Integer> producerBatchSize() {
-        return Optional.ofNullable(this.producerBatchSize);
+    public Integer producerBatchSize() {
+        return this.producerBatchSize;
     }
     /**
-     * @return Enum: `gzip`, `lz4`, `none`, `snappy`, `zstd`. The compression codec to use when sending a batch of messages to Kafka. Default: `none`.
+     * @return The compression codec to use when sending a batch of messages to Kafka. The possible values are `gzip`, `lz4`, `none`, `snappy` and `zstd`. The default value is `none`.
      * 
      */
-    public Optional<String> producerCompressionCodec() {
-        return Optional.ofNullable(this.producerCompressionCodec);
+    public String producerCompressionCodec() {
+        return this.producerCompressionCodec;
     }
     /**
-     * @return The compression level to use when sending a batch of messages to Kafka. Usable range is algorithm-dependent: [0-9] for gzip; [0-12] for lz4; only 0 for snappy; -1 = codec-dependent default compression level. Default: `-1`.
+     * @return The compression level to use when sending a batch of messages to Kafka. Usable range is algorithm-dependent: [0-9] for gzip; [0-12] for lz4; only 0 for snappy; `-1` = codec-dependent default compression level. The default value is `-1`.
      * 
      */
-    public Optional<Integer> producerCompressionLevel() {
-        return Optional.ofNullable(this.producerCompressionLevel);
+    public Integer producerCompressionLevel() {
+        return this.producerCompressionLevel;
     }
     /**
-     * @return The time in milliseconds to wait for additional messages before sending a batch. If the time is exceeded, the batch is sent. Default: `5`.
+     * @return The time in milliseconds to wait for additional messages before sending a batch. If the time is exceeded, the batch is sent. The default value is `5`.
      * 
      */
-    public Optional<Integer> producerLingerMs() {
-        return Optional.ofNullable(this.producerLingerMs);
+    public Integer producerLingerMs() {
+        return this.producerLingerMs;
     }
     /**
-     * @return The maximum size of the buffer in kilobytes before sending.
+     * @return The maximum size of the buffer in kilobytes before sending. The default value is `1048576`.
      * 
      */
-    public Optional<Integer> producerQueueBufferingMaxKbytes() {
-        return Optional.ofNullable(this.producerQueueBufferingMaxKbytes);
+    public Integer producerQueueBufferingMaxKbytes() {
+        return this.producerQueueBufferingMaxKbytes;
     }
     /**
-     * @return The maximum number of messages to buffer before sending. Default: `100000`.
+     * @return The maximum number of messages to buffer before sending. The default value is `100000`.
      * 
      */
-    public Optional<Integer> producerQueueBufferingMaxMessages() {
-        return Optional.ofNullable(this.producerQueueBufferingMaxMessages);
+    public Integer producerQueueBufferingMaxMessages() {
+        return this.producerQueueBufferingMaxMessages;
     }
     /**
-     * @return The number of acknowledgements the leader broker must receive from ISR brokers before responding to the request: 0=Broker does not send any response/ack to client, -1 will block until message is committed by all in sync replicas (ISRs). Default: `-1`.
+     * @return The number of acknowledgements the leader broker must receive from ISR brokers before responding to the request: 0=Broker does not send any response/ack to client, `-1` will block until message is committed by all in sync replicas (ISRs). The default value is `-1`.
      * 
      */
-    public Optional<Integer> producerRequestRequiredAcks() {
-        return Optional.ofNullable(this.producerRequestRequiredAcks);
+    public Integer producerRequestRequiredAcks() {
+        return this.producerRequestRequiredAcks;
     }
     /**
-     * @return Number of broken messages to skip before stopping processing when reading from Kafka. Useful for handling corrupted data without failing the entire integration. Default: `0`.
+     * @return Number of broken messages to skip before stopping processing when reading from Kafka. Useful for handling corrupted data without failing the entire integration. The default value is `0`.
      * 
      */
-    public Optional<Integer> skipBrokenMessages() {
-        return Optional.ofNullable(this.skipBrokenMessages);
+    public Integer skipBrokenMessages() {
+        return this.skipBrokenMessages;
     }
     /**
-     * @return When enabled, each consumer runs in its own thread, providing better isolation and potentially better performance for high-throughput scenarios. Default: `false`.
+     * @return When enabled, each consumer runs in its own thread, providing better isolation and potentially better performance for high-throughput scenarios. The default value is `false`.
      * 
      */
-    public Optional<Boolean> threadPerConsumer() {
-        return Optional.ofNullable(this.threadPerConsumer);
+    public Boolean threadPerConsumer() {
+        return this.threadPerConsumer;
     }
     /**
      * @return Array of Kafka topics that this table will read data from or write data to. Messages from all specified topics will be inserted into this table, and data inserted into this table will be published to the topics
      * 
      */
     public List<GetServiceIntegrationClickhouseKafkaUserConfigTableTopic> topics() {
-        return this.topics;
+        return this.topics == null ? List.of() : this.topics;
     }
 
     public static Builder builder() {
@@ -330,31 +330,31 @@ public final class GetServiceIntegrationClickhouseKafkaUserConfigTable {
     }
     @CustomType.Builder
     public static final class Builder {
-        private @Nullable String autoOffsetReset;
-        private @Nullable Integer autoOffsetResetByDurationMs;
-        private List<GetServiceIntegrationClickhouseKafkaUserConfigTableColumn> columns;
+        private String autoOffsetReset;
+        private Integer autoOffsetResetByDurationMs;
+        private @Nullable List<GetServiceIntegrationClickhouseKafkaUserConfigTableColumn> columns;
         private String dataFormat;
-        private @Nullable String dateTimeInputFormat;
+        private String dateTimeInputFormat;
         private String groupName;
-        private @Nullable String handleErrorMode;
+        private String handleErrorMode;
         private @Nullable GetServiceIntegrationClickhouseKafkaUserConfigTableMaterializedView materializedView;
-        private @Nullable Integer maxBlockSize;
-        private @Nullable Integer maxRowsPerMessage;
+        private Integer maxBlockSize;
+        private Integer maxRowsPerMessage;
         private String name;
-        private @Nullable Integer numConsumers;
-        private @Nullable Integer pollMaxBatchSize;
-        private @Nullable Integer pollMaxTimeoutMs;
-        private @Nullable Integer producerBatchNumMessages;
-        private @Nullable Integer producerBatchSize;
-        private @Nullable String producerCompressionCodec;
-        private @Nullable Integer producerCompressionLevel;
-        private @Nullable Integer producerLingerMs;
-        private @Nullable Integer producerQueueBufferingMaxKbytes;
-        private @Nullable Integer producerQueueBufferingMaxMessages;
-        private @Nullable Integer producerRequestRequiredAcks;
-        private @Nullable Integer skipBrokenMessages;
-        private @Nullable Boolean threadPerConsumer;
-        private List<GetServiceIntegrationClickhouseKafkaUserConfigTableTopic> topics;
+        private Integer numConsumers;
+        private Integer pollMaxBatchSize;
+        private Integer pollMaxTimeoutMs;
+        private Integer producerBatchNumMessages;
+        private Integer producerBatchSize;
+        private String producerCompressionCodec;
+        private Integer producerCompressionLevel;
+        private Integer producerLingerMs;
+        private Integer producerQueueBufferingMaxKbytes;
+        private Integer producerQueueBufferingMaxMessages;
+        private Integer producerRequestRequiredAcks;
+        private Integer skipBrokenMessages;
+        private Boolean threadPerConsumer;
+        private @Nullable List<GetServiceIntegrationClickhouseKafkaUserConfigTableTopic> topics;
         public Builder() {}
         public Builder(GetServiceIntegrationClickhouseKafkaUserConfigTable defaults) {
     	      Objects.requireNonNull(defaults);
@@ -386,22 +386,24 @@ public final class GetServiceIntegrationClickhouseKafkaUserConfigTable {
         }
 
         @CustomType.Setter
-        public Builder autoOffsetReset(@Nullable String autoOffsetReset) {
-
+        public Builder autoOffsetReset(String autoOffsetReset) {
+            if (autoOffsetReset == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationClickhouseKafkaUserConfigTable", "autoOffsetReset");
+            }
             this.autoOffsetReset = autoOffsetReset;
             return this;
         }
         @CustomType.Setter
-        public Builder autoOffsetResetByDurationMs(@Nullable Integer autoOffsetResetByDurationMs) {
-
+        public Builder autoOffsetResetByDurationMs(Integer autoOffsetResetByDurationMs) {
+            if (autoOffsetResetByDurationMs == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationClickhouseKafkaUserConfigTable", "autoOffsetResetByDurationMs");
+            }
             this.autoOffsetResetByDurationMs = autoOffsetResetByDurationMs;
             return this;
         }
         @CustomType.Setter
-        public Builder columns(List<GetServiceIntegrationClickhouseKafkaUserConfigTableColumn> columns) {
-            if (columns == null) {
-              throw new MissingRequiredPropertyException("GetServiceIntegrationClickhouseKafkaUserConfigTable", "columns");
-            }
+        public Builder columns(@Nullable List<GetServiceIntegrationClickhouseKafkaUserConfigTableColumn> columns) {
+
             this.columns = columns;
             return this;
         }
@@ -417,8 +419,10 @@ public final class GetServiceIntegrationClickhouseKafkaUserConfigTable {
             return this;
         }
         @CustomType.Setter
-        public Builder dateTimeInputFormat(@Nullable String dateTimeInputFormat) {
-
+        public Builder dateTimeInputFormat(String dateTimeInputFormat) {
+            if (dateTimeInputFormat == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationClickhouseKafkaUserConfigTable", "dateTimeInputFormat");
+            }
             this.dateTimeInputFormat = dateTimeInputFormat;
             return this;
         }
@@ -431,8 +435,10 @@ public final class GetServiceIntegrationClickhouseKafkaUserConfigTable {
             return this;
         }
         @CustomType.Setter
-        public Builder handleErrorMode(@Nullable String handleErrorMode) {
-
+        public Builder handleErrorMode(String handleErrorMode) {
+            if (handleErrorMode == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationClickhouseKafkaUserConfigTable", "handleErrorMode");
+            }
             this.handleErrorMode = handleErrorMode;
             return this;
         }
@@ -443,14 +449,18 @@ public final class GetServiceIntegrationClickhouseKafkaUserConfigTable {
             return this;
         }
         @CustomType.Setter
-        public Builder maxBlockSize(@Nullable Integer maxBlockSize) {
-
+        public Builder maxBlockSize(Integer maxBlockSize) {
+            if (maxBlockSize == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationClickhouseKafkaUserConfigTable", "maxBlockSize");
+            }
             this.maxBlockSize = maxBlockSize;
             return this;
         }
         @CustomType.Setter
-        public Builder maxRowsPerMessage(@Nullable Integer maxRowsPerMessage) {
-
+        public Builder maxRowsPerMessage(Integer maxRowsPerMessage) {
+            if (maxRowsPerMessage == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationClickhouseKafkaUserConfigTable", "maxRowsPerMessage");
+            }
             this.maxRowsPerMessage = maxRowsPerMessage;
             return this;
         }
@@ -463,88 +473,112 @@ public final class GetServiceIntegrationClickhouseKafkaUserConfigTable {
             return this;
         }
         @CustomType.Setter
-        public Builder numConsumers(@Nullable Integer numConsumers) {
-
+        public Builder numConsumers(Integer numConsumers) {
+            if (numConsumers == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationClickhouseKafkaUserConfigTable", "numConsumers");
+            }
             this.numConsumers = numConsumers;
             return this;
         }
         @CustomType.Setter
-        public Builder pollMaxBatchSize(@Nullable Integer pollMaxBatchSize) {
-
+        public Builder pollMaxBatchSize(Integer pollMaxBatchSize) {
+            if (pollMaxBatchSize == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationClickhouseKafkaUserConfigTable", "pollMaxBatchSize");
+            }
             this.pollMaxBatchSize = pollMaxBatchSize;
             return this;
         }
         @CustomType.Setter
-        public Builder pollMaxTimeoutMs(@Nullable Integer pollMaxTimeoutMs) {
-
+        public Builder pollMaxTimeoutMs(Integer pollMaxTimeoutMs) {
+            if (pollMaxTimeoutMs == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationClickhouseKafkaUserConfigTable", "pollMaxTimeoutMs");
+            }
             this.pollMaxTimeoutMs = pollMaxTimeoutMs;
             return this;
         }
         @CustomType.Setter
-        public Builder producerBatchNumMessages(@Nullable Integer producerBatchNumMessages) {
-
+        public Builder producerBatchNumMessages(Integer producerBatchNumMessages) {
+            if (producerBatchNumMessages == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationClickhouseKafkaUserConfigTable", "producerBatchNumMessages");
+            }
             this.producerBatchNumMessages = producerBatchNumMessages;
             return this;
         }
         @CustomType.Setter
-        public Builder producerBatchSize(@Nullable Integer producerBatchSize) {
-
+        public Builder producerBatchSize(Integer producerBatchSize) {
+            if (producerBatchSize == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationClickhouseKafkaUserConfigTable", "producerBatchSize");
+            }
             this.producerBatchSize = producerBatchSize;
             return this;
         }
         @CustomType.Setter
-        public Builder producerCompressionCodec(@Nullable String producerCompressionCodec) {
-
+        public Builder producerCompressionCodec(String producerCompressionCodec) {
+            if (producerCompressionCodec == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationClickhouseKafkaUserConfigTable", "producerCompressionCodec");
+            }
             this.producerCompressionCodec = producerCompressionCodec;
             return this;
         }
         @CustomType.Setter
-        public Builder producerCompressionLevel(@Nullable Integer producerCompressionLevel) {
-
+        public Builder producerCompressionLevel(Integer producerCompressionLevel) {
+            if (producerCompressionLevel == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationClickhouseKafkaUserConfigTable", "producerCompressionLevel");
+            }
             this.producerCompressionLevel = producerCompressionLevel;
             return this;
         }
         @CustomType.Setter
-        public Builder producerLingerMs(@Nullable Integer producerLingerMs) {
-
+        public Builder producerLingerMs(Integer producerLingerMs) {
+            if (producerLingerMs == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationClickhouseKafkaUserConfigTable", "producerLingerMs");
+            }
             this.producerLingerMs = producerLingerMs;
             return this;
         }
         @CustomType.Setter
-        public Builder producerQueueBufferingMaxKbytes(@Nullable Integer producerQueueBufferingMaxKbytes) {
-
+        public Builder producerQueueBufferingMaxKbytes(Integer producerQueueBufferingMaxKbytes) {
+            if (producerQueueBufferingMaxKbytes == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationClickhouseKafkaUserConfigTable", "producerQueueBufferingMaxKbytes");
+            }
             this.producerQueueBufferingMaxKbytes = producerQueueBufferingMaxKbytes;
             return this;
         }
         @CustomType.Setter
-        public Builder producerQueueBufferingMaxMessages(@Nullable Integer producerQueueBufferingMaxMessages) {
-
+        public Builder producerQueueBufferingMaxMessages(Integer producerQueueBufferingMaxMessages) {
+            if (producerQueueBufferingMaxMessages == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationClickhouseKafkaUserConfigTable", "producerQueueBufferingMaxMessages");
+            }
             this.producerQueueBufferingMaxMessages = producerQueueBufferingMaxMessages;
             return this;
         }
         @CustomType.Setter
-        public Builder producerRequestRequiredAcks(@Nullable Integer producerRequestRequiredAcks) {
-
+        public Builder producerRequestRequiredAcks(Integer producerRequestRequiredAcks) {
+            if (producerRequestRequiredAcks == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationClickhouseKafkaUserConfigTable", "producerRequestRequiredAcks");
+            }
             this.producerRequestRequiredAcks = producerRequestRequiredAcks;
             return this;
         }
         @CustomType.Setter
-        public Builder skipBrokenMessages(@Nullable Integer skipBrokenMessages) {
-
+        public Builder skipBrokenMessages(Integer skipBrokenMessages) {
+            if (skipBrokenMessages == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationClickhouseKafkaUserConfigTable", "skipBrokenMessages");
+            }
             this.skipBrokenMessages = skipBrokenMessages;
             return this;
         }
         @CustomType.Setter
-        public Builder threadPerConsumer(@Nullable Boolean threadPerConsumer) {
-
+        public Builder threadPerConsumer(Boolean threadPerConsumer) {
+            if (threadPerConsumer == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationClickhouseKafkaUserConfigTable", "threadPerConsumer");
+            }
             this.threadPerConsumer = threadPerConsumer;
             return this;
         }
         @CustomType.Setter
-        public Builder topics(List<GetServiceIntegrationClickhouseKafkaUserConfigTableTopic> topics) {
-            if (topics == null) {
-              throw new MissingRequiredPropertyException("GetServiceIntegrationClickhouseKafkaUserConfigTable", "topics");
-            }
+        public Builder topics(@Nullable List<GetServiceIntegrationClickhouseKafkaUserConfigTableTopic> topics) {
+
             this.topics = topics;
             return this;
         }

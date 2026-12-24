@@ -63,14 +63,14 @@ public final class ByocAwsProvisionState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * ID of a custom cloud environment. Length must be exactly `36`. Changing this property forces recreation of the resource.
+     * ID of a custom cloud environment. Must be a valid UUID. Changing this property forces recreation of the resource.
      * 
      */
     @Import(name="customCloudEnvironmentId")
     private @Nullable Output<String> customCloudEnvironmentId;
 
     /**
-     * @return ID of a custom cloud environment. Length must be exactly `36`. Changing this property forces recreation of the resource.
+     * @return ID of a custom cloud environment. Must be a valid UUID. Changing this property forces recreation of the resource.
      * 
      */
     public Optional<Output<String>> customCloudEnvironmentId() {
@@ -224,7 +224,7 @@ public final class ByocAwsProvisionState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param customCloudEnvironmentId ID of a custom cloud environment. Length must be exactly `36`. Changing this property forces recreation of the resource.
+         * @param customCloudEnvironmentId ID of a custom cloud environment. Must be a valid UUID. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -235,7 +235,7 @@ public final class ByocAwsProvisionState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param customCloudEnvironmentId ID of a custom cloud environment. Length must be exactly `36`. Changing this property forces recreation of the resource.
+         * @param customCloudEnvironmentId ID of a custom cloud environment. Must be a valid UUID. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 

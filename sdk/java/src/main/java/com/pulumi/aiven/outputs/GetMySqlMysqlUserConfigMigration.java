@@ -40,7 +40,7 @@ public final class GetMySqlMysqlUserConfigMigration {
      */
     private @Nullable String ignoreRoles;
     /**
-     * @return Enum: `dump`, `replication`. The migration method to be used (currently supported only by Redis, Dragonfly, MySQL and PostgreSQL service types).
+     * @return Enum: `dump`, `replication`. The migration method to be used (currently supported only by Redis, MySQL and PostgreSQL service types).
      * 
      */
     private @Nullable String method;
@@ -107,7 +107,7 @@ public final class GetMySqlMysqlUserConfigMigration {
         return Optional.ofNullable(this.ignoreRoles);
     }
     /**
-     * @return Enum: `dump`, `replication`. The migration method to be used (currently supported only by Redis, Dragonfly, MySQL and PostgreSQL service types).
+     * @return Enum: `dump`, `replication`. The migration method to be used (currently supported only by Redis, MySQL and PostgreSQL service types).
      * 
      */
     public Optional<String> method() {

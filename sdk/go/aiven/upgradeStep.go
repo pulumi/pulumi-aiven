@@ -31,14 +31,14 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			exampleOrganization, err := aiven.NewOrganization(ctx, "example", &aiven.OrganizationArgs{
-//				Name: pulumi.String("Aiven Ltd"),
-//			})
+//			example, err := aiven.GetOrganization(ctx, &aiven.LookupOrganizationArgs{
+//				Name: pulumi.StringRef("Aiven Ltd"),
+//			}, nil)
 //			if err != nil {
 //				return err
 //			}
 //			_, err = aiven.NewUpgradeStep(ctx, "example", &aiven.UpgradeStepArgs{
-//				OrganizationId:          exampleOrganization.ID(),
+//				OrganizationId:          pulumi.String(example.Id),
 //				DestinationProjectName:  pulumi.String("prod-project"),
 //				DestinationServiceName:  pulumi.String("pg-prod"),
 //				SourceProjectName:       pulumi.String("dev-project"),
@@ -59,6 +59,8 @@ import (
 // ```sh
 // $ pulumi import aiven:index/upgradeStep:UpgradeStep example ORGANIZATION_ID/STEP_ID
 // ```
+//
+// With Terraform 1.12 or later, you can also import using resource identity:
 type UpgradeStep struct {
 	pulumi.CustomResourceState
 
@@ -74,7 +76,7 @@ type UpgradeStep struct {
 	SourceProjectName pulumi.StringOutput `pulumi:"sourceProjectName"`
 	// Source service name. Changing this property forces recreation of the resource.
 	SourceServiceName pulumi.StringOutput `pulumi:"sourceServiceName"`
-	// Upgrade step ID. The possible value is `550e8400-e29b-41d4-a716-446655440000`.
+	// Upgrade step ID (UUIDv4, e.g. 550e8400-e29b-41d4-a716-446655440000).
 	StepId   pulumi.StringOutput          `pulumi:"stepId"`
 	Timeouts UpgradeStepTimeoutsPtrOutput `pulumi:"timeouts"`
 }
@@ -136,7 +138,7 @@ type upgradeStepState struct {
 	SourceProjectName *string `pulumi:"sourceProjectName"`
 	// Source service name. Changing this property forces recreation of the resource.
 	SourceServiceName *string `pulumi:"sourceServiceName"`
-	// Upgrade step ID. The possible value is `550e8400-e29b-41d4-a716-446655440000`.
+	// Upgrade step ID (UUIDv4, e.g. 550e8400-e29b-41d4-a716-446655440000).
 	StepId   *string              `pulumi:"stepId"`
 	Timeouts *UpgradeStepTimeouts `pulumi:"timeouts"`
 }
@@ -154,7 +156,7 @@ type UpgradeStepState struct {
 	SourceProjectName pulumi.StringPtrInput
 	// Source service name. Changing this property forces recreation of the resource.
 	SourceServiceName pulumi.StringPtrInput
-	// Upgrade step ID. The possible value is `550e8400-e29b-41d4-a716-446655440000`.
+	// Upgrade step ID (UUIDv4, e.g. 550e8400-e29b-41d4-a716-446655440000).
 	StepId   pulumi.StringPtrInput
 	Timeouts UpgradeStepTimeoutsPtrInput
 }
@@ -319,7 +321,7 @@ func (o UpgradeStepOutput) SourceServiceName() pulumi.StringOutput {
 	return o.ApplyT(func(v *UpgradeStep) pulumi.StringOutput { return v.SourceServiceName }).(pulumi.StringOutput)
 }
 
-// Upgrade step ID. The possible value is `550e8400-e29b-41d4-a716-446655440000`.
+// Upgrade step ID (UUIDv4, e.g. 550e8400-e29b-41d4-a716-446655440000).
 func (o UpgradeStepOutput) StepId() pulumi.StringOutput {
 	return o.ApplyT(func(v *UpgradeStep) pulumi.StringOutput { return v.StepId }).(pulumi.StringOutput)
 }

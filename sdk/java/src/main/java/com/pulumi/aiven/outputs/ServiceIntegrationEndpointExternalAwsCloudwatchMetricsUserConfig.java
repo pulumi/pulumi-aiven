@@ -11,50 +11,50 @@ import java.util.Objects;
 @CustomType
 public final class ServiceIntegrationEndpointExternalAwsCloudwatchMetricsUserConfig {
     /**
-     * @return AWS access key. Required permissions are cloudwatch:PutMetricData. Example: `AAAAAAAAAAAAAAAAAAAA`.
+     * @return AWS access key. Required permissions are cloudwatch:PutMetricData. Maximum length: `4096`. Example: `AAAAAAAAAAAAAAAAAAAA`.
      * 
      */
     private String accessKey;
     /**
-     * @return AWS CloudWatch Metrics Namespace. Example: `my-metrics-namespace`.
+     * @return AWS CloudWatch Metrics Namespace. Length must be between `1` and `255`. Example: `my-metrics-namespace`.
      * 
      */
     private String namespace;
     /**
-     * @return AWS region. Example: `us-east-1`.
+     * @return AWS region. Maximum length: `32`. Example: `us-east-1`.
      * 
      */
     private String region;
     /**
-     * @return AWS secret key. Example: `AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA`.
+     * @return AWS secret key. Maximum length: `4096`. Example: `AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA`.
      * 
      */
     private String secretKey;
 
     private ServiceIntegrationEndpointExternalAwsCloudwatchMetricsUserConfig() {}
     /**
-     * @return AWS access key. Required permissions are cloudwatch:PutMetricData. Example: `AAAAAAAAAAAAAAAAAAAA`.
+     * @return AWS access key. Required permissions are cloudwatch:PutMetricData. Maximum length: `4096`. Example: `AAAAAAAAAAAAAAAAAAAA`.
      * 
      */
     public String accessKey() {
         return this.accessKey;
     }
     /**
-     * @return AWS CloudWatch Metrics Namespace. Example: `my-metrics-namespace`.
+     * @return AWS CloudWatch Metrics Namespace. Length must be between `1` and `255`. Example: `my-metrics-namespace`.
      * 
      */
     public String namespace() {
         return this.namespace;
     }
     /**
-     * @return AWS region. Example: `us-east-1`.
+     * @return AWS region. Maximum length: `32`. Example: `us-east-1`.
      * 
      */
     public String region() {
         return this.region;
     }
     /**
-     * @return AWS secret key. Example: `AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA`.
+     * @return AWS secret key. Maximum length: `4096`. Example: `AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA`.
      * 
      */
     public String secretKey() {

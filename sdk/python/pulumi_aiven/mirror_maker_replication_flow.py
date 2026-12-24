@@ -50,7 +50,7 @@ class MirrorMakerReplicationFlowArgs:
         :param pulumi.Input[_builtins.str] source_cluster: The alias of the source cluster to use in this replication flow. Can contain the following symbols: ASCII alphanumerics, `.`, `_`, and `-`. Maximum length: `128`. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] target_cluster: The alias of the target cluster to use in this replication flow. Can contain the following symbols: ASCII alphanumerics, `.`, `_`, and `-`. Maximum length: `128`. Changing this property forces recreation of the resource.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] config_properties_excludes: List of topic configuration properties and/or regexes that should not be replicated. If omitted, MirrorMaker will use default list of exclusions. For stability reasons, we always include the `unclean.leader.election.enable` field in the excluded parameters. If you have specific requirements for this configuration, please reach out to our support team for assistance.
-        :param pulumi.Input[_builtins.bool] diskless_az_enabled: Adds a diskless_az= hint to the replication flow's Kafka client.id so that diskless Kafka clusters serve the flow from brokers in the same availability zone.
+        :param pulumi.Input[_builtins.bool] diskless_az_enabled: Adds a `diskless_az=` hint to the replication flow's Kafka `client.id` so that diskless Kafka clusters serve the flow from brokers in the same availability zone.
         :param pulumi.Input[_builtins.bool] emit_backward_heartbeats_enabled: Whether to emit heartbeats to the direction opposite to the flow, i.e. to the source cluster. The default value is `false`.
         :param pulumi.Input[_builtins.bool] emit_heartbeats_enabled: Whether to emit heartbeats to the target cluster. The default value is `false`.
         :param pulumi.Input[_builtins.bool] exactly_once_delivery_enabled: Whether to enable exactly-once message delivery. We recommend you set this to enabled for new replications. The default value is `false`.
@@ -176,7 +176,7 @@ class MirrorMakerReplicationFlowArgs:
     @pulumi.getter(name="disklessAzEnabled")
     def diskless_az_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Adds a diskless_az= hint to the replication flow's Kafka client.id so that diskless Kafka clusters serve the flow from brokers in the same availability zone.
+        Adds a `diskless_az=` hint to the replication flow's Kafka `client.id` so that diskless Kafka clusters serve the flow from brokers in the same availability zone.
         """
         return pulumi.get(self, "diskless_az_enabled")
 
@@ -365,7 +365,7 @@ class _MirrorMakerReplicationFlowState:
         Input properties used for looking up and filtering MirrorMakerReplicationFlow resources.
 
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] config_properties_excludes: List of topic configuration properties and/or regexes that should not be replicated. If omitted, MirrorMaker will use default list of exclusions. For stability reasons, we always include the `unclean.leader.election.enable` field in the excluded parameters. If you have specific requirements for this configuration, please reach out to our support team for assistance.
-        :param pulumi.Input[_builtins.bool] diskless_az_enabled: Adds a diskless_az= hint to the replication flow's Kafka client.id so that diskless Kafka clusters serve the flow from brokers in the same availability zone.
+        :param pulumi.Input[_builtins.bool] diskless_az_enabled: Adds a `diskless_az=` hint to the replication flow's Kafka `client.id` so that diskless Kafka clusters serve the flow from brokers in the same availability zone.
         :param pulumi.Input[_builtins.bool] emit_backward_heartbeats_enabled: Whether to emit heartbeats to the direction opposite to the flow, i.e. to the source cluster. The default value is `false`.
         :param pulumi.Input[_builtins.bool] emit_heartbeats_enabled: Whether to emit heartbeats to the target cluster. The default value is `false`.
         :param pulumi.Input[_builtins.bool] enable: Is replication flow enabled.
@@ -441,7 +441,7 @@ class _MirrorMakerReplicationFlowState:
     @pulumi.getter(name="disklessAzEnabled")
     def diskless_az_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Adds a diskless_az= hint to the replication flow's Kafka client.id so that diskless Kafka clusters serve the flow from brokers in the same availability zone.
+        Adds a `diskless_az=` hint to the replication flow's Kafka `client.id` so that diskless Kafka clusters serve the flow from brokers in the same availability zone.
         """
         return pulumi.get(self, "diskless_az_enabled")
 
@@ -691,7 +691,7 @@ class MirrorMakerReplicationFlow(pulumi.CustomResource):
                  topics_blacklists: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  __props__=None):
         """
-        Creates and manages an [Aiven for Apache Kafka® MirrorMaker 2](https://aiven.io/docs/products/kafka/kafka-mirrormaker) replication flow. If this resource is missing (for example, after a service power off), it's removed from the state and a new create plan is generated.
+        Creates and manages an [Aiven for Apache Kafka® MirrorMaker 2](https://aiven.io/docs/products/kafka/kafka-mirrormaker) replication flow. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
 
         ## Example Usage
 
@@ -742,11 +742,13 @@ class MirrorMakerReplicationFlow(pulumi.CustomResource):
         $ pulumi import aiven:index/mirrorMakerReplicationFlow:MirrorMakerReplicationFlow example PROJECT/SERVICE_NAME/SOURCE_CLUSTER/TARGET_CLUSTER
         ```
 
+        With Terraform 1.12 or later, you can also import using resource identity:
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] config_properties_excludes: List of topic configuration properties and/or regexes that should not be replicated. If omitted, MirrorMaker will use default list of exclusions. For stability reasons, we always include the `unclean.leader.election.enable` field in the excluded parameters. If you have specific requirements for this configuration, please reach out to our support team for assistance.
-        :param pulumi.Input[_builtins.bool] diskless_az_enabled: Adds a diskless_az= hint to the replication flow's Kafka client.id so that diskless Kafka clusters serve the flow from brokers in the same availability zone.
+        :param pulumi.Input[_builtins.bool] diskless_az_enabled: Adds a `diskless_az=` hint to the replication flow's Kafka `client.id` so that diskless Kafka clusters serve the flow from brokers in the same availability zone.
         :param pulumi.Input[_builtins.bool] emit_backward_heartbeats_enabled: Whether to emit heartbeats to the direction opposite to the flow, i.e. to the source cluster. The default value is `false`.
         :param pulumi.Input[_builtins.bool] emit_heartbeats_enabled: Whether to emit heartbeats to the target cluster. The default value is `false`.
         :param pulumi.Input[_builtins.bool] enable: Is replication flow enabled.
@@ -772,7 +774,7 @@ class MirrorMakerReplicationFlow(pulumi.CustomResource):
                  args: MirrorMakerReplicationFlowArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Creates and manages an [Aiven for Apache Kafka® MirrorMaker 2](https://aiven.io/docs/products/kafka/kafka-mirrormaker) replication flow. If this resource is missing (for example, after a service power off), it's removed from the state and a new create plan is generated.
+        Creates and manages an [Aiven for Apache Kafka® MirrorMaker 2](https://aiven.io/docs/products/kafka/kafka-mirrormaker) replication flow. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
 
         ## Example Usage
 
@@ -822,6 +824,8 @@ class MirrorMakerReplicationFlow(pulumi.CustomResource):
         ```sh
         $ pulumi import aiven:index/mirrorMakerReplicationFlow:MirrorMakerReplicationFlow example PROJECT/SERVICE_NAME/SOURCE_CLUSTER/TARGET_CLUSTER
         ```
+
+        With Terraform 1.12 or later, you can also import using resource identity:
 
 
         :param str resource_name: The name of the resource.
@@ -936,7 +940,7 @@ class MirrorMakerReplicationFlow(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] config_properties_excludes: List of topic configuration properties and/or regexes that should not be replicated. If omitted, MirrorMaker will use default list of exclusions. For stability reasons, we always include the `unclean.leader.election.enable` field in the excluded parameters. If you have specific requirements for this configuration, please reach out to our support team for assistance.
-        :param pulumi.Input[_builtins.bool] diskless_az_enabled: Adds a diskless_az= hint to the replication flow's Kafka client.id so that diskless Kafka clusters serve the flow from brokers in the same availability zone.
+        :param pulumi.Input[_builtins.bool] diskless_az_enabled: Adds a `diskless_az=` hint to the replication flow's Kafka `client.id` so that diskless Kafka clusters serve the flow from brokers in the same availability zone.
         :param pulumi.Input[_builtins.bool] emit_backward_heartbeats_enabled: Whether to emit heartbeats to the direction opposite to the flow, i.e. to the source cluster. The default value is `false`.
         :param pulumi.Input[_builtins.bool] emit_heartbeats_enabled: Whether to emit heartbeats to the target cluster. The default value is `false`.
         :param pulumi.Input[_builtins.bool] enable: Is replication flow enabled.
@@ -1039,7 +1043,7 @@ class MirrorMakerReplicationFlow(pulumi.CustomResource):
     @pulumi.getter(name="disklessAzEnabled")
     def diskless_az_enabled(self) -> pulumi.Output[_builtins.bool]:
         """
-        Adds a diskless_az= hint to the replication flow's Kafka client.id so that diskless Kafka clusters serve the flow from brokers in the same availability zone.
+        Adds a `diskless_az=` hint to the replication flow's Kafka `client.id` so that diskless Kafka clusters serve the flow from brokers in the same availability zone.
         """
         return pulumi.get(self, "diskless_az_enabled")
 

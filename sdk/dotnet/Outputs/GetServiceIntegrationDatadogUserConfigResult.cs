@@ -16,15 +16,15 @@ namespace Pulumi.Aiven.Outputs
         /// <summary>
         /// Enable Datadog Database Monitoring.
         /// </summary>
-        public readonly bool? DatadogDbmEnabled;
+        public readonly bool DatadogDbmEnabled;
         /// <summary>
-        /// Enable collection of PL/pgSQL function metrics from pg_stat_user_functions. Requires `TrackFunctions` to be set to `Pl` or `All` in the service configuration.
+        /// Enable collection of PL/pgSQL function metrics from `PgStatUserFunctions`. Requires `TrackFunctions` to be set to `Pl` or `All` in the service configuration.
         /// </summary>
-        public readonly bool? DatadogFunctionMetricsEnabled;
+        public readonly bool DatadogFunctionMetricsEnabled;
         /// <summary>
         /// Database the Datadog PostgreSQL check connects to. Relation metrics are collected only from this database. The main service database is used when unset. Database Monitoring collects query statistics from every database regardless of this option. Example: `Defaultdb`.
         /// </summary>
-        public readonly string? DatadogPgDbname;
+        public readonly string DatadogPgDbname;
         /// <summary>
         /// Relations to collect PostgreSQL relation metrics for, such as table size, index statistics, row counts, vacuum ages and locks. No relation metrics are collected when unset
         /// </summary>
@@ -32,7 +32,7 @@ namespace Pulumi.Aiven.Outputs
         /// <summary>
         /// Enable Datadog PgBouncer Metric Tracking.
         /// </summary>
-        public readonly bool? DatadogPgbouncerEnabled;
+        public readonly bool DatadogPgbouncerEnabled;
         /// <summary>
         /// Custom tags provided by user
         /// </summary>
@@ -54,15 +54,15 @@ namespace Pulumi.Aiven.Outputs
         /// </summary>
         public readonly ImmutableArray<string> IncludeTopics;
         /// <summary>
-        /// List of custom metrics.
+        /// List of custom metrics. The possible values are `kafka.log.log_end_offset`, `kafka.log.log_size` and `kafka.log.log_start_offset`.
         /// </summary>
         public readonly ImmutableArray<string> KafkaCustomMetrics;
         /// <summary>
         /// Maximum number of JMX metrics to send. Example: `2000`.
         /// </summary>
-        public readonly int? MaxJmxMetrics;
+        public readonly int MaxJmxMetrics;
         /// <summary>
-        /// List of custom metrics.
+        /// List of custom metrics. The possible value is `kafka_mirrormaker_summary.replication_lag`.
         /// </summary>
         public readonly ImmutableArray<string> MirrormakerCustomMetrics;
         /// <summary>
@@ -76,15 +76,15 @@ namespace Pulumi.Aiven.Outputs
 
         [OutputConstructor]
         private GetServiceIntegrationDatadogUserConfigResult(
-            bool? datadogDbmEnabled,
+            bool datadogDbmEnabled,
 
-            bool? datadogFunctionMetricsEnabled,
+            bool datadogFunctionMetricsEnabled,
 
-            string? datadogPgDbname,
+            string datadogPgDbname,
 
             ImmutableArray<Outputs.GetServiceIntegrationDatadogUserConfigDatadogPgRelationResult> datadogPgRelations,
 
-            bool? datadogPgbouncerEnabled,
+            bool datadogPgbouncerEnabled,
 
             ImmutableArray<Outputs.GetServiceIntegrationDatadogUserConfigDatadogTagResult> datadogTags,
 
@@ -98,7 +98,7 @@ namespace Pulumi.Aiven.Outputs
 
             ImmutableArray<string> kafkaCustomMetrics,
 
-            int? maxJmxMetrics,
+            int maxJmxMetrics,
 
             ImmutableArray<string> mirrormakerCustomMetrics,
 

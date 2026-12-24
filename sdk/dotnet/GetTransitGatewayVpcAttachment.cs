@@ -26,7 +26,8 @@ namespace Pulumi.Aiven
         /// {
         ///     var example = Aiven.GetTransitGatewayVpcAttachment.Invoke(new()
         ///     {
-        ///         VpcId = "example-project/example-vpc",
+        ///         Project = "my-project",
+        ///         ProjectVpcId = "1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d",
         ///         PeerCloudAccount = "123456789012",
         ///         PeerVpc = "tgw-0123456789abcdef0",
         ///         PeerRegion = "us-east-1",
@@ -53,7 +54,8 @@ namespace Pulumi.Aiven
         /// {
         ///     var example = Aiven.GetTransitGatewayVpcAttachment.Invoke(new()
         ///     {
-        ///         VpcId = "example-project/example-vpc",
+        ///         Project = "my-project",
+        ///         ProjectVpcId = "1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d",
         ///         PeerCloudAccount = "123456789012",
         ///         PeerVpc = "tgw-0123456789abcdef0",
         ///         PeerRegion = "us-east-1",
@@ -80,7 +82,8 @@ namespace Pulumi.Aiven
         /// {
         ///     var example = Aiven.GetTransitGatewayVpcAttachment.Invoke(new()
         ///     {
-        ///         VpcId = "example-project/example-vpc",
+        ///         Project = "my-project",
+        ///         ProjectVpcId = "1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d",
         ///         PeerCloudAccount = "123456789012",
         ///         PeerVpc = "tgw-0123456789abcdef0",
         ///         PeerRegion = "us-east-1",
@@ -114,14 +117,26 @@ namespace Pulumi.Aiven
         [Input("peerVpc", required: true)]
         public string PeerVpc { get; set; } = null!;
 
+        /// <summary>
+        /// The name of the project the Aiven VPC belongs to. The field is required with `ProjectVpcId`.
+        /// </summary>
+        [Input("project")]
+        public string? Project { get; set; }
+
+        /// <summary>
+        /// The ID of the Aiven VPC. The field is required with `Project`. The field conflicts with `VpcId`.
+        /// </summary>
+        [Input("projectVpcId")]
+        public string? ProjectVpcId { get; set; }
+
         [Input("timeouts")]
         public Inputs.GetTransitGatewayVpcAttachmentTimeoutsArgs? Timeouts { get; set; }
 
         /// <summary>
-        /// Aiven project VPC ID in the `PROJECT/VPC_ID` format.
+        /// Aiven project VPC ID in the `PROJECT/PROJECT_VPC_ID` format. Exactly one of the fields must be specified: `Project` or `VpcId`.
         /// </summary>
-        [Input("vpcId", required: true)]
-        public string VpcId { get; set; } = null!;
+        [Input("vpcId")]
+        public string? VpcId { get; set; }
 
         public GetTransitGatewayVpcAttachmentArgs()
         {
@@ -149,14 +164,26 @@ namespace Pulumi.Aiven
         [Input("peerVpc", required: true)]
         public Input<string> PeerVpc { get; set; } = null!;
 
+        /// <summary>
+        /// The name of the project the Aiven VPC belongs to. The field is required with `ProjectVpcId`.
+        /// </summary>
+        [Input("project")]
+        public Input<string>? Project { get; set; }
+
+        /// <summary>
+        /// The ID of the Aiven VPC. The field is required with `Project`. The field conflicts with `VpcId`.
+        /// </summary>
+        [Input("projectVpcId")]
+        public Input<string>? ProjectVpcId { get; set; }
+
         [Input("timeouts")]
         public Input<Inputs.GetTransitGatewayVpcAttachmentTimeoutsInputArgs>? Timeouts { get; set; }
 
         /// <summary>
-        /// Aiven project VPC ID in the `PROJECT/VPC_ID` format.
+        /// Aiven project VPC ID in the `PROJECT/PROJECT_VPC_ID` format. Exactly one of the fields must be specified: `Project` or `VpcId`.
         /// </summary>
-        [Input("vpcId", required: true)]
-        public Input<string> VpcId { get; set; } = null!;
+        [Input("vpcId")]
+        public Input<string>? VpcId { get; set; }
 
         public GetTransitGatewayVpcAttachmentInvokeArgs()
         {
@@ -169,7 +196,7 @@ namespace Pulumi.Aiven
     public sealed class GetTransitGatewayVpcAttachmentResult
     {
         /// <summary>
-        /// Terraform identifier for the VPC peering connection.
+        /// Resource ID composed as: `project/project_vpc_id/peer_cloud_account/peer_vpc/peer_region`.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -189,6 +216,14 @@ namespace Pulumi.Aiven
         /// </summary>
         public readonly string PeeringConnectionId;
         /// <summary>
+        /// The name of the project the Aiven VPC belongs to. The field is required with `ProjectVpcId`.
+        /// </summary>
+        public readonly string Project;
+        /// <summary>
+        /// The ID of the Aiven VPC. The field is required with `Project`. The field conflicts with `VpcId`.
+        /// </summary>
+        public readonly string ProjectVpcId;
+        /// <summary>
         /// Project VPC peering connection state. The possible values are `ACTIVE`, `APPROVED`, `APPROVED_PEER_REQUESTED`, `DELETED`, `DELETED_BY_PEER`, `DELETING`, `ERROR`, `INVALID_SPECIFICATION`, `PENDING_PEER` and `REJECTED_BY_PEER`.
         /// </summary>
         public readonly string State;
@@ -202,7 +237,7 @@ namespace Pulumi.Aiven
         /// </summary>
         public readonly ImmutableArray<string> UserPeerNetworkCidrs;
         /// <summary>
-        /// Aiven project VPC ID in the `PROJECT/VPC_ID` format.
+        /// Aiven project VPC ID in the `PROJECT/PROJECT_VPC_ID` format. Exactly one of the fields must be specified: `Project` or `VpcId`.
         /// </summary>
         public readonly string VpcId;
 
@@ -217,6 +252,10 @@ namespace Pulumi.Aiven
             string peerVpc,
 
             string peeringConnectionId,
+
+            string project,
+
+            string projectVpcId,
 
             string state,
 
@@ -233,6 +272,8 @@ namespace Pulumi.Aiven
             PeerRegion = peerRegion;
             PeerVpc = peerVpc;
             PeeringConnectionId = peeringConnectionId;
+            Project = project;
+            ProjectVpcId = projectVpcId;
             State = state;
             StateInfo = stateInfo;
             Timeouts = timeouts;

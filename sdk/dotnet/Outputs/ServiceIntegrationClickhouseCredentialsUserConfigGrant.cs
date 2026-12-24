@@ -14,7 +14,7 @@ namespace Pulumi.Aiven.Outputs
     public sealed class ServiceIntegrationClickhouseCredentialsUserConfigGrant
     {
         /// <summary>
-        /// User or role to assign the grant to. Example: `Alice`.
+        /// User or role to assign the grant to. Length must be between `1` and `64`. Example: `Alice`.
         /// </summary>
         public readonly string User;
 

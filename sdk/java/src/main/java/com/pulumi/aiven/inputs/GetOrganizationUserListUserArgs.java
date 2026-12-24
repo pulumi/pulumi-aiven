@@ -65,6 +65,21 @@ public final class GetOrganizationUserListUserArgs extends com.pulumi.resources.
     }
 
     /**
+     * An enumeration. The possible values are `active`, `deactivated` and `deleted`.
+     * 
+     */
+    @Import(name="state", required=true)
+    private Output<String> state;
+
+    /**
+     * @return An enumeration. The possible values are `active`, `deactivated` and `deleted`.
+     * 
+     */
+    public Output<String> state() {
+        return this.state;
+    }
+
+    /**
      * User ID.
      * 
      */
@@ -80,14 +95,14 @@ public final class GetOrganizationUserListUserArgs extends com.pulumi.resources.
     }
 
     /**
-     * OrganizationUserInfo.
+     * OrganizationUserInfo
      * 
      */
     @Import(name="userInfos")
     private @Nullable Output<List<GetOrganizationUserListUserUserInfoArgs>> userInfos;
 
     /**
-     * @return OrganizationUserInfo.
+     * @return OrganizationUserInfo
      * 
      */
     public Optional<Output<List<GetOrganizationUserListUserUserInfoArgs>>> userInfos() {
@@ -100,6 +115,7 @@ public final class GetOrganizationUserListUserArgs extends com.pulumi.resources.
         this.isSuperAdmin = $.isSuperAdmin;
         this.joinTime = $.joinTime;
         this.lastActivityTime = $.lastActivityTime;
+        this.state = $.state;
         this.userId = $.userId;
         this.userInfos = $.userInfos;
     }
@@ -186,6 +202,27 @@ public final class GetOrganizationUserListUserArgs extends com.pulumi.resources.
         }
 
         /**
+         * @param state An enumeration. The possible values are `active`, `deactivated` and `deleted`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder state(Output<String> state) {
+            $.state = state;
+            return this;
+        }
+
+        /**
+         * @param state An enumeration. The possible values are `active`, `deactivated` and `deleted`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder state(String state) {
+            return state(Output.of(state));
+        }
+
+        /**
          * @param userId User ID.
          * 
          * @return builder
@@ -207,7 +244,7 @@ public final class GetOrganizationUserListUserArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param userInfos OrganizationUserInfo.
+         * @param userInfos OrganizationUserInfo
          * 
          * @return builder
          * 
@@ -218,7 +255,7 @@ public final class GetOrganizationUserListUserArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param userInfos OrganizationUserInfo.
+         * @param userInfos OrganizationUserInfo
          * 
          * @return builder
          * 
@@ -228,7 +265,7 @@ public final class GetOrganizationUserListUserArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param userInfos OrganizationUserInfo.
+         * @param userInfos OrganizationUserInfo
          * 
          * @return builder
          * 
@@ -246,6 +283,9 @@ public final class GetOrganizationUserListUserArgs extends com.pulumi.resources.
             }
             if ($.lastActivityTime == null) {
                 throw new MissingRequiredPropertyException("GetOrganizationUserListUserArgs", "lastActivityTime");
+            }
+            if ($.state == null) {
+                throw new MissingRequiredPropertyException("GetOrganizationUserListUserArgs", "state");
             }
             if ($.userId == null) {
                 throw new MissingRequiredPropertyException("GetOrganizationUserListUserArgs", "userId");

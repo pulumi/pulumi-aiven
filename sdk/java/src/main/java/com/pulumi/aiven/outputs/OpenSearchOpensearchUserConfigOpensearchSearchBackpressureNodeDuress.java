@@ -13,12 +13,12 @@ import javax.annotation.Nullable;
 @CustomType
 public final class OpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuress {
     /**
-     * @return The CPU usage threshold (as a percentage) required for a node to be considered to be under duress. Default is 0.9.
+     * @return The CPU usage threshold (as a percentage) required for a node to be considered to be under duress. Default is `0.9`.
      * 
      */
     private @Nullable Double cpuThreshold;
     /**
-     * @return The heap usage threshold (as a percentage) required for a node to be considered to be under duress. Default is 0.7.
+     * @return The heap usage threshold (as a percentage) required for a node to be considered to be under duress. Default is `0.7`.
      * 
      */
     private @Nullable Double heapThreshold;
@@ -30,14 +30,14 @@ public final class OpenSearchOpensearchUserConfigOpensearchSearchBackpressureNod
 
     private OpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuress() {}
     /**
-     * @return The CPU usage threshold (as a percentage) required for a node to be considered to be under duress. Default is 0.9.
+     * @return The CPU usage threshold (as a percentage) required for a node to be considered to be under duress. Default is `0.9`.
      * 
      */
     public Optional<Double> cpuThreshold() {
         return Optional.ofNullable(this.cpuThreshold);
     }
     /**
-     * @return The heap usage threshold (as a percentage) required for a node to be considered to be under duress. Default is 0.7.
+     * @return The heap usage threshold (as a percentage) required for a node to be considered to be under duress. Default is `0.7`.
      * 
      */
     public Optional<Double> heapThreshold() {

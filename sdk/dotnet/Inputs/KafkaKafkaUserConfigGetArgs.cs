@@ -38,7 +38,7 @@ namespace Pulumi.Aiven.Inputs
         public Input<int>? BackupRetentionDays { get; set; }
 
         /// <summary>
-        /// Serve the web frontend using a custom CNAME pointing to the Aiven DNS name. When you set a custom domain for a service deployed in a VPC, the service certificate is only created for the public-* hostname and the custom domain. Example: `grafana.example.org`.
+        /// Serve the web frontend using a custom CNAME pointing to the Aiven DNS name. When you set a custom domain for a service deployed in a VPC, the service certificate is only created for the `public-*` hostname and the custom domain. Example: `grafana.example.org`.
         /// </summary>
         [Input("customDomain")]
         public Input<string>? CustomDomain { get; set; }
@@ -59,7 +59,7 @@ namespace Pulumi.Aiven.Inputs
         private InputList<string>? _gcpAuthAllowedUrls;
 
         /// <summary>
-        /// Allow-list of HTTPS URLs used to validate GCP CredentialSource requests for Kafka Connect.
+        /// Allow-list of HTTPS URLs used to validate GCP `CredentialSource` requests for Kafka Connect.
         /// </summary>
         public InputList<string> GcpAuthAllowedUrls
         {
@@ -150,7 +150,7 @@ namespace Pulumi.Aiven.Inputs
         private InputList<Inputs.KafkaKafkaUserConfigKafkaConnectSecretProviderGetArgs>? _kafkaConnectSecretProviders;
 
         /// <summary>
-        /// Configure external secret providers in order to reference external secrets in connector configuration. Currently Hashicorp Vault (provider: vault, auth*method: token) and AWS Secrets Manager (provider: aws, auth*method: credentials) are supported. Secrets can be referenced in connector config with ${\n\n:\n\n:\n\n}
+        /// Configure external secret providers in order to reference external secrets in connector configuration. Currently Hashicorp Vault (provider: vault, `AuthMethod`: token) and AWS Secrets Manager (provider: aws, `AuthMethod`: credentials) are supported. Secrets can be referenced in connector config with `${&lt;provider_name&gt;:&lt;secret_path&gt;:&lt;key_name&gt;}`
         /// </summary>
         public InputList<Inputs.KafkaKafkaUserConfigKafkaConnectSecretProviderGetArgs> KafkaConnectSecretProviders
         {
@@ -159,7 +159,7 @@ namespace Pulumi.Aiven.Inputs
         }
 
         /// <summary>
-        /// Kafka Diskless configuration values
+        /// When omitted on a new Inkless service, Diskless is enabled by default if the plan, project, cloud, Kafka version and node quota allow it. Set `Enabled` explicitly to override
         /// </summary>
         [Input("kafkaDiskless")]
         public Input<Inputs.KafkaKafkaUserConfigKafkaDisklessGetArgs>? KafkaDiskless { get; set; }
@@ -216,7 +216,7 @@ namespace Pulumi.Aiven.Inputs
         private InputList<string>? _preferredZones;
 
         /// <summary>
-        /// List of preferred zone IDs for service node placement. Nodes will be placed in these zones when available. If a specified zone is unavailable (e.g., due to capacity constraints), nodes will be placed in other available zones to maintain the configured number of zones for availability. Invalid zone IDs are rejected at configuration time. Zone IDs are cloud-specific: AWS uses zone IDs like `euc1-az1`, GCP uses zone names like `europe-west1-a`, and Azure uses `location/zone` format like `germanywestcentral/1`. If single*zone is enabled with an availability*zone, that setting takes precedence over preferred_zones. Changes take effect on next node recreation (e.g., maintenance or plan change). For eligible plans, nodes outside preferred zones are automatically rebalanced once per day.
+        /// List of preferred zone IDs for service node placement. Nodes will be placed in these zones when available. If a specified zone is unavailable (e.g., due to capacity constraints), nodes will be placed in other available zones to maintain the configured number of zones for availability. Invalid zone IDs are rejected at configuration time. Zone IDs are cloud-specific: AWS uses zone IDs like `euc1-az1`, GCP uses zone names like `europe-west1-a`, and Azure uses `location/zone` format like `germanywestcentral/1`. If `SingleZone` is enabled with an `AvailabilityZone`, that setting takes precedence over `PreferredZones`. Changes take effect on next node recreation (e.g., maintenance or plan change). For eligible plans, nodes outside preferred zones are automatically rebalanced once per day.
         /// </summary>
         public InputList<string> PreferredZones
         {

@@ -22,14 +22,14 @@ public final class GetOrganizationBillingGroupArgs extends com.pulumi.resources.
     public static final GetOrganizationBillingGroupArgs Empty = new GetOrganizationBillingGroupArgs();
 
     /**
-     * List of billing contact emails.
+     * List of billing contact emails
      * 
      */
     @Import(name="billingContactEmails")
     private @Nullable Output<List<GetOrganizationBillingGroupBillingContactEmailArgs>> billingContactEmails;
 
     /**
-     * @return List of billing contact emails.
+     * @return List of billing contact emails
      * 
      */
     public Optional<Output<List<GetOrganizationBillingGroupBillingContactEmailArgs>>> billingContactEmails() {
@@ -37,14 +37,14 @@ public final class GetOrganizationBillingGroupArgs extends com.pulumi.resources.
     }
 
     /**
-     * List of billing contact emails.
+     * List of billing contact emails
      * 
      */
     @Import(name="billingEmails")
     private @Nullable Output<List<GetOrganizationBillingGroupBillingEmailArgs>> billingEmails;
 
     /**
-     * @return List of billing contact emails.
+     * @return List of billing contact emails
      * 
      */
     public Optional<Output<List<GetOrganizationBillingGroupBillingEmailArgs>>> billingEmails() {
@@ -82,14 +82,14 @@ public final class GetOrganizationBillingGroupArgs extends com.pulumi.resources.
     }
 
     /**
-     * Payment method.
+     * Payment method
      * 
      */
     @Import(name="paymentMethods")
     private @Nullable Output<List<GetOrganizationBillingGroupPaymentMethodArgs>> paymentMethods;
 
     /**
-     * @return Payment method.
+     * @return Payment method
      * 
      */
     public Optional<Output<List<GetOrganizationBillingGroupPaymentMethodArgs>>> paymentMethods() {
@@ -133,7 +133,7 @@ public final class GetOrganizationBillingGroupArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param billingContactEmails List of billing contact emails.
+         * @param billingContactEmails List of billing contact emails
          * 
          * @return builder
          * 
@@ -144,7 +144,7 @@ public final class GetOrganizationBillingGroupArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param billingContactEmails List of billing contact emails.
+         * @param billingContactEmails List of billing contact emails
          * 
          * @return builder
          * 
@@ -154,7 +154,7 @@ public final class GetOrganizationBillingGroupArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param billingContactEmails List of billing contact emails.
+         * @param billingContactEmails List of billing contact emails
          * 
          * @return builder
          * 
@@ -164,7 +164,7 @@ public final class GetOrganizationBillingGroupArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param billingEmails List of billing contact emails.
+         * @param billingEmails List of billing contact emails
          * 
          * @return builder
          * 
@@ -175,7 +175,7 @@ public final class GetOrganizationBillingGroupArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param billingEmails List of billing contact emails.
+         * @param billingEmails List of billing contact emails
          * 
          * @return builder
          * 
@@ -185,7 +185,7 @@ public final class GetOrganizationBillingGroupArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param billingEmails List of billing contact emails.
+         * @param billingEmails List of billing contact emails
          * 
          * @return builder
          * 
@@ -237,7 +237,7 @@ public final class GetOrganizationBillingGroupArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param paymentMethods Payment method.
+         * @param paymentMethods Payment method
          * 
          * @return builder
          * 
@@ -248,7 +248,7 @@ public final class GetOrganizationBillingGroupArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param paymentMethods Payment method.
+         * @param paymentMethods Payment method
          * 
          * @return builder
          * 
@@ -258,7 +258,7 @@ public final class GetOrganizationBillingGroupArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param paymentMethods Payment method.
+         * @param paymentMethods Payment method
          * 
          * @return builder
          * 

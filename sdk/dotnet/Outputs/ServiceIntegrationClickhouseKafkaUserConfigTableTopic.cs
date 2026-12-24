@@ -14,7 +14,7 @@ namespace Pulumi.Aiven.Outputs
     public sealed class ServiceIntegrationClickhouseKafkaUserConfigTableTopic
     {
         /// <summary>
-        /// The name of the Kafka topic to read messages from or write messages to. The topic must exist in the Kafka cluster. Example: `TopicName`.
+        /// The name of the Kafka topic to read messages from or write messages to. The topic must exist in the Kafka cluster. Length must be between `1` and `249`. Example: `TopicName`.
         /// </summary>
         public readonly string Name;
 

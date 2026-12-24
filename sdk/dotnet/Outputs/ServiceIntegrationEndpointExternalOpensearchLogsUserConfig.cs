@@ -14,26 +14,26 @@ namespace Pulumi.Aiven.Outputs
     public sealed class ServiceIntegrationEndpointExternalOpensearchLogsUserConfig
     {
         /// <summary>
-        /// PEM encoded CA certificate. Example: `-----BEGIN CERTIFICATE-----
+        /// PEM encoded CA certificate. Maximum length: `16384`. Example: `-----BEGIN CERTIFICATE-----
         /// ...
         /// -----END CERTIFICATE-----
         /// `.
         /// </summary>
         public readonly string? Ca;
         /// <summary>
-        /// Maximum number of days of logs to keep. Default: `3`.
+        /// Maximum number of days of logs to keep. Value must be between `1` and `10000`. The default value is `3`.
         /// </summary>
         public readonly int? IndexDaysMax;
         /// <summary>
-        /// OpenSearch index prefix. Default: `Logs`.
+        /// OpenSearch index prefix. Length must be between `1` and `1000`. Must match pattern: `^[a-z0-9][a-z0-9-_.]+$`. The default value is `Logs`.
         /// </summary>
         public readonly string IndexPrefix;
         /// <summary>
-        /// OpenSearch request timeout limit. Default: `10`.
+        /// OpenSearch request timeout limit. Value must be between `10` and `120`. The default value is `10`.
         /// </summary>
         public readonly double? Timeout;
         /// <summary>
-        /// OpenSearch connection URL. Example: `https://user:passwd@logs.example.com/`.
+        /// OpenSearch connection URL. Length must be between `12` and `2048`. Example: `https://user:passwd@logs.example.com/`.
         /// </summary>
         public readonly string Url;
 

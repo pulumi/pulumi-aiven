@@ -24,7 +24,7 @@ public final class GetOrganizationUserGroupMemberListMember {
      */
     private String userId;
     /**
-     * @return OrganizationUserInfo.
+     * @return OrganizationUserInfo
      * 
      */
     private @Nullable List<GetOrganizationUserGroupMemberListMemberUserInfo> userInfos;
@@ -45,7 +45,7 @@ public final class GetOrganizationUserGroupMemberListMember {
         return this.userId;
     }
     /**
-     * @return OrganizationUserInfo.
+     * @return OrganizationUserInfo
      * 
      */
     public List<GetOrganizationUserGroupMemberListMemberUserInfo> userInfos() {

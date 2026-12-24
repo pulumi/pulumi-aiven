@@ -31,7 +31,7 @@ class GcpOrgVpcPeeringConnectionArgs:
 
         :param pulumi.Input[_builtins.str] gcp_project_id: Google Cloud project ID. Maximum length: `1024`. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] organization_id: ID of an organization. Changing this property forces recreation of the resource.
-        :param pulumi.Input[_builtins.str] organization_vpc_id: Organization VPC ID. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] organization_vpc_id: Organization VPC ID. Must be a valid UUID. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] peer_vpc: Google Cloud VPC network name. Maximum length: `1024`. Changing this property forces recreation of the resource.
         """
         pulumi.set(__self__, "gcp_project_id", gcp_project_id)
@@ -69,7 +69,7 @@ class GcpOrgVpcPeeringConnectionArgs:
     @pulumi.getter(name="organizationVpcId")
     def organization_vpc_id(self) -> pulumi.Input[_builtins.str]:
         """
-        Organization VPC ID. Changing this property forces recreation of the resource.
+        Organization VPC ID. Must be a valid UUID. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "organization_vpc_id")
 
@@ -114,7 +114,7 @@ class _GcpOrgVpcPeeringConnectionState:
 
         :param pulumi.Input[_builtins.str] gcp_project_id: Google Cloud project ID. Maximum length: `1024`. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] organization_id: ID of an organization. Changing this property forces recreation of the resource.
-        :param pulumi.Input[_builtins.str] organization_vpc_id: Organization VPC ID. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] organization_vpc_id: Organization VPC ID. Must be a valid UUID. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] peer_vpc: Google Cloud VPC network name. Maximum length: `1024`. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] self_link: Computed Google Cloud network peering link.
         :param pulumi.Input[_builtins.str] state: State of the peering connection. The possible values are `ACTIVE`, `APPROVED`, `APPROVED_PEER_REQUESTED`, `DELETED`, `DELETED_BY_PEER`, `DELETING`, `ERROR`, `INVALID_SPECIFICATION`, `PENDING_PEER` and `REJECTED_BY_PEER`.
@@ -162,7 +162,7 @@ class _GcpOrgVpcPeeringConnectionState:
     @pulumi.getter(name="organizationVpcId")
     def organization_vpc_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Organization VPC ID. Changing this property forces recreation of the resource.
+        Organization VPC ID. Must be a valid UUID. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "organization_vpc_id")
 
@@ -229,7 +229,7 @@ class GcpOrgVpcPeeringConnection(pulumi.CustomResource):
                  timeouts: pulumi.Input[Optional[Union['GcpOrgVpcPeeringConnectionTimeoutsArgs', 'GcpOrgVpcPeeringConnectionTimeoutsArgsDict', 'outputs.GcpOrgVpcPeeringConnectionTimeouts']]] = None,
                  __props__=None):
         """
-        Creates and manages a Google Cloud VPC peering connection. If this resource is missing (for example, after a service power off), it's removed from the state and a new create plan is generated.
+        Creates and manages a Google Cloud VPC peering connection. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
 
         ## Example Usage
 
@@ -237,13 +237,13 @@ class GcpOrgVpcPeeringConnection(pulumi.CustomResource):
         import pulumi
         import pulumi_aiven as aiven
 
-        example_organization = aiven.Organization("example", name="Aiven Ltd")
+        example = aiven.get_organization(name="Aiven Ltd")
         example_organization_vpc = aiven.OrganizationVpc("example",
-            organization_id=example_organization.id,
+            organization_id=example.id,
             cloud_name="aws-eu-west-1",
             network_cidr="10.0.0.0/24")
-        example = aiven.GcpOrgVpcPeeringConnection("example",
-            organization_id=example_organization.id,
+        example_gcp_org_vpc_peering_connection = aiven.GcpOrgVpcPeeringConnection("example",
+            organization_id=example.id,
             organization_vpc_id=example_organization_vpc.organization_vpc_id,
             gcp_project_id="my-gcp-project",
             peer_vpc="my-vpc")
@@ -255,12 +255,14 @@ class GcpOrgVpcPeeringConnection(pulumi.CustomResource):
         $ pulumi import aiven:index/gcpOrgVpcPeeringConnection:GcpOrgVpcPeeringConnection example ORGANIZATION_ID/ORGANIZATION_VPC_ID/GCP_PROJECT_ID/PEER_VPC
         ```
 
+        With Terraform 1.12 or later, you can also import using resource identity:
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] gcp_project_id: Google Cloud project ID. Maximum length: `1024`. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] organization_id: ID of an organization. Changing this property forces recreation of the resource.
-        :param pulumi.Input[_builtins.str] organization_vpc_id: Organization VPC ID. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] organization_vpc_id: Organization VPC ID. Must be a valid UUID. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] peer_vpc: Google Cloud VPC network name. Maximum length: `1024`. Changing this property forces recreation of the resource.
         """
         ...
@@ -270,7 +272,7 @@ class GcpOrgVpcPeeringConnection(pulumi.CustomResource):
                  args: GcpOrgVpcPeeringConnectionArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Creates and manages a Google Cloud VPC peering connection. If this resource is missing (for example, after a service power off), it's removed from the state and a new create plan is generated.
+        Creates and manages a Google Cloud VPC peering connection. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
 
         ## Example Usage
 
@@ -278,13 +280,13 @@ class GcpOrgVpcPeeringConnection(pulumi.CustomResource):
         import pulumi
         import pulumi_aiven as aiven
 
-        example_organization = aiven.Organization("example", name="Aiven Ltd")
+        example = aiven.get_organization(name="Aiven Ltd")
         example_organization_vpc = aiven.OrganizationVpc("example",
-            organization_id=example_organization.id,
+            organization_id=example.id,
             cloud_name="aws-eu-west-1",
             network_cidr="10.0.0.0/24")
-        example = aiven.GcpOrgVpcPeeringConnection("example",
-            organization_id=example_organization.id,
+        example_gcp_org_vpc_peering_connection = aiven.GcpOrgVpcPeeringConnection("example",
+            organization_id=example.id,
             organization_vpc_id=example_organization_vpc.organization_vpc_id,
             gcp_project_id="my-gcp-project",
             peer_vpc="my-vpc")
@@ -295,6 +297,8 @@ class GcpOrgVpcPeeringConnection(pulumi.CustomResource):
         ```sh
         $ pulumi import aiven:index/gcpOrgVpcPeeringConnection:GcpOrgVpcPeeringConnection example ORGANIZATION_ID/ORGANIZATION_VPC_ID/GCP_PROJECT_ID/PEER_VPC
         ```
+
+        With Terraform 1.12 or later, you can also import using resource identity:
 
 
         :param str resource_name: The name of the resource.
@@ -367,7 +371,7 @@ class GcpOrgVpcPeeringConnection(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] gcp_project_id: Google Cloud project ID. Maximum length: `1024`. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] organization_id: ID of an organization. Changing this property forces recreation of the resource.
-        :param pulumi.Input[_builtins.str] organization_vpc_id: Organization VPC ID. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] organization_vpc_id: Organization VPC ID. Must be a valid UUID. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] peer_vpc: Google Cloud VPC network name. Maximum length: `1024`. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] self_link: Computed Google Cloud network peering link.
         :param pulumi.Input[_builtins.str] state: State of the peering connection. The possible values are `ACTIVE`, `APPROVED`, `APPROVED_PEER_REQUESTED`, `DELETED`, `DELETED_BY_PEER`, `DELETING`, `ERROR`, `INVALID_SPECIFICATION`, `PENDING_PEER` and `REJECTED_BY_PEER`.
@@ -425,7 +429,7 @@ class GcpOrgVpcPeeringConnection(pulumi.CustomResource):
     @pulumi.getter(name="organizationVpcId")
     def organization_vpc_id(self) -> pulumi.Output[_builtins.str]:
         """
-        Organization VPC ID. Changing this property forces recreation of the resource.
+        Organization VPC ID. Must be a valid UUID. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "organization_vpc_id")
 

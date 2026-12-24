@@ -170,7 +170,7 @@ def get_organization_vpc(organization_id: Optional[_builtins.str] = None,
     import pulumi_aiven as aiven
 
     example = aiven.get_organization_vpc(organization_id="org1a23f456789",
-        organization_vpc_id="1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d")
+        organization_vpc_id="1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
     ```
 
 
@@ -209,7 +209,7 @@ def get_organization_vpc_output(organization_id: pulumi.Input[Optional[_builtins
     import pulumi_aiven as aiven
 
     example = aiven.get_organization_vpc(organization_id="org1a23f456789",
-        organization_vpc_id="1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d")
+        organization_vpc_id="1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
     ```
 
 

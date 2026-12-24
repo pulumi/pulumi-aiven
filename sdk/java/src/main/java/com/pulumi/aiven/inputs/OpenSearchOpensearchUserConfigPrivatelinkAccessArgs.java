@@ -31,14 +31,14 @@ public final class OpenSearchOpensearchUserConfigPrivatelinkAccessArgs extends c
     }
 
     /**
-     * Enable opensearch_dashboards.
+     * Enable `opensearchDashboards`.
      * 
      */
     @Import(name="opensearchDashboards")
     private @Nullable Output<Boolean> opensearchDashboards;
 
     /**
-     * @return Enable opensearch_dashboards.
+     * @return Enable `opensearchDashboards`.
      * 
      */
     public Optional<Output<Boolean>> opensearchDashboards() {
@@ -108,7 +108,7 @@ public final class OpenSearchOpensearchUserConfigPrivatelinkAccessArgs extends c
         }
 
         /**
-         * @param opensearchDashboards Enable opensearch_dashboards.
+         * @param opensearchDashboards Enable `opensearchDashboards`.
          * 
          * @return builder
          * 
@@ -119,7 +119,7 @@ public final class OpenSearchOpensearchUserConfigPrivatelinkAccessArgs extends c
         }
 
         /**
-         * @param opensearchDashboards Enable opensearch_dashboards.
+         * @param opensearchDashboards Enable `opensearchDashboards`.
          * 
          * @return builder
          * 

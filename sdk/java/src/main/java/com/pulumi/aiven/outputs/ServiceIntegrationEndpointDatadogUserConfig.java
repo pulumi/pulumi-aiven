@@ -17,7 +17,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ServiceIntegrationEndpointDatadogUserConfig {
     /**
-     * @return Datadog API key. Example: `848f30907c15c55d601fe45487cce9b6`.
+     * @return Datadog API key. Length must be between `1` and `256`. Must match pattern: `^[A-Za-z0-9]{1,256}$`. Example: `848f30907c15c55d601fe45487cce9b6`.
      * 
      */
     private String datadogApiKey;
@@ -32,34 +32,34 @@ public final class ServiceIntegrationEndpointDatadogUserConfig {
      */
     private @Nullable Boolean disableConsumerStats;
     /**
-     * @return Extra tags prefix. Defaults to aiven.
+     * @return Extra tags prefix. Defaults to aiven. Maximum length: `64`. Must match pattern: `^[A-Za-z0-9-]{0,64}$`.
      * 
      */
     private @Nullable String extraTagsPrefix;
     /**
-     * @return Number of separate instances to fetch kafka consumer statistics with. Example: `8`.
+     * @return Number of separate instances to fetch kafka consumer statistics with. Value must be between `1` and `100`. Example: `8`.
      * 
      */
     private @Nullable Integer kafkaConsumerCheckInstances;
     /**
-     * @return Number of seconds that datadog will wait to get consumer statistics from brokers. Example: `60`.
+     * @return Number of seconds that datadog will wait to get consumer statistics from brokers. Value must be between `2` and `298`. Example: `60`.
      * 
      */
     private @Nullable Integer kafkaConsumerStatsTimeout;
     /**
-     * @return Maximum number of partition contexts to send. Example: `32000`.
+     * @return Maximum number of partition contexts to send. Value must be between `200` and `200000`. Example: `32000`.
      * 
      */
     private @Nullable Integer maxPartitionContexts;
     /**
-     * @return Enum: `ap1.datadoghq.com`, `ap2.datadoghq.com`, `datadoghq.com`, `datadoghq.eu`, `ddog-gov.com`, `us2.ddog-gov.com`, `us3.datadoghq.com`, `us5.datadoghq.com`. Datadog intake site. Defaults to datadoghq.com.
+     * @return Datadog intake site. Defaults to `datadoghq.com`. The possible values are `ap1.datadoghq.com`, `ap2.datadoghq.com`, `datadoghq.com`, `datadoghq.eu`, `ddog-gov.com`, `us2.ddog-gov.com`, `us3.datadoghq.com` and `us5.datadoghq.com`.
      * 
      */
     private @Nullable String site;
 
     private ServiceIntegrationEndpointDatadogUserConfig() {}
     /**
-     * @return Datadog API key. Example: `848f30907c15c55d601fe45487cce9b6`.
+     * @return Datadog API key. Length must be between `1` and `256`. Must match pattern: `^[A-Za-z0-9]{1,256}$`. Example: `848f30907c15c55d601fe45487cce9b6`.
      * 
      */
     public String datadogApiKey() {
@@ -80,35 +80,35 @@ public final class ServiceIntegrationEndpointDatadogUserConfig {
         return Optional.ofNullable(this.disableConsumerStats);
     }
     /**
-     * @return Extra tags prefix. Defaults to aiven.
+     * @return Extra tags prefix. Defaults to aiven. Maximum length: `64`. Must match pattern: `^[A-Za-z0-9-]{0,64}$`.
      * 
      */
     public Optional<String> extraTagsPrefix() {
         return Optional.ofNullable(this.extraTagsPrefix);
     }
     /**
-     * @return Number of separate instances to fetch kafka consumer statistics with. Example: `8`.
+     * @return Number of separate instances to fetch kafka consumer statistics with. Value must be between `1` and `100`. Example: `8`.
      * 
      */
     public Optional<Integer> kafkaConsumerCheckInstances() {
         return Optional.ofNullable(this.kafkaConsumerCheckInstances);
     }
     /**
-     * @return Number of seconds that datadog will wait to get consumer statistics from brokers. Example: `60`.
+     * @return Number of seconds that datadog will wait to get consumer statistics from brokers. Value must be between `2` and `298`. Example: `60`.
      * 
      */
     public Optional<Integer> kafkaConsumerStatsTimeout() {
         return Optional.ofNullable(this.kafkaConsumerStatsTimeout);
     }
     /**
-     * @return Maximum number of partition contexts to send. Example: `32000`.
+     * @return Maximum number of partition contexts to send. Value must be between `200` and `200000`. Example: `32000`.
      * 
      */
     public Optional<Integer> maxPartitionContexts() {
         return Optional.ofNullable(this.maxPartitionContexts);
     }
     /**
-     * @return Enum: `ap1.datadoghq.com`, `ap2.datadoghq.com`, `datadoghq.com`, `datadoghq.eu`, `ddog-gov.com`, `us2.ddog-gov.com`, `us3.datadoghq.com`, `us5.datadoghq.com`. Datadog intake site. Defaults to datadoghq.com.
+     * @return Datadog intake site. Defaults to `datadoghq.com`. The possible values are `ap1.datadoghq.com`, `ap2.datadoghq.com`, `datadoghq.com`, `datadoghq.eu`, `ddog-gov.com`, `us2.ddog-gov.com`, `us3.datadoghq.com` and `us5.datadoghq.com`.
      * 
      */
     public Optional<String> site() {

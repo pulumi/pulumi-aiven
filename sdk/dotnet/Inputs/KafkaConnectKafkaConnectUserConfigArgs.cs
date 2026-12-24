@@ -35,7 +35,7 @@ namespace Pulumi.Aiven.Inputs
         private InputList<string>? _gcpAuthAllowedUrls;
 
         /// <summary>
-        /// Allow-list of HTTPS URLs used to validate GCP CredentialSource requests for Kafka Connect.
+        /// Allow-list of HTTPS URLs used to validate GCP `CredentialSource` requests for Kafka Connect.
         /// </summary>
         public InputList<string> GcpAuthAllowedUrls
         {
@@ -86,6 +86,12 @@ namespace Pulumi.Aiven.Inputs
         [Input("kafkaConnect")]
         public Input<Inputs.KafkaConnectKafkaConnectUserConfigKafkaConnectArgs>? KafkaConnect { get; set; }
 
+        /// <summary>
+        /// Enum: `3.9`, `4.2`, `4.3`, and newer. Kafka Connect major version.
+        /// </summary>
+        [Input("kafkaConnectVersion")]
+        public Input<string>? KafkaConnectVersion { get; set; }
+
         [Input("pluginVersions")]
         private InputList<Inputs.KafkaConnectKafkaConnectUserConfigPluginVersionArgs>? _pluginVersions;
 
@@ -102,7 +108,7 @@ namespace Pulumi.Aiven.Inputs
         private InputList<string>? _preferredZones;
 
         /// <summary>
-        /// List of preferred zone IDs for service node placement. Nodes will be placed in these zones when available. If a specified zone is unavailable (e.g., due to capacity constraints), nodes will be placed in other available zones to maintain the configured number of zones for availability. Invalid zone IDs are rejected at configuration time. Zone IDs are cloud-specific: AWS uses zone IDs like `euc1-az1`, GCP uses zone names like `europe-west1-a`, and Azure uses `location/zone` format like `germanywestcentral/1`. If single*zone is enabled with an availability*zone, that setting takes precedence over preferred_zones. Changes take effect on next node recreation (e.g., maintenance or plan change). For eligible plans, nodes outside preferred zones are automatically rebalanced once per day.
+        /// List of preferred zone IDs for service node placement. Nodes will be placed in these zones when available. If a specified zone is unavailable (e.g., due to capacity constraints), nodes will be placed in other available zones to maintain the configured number of zones for availability. Invalid zone IDs are rejected at configuration time. Zone IDs are cloud-specific: AWS uses zone IDs like `euc1-az1`, GCP uses zone names like `europe-west1-a`, and Azure uses `location/zone` format like `germanywestcentral/1`. If `SingleZone` is enabled with an `AvailabilityZone`, that setting takes precedence over `PreferredZones`. Changes take effect on next node recreation (e.g., maintenance or plan change). For eligible plans, nodes outside preferred zones are automatically rebalanced once per day.
         /// </summary>
         public InputList<string> PreferredZones
         {
@@ -144,7 +150,7 @@ namespace Pulumi.Aiven.Inputs
         private InputList<Inputs.KafkaConnectKafkaConnectUserConfigSecretProviderArgs>? _secretProviders;
 
         /// <summary>
-        /// Configure external secret providers in order to reference external secrets in connector configuration. Currently Hashicorp Vault (provider: vault, auth*method: token) and AWS Secrets Manager (provider: aws, auth*method: credentials) are supported. Secrets can be referenced in connector config with ${\n\n:\n\n:\n\n}
+        /// Configure external secret providers in order to reference external secrets in connector configuration. Currently Hashicorp Vault (provider: vault, `AuthMethod`: token) and AWS Secrets Manager (provider: aws, `AuthMethod`: credentials) are supported. Secrets can be referenced in connector config with `${&lt;provider_name&gt;:&lt;secret_path&gt;:&lt;key_name&gt;}`
         /// </summary>
         public InputList<Inputs.KafkaConnectKafkaConnectUserConfigSecretProviderArgs> SecretProviders
         {

@@ -25,7 +25,7 @@ public final class GetMysqlUserResult {
      */
     private String accessKey;
     /**
-     * @return Service specific authentication details. Currently only used for MySQL where accepted options are &#39;mysql*native*password&#39; and &#39;caching*sha2*password&#39;, latter being default when this is not explicitly set. The possible values are `cachingSha2Password` and `mysqlNativePassword`.
+     * @return Service specific authentication details. Currently only used for MySQL where accepted options are `mysqlNativePassword` and `cachingSha2Password`, latter being default when this is not explicitly set. The possible values are `cachingSha2Password` and `mysqlNativePassword`.
      * 
      */
     private String authentication;
@@ -45,7 +45,7 @@ public final class GetMysqlUserResult {
      */
     private String password;
     /**
-     * @return The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. &#39;unknown&#39; is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
+     * @return The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. `unknown` is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
      * 
      */
     private String passwordEncryptionType;
@@ -87,7 +87,7 @@ public final class GetMysqlUserResult {
         return this.accessKey;
     }
     /**
-     * @return Service specific authentication details. Currently only used for MySQL where accepted options are &#39;mysql*native*password&#39; and &#39;caching*sha2*password&#39;, latter being default when this is not explicitly set. The possible values are `cachingSha2Password` and `mysqlNativePassword`.
+     * @return Service specific authentication details. Currently only used for MySQL where accepted options are `mysqlNativePassword` and `cachingSha2Password`, latter being default when this is not explicitly set. The possible values are `cachingSha2Password` and `mysqlNativePassword`.
      * 
      */
     public String authentication() {
@@ -115,7 +115,7 @@ public final class GetMysqlUserResult {
         return this.password;
     }
     /**
-     * @return The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. &#39;unknown&#39; is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
+     * @return The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. `unknown` is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
      * 
      */
     public String passwordEncryptionType() {

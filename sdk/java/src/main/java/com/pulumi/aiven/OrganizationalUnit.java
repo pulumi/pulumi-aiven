@@ -27,8 +27,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
- * import com.pulumi.aiven.Organization;
- * import com.pulumi.aiven.OrganizationArgs;
+ * import com.pulumi.aiven.AivenFunctions;
+ * import com.pulumi.aiven.inputs.GetOrganizationArgs;
  * import com.pulumi.aiven.OrganizationalUnit;
  * import com.pulumi.aiven.OrganizationalUnitArgs;
  * import java.util.ArrayList;
@@ -44,12 +44,12 @@ import javax.annotation.Nullable;
  *     }
  * 
  *     public static void stack(Context ctx) {
- *         var exampleOrganization = new Organization("exampleOrganization", OrganizationArgs.builder()
+ *         final var example = AivenFunctions.getOrganization(GetOrganizationArgs.builder()
  *             .name("Aiven Ltd")
  *             .build());
  * 
- *         var example = new OrganizationalUnit("example", OrganizationalUnitArgs.builder()
- *             .parentId(exampleOrganization.id())
+ *         var exampleOrganizationalUnit = new OrganizationalUnit("exampleOrganizationalUnit", OrganizationalUnitArgs.builder()
+ *             .parentId(example.id())
  *             .name("Aiven Ltd")
  *             .build());
  * 
@@ -63,6 +63,8 @@ import javax.annotation.Nullable;
  * ```sh
  * $ pulumi import aiven:index/organizationalUnit:OrganizationalUnit example ORGANIZATIONAL_UNIT_ID
  * ```
+ * 
+ * With Terraform 1.12 or later, you can also import using resource identity:
  * 
  */
 @ResourceType(type="aiven:index/organizationalUnit:OrganizationalUnit")

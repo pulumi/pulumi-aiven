@@ -105,14 +105,14 @@ public final class GetServicePlanBackupConfig extends com.pulumi.resources.Invok
     }
 
     /**
-     * Mechanism how backups can be restored. &#39;basic&#39; means a backup is restored as is so that the system is restored to the state it was when the backup was generated. &#39;pitr&#39; means point-in-time-recovery, which allows restoring the system to any state since the first available full snapshot. The possible values are `basic` and `pitr`.
+     * Mechanism how backups can be restored. `basic` means a backup is restored as is so that the system is restored to the state it was when the backup was generated. `pitr` means point-in-time-recovery, which allows restoring the system to any state since the first available full snapshot. The possible values are `basic` and `pitr`.
      * 
      */
     @Import(name="recoveryMode", required=true)
     private String recoveryMode;
 
     /**
-     * @return Mechanism how backups can be restored. &#39;basic&#39; means a backup is restored as is so that the system is restored to the state it was when the backup was generated. &#39;pitr&#39; means point-in-time-recovery, which allows restoring the system to any state since the first available full snapshot. The possible values are `basic` and `pitr`.
+     * @return Mechanism how backups can be restored. `basic` means a backup is restored as is so that the system is restored to the state it was when the backup was generated. `pitr` means point-in-time-recovery, which allows restoring the system to any state since the first available full snapshot. The possible values are `basic` and `pitr`.
      * 
      */
     public String recoveryMode() {
@@ -216,7 +216,7 @@ public final class GetServicePlanBackupConfig extends com.pulumi.resources.Invok
         }
 
         /**
-         * @param recoveryMode Mechanism how backups can be restored. &#39;basic&#39; means a backup is restored as is so that the system is restored to the state it was when the backup was generated. &#39;pitr&#39; means point-in-time-recovery, which allows restoring the system to any state since the first available full snapshot. The possible values are `basic` and `pitr`.
+         * @param recoveryMode Mechanism how backups can be restored. `basic` means a backup is restored as is so that the system is restored to the state it was when the backup was generated. `pitr` means point-in-time-recovery, which allows restoring the system to any state since the first available full snapshot. The possible values are `basic` and `pitr`.
          * 
          * @return builder
          * 

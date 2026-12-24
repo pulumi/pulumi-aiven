@@ -13,25 +13,25 @@ namespace Pulumi.Aiven.Inputs
     public sealed class OpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Debug threshold for total request took time. The value should be in the form count and unit, where unit one of (s,m,h,d,nanos,ms,micros) or -1. Default is -1.
+        /// Debug threshold for total request took time. The value should be in the form count and unit, where unit one of (s,m,h,d,nanos,ms,micros) or `-1`. Default is `-1`.
         /// </summary>
         [Input("debug")]
         public Input<string>? Debug { get; set; }
 
         /// <summary>
-        /// Info threshold for total request took time. The value should be in the form count and unit, where unit one of (s,m,h,d,nanos,ms,micros) or -1. Default is -1.
+        /// Info threshold for total request took time. The value should be in the form count and unit, where unit one of (s,m,h,d,nanos,ms,micros) or `-1`. Default is `-1`.
         /// </summary>
         [Input("info")]
         public Input<string>? Info { get; set; }
 
         /// <summary>
-        /// Trace threshold for total request took time. The value should be in the form count and unit, where unit one of (s,m,h,d,nanos,ms,micros) or -1. Default is -1.
+        /// Trace threshold for total request took time. The value should be in the form count and unit, where unit one of (s,m,h,d,nanos,ms,micros) or `-1`. Default is `-1`.
         /// </summary>
         [Input("trace")]
         public Input<string>? Trace { get; set; }
 
         /// <summary>
-        /// Warning threshold for total request took time. The value should be in the form count and unit, where unit one of (s,m,h,d,nanos,ms,micros) or -1. Default is -1.
+        /// Warning threshold for total request took time. The value should be in the form count and unit, where unit one of (s,m,h,d,nanos,ms,micros) or `-1`. Default is `-1`.
         /// </summary>
         [Input("warn")]
         public Input<string>? Warn { get; set; }

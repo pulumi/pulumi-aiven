@@ -64,7 +64,7 @@ export interface GetMysqlUserResult {
      */
     readonly accessKey: string;
     /**
-     * Service specific authentication details. Currently only used for MySQL where accepted options are 'mysql*native*password' and 'caching*sha2*password', latter being default when this is not explicitly set. The possible values are `cachingSha2Password` and `mysqlNativePassword`.
+     * Service specific authentication details. Currently only used for MySQL where accepted options are `mysqlNativePassword` and `cachingSha2Password`, latter being default when this is not explicitly set. The possible values are `cachingSha2Password` and `mysqlNativePassword`.
      */
     readonly authentication: string;
     /**
@@ -80,7 +80,7 @@ export interface GetMysqlUserResult {
      */
     readonly password: string;
     /**
-     * The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. 'unknown' is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
+     * The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. `unknown` is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
      */
     readonly passwordEncryptionType: string;
     /**

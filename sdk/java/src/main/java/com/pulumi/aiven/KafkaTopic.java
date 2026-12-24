@@ -21,7 +21,7 @@ import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
- * Creates and manages an Aiven for Apache Kafka® [topic](https://aiven.io/docs/products/kafka/concepts). If this resource is missing (for example, after a service power off), it&#39;s removed from the state and a new create plan is generated.
+ * Creates and manages an Aiven for Apache Kafka® [topic](https://aiven.io/docs/products/kafka/concepts). If a refresh can&#39;t find this resource, it&#39;s removed from the state and a new create plan is generated.
  * 
  * ## Example Usage
  * 
@@ -34,8 +34,6 @@ import javax.annotation.Nullable;
  * import com.pulumi.core.Output;
  * import com.pulumi.aiven.Kafka;
  * import com.pulumi.aiven.KafkaArgs;
- * import com.pulumi.aiven.Organization;
- * import com.pulumi.aiven.OrganizationArgs;
  * import com.pulumi.aiven.OrganizationUserGroup;
  * import com.pulumi.aiven.OrganizationUserGroupArgs;
  * import com.pulumi.aiven.KafkaTopic;
@@ -61,12 +59,8 @@ import javax.annotation.Nullable;
  *             .serviceName("example-kafka")
  *             .build());
  * 
- *         var exampleOrganization = new Organization("exampleOrganization", OrganizationArgs.builder()
- *             .name("Aiven Ltd")
- *             .build());
- * 
  *         var exampleOrganizationUserGroup = new OrganizationUserGroup("exampleOrganizationUserGroup", OrganizationUserGroupArgs.builder()
- *             .organizationId(exampleOrganization.id())
+ *             .organizationId("org1a23f456789")
  *             .description("The group of admins for the organization")
  *             .name("Admin Users")
  *             .build());
@@ -128,18 +122,20 @@ import javax.annotation.Nullable;
  * $ pulumi import aiven:index/kafkaTopic:KafkaTopic example PROJECT/SERVICE_NAME/TOPIC_NAME
  * ```
  * 
+ * With Terraform 1.12 or later, you can also import using resource identity:
+ * 
  */
 @ResourceType(type="aiven:index/kafkaTopic:KafkaTopic")
 public class KafkaTopic extends com.pulumi.resources.CustomResource {
     /**
-     * [Advanced parameters](https://aiven.io/docs/products/kafka/reference/advanced-params) to configure topics. Removing the block won&#39;t reset the topic configuration to default values. Instead, the topic will retain its last known configuration.
+     * [Advanced parameters](https://aiven.io/docs/products/kafka/reference/advanced-params) to configure topics. Removing the block won&#39;t reset the topic configuration to default values. Instead, the topic will retain its last known configuration
      * 
      */
     @Export(name="config", refs={KafkaTopicConfig.class}, tree="[0]")
     private Output</* @Nullable */ KafkaTopicConfig> config;
 
     /**
-     * @return [Advanced parameters](https://aiven.io/docs/products/kafka/reference/advanced-params) to configure topics. Removing the block won&#39;t reset the topic configuration to default values. Instead, the topic will retain its last known configuration.
+     * @return [Advanced parameters](https://aiven.io/docs/products/kafka/reference/advanced-params) to configure topics. Removing the block won&#39;t reset the topic configuration to default values. Instead, the topic will retain its last known configuration
      * 
      */
     public Output<Optional<KafkaTopicConfig>> config() {
@@ -216,21 +212,21 @@ public class KafkaTopic extends com.pulumi.resources.CustomResource {
         return this.serviceName;
     }
     /**
-     * Topic tags.
+     * Topic tags
      * 
      */
     @Export(name="tags", refs={List.class,KafkaTopicTag.class}, tree="[0,1]")
     private Output</* @Nullable */ List<KafkaTopicTag>> tags;
 
     /**
-     * @return Topic tags.
+     * @return Topic tags
      * 
      */
     public Output<Optional<List<KafkaTopicTag>>> tags() {
         return Codegen.optional(this.tags);
     }
     /**
-     * Client-side deletion protection that prevents the resource from being deleted by Terraform. **Resource can still be deleted in the Aiven Console**. The default value is `false`. **Deprecated**: Instead, use `preventDestroy`
+     * Client-side deletion protection that prevents the resource from being deleted by Terraform. **Resource can still be deleted in the Aiven Console**. The default value is `false`. **Deprecated**: Instead, use `preventDestroy`.
      * 
      * @deprecated Instead, use [`preventDestroy`](https://developer.hashicorp.com/terraform/tutorials/state/resource-lifecycle#prevent-resource-deletion)
      * 
@@ -240,7 +236,7 @@ public class KafkaTopic extends com.pulumi.resources.CustomResource {
     private Output<Boolean> terminationProtection;
 
     /**
-     * @return Client-side deletion protection that prevents the resource from being deleted by Terraform. **Resource can still be deleted in the Aiven Console**. The default value is `false`. **Deprecated**: Instead, use `preventDestroy`
+     * @return Client-side deletion protection that prevents the resource from being deleted by Terraform. **Resource can still be deleted in the Aiven Console**. The default value is `false`. **Deprecated**: Instead, use `preventDestroy`.
      * 
      */
     public Output<Boolean> terminationProtection() {

@@ -15,9 +15,11 @@ import * as utilities from "./utilities";
  * import * as pulumi from "@pulumi/pulumi";
  * import * as aiven from "@pulumi/aiven";
  *
- * const exampleOrganization = new aiven.Organization("example", {name: "Aiven Ltd"});
- * const example = new aiven.OrganizationalUnit("example", {
- *     parentId: exampleOrganization.id,
+ * const example = aiven.getOrganization({
+ *     name: "Aiven Ltd",
+ * });
+ * const exampleOrganizationalUnit = new aiven.OrganizationalUnit("example", {
+ *     parentId: example.then(example => example.id),
  *     name: "Aiven Ltd",
  * });
  * ```
@@ -27,6 +29,8 @@ import * as utilities from "./utilities";
  * ```sh
  * $ pulumi import aiven:index/organizationalUnit:OrganizationalUnit example ORGANIZATIONAL_UNIT_ID
  * ```
+ *
+ * With Terraform 1.12 or later, you can also import using resource identity:
  */
 export class OrganizationalUnit extends pulumi.CustomResource {
     /**

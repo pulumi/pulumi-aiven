@@ -30,7 +30,7 @@ class ByocPermissionsArgs:
         The set of arguments for constructing a ByocPermissions resource.
 
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] accounts: Accounts.
-        :param pulumi.Input[_builtins.str] custom_cloud_environment_id: ID of a custom cloud environment. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] custom_cloud_environment_id: ID of a custom cloud environment. Must be a valid UUID. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] organization_id: ID of an organization. Changing this property forces recreation of the resource.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] projects: Projects.
         """
@@ -57,7 +57,7 @@ class ByocPermissionsArgs:
     @pulumi.getter(name="customCloudEnvironmentId")
     def custom_cloud_environment_id(self) -> pulumi.Input[_builtins.str]:
         """
-        ID of a custom cloud environment. Changing this property forces recreation of the resource.
+        ID of a custom cloud environment. Must be a valid UUID. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "custom_cloud_environment_id")
 
@@ -111,7 +111,7 @@ class _ByocPermissionsState:
         Input properties used for looking up and filtering ByocPermissions resources.
 
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] accounts: Accounts.
-        :param pulumi.Input[_builtins.str] custom_cloud_environment_id: ID of a custom cloud environment. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] custom_cloud_environment_id: ID of a custom cloud environment. Must be a valid UUID. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] organization_id: ID of an organization. Changing this property forces recreation of the resource.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] projects: Projects.
         """
@@ -142,7 +142,7 @@ class _ByocPermissionsState:
     @pulumi.getter(name="customCloudEnvironmentId")
     def custom_cloud_environment_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        ID of a custom cloud environment. Changing this property forces recreation of the resource.
+        ID of a custom cloud environment. Must be a valid UUID. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "custom_cloud_environment_id")
 
@@ -201,7 +201,7 @@ class ByocPermissions(pulumi.CustomResource):
 
         Note! The `accounts` and `projects` lists are authoritative. This differs from the `avn byoc cloud permissions add`, which merges into the existing set.
 
-        Create this resource after `ByocAwsEntity` and `ByocAwsProvision` so the custom cloud environment is active before permissions are granted. If this resource is missing (for example, after a service power off), it's removed from the state and a new create plan is generated.
+        Create this resource after `ByocAwsEntity` and `ByocAwsProvision` so the custom cloud environment is active before permissions are granted. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
 
         > **Beta resource**
         This resource is in the beta stage and may change without notice. Set the `PROVIDER_AIVEN_ENABLE_BETA` environment variable to use the resource.
@@ -212,20 +212,20 @@ class ByocPermissions(pulumi.CustomResource):
         import pulumi
         import pulumi_aiven as aiven
 
-        example_organization = aiven.Organization("example", name="Aiven Ltd")
+        example = aiven.get_organization(name="Aiven Ltd")
         example_byoc_aws_entity = aiven.ByocAwsEntity("example",
-            organization_id=example_organization.id,
+            organization_id=example.id,
             cloud_provider="aws",
             cloud_region="eu-west-1",
             deployment_model="standard",
             display_name="byoc-cloud-prod-eu-west-1",
             reserved_cidr="192.168.6.0/24")
         example_byoc_aws_provision = aiven.ByocAwsProvision("example",
-            organization_id=example_organization.id,
+            organization_id=example.id,
             custom_cloud_environment_id=example_byoc_aws_entity.custom_cloud_environment_id,
             aws_iam_role_arn="arn:aws:iam::012345678901:root")
-        example = aiven.ByocPermissions("example",
-            organization_id=example_organization.id,
+        example_byoc_permissions = aiven.ByocPermissions("example",
+            organization_id=example.id,
             custom_cloud_environment_id=example_byoc_aws_provision.custom_cloud_environment_id,
             accounts=[
                 "a22ba494e096",
@@ -243,11 +243,13 @@ class ByocPermissions(pulumi.CustomResource):
         $ pulumi import aiven:index/byocPermissions:ByocPermissions example ORGANIZATION_ID/CUSTOM_CLOUD_ENVIRONMENT_ID
         ```
 
+        With Terraform 1.12 or later, you can also import using resource identity:
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] accounts: Accounts.
-        :param pulumi.Input[_builtins.str] custom_cloud_environment_id: ID of a custom cloud environment. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] custom_cloud_environment_id: ID of a custom cloud environment. Must be a valid UUID. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] organization_id: ID of an organization. Changing this property forces recreation of the resource.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] projects: Projects.
         """
@@ -262,7 +264,7 @@ class ByocPermissions(pulumi.CustomResource):
 
         Note! The `accounts` and `projects` lists are authoritative. This differs from the `avn byoc cloud permissions add`, which merges into the existing set.
 
-        Create this resource after `ByocAwsEntity` and `ByocAwsProvision` so the custom cloud environment is active before permissions are granted. If this resource is missing (for example, after a service power off), it's removed from the state and a new create plan is generated.
+        Create this resource after `ByocAwsEntity` and `ByocAwsProvision` so the custom cloud environment is active before permissions are granted. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
 
         > **Beta resource**
         This resource is in the beta stage and may change without notice. Set the `PROVIDER_AIVEN_ENABLE_BETA` environment variable to use the resource.
@@ -273,20 +275,20 @@ class ByocPermissions(pulumi.CustomResource):
         import pulumi
         import pulumi_aiven as aiven
 
-        example_organization = aiven.Organization("example", name="Aiven Ltd")
+        example = aiven.get_organization(name="Aiven Ltd")
         example_byoc_aws_entity = aiven.ByocAwsEntity("example",
-            organization_id=example_organization.id,
+            organization_id=example.id,
             cloud_provider="aws",
             cloud_region="eu-west-1",
             deployment_model="standard",
             display_name="byoc-cloud-prod-eu-west-1",
             reserved_cidr="192.168.6.0/24")
         example_byoc_aws_provision = aiven.ByocAwsProvision("example",
-            organization_id=example_organization.id,
+            organization_id=example.id,
             custom_cloud_environment_id=example_byoc_aws_entity.custom_cloud_environment_id,
             aws_iam_role_arn="arn:aws:iam::012345678901:root")
-        example = aiven.ByocPermissions("example",
-            organization_id=example_organization.id,
+        example_byoc_permissions = aiven.ByocPermissions("example",
+            organization_id=example.id,
             custom_cloud_environment_id=example_byoc_aws_provision.custom_cloud_environment_id,
             accounts=[
                 "a22ba494e096",
@@ -303,6 +305,8 @@ class ByocPermissions(pulumi.CustomResource):
         ```sh
         $ pulumi import aiven:index/byocPermissions:ByocPermissions example ORGANIZATION_ID/CUSTOM_CLOUD_ENVIRONMENT_ID
         ```
+
+        With Terraform 1.12 or later, you can also import using resource identity:
 
 
         :param str resource_name: The name of the resource.
@@ -370,7 +374,7 @@ class ByocPermissions(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] accounts: Accounts.
-        :param pulumi.Input[_builtins.str] custom_cloud_environment_id: ID of a custom cloud environment. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] custom_cloud_environment_id: ID of a custom cloud environment. Must be a valid UUID. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] organization_id: ID of an organization. Changing this property forces recreation of the resource.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] projects: Projects.
         """
@@ -413,7 +417,7 @@ class ByocPermissions(pulumi.CustomResource):
     @pulumi.getter(name="customCloudEnvironmentId")
     def custom_cloud_environment_id(self) -> pulumi.Output[_builtins.str]:
         """
-        ID of a custom cloud environment. Changing this property forces recreation of the resource.
+        ID of a custom cloud environment. Must be a valid UUID. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "custom_cloud_environment_id")
 

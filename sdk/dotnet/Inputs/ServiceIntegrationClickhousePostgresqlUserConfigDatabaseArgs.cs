@@ -13,13 +13,13 @@ namespace Pulumi.Aiven.Inputs
     public sealed class ServiceIntegrationClickhousePostgresqlUserConfigDatabaseArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// PostgreSQL database to expose. Default: `Defaultdb`.
+        /// PostgreSQL database to expose. Length must be between `1` and `63`. The default value is `Defaultdb`.
         /// </summary>
         [Input("database")]
         public Input<string>? Database { get; set; }
 
         /// <summary>
-        /// PostgreSQL schema to expose. Default: `Public`.
+        /// PostgreSQL schema to expose. Length must be between `1` and `63`. The default value is `Public`.
         /// </summary>
         [Input("schema")]
         public Input<string>? Schema { get; set; }

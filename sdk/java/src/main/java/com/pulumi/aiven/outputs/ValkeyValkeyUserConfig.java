@@ -118,7 +118,7 @@ public final class ValkeyValkeyUserConfig {
      */
     private @Nullable Boolean staticIps;
     /**
-     * @return Enum: `allchannels`, `resetchannels`. Determines default pub/sub channels&#39; ACL for new users if ACL is not supplied. When this option is not defined, allChannels is assumed to keep backward compatibility. This option doesn&#39;t affect Valkey configuration acl-pubsub-default.
+     * @return Enum: `allchannels`, `resetchannels`. Determines default pub/sub channels&#39; ACL for new users if ACL is not supplied. When this option is not defined, `allChannels` is assumed to keep backward compatibility. This option doesn&#39;t affect Valkey configuration acl-pubsub-default.
      * 
      */
     private @Nullable String valkeyAclChannelsDefault;
@@ -143,7 +143,22 @@ public final class ValkeyValkeyUserConfig {
      */
     private @Nullable Boolean valkeyActivedefrag;
     /**
-     * @return Set Valkey IO thread count. Changing this will cause a restart of the Valkey service. Example: `1`.
+     * @return Percentage of key accesses sampled for hot key detection. Lower values reduce overhead at the cost of accuracy. Only takes effect when `valkeyHotkeysTopK` is above 0. Defaults to 1. Requires Valkey `9.2` or later.
+     * 
+     */
+    private @Nullable Integer valkeyHotkeysSamplingPercentage;
+    /**
+     * @return Number of hottest keys to track and report with the HOTKEYS GET command. 0 disables hot key detection. Requires Valkey `9.2` or later.
+     * 
+     */
+    private @Nullable Integer valkeyHotkeysTopK;
+    /**
+     * @return Length of the hot key reporting window in seconds. HOTKEYS GET reports the last completed window. Only takes effect when `valkeyHotkeysTopK` is above 0. Defaults to 1. Requires Valkey `9.2` or later.
+     * 
+     */
+    private @Nullable Integer valkeyHotkeysWindowSeconds;
+    /**
+     * @return Set Valkey IO thread count. On Valkey `9.0` and later, changes are applied without a restart. On Valkey `8.1`, changing this replaces the service nodes. Example: `1`.
      * 
      */
     private @Nullable Integer valkeyIoThreads;
@@ -162,6 +177,11 @@ public final class ValkeyValkeyUserConfig {
      * 
      */
     private @Nullable String valkeyMaxmemoryPolicy;
+    /**
+     * @return Modules loaded by the service. `json` is available on all versions, `bloom` and `search` require Valkey 9 or later. Removing a module that still holds data is rejected. Changing the list replaces the service nodes.
+     * 
+     */
+    private @Nullable List<String> valkeyModulesEnableds;
     /**
      * @return Set notify-keyspace-events option.
      * 
@@ -193,7 +213,7 @@ public final class ValkeyValkeyUserConfig {
      */
     private @Nullable Integer valkeyTimeout;
     /**
-     * @return Enum: `8.1`, `9.0`, `9.1`, and newer. Valkey major version.
+     * @return Enum: `8.1`, `9.0`, `9.1`, `9.2`, and newer. Valkey major version.
      * 
      */
     private @Nullable String valkeyVersion;
@@ -336,7 +356,7 @@ public final class ValkeyValkeyUserConfig {
         return Optional.ofNullable(this.staticIps);
     }
     /**
-     * @return Enum: `allchannels`, `resetchannels`. Determines default pub/sub channels&#39; ACL for new users if ACL is not supplied. When this option is not defined, allChannels is assumed to keep backward compatibility. This option doesn&#39;t affect Valkey configuration acl-pubsub-default.
+     * @return Enum: `allchannels`, `resetchannels`. Determines default pub/sub channels&#39; ACL for new users if ACL is not supplied. When this option is not defined, `allChannels` is assumed to keep backward compatibility. This option doesn&#39;t affect Valkey configuration acl-pubsub-default.
      * 
      */
     public Optional<String> valkeyAclChannelsDefault() {
@@ -371,7 +391,28 @@ public final class ValkeyValkeyUserConfig {
         return Optional.ofNullable(this.valkeyActivedefrag);
     }
     /**
-     * @return Set Valkey IO thread count. Changing this will cause a restart of the Valkey service. Example: `1`.
+     * @return Percentage of key accesses sampled for hot key detection. Lower values reduce overhead at the cost of accuracy. Only takes effect when `valkeyHotkeysTopK` is above 0. Defaults to 1. Requires Valkey `9.2` or later.
+     * 
+     */
+    public Optional<Integer> valkeyHotkeysSamplingPercentage() {
+        return Optional.ofNullable(this.valkeyHotkeysSamplingPercentage);
+    }
+    /**
+     * @return Number of hottest keys to track and report with the HOTKEYS GET command. 0 disables hot key detection. Requires Valkey `9.2` or later.
+     * 
+     */
+    public Optional<Integer> valkeyHotkeysTopK() {
+        return Optional.ofNullable(this.valkeyHotkeysTopK);
+    }
+    /**
+     * @return Length of the hot key reporting window in seconds. HOTKEYS GET reports the last completed window. Only takes effect when `valkeyHotkeysTopK` is above 0. Defaults to 1. Requires Valkey `9.2` or later.
+     * 
+     */
+    public Optional<Integer> valkeyHotkeysWindowSeconds() {
+        return Optional.ofNullable(this.valkeyHotkeysWindowSeconds);
+    }
+    /**
+     * @return Set Valkey IO thread count. On Valkey `9.0` and later, changes are applied without a restart. On Valkey `8.1`, changing this replaces the service nodes. Example: `1`.
      * 
      */
     public Optional<Integer> valkeyIoThreads() {
@@ -397,6 +438,13 @@ public final class ValkeyValkeyUserConfig {
      */
     public Optional<String> valkeyMaxmemoryPolicy() {
         return Optional.ofNullable(this.valkeyMaxmemoryPolicy);
+    }
+    /**
+     * @return Modules loaded by the service. `json` is available on all versions, `bloom` and `search` require Valkey 9 or later. Removing a module that still holds data is rejected. Changing the list replaces the service nodes.
+     * 
+     */
+    public List<String> valkeyModulesEnableds() {
+        return this.valkeyModulesEnableds == null ? List.of() : this.valkeyModulesEnableds;
     }
     /**
      * @return Set notify-keyspace-events option.
@@ -441,7 +489,7 @@ public final class ValkeyValkeyUserConfig {
         return Optional.ofNullable(this.valkeyTimeout);
     }
     /**
-     * @return Enum: `8.1`, `9.0`, `9.1`, and newer. Valkey major version.
+     * @return Enum: `8.1`, `9.0`, `9.1`, `9.2`, and newer. Valkey major version.
      * 
      */
     public Optional<String> valkeyVersion() {
@@ -481,10 +529,14 @@ public final class ValkeyValkeyUserConfig {
         private @Nullable Integer valkeyActiveDefragThresholdLower;
         private @Nullable Integer valkeyActiveExpireEffort;
         private @Nullable Boolean valkeyActivedefrag;
+        private @Nullable Integer valkeyHotkeysSamplingPercentage;
+        private @Nullable Integer valkeyHotkeysTopK;
+        private @Nullable Integer valkeyHotkeysWindowSeconds;
         private @Nullable Integer valkeyIoThreads;
         private @Nullable Integer valkeyLfuDecayTime;
         private @Nullable Integer valkeyLfuLogFactor;
         private @Nullable String valkeyMaxmemoryPolicy;
+        private @Nullable List<String> valkeyModulesEnableds;
         private @Nullable String valkeyNotifyKeyspaceEvents;
         private @Nullable Integer valkeyNumberOfDatabases;
         private @Nullable String valkeyPersistence;
@@ -519,10 +571,14 @@ public final class ValkeyValkeyUserConfig {
     	      this.valkeyActiveDefragThresholdLower = defaults.valkeyActiveDefragThresholdLower;
     	      this.valkeyActiveExpireEffort = defaults.valkeyActiveExpireEffort;
     	      this.valkeyActivedefrag = defaults.valkeyActivedefrag;
+    	      this.valkeyHotkeysSamplingPercentage = defaults.valkeyHotkeysSamplingPercentage;
+    	      this.valkeyHotkeysTopK = defaults.valkeyHotkeysTopK;
+    	      this.valkeyHotkeysWindowSeconds = defaults.valkeyHotkeysWindowSeconds;
     	      this.valkeyIoThreads = defaults.valkeyIoThreads;
     	      this.valkeyLfuDecayTime = defaults.valkeyLfuDecayTime;
     	      this.valkeyLfuLogFactor = defaults.valkeyLfuLogFactor;
     	      this.valkeyMaxmemoryPolicy = defaults.valkeyMaxmemoryPolicy;
+    	      this.valkeyModulesEnableds = defaults.valkeyModulesEnableds;
     	      this.valkeyNotifyKeyspaceEvents = defaults.valkeyNotifyKeyspaceEvents;
     	      this.valkeyNumberOfDatabases = defaults.valkeyNumberOfDatabases;
     	      this.valkeyPersistence = defaults.valkeyPersistence;
@@ -686,6 +742,24 @@ public final class ValkeyValkeyUserConfig {
             return this;
         }
         @CustomType.Setter
+        public Builder valkeyHotkeysSamplingPercentage(@Nullable Integer valkeyHotkeysSamplingPercentage) {
+
+            this.valkeyHotkeysSamplingPercentage = valkeyHotkeysSamplingPercentage;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder valkeyHotkeysTopK(@Nullable Integer valkeyHotkeysTopK) {
+
+            this.valkeyHotkeysTopK = valkeyHotkeysTopK;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder valkeyHotkeysWindowSeconds(@Nullable Integer valkeyHotkeysWindowSeconds) {
+
+            this.valkeyHotkeysWindowSeconds = valkeyHotkeysWindowSeconds;
+            return this;
+        }
+        @CustomType.Setter
         public Builder valkeyIoThreads(@Nullable Integer valkeyIoThreads) {
 
             this.valkeyIoThreads = valkeyIoThreads;
@@ -708,6 +782,15 @@ public final class ValkeyValkeyUserConfig {
 
             this.valkeyMaxmemoryPolicy = valkeyMaxmemoryPolicy;
             return this;
+        }
+        @CustomType.Setter
+        public Builder valkeyModulesEnableds(@Nullable List<String> valkeyModulesEnableds) {
+
+            this.valkeyModulesEnableds = valkeyModulesEnableds;
+            return this;
+        }
+        public Builder valkeyModulesEnableds(String... valkeyModulesEnableds) {
+            return valkeyModulesEnableds(List.of(valkeyModulesEnableds));
         }
         @CustomType.Setter
         public Builder valkeyNotifyKeyspaceEvents(@Nullable String valkeyNotifyKeyspaceEvents) {
@@ -777,10 +860,14 @@ public final class ValkeyValkeyUserConfig {
             _resultValue.valkeyActiveDefragThresholdLower = valkeyActiveDefragThresholdLower;
             _resultValue.valkeyActiveExpireEffort = valkeyActiveExpireEffort;
             _resultValue.valkeyActivedefrag = valkeyActivedefrag;
+            _resultValue.valkeyHotkeysSamplingPercentage = valkeyHotkeysSamplingPercentage;
+            _resultValue.valkeyHotkeysTopK = valkeyHotkeysTopK;
+            _resultValue.valkeyHotkeysWindowSeconds = valkeyHotkeysWindowSeconds;
             _resultValue.valkeyIoThreads = valkeyIoThreads;
             _resultValue.valkeyLfuDecayTime = valkeyLfuDecayTime;
             _resultValue.valkeyLfuLogFactor = valkeyLfuLogFactor;
             _resultValue.valkeyMaxmemoryPolicy = valkeyMaxmemoryPolicy;
+            _resultValue.valkeyModulesEnableds = valkeyModulesEnableds;
             _resultValue.valkeyNotifyKeyspaceEvents = valkeyNotifyKeyspaceEvents;
             _resultValue.valkeyNumberOfDatabases = valkeyNumberOfDatabases;
             _resultValue.valkeyPersistence = valkeyPersistence;

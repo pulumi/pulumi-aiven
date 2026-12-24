@@ -32,14 +32,14 @@ public final class ProjectVpcState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * IPv4 network range CIDR. Maximum length: `18`. Changing this property forces recreation of the resource.
+     * IPv4 network range CIDR. Must be a valid IPv4 CIDR block, for example `10.0.0.0/24`. Changing this property forces recreation of the resource.
      * 
      */
     @Import(name="networkCidr")
     private @Nullable Output<String> networkCidr;
 
     /**
-     * @return IPv4 network range CIDR. Maximum length: `18`. Changing this property forces recreation of the resource.
+     * @return IPv4 network range CIDR. Must be a valid IPv4 CIDR block, for example `10.0.0.0/24`. Changing this property forces recreation of the resource.
      * 
      */
     public Optional<Output<String>> networkCidr() {
@@ -149,7 +149,7 @@ public final class ProjectVpcState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param networkCidr IPv4 network range CIDR. Maximum length: `18`. Changing this property forces recreation of the resource.
+         * @param networkCidr IPv4 network range CIDR. Must be a valid IPv4 CIDR block, for example `10.0.0.0/24`. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -160,7 +160,7 @@ public final class ProjectVpcState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param networkCidr IPv4 network range CIDR. Maximum length: `18`. Changing this property forces recreation of the resource.
+         * @param networkCidr IPv4 network range CIDR. Must be a valid IPv4 CIDR block, for example `10.0.0.0/24`. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 

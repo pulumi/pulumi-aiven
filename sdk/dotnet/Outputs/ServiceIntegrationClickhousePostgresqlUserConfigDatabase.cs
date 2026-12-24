@@ -14,11 +14,11 @@ namespace Pulumi.Aiven.Outputs
     public sealed class ServiceIntegrationClickhousePostgresqlUserConfigDatabase
     {
         /// <summary>
-        /// PostgreSQL database to expose. Default: `Defaultdb`.
+        /// PostgreSQL database to expose. Length must be between `1` and `63`. The default value is `Defaultdb`.
         /// </summary>
         public readonly string? Database;
         /// <summary>
-        /// PostgreSQL schema to expose. Default: `Public`.
+        /// PostgreSQL schema to expose. Length must be between `1` and `63`. The default value is `Public`.
         /// </summary>
         public readonly string? Schema;
 

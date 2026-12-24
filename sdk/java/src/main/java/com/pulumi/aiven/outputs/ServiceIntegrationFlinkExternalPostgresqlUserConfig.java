@@ -12,14 +12,14 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ServiceIntegrationFlinkExternalPostgresqlUserConfig {
     /**
-     * @return Enum: `unspecified`. If stringtype is set to unspecified, parameters will be sent to the server as untyped values.
+     * @return If stringtype is set to unspecified, parameters will be sent to the server as untyped values. The possible value is `unspecified`.
      * 
      */
     private @Nullable String stringtype;
 
     private ServiceIntegrationFlinkExternalPostgresqlUserConfig() {}
     /**
-     * @return Enum: `unspecified`. If stringtype is set to unspecified, parameters will be sent to the server as untyped values.
+     * @return If stringtype is set to unspecified, parameters will be sent to the server as untyped values. The possible value is `unspecified`.
      * 
      */
     public Optional<String> stringtype() {

@@ -64,7 +64,7 @@ namespace Pulumi.Aiven.Inputs
         private Input<string>? _key;
 
         /// <summary>
-        /// Azure account secret key. One of key or SasToken should be specified.
+        /// Azure account secret key. One of key or `SasToken` should be specified.
         /// </summary>
         public Input<string>? Key
         {
@@ -104,7 +104,7 @@ namespace Pulumi.Aiven.Inputs
         private Input<string>? _sasToken;
 
         /// <summary>
-        /// A shared access signatures (SAS) token. One of key or SasToken should be specified.
+        /// A shared access signatures (SAS) token. One of key or `SasToken` should be specified.
         /// </summary>
         public Input<string>? SasToken
         {

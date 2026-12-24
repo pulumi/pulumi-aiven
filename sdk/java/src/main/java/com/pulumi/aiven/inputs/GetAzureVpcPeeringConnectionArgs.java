@@ -3,11 +3,14 @@
 
 package com.pulumi.aiven.inputs;
 
+import com.pulumi.aiven.inputs.GetAzureVpcPeeringConnectionTimeoutsArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
 import java.util.Objects;
+import java.util.Optional;
+import javax.annotation.Nullable;
 
 
 public final class GetAzureVpcPeeringConnectionArgs extends com.pulumi.resources.InvokeArgs {
@@ -15,14 +18,14 @@ public final class GetAzureVpcPeeringConnectionArgs extends com.pulumi.resources
     public static final GetAzureVpcPeeringConnectionArgs Empty = new GetAzureVpcPeeringConnectionArgs();
 
     /**
-     * The ID of the Azure subscription in UUID4 format. Changing this property forces recreation of the resource.
+     * The ID of the Azure subscription in UUID4 format.
      * 
      */
     @Import(name="azureSubscriptionId", required=true)
     private Output<String> azureSubscriptionId;
 
     /**
-     * @return The ID of the Azure subscription in UUID4 format. Changing this property forces recreation of the resource.
+     * @return The ID of the Azure subscription in UUID4 format.
      * 
      */
     public Output<String> azureSubscriptionId() {
@@ -30,14 +33,14 @@ public final class GetAzureVpcPeeringConnectionArgs extends com.pulumi.resources
     }
 
     /**
-     * The ID of the Azure app that is allowed to create a peering to the Azure Virtual Network (VNet) in UUID4 format. Changing this property forces recreation of the resource.
+     * Azure app registration id in UUID4 form that is allowed to create a peering to the peer vnet.
      * 
      */
     @Import(name="peerAzureAppId", required=true)
     private Output<String> peerAzureAppId;
 
     /**
-     * @return The ID of the Azure app that is allowed to create a peering to the Azure Virtual Network (VNet) in UUID4 format. Changing this property forces recreation of the resource.
+     * @return Azure app registration id in UUID4 form that is allowed to create a peering to the peer vnet.
      * 
      */
     public Output<String> peerAzureAppId() {
@@ -45,14 +48,14 @@ public final class GetAzureVpcPeeringConnectionArgs extends com.pulumi.resources
     }
 
     /**
-     * The Azure tenant ID in UUID4 format. Changing this property forces recreation of the resource.
+     * Azure tenant id in UUID4 form.
      * 
      */
     @Import(name="peerAzureTenantId", required=true)
     private Output<String> peerAzureTenantId;
 
     /**
-     * @return The Azure tenant ID in UUID4 format. Changing this property forces recreation of the resource.
+     * @return Azure tenant id in UUID4 form.
      * 
      */
     public Output<String> peerAzureTenantId() {
@@ -60,14 +63,14 @@ public final class GetAzureVpcPeeringConnectionArgs extends com.pulumi.resources
     }
 
     /**
-     * The name of the Azure resource group associated with the VNet. Changing this property forces recreation of the resource.
+     * Azure resource group name of the peered VPC.
      * 
      */
     @Import(name="peerResourceGroup", required=true)
     private Output<String> peerResourceGroup;
 
     /**
-     * @return The name of the Azure resource group associated with the VNet. Changing this property forces recreation of the resource.
+     * @return Azure resource group name of the peered VPC.
      * 
      */
     public Output<String> peerResourceGroup() {
@@ -75,14 +78,51 @@ public final class GetAzureVpcPeeringConnectionArgs extends com.pulumi.resources
     }
 
     /**
-     * The name of the Azure VNet. Changing this property forces recreation of the resource.
+     * The name of the project the Aiven VPC belongs to. The field is required with `projectVpcId`.
+     * 
+     */
+    @Import(name="project")
+    private @Nullable Output<String> project;
+
+    /**
+     * @return The name of the project the Aiven VPC belongs to. The field is required with `projectVpcId`.
+     * 
+     */
+    public Optional<Output<String>> project() {
+        return Optional.ofNullable(this.project);
+    }
+
+    /**
+     * The ID of the Aiven VPC. The field is required with `project`. The field conflicts with `vpcId`.
+     * 
+     */
+    @Import(name="projectVpcId")
+    private @Nullable Output<String> projectVpcId;
+
+    /**
+     * @return The ID of the Aiven VPC. The field is required with `project`. The field conflicts with `vpcId`.
+     * 
+     */
+    public Optional<Output<String>> projectVpcId() {
+        return Optional.ofNullable(this.projectVpcId);
+    }
+
+    @Import(name="timeouts")
+    private @Nullable Output<GetAzureVpcPeeringConnectionTimeoutsArgs> timeouts;
+
+    public Optional<Output<GetAzureVpcPeeringConnectionTimeoutsArgs>> timeouts() {
+        return Optional.ofNullable(this.timeouts);
+    }
+
+    /**
+     * The name of the Azure VNet.
      * 
      */
     @Import(name="vnetName", required=true)
     private Output<String> vnetName;
 
     /**
-     * @return The name of the Azure VNet. Changing this property forces recreation of the resource.
+     * @return The name of the Azure VNet.
      * 
      */
     public Output<String> vnetName() {
@@ -90,18 +130,18 @@ public final class GetAzureVpcPeeringConnectionArgs extends com.pulumi.resources
     }
 
     /**
-     * The ID of the Aiven VPC. Changing this property forces recreation of the resource.
+     * The ID of the Aiven VPC, in the `PROJECT/PROJECT_VPC_ID` format. Exactly one of the fields must be specified: `project` or `vpcId`.
      * 
      */
-    @Import(name="vpcId", required=true)
-    private Output<String> vpcId;
+    @Import(name="vpcId")
+    private @Nullable Output<String> vpcId;
 
     /**
-     * @return The ID of the Aiven VPC. Changing this property forces recreation of the resource.
+     * @return The ID of the Aiven VPC, in the `PROJECT/PROJECT_VPC_ID` format. Exactly one of the fields must be specified: `project` or `vpcId`.
      * 
      */
-    public Output<String> vpcId() {
-        return this.vpcId;
+    public Optional<Output<String>> vpcId() {
+        return Optional.ofNullable(this.vpcId);
     }
 
     private GetAzureVpcPeeringConnectionArgs() {}
@@ -111,6 +151,9 @@ public final class GetAzureVpcPeeringConnectionArgs extends com.pulumi.resources
         this.peerAzureAppId = $.peerAzureAppId;
         this.peerAzureTenantId = $.peerAzureTenantId;
         this.peerResourceGroup = $.peerResourceGroup;
+        this.project = $.project;
+        this.projectVpcId = $.projectVpcId;
+        this.timeouts = $.timeouts;
         this.vnetName = $.vnetName;
         this.vpcId = $.vpcId;
     }
@@ -134,7 +177,7 @@ public final class GetAzureVpcPeeringConnectionArgs extends com.pulumi.resources
         }
 
         /**
-         * @param azureSubscriptionId The ID of the Azure subscription in UUID4 format. Changing this property forces recreation of the resource.
+         * @param azureSubscriptionId The ID of the Azure subscription in UUID4 format.
          * 
          * @return builder
          * 
@@ -145,7 +188,7 @@ public final class GetAzureVpcPeeringConnectionArgs extends com.pulumi.resources
         }
 
         /**
-         * @param azureSubscriptionId The ID of the Azure subscription in UUID4 format. Changing this property forces recreation of the resource.
+         * @param azureSubscriptionId The ID of the Azure subscription in UUID4 format.
          * 
          * @return builder
          * 
@@ -155,7 +198,7 @@ public final class GetAzureVpcPeeringConnectionArgs extends com.pulumi.resources
         }
 
         /**
-         * @param peerAzureAppId The ID of the Azure app that is allowed to create a peering to the Azure Virtual Network (VNet) in UUID4 format. Changing this property forces recreation of the resource.
+         * @param peerAzureAppId Azure app registration id in UUID4 form that is allowed to create a peering to the peer vnet.
          * 
          * @return builder
          * 
@@ -166,7 +209,7 @@ public final class GetAzureVpcPeeringConnectionArgs extends com.pulumi.resources
         }
 
         /**
-         * @param peerAzureAppId The ID of the Azure app that is allowed to create a peering to the Azure Virtual Network (VNet) in UUID4 format. Changing this property forces recreation of the resource.
+         * @param peerAzureAppId Azure app registration id in UUID4 form that is allowed to create a peering to the peer vnet.
          * 
          * @return builder
          * 
@@ -176,7 +219,7 @@ public final class GetAzureVpcPeeringConnectionArgs extends com.pulumi.resources
         }
 
         /**
-         * @param peerAzureTenantId The Azure tenant ID in UUID4 format. Changing this property forces recreation of the resource.
+         * @param peerAzureTenantId Azure tenant id in UUID4 form.
          * 
          * @return builder
          * 
@@ -187,7 +230,7 @@ public final class GetAzureVpcPeeringConnectionArgs extends com.pulumi.resources
         }
 
         /**
-         * @param peerAzureTenantId The Azure tenant ID in UUID4 format. Changing this property forces recreation of the resource.
+         * @param peerAzureTenantId Azure tenant id in UUID4 form.
          * 
          * @return builder
          * 
@@ -197,7 +240,7 @@ public final class GetAzureVpcPeeringConnectionArgs extends com.pulumi.resources
         }
 
         /**
-         * @param peerResourceGroup The name of the Azure resource group associated with the VNet. Changing this property forces recreation of the resource.
+         * @param peerResourceGroup Azure resource group name of the peered VPC.
          * 
          * @return builder
          * 
@@ -208,7 +251,7 @@ public final class GetAzureVpcPeeringConnectionArgs extends com.pulumi.resources
         }
 
         /**
-         * @param peerResourceGroup The name of the Azure resource group associated with the VNet. Changing this property forces recreation of the resource.
+         * @param peerResourceGroup Azure resource group name of the peered VPC.
          * 
          * @return builder
          * 
@@ -218,7 +261,58 @@ public final class GetAzureVpcPeeringConnectionArgs extends com.pulumi.resources
         }
 
         /**
-         * @param vnetName The name of the Azure VNet. Changing this property forces recreation of the resource.
+         * @param project The name of the project the Aiven VPC belongs to. The field is required with `projectVpcId`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder project(@Nullable Output<String> project) {
+            $.project = project;
+            return this;
+        }
+
+        /**
+         * @param project The name of the project the Aiven VPC belongs to. The field is required with `projectVpcId`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder project(String project) {
+            return project(Output.of(project));
+        }
+
+        /**
+         * @param projectVpcId The ID of the Aiven VPC. The field is required with `project`. The field conflicts with `vpcId`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder projectVpcId(@Nullable Output<String> projectVpcId) {
+            $.projectVpcId = projectVpcId;
+            return this;
+        }
+
+        /**
+         * @param projectVpcId The ID of the Aiven VPC. The field is required with `project`. The field conflicts with `vpcId`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder projectVpcId(String projectVpcId) {
+            return projectVpcId(Output.of(projectVpcId));
+        }
+
+        public Builder timeouts(@Nullable Output<GetAzureVpcPeeringConnectionTimeoutsArgs> timeouts) {
+            $.timeouts = timeouts;
+            return this;
+        }
+
+        public Builder timeouts(GetAzureVpcPeeringConnectionTimeoutsArgs timeouts) {
+            return timeouts(Output.of(timeouts));
+        }
+
+        /**
+         * @param vnetName The name of the Azure VNet.
          * 
          * @return builder
          * 
@@ -229,7 +323,7 @@ public final class GetAzureVpcPeeringConnectionArgs extends com.pulumi.resources
         }
 
         /**
-         * @param vnetName The name of the Azure VNet. Changing this property forces recreation of the resource.
+         * @param vnetName The name of the Azure VNet.
          * 
          * @return builder
          * 
@@ -239,18 +333,18 @@ public final class GetAzureVpcPeeringConnectionArgs extends com.pulumi.resources
         }
 
         /**
-         * @param vpcId The ID of the Aiven VPC. Changing this property forces recreation of the resource.
+         * @param vpcId The ID of the Aiven VPC, in the `PROJECT/PROJECT_VPC_ID` format. Exactly one of the fields must be specified: `project` or `vpcId`.
          * 
          * @return builder
          * 
          */
-        public Builder vpcId(Output<String> vpcId) {
+        public Builder vpcId(@Nullable Output<String> vpcId) {
             $.vpcId = vpcId;
             return this;
         }
 
         /**
-         * @param vpcId The ID of the Aiven VPC. Changing this property forces recreation of the resource.
+         * @param vpcId The ID of the Aiven VPC, in the `PROJECT/PROJECT_VPC_ID` format. Exactly one of the fields must be specified: `project` or `vpcId`.
          * 
          * @return builder
          * 
@@ -274,9 +368,6 @@ public final class GetAzureVpcPeeringConnectionArgs extends com.pulumi.resources
             }
             if ($.vnetName == null) {
                 throw new MissingRequiredPropertyException("GetAzureVpcPeeringConnectionArgs", "vnetName");
-            }
-            if ($.vpcId == null) {
-                throw new MissingRequiredPropertyException("GetAzureVpcPeeringConnectionArgs", "vpcId");
             }
             return $;
         }

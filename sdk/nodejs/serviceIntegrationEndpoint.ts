@@ -11,7 +11,7 @@ import * as utilities from "./utilities";
  *
  * Integration endpoints let you send data like metrics and logs from Aiven services to external systems. The `autoscaler` endpoint lets you automatically scale the disk space on your services.
  *
- * After creating an endpoint, use the service integration resource to connect it to a service.
+ * After creating an endpoint, use the service integration resource to connect it to a service. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
  *
  * ## Example Usage
  *
@@ -21,6 +21,9 @@ import * as utilities from "./utilities";
  *
  * // Datadog endpoint
  * const exampleEndpoint = new aiven.ServiceIntegrationEndpoint("example_endpoint", {
+ *     datadogUserConfig: {
+ *         datadogApiKey: datadogApiKey,
+ *     },
  *     project: exampleProject.project,
  *     endpointName: "Datadog endpoint",
  *     endpointType: "datadog",
@@ -42,8 +45,10 @@ import * as utilities from "./utilities";
  * ## Import
  *
  * ```sh
- * $ pulumi import aiven:index/serviceIntegrationEndpoint:ServiceIntegrationEndpoint example_endpoint PROJECT/ID
+ * $ pulumi import aiven:index/serviceIntegrationEndpoint:ServiceIntegrationEndpoint example PROJECT/ENDPOINT_ID
  * ```
+ *
+ * With Terraform 1.12 or later, you can also import using resource identity:
  */
 export class ServiceIntegrationEndpoint extends pulumi.CustomResource {
     /**
@@ -93,15 +98,19 @@ export class ServiceIntegrationEndpoint extends pulumi.CustomResource {
      */
     declare public readonly datadogUserConfig: pulumi.Output<outputs.ServiceIntegrationEndpointDatadogUserConfig | undefined>;
     /**
-     * Backend configuration for the endpoint.
+     * Service integration endpoint backend settings.
      */
     declare public /*out*/ readonly endpointConfig: pulumi.Output<{[key: string]: string}>;
     /**
-     * Name of the service integration endpoint.
+     * Integration endpoint ID.
+     */
+    declare public /*out*/ readonly endpointId: pulumi.Output<string>;
+    /**
+     * Integration endpoint name. Length must be between `1` and `40`. Changing this property forces recreation of the resource.
      */
     declare public readonly endpointName: pulumi.Output<string>;
     /**
-     * The type of service integration endpoint. The possible values are `autoscaler`, `datadog`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalAwsS3`, `externalAzureBlobStorage`, `externalClickhouse`, `externalElasticsearchLogs`, `externalGoogleCloudBigquery`, `externalGoogleCloudLogging`, `externalKafka`, `externalMysql`, `externalObjectStorageConfig`, `externalOpensearchLogs`, `externalPostgresql`, `externalPrometheus`, `externalRedis`, `externalSchemaRegistry`, `externalSumologicLogs`, `jolokia`, `opentelemetry`, `prometheus` and `rsyslog`.
+     * Service integration endpoint type. The possible values are `autoscaler`, `datadog`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalAwsS3`, `externalAzureBlobStorage`, `externalClickhouse`, `externalElasticsearchLogs`, `externalGoogleCloudBigquery`, `externalGoogleCloudLogging`, `externalKafka`, `externalMysql`, `externalObjectStorageConfig`, `externalOpensearchLogs`, `externalPostgresql`, `externalPrometheus`, `externalRedis`, `externalSchemaRegistry`, `externalSumologicLogs`, `jolokia`, `opentelemetry`, `prometheus` and `rsyslog`. Changing this property forces recreation of the resource.
      */
     declare public readonly endpointType: pulumi.Output<string>;
     /**
@@ -173,7 +182,7 @@ export class ServiceIntegrationEndpoint extends pulumi.CustomResource {
      */
     declare public readonly opentelemetryUserConfig: pulumi.Output<outputs.ServiceIntegrationEndpointOpentelemetryUserConfig | undefined>;
     /**
-     * Project the service integration endpoint is in.
+     * Project name. Changing this property forces recreation of the resource.
      */
     declare public readonly project: pulumi.Output<string>;
     /**
@@ -184,6 +193,7 @@ export class ServiceIntegrationEndpoint extends pulumi.CustomResource {
      * Rsyslog user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
      */
     declare public readonly rsyslogUserConfig: pulumi.Output<outputs.ServiceIntegrationEndpointRsyslogUserConfig | undefined>;
+    declare public readonly timeouts: pulumi.Output<outputs.ServiceIntegrationEndpointTimeouts | undefined>;
 
     /**
      * Create a ServiceIntegrationEndpoint resource with the given unique name, arguments, and options.
@@ -201,6 +211,7 @@ export class ServiceIntegrationEndpoint extends pulumi.CustomResource {
             resourceInputs["autoscalerUserConfig"] = state?.autoscalerUserConfig;
             resourceInputs["datadogUserConfig"] = state?.datadogUserConfig;
             resourceInputs["endpointConfig"] = state?.endpointConfig;
+            resourceInputs["endpointId"] = state?.endpointId;
             resourceInputs["endpointName"] = state?.endpointName;
             resourceInputs["endpointType"] = state?.endpointType;
             resourceInputs["externalAwsCloudwatchLogsUserConfig"] = state?.externalAwsCloudwatchLogsUserConfig;
@@ -223,6 +234,7 @@ export class ServiceIntegrationEndpoint extends pulumi.CustomResource {
             resourceInputs["project"] = state?.project;
             resourceInputs["prometheusUserConfig"] = state?.prometheusUserConfig;
             resourceInputs["rsyslogUserConfig"] = state?.rsyslogUserConfig;
+            resourceInputs["timeouts"] = state?.timeouts;
         } else {
             const args = argsOrState as ServiceIntegrationEndpointArgs | undefined;
             if (args?.endpointName === undefined && !opts.urn) {
@@ -258,7 +270,9 @@ export class ServiceIntegrationEndpoint extends pulumi.CustomResource {
             resourceInputs["project"] = args?.project;
             resourceInputs["prometheusUserConfig"] = args?.prometheusUserConfig;
             resourceInputs["rsyslogUserConfig"] = args?.rsyslogUserConfig;
+            resourceInputs["timeouts"] = args?.timeouts;
             resourceInputs["endpointConfig"] = undefined /*out*/;
+            resourceInputs["endpointId"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(ServiceIntegrationEndpoint.__pulumiType, name, resourceInputs, opts);
@@ -278,15 +292,19 @@ export interface ServiceIntegrationEndpointState {
      */
     datadogUserConfig?: pulumi.Input<inputs.ServiceIntegrationEndpointDatadogUserConfig | undefined>;
     /**
-     * Backend configuration for the endpoint.
+     * Service integration endpoint backend settings.
      */
     endpointConfig?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * Name of the service integration endpoint.
+     * Integration endpoint ID.
+     */
+    endpointId?: pulumi.Input<string | undefined>;
+    /**
+     * Integration endpoint name. Length must be between `1` and `40`. Changing this property forces recreation of the resource.
      */
     endpointName?: pulumi.Input<string | undefined>;
     /**
-     * The type of service integration endpoint. The possible values are `autoscaler`, `datadog`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalAwsS3`, `externalAzureBlobStorage`, `externalClickhouse`, `externalElasticsearchLogs`, `externalGoogleCloudBigquery`, `externalGoogleCloudLogging`, `externalKafka`, `externalMysql`, `externalObjectStorageConfig`, `externalOpensearchLogs`, `externalPostgresql`, `externalPrometheus`, `externalRedis`, `externalSchemaRegistry`, `externalSumologicLogs`, `jolokia`, `opentelemetry`, `prometheus` and `rsyslog`.
+     * Service integration endpoint type. The possible values are `autoscaler`, `datadog`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalAwsS3`, `externalAzureBlobStorage`, `externalClickhouse`, `externalElasticsearchLogs`, `externalGoogleCloudBigquery`, `externalGoogleCloudLogging`, `externalKafka`, `externalMysql`, `externalObjectStorageConfig`, `externalOpensearchLogs`, `externalPostgresql`, `externalPrometheus`, `externalRedis`, `externalSchemaRegistry`, `externalSumologicLogs`, `jolokia`, `opentelemetry`, `prometheus` and `rsyslog`. Changing this property forces recreation of the resource.
      */
     endpointType?: pulumi.Input<string | undefined>;
     /**
@@ -358,7 +376,7 @@ export interface ServiceIntegrationEndpointState {
      */
     opentelemetryUserConfig?: pulumi.Input<inputs.ServiceIntegrationEndpointOpentelemetryUserConfig | undefined>;
     /**
-     * Project the service integration endpoint is in.
+     * Project name. Changing this property forces recreation of the resource.
      */
     project?: pulumi.Input<string | undefined>;
     /**
@@ -369,6 +387,7 @@ export interface ServiceIntegrationEndpointState {
      * Rsyslog user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
      */
     rsyslogUserConfig?: pulumi.Input<inputs.ServiceIntegrationEndpointRsyslogUserConfig | undefined>;
+    timeouts?: pulumi.Input<inputs.ServiceIntegrationEndpointTimeouts | undefined>;
 }
 
 /**
@@ -384,11 +403,11 @@ export interface ServiceIntegrationEndpointArgs {
      */
     datadogUserConfig?: pulumi.Input<inputs.ServiceIntegrationEndpointDatadogUserConfig | undefined>;
     /**
-     * Name of the service integration endpoint.
+     * Integration endpoint name. Length must be between `1` and `40`. Changing this property forces recreation of the resource.
      */
     endpointName: pulumi.Input<string>;
     /**
-     * The type of service integration endpoint. The possible values are `autoscaler`, `datadog`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalAwsS3`, `externalAzureBlobStorage`, `externalClickhouse`, `externalElasticsearchLogs`, `externalGoogleCloudBigquery`, `externalGoogleCloudLogging`, `externalKafka`, `externalMysql`, `externalObjectStorageConfig`, `externalOpensearchLogs`, `externalPostgresql`, `externalPrometheus`, `externalRedis`, `externalSchemaRegistry`, `externalSumologicLogs`, `jolokia`, `opentelemetry`, `prometheus` and `rsyslog`.
+     * Service integration endpoint type. The possible values are `autoscaler`, `datadog`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalAwsS3`, `externalAzureBlobStorage`, `externalClickhouse`, `externalElasticsearchLogs`, `externalGoogleCloudBigquery`, `externalGoogleCloudLogging`, `externalKafka`, `externalMysql`, `externalObjectStorageConfig`, `externalOpensearchLogs`, `externalPostgresql`, `externalPrometheus`, `externalRedis`, `externalSchemaRegistry`, `externalSumologicLogs`, `jolokia`, `opentelemetry`, `prometheus` and `rsyslog`. Changing this property forces recreation of the resource.
      */
     endpointType: pulumi.Input<string>;
     /**
@@ -460,7 +479,7 @@ export interface ServiceIntegrationEndpointArgs {
      */
     opentelemetryUserConfig?: pulumi.Input<inputs.ServiceIntegrationEndpointOpentelemetryUserConfig | undefined>;
     /**
-     * Project the service integration endpoint is in.
+     * Project name. Changing this property forces recreation of the resource.
      */
     project: pulumi.Input<string>;
     /**
@@ -471,4 +490,5 @@ export interface ServiceIntegrationEndpointArgs {
      * Rsyslog user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
      */
     rsyslogUserConfig?: pulumi.Input<inputs.ServiceIntegrationEndpointRsyslogUserConfig | undefined>;
+    timeouts?: pulumi.Input<inputs.ServiceIntegrationEndpointTimeouts | undefined>;
 }

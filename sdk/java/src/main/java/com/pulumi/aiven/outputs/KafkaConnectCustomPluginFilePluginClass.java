@@ -37,12 +37,12 @@ public final class KafkaConnectCustomPluginFilePluginClass {
      */
     private @Nullable String docUrl;
     /**
-     * @return Fully qualified connector class name. Immutable after creation.
+     * @return Fully qualified plugin class name. Immutable after creation.
      * 
      */
     private @Nullable String pluginClass;
     /**
-     * @return Type of plugin class: source, sink, transformation. The possible values are `sink`, `source` and `transformation`.
+     * @return Type of plugin class: source, sink, transformation, predicate, converter, `headerConverter`. The possible values are `converter`, `headerConverter`, `predicate`, `sink`, `source` and `transformation`.
      * 
      */
     private @Nullable String pluginClassType;
@@ -99,14 +99,14 @@ public final class KafkaConnectCustomPluginFilePluginClass {
         return Optional.ofNullable(this.docUrl);
     }
     /**
-     * @return Fully qualified connector class name. Immutable after creation.
+     * @return Fully qualified plugin class name. Immutable after creation.
      * 
      */
     public Optional<String> pluginClass() {
         return Optional.ofNullable(this.pluginClass);
     }
     /**
-     * @return Type of plugin class: source, sink, transformation. The possible values are `sink`, `source` and `transformation`.
+     * @return Type of plugin class: source, sink, transformation, predicate, converter, `headerConverter`. The possible values are `converter`, `headerConverter`, `predicate`, `sink`, `source` and `transformation`.
      * 
      */
     public Optional<String> pluginClassType() {

@@ -31,8 +31,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
- * import com.pulumi.aiven.Organization;
- * import com.pulumi.aiven.OrganizationArgs;
+ * import com.pulumi.aiven.AivenFunctions;
+ * import com.pulumi.aiven.inputs.GetOrganizationArgs;
  * import com.pulumi.aiven.OrganizationAddress;
  * import com.pulumi.aiven.OrganizationAddressArgs;
  * import com.pulumi.aiven.OrganizationBillingGroup;
@@ -53,12 +53,12 @@ import javax.annotation.Nullable;
  *     }}{@code
  * 
  *     public static void stack(Context ctx) }{{@code
- *         var exampleOrganization = new Organization("exampleOrganization", OrganizationArgs.builder()
+ *         final var example = AivenFunctions.getOrganization(GetOrganizationArgs.builder()
  *             .name("Aiven Ltd")
  *             .build());
  * 
  *         var exampleOrganizationAddress = new OrganizationAddress("exampleOrganizationAddress", OrganizationAddressArgs.builder()
- *             .organizationId(exampleOrganization.id())
+ *             .organizationId(example.id())
  *             .addressLines(            
  *                 "Street 1",
  *                 "Street 2")
@@ -67,7 +67,7 @@ import javax.annotation.Nullable;
  *             .name("Aiven Oy")
  *             .build());
  * 
- *         var example = new OrganizationBillingGroup("example", OrganizationBillingGroupArgs.builder()
+ *         var exampleOrganizationBillingGroup = new OrganizationBillingGroup("exampleOrganizationBillingGroup", OrganizationBillingGroupArgs.builder()
  *             .paymentMethod(OrganizationBillingGroupPaymentMethodArgs.builder()
  *                 .paymentMethodId("pm4b1ff1ceeaa")
  *                 .paymentMethodType("credit_card")
@@ -78,7 +78,7 @@ import javax.annotation.Nullable;
  *             .billingEmails(OrganizationBillingGroupBillingEmailArgs.builder()
  *                 .email("jane}{@literal @}{@code example.com")
  *                 .build())
- *             .organizationId(exampleOrganization.id())
+ *             .organizationId(example.id())
  *             .billingAddressId(exampleOrganizationAddress.addressId())
  *             .shippingAddressId(exampleOrganizationAddress.addressId())
  *             .billingGroupName("Default billing group for the organization")
@@ -96,6 +96,8 @@ import javax.annotation.Nullable;
  * ```sh
  * $ pulumi import aiven:index/organizationBillingGroup:OrganizationBillingGroup example ORGANIZATION_ID/BILLING_GROUP_ID
  * ```
+ * 
+ * With Terraform 1.12 or later, you can also import using resource identity:
  * 
  */
 @ResourceType(type="aiven:index/organizationBillingGroup:OrganizationBillingGroup")
@@ -115,28 +117,28 @@ public class OrganizationBillingGroup extends com.pulumi.resources.CustomResourc
         return this.billingAddressId;
     }
     /**
-     * List of billing contact emails.
+     * List of billing contact emails
      * 
      */
     @Export(name="billingContactEmails", refs={List.class,OrganizationBillingGroupBillingContactEmail.class}, tree="[0,1]")
     private Output<List<OrganizationBillingGroupBillingContactEmail>> billingContactEmails;
 
     /**
-     * @return List of billing contact emails.
+     * @return List of billing contact emails
      * 
      */
     public Output<List<OrganizationBillingGroupBillingContactEmail>> billingContactEmails() {
         return this.billingContactEmails;
     }
     /**
-     * List of billing contact emails.
+     * List of billing contact emails
      * 
      */
     @Export(name="billingEmails", refs={List.class,OrganizationBillingGroupBillingEmail.class}, tree="[0,1]")
     private Output<List<OrganizationBillingGroupBillingEmail>> billingEmails;
 
     /**
-     * @return List of billing contact emails.
+     * @return List of billing contact emails
      * 
      */
     public Output<List<OrganizationBillingGroupBillingEmail>> billingEmails() {
@@ -213,14 +215,14 @@ public class OrganizationBillingGroup extends com.pulumi.resources.CustomResourc
         return this.organizationId;
     }
     /**
-     * Payment method.
+     * Payment method
      * 
      */
     @Export(name="paymentMethod", refs={OrganizationBillingGroupPaymentMethod.class}, tree="[0]")
     private Output<OrganizationBillingGroupPaymentMethod> paymentMethod;
 
     /**
-     * @return Payment method.
+     * @return Payment method
      * 
      */
     public Output<OrganizationBillingGroupPaymentMethod> paymentMethod() {

@@ -18,14 +18,14 @@ public final class ServiceIntegrationEndpointExternalObjectStorageConfigUserConf
     public static final ServiceIntegrationEndpointExternalObjectStorageConfigUserConfigArgs Empty = new ServiceIntegrationEndpointExternalObjectStorageConfigUserConfigArgs();
 
     /**
-     * Azure account secret key (Azure only). Example: `YWNjb3VudCBrZXkgZXhhbXBsZQ==`.
+     * Azure account secret key (Azure only). Maximum length: `256`. Example: `YWNjb3VudCBrZXkgZXhhbXBsZQ==`.
      * 
      */
     @Import(name="accountKey")
     private @Nullable Output<String> accountKey;
 
     /**
-     * @return Azure account secret key (Azure only). Example: `YWNjb3VudCBrZXkgZXhhbXBsZQ==`.
+     * @return Azure account secret key (Azure only). Maximum length: `256`. Example: `YWNjb3VudCBrZXkgZXhhbXBsZQ==`.
      * 
      */
     public Optional<Output<String>> accountKey() {
@@ -33,14 +33,14 @@ public final class ServiceIntegrationEndpointExternalObjectStorageConfigUserConf
     }
 
     /**
-     * Azure account name (Azure only). Example: `myazureaccount`.
+     * Azure account name (Azure only). Maximum length: `256`. Example: `myazureaccount`.
      * 
      */
     @Import(name="accountName")
     private @Nullable Output<String> accountName;
 
     /**
-     * @return Azure account name (Azure only). Example: `myazureaccount`.
+     * @return Azure account name (Azure only). Maximum length: `256`. Example: `myazureaccount`.
      * 
      */
     public Optional<Output<String>> accountName() {
@@ -48,14 +48,14 @@ public final class ServiceIntegrationEndpointExternalObjectStorageConfigUserConf
     }
 
     /**
-     * AWS access key ID (S3 only). Example: `AKIAIOSFODNN7EXAMPLE`.
+     * AWS access key ID (S3 only). Maximum length: `128`. Example: `AKIAIOSFODNN7EXAMPLE`.
      * 
      */
     @Import(name="awsAccessKeyId")
     private @Nullable Output<String> awsAccessKeyId;
 
     /**
-     * @return AWS access key ID (S3 only). Example: `AKIAIOSFODNN7EXAMPLE`.
+     * @return AWS access key ID (S3 only). Maximum length: `128`. Example: `AKIAIOSFODNN7EXAMPLE`.
      * 
      */
     public Optional<Output<String>> awsAccessKeyId() {
@@ -63,14 +63,14 @@ public final class ServiceIntegrationEndpointExternalObjectStorageConfigUserConf
     }
 
     /**
-     * AWS secret access key (S3 only). Example: `wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY`.
+     * AWS secret access key (S3 only). Maximum length: `128`. Example: `wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY`.
      * 
      */
     @Import(name="awsSecretAccessKey")
     private @Nullable Output<String> awsSecretAccessKey;
 
     /**
-     * @return AWS secret access key (S3 only). Example: `wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY`.
+     * @return AWS secret access key (S3 only). Maximum length: `128`. Example: `wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY`.
      * 
      */
     public Optional<Output<String>> awsSecretAccessKey() {
@@ -78,14 +78,14 @@ public final class ServiceIntegrationEndpointExternalObjectStorageConfigUserConf
     }
 
     /**
-     * Bucket name. Example: `my-thanos-bucket`.
+     * Bucket name. Maximum length: `256`. Example: `my-thanos-bucket`.
      * 
      */
     @Import(name="bucketName")
     private @Nullable Output<String> bucketName;
 
     /**
-     * @return Bucket name. Example: `my-thanos-bucket`.
+     * @return Bucket name. Maximum length: `256`. Example: `my-thanos-bucket`.
      * 
      */
     public Optional<Output<String>> bucketName() {
@@ -93,14 +93,14 @@ public final class ServiceIntegrationEndpointExternalObjectStorageConfigUserConf
     }
 
     /**
-     * Google service account credentials JSON (Google Cloud Storage only). Example: `{&#34;type&#34;: &#34;serviceAccount&#34;, ...`.
+     * Google service account credentials JSON (Google Cloud Storage only). Maximum length: `4096`. Example: `{&#34;type&#34;: &#34;serviceAccount&#34;, ...`.
      * 
      */
     @Import(name="credentials")
     private @Nullable Output<String> credentials;
 
     /**
-     * @return Google service account credentials JSON (Google Cloud Storage only). Example: `{&#34;type&#34;: &#34;serviceAccount&#34;, ...`.
+     * @return Google service account credentials JSON (Google Cloud Storage only). Maximum length: `4096`. Example: `{&#34;type&#34;: &#34;serviceAccount&#34;, ...`.
      * 
      */
     public Optional<Output<String>> credentials() {
@@ -108,14 +108,14 @@ public final class ServiceIntegrationEndpointExternalObjectStorageConfigUserConf
     }
 
     /**
-     * S3-compatible endpoint host (S3 only). Example: `s3.eu-west-1.amazonaws.com`.
+     * S3-compatible endpoint host (S3 only). Maximum length: `2048`. Example: `s3.eu-west-1.amazonaws.com`.
      * 
      */
     @Import(name="host")
     private @Nullable Output<String> host;
 
     /**
-     * @return S3-compatible endpoint host (S3 only). Example: `s3.eu-west-1.amazonaws.com`.
+     * @return S3-compatible endpoint host (S3 only). Maximum length: `2048`. Example: `s3.eu-west-1.amazonaws.com`.
      * 
      */
     public Optional<Output<String>> host() {
@@ -123,14 +123,14 @@ public final class ServiceIntegrationEndpointExternalObjectStorageConfigUserConf
     }
 
     /**
-     * S3-compatible endpoint port (S3 only). Example: `443`.
+     * S3-compatible endpoint port (S3 only). Value must be between `1` and `65535`. Example: `443`.
      * 
      */
     @Import(name="port")
     private @Nullable Output<Integer> port;
 
     /**
-     * @return S3-compatible endpoint port (S3 only). Example: `443`.
+     * @return S3-compatible endpoint port (S3 only). Value must be between `1` and `65535`. Example: `443`.
      * 
      */
     public Optional<Output<Integer>> port() {
@@ -138,14 +138,14 @@ public final class ServiceIntegrationEndpointExternalObjectStorageConfigUserConf
     }
 
     /**
-     * Object storage prefix / path. Example: `thanos-data/`.
+     * Object storage prefix / path. Maximum length: `256`. Example: `thanos-data/`.
      * 
      */
     @Import(name="prefix")
     private @Nullable Output<String> prefix;
 
     /**
-     * @return Object storage prefix / path. Example: `thanos-data/`.
+     * @return Object storage prefix / path. Maximum length: `256`. Example: `thanos-data/`.
      * 
      */
     public Optional<Output<String>> prefix() {
@@ -153,14 +153,14 @@ public final class ServiceIntegrationEndpointExternalObjectStorageConfigUserConf
     }
 
     /**
-     * GCP project ID (Google Cloud Storage only). Example: `my-gcp-project`.
+     * GCP project ID (Google Cloud Storage only). Maximum length: `256`. Example: `my-gcp-project`.
      * 
      */
     @Import(name="projectId")
     private @Nullable Output<String> projectId;
 
     /**
-     * @return GCP project ID (Google Cloud Storage only). Example: `my-gcp-project`.
+     * @return GCP project ID (Google Cloud Storage only). Maximum length: `256`. Example: `my-gcp-project`.
      * 
      */
     public Optional<Output<String>> projectId() {
@@ -168,14 +168,14 @@ public final class ServiceIntegrationEndpointExternalObjectStorageConfigUserConf
     }
 
     /**
-     * AWS S3 region (S3 only). Example: `eu-west-1`.
+     * AWS S3 region (S3 only). Maximum length: `256`. Example: `eu-west-1`.
      * 
      */
     @Import(name="region")
     private @Nullable Output<String> region;
 
     /**
-     * @return AWS S3 region (S3 only). Example: `eu-west-1`.
+     * @return AWS S3 region (S3 only). Maximum length: `256`. Example: `eu-west-1`.
      * 
      */
     public Optional<Output<String>> region() {
@@ -183,14 +183,14 @@ public final class ServiceIntegrationEndpointExternalObjectStorageConfigUserConf
     }
 
     /**
-     * Enum: `azure`, `google`, `s3`. Object storage type.
+     * Object storage type. The possible values are `azure`, `google` and `s3`.
      * 
      */
     @Import(name="storageType", required=true)
     private Output<String> storageType;
 
     /**
-     * @return Enum: `azure`, `google`, `s3`. Object storage type.
+     * @return Object storage type. The possible values are `azure`, `google` and `s3`.
      * 
      */
     public Output<String> storageType() {
@@ -233,7 +233,7 @@ public final class ServiceIntegrationEndpointExternalObjectStorageConfigUserConf
         }
 
         /**
-         * @param accountKey Azure account secret key (Azure only). Example: `YWNjb3VudCBrZXkgZXhhbXBsZQ==`.
+         * @param accountKey Azure account secret key (Azure only). Maximum length: `256`. Example: `YWNjb3VudCBrZXkgZXhhbXBsZQ==`.
          * 
          * @return builder
          * 
@@ -244,7 +244,7 @@ public final class ServiceIntegrationEndpointExternalObjectStorageConfigUserConf
         }
 
         /**
-         * @param accountKey Azure account secret key (Azure only). Example: `YWNjb3VudCBrZXkgZXhhbXBsZQ==`.
+         * @param accountKey Azure account secret key (Azure only). Maximum length: `256`. Example: `YWNjb3VudCBrZXkgZXhhbXBsZQ==`.
          * 
          * @return builder
          * 
@@ -254,7 +254,7 @@ public final class ServiceIntegrationEndpointExternalObjectStorageConfigUserConf
         }
 
         /**
-         * @param accountName Azure account name (Azure only). Example: `myazureaccount`.
+         * @param accountName Azure account name (Azure only). Maximum length: `256`. Example: `myazureaccount`.
          * 
          * @return builder
          * 
@@ -265,7 +265,7 @@ public final class ServiceIntegrationEndpointExternalObjectStorageConfigUserConf
         }
 
         /**
-         * @param accountName Azure account name (Azure only). Example: `myazureaccount`.
+         * @param accountName Azure account name (Azure only). Maximum length: `256`. Example: `myazureaccount`.
          * 
          * @return builder
          * 
@@ -275,7 +275,7 @@ public final class ServiceIntegrationEndpointExternalObjectStorageConfigUserConf
         }
 
         /**
-         * @param awsAccessKeyId AWS access key ID (S3 only). Example: `AKIAIOSFODNN7EXAMPLE`.
+         * @param awsAccessKeyId AWS access key ID (S3 only). Maximum length: `128`. Example: `AKIAIOSFODNN7EXAMPLE`.
          * 
          * @return builder
          * 
@@ -286,7 +286,7 @@ public final class ServiceIntegrationEndpointExternalObjectStorageConfigUserConf
         }
 
         /**
-         * @param awsAccessKeyId AWS access key ID (S3 only). Example: `AKIAIOSFODNN7EXAMPLE`.
+         * @param awsAccessKeyId AWS access key ID (S3 only). Maximum length: `128`. Example: `AKIAIOSFODNN7EXAMPLE`.
          * 
          * @return builder
          * 
@@ -296,7 +296,7 @@ public final class ServiceIntegrationEndpointExternalObjectStorageConfigUserConf
         }
 
         /**
-         * @param awsSecretAccessKey AWS secret access key (S3 only). Example: `wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY`.
+         * @param awsSecretAccessKey AWS secret access key (S3 only). Maximum length: `128`. Example: `wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY`.
          * 
          * @return builder
          * 
@@ -307,7 +307,7 @@ public final class ServiceIntegrationEndpointExternalObjectStorageConfigUserConf
         }
 
         /**
-         * @param awsSecretAccessKey AWS secret access key (S3 only). Example: `wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY`.
+         * @param awsSecretAccessKey AWS secret access key (S3 only). Maximum length: `128`. Example: `wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY`.
          * 
          * @return builder
          * 
@@ -317,7 +317,7 @@ public final class ServiceIntegrationEndpointExternalObjectStorageConfigUserConf
         }
 
         /**
-         * @param bucketName Bucket name. Example: `my-thanos-bucket`.
+         * @param bucketName Bucket name. Maximum length: `256`. Example: `my-thanos-bucket`.
          * 
          * @return builder
          * 
@@ -328,7 +328,7 @@ public final class ServiceIntegrationEndpointExternalObjectStorageConfigUserConf
         }
 
         /**
-         * @param bucketName Bucket name. Example: `my-thanos-bucket`.
+         * @param bucketName Bucket name. Maximum length: `256`. Example: `my-thanos-bucket`.
          * 
          * @return builder
          * 
@@ -338,7 +338,7 @@ public final class ServiceIntegrationEndpointExternalObjectStorageConfigUserConf
         }
 
         /**
-         * @param credentials Google service account credentials JSON (Google Cloud Storage only). Example: `{&#34;type&#34;: &#34;serviceAccount&#34;, ...`.
+         * @param credentials Google service account credentials JSON (Google Cloud Storage only). Maximum length: `4096`. Example: `{&#34;type&#34;: &#34;serviceAccount&#34;, ...`.
          * 
          * @return builder
          * 
@@ -349,7 +349,7 @@ public final class ServiceIntegrationEndpointExternalObjectStorageConfigUserConf
         }
 
         /**
-         * @param credentials Google service account credentials JSON (Google Cloud Storage only). Example: `{&#34;type&#34;: &#34;serviceAccount&#34;, ...`.
+         * @param credentials Google service account credentials JSON (Google Cloud Storage only). Maximum length: `4096`. Example: `{&#34;type&#34;: &#34;serviceAccount&#34;, ...`.
          * 
          * @return builder
          * 
@@ -359,7 +359,7 @@ public final class ServiceIntegrationEndpointExternalObjectStorageConfigUserConf
         }
 
         /**
-         * @param host S3-compatible endpoint host (S3 only). Example: `s3.eu-west-1.amazonaws.com`.
+         * @param host S3-compatible endpoint host (S3 only). Maximum length: `2048`. Example: `s3.eu-west-1.amazonaws.com`.
          * 
          * @return builder
          * 
@@ -370,7 +370,7 @@ public final class ServiceIntegrationEndpointExternalObjectStorageConfigUserConf
         }
 
         /**
-         * @param host S3-compatible endpoint host (S3 only). Example: `s3.eu-west-1.amazonaws.com`.
+         * @param host S3-compatible endpoint host (S3 only). Maximum length: `2048`. Example: `s3.eu-west-1.amazonaws.com`.
          * 
          * @return builder
          * 
@@ -380,7 +380,7 @@ public final class ServiceIntegrationEndpointExternalObjectStorageConfigUserConf
         }
 
         /**
-         * @param port S3-compatible endpoint port (S3 only). Example: `443`.
+         * @param port S3-compatible endpoint port (S3 only). Value must be between `1` and `65535`. Example: `443`.
          * 
          * @return builder
          * 
@@ -391,7 +391,7 @@ public final class ServiceIntegrationEndpointExternalObjectStorageConfigUserConf
         }
 
         /**
-         * @param port S3-compatible endpoint port (S3 only). Example: `443`.
+         * @param port S3-compatible endpoint port (S3 only). Value must be between `1` and `65535`. Example: `443`.
          * 
          * @return builder
          * 
@@ -401,7 +401,7 @@ public final class ServiceIntegrationEndpointExternalObjectStorageConfigUserConf
         }
 
         /**
-         * @param prefix Object storage prefix / path. Example: `thanos-data/`.
+         * @param prefix Object storage prefix / path. Maximum length: `256`. Example: `thanos-data/`.
          * 
          * @return builder
          * 
@@ -412,7 +412,7 @@ public final class ServiceIntegrationEndpointExternalObjectStorageConfigUserConf
         }
 
         /**
-         * @param prefix Object storage prefix / path. Example: `thanos-data/`.
+         * @param prefix Object storage prefix / path. Maximum length: `256`. Example: `thanos-data/`.
          * 
          * @return builder
          * 
@@ -422,7 +422,7 @@ public final class ServiceIntegrationEndpointExternalObjectStorageConfigUserConf
         }
 
         /**
-         * @param projectId GCP project ID (Google Cloud Storage only). Example: `my-gcp-project`.
+         * @param projectId GCP project ID (Google Cloud Storage only). Maximum length: `256`. Example: `my-gcp-project`.
          * 
          * @return builder
          * 
@@ -433,7 +433,7 @@ public final class ServiceIntegrationEndpointExternalObjectStorageConfigUserConf
         }
 
         /**
-         * @param projectId GCP project ID (Google Cloud Storage only). Example: `my-gcp-project`.
+         * @param projectId GCP project ID (Google Cloud Storage only). Maximum length: `256`. Example: `my-gcp-project`.
          * 
          * @return builder
          * 
@@ -443,7 +443,7 @@ public final class ServiceIntegrationEndpointExternalObjectStorageConfigUserConf
         }
 
         /**
-         * @param region AWS S3 region (S3 only). Example: `eu-west-1`.
+         * @param region AWS S3 region (S3 only). Maximum length: `256`. Example: `eu-west-1`.
          * 
          * @return builder
          * 
@@ -454,7 +454,7 @@ public final class ServiceIntegrationEndpointExternalObjectStorageConfigUserConf
         }
 
         /**
-         * @param region AWS S3 region (S3 only). Example: `eu-west-1`.
+         * @param region AWS S3 region (S3 only). Maximum length: `256`. Example: `eu-west-1`.
          * 
          * @return builder
          * 
@@ -464,7 +464,7 @@ public final class ServiceIntegrationEndpointExternalObjectStorageConfigUserConf
         }
 
         /**
-         * @param storageType Enum: `azure`, `google`, `s3`. Object storage type.
+         * @param storageType Object storage type. The possible values are `azure`, `google` and `s3`.
          * 
          * @return builder
          * 
@@ -475,7 +475,7 @@ public final class ServiceIntegrationEndpointExternalObjectStorageConfigUserConf
         }
 
         /**
-         * @param storageType Enum: `azure`, `google`, `s3`. Object storage type.
+         * @param storageType Object storage type. The possible values are `azure`, `google` and `s3`.
          * 
          * @return builder
          * 

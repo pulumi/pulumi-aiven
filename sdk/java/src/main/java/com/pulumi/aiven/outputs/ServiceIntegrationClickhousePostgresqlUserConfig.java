@@ -12,14 +12,14 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ServiceIntegrationClickhousePostgresqlUserConfig {
     /**
-     * @return Databases to expose
+     * @return Databases to expose. The default value is `[map[database:defaultdb schema:public]]`
      * 
      */
     private @Nullable List<ServiceIntegrationClickhousePostgresqlUserConfigDatabase> databases;
 
     private ServiceIntegrationClickhousePostgresqlUserConfig() {}
     /**
-     * @return Databases to expose
+     * @return Databases to expose. The default value is `[map[database:defaultdb schema:public]]`
      * 
      */
     public List<ServiceIntegrationClickhousePostgresqlUserConfigDatabase> databases() {

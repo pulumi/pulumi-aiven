@@ -33,12 +33,12 @@ public final class GetThanosThanosUserConfigQuery {
      */
     private @Nullable String queryTimeout;
     /**
-     * @return The maximum samples allowed for a single Series request. The Series call fails if this limit is exceeded. Set to 0 for no limit. NOTE: For efficiency, the limit is internally implemented as &#39;chunks limit&#39; considering each chunk contains a maximum of 120 samples. The default value is 100 * store.limits.request-series. Default: `0`.
+     * @return The maximum samples allowed for a single Series request. The Series call fails if this limit is exceeded. Set to 0 for no limit. NOTE: For efficiency, the limit is internally implemented as &#39;chunks limit&#39; considering each chunk contains a maximum of 120 samples. The default value is 100 `*` store.limits.request-series. Default: `0`.
      * 
      */
     private @Nullable Integer storeLimitsRequestSamples;
     /**
-     * @return The maximum series allowed for a single Series request. The Series call fails if this limit is exceeded. Set to 0 for no limit. The default value is 1000 * cpu_count. Default: `0`.
+     * @return The maximum series allowed for a single Series request. The Series call fails if this limit is exceeded. Set to 0 for no limit. The default value is 1000 `*` `cpuCount`. Default: `0`.
      * 
      */
     private @Nullable Integer storeLimitsRequestSeries;
@@ -73,14 +73,14 @@ public final class GetThanosThanosUserConfigQuery {
         return Optional.ofNullable(this.queryTimeout);
     }
     /**
-     * @return The maximum samples allowed for a single Series request. The Series call fails if this limit is exceeded. Set to 0 for no limit. NOTE: For efficiency, the limit is internally implemented as &#39;chunks limit&#39; considering each chunk contains a maximum of 120 samples. The default value is 100 * store.limits.request-series. Default: `0`.
+     * @return The maximum samples allowed for a single Series request. The Series call fails if this limit is exceeded. Set to 0 for no limit. NOTE: For efficiency, the limit is internally implemented as &#39;chunks limit&#39; considering each chunk contains a maximum of 120 samples. The default value is 100 `*` store.limits.request-series. Default: `0`.
      * 
      */
     public Optional<Integer> storeLimitsRequestSamples() {
         return Optional.ofNullable(this.storeLimitsRequestSamples);
     }
     /**
-     * @return The maximum series allowed for a single Series request. The Series call fails if this limit is exceeded. Set to 0 for no limit. The default value is 1000 * cpu_count. Default: `0`.
+     * @return The maximum series allowed for a single Series request. The Series call fails if this limit is exceeded. Set to 0 for no limit. The default value is 1000 `*` `cpuCount`. Default: `0`.
      * 
      */
     public Optional<Integer> storeLimitsRequestSeries() {

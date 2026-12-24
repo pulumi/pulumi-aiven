@@ -40,7 +40,7 @@ public final class GetServicePlanListServicePlan {
      */
     private Integer primaryCount;
     /**
-     * @return Service plan hourly price per cloud region.
+     * @return Service plan hourly price per cloud region
      * 
      */
     private Map<String,GetServicePlanListServicePlanRegions> regions;
@@ -97,7 +97,7 @@ public final class GetServicePlanListServicePlan {
         return this.primaryCount;
     }
     /**
-     * @return Service plan hourly price per cloud region.
+     * @return Service plan hourly price per cloud region
      * 
      */
     public Map<String,GetServicePlanListServicePlanRegions> regions() {

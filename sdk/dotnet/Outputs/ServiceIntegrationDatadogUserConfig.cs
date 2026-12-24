@@ -18,11 +18,11 @@ namespace Pulumi.Aiven.Outputs
         /// </summary>
         public readonly bool? DatadogDbmEnabled;
         /// <summary>
-        /// Enable collection of PL/pgSQL function metrics from pg*stat*user_functions. Requires `TrackFunctions` to be set to `Pl` or `All` in the service configuration.
+        /// Enable collection of PL/pgSQL function metrics from `PgStatUserFunctions`. Requires `TrackFunctions` to be set to `Pl` or `All` in the service configuration.
         /// </summary>
         public readonly bool? DatadogFunctionMetricsEnabled;
         /// <summary>
-        /// Database the Datadog PostgreSQL check connects to. Relation metrics are collected only from this database. The main service database is used when unset. Database Monitoring collects query statistics from every database regardless of this option. Example: `Defaultdb`.
+        /// Database the Datadog PostgreSQL check connects to. Relation metrics are collected only from this database. The main service database is used when unset. Database Monitoring collects query statistics from every database regardless of this option. Maximum length: `63`. Must match pattern: `^[_A-Za-z0-9][-_A-Za-z0-9]{0,62}$`. Example: `Defaultdb`.
         /// </summary>
         public readonly string? DatadogPgDbname;
         /// <summary>
@@ -54,15 +54,15 @@ namespace Pulumi.Aiven.Outputs
         /// </summary>
         public readonly ImmutableArray<string> IncludeTopics;
         /// <summary>
-        /// List of custom metrics.
+        /// List of custom metrics. The possible values are `kafka.log.log_end_offset`, `kafka.log.log_size` and `kafka.log.log_start_offset`.
         /// </summary>
         public readonly ImmutableArray<string> KafkaCustomMetrics;
         /// <summary>
-        /// Maximum number of JMX metrics to send. Example: `2000`.
+        /// Maximum number of JMX metrics to send. Value must be between `10` and `100000`. Example: `2000`.
         /// </summary>
         public readonly int? MaxJmxMetrics;
         /// <summary>
-        /// List of custom metrics.
+        /// List of custom metrics. The possible value is `kafka_mirrormaker_summary.replication_lag`.
         /// </summary>
         public readonly ImmutableArray<string> MirrormakerCustomMetrics;
         /// <summary>

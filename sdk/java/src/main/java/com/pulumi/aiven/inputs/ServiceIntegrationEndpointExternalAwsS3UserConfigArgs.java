@@ -15,14 +15,14 @@ public final class ServiceIntegrationEndpointExternalAwsS3UserConfigArgs extends
     public static final ServiceIntegrationEndpointExternalAwsS3UserConfigArgs Empty = new ServiceIntegrationEndpointExternalAwsS3UserConfigArgs();
 
     /**
-     * Access Key Id. Example: `AAAAAAAAAAAAAAAAAAA`.
+     * Access Key Id. Maximum length: `128`. Must match pattern: `^[A-Z0-9]+$`. Example: `AAAAAAAAAAAAAAAAAAA`.
      * 
      */
     @Import(name="accessKeyId", required=true)
     private Output<String> accessKeyId;
 
     /**
-     * @return Access Key Id. Example: `AAAAAAAAAAAAAAAAAAA`.
+     * @return Access Key Id. Maximum length: `128`. Must match pattern: `^[A-Z0-9]+$`. Example: `AAAAAAAAAAAAAAAAAAA`.
      * 
      */
     public Output<String> accessKeyId() {
@@ -30,14 +30,14 @@ public final class ServiceIntegrationEndpointExternalAwsS3UserConfigArgs extends
     }
 
     /**
-     * Secret Access Key. Example: `AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA`.
+     * Secret Access Key. Maximum length: `128`. Must match pattern: `^[A-Za-z0-9/+=]+$`. Example: `AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA`.
      * 
      */
     @Import(name="secretAccessKey", required=true)
     private Output<String> secretAccessKey;
 
     /**
-     * @return Secret Access Key. Example: `AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA`.
+     * @return Secret Access Key. Maximum length: `128`. Must match pattern: `^[A-Za-z0-9/+=]+$`. Example: `AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA`.
      * 
      */
     public Output<String> secretAccessKey() {
@@ -45,14 +45,14 @@ public final class ServiceIntegrationEndpointExternalAwsS3UserConfigArgs extends
     }
 
     /**
-     * S3-compatible bucket URL. Example: `https://mybucket.s3-myregion.amazonaws.com/mydataset/`.
+     * S3-compatible bucket URL. Maximum length: `2048`. Example: `https://mybucket.s3-myregion.amazonaws.com/mydataset/`.
      * 
      */
     @Import(name="url", required=true)
     private Output<String> url;
 
     /**
-     * @return S3-compatible bucket URL. Example: `https://mybucket.s3-myregion.amazonaws.com/mydataset/`.
+     * @return S3-compatible bucket URL. Maximum length: `2048`. Example: `https://mybucket.s3-myregion.amazonaws.com/mydataset/`.
      * 
      */
     public Output<String> url() {
@@ -86,7 +86,7 @@ public final class ServiceIntegrationEndpointExternalAwsS3UserConfigArgs extends
         }
 
         /**
-         * @param accessKeyId Access Key Id. Example: `AAAAAAAAAAAAAAAAAAA`.
+         * @param accessKeyId Access Key Id. Maximum length: `128`. Must match pattern: `^[A-Z0-9]+$`. Example: `AAAAAAAAAAAAAAAAAAA`.
          * 
          * @return builder
          * 
@@ -97,7 +97,7 @@ public final class ServiceIntegrationEndpointExternalAwsS3UserConfigArgs extends
         }
 
         /**
-         * @param accessKeyId Access Key Id. Example: `AAAAAAAAAAAAAAAAAAA`.
+         * @param accessKeyId Access Key Id. Maximum length: `128`. Must match pattern: `^[A-Z0-9]+$`. Example: `AAAAAAAAAAAAAAAAAAA`.
          * 
          * @return builder
          * 
@@ -107,7 +107,7 @@ public final class ServiceIntegrationEndpointExternalAwsS3UserConfigArgs extends
         }
 
         /**
-         * @param secretAccessKey Secret Access Key. Example: `AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA`.
+         * @param secretAccessKey Secret Access Key. Maximum length: `128`. Must match pattern: `^[A-Za-z0-9/+=]+$`. Example: `AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA`.
          * 
          * @return builder
          * 
@@ -118,7 +118,7 @@ public final class ServiceIntegrationEndpointExternalAwsS3UserConfigArgs extends
         }
 
         /**
-         * @param secretAccessKey Secret Access Key. Example: `AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA`.
+         * @param secretAccessKey Secret Access Key. Maximum length: `128`. Must match pattern: `^[A-Za-z0-9/+=]+$`. Example: `AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA`.
          * 
          * @return builder
          * 
@@ -128,7 +128,7 @@ public final class ServiceIntegrationEndpointExternalAwsS3UserConfigArgs extends
         }
 
         /**
-         * @param url S3-compatible bucket URL. Example: `https://mybucket.s3-myregion.amazonaws.com/mydataset/`.
+         * @param url S3-compatible bucket URL. Maximum length: `2048`. Example: `https://mybucket.s3-myregion.amazonaws.com/mydataset/`.
          * 
          * @return builder
          * 
@@ -139,7 +139,7 @@ public final class ServiceIntegrationEndpointExternalAwsS3UserConfigArgs extends
         }
 
         /**
-         * @param url S3-compatible bucket URL. Example: `https://mybucket.s3-myregion.amazonaws.com/mydataset/`.
+         * @param url S3-compatible bucket URL. Maximum length: `2048`. Example: `https://mybucket.s3-myregion.amazonaws.com/mydataset/`.
          * 
          * @return builder
          * 

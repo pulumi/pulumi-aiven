@@ -73,7 +73,7 @@ public final class GetBillingGroupResult {
      */
     private String copyFromBillingGroup;
     /**
-     * @return Two letter country code for billing country.
+     * @return Two letter ISO country code.
      * 
      */
     private String countryCode;
@@ -191,7 +191,7 @@ public final class GetBillingGroupResult {
         return this.copyFromBillingGroup;
     }
     /**
-     * @return Two letter country code for billing country.
+     * @return Two letter ISO country code.
      * 
      */
     public String countryCode() {

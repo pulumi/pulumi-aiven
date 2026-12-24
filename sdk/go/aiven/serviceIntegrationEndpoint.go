@@ -16,7 +16,7 @@ import (
 //
 // Integration endpoints let you send data like metrics and logs from Aiven services to external systems. The `autoscaler` endpoint lets you automatically scale the disk space on your services.
 //
-// After creating an endpoint, use the service integration resource to connect it to a service.
+// After creating an endpoint, use the service integration resource to connect it to a service. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
 //
 // ## Example Usage
 //
@@ -34,6 +34,9 @@ import (
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			// Datadog endpoint
 //			_, err := aiven.NewServiceIntegrationEndpoint(ctx, "example_endpoint", &aiven.ServiceIntegrationEndpointArgs{
+//				DatadogUserConfig: &aiven.ServiceIntegrationEndpointDatadogUserConfigArgs{
+//					DatadogApiKey: pulumi.Any(datadogApiKey),
+//				},
 //				Project:      pulumi.Any(exampleProject.Project),
 //				EndpointName: pulumi.String("Datadog endpoint"),
 //				EndpointType: pulumi.String("datadog"),
@@ -67,8 +70,10 @@ import (
 // ## Import
 //
 // ```sh
-// $ pulumi import aiven:index/serviceIntegrationEndpoint:ServiceIntegrationEndpoint example_endpoint PROJECT/ID
+// $ pulumi import aiven:index/serviceIntegrationEndpoint:ServiceIntegrationEndpoint example PROJECT/ENDPOINT_ID
 // ```
+//
+// With Terraform 1.12 or later, you can also import using resource identity:
 type ServiceIntegrationEndpoint struct {
 	pulumi.CustomResourceState
 
@@ -76,11 +81,13 @@ type ServiceIntegrationEndpoint struct {
 	AutoscalerUserConfig ServiceIntegrationEndpointAutoscalerUserConfigPtrOutput `pulumi:"autoscalerUserConfig"`
 	// Datadog user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
 	DatadogUserConfig ServiceIntegrationEndpointDatadogUserConfigPtrOutput `pulumi:"datadogUserConfig"`
-	// Backend configuration for the endpoint.
+	// Service integration endpoint backend settings.
 	EndpointConfig pulumi.StringMapOutput `pulumi:"endpointConfig"`
-	// Name of the service integration endpoint.
+	// Integration endpoint ID.
+	EndpointId pulumi.StringOutput `pulumi:"endpointId"`
+	// Integration endpoint name. Length must be between `1` and `40`. Changing this property forces recreation of the resource.
 	EndpointName pulumi.StringOutput `pulumi:"endpointName"`
-	// The type of service integration endpoint. The possible values are `autoscaler`, `datadog`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalAwsS3`, `externalAzureBlobStorage`, `externalClickhouse`, `externalElasticsearchLogs`, `externalGoogleCloudBigquery`, `externalGoogleCloudLogging`, `externalKafka`, `externalMysql`, `externalObjectStorageConfig`, `externalOpensearchLogs`, `externalPostgresql`, `externalPrometheus`, `externalRedis`, `externalSchemaRegistry`, `externalSumologicLogs`, `jolokia`, `opentelemetry`, `prometheus` and `rsyslog`.
+	// Service integration endpoint type. The possible values are `autoscaler`, `datadog`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalAwsS3`, `externalAzureBlobStorage`, `externalClickhouse`, `externalElasticsearchLogs`, `externalGoogleCloudBigquery`, `externalGoogleCloudLogging`, `externalKafka`, `externalMysql`, `externalObjectStorageConfig`, `externalOpensearchLogs`, `externalPostgresql`, `externalPrometheus`, `externalRedis`, `externalSchemaRegistry`, `externalSumologicLogs`, `jolokia`, `opentelemetry`, `prometheus` and `rsyslog`. Changing this property forces recreation of the resource.
 	EndpointType pulumi.StringOutput `pulumi:"endpointType"`
 	// ExternalAwsCloudwatchLogs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
 	ExternalAwsCloudwatchLogsUserConfig ServiceIntegrationEndpointExternalAwsCloudwatchLogsUserConfigPtrOutput `pulumi:"externalAwsCloudwatchLogsUserConfig"`
@@ -116,12 +123,13 @@ type ServiceIntegrationEndpoint struct {
 	JolokiaUserConfig ServiceIntegrationEndpointJolokiaUserConfigPtrOutput `pulumi:"jolokiaUserConfig"`
 	// Opentelemetry user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
 	OpentelemetryUserConfig ServiceIntegrationEndpointOpentelemetryUserConfigPtrOutput `pulumi:"opentelemetryUserConfig"`
-	// Project the service integration endpoint is in.
+	// Project name. Changing this property forces recreation of the resource.
 	Project pulumi.StringOutput `pulumi:"project"`
 	// Prometheus user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
 	PrometheusUserConfig ServiceIntegrationEndpointPrometheusUserConfigPtrOutput `pulumi:"prometheusUserConfig"`
 	// Rsyslog user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
 	RsyslogUserConfig ServiceIntegrationEndpointRsyslogUserConfigPtrOutput `pulumi:"rsyslogUserConfig"`
+	Timeouts          ServiceIntegrationEndpointTimeoutsPtrOutput          `pulumi:"timeouts"`
 }
 
 // NewServiceIntegrationEndpoint registers a new resource with the given unique name, arguments, and options.
@@ -167,11 +175,13 @@ type serviceIntegrationEndpointState struct {
 	AutoscalerUserConfig *ServiceIntegrationEndpointAutoscalerUserConfig `pulumi:"autoscalerUserConfig"`
 	// Datadog user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
 	DatadogUserConfig *ServiceIntegrationEndpointDatadogUserConfig `pulumi:"datadogUserConfig"`
-	// Backend configuration for the endpoint.
+	// Service integration endpoint backend settings.
 	EndpointConfig map[string]string `pulumi:"endpointConfig"`
-	// Name of the service integration endpoint.
+	// Integration endpoint ID.
+	EndpointId *string `pulumi:"endpointId"`
+	// Integration endpoint name. Length must be between `1` and `40`. Changing this property forces recreation of the resource.
 	EndpointName *string `pulumi:"endpointName"`
-	// The type of service integration endpoint. The possible values are `autoscaler`, `datadog`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalAwsS3`, `externalAzureBlobStorage`, `externalClickhouse`, `externalElasticsearchLogs`, `externalGoogleCloudBigquery`, `externalGoogleCloudLogging`, `externalKafka`, `externalMysql`, `externalObjectStorageConfig`, `externalOpensearchLogs`, `externalPostgresql`, `externalPrometheus`, `externalRedis`, `externalSchemaRegistry`, `externalSumologicLogs`, `jolokia`, `opentelemetry`, `prometheus` and `rsyslog`.
+	// Service integration endpoint type. The possible values are `autoscaler`, `datadog`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalAwsS3`, `externalAzureBlobStorage`, `externalClickhouse`, `externalElasticsearchLogs`, `externalGoogleCloudBigquery`, `externalGoogleCloudLogging`, `externalKafka`, `externalMysql`, `externalObjectStorageConfig`, `externalOpensearchLogs`, `externalPostgresql`, `externalPrometheus`, `externalRedis`, `externalSchemaRegistry`, `externalSumologicLogs`, `jolokia`, `opentelemetry`, `prometheus` and `rsyslog`. Changing this property forces recreation of the resource.
 	EndpointType *string `pulumi:"endpointType"`
 	// ExternalAwsCloudwatchLogs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
 	ExternalAwsCloudwatchLogsUserConfig *ServiceIntegrationEndpointExternalAwsCloudwatchLogsUserConfig `pulumi:"externalAwsCloudwatchLogsUserConfig"`
@@ -207,12 +217,13 @@ type serviceIntegrationEndpointState struct {
 	JolokiaUserConfig *ServiceIntegrationEndpointJolokiaUserConfig `pulumi:"jolokiaUserConfig"`
 	// Opentelemetry user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
 	OpentelemetryUserConfig *ServiceIntegrationEndpointOpentelemetryUserConfig `pulumi:"opentelemetryUserConfig"`
-	// Project the service integration endpoint is in.
+	// Project name. Changing this property forces recreation of the resource.
 	Project *string `pulumi:"project"`
 	// Prometheus user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
 	PrometheusUserConfig *ServiceIntegrationEndpointPrometheusUserConfig `pulumi:"prometheusUserConfig"`
 	// Rsyslog user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
 	RsyslogUserConfig *ServiceIntegrationEndpointRsyslogUserConfig `pulumi:"rsyslogUserConfig"`
+	Timeouts          *ServiceIntegrationEndpointTimeouts          `pulumi:"timeouts"`
 }
 
 type ServiceIntegrationEndpointState struct {
@@ -220,11 +231,13 @@ type ServiceIntegrationEndpointState struct {
 	AutoscalerUserConfig ServiceIntegrationEndpointAutoscalerUserConfigPtrInput
 	// Datadog user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
 	DatadogUserConfig ServiceIntegrationEndpointDatadogUserConfigPtrInput
-	// Backend configuration for the endpoint.
+	// Service integration endpoint backend settings.
 	EndpointConfig pulumi.StringMapInput
-	// Name of the service integration endpoint.
+	// Integration endpoint ID.
+	EndpointId pulumi.StringPtrInput
+	// Integration endpoint name. Length must be between `1` and `40`. Changing this property forces recreation of the resource.
 	EndpointName pulumi.StringPtrInput
-	// The type of service integration endpoint. The possible values are `autoscaler`, `datadog`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalAwsS3`, `externalAzureBlobStorage`, `externalClickhouse`, `externalElasticsearchLogs`, `externalGoogleCloudBigquery`, `externalGoogleCloudLogging`, `externalKafka`, `externalMysql`, `externalObjectStorageConfig`, `externalOpensearchLogs`, `externalPostgresql`, `externalPrometheus`, `externalRedis`, `externalSchemaRegistry`, `externalSumologicLogs`, `jolokia`, `opentelemetry`, `prometheus` and `rsyslog`.
+	// Service integration endpoint type. The possible values are `autoscaler`, `datadog`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalAwsS3`, `externalAzureBlobStorage`, `externalClickhouse`, `externalElasticsearchLogs`, `externalGoogleCloudBigquery`, `externalGoogleCloudLogging`, `externalKafka`, `externalMysql`, `externalObjectStorageConfig`, `externalOpensearchLogs`, `externalPostgresql`, `externalPrometheus`, `externalRedis`, `externalSchemaRegistry`, `externalSumologicLogs`, `jolokia`, `opentelemetry`, `prometheus` and `rsyslog`. Changing this property forces recreation of the resource.
 	EndpointType pulumi.StringPtrInput
 	// ExternalAwsCloudwatchLogs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
 	ExternalAwsCloudwatchLogsUserConfig ServiceIntegrationEndpointExternalAwsCloudwatchLogsUserConfigPtrInput
@@ -260,12 +273,13 @@ type ServiceIntegrationEndpointState struct {
 	JolokiaUserConfig ServiceIntegrationEndpointJolokiaUserConfigPtrInput
 	// Opentelemetry user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
 	OpentelemetryUserConfig ServiceIntegrationEndpointOpentelemetryUserConfigPtrInput
-	// Project the service integration endpoint is in.
+	// Project name. Changing this property forces recreation of the resource.
 	Project pulumi.StringPtrInput
 	// Prometheus user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
 	PrometheusUserConfig ServiceIntegrationEndpointPrometheusUserConfigPtrInput
 	// Rsyslog user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
 	RsyslogUserConfig ServiceIntegrationEndpointRsyslogUserConfigPtrInput
+	Timeouts          ServiceIntegrationEndpointTimeoutsPtrInput
 }
 
 func (ServiceIntegrationEndpointState) ElementType() reflect.Type {
@@ -283,9 +297,9 @@ type serviceIntegrationEndpointArgs struct {
 	AutoscalerUserConfig *ServiceIntegrationEndpointAutoscalerUserConfig `pulumi:"autoscalerUserConfig"`
 	// Datadog user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
 	DatadogUserConfig *ServiceIntegrationEndpointDatadogUserConfig `pulumi:"datadogUserConfig"`
-	// Name of the service integration endpoint.
+	// Integration endpoint name. Length must be between `1` and `40`. Changing this property forces recreation of the resource.
 	EndpointName string `pulumi:"endpointName"`
-	// The type of service integration endpoint. The possible values are `autoscaler`, `datadog`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalAwsS3`, `externalAzureBlobStorage`, `externalClickhouse`, `externalElasticsearchLogs`, `externalGoogleCloudBigquery`, `externalGoogleCloudLogging`, `externalKafka`, `externalMysql`, `externalObjectStorageConfig`, `externalOpensearchLogs`, `externalPostgresql`, `externalPrometheus`, `externalRedis`, `externalSchemaRegistry`, `externalSumologicLogs`, `jolokia`, `opentelemetry`, `prometheus` and `rsyslog`.
+	// Service integration endpoint type. The possible values are `autoscaler`, `datadog`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalAwsS3`, `externalAzureBlobStorage`, `externalClickhouse`, `externalElasticsearchLogs`, `externalGoogleCloudBigquery`, `externalGoogleCloudLogging`, `externalKafka`, `externalMysql`, `externalObjectStorageConfig`, `externalOpensearchLogs`, `externalPostgresql`, `externalPrometheus`, `externalRedis`, `externalSchemaRegistry`, `externalSumologicLogs`, `jolokia`, `opentelemetry`, `prometheus` and `rsyslog`. Changing this property forces recreation of the resource.
 	EndpointType string `pulumi:"endpointType"`
 	// ExternalAwsCloudwatchLogs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
 	ExternalAwsCloudwatchLogsUserConfig *ServiceIntegrationEndpointExternalAwsCloudwatchLogsUserConfig `pulumi:"externalAwsCloudwatchLogsUserConfig"`
@@ -321,12 +335,13 @@ type serviceIntegrationEndpointArgs struct {
 	JolokiaUserConfig *ServiceIntegrationEndpointJolokiaUserConfig `pulumi:"jolokiaUserConfig"`
 	// Opentelemetry user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
 	OpentelemetryUserConfig *ServiceIntegrationEndpointOpentelemetryUserConfig `pulumi:"opentelemetryUserConfig"`
-	// Project the service integration endpoint is in.
+	// Project name. Changing this property forces recreation of the resource.
 	Project string `pulumi:"project"`
 	// Prometheus user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
 	PrometheusUserConfig *ServiceIntegrationEndpointPrometheusUserConfig `pulumi:"prometheusUserConfig"`
 	// Rsyslog user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
 	RsyslogUserConfig *ServiceIntegrationEndpointRsyslogUserConfig `pulumi:"rsyslogUserConfig"`
+	Timeouts          *ServiceIntegrationEndpointTimeouts          `pulumi:"timeouts"`
 }
 
 // The set of arguments for constructing a ServiceIntegrationEndpoint resource.
@@ -335,9 +350,9 @@ type ServiceIntegrationEndpointArgs struct {
 	AutoscalerUserConfig ServiceIntegrationEndpointAutoscalerUserConfigPtrInput
 	// Datadog user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
 	DatadogUserConfig ServiceIntegrationEndpointDatadogUserConfigPtrInput
-	// Name of the service integration endpoint.
+	// Integration endpoint name. Length must be between `1` and `40`. Changing this property forces recreation of the resource.
 	EndpointName pulumi.StringInput
-	// The type of service integration endpoint. The possible values are `autoscaler`, `datadog`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalAwsS3`, `externalAzureBlobStorage`, `externalClickhouse`, `externalElasticsearchLogs`, `externalGoogleCloudBigquery`, `externalGoogleCloudLogging`, `externalKafka`, `externalMysql`, `externalObjectStorageConfig`, `externalOpensearchLogs`, `externalPostgresql`, `externalPrometheus`, `externalRedis`, `externalSchemaRegistry`, `externalSumologicLogs`, `jolokia`, `opentelemetry`, `prometheus` and `rsyslog`.
+	// Service integration endpoint type. The possible values are `autoscaler`, `datadog`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalAwsS3`, `externalAzureBlobStorage`, `externalClickhouse`, `externalElasticsearchLogs`, `externalGoogleCloudBigquery`, `externalGoogleCloudLogging`, `externalKafka`, `externalMysql`, `externalObjectStorageConfig`, `externalOpensearchLogs`, `externalPostgresql`, `externalPrometheus`, `externalRedis`, `externalSchemaRegistry`, `externalSumologicLogs`, `jolokia`, `opentelemetry`, `prometheus` and `rsyslog`. Changing this property forces recreation of the resource.
 	EndpointType pulumi.StringInput
 	// ExternalAwsCloudwatchLogs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
 	ExternalAwsCloudwatchLogsUserConfig ServiceIntegrationEndpointExternalAwsCloudwatchLogsUserConfigPtrInput
@@ -373,12 +388,13 @@ type ServiceIntegrationEndpointArgs struct {
 	JolokiaUserConfig ServiceIntegrationEndpointJolokiaUserConfigPtrInput
 	// Opentelemetry user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
 	OpentelemetryUserConfig ServiceIntegrationEndpointOpentelemetryUserConfigPtrInput
-	// Project the service integration endpoint is in.
+	// Project name. Changing this property forces recreation of the resource.
 	Project pulumi.StringInput
 	// Prometheus user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
 	PrometheusUserConfig ServiceIntegrationEndpointPrometheusUserConfigPtrInput
 	// Rsyslog user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
 	RsyslogUserConfig ServiceIntegrationEndpointRsyslogUserConfigPtrInput
+	Timeouts          ServiceIntegrationEndpointTimeoutsPtrInput
 }
 
 func (ServiceIntegrationEndpointArgs) ElementType() reflect.Type {
@@ -482,17 +498,22 @@ func (o ServiceIntegrationEndpointOutput) DatadogUserConfig() ServiceIntegration
 	}).(ServiceIntegrationEndpointDatadogUserConfigPtrOutput)
 }
 
-// Backend configuration for the endpoint.
+// Service integration endpoint backend settings.
 func (o ServiceIntegrationEndpointOutput) EndpointConfig() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *ServiceIntegrationEndpoint) pulumi.StringMapOutput { return v.EndpointConfig }).(pulumi.StringMapOutput)
 }
 
-// Name of the service integration endpoint.
+// Integration endpoint ID.
+func (o ServiceIntegrationEndpointOutput) EndpointId() pulumi.StringOutput {
+	return o.ApplyT(func(v *ServiceIntegrationEndpoint) pulumi.StringOutput { return v.EndpointId }).(pulumi.StringOutput)
+}
+
+// Integration endpoint name. Length must be between `1` and `40`. Changing this property forces recreation of the resource.
 func (o ServiceIntegrationEndpointOutput) EndpointName() pulumi.StringOutput {
 	return o.ApplyT(func(v *ServiceIntegrationEndpoint) pulumi.StringOutput { return v.EndpointName }).(pulumi.StringOutput)
 }
 
-// The type of service integration endpoint. The possible values are `autoscaler`, `datadog`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalAwsS3`, `externalAzureBlobStorage`, `externalClickhouse`, `externalElasticsearchLogs`, `externalGoogleCloudBigquery`, `externalGoogleCloudLogging`, `externalKafka`, `externalMysql`, `externalObjectStorageConfig`, `externalOpensearchLogs`, `externalPostgresql`, `externalPrometheus`, `externalRedis`, `externalSchemaRegistry`, `externalSumologicLogs`, `jolokia`, `opentelemetry`, `prometheus` and `rsyslog`.
+// Service integration endpoint type. The possible values are `autoscaler`, `datadog`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalAwsS3`, `externalAzureBlobStorage`, `externalClickhouse`, `externalElasticsearchLogs`, `externalGoogleCloudBigquery`, `externalGoogleCloudLogging`, `externalKafka`, `externalMysql`, `externalObjectStorageConfig`, `externalOpensearchLogs`, `externalPostgresql`, `externalPrometheus`, `externalRedis`, `externalSchemaRegistry`, `externalSumologicLogs`, `jolokia`, `opentelemetry`, `prometheus` and `rsyslog`. Changing this property forces recreation of the resource.
 func (o ServiceIntegrationEndpointOutput) EndpointType() pulumi.StringOutput {
 	return o.ApplyT(func(v *ServiceIntegrationEndpoint) pulumi.StringOutput { return v.EndpointType }).(pulumi.StringOutput)
 }
@@ -616,7 +637,7 @@ func (o ServiceIntegrationEndpointOutput) OpentelemetryUserConfig() ServiceInteg
 	}).(ServiceIntegrationEndpointOpentelemetryUserConfigPtrOutput)
 }
 
-// Project the service integration endpoint is in.
+// Project name. Changing this property forces recreation of the resource.
 func (o ServiceIntegrationEndpointOutput) Project() pulumi.StringOutput {
 	return o.ApplyT(func(v *ServiceIntegrationEndpoint) pulumi.StringOutput { return v.Project }).(pulumi.StringOutput)
 }
@@ -633,6 +654,10 @@ func (o ServiceIntegrationEndpointOutput) RsyslogUserConfig() ServiceIntegration
 	return o.ApplyT(func(v *ServiceIntegrationEndpoint) ServiceIntegrationEndpointRsyslogUserConfigPtrOutput {
 		return v.RsyslogUserConfig
 	}).(ServiceIntegrationEndpointRsyslogUserConfigPtrOutput)
+}
+
+func (o ServiceIntegrationEndpointOutput) Timeouts() ServiceIntegrationEndpointTimeoutsPtrOutput {
+	return o.ApplyT(func(v *ServiceIntegrationEndpoint) ServiceIntegrationEndpointTimeoutsPtrOutput { return v.Timeouts }).(ServiceIntegrationEndpointTimeoutsPtrOutput)
 }
 
 type ServiceIntegrationEndpointArrayOutput struct{ *pulumi.OutputState }

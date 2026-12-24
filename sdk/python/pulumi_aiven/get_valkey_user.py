@@ -28,7 +28,7 @@ class GetValkeyUserResult:
     """
     A collection of values returned by getValkeyUser.
     """
-    def __init__(__self__, id=None, password=None, password_encryption_type=None, project=None, service_name=None, timeouts=None, type=None, username=None, valkey_acl_categories=None, valkey_acl_channels=None, valkey_acl_commands=None, valkey_acl_keys=None):
+    def __init__(__self__, id=None, password=None, password_encryption_type=None, project=None, service_name=None, timeouts=None, type=None, username=None, valkey_acl_categories=None, valkey_acl_channels=None, valkey_acl_commands=None, valkey_acl_databases=None, valkey_acl_keys=None):
         if id and not isinstance(id, str):
             raise TypeError("Expected argument 'id' to be a str")
         pulumi.set(__self__, "id", id)
@@ -62,6 +62,9 @@ class GetValkeyUserResult:
         if valkey_acl_commands and not isinstance(valkey_acl_commands, list):
             raise TypeError("Expected argument 'valkey_acl_commands' to be a list")
         pulumi.set(__self__, "valkey_acl_commands", valkey_acl_commands)
+        if valkey_acl_databases and not isinstance(valkey_acl_databases, list):
+            raise TypeError("Expected argument 'valkey_acl_databases' to be a list")
+        pulumi.set(__self__, "valkey_acl_databases", valkey_acl_databases)
         if valkey_acl_keys and not isinstance(valkey_acl_keys, list):
             raise TypeError("Expected argument 'valkey_acl_keys' to be a list")
         pulumi.set(__self__, "valkey_acl_keys", valkey_acl_keys)
@@ -86,7 +89,7 @@ class GetValkeyUserResult:
     @pulumi.getter(name="passwordEncryptionType")
     def password_encryption_type(self) -> _builtins.str:
         """
-        The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. 'unknown' is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
+        The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. `unknown` is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
         """
         return pulumi.get(self, "password_encryption_type")
 
@@ -152,6 +155,14 @@ class GetValkeyUserResult:
         return pulumi.get(self, "valkey_acl_commands")
 
     @_builtins.property
+    @pulumi.getter(name="valkeyAclDatabases")
+    def valkey_acl_databases(self) -> Sequence[_builtins.str]:
+        """
+        Database ids the user can access. Requires Valkey `9.1` or later. Leave empty to grant all databases, or set the only item to `alldbs` to grant all databases or `resetdbs` to grant none.
+        """
+        return pulumi.get(self, "valkey_acl_databases")
+
+    @_builtins.property
     @pulumi.getter(name="valkeyAclKeys")
     def valkey_acl_keys(self) -> Sequence[_builtins.str]:
         """
@@ -177,6 +188,7 @@ class AwaitableGetValkeyUserResult(GetValkeyUserResult):
             valkey_acl_categories=self.valkey_acl_categories,
             valkey_acl_channels=self.valkey_acl_channels,
             valkey_acl_commands=self.valkey_acl_commands,
+            valkey_acl_databases=self.valkey_acl_databases,
             valkey_acl_keys=self.valkey_acl_keys)
 
 
@@ -224,6 +236,7 @@ def get_valkey_user(project: Optional[_builtins.str] = None,
         valkey_acl_categories=pulumi.get(__ret__, 'valkey_acl_categories'),
         valkey_acl_channels=pulumi.get(__ret__, 'valkey_acl_channels'),
         valkey_acl_commands=pulumi.get(__ret__, 'valkey_acl_commands'),
+        valkey_acl_databases=pulumi.get(__ret__, 'valkey_acl_databases'),
         valkey_acl_keys=pulumi.get(__ret__, 'valkey_acl_keys'))
 def get_valkey_user_output(project: pulumi.Input[Optional[_builtins.str]] = None,
                            service_name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -268,4 +281,5 @@ def get_valkey_user_output(project: pulumi.Input[Optional[_builtins.str]] = None
         valkey_acl_categories=pulumi.get(__response__, 'valkey_acl_categories'),
         valkey_acl_channels=pulumi.get(__response__, 'valkey_acl_channels'),
         valkey_acl_commands=pulumi.get(__response__, 'valkey_acl_commands'),
+        valkey_acl_databases=pulumi.get(__response__, 'valkey_acl_databases'),
         valkey_acl_keys=pulumi.get(__response__, 'valkey_acl_keys')))

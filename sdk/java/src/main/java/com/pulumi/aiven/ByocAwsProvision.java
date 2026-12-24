@@ -33,8 +33,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
- * import com.pulumi.aiven.Organization;
- * import com.pulumi.aiven.OrganizationArgs;
+ * import com.pulumi.aiven.AivenFunctions;
+ * import com.pulumi.aiven.inputs.GetOrganizationArgs;
  * import com.pulumi.aiven.ByocAwsEntity;
  * import com.pulumi.aiven.ByocAwsEntityArgs;
  * import com.pulumi.aiven.ByocAwsProvision;
@@ -52,12 +52,12 @@ import javax.annotation.Nullable;
  *     }
  * 
  *     public static void stack(Context ctx) {
- *         var exampleOrganization = new Organization("exampleOrganization", OrganizationArgs.builder()
+ *         final var example = AivenFunctions.getOrganization(GetOrganizationArgs.builder()
  *             .name("Aiven Ltd")
  *             .build());
  * 
  *         var exampleByocAwsEntity = new ByocAwsEntity("exampleByocAwsEntity", ByocAwsEntityArgs.builder()
- *             .organizationId(exampleOrganization.id())
+ *             .organizationId(example.id())
  *             .cloudProvider("aws")
  *             .cloudRegion("eu-west-1")
  *             .deploymentModel("standard")
@@ -65,8 +65,8 @@ import javax.annotation.Nullable;
  *             .reservedCidr("192.168.6.0/24")
  *             .build());
  * 
- *         var example = new ByocAwsProvision("example", ByocAwsProvisionArgs.builder()
- *             .organizationId(exampleOrganization.id())
+ *         var exampleByocAwsProvision = new ByocAwsProvision("exampleByocAwsProvision", ByocAwsProvisionArgs.builder()
+ *             .organizationId(example.id())
  *             .customCloudEnvironmentId(exampleByocAwsEntity.customCloudEnvironmentId())
  *             .awsIamRoleArn("arn:aws:iam::012345678901:root")
  *             .build());
@@ -81,6 +81,8 @@ import javax.annotation.Nullable;
  * ```sh
  * $ pulumi import aiven:index/byocAwsProvision:ByocAwsProvision example ORGANIZATION_ID/CUSTOM_CLOUD_ENVIRONMENT_ID
  * ```
+ * 
+ * With Terraform 1.12 or later, you can also import using resource identity:
  * 
  */
 @ResourceType(type="aiven:index/byocAwsProvision:ByocAwsProvision")
@@ -128,14 +130,14 @@ public class ByocAwsProvision extends com.pulumi.resources.CustomResource {
         return this.awsIamRoleArn;
     }
     /**
-     * ID of a custom cloud environment. Length must be exactly `36`. Changing this property forces recreation of the resource.
+     * ID of a custom cloud environment. Must be a valid UUID. Changing this property forces recreation of the resource.
      * 
      */
     @Export(name="customCloudEnvironmentId", refs={String.class}, tree="[0]")
     private Output<String> customCloudEnvironmentId;
 
     /**
-     * @return ID of a custom cloud environment. Length must be exactly `36`. Changing this property forces recreation of the resource.
+     * @return ID of a custom cloud environment. Must be a valid UUID. Changing this property forces recreation of the resource.
      * 
      */
     public Output<String> customCloudEnvironmentId() {

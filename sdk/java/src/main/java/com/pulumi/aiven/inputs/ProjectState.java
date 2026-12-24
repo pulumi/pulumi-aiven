@@ -40,7 +40,7 @@ public final class ProjectState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * If parentId is set, grant account owner team admin access to the new project. The default value is `true`.
+     * If `parentId` is set, grant account owner team admin access to the new project. The default value is `true`.
      * 
      * @deprecated This field is deprecated and will be removed in the next major release. Currently, it will always be set to true, regardless of the value set in the manifest.
      * 
@@ -50,7 +50,7 @@ public final class ProjectState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<Boolean> addAccountOwnersAdminAccess;
 
     /**
-     * @return If parentId is set, grant account owner team admin access to the new project. The default value is `true`.
+     * @return If `parentId` is set, grant account owner team admin access to the new project. The default value is `true`.
      * 
      * @deprecated This field is deprecated and will be removed in the next major release. Currently, it will always be set to true, regardless of the value set in the manifest.
      * 
@@ -323,7 +323,7 @@ public final class ProjectState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param addAccountOwnersAdminAccess If parentId is set, grant account owner team admin access to the new project. The default value is `true`.
+         * @param addAccountOwnersAdminAccess If `parentId` is set, grant account owner team admin access to the new project. The default value is `true`.
          * 
          * @return builder
          * 
@@ -337,7 +337,7 @@ public final class ProjectState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param addAccountOwnersAdminAccess If parentId is set, grant account owner team admin access to the new project. The default value is `true`.
+         * @param addAccountOwnersAdminAccess If `parentId` is set, grant account owner team admin access to the new project. The default value is `true`.
          * 
          * @return builder
          * 

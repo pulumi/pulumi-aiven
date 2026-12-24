@@ -17,7 +17,7 @@ import * as utilities from "./utilities";
  *
  * const example = aiven.getOrganizationProject({
  *     organizationId: "org1234abcd",
- *     projectId: "project-1",
+ *     projectId: "my-project",
  * });
  * ```
  */
@@ -44,7 +44,7 @@ export interface GetOrganizationProjectArgs {
      */
     projectId: string;
     /**
-     * Tags are key-value pairs that allow you to categorize projects.
+     * Tags are key-value pairs that allow you to categorize projects
      */
     tags?: inputs.GetOrganizationProjectTag[];
     timeouts?: inputs.GetOrganizationProjectTimeouts;
@@ -83,7 +83,7 @@ export interface GetOrganizationProjectResult {
      */
     readonly projectId: string;
     /**
-     * Tags are key-value pairs that allow you to categorize projects.
+     * Tags are key-value pairs that allow you to categorize projects
      */
     readonly tags?: outputs.GetOrganizationProjectTag[];
     /**
@@ -103,7 +103,7 @@ export interface GetOrganizationProjectResult {
  *
  * const example = aiven.getOrganizationProject({
  *     organizationId: "org1234abcd",
- *     projectId: "project-1",
+ *     projectId: "my-project",
  * });
  * ```
  */
@@ -130,7 +130,7 @@ export interface GetOrganizationProjectOutputArgs {
      */
     projectId: pulumi.Input<string>;
     /**
-     * Tags are key-value pairs that allow you to categorize projects.
+     * Tags are key-value pairs that allow you to categorize projects
      */
     tags?: pulumi.Input<pulumi.Input<inputs.GetOrganizationProjectTagArgs>[] | undefined>;
     timeouts?: pulumi.Input<inputs.GetOrganizationProjectTimeoutsArgs | undefined>;

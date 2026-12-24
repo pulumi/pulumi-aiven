@@ -44,13 +44,14 @@ class ServiceIntegrationEndpointArgs:
                  jolokia_user_config: pulumi.Input[Optional['ServiceIntegrationEndpointJolokiaUserConfigArgs']] = None,
                  opentelemetry_user_config: pulumi.Input[Optional['ServiceIntegrationEndpointOpentelemetryUserConfigArgs']] = None,
                  prometheus_user_config: pulumi.Input[Optional['ServiceIntegrationEndpointPrometheusUserConfigArgs']] = None,
-                 rsyslog_user_config: pulumi.Input[Optional['ServiceIntegrationEndpointRsyslogUserConfigArgs']] = None):
+                 rsyslog_user_config: pulumi.Input[Optional['ServiceIntegrationEndpointRsyslogUserConfigArgs']] = None,
+                 timeouts: pulumi.Input[Optional['ServiceIntegrationEndpointTimeoutsArgs']] = None):
         """
         The set of arguments for constructing a ServiceIntegrationEndpoint resource.
 
-        :param pulumi.Input[_builtins.str] endpoint_name: Name of the service integration endpoint.
-        :param pulumi.Input[_builtins.str] endpoint_type: The type of service integration endpoint. The possible values are `autoscaler`, `datadog`, `external_aws_cloudwatch_logs`, `external_aws_cloudwatch_metrics`, `external_aws_s3`, `external_azure_blob_storage`, `external_clickhouse`, `external_elasticsearch_logs`, `external_google_cloud_bigquery`, `external_google_cloud_logging`, `external_kafka`, `external_mysql`, `external_object_storage_config`, `external_opensearch_logs`, `external_postgresql`, `external_prometheus`, `external_redis`, `external_schema_registry`, `external_sumologic_logs`, `jolokia`, `opentelemetry`, `prometheus` and `rsyslog`.
-        :param pulumi.Input[_builtins.str] project: Project the service integration endpoint is in.
+        :param pulumi.Input[_builtins.str] endpoint_name: Integration endpoint name. Length must be between `1` and `40`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] endpoint_type: Service integration endpoint type. The possible values are `autoscaler`, `datadog`, `external_aws_cloudwatch_logs`, `external_aws_cloudwatch_metrics`, `external_aws_s3`, `external_azure_blob_storage`, `external_clickhouse`, `external_elasticsearch_logs`, `external_google_cloud_bigquery`, `external_google_cloud_logging`, `external_kafka`, `external_mysql`, `external_object_storage_config`, `external_opensearch_logs`, `external_postgresql`, `external_prometheus`, `external_redis`, `external_schema_registry`, `external_sumologic_logs`, `jolokia`, `opentelemetry`, `prometheus` and `rsyslog`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] project: Project name. Changing this property forces recreation of the resource.
         :param pulumi.Input['ServiceIntegrationEndpointAutoscalerUserConfigArgs'] autoscaler_user_config: Autoscaler user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         :param pulumi.Input['ServiceIntegrationEndpointDatadogUserConfigArgs'] datadog_user_config: Datadog user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         :param pulumi.Input['ServiceIntegrationEndpointExternalAwsCloudwatchLogsUserConfigArgs'] external_aws_cloudwatch_logs_user_config: ExternalAwsCloudwatchLogs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
@@ -118,12 +119,14 @@ class ServiceIntegrationEndpointArgs:
             pulumi.set(__self__, "prometheus_user_config", prometheus_user_config)
         if rsyslog_user_config is not None:
             pulumi.set(__self__, "rsyslog_user_config", rsyslog_user_config)
+        if timeouts is not None:
+            pulumi.set(__self__, "timeouts", timeouts)
 
     @_builtins.property
     @pulumi.getter(name="endpointName")
     def endpoint_name(self) -> pulumi.Input[_builtins.str]:
         """
-        Name of the service integration endpoint.
+        Integration endpoint name. Length must be between `1` and `40`. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "endpoint_name")
 
@@ -135,7 +138,7 @@ class ServiceIntegrationEndpointArgs:
     @pulumi.getter(name="endpointType")
     def endpoint_type(self) -> pulumi.Input[_builtins.str]:
         """
-        The type of service integration endpoint. The possible values are `autoscaler`, `datadog`, `external_aws_cloudwatch_logs`, `external_aws_cloudwatch_metrics`, `external_aws_s3`, `external_azure_blob_storage`, `external_clickhouse`, `external_elasticsearch_logs`, `external_google_cloud_bigquery`, `external_google_cloud_logging`, `external_kafka`, `external_mysql`, `external_object_storage_config`, `external_opensearch_logs`, `external_postgresql`, `external_prometheus`, `external_redis`, `external_schema_registry`, `external_sumologic_logs`, `jolokia`, `opentelemetry`, `prometheus` and `rsyslog`.
+        Service integration endpoint type. The possible values are `autoscaler`, `datadog`, `external_aws_cloudwatch_logs`, `external_aws_cloudwatch_metrics`, `external_aws_s3`, `external_azure_blob_storage`, `external_clickhouse`, `external_elasticsearch_logs`, `external_google_cloud_bigquery`, `external_google_cloud_logging`, `external_kafka`, `external_mysql`, `external_object_storage_config`, `external_opensearch_logs`, `external_postgresql`, `external_prometheus`, `external_redis`, `external_schema_registry`, `external_sumologic_logs`, `jolokia`, `opentelemetry`, `prometheus` and `rsyslog`. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "endpoint_type")
 
@@ -147,7 +150,7 @@ class ServiceIntegrationEndpointArgs:
     @pulumi.getter
     def project(self) -> pulumi.Input[_builtins.str]:
         """
-        Project the service integration endpoint is in.
+        Project name. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "project")
 
@@ -407,6 +410,15 @@ class ServiceIntegrationEndpointArgs:
     def rsyslog_user_config(self, value: pulumi.Input[Optional['ServiceIntegrationEndpointRsyslogUserConfigArgs']]):
         pulumi.set(self, "rsyslog_user_config", value)
 
+    @_builtins.property
+    @pulumi.getter
+    def timeouts(self) -> pulumi.Input[Optional['ServiceIntegrationEndpointTimeoutsArgs']]:
+        return pulumi.get(self, "timeouts")
+
+    @timeouts.setter
+    def timeouts(self, value: pulumi.Input[Optional['ServiceIntegrationEndpointTimeoutsArgs']]):
+        pulumi.set(self, "timeouts", value)
+
 
 @pulumi.input_type
 class _ServiceIntegrationEndpointState:
@@ -414,6 +426,7 @@ class _ServiceIntegrationEndpointState:
                  autoscaler_user_config: pulumi.Input[Optional['ServiceIntegrationEndpointAutoscalerUserConfigArgs']] = None,
                  datadog_user_config: pulumi.Input[Optional['ServiceIntegrationEndpointDatadogUserConfigArgs']] = None,
                  endpoint_config: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 endpoint_id: pulumi.Input[Optional[_builtins.str]] = None,
                  endpoint_name: pulumi.Input[Optional[_builtins.str]] = None,
                  endpoint_type: pulumi.Input[Optional[_builtins.str]] = None,
                  external_aws_cloudwatch_logs_user_config: pulumi.Input[Optional['ServiceIntegrationEndpointExternalAwsCloudwatchLogsUserConfigArgs']] = None,
@@ -435,15 +448,17 @@ class _ServiceIntegrationEndpointState:
                  opentelemetry_user_config: pulumi.Input[Optional['ServiceIntegrationEndpointOpentelemetryUserConfigArgs']] = None,
                  project: pulumi.Input[Optional[_builtins.str]] = None,
                  prometheus_user_config: pulumi.Input[Optional['ServiceIntegrationEndpointPrometheusUserConfigArgs']] = None,
-                 rsyslog_user_config: pulumi.Input[Optional['ServiceIntegrationEndpointRsyslogUserConfigArgs']] = None):
+                 rsyslog_user_config: pulumi.Input[Optional['ServiceIntegrationEndpointRsyslogUserConfigArgs']] = None,
+                 timeouts: pulumi.Input[Optional['ServiceIntegrationEndpointTimeoutsArgs']] = None):
         """
         Input properties used for looking up and filtering ServiceIntegrationEndpoint resources.
 
         :param pulumi.Input['ServiceIntegrationEndpointAutoscalerUserConfigArgs'] autoscaler_user_config: Autoscaler user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         :param pulumi.Input['ServiceIntegrationEndpointDatadogUserConfigArgs'] datadog_user_config: Datadog user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] endpoint_config: Backend configuration for the endpoint.
-        :param pulumi.Input[_builtins.str] endpoint_name: Name of the service integration endpoint.
-        :param pulumi.Input[_builtins.str] endpoint_type: The type of service integration endpoint. The possible values are `autoscaler`, `datadog`, `external_aws_cloudwatch_logs`, `external_aws_cloudwatch_metrics`, `external_aws_s3`, `external_azure_blob_storage`, `external_clickhouse`, `external_elasticsearch_logs`, `external_google_cloud_bigquery`, `external_google_cloud_logging`, `external_kafka`, `external_mysql`, `external_object_storage_config`, `external_opensearch_logs`, `external_postgresql`, `external_prometheus`, `external_redis`, `external_schema_registry`, `external_sumologic_logs`, `jolokia`, `opentelemetry`, `prometheus` and `rsyslog`.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] endpoint_config: Service integration endpoint backend settings.
+        :param pulumi.Input[_builtins.str] endpoint_id: Integration endpoint ID.
+        :param pulumi.Input[_builtins.str] endpoint_name: Integration endpoint name. Length must be between `1` and `40`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] endpoint_type: Service integration endpoint type. The possible values are `autoscaler`, `datadog`, `external_aws_cloudwatch_logs`, `external_aws_cloudwatch_metrics`, `external_aws_s3`, `external_azure_blob_storage`, `external_clickhouse`, `external_elasticsearch_logs`, `external_google_cloud_bigquery`, `external_google_cloud_logging`, `external_kafka`, `external_mysql`, `external_object_storage_config`, `external_opensearch_logs`, `external_postgresql`, `external_prometheus`, `external_redis`, `external_schema_registry`, `external_sumologic_logs`, `jolokia`, `opentelemetry`, `prometheus` and `rsyslog`. Changing this property forces recreation of the resource.
         :param pulumi.Input['ServiceIntegrationEndpointExternalAwsCloudwatchLogsUserConfigArgs'] external_aws_cloudwatch_logs_user_config: ExternalAwsCloudwatchLogs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         :param pulumi.Input['ServiceIntegrationEndpointExternalAwsCloudwatchMetricsUserConfigArgs'] external_aws_cloudwatch_metrics_user_config: ExternalAwsCloudwatchMetrics user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         :param pulumi.Input['ServiceIntegrationEndpointExternalAwsS3UserConfigArgs'] external_aws_s3_user_config: ExternalAwsS3 user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
@@ -461,7 +476,7 @@ class _ServiceIntegrationEndpointState:
         :param pulumi.Input['ServiceIntegrationEndpointExternalSchemaRegistryUserConfigArgs'] external_schema_registry_user_config: ExternalSchemaRegistry user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         :param pulumi.Input['ServiceIntegrationEndpointJolokiaUserConfigArgs'] jolokia_user_config: Jolokia user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         :param pulumi.Input['ServiceIntegrationEndpointOpentelemetryUserConfigArgs'] opentelemetry_user_config: Opentelemetry user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
-        :param pulumi.Input[_builtins.str] project: Project the service integration endpoint is in.
+        :param pulumi.Input[_builtins.str] project: Project name. Changing this property forces recreation of the resource.
         :param pulumi.Input['ServiceIntegrationEndpointPrometheusUserConfigArgs'] prometheus_user_config: Prometheus user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         :param pulumi.Input['ServiceIntegrationEndpointRsyslogUserConfigArgs'] rsyslog_user_config: Rsyslog user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         """
@@ -471,6 +486,8 @@ class _ServiceIntegrationEndpointState:
             pulumi.set(__self__, "datadog_user_config", datadog_user_config)
         if endpoint_config is not None:
             pulumi.set(__self__, "endpoint_config", endpoint_config)
+        if endpoint_id is not None:
+            pulumi.set(__self__, "endpoint_id", endpoint_id)
         if endpoint_name is not None:
             pulumi.set(__self__, "endpoint_name", endpoint_name)
         if endpoint_type is not None:
@@ -515,6 +532,8 @@ class _ServiceIntegrationEndpointState:
             pulumi.set(__self__, "prometheus_user_config", prometheus_user_config)
         if rsyslog_user_config is not None:
             pulumi.set(__self__, "rsyslog_user_config", rsyslog_user_config)
+        if timeouts is not None:
+            pulumi.set(__self__, "timeouts", timeouts)
 
     @_builtins.property
     @pulumi.getter(name="autoscalerUserConfig")
@@ -544,7 +563,7 @@ class _ServiceIntegrationEndpointState:
     @pulumi.getter(name="endpointConfig")
     def endpoint_config(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        Backend configuration for the endpoint.
+        Service integration endpoint backend settings.
         """
         return pulumi.get(self, "endpoint_config")
 
@@ -553,10 +572,22 @@ class _ServiceIntegrationEndpointState:
         pulumi.set(self, "endpoint_config", value)
 
     @_builtins.property
+    @pulumi.getter(name="endpointId")
+    def endpoint_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Integration endpoint ID.
+        """
+        return pulumi.get(self, "endpoint_id")
+
+    @endpoint_id.setter
+    def endpoint_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "endpoint_id", value)
+
+    @_builtins.property
     @pulumi.getter(name="endpointName")
     def endpoint_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Name of the service integration endpoint.
+        Integration endpoint name. Length must be between `1` and `40`. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "endpoint_name")
 
@@ -568,7 +599,7 @@ class _ServiceIntegrationEndpointState:
     @pulumi.getter(name="endpointType")
     def endpoint_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of service integration endpoint. The possible values are `autoscaler`, `datadog`, `external_aws_cloudwatch_logs`, `external_aws_cloudwatch_metrics`, `external_aws_s3`, `external_azure_blob_storage`, `external_clickhouse`, `external_elasticsearch_logs`, `external_google_cloud_bigquery`, `external_google_cloud_logging`, `external_kafka`, `external_mysql`, `external_object_storage_config`, `external_opensearch_logs`, `external_postgresql`, `external_prometheus`, `external_redis`, `external_schema_registry`, `external_sumologic_logs`, `jolokia`, `opentelemetry`, `prometheus` and `rsyslog`.
+        Service integration endpoint type. The possible values are `autoscaler`, `datadog`, `external_aws_cloudwatch_logs`, `external_aws_cloudwatch_metrics`, `external_aws_s3`, `external_azure_blob_storage`, `external_clickhouse`, `external_elasticsearch_logs`, `external_google_cloud_bigquery`, `external_google_cloud_logging`, `external_kafka`, `external_mysql`, `external_object_storage_config`, `external_opensearch_logs`, `external_postgresql`, `external_prometheus`, `external_redis`, `external_schema_registry`, `external_sumologic_logs`, `jolokia`, `opentelemetry`, `prometheus` and `rsyslog`. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "endpoint_type")
 
@@ -784,7 +815,7 @@ class _ServiceIntegrationEndpointState:
     @pulumi.getter
     def project(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Project the service integration endpoint is in.
+        Project name. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "project")
 
@@ -815,6 +846,15 @@ class _ServiceIntegrationEndpointState:
     @rsyslog_user_config.setter
     def rsyslog_user_config(self, value: pulumi.Input[Optional['ServiceIntegrationEndpointRsyslogUserConfigArgs']]):
         pulumi.set(self, "rsyslog_user_config", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def timeouts(self) -> pulumi.Input[Optional['ServiceIntegrationEndpointTimeoutsArgs']]:
+        return pulumi.get(self, "timeouts")
+
+    @timeouts.setter
+    def timeouts(self, value: pulumi.Input[Optional['ServiceIntegrationEndpointTimeoutsArgs']]):
+        pulumi.set(self, "timeouts", value)
 
 
 @pulumi.type_token("aiven:index/serviceIntegrationEndpoint:ServiceIntegrationEndpoint")
@@ -847,13 +887,14 @@ class ServiceIntegrationEndpoint(pulumi.CustomResource):
                  project: pulumi.Input[Optional[_builtins.str]] = None,
                  prometheus_user_config: pulumi.Input[Optional[Union['ServiceIntegrationEndpointPrometheusUserConfigArgs', 'ServiceIntegrationEndpointPrometheusUserConfigArgsDict', 'outputs.ServiceIntegrationEndpointPrometheusUserConfig']]] = None,
                  rsyslog_user_config: pulumi.Input[Optional[Union['ServiceIntegrationEndpointRsyslogUserConfigArgs', 'ServiceIntegrationEndpointRsyslogUserConfigArgsDict', 'outputs.ServiceIntegrationEndpointRsyslogUserConfig']]] = None,
+                 timeouts: pulumi.Input[Optional[Union['ServiceIntegrationEndpointTimeoutsArgs', 'ServiceIntegrationEndpointTimeoutsArgsDict', 'outputs.ServiceIntegrationEndpointTimeouts']]] = None,
                  __props__=None):
         """
         Creates and manages an integration endpoint.
 
         Integration endpoints let you send data like metrics and logs from Aiven services to external systems. The `autoscaler` endpoint lets you automatically scale the disk space on your services.
 
-        After creating an endpoint, use the service integration resource to connect it to a service.
+        After creating an endpoint, use the service integration resource to connect it to a service. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
 
         ## Example Usage
 
@@ -863,6 +904,9 @@ class ServiceIntegrationEndpoint(pulumi.CustomResource):
 
         # Datadog endpoint
         example_endpoint = aiven.ServiceIntegrationEndpoint("example_endpoint",
+            datadog_user_config={
+                "datadog_api_key": datadog_api_key,
+            },
             project=example_project["project"],
             endpoint_name="Datadog endpoint",
             endpoint_type="datadog")
@@ -882,16 +926,18 @@ class ServiceIntegrationEndpoint(pulumi.CustomResource):
         ## Import
 
         ```sh
-        $ pulumi import aiven:index/serviceIntegrationEndpoint:ServiceIntegrationEndpoint example_endpoint PROJECT/ID
+        $ pulumi import aiven:index/serviceIntegrationEndpoint:ServiceIntegrationEndpoint example PROJECT/ENDPOINT_ID
         ```
+
+        With Terraform 1.12 or later, you can also import using resource identity:
 
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Union['ServiceIntegrationEndpointAutoscalerUserConfigArgs', 'ServiceIntegrationEndpointAutoscalerUserConfigArgsDict', 'outputs.ServiceIntegrationEndpointAutoscalerUserConfig']] autoscaler_user_config: Autoscaler user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         :param pulumi.Input[Union['ServiceIntegrationEndpointDatadogUserConfigArgs', 'ServiceIntegrationEndpointDatadogUserConfigArgsDict', 'outputs.ServiceIntegrationEndpointDatadogUserConfig']] datadog_user_config: Datadog user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
-        :param pulumi.Input[_builtins.str] endpoint_name: Name of the service integration endpoint.
-        :param pulumi.Input[_builtins.str] endpoint_type: The type of service integration endpoint. The possible values are `autoscaler`, `datadog`, `external_aws_cloudwatch_logs`, `external_aws_cloudwatch_metrics`, `external_aws_s3`, `external_azure_blob_storage`, `external_clickhouse`, `external_elasticsearch_logs`, `external_google_cloud_bigquery`, `external_google_cloud_logging`, `external_kafka`, `external_mysql`, `external_object_storage_config`, `external_opensearch_logs`, `external_postgresql`, `external_prometheus`, `external_redis`, `external_schema_registry`, `external_sumologic_logs`, `jolokia`, `opentelemetry`, `prometheus` and `rsyslog`.
+        :param pulumi.Input[_builtins.str] endpoint_name: Integration endpoint name. Length must be between `1` and `40`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] endpoint_type: Service integration endpoint type. The possible values are `autoscaler`, `datadog`, `external_aws_cloudwatch_logs`, `external_aws_cloudwatch_metrics`, `external_aws_s3`, `external_azure_blob_storage`, `external_clickhouse`, `external_elasticsearch_logs`, `external_google_cloud_bigquery`, `external_google_cloud_logging`, `external_kafka`, `external_mysql`, `external_object_storage_config`, `external_opensearch_logs`, `external_postgresql`, `external_prometheus`, `external_redis`, `external_schema_registry`, `external_sumologic_logs`, `jolokia`, `opentelemetry`, `prometheus` and `rsyslog`. Changing this property forces recreation of the resource.
         :param pulumi.Input[Union['ServiceIntegrationEndpointExternalAwsCloudwatchLogsUserConfigArgs', 'ServiceIntegrationEndpointExternalAwsCloudwatchLogsUserConfigArgsDict', 'outputs.ServiceIntegrationEndpointExternalAwsCloudwatchLogsUserConfig']] external_aws_cloudwatch_logs_user_config: ExternalAwsCloudwatchLogs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         :param pulumi.Input[Union['ServiceIntegrationEndpointExternalAwsCloudwatchMetricsUserConfigArgs', 'ServiceIntegrationEndpointExternalAwsCloudwatchMetricsUserConfigArgsDict', 'outputs.ServiceIntegrationEndpointExternalAwsCloudwatchMetricsUserConfig']] external_aws_cloudwatch_metrics_user_config: ExternalAwsCloudwatchMetrics user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         :param pulumi.Input[Union['ServiceIntegrationEndpointExternalAwsS3UserConfigArgs', 'ServiceIntegrationEndpointExternalAwsS3UserConfigArgsDict', 'outputs.ServiceIntegrationEndpointExternalAwsS3UserConfig']] external_aws_s3_user_config: ExternalAwsS3 user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
@@ -909,7 +955,7 @@ class ServiceIntegrationEndpoint(pulumi.CustomResource):
         :param pulumi.Input[Union['ServiceIntegrationEndpointExternalSchemaRegistryUserConfigArgs', 'ServiceIntegrationEndpointExternalSchemaRegistryUserConfigArgsDict', 'outputs.ServiceIntegrationEndpointExternalSchemaRegistryUserConfig']] external_schema_registry_user_config: ExternalSchemaRegistry user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         :param pulumi.Input[Union['ServiceIntegrationEndpointJolokiaUserConfigArgs', 'ServiceIntegrationEndpointJolokiaUserConfigArgsDict', 'outputs.ServiceIntegrationEndpointJolokiaUserConfig']] jolokia_user_config: Jolokia user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         :param pulumi.Input[Union['ServiceIntegrationEndpointOpentelemetryUserConfigArgs', 'ServiceIntegrationEndpointOpentelemetryUserConfigArgsDict', 'outputs.ServiceIntegrationEndpointOpentelemetryUserConfig']] opentelemetry_user_config: Opentelemetry user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
-        :param pulumi.Input[_builtins.str] project: Project the service integration endpoint is in.
+        :param pulumi.Input[_builtins.str] project: Project name. Changing this property forces recreation of the resource.
         :param pulumi.Input[Union['ServiceIntegrationEndpointPrometheusUserConfigArgs', 'ServiceIntegrationEndpointPrometheusUserConfigArgsDict', 'outputs.ServiceIntegrationEndpointPrometheusUserConfig']] prometheus_user_config: Prometheus user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         :param pulumi.Input[Union['ServiceIntegrationEndpointRsyslogUserConfigArgs', 'ServiceIntegrationEndpointRsyslogUserConfigArgsDict', 'outputs.ServiceIntegrationEndpointRsyslogUserConfig']] rsyslog_user_config: Rsyslog user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         """
@@ -924,7 +970,7 @@ class ServiceIntegrationEndpoint(pulumi.CustomResource):
 
         Integration endpoints let you send data like metrics and logs from Aiven services to external systems. The `autoscaler` endpoint lets you automatically scale the disk space on your services.
 
-        After creating an endpoint, use the service integration resource to connect it to a service.
+        After creating an endpoint, use the service integration resource to connect it to a service. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
 
         ## Example Usage
 
@@ -934,6 +980,9 @@ class ServiceIntegrationEndpoint(pulumi.CustomResource):
 
         # Datadog endpoint
         example_endpoint = aiven.ServiceIntegrationEndpoint("example_endpoint",
+            datadog_user_config={
+                "datadog_api_key": datadog_api_key,
+            },
             project=example_project["project"],
             endpoint_name="Datadog endpoint",
             endpoint_type="datadog")
@@ -953,8 +1002,10 @@ class ServiceIntegrationEndpoint(pulumi.CustomResource):
         ## Import
 
         ```sh
-        $ pulumi import aiven:index/serviceIntegrationEndpoint:ServiceIntegrationEndpoint example_endpoint PROJECT/ID
+        $ pulumi import aiven:index/serviceIntegrationEndpoint:ServiceIntegrationEndpoint example PROJECT/ENDPOINT_ID
         ```
+
+        With Terraform 1.12 or later, you can also import using resource identity:
 
 
         :param str resource_name: The name of the resource.
@@ -996,6 +1047,7 @@ class ServiceIntegrationEndpoint(pulumi.CustomResource):
                  project: pulumi.Input[Optional[_builtins.str]] = None,
                  prometheus_user_config: pulumi.Input[Optional[Union['ServiceIntegrationEndpointPrometheusUserConfigArgs', 'ServiceIntegrationEndpointPrometheusUserConfigArgsDict', 'outputs.ServiceIntegrationEndpointPrometheusUserConfig']]] = None,
                  rsyslog_user_config: pulumi.Input[Optional[Union['ServiceIntegrationEndpointRsyslogUserConfigArgs', 'ServiceIntegrationEndpointRsyslogUserConfigArgsDict', 'outputs.ServiceIntegrationEndpointRsyslogUserConfig']]] = None,
+                 timeouts: pulumi.Input[Optional[Union['ServiceIntegrationEndpointTimeoutsArgs', 'ServiceIntegrationEndpointTimeoutsArgsDict', 'outputs.ServiceIntegrationEndpointTimeouts']]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -1035,7 +1087,9 @@ class ServiceIntegrationEndpoint(pulumi.CustomResource):
             __props__.__dict__["project"] = project
             __props__.__dict__["prometheus_user_config"] = prometheus_user_config
             __props__.__dict__["rsyslog_user_config"] = rsyslog_user_config
+            __props__.__dict__["timeouts"] = timeouts
             __props__.__dict__["endpoint_config"] = None
+            __props__.__dict__["endpoint_id"] = None
         super(ServiceIntegrationEndpoint, __self__).__init__(
             'aiven:index/serviceIntegrationEndpoint:ServiceIntegrationEndpoint',
             resource_name,
@@ -1049,6 +1103,7 @@ class ServiceIntegrationEndpoint(pulumi.CustomResource):
             autoscaler_user_config: pulumi.Input[Optional[Union['ServiceIntegrationEndpointAutoscalerUserConfigArgs', 'ServiceIntegrationEndpointAutoscalerUserConfigArgsDict', 'outputs.ServiceIntegrationEndpointAutoscalerUserConfig']]] = None,
             datadog_user_config: pulumi.Input[Optional[Union['ServiceIntegrationEndpointDatadogUserConfigArgs', 'ServiceIntegrationEndpointDatadogUserConfigArgsDict', 'outputs.ServiceIntegrationEndpointDatadogUserConfig']]] = None,
             endpoint_config: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            endpoint_id: pulumi.Input[Optional[_builtins.str]] = None,
             endpoint_name: pulumi.Input[Optional[_builtins.str]] = None,
             endpoint_type: pulumi.Input[Optional[_builtins.str]] = None,
             external_aws_cloudwatch_logs_user_config: pulumi.Input[Optional[Union['ServiceIntegrationEndpointExternalAwsCloudwatchLogsUserConfigArgs', 'ServiceIntegrationEndpointExternalAwsCloudwatchLogsUserConfigArgsDict', 'outputs.ServiceIntegrationEndpointExternalAwsCloudwatchLogsUserConfig']]] = None,
@@ -1070,7 +1125,8 @@ class ServiceIntegrationEndpoint(pulumi.CustomResource):
             opentelemetry_user_config: pulumi.Input[Optional[Union['ServiceIntegrationEndpointOpentelemetryUserConfigArgs', 'ServiceIntegrationEndpointOpentelemetryUserConfigArgsDict', 'outputs.ServiceIntegrationEndpointOpentelemetryUserConfig']]] = None,
             project: pulumi.Input[Optional[_builtins.str]] = None,
             prometheus_user_config: pulumi.Input[Optional[Union['ServiceIntegrationEndpointPrometheusUserConfigArgs', 'ServiceIntegrationEndpointPrometheusUserConfigArgsDict', 'outputs.ServiceIntegrationEndpointPrometheusUserConfig']]] = None,
-            rsyslog_user_config: pulumi.Input[Optional[Union['ServiceIntegrationEndpointRsyslogUserConfigArgs', 'ServiceIntegrationEndpointRsyslogUserConfigArgsDict', 'outputs.ServiceIntegrationEndpointRsyslogUserConfig']]] = None) -> 'ServiceIntegrationEndpoint':
+            rsyslog_user_config: pulumi.Input[Optional[Union['ServiceIntegrationEndpointRsyslogUserConfigArgs', 'ServiceIntegrationEndpointRsyslogUserConfigArgsDict', 'outputs.ServiceIntegrationEndpointRsyslogUserConfig']]] = None,
+            timeouts: pulumi.Input[Optional[Union['ServiceIntegrationEndpointTimeoutsArgs', 'ServiceIntegrationEndpointTimeoutsArgsDict', 'outputs.ServiceIntegrationEndpointTimeouts']]] = None) -> 'ServiceIntegrationEndpoint':
         """
         Get an existing ServiceIntegrationEndpoint resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -1080,9 +1136,10 @@ class ServiceIntegrationEndpoint(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Union['ServiceIntegrationEndpointAutoscalerUserConfigArgs', 'ServiceIntegrationEndpointAutoscalerUserConfigArgsDict', 'outputs.ServiceIntegrationEndpointAutoscalerUserConfig']] autoscaler_user_config: Autoscaler user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         :param pulumi.Input[Union['ServiceIntegrationEndpointDatadogUserConfigArgs', 'ServiceIntegrationEndpointDatadogUserConfigArgsDict', 'outputs.ServiceIntegrationEndpointDatadogUserConfig']] datadog_user_config: Datadog user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] endpoint_config: Backend configuration for the endpoint.
-        :param pulumi.Input[_builtins.str] endpoint_name: Name of the service integration endpoint.
-        :param pulumi.Input[_builtins.str] endpoint_type: The type of service integration endpoint. The possible values are `autoscaler`, `datadog`, `external_aws_cloudwatch_logs`, `external_aws_cloudwatch_metrics`, `external_aws_s3`, `external_azure_blob_storage`, `external_clickhouse`, `external_elasticsearch_logs`, `external_google_cloud_bigquery`, `external_google_cloud_logging`, `external_kafka`, `external_mysql`, `external_object_storage_config`, `external_opensearch_logs`, `external_postgresql`, `external_prometheus`, `external_redis`, `external_schema_registry`, `external_sumologic_logs`, `jolokia`, `opentelemetry`, `prometheus` and `rsyslog`.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] endpoint_config: Service integration endpoint backend settings.
+        :param pulumi.Input[_builtins.str] endpoint_id: Integration endpoint ID.
+        :param pulumi.Input[_builtins.str] endpoint_name: Integration endpoint name. Length must be between `1` and `40`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] endpoint_type: Service integration endpoint type. The possible values are `autoscaler`, `datadog`, `external_aws_cloudwatch_logs`, `external_aws_cloudwatch_metrics`, `external_aws_s3`, `external_azure_blob_storage`, `external_clickhouse`, `external_elasticsearch_logs`, `external_google_cloud_bigquery`, `external_google_cloud_logging`, `external_kafka`, `external_mysql`, `external_object_storage_config`, `external_opensearch_logs`, `external_postgresql`, `external_prometheus`, `external_redis`, `external_schema_registry`, `external_sumologic_logs`, `jolokia`, `opentelemetry`, `prometheus` and `rsyslog`. Changing this property forces recreation of the resource.
         :param pulumi.Input[Union['ServiceIntegrationEndpointExternalAwsCloudwatchLogsUserConfigArgs', 'ServiceIntegrationEndpointExternalAwsCloudwatchLogsUserConfigArgsDict', 'outputs.ServiceIntegrationEndpointExternalAwsCloudwatchLogsUserConfig']] external_aws_cloudwatch_logs_user_config: ExternalAwsCloudwatchLogs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         :param pulumi.Input[Union['ServiceIntegrationEndpointExternalAwsCloudwatchMetricsUserConfigArgs', 'ServiceIntegrationEndpointExternalAwsCloudwatchMetricsUserConfigArgsDict', 'outputs.ServiceIntegrationEndpointExternalAwsCloudwatchMetricsUserConfig']] external_aws_cloudwatch_metrics_user_config: ExternalAwsCloudwatchMetrics user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         :param pulumi.Input[Union['ServiceIntegrationEndpointExternalAwsS3UserConfigArgs', 'ServiceIntegrationEndpointExternalAwsS3UserConfigArgsDict', 'outputs.ServiceIntegrationEndpointExternalAwsS3UserConfig']] external_aws_s3_user_config: ExternalAwsS3 user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
@@ -1100,7 +1157,7 @@ class ServiceIntegrationEndpoint(pulumi.CustomResource):
         :param pulumi.Input[Union['ServiceIntegrationEndpointExternalSchemaRegistryUserConfigArgs', 'ServiceIntegrationEndpointExternalSchemaRegistryUserConfigArgsDict', 'outputs.ServiceIntegrationEndpointExternalSchemaRegistryUserConfig']] external_schema_registry_user_config: ExternalSchemaRegistry user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         :param pulumi.Input[Union['ServiceIntegrationEndpointJolokiaUserConfigArgs', 'ServiceIntegrationEndpointJolokiaUserConfigArgsDict', 'outputs.ServiceIntegrationEndpointJolokiaUserConfig']] jolokia_user_config: Jolokia user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         :param pulumi.Input[Union['ServiceIntegrationEndpointOpentelemetryUserConfigArgs', 'ServiceIntegrationEndpointOpentelemetryUserConfigArgsDict', 'outputs.ServiceIntegrationEndpointOpentelemetryUserConfig']] opentelemetry_user_config: Opentelemetry user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
-        :param pulumi.Input[_builtins.str] project: Project the service integration endpoint is in.
+        :param pulumi.Input[_builtins.str] project: Project name. Changing this property forces recreation of the resource.
         :param pulumi.Input[Union['ServiceIntegrationEndpointPrometheusUserConfigArgs', 'ServiceIntegrationEndpointPrometheusUserConfigArgsDict', 'outputs.ServiceIntegrationEndpointPrometheusUserConfig']] prometheus_user_config: Prometheus user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         :param pulumi.Input[Union['ServiceIntegrationEndpointRsyslogUserConfigArgs', 'ServiceIntegrationEndpointRsyslogUserConfigArgsDict', 'outputs.ServiceIntegrationEndpointRsyslogUserConfig']] rsyslog_user_config: Rsyslog user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         """
@@ -1111,6 +1168,7 @@ class ServiceIntegrationEndpoint(pulumi.CustomResource):
         __props__.__dict__["autoscaler_user_config"] = autoscaler_user_config
         __props__.__dict__["datadog_user_config"] = datadog_user_config
         __props__.__dict__["endpoint_config"] = endpoint_config
+        __props__.__dict__["endpoint_id"] = endpoint_id
         __props__.__dict__["endpoint_name"] = endpoint_name
         __props__.__dict__["endpoint_type"] = endpoint_type
         __props__.__dict__["external_aws_cloudwatch_logs_user_config"] = external_aws_cloudwatch_logs_user_config
@@ -1133,6 +1191,7 @@ class ServiceIntegrationEndpoint(pulumi.CustomResource):
         __props__.__dict__["project"] = project
         __props__.__dict__["prometheus_user_config"] = prometheus_user_config
         __props__.__dict__["rsyslog_user_config"] = rsyslog_user_config
+        __props__.__dict__["timeouts"] = timeouts
         return ServiceIntegrationEndpoint(resource_name, opts=opts, __props__=__props__)
 
     @staticmethod
@@ -1141,6 +1200,7 @@ class ServiceIntegrationEndpoint(pulumi.CustomResource):
             autoscaler_user_config: pulumi.Input[Optional[Union['ServiceIntegrationEndpointAutoscalerUserConfigArgs', 'ServiceIntegrationEndpointAutoscalerUserConfigArgsDict', 'outputs.ServiceIntegrationEndpointAutoscalerUserConfig']]] = None,
             datadog_user_config: pulumi.Input[Optional[Union['ServiceIntegrationEndpointDatadogUserConfigArgs', 'ServiceIntegrationEndpointDatadogUserConfigArgsDict', 'outputs.ServiceIntegrationEndpointDatadogUserConfig']]] = None,
             endpoint_config: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            endpoint_id: pulumi.Input[Optional[_builtins.str]] = None,
             endpoint_name: pulumi.Input[Optional[_builtins.str]] = None,
             endpoint_type: pulumi.Input[Optional[_builtins.str]] = None,
             external_aws_cloudwatch_logs_user_config: pulumi.Input[Optional[Union['ServiceIntegrationEndpointExternalAwsCloudwatchLogsUserConfigArgs', 'ServiceIntegrationEndpointExternalAwsCloudwatchLogsUserConfigArgsDict', 'outputs.ServiceIntegrationEndpointExternalAwsCloudwatchLogsUserConfig']]] = None,
@@ -1162,11 +1222,13 @@ class ServiceIntegrationEndpoint(pulumi.CustomResource):
             opentelemetry_user_config: pulumi.Input[Optional[Union['ServiceIntegrationEndpointOpentelemetryUserConfigArgs', 'ServiceIntegrationEndpointOpentelemetryUserConfigArgsDict', 'outputs.ServiceIntegrationEndpointOpentelemetryUserConfig']]] = None,
             project: pulumi.Input[Optional[_builtins.str]] = None,
             prometheus_user_config: pulumi.Input[Optional[Union['ServiceIntegrationEndpointPrometheusUserConfigArgs', 'ServiceIntegrationEndpointPrometheusUserConfigArgsDict', 'outputs.ServiceIntegrationEndpointPrometheusUserConfig']]] = None,
-            rsyslog_user_config: pulumi.Input[Optional[Union['ServiceIntegrationEndpointRsyslogUserConfigArgs', 'ServiceIntegrationEndpointRsyslogUserConfigArgsDict', 'outputs.ServiceIntegrationEndpointRsyslogUserConfig']]] = None) -> pulumi.Output[bool]:
+            rsyslog_user_config: pulumi.Input[Optional[Union['ServiceIntegrationEndpointRsyslogUserConfigArgs', 'ServiceIntegrationEndpointRsyslogUserConfigArgsDict', 'outputs.ServiceIntegrationEndpointRsyslogUserConfig']]] = None,
+            timeouts: pulumi.Input[Optional[Union['ServiceIntegrationEndpointTimeoutsArgs', 'ServiceIntegrationEndpointTimeoutsArgsDict', 'outputs.ServiceIntegrationEndpointTimeouts']]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["autoscalerUserConfig"] = autoscaler_user_config
         __props__["datadogUserConfig"] = datadog_user_config
         __props__["endpointConfig"] = endpoint_config
+        __props__["endpointId"] = endpoint_id
         __props__["endpointName"] = endpoint_name
         __props__["endpointType"] = endpoint_type
         __props__["externalAwsCloudwatchLogsUserConfig"] = external_aws_cloudwatch_logs_user_config
@@ -1189,6 +1251,7 @@ class ServiceIntegrationEndpoint(pulumi.CustomResource):
         __props__["project"] = project
         __props__["prometheusUserConfig"] = prometheus_user_config
         __props__["rsyslogUserConfig"] = rsyslog_user_config
+        __props__["timeouts"] = timeouts
         return pulumi.runtime.exists_resource(None, 'aiven:index/serviceIntegrationEndpoint:ServiceIntegrationEndpoint', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
@@ -1211,15 +1274,23 @@ class ServiceIntegrationEndpoint(pulumi.CustomResource):
     @pulumi.getter(name="endpointConfig")
     def endpoint_config(self) -> pulumi.Output[Mapping[str, _builtins.str]]:
         """
-        Backend configuration for the endpoint.
+        Service integration endpoint backend settings.
         """
         return pulumi.get(self, "endpoint_config")
+
+    @_builtins.property
+    @pulumi.getter(name="endpointId")
+    def endpoint_id(self) -> pulumi.Output[_builtins.str]:
+        """
+        Integration endpoint ID.
+        """
+        return pulumi.get(self, "endpoint_id")
 
     @_builtins.property
     @pulumi.getter(name="endpointName")
     def endpoint_name(self) -> pulumi.Output[_builtins.str]:
         """
-        Name of the service integration endpoint.
+        Integration endpoint name. Length must be between `1` and `40`. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "endpoint_name")
 
@@ -1227,7 +1298,7 @@ class ServiceIntegrationEndpoint(pulumi.CustomResource):
     @pulumi.getter(name="endpointType")
     def endpoint_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The type of service integration endpoint. The possible values are `autoscaler`, `datadog`, `external_aws_cloudwatch_logs`, `external_aws_cloudwatch_metrics`, `external_aws_s3`, `external_azure_blob_storage`, `external_clickhouse`, `external_elasticsearch_logs`, `external_google_cloud_bigquery`, `external_google_cloud_logging`, `external_kafka`, `external_mysql`, `external_object_storage_config`, `external_opensearch_logs`, `external_postgresql`, `external_prometheus`, `external_redis`, `external_schema_registry`, `external_sumologic_logs`, `jolokia`, `opentelemetry`, `prometheus` and `rsyslog`.
+        Service integration endpoint type. The possible values are `autoscaler`, `datadog`, `external_aws_cloudwatch_logs`, `external_aws_cloudwatch_metrics`, `external_aws_s3`, `external_azure_blob_storage`, `external_clickhouse`, `external_elasticsearch_logs`, `external_google_cloud_bigquery`, `external_google_cloud_logging`, `external_kafka`, `external_mysql`, `external_object_storage_config`, `external_opensearch_logs`, `external_postgresql`, `external_prometheus`, `external_redis`, `external_schema_registry`, `external_sumologic_logs`, `jolokia`, `opentelemetry`, `prometheus` and `rsyslog`. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "endpoint_type")
 
@@ -1371,7 +1442,7 @@ class ServiceIntegrationEndpoint(pulumi.CustomResource):
     @pulumi.getter
     def project(self) -> pulumi.Output[_builtins.str]:
         """
-        Project the service integration endpoint is in.
+        Project name. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "project")
 
@@ -1390,4 +1461,9 @@ class ServiceIntegrationEndpoint(pulumi.CustomResource):
         Rsyslog user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         """
         return pulumi.get(self, "rsyslog_user_config")
+
+    @_builtins.property
+    @pulumi.getter
+    def timeouts(self) -> pulumi.Output[Optional['outputs.ServiceIntegrationEndpointTimeouts']]:
+        return pulumi.get(self, "timeouts")
 

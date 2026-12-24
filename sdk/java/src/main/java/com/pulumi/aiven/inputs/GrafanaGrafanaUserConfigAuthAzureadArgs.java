@@ -109,6 +109,36 @@ public final class GrafanaGrafanaUserConfigAuthAzureadArgs extends com.pulumi.re
     }
 
     /**
+     * Map Azure AD groups to Grafana organizations and roles. Each entry is `&lt;group object ID&gt;:&lt;organization ID&gt;:&lt;role&gt;`. Use `*` as the group to match all users, or as the organization to match all organizations. The role defaults to Viewer. Users matching at least one entry are removed from organizations they are not mapped to.
+     * 
+     */
+    @Import(name="orgMappings")
+    private @Nullable Output<List<String>> orgMappings;
+
+    /**
+     * @return Map Azure AD groups to Grafana organizations and roles. Each entry is `&lt;group object ID&gt;:&lt;organization ID&gt;:&lt;role&gt;`. Use `*` as the group to match all users, or as the organization to match all organizations. The role defaults to Viewer. Users matching at least one entry are removed from organizations they are not mapped to.
+     * 
+     */
+    public Optional<Output<List<String>>> orgMappings() {
+        return Optional.ofNullable(this.orgMappings);
+    }
+
+    /**
+     * Stop automatically syncing user organizations and roles at sign-in.
+     * 
+     */
+    @Import(name="skipOrgRoleSync")
+    private @Nullable Output<Boolean> skipOrgRoleSync;
+
+    /**
+     * @return Stop automatically syncing user organizations and roles at sign-in.
+     * 
+     */
+    public Optional<Output<Boolean>> skipOrgRoleSync() {
+        return Optional.ofNullable(this.skipOrgRoleSync);
+    }
+
+    /**
      * Token URL. Example: `https://login.microsoftonline.com/&lt;AZURE_TENANT_ID&gt;/oauth2/v2.0/token`.
      * 
      */
@@ -132,6 +162,8 @@ public final class GrafanaGrafanaUserConfigAuthAzureadArgs extends com.pulumi.re
         this.authUrl = $.authUrl;
         this.clientId = $.clientId;
         this.clientSecret = $.clientSecret;
+        this.orgMappings = $.orgMappings;
+        this.skipOrgRoleSync = $.skipOrgRoleSync;
         this.tokenUrl = $.tokenUrl;
     }
 
@@ -297,6 +329,58 @@ public final class GrafanaGrafanaUserConfigAuthAzureadArgs extends com.pulumi.re
          */
         public Builder clientSecret(String clientSecret) {
             return clientSecret(Output.of(clientSecret));
+        }
+
+        /**
+         * @param orgMappings Map Azure AD groups to Grafana organizations and roles. Each entry is `&lt;group object ID&gt;:&lt;organization ID&gt;:&lt;role&gt;`. Use `*` as the group to match all users, or as the organization to match all organizations. The role defaults to Viewer. Users matching at least one entry are removed from organizations they are not mapped to.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder orgMappings(@Nullable Output<List<String>> orgMappings) {
+            $.orgMappings = orgMappings;
+            return this;
+        }
+
+        /**
+         * @param orgMappings Map Azure AD groups to Grafana organizations and roles. Each entry is `&lt;group object ID&gt;:&lt;organization ID&gt;:&lt;role&gt;`. Use `*` as the group to match all users, or as the organization to match all organizations. The role defaults to Viewer. Users matching at least one entry are removed from organizations they are not mapped to.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder orgMappings(List<String> orgMappings) {
+            return orgMappings(Output.of(orgMappings));
+        }
+
+        /**
+         * @param orgMappings Map Azure AD groups to Grafana organizations and roles. Each entry is `&lt;group object ID&gt;:&lt;organization ID&gt;:&lt;role&gt;`. Use `*` as the group to match all users, or as the organization to match all organizations. The role defaults to Viewer. Users matching at least one entry are removed from organizations they are not mapped to.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder orgMappings(String... orgMappings) {
+            return orgMappings(List.of(orgMappings));
+        }
+
+        /**
+         * @param skipOrgRoleSync Stop automatically syncing user organizations and roles at sign-in.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder skipOrgRoleSync(@Nullable Output<Boolean> skipOrgRoleSync) {
+            $.skipOrgRoleSync = skipOrgRoleSync;
+            return this;
+        }
+
+        /**
+         * @param skipOrgRoleSync Stop automatically syncing user organizations and roles at sign-in.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder skipOrgRoleSync(Boolean skipOrgRoleSync) {
+            return skipOrgRoleSync(Output.of(skipOrgRoleSync));
         }
 
         /**

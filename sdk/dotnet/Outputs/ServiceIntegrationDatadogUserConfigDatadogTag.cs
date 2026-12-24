@@ -14,11 +14,11 @@ namespace Pulumi.Aiven.Outputs
     public sealed class ServiceIntegrationDatadogUserConfigDatadogTag
     {
         /// <summary>
-        /// Optional tag explanation. Example: `Used to tag primary replica metrics`.
+        /// Optional tag explanation. Maximum length: `1024`. Example: `Used to tag primary replica metrics`.
         /// </summary>
         public readonly string? Comment;
         /// <summary>
-        /// Tag format and usage are described here: https://docs.datadoghq.com/getting_started/tagging. Tags with prefix `aiven-` are reserved for Aiven. Example: `replica:primary`.
+        /// Tag format and usage are described here: https://docs.datadoghq.com/getting_started/tagging. Tags with prefix `aiven-` are reserved for Aiven. Length must be between `1` and `200`. Example: `replica:primary`.
         /// </summary>
         public readonly string Tag;
 

@@ -37,7 +37,7 @@ namespace Pulumi.Aiven.Inputs
         public Input<string>? IgnoreRoles { get; set; }
 
         /// <summary>
-        /// Enum: `Dump`, `Replication`. The migration method to be used (currently supported only by Redis, Dragonfly, MySQL and PostgreSQL service types).
+        /// Enum: `Dump`, `Replication`. The migration method to be used (currently supported only by Redis, MySQL and PostgreSQL service types).
         /// </summary>
         [Input("method")]
         public Input<string>? Method { get; set; }

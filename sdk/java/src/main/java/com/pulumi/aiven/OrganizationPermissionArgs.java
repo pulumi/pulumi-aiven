@@ -35,14 +35,14 @@ public final class OrganizationPermissionArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * List of roles to set.
+     * List of roles to set
      * 
      */
     @Import(name="permissions", required=true)
     private Output<List<OrganizationPermissionPermissionArgs>> permissions;
 
     /**
-     * @return List of roles to set.
+     * @return List of roles to set
      * 
      */
     public Output<List<OrganizationPermissionPermissionArgs>> permissions() {
@@ -136,7 +136,7 @@ public final class OrganizationPermissionArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param permissions List of roles to set.
+         * @param permissions List of roles to set
          * 
          * @return builder
          * 
@@ -147,7 +147,7 @@ public final class OrganizationPermissionArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param permissions List of roles to set.
+         * @param permissions List of roles to set
          * 
          * @return builder
          * 
@@ -157,7 +157,7 @@ public final class OrganizationPermissionArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param permissions List of roles to set.
+         * @param permissions List of roles to set
          * 
          * @return builder
          * 

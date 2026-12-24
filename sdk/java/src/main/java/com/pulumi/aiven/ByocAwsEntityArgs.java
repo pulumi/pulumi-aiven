@@ -51,14 +51,14 @@ public final class ByocAwsEntityArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Email addresses for notifications and alerts for this BYOC cloud.
+     * Email addresses for notifications and alerts for this BYOC cloud
      * 
      */
     @Import(name="contactEmails")
     private @Nullable Output<List<ByocAwsEntityContactEmailArgs>> contactEmails;
 
     /**
-     * @return Email addresses for notifications and alerts for this BYOC cloud.
+     * @return Email addresses for notifications and alerts for this BYOC cloud
      * 
      */
     public Optional<Output<List<ByocAwsEntityContactEmailArgs>>> contactEmails() {
@@ -111,14 +111,14 @@ public final class ByocAwsEntityArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * CIDR range reserved for Aiven provisioned networks in the BYOC cloud. Maximum length: `18`. Changing this property forces recreation of the resource.
+     * CIDR range reserved for Aiven provisioned networks in the BYOC cloud. Must be a valid IPv4 CIDR block, for example `10.0.0.0/24`. Changing this property forces recreation of the resource.
      * 
      */
     @Import(name="reservedCidr", required=true)
     private Output<String> reservedCidr;
 
     /**
-     * @return CIDR range reserved for Aiven provisioned networks in the BYOC cloud. Maximum length: `18`. Changing this property forces recreation of the resource.
+     * @return CIDR range reserved for Aiven provisioned networks in the BYOC cloud. Must be a valid IPv4 CIDR block, for example `10.0.0.0/24`. Changing this property forces recreation of the resource.
      * 
      */
     public Output<String> reservedCidr() {
@@ -222,7 +222,7 @@ public final class ByocAwsEntityArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param contactEmails Email addresses for notifications and alerts for this BYOC cloud.
+         * @param contactEmails Email addresses for notifications and alerts for this BYOC cloud
          * 
          * @return builder
          * 
@@ -233,7 +233,7 @@ public final class ByocAwsEntityArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param contactEmails Email addresses for notifications and alerts for this BYOC cloud.
+         * @param contactEmails Email addresses for notifications and alerts for this BYOC cloud
          * 
          * @return builder
          * 
@@ -243,7 +243,7 @@ public final class ByocAwsEntityArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param contactEmails Email addresses for notifications and alerts for this BYOC cloud.
+         * @param contactEmails Email addresses for notifications and alerts for this BYOC cloud
          * 
          * @return builder
          * 
@@ -316,7 +316,7 @@ public final class ByocAwsEntityArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param reservedCidr CIDR range reserved for Aiven provisioned networks in the BYOC cloud. Maximum length: `18`. Changing this property forces recreation of the resource.
+         * @param reservedCidr CIDR range reserved for Aiven provisioned networks in the BYOC cloud. Must be a valid IPv4 CIDR block, for example `10.0.0.0/24`. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -327,7 +327,7 @@ public final class ByocAwsEntityArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param reservedCidr CIDR range reserved for Aiven provisioned networks in the BYOC cloud. Maximum length: `18`. Changing this property forces recreation of the resource.
+         * @param reservedCidr CIDR range reserved for Aiven provisioned networks in the BYOC cloud. Must be a valid IPv4 CIDR block, for example `10.0.0.0/24`. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 

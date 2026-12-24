@@ -18,7 +18,7 @@ namespace Pulumi.Aiven.Outputs
         /// </summary>
         public readonly bool? Jolokia;
         /// <summary>
-        /// Enable kafka_connect.
+        /// Enable `KafkaConnect`.
         /// </summary>
         public readonly bool? KafkaConnect;
         /// <summary>

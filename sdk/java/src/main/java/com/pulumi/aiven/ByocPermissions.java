@@ -21,7 +21,7 @@ import javax.annotation.Nullable;
  * 
  * Note! The `accounts` and `projects` lists are authoritative. This differs from the `avn byoc cloud permissions add`, which merges into the existing set.
  * 
- * Create this resource after `aiven.ByocAwsEntity` and `aiven.ByocAwsProvision` so the custom cloud environment is active before permissions are granted. If this resource is missing (for example, after a service power off), it&#39;s removed from the state and a new create plan is generated.
+ * Create this resource after `aiven.ByocAwsEntity` and `aiven.ByocAwsProvision` so the custom cloud environment is active before permissions are granted. If a refresh can&#39;t find this resource, it&#39;s removed from the state and a new create plan is generated.
  * 
  * &gt; **Beta resource**
  * This resource is in the beta stage and may change without notice. Set the `PROVIDER_AIVEN_ENABLE_BETA` environment variable to use the resource.
@@ -35,8 +35,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
- * import com.pulumi.aiven.Organization;
- * import com.pulumi.aiven.OrganizationArgs;
+ * import com.pulumi.aiven.AivenFunctions;
+ * import com.pulumi.aiven.inputs.GetOrganizationArgs;
  * import com.pulumi.aiven.ByocAwsEntity;
  * import com.pulumi.aiven.ByocAwsEntityArgs;
  * import com.pulumi.aiven.ByocAwsProvision;
@@ -56,12 +56,12 @@ import javax.annotation.Nullable;
  *     }
  * 
  *     public static void stack(Context ctx) {
- *         var exampleOrganization = new Organization("exampleOrganization", OrganizationArgs.builder()
+ *         final var example = AivenFunctions.getOrganization(GetOrganizationArgs.builder()
  *             .name("Aiven Ltd")
  *             .build());
  * 
  *         var exampleByocAwsEntity = new ByocAwsEntity("exampleByocAwsEntity", ByocAwsEntityArgs.builder()
- *             .organizationId(exampleOrganization.id())
+ *             .organizationId(example.id())
  *             .cloudProvider("aws")
  *             .cloudRegion("eu-west-1")
  *             .deploymentModel("standard")
@@ -70,13 +70,13 @@ import javax.annotation.Nullable;
  *             .build());
  * 
  *         var exampleByocAwsProvision = new ByocAwsProvision("exampleByocAwsProvision", ByocAwsProvisionArgs.builder()
- *             .organizationId(exampleOrganization.id())
+ *             .organizationId(example.id())
  *             .customCloudEnvironmentId(exampleByocAwsEntity.customCloudEnvironmentId())
  *             .awsIamRoleArn("arn:aws:iam::012345678901:root")
  *             .build());
  * 
- *         var example = new ByocPermissions("example", ByocPermissionsArgs.builder()
- *             .organizationId(exampleOrganization.id())
+ *         var exampleByocPermissions = new ByocPermissions("exampleByocPermissions", ByocPermissionsArgs.builder()
+ *             .organizationId(example.id())
  *             .customCloudEnvironmentId(exampleByocAwsProvision.customCloudEnvironmentId())
  *             .accounts(            
  *                 "a22ba494e096",
@@ -97,6 +97,8 @@ import javax.annotation.Nullable;
  * $ pulumi import aiven:index/byocPermissions:ByocPermissions example ORGANIZATION_ID/CUSTOM_CLOUD_ENVIRONMENT_ID
  * ```
  * 
+ * With Terraform 1.12 or later, you can also import using resource identity:
+ * 
  */
 @ResourceType(type="aiven:index/byocPermissions:ByocPermissions")
 public class ByocPermissions extends com.pulumi.resources.CustomResource {
@@ -115,14 +117,14 @@ public class ByocPermissions extends com.pulumi.resources.CustomResource {
         return this.accounts;
     }
     /**
-     * ID of a custom cloud environment. Changing this property forces recreation of the resource.
+     * ID of a custom cloud environment. Must be a valid UUID. Changing this property forces recreation of the resource.
      * 
      */
     @Export(name="customCloudEnvironmentId", refs={String.class}, tree="[0]")
     private Output<String> customCloudEnvironmentId;
 
     /**
-     * @return ID of a custom cloud environment. Changing this property forces recreation of the resource.
+     * @return ID of a custom cloud environment. Must be a valid UUID. Changing this property forces recreation of the resource.
      * 
      */
     public Output<String> customCloudEnvironmentId() {

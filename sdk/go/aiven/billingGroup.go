@@ -12,10 +12,10 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// Creates and manages [billing groups](https://aiven.io/docs/platform/concepts/billing-groups) and assigns them to projects.
+// Reads and deletes existing [billing groups](https://aiven.io/docs/platform/concepts/billing-groups).
 //
 // > **This resource is deprecated**
-// Use `OrganizationBillingGroup` instead. This resource will be removed in the next major release.
+// Use `OrganizationBillingGroup` instead. This resource can't be created or updated, and will be removed in the next major release.
 //
 // ## Example Usage
 //
@@ -33,26 +33,26 @@ import (
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := aiven.NewBillingGroup(ctx, "example", &aiven.BillingGroupArgs{
 //				ParentId: pulumi.String("foo"),
-//				Name:     pulumi.String("my billing group"),
-//				CardId:   pulumi.String("9330c086-8781-11e5-89ff-5404a64abfef"),
-//				VatId:    pulumi.String("FI27957435"),
+//				Name:     pulumi.String("foo"),
+//				CardId:   pulumi.String("foo"),
+//				VatId:    pulumi.String("foo"),
 //				AddressLines: pulumi.StringArray{
-//					pulumi.String("Main Street 1"),
+//					pulumi.String("foo"),
 //				},
 //				BillingContactEmails: pulumi.StringArray{
 //					pulumi.String("jane@example.com"),
 //				},
-//				BillingCurrency: pulumi.String("USD"),
+//				BillingCurrency: pulumi.String("AUD"),
 //				BillingEmails: pulumi.StringArray{
 //					pulumi.String("test@example.com"),
 //				},
-//				BillingExtraText:     pulumi.String("Purchase order: PO100018"),
-//				City:                 pulumi.String("Helsinki"),
-//				Company:              pulumi.String("My Company"),
-//				CopyFromBillingGroup: pulumi.String("ffb3f0cd-5532-4eb9-8867-f2cac5823492"),
+//				BillingExtraText:     pulumi.String("foo"),
+//				City:                 pulumi.String("foo"),
+//				Company:              pulumi.String("foo"),
+//				CopyFromBillingGroup: pulumi.String("foo"),
 //				CountryCode:          pulumi.String("FI"),
 //				State:                pulumi.String("foo"),
-//				ZipCode:              pulumi.String("01234"),
+//				ZipCode:              pulumi.String("foo"),
 //			})
 //			if err != nil {
 //				return err
@@ -68,6 +68,8 @@ import (
 // ```sh
 // $ pulumi import aiven:index/billingGroup:BillingGroup example BILLING_GROUP_ID
 // ```
+//
+// With Terraform 1.12 or later, you can also import using resource identity:
 type BillingGroup struct {
 	pulumi.CustomResourceState
 
@@ -87,15 +89,15 @@ type BillingGroup struct {
 	BillingExtraText pulumi.StringPtrOutput `pulumi:"billingExtraText"`
 	// The [ID of the billing group](https://aiven.io/docs/platform/reference/get-resource-IDs#get-a-billing-group-id). To set up proper dependencies please refer to this variable as a reference.
 	BillingGroupId pulumi.StringOutput `pulumi:"billingGroupId"`
-	// Credit card ID. Maximum length: `64`.
+	// Credit card ID.
 	CardId pulumi.StringPtrOutput `pulumi:"cardId"`
 	// Address city. Maximum length: `50`.
 	City pulumi.StringOutput `pulumi:"city"`
 	// Name of a company. Maximum length: `83`.
 	Company pulumi.StringOutput `pulumi:"company"`
-	// Billing group ID. Length must be exactly `36`. Changing this property forces recreation of the resource.
+	// Billing group ID.
 	CopyFromBillingGroup pulumi.StringPtrOutput `pulumi:"copyFromBillingGroup"`
-	// Two letter country code for billing country. Maximum length: `2`.
+	// Two letter ISO country code. Maximum length: `2`.
 	CountryCode pulumi.StringOutput `pulumi:"countryCode"`
 	// Billing group name. Maximum length: `128`.
 	Name pulumi.StringOutput `pulumi:"name"`
@@ -159,15 +161,15 @@ type billingGroupState struct {
 	BillingExtraText *string `pulumi:"billingExtraText"`
 	// The [ID of the billing group](https://aiven.io/docs/platform/reference/get-resource-IDs#get-a-billing-group-id). To set up proper dependencies please refer to this variable as a reference.
 	BillingGroupId *string `pulumi:"billingGroupId"`
-	// Credit card ID. Maximum length: `64`.
+	// Credit card ID.
 	CardId *string `pulumi:"cardId"`
 	// Address city. Maximum length: `50`.
 	City *string `pulumi:"city"`
 	// Name of a company. Maximum length: `83`.
 	Company *string `pulumi:"company"`
-	// Billing group ID. Length must be exactly `36`. Changing this property forces recreation of the resource.
+	// Billing group ID.
 	CopyFromBillingGroup *string `pulumi:"copyFromBillingGroup"`
-	// Two letter country code for billing country. Maximum length: `2`.
+	// Two letter ISO country code. Maximum length: `2`.
 	CountryCode *string `pulumi:"countryCode"`
 	// Billing group name. Maximum length: `128`.
 	Name *string `pulumi:"name"`
@@ -199,15 +201,15 @@ type BillingGroupState struct {
 	BillingExtraText pulumi.StringPtrInput
 	// The [ID of the billing group](https://aiven.io/docs/platform/reference/get-resource-IDs#get-a-billing-group-id). To set up proper dependencies please refer to this variable as a reference.
 	BillingGroupId pulumi.StringPtrInput
-	// Credit card ID. Maximum length: `64`.
+	// Credit card ID.
 	CardId pulumi.StringPtrInput
 	// Address city. Maximum length: `50`.
 	City pulumi.StringPtrInput
 	// Name of a company. Maximum length: `83`.
 	Company pulumi.StringPtrInput
-	// Billing group ID. Length must be exactly `36`. Changing this property forces recreation of the resource.
+	// Billing group ID.
 	CopyFromBillingGroup pulumi.StringPtrInput
-	// Two letter country code for billing country. Maximum length: `2`.
+	// Two letter ISO country code. Maximum length: `2`.
 	CountryCode pulumi.StringPtrInput
 	// Billing group name. Maximum length: `128`.
 	Name pulumi.StringPtrInput
@@ -247,15 +249,15 @@ type billingGroupArgs struct {
 	BillingEmails []string `pulumi:"billingEmails"`
 	// Extra text to be included in all project invoices, e.g. purchase order or cost center number. Maximum length: `1000`.
 	BillingExtraText *string `pulumi:"billingExtraText"`
-	// Credit card ID. Maximum length: `64`.
+	// Credit card ID.
 	CardId *string `pulumi:"cardId"`
 	// Address city. Maximum length: `50`.
 	City *string `pulumi:"city"`
 	// Name of a company. Maximum length: `83`.
 	Company *string `pulumi:"company"`
-	// Billing group ID. Length must be exactly `36`. Changing this property forces recreation of the resource.
+	// Billing group ID.
 	CopyFromBillingGroup *string `pulumi:"copyFromBillingGroup"`
-	// Two letter country code for billing country. Maximum length: `2`.
+	// Two letter ISO country code. Maximum length: `2`.
 	CountryCode *string `pulumi:"countryCode"`
 	// Billing group name. Maximum length: `128`.
 	Name *string `pulumi:"name"`
@@ -286,15 +288,15 @@ type BillingGroupArgs struct {
 	BillingEmails pulumi.StringArrayInput
 	// Extra text to be included in all project invoices, e.g. purchase order or cost center number. Maximum length: `1000`.
 	BillingExtraText pulumi.StringPtrInput
-	// Credit card ID. Maximum length: `64`.
+	// Credit card ID.
 	CardId pulumi.StringPtrInput
 	// Address city. Maximum length: `50`.
 	City pulumi.StringPtrInput
 	// Name of a company. Maximum length: `83`.
 	Company pulumi.StringPtrInput
-	// Billing group ID. Length must be exactly `36`. Changing this property forces recreation of the resource.
+	// Billing group ID.
 	CopyFromBillingGroup pulumi.StringPtrInput
-	// Two letter country code for billing country. Maximum length: `2`.
+	// Two letter ISO country code. Maximum length: `2`.
 	CountryCode pulumi.StringPtrInput
 	// Billing group name. Maximum length: `128`.
 	Name pulumi.StringPtrInput
@@ -433,7 +435,7 @@ func (o BillingGroupOutput) BillingGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *BillingGroup) pulumi.StringOutput { return v.BillingGroupId }).(pulumi.StringOutput)
 }
 
-// Credit card ID. Maximum length: `64`.
+// Credit card ID.
 func (o BillingGroupOutput) CardId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *BillingGroup) pulumi.StringPtrOutput { return v.CardId }).(pulumi.StringPtrOutput)
 }
@@ -448,12 +450,12 @@ func (o BillingGroupOutput) Company() pulumi.StringOutput {
 	return o.ApplyT(func(v *BillingGroup) pulumi.StringOutput { return v.Company }).(pulumi.StringOutput)
 }
 
-// Billing group ID. Length must be exactly `36`. Changing this property forces recreation of the resource.
+// Billing group ID.
 func (o BillingGroupOutput) CopyFromBillingGroup() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *BillingGroup) pulumi.StringPtrOutput { return v.CopyFromBillingGroup }).(pulumi.StringPtrOutput)
 }
 
-// Two letter country code for billing country. Maximum length: `2`.
+// Two letter ISO country code. Maximum length: `2`.
 func (o BillingGroupOutput) CountryCode() pulumi.StringOutput {
 	return o.ApplyT(func(v *BillingGroup) pulumi.StringOutput { return v.CountryCode }).(pulumi.StringOutput)
 }

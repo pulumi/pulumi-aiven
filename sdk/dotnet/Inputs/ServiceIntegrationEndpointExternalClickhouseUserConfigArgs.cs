@@ -13,7 +13,7 @@ namespace Pulumi.Aiven.Inputs
     public sealed class ServiceIntegrationEndpointExternalClickhouseUserConfigArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Hostname or IP address of the server. Example: `my.server.com`.
+        /// Hostname or IP address of the server. Maximum length: `255`. Example: `my.server.com`.
         /// </summary>
         [Input("host", required: true)]
         public Input<string> Host { get; set; } = null!;
@@ -22,7 +22,7 @@ namespace Pulumi.Aiven.Inputs
         private Input<string>? _password;
 
         /// <summary>
-        /// Password. Example: `jjKk45Nnd`.
+        /// Password. Maximum length: `256`. Example: `jjKk45Nnd`.
         /// </summary>
         public Input<string>? Password
         {
@@ -35,13 +35,13 @@ namespace Pulumi.Aiven.Inputs
         }
 
         /// <summary>
-        /// Secure TCP server port. Example: `9440`.
+        /// Secure TCP server port. Value must be between `1` and `65535`. Example: `9440`.
         /// </summary>
         [Input("port", required: true)]
         public Input<int> Port { get; set; } = null!;
 
         /// <summary>
-        /// User name. Example: `Default`.
+        /// User name. Maximum length: `64`. Example: `Default`.
         /// </summary>
         [Input("username", required: true)]
         public Input<string> Username { get; set; } = null!;

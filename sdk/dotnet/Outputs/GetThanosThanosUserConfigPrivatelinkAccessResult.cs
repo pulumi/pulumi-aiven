@@ -14,11 +14,11 @@ namespace Pulumi.Aiven.Outputs
     public sealed class GetThanosThanosUserConfigPrivatelinkAccessResult
     {
         /// <summary>
-        /// Enable query_frontend.
+        /// Enable `QueryFrontend`.
         /// </summary>
         public readonly bool? QueryFrontend;
         /// <summary>
-        /// Enable receiver_routing.
+        /// Enable `ReceiverRouting`.
         /// </summary>
         public readonly bool? ReceiverRouting;
 

@@ -28,12 +28,12 @@ namespace Pulumi.Aiven
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var exampleOrganization = new Aiven.Organization("example", new()
+    ///     var example = Aiven.GetOrganization.Invoke(new()
     ///     {
     ///         Name = "Aiven Ltd",
     ///     });
     /// 
-    ///     var example = new Aiven.OrganizationPermission("example", new()
+    ///     var exampleOrganizationPermission = new Aiven.OrganizationPermission("example", new()
     ///     {
     ///         Permissions = new[]
     ///         {
@@ -47,7 +47,7 @@ namespace Pulumi.Aiven
     ///                 PrincipalType = "user",
     ///             },
     ///         },
-    ///         OrganizationId = exampleOrganization.Id,
+    ///         OrganizationId = example.Apply(getOrganizationResult =&gt; getOrganizationResult.Id),
     ///         ResourceType = "organization",
     ///         ResourceId = "foo",
     ///     });
@@ -60,6 +60,8 @@ namespace Pulumi.Aiven
     /// ```sh
     /// $ pulumi import aiven:index/organizationPermission:OrganizationPermission example ORGANIZATION_ID/RESOURCE_TYPE/RESOURCE_ID
     /// ```
+    /// 
+    /// With Terraform 1.12 or later, you can also import using resource identity:
     /// </summary>
     [AivenResourceType("aiven:index/organizationPermission:OrganizationPermission")]
     public partial class OrganizationPermission : global::Pulumi.CustomResource
@@ -71,7 +73,7 @@ namespace Pulumi.Aiven
         public Output<string> OrganizationId { get; private set; } = null!;
 
         /// <summary>
-        /// List of roles to set.
+        /// List of roles to set
         /// </summary>
         [Output("permissions")]
         public Output<ImmutableArray<Outputs.OrganizationPermissionPermission>> Permissions { get; private set; } = null!;
@@ -147,7 +149,7 @@ namespace Pulumi.Aiven
         private InputList<Inputs.OrganizationPermissionPermissionArgs>? _permissions;
 
         /// <summary>
-        /// List of roles to set.
+        /// List of roles to set
         /// </summary>
         public InputList<Inputs.OrganizationPermissionPermissionArgs> Permissions
         {
@@ -188,7 +190,7 @@ namespace Pulumi.Aiven
         private InputList<Inputs.OrganizationPermissionPermissionGetArgs>? _permissions;
 
         /// <summary>
-        /// List of roles to set.
+        /// List of roles to set
         /// </summary>
         public InputList<Inputs.OrganizationPermissionPermissionGetArgs> Permissions
         {

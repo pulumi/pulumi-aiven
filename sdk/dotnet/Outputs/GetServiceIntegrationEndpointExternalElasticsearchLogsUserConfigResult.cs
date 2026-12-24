@@ -19,19 +19,19 @@ namespace Pulumi.Aiven.Outputs
         /// -----END CERTIFICATE-----
         /// `.
         /// </summary>
-        public readonly string? Ca;
+        public readonly string Ca;
         /// <summary>
-        /// Maximum number of days of logs to keep. Default: `3`.
+        /// Maximum number of days of logs to keep. The default value is `3`.
         /// </summary>
-        public readonly int? IndexDaysMax;
+        public readonly int IndexDaysMax;
         /// <summary>
-        /// Elasticsearch index prefix. Default: `Logs`.
+        /// Elasticsearch index prefix. The default value is `Logs`.
         /// </summary>
         public readonly string IndexPrefix;
         /// <summary>
-        /// Elasticsearch request timeout limit. Default: `10`.
+        /// Elasticsearch request timeout limit. The default value is `10`.
         /// </summary>
-        public readonly double? Timeout;
+        public readonly double Timeout;
         /// <summary>
         /// Elasticsearch connection URL. Example: `https://user:passwd@logs.example.com/`.
         /// </summary>
@@ -39,13 +39,13 @@ namespace Pulumi.Aiven.Outputs
 
         [OutputConstructor]
         private GetServiceIntegrationEndpointExternalElasticsearchLogsUserConfigResult(
-            string? ca,
+            string ca,
 
-            int? indexDaysMax,
+            int indexDaysMax,
 
             string indexPrefix,
 
-            double? timeout,
+            double timeout,
 
             string url)
         {

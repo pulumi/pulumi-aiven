@@ -10,7 +10,7 @@ using Pulumi.Serialization;
 namespace Pulumi.Aiven
 {
     /// <summary>
-    /// Creates and manages an Aiven Kafka Connect custom plugin file at the organization level. The file is uploaded to the pre-signed URL the API returns, and the provider polls until the upload is verified. If this resource is missing (for example, after a service power off), it's removed from the state and a new create plan is generated.
+    /// Creates and manages an Aiven Kafka Connect custom plugin file at the organization level. The file is uploaded to the pre-signed URL the API returns, and the provider polls until the upload is verified. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
     /// 
     /// &gt; **Beta resource in limited availability**
     /// This feature is in the limited availability stage and may change without notice. To enable this feature, contact the [sales team](http://aiven.io/contact). Once it's enabled, set the `PROVIDER_AIVEN_ENABLE_BETA` environment variable to use the resource.
@@ -25,14 +25,14 @@ namespace Pulumi.Aiven
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var exampleOrganization = new Aiven.Organization("example", new()
+    ///     var example = Aiven.GetOrganization.Invoke(new()
     ///     {
     ///         Name = "Aiven Ltd",
     ///     });
     /// 
-    ///     var example = new Aiven.KafkaConnectCustomPluginFile("example", new()
+    ///     var exampleKafkaConnectCustomPluginFile = new Aiven.KafkaConnectCustomPluginFile("example", new()
     ///     {
-    ///         OrganizationId = exampleOrganization.Id,
+    ///         OrganizationId = example.Apply(getOrganizationResult =&gt; getOrganizationResult.Id),
     ///         PluginName = "my-custom-connectors",
     ///         PluginVersion = "2.7.14",
     ///         ServiceType = "kafka_connect",
@@ -49,12 +49,14 @@ namespace Pulumi.Aiven
     /// ```sh
     /// $ pulumi import aiven:index/kafkaConnectCustomPluginFile:KafkaConnectCustomPluginFile example ORGANIZATION_ID/PLUGIN_FILE_ID
     /// ```
+    /// 
+    /// With Terraform 1.12 or later, you can also import using resource identity:
     /// </summary>
     [AivenResourceType("aiven:index/kafkaConnectCustomPluginFile:KafkaConnectCustomPluginFile")]
     public partial class KafkaConnectCustomPluginFile : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// MIME type of the plugin file being uploaded. Use 'application/java-archive' for a single JAR file or 'application/zip' for a ZIP plugin bundle. Defaults to 'application/java-archive' when omitted. The possible values are `application/java-archive` and `application/zip`. Changing this property forces recreation of the resource.
+        /// MIME type of the plugin file being uploaded. Use `application/java-archive` for a single JAR file or `application/zip` for a ZIP plugin bundle. Defaults to `application/java-archive` when omitted. The possible values are `application/java-archive` and `application/zip`. Changing this property forces recreation of the resource.
         /// </summary>
         [Output("contentType")]
         public Output<string> ContentType { get; private set; } = null!;
@@ -102,7 +104,7 @@ namespace Pulumi.Aiven
         public Output<string> OrganizationId { get; private set; } = null!;
 
         /// <summary>
-        /// Plugin classes discovered within this JAR after successful verification. Empty until file*status is READY.
+        /// Plugin classes discovered within this JAR after successful verification. Empty until `FileStatus` is READY
         /// </summary>
         [Output("pluginClasses")]
         public Output<ImmutableArray<Outputs.KafkaConnectCustomPluginFilePluginClass>> PluginClasses { get; private set; } = null!;
@@ -120,13 +122,13 @@ namespace Pulumi.Aiven
         public Output<string> PluginId { get; private set; } = null!;
 
         /// <summary>
-        /// User-provided name identifying this custom plugin (e.g. 'my-custom-connectors'). Length must be between `1` and `64`. Changing this property forces recreation of the resource.
+        /// User-provided name identifying this custom plugin (e.g. `my-custom-connectors`). Length must be between `1` and `64`. Changing this property forces recreation of the resource.
         /// </summary>
         [Output("pluginName")]
         public Output<string> PluginName { get; private set; } = null!;
 
         /// <summary>
-        /// User-provided version string for this plugin upload. Must be a valid PEP 440 version (e.g. '2.7.14', '1.0.0a1', '2.7.14.dev0'). Length must be between `1` and `32`. Changing this property forces recreation of the resource.
+        /// User-provided version string for this plugin upload. Must be a valid PEP 440 version (e.g. `2.7.14`, `1.0.0a1`, `2.7.14.dev0`). Length must be between `1` and `32`. Changing this property forces recreation of the resource.
         /// </summary>
         [Output("pluginVersion")]
         public Output<string> PluginVersion { get; private set; } = null!;
@@ -159,13 +161,13 @@ namespace Pulumi.Aiven
         public Output<string> UpdatedBy { get; private set; } = null!;
 
         /// <summary>
-        /// Machine-readable error code when FileStatus is FAILED.
+        /// Machine-readable error code when `FileStatus` is FAILED.
         /// </summary>
         [Output("verifyErrorCode")]
         public Output<int> VerifyErrorCode { get; private set; } = null!;
 
         /// <summary>
-        /// Human-readable error message when FileStatus is FAILED.
+        /// Human-readable error message when `FileStatus` is FAILED.
         /// </summary>
         [Output("verifyErrorMessage")]
         public Output<string> VerifyErrorMessage { get; private set; } = null!;
@@ -217,7 +219,7 @@ namespace Pulumi.Aiven
     public sealed class KafkaConnectCustomPluginFileArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// MIME type of the plugin file being uploaded. Use 'application/java-archive' for a single JAR file or 'application/zip' for a ZIP plugin bundle. Defaults to 'application/java-archive' when omitted. The possible values are `application/java-archive` and `application/zip`. Changing this property forces recreation of the resource.
+        /// MIME type of the plugin file being uploaded. Use `application/java-archive` for a single JAR file or `application/zip` for a ZIP plugin bundle. Defaults to `application/java-archive` when omitted. The possible values are `application/java-archive` and `application/zip`. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("contentType")]
         public Input<string>? ContentType { get; set; }
@@ -235,13 +237,13 @@ namespace Pulumi.Aiven
         public Input<string> OrganizationId { get; set; } = null!;
 
         /// <summary>
-        /// User-provided name identifying this custom plugin (e.g. 'my-custom-connectors'). Length must be between `1` and `64`. Changing this property forces recreation of the resource.
+        /// User-provided name identifying this custom plugin (e.g. `my-custom-connectors`). Length must be between `1` and `64`. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("pluginName", required: true)]
         public Input<string> PluginName { get; set; } = null!;
 
         /// <summary>
-        /// User-provided version string for this plugin upload. Must be a valid PEP 440 version (e.g. '2.7.14', '1.0.0a1', '2.7.14.dev0'). Length must be between `1` and `32`. Changing this property forces recreation of the resource.
+        /// User-provided version string for this plugin upload. Must be a valid PEP 440 version (e.g. `2.7.14`, `1.0.0a1`, `2.7.14.dev0`). Length must be between `1` and `32`. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("pluginVersion", required: true)]
         public Input<string> PluginVersion { get; set; } = null!;
@@ -270,7 +272,7 @@ namespace Pulumi.Aiven
     public sealed class KafkaConnectCustomPluginFileState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// MIME type of the plugin file being uploaded. Use 'application/java-archive' for a single JAR file or 'application/zip' for a ZIP plugin bundle. Defaults to 'application/java-archive' when omitted. The possible values are `application/java-archive` and `application/zip`. Changing this property forces recreation of the resource.
+        /// MIME type of the plugin file being uploaded. Use `application/java-archive` for a single JAR file or `application/zip` for a ZIP plugin bundle. Defaults to `application/java-archive` when omitted. The possible values are `application/java-archive` and `application/zip`. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("contentType")]
         public Input<string>? ContentType { get; set; }
@@ -321,7 +323,7 @@ namespace Pulumi.Aiven
         private InputList<Inputs.KafkaConnectCustomPluginFilePluginClassGetArgs>? _pluginClasses;
 
         /// <summary>
-        /// Plugin classes discovered within this JAR after successful verification. Empty until file*status is READY.
+        /// Plugin classes discovered within this JAR after successful verification. Empty until `FileStatus` is READY
         /// </summary>
         public InputList<Inputs.KafkaConnectCustomPluginFilePluginClassGetArgs> PluginClasses
         {
@@ -342,13 +344,13 @@ namespace Pulumi.Aiven
         public Input<string>? PluginId { get; set; }
 
         /// <summary>
-        /// User-provided name identifying this custom plugin (e.g. 'my-custom-connectors'). Length must be between `1` and `64`. Changing this property forces recreation of the resource.
+        /// User-provided name identifying this custom plugin (e.g. `my-custom-connectors`). Length must be between `1` and `64`. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("pluginName")]
         public Input<string>? PluginName { get; set; }
 
         /// <summary>
-        /// User-provided version string for this plugin upload. Must be a valid PEP 440 version (e.g. '2.7.14', '1.0.0a1', '2.7.14.dev0'). Length must be between `1` and `32`. Changing this property forces recreation of the resource.
+        /// User-provided version string for this plugin upload. Must be a valid PEP 440 version (e.g. `2.7.14`, `1.0.0a1`, `2.7.14.dev0`). Length must be between `1` and `32`. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("pluginVersion")]
         public Input<string>? PluginVersion { get; set; }
@@ -381,13 +383,13 @@ namespace Pulumi.Aiven
         public Input<string>? UpdatedBy { get; set; }
 
         /// <summary>
-        /// Machine-readable error code when FileStatus is FAILED.
+        /// Machine-readable error code when `FileStatus` is FAILED.
         /// </summary>
         [Input("verifyErrorCode")]
         public Input<int>? VerifyErrorCode { get; set; }
 
         /// <summary>
-        /// Human-readable error message when FileStatus is FAILED.
+        /// Human-readable error message when `FileStatus` is FAILED.
         /// </summary>
         [Input("verifyErrorMessage")]
         public Input<string>? VerifyErrorMessage { get; set; }

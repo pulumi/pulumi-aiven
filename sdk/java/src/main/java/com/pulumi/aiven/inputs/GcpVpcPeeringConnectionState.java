@@ -3,6 +3,7 @@
 
 package com.pulumi.aiven.inputs;
 
+import com.pulumi.aiven.inputs.GcpVpcPeeringConnectionTimeoutsArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import java.lang.String;
@@ -17,14 +18,29 @@ public final class GcpVpcPeeringConnectionState extends com.pulumi.resources.Res
     public static final GcpVpcPeeringConnectionState Empty = new GcpVpcPeeringConnectionState();
 
     /**
-     * Google Cloud project ID. Changing this property forces recreation of the resource.
+     * VPC peering connection creation timestamp. Re-creating a connection updates this timestamp even when its ID stays the same. May be `null` for legacy connections whose creation time is unknown.
+     * 
+     */
+    @Import(name="createTime")
+    private @Nullable Output<String> createTime;
+
+    /**
+     * @return VPC peering connection creation timestamp. Re-creating a connection updates this timestamp even when its ID stays the same. May be `null` for legacy connections whose creation time is unknown.
+     * 
+     */
+    public Optional<Output<String>> createTime() {
+        return Optional.ofNullable(this.createTime);
+    }
+
+    /**
+     * Google Cloud project ID. Maximum length: `1024`. Changing this property forces recreation of the resource.
      * 
      */
     @Import(name="gcpProjectId")
     private @Nullable Output<String> gcpProjectId;
 
     /**
-     * @return Google Cloud project ID. Changing this property forces recreation of the resource.
+     * @return Google Cloud project ID. Maximum length: `1024`. Changing this property forces recreation of the resource.
      * 
      */
     public Optional<Output<String>> gcpProjectId() {
@@ -32,18 +48,48 @@ public final class GcpVpcPeeringConnectionState extends com.pulumi.resources.Res
     }
 
     /**
-     * Google Cloud VPC network name. Changing this property forces recreation of the resource.
+     * Google Cloud VPC network name. Maximum length: `1024`. Changing this property forces recreation of the resource.
      * 
      */
     @Import(name="peerVpc")
     private @Nullable Output<String> peerVpc;
 
     /**
-     * @return Google Cloud VPC network name. Changing this property forces recreation of the resource.
+     * @return Google Cloud VPC network name. Maximum length: `1024`. Changing this property forces recreation of the resource.
      * 
      */
     public Optional<Output<String>> peerVpc() {
         return Optional.ofNullable(this.peerVpc);
+    }
+
+    /**
+     * The name of the project the Aiven VPC belongs to. Changing the Aiven VPC forces recreation of the resource. The field is required with `projectVpcId`.
+     * 
+     */
+    @Import(name="project")
+    private @Nullable Output<String> project;
+
+    /**
+     * @return The name of the project the Aiven VPC belongs to. Changing the Aiven VPC forces recreation of the resource. The field is required with `projectVpcId`.
+     * 
+     */
+    public Optional<Output<String>> project() {
+        return Optional.ofNullable(this.project);
+    }
+
+    /**
+     * The ID of the Aiven VPC. Changing the Aiven VPC forces recreation of the resource. The field is required with `project`. The field conflicts with `vpcId`. Must be a valid UUID. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
+     * 
+     */
+    @Import(name="projectVpcId")
+    private @Nullable Output<String> projectVpcId;
+
+    /**
+     * @return The ID of the Aiven VPC. Changing the Aiven VPC forces recreation of the resource. The field is required with `project`. The field conflicts with `vpcId`. Must be a valid UUID. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
+     * 
+     */
+    public Optional<Output<String>> projectVpcId() {
+        return Optional.ofNullable(this.projectVpcId);
     }
 
     /**
@@ -62,14 +108,14 @@ public final class GcpVpcPeeringConnectionState extends com.pulumi.resources.Res
     }
 
     /**
-     * State of the peering connection.
+     * Project VPC peering connection state. The possible values are `ACTIVE`, `APPROVED`, `APPROVED_PEER_REQUESTED`, `DELETED`, `DELETED_BY_PEER`, `DELETING`, `ERROR`, `INVALID_SPECIFICATION`, `PENDING_PEER` and `REJECTED_BY_PEER`.
      * 
      */
     @Import(name="state")
     private @Nullable Output<String> state;
 
     /**
-     * @return State of the peering connection.
+     * @return Project VPC peering connection state. The possible values are `ACTIVE`, `APPROVED`, `APPROVED_PEER_REQUESTED`, `DELETED`, `DELETED_BY_PEER`, `DELETING`, `ERROR`, `INVALID_SPECIFICATION`, `PENDING_PEER` and `REJECTED_BY_PEER`.
      * 
      */
     public Optional<Output<String>> state() {
@@ -91,15 +137,22 @@ public final class GcpVpcPeeringConnectionState extends com.pulumi.resources.Res
         return Optional.ofNullable(this.stateInfo);
     }
 
+    @Import(name="timeouts")
+    private @Nullable Output<GcpVpcPeeringConnectionTimeoutsArgs> timeouts;
+
+    public Optional<Output<GcpVpcPeeringConnectionTimeoutsArgs>> timeouts() {
+        return Optional.ofNullable(this.timeouts);
+    }
+
     /**
-     * The VPC the peering connection belongs to. Changing this property forces recreation of the resource.
+     * The VPC the peering connection belongs to, in the `PROJECT/PROJECT_VPC_ID` format. Changing the Aiven VPC forces recreation of the resource; switching to `project` and `projectVpcId` doesn&#39;t. Exactly one of the fields must be specified: `project` or `vpcId`. Must match pattern: `^[^/]*&#47;[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
      * 
      */
     @Import(name="vpcId")
     private @Nullable Output<String> vpcId;
 
     /**
-     * @return The VPC the peering connection belongs to. Changing this property forces recreation of the resource.
+     * @return The VPC the peering connection belongs to, in the `PROJECT/PROJECT_VPC_ID` format. Changing the Aiven VPC forces recreation of the resource; switching to `project` and `projectVpcId` doesn&#39;t. Exactly one of the fields must be specified: `project` or `vpcId`. Must match pattern: `^[^/]*&#47;[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
      * 
      */
     public Optional<Output<String>> vpcId() {
@@ -109,11 +162,15 @@ public final class GcpVpcPeeringConnectionState extends com.pulumi.resources.Res
     private GcpVpcPeeringConnectionState() {}
 
     private GcpVpcPeeringConnectionState(GcpVpcPeeringConnectionState $) {
+        this.createTime = $.createTime;
         this.gcpProjectId = $.gcpProjectId;
         this.peerVpc = $.peerVpc;
+        this.project = $.project;
+        this.projectVpcId = $.projectVpcId;
         this.selfLink = $.selfLink;
         this.state = $.state;
         this.stateInfo = $.stateInfo;
+        this.timeouts = $.timeouts;
         this.vpcId = $.vpcId;
     }
 
@@ -136,7 +193,28 @@ public final class GcpVpcPeeringConnectionState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param gcpProjectId Google Cloud project ID. Changing this property forces recreation of the resource.
+         * @param createTime VPC peering connection creation timestamp. Re-creating a connection updates this timestamp even when its ID stays the same. May be `null` for legacy connections whose creation time is unknown.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder createTime(@Nullable Output<String> createTime) {
+            $.createTime = createTime;
+            return this;
+        }
+
+        /**
+         * @param createTime VPC peering connection creation timestamp. Re-creating a connection updates this timestamp even when its ID stays the same. May be `null` for legacy connections whose creation time is unknown.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder createTime(String createTime) {
+            return createTime(Output.of(createTime));
+        }
+
+        /**
+         * @param gcpProjectId Google Cloud project ID. Maximum length: `1024`. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -147,7 +225,7 @@ public final class GcpVpcPeeringConnectionState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param gcpProjectId Google Cloud project ID. Changing this property forces recreation of the resource.
+         * @param gcpProjectId Google Cloud project ID. Maximum length: `1024`. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -157,7 +235,7 @@ public final class GcpVpcPeeringConnectionState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param peerVpc Google Cloud VPC network name. Changing this property forces recreation of the resource.
+         * @param peerVpc Google Cloud VPC network name. Maximum length: `1024`. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -168,13 +246,55 @@ public final class GcpVpcPeeringConnectionState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param peerVpc Google Cloud VPC network name. Changing this property forces recreation of the resource.
+         * @param peerVpc Google Cloud VPC network name. Maximum length: `1024`. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
          */
         public Builder peerVpc(String peerVpc) {
             return peerVpc(Output.of(peerVpc));
+        }
+
+        /**
+         * @param project The name of the project the Aiven VPC belongs to. Changing the Aiven VPC forces recreation of the resource. The field is required with `projectVpcId`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder project(@Nullable Output<String> project) {
+            $.project = project;
+            return this;
+        }
+
+        /**
+         * @param project The name of the project the Aiven VPC belongs to. Changing the Aiven VPC forces recreation of the resource. The field is required with `projectVpcId`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder project(String project) {
+            return project(Output.of(project));
+        }
+
+        /**
+         * @param projectVpcId The ID of the Aiven VPC. Changing the Aiven VPC forces recreation of the resource. The field is required with `project`. The field conflicts with `vpcId`. Must be a valid UUID. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder projectVpcId(@Nullable Output<String> projectVpcId) {
+            $.projectVpcId = projectVpcId;
+            return this;
+        }
+
+        /**
+         * @param projectVpcId The ID of the Aiven VPC. Changing the Aiven VPC forces recreation of the resource. The field is required with `project`. The field conflicts with `vpcId`. Must be a valid UUID. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder projectVpcId(String projectVpcId) {
+            return projectVpcId(Output.of(projectVpcId));
         }
 
         /**
@@ -199,7 +319,7 @@ public final class GcpVpcPeeringConnectionState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param state State of the peering connection.
+         * @param state Project VPC peering connection state. The possible values are `ACTIVE`, `APPROVED`, `APPROVED_PEER_REQUESTED`, `DELETED`, `DELETED_BY_PEER`, `DELETING`, `ERROR`, `INVALID_SPECIFICATION`, `PENDING_PEER` and `REJECTED_BY_PEER`.
          * 
          * @return builder
          * 
@@ -210,7 +330,7 @@ public final class GcpVpcPeeringConnectionState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param state State of the peering connection.
+         * @param state Project VPC peering connection state. The possible values are `ACTIVE`, `APPROVED`, `APPROVED_PEER_REQUESTED`, `DELETED`, `DELETED_BY_PEER`, `DELETING`, `ERROR`, `INVALID_SPECIFICATION`, `PENDING_PEER` and `REJECTED_BY_PEER`.
          * 
          * @return builder
          * 
@@ -240,8 +360,17 @@ public final class GcpVpcPeeringConnectionState extends com.pulumi.resources.Res
             return stateInfo(Output.of(stateInfo));
         }
 
+        public Builder timeouts(@Nullable Output<GcpVpcPeeringConnectionTimeoutsArgs> timeouts) {
+            $.timeouts = timeouts;
+            return this;
+        }
+
+        public Builder timeouts(GcpVpcPeeringConnectionTimeoutsArgs timeouts) {
+            return timeouts(Output.of(timeouts));
+        }
+
         /**
-         * @param vpcId The VPC the peering connection belongs to. Changing this property forces recreation of the resource.
+         * @param vpcId The VPC the peering connection belongs to, in the `PROJECT/PROJECT_VPC_ID` format. Changing the Aiven VPC forces recreation of the resource; switching to `project` and `projectVpcId` doesn&#39;t. Exactly one of the fields must be specified: `project` or `vpcId`. Must match pattern: `^[^/]*&#47;[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
          * 
          * @return builder
          * 
@@ -252,7 +381,7 @@ public final class GcpVpcPeeringConnectionState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param vpcId The VPC the peering connection belongs to. Changing this property forces recreation of the resource.
+         * @param vpcId The VPC the peering connection belongs to, in the `PROJECT/PROJECT_VPC_ID` format. Changing the Aiven VPC forces recreation of the resource; switching to `project` and `projectVpcId` doesn&#39;t. Exactly one of the fields must be specified: `project` or `vpcId`. Must match pattern: `^[^/]*&#47;[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
          * 
          * @return builder
          * 

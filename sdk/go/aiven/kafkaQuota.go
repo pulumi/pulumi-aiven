@@ -12,7 +12,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// Creates and manages quotas for an Aiven for Apache Kafka® service user.
+// Creates and manages quotas for an Aiven for Apache Kafka® service user. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
 //
 // ## Example Usage
 //
@@ -28,14 +28,22 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := aiven.NewKafkaQuota(ctx, "example_quota", &aiven.KafkaQuotaArgs{
-//				Project:           pulumi.Any(foo.Project),
-//				ServiceName:       pulumi.Any(exampleKafka.ServiceName),
-//				User:              pulumi.String("example-kafka-user"),
-//				ClientId:          pulumi.String("example_client"),
-//				ConsumerByteRate:  pulumi.Int(1000),
-//				ProducerByteRate:  pulumi.Int(1000),
-//				RequestPercentage: pulumi.Float64(50),
+//			exampleKafka, err := aiven.NewKafka(ctx, "example_kafka", &aiven.KafkaArgs{
+//				Project:     pulumi.String("my-project"),
+//				Plan:        pulumi.String("business-4"),
+//				ServiceName: pulumi.String("example-kafka"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = aiven.NewKafkaQuota(ctx, "example", &aiven.KafkaQuotaArgs{
+//				Project:           exampleKafka.Project,
+//				ServiceName:       exampleKafka.ServiceName,
+//				ClientId:          pulumi.String("abc123"),
+//				User:              pulumi.String("alice"),
+//				ConsumerByteRate:  pulumi.Int(1073741824),
+//				ProducerByteRate:  pulumi.Int(1073741824),
+//				RequestPercentage: pulumi.Float64(100),
 //			})
 //			if err != nil {
 //				return err
@@ -48,53 +56,28 @@ import (
 //
 // ## Import
 //
-// When both USER and CLIENT_ID are specified
-//
 // ```sh
-// $ pulumi import aiven:index/kafkaQuota:KafkaQuota example_quota PROJECT/SERVICE_NAME/CLIENT_ID/USER
+// $ pulumi import aiven:index/kafkaQuota:KafkaQuota example PROJECT/SERVICE_NAME/CLIENT_ID/USER
 // ```
 //
-// # When only USER is specified
-//
-// ```sh
-// $ pulumi import aiven:index/kafkaQuota:KafkaQuota example_quota PROJECT/SERVICE_NAME//USER
-// ```
-//
-// When only CLIENT_ID is specified
-//
-// ```sh
-// $ pulumi import aiven:index/kafkaQuota:KafkaQuota example_quota PROJECT/SERVICE_NAME/CLIENT_ID/
-// ```
+// With Terraform 1.12 or later, you can also import using resource identity:
 type KafkaQuota struct {
 	pulumi.CustomResourceState
 
-	// Represents a logical group of clients, assigned a unique name by the client application.
-	// Quotas can be applied based on user, client-id, or both.
-	// The most relevant quota is chosen for each connection.
-	// All connections within a quota group share the same quota.
-	// It is possible to set default quotas for each (user, client-id), user or client-id group by specifying 'default'
+	// Represents a logical group of clients, assigned a unique name by the client application. Quotas can be applied based on user, client-id, or both. The most relevant quota is chosen for each connection. All connections within a quota group share the same quota. At least one of the fields must be specified: `clientId` or `user`. Maximum length: `255`. Changing this property forces recreation of the resource.
 	ClientId pulumi.StringPtrOutput `pulumi:"clientId"`
-	// Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota.
-	// Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis.
-	// Exceeding this limit results in client throttling.
+	// Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota. Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis. Exceeding this limit results in client throttling. At least one of the fields must be specified: `consumerByteRate`, `producerByteRate` or `requestPercentage`. Maximum value: `1073741824`.
 	ConsumerByteRate pulumi.IntPtrOutput `pulumi:"consumerByteRate"`
-	// Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota.
-	// Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis.
-	// Exceeding this limit results in client throttling.
+	// Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota. Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis. Exceeding this limit results in client throttling. At least one of the fields must be specified: `consumerByteRate`, `producerByteRate` or `requestPercentage`. Maximum value: `1073741824`.
 	ProducerByteRate pulumi.IntPtrOutput `pulumi:"producerByteRate"`
-	// The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+	// Project name. Changing this property forces recreation of the resource.
 	Project pulumi.StringOutput `pulumi:"project"`
-	// Sets the maximum percentage of CPU time that a client group can use on request handler I/O and network threads per broker within a quota window.
-	// Exceeding this limit triggers throttling.
-	// The quota, expressed as a percentage, also indicates the total allowable CPU usage for the client groups sharing the quota.
+	// Sets the maximum percentage of CPU time that a client group can use on request handler I/O and network threads per broker within a quota window. Exceeding this limit triggers throttling. The quota, expressed as a percentage, also indicates the total allowable CPU usage for the client groups sharing the quota. At least one of the fields must be specified: `consumerByteRate`, `producerByteRate` or `requestPercentage`. Maximum value: `100`.
 	RequestPercentage pulumi.Float64PtrOutput `pulumi:"requestPercentage"`
-	// The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
-	ServiceName pulumi.StringOutput `pulumi:"serviceName"`
-	// Represents a logical group of clients, assigned a unique name by the client application.
-	// Quotas can be applied based on user, client-id, or both.
-	// The most relevant quota is chosen for each connection.
-	// All connections within a quota group share the same quota.
-	// It is possible to set default quotas for each (user, client-id), user or client-id group by specifying 'default'
+	// Service name. Changing this property forces recreation of the resource.
+	ServiceName pulumi.StringOutput         `pulumi:"serviceName"`
+	Timeouts    KafkaQuotaTimeoutsPtrOutput `pulumi:"timeouts"`
+	// Represents a logical group of clients, assigned a unique name by the client application. Quotas can be applied based on user, client-id, or both. The most relevant quota is chosen for each connection. All connections within a quota group share the same quota. At least one of the fields must be specified: `clientId` or `user`. Maximum length: `64`. Must match pattern: `^(\*$|[a-zA-Z0-9_?][a-zA-Z0-9-_?*.].{0,62})$`. Changing this property forces recreation of the resource.
 	User pulumi.StringPtrOutput `pulumi:"user"`
 }
 
@@ -134,64 +117,38 @@ func GetKafkaQuota(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering KafkaQuota resources.
 type kafkaQuotaState struct {
-	// Represents a logical group of clients, assigned a unique name by the client application.
-	// Quotas can be applied based on user, client-id, or both.
-	// The most relevant quota is chosen for each connection.
-	// All connections within a quota group share the same quota.
-	// It is possible to set default quotas for each (user, client-id), user or client-id group by specifying 'default'
+	// Represents a logical group of clients, assigned a unique name by the client application. Quotas can be applied based on user, client-id, or both. The most relevant quota is chosen for each connection. All connections within a quota group share the same quota. At least one of the fields must be specified: `clientId` or `user`. Maximum length: `255`. Changing this property forces recreation of the resource.
 	ClientId *string `pulumi:"clientId"`
-	// Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota.
-	// Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis.
-	// Exceeding this limit results in client throttling.
+	// Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota. Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis. Exceeding this limit results in client throttling. At least one of the fields must be specified: `consumerByteRate`, `producerByteRate` or `requestPercentage`. Maximum value: `1073741824`.
 	ConsumerByteRate *int `pulumi:"consumerByteRate"`
-	// Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota.
-	// Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis.
-	// Exceeding this limit results in client throttling.
+	// Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota. Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis. Exceeding this limit results in client throttling. At least one of the fields must be specified: `consumerByteRate`, `producerByteRate` or `requestPercentage`. Maximum value: `1073741824`.
 	ProducerByteRate *int `pulumi:"producerByteRate"`
-	// The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+	// Project name. Changing this property forces recreation of the resource.
 	Project *string `pulumi:"project"`
-	// Sets the maximum percentage of CPU time that a client group can use on request handler I/O and network threads per broker within a quota window.
-	// Exceeding this limit triggers throttling.
-	// The quota, expressed as a percentage, also indicates the total allowable CPU usage for the client groups sharing the quota.
+	// Sets the maximum percentage of CPU time that a client group can use on request handler I/O and network threads per broker within a quota window. Exceeding this limit triggers throttling. The quota, expressed as a percentage, also indicates the total allowable CPU usage for the client groups sharing the quota. At least one of the fields must be specified: `consumerByteRate`, `producerByteRate` or `requestPercentage`. Maximum value: `100`.
 	RequestPercentage *float64 `pulumi:"requestPercentage"`
-	// The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
-	ServiceName *string `pulumi:"serviceName"`
-	// Represents a logical group of clients, assigned a unique name by the client application.
-	// Quotas can be applied based on user, client-id, or both.
-	// The most relevant quota is chosen for each connection.
-	// All connections within a quota group share the same quota.
-	// It is possible to set default quotas for each (user, client-id), user or client-id group by specifying 'default'
+	// Service name. Changing this property forces recreation of the resource.
+	ServiceName *string             `pulumi:"serviceName"`
+	Timeouts    *KafkaQuotaTimeouts `pulumi:"timeouts"`
+	// Represents a logical group of clients, assigned a unique name by the client application. Quotas can be applied based on user, client-id, or both. The most relevant quota is chosen for each connection. All connections within a quota group share the same quota. At least one of the fields must be specified: `clientId` or `user`. Maximum length: `64`. Must match pattern: `^(\*$|[a-zA-Z0-9_?][a-zA-Z0-9-_?*.].{0,62})$`. Changing this property forces recreation of the resource.
 	User *string `pulumi:"user"`
 }
 
 type KafkaQuotaState struct {
-	// Represents a logical group of clients, assigned a unique name by the client application.
-	// Quotas can be applied based on user, client-id, or both.
-	// The most relevant quota is chosen for each connection.
-	// All connections within a quota group share the same quota.
-	// It is possible to set default quotas for each (user, client-id), user or client-id group by specifying 'default'
+	// Represents a logical group of clients, assigned a unique name by the client application. Quotas can be applied based on user, client-id, or both. The most relevant quota is chosen for each connection. All connections within a quota group share the same quota. At least one of the fields must be specified: `clientId` or `user`. Maximum length: `255`. Changing this property forces recreation of the resource.
 	ClientId pulumi.StringPtrInput
-	// Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota.
-	// Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis.
-	// Exceeding this limit results in client throttling.
+	// Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota. Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis. Exceeding this limit results in client throttling. At least one of the fields must be specified: `consumerByteRate`, `producerByteRate` or `requestPercentage`. Maximum value: `1073741824`.
 	ConsumerByteRate pulumi.IntPtrInput
-	// Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota.
-	// Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis.
-	// Exceeding this limit results in client throttling.
+	// Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota. Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis. Exceeding this limit results in client throttling. At least one of the fields must be specified: `consumerByteRate`, `producerByteRate` or `requestPercentage`. Maximum value: `1073741824`.
 	ProducerByteRate pulumi.IntPtrInput
-	// The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+	// Project name. Changing this property forces recreation of the resource.
 	Project pulumi.StringPtrInput
-	// Sets the maximum percentage of CPU time that a client group can use on request handler I/O and network threads per broker within a quota window.
-	// Exceeding this limit triggers throttling.
-	// The quota, expressed as a percentage, also indicates the total allowable CPU usage for the client groups sharing the quota.
+	// Sets the maximum percentage of CPU time that a client group can use on request handler I/O and network threads per broker within a quota window. Exceeding this limit triggers throttling. The quota, expressed as a percentage, also indicates the total allowable CPU usage for the client groups sharing the quota. At least one of the fields must be specified: `consumerByteRate`, `producerByteRate` or `requestPercentage`. Maximum value: `100`.
 	RequestPercentage pulumi.Float64PtrInput
-	// The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+	// Service name. Changing this property forces recreation of the resource.
 	ServiceName pulumi.StringPtrInput
-	// Represents a logical group of clients, assigned a unique name by the client application.
-	// Quotas can be applied based on user, client-id, or both.
-	// The most relevant quota is chosen for each connection.
-	// All connections within a quota group share the same quota.
-	// It is possible to set default quotas for each (user, client-id), user or client-id group by specifying 'default'
+	Timeouts    KafkaQuotaTimeoutsPtrInput
+	// Represents a logical group of clients, assigned a unique name by the client application. Quotas can be applied based on user, client-id, or both. The most relevant quota is chosen for each connection. All connections within a quota group share the same quota. At least one of the fields must be specified: `clientId` or `user`. Maximum length: `64`. Must match pattern: `^(\*$|[a-zA-Z0-9_?][a-zA-Z0-9-_?*.].{0,62})$`. Changing this property forces recreation of the resource.
 	User pulumi.StringPtrInput
 }
 
@@ -206,65 +163,39 @@ func KafkaQuotaExists(ctx *pulumi.Context,
 }
 
 type kafkaQuotaArgs struct {
-	// Represents a logical group of clients, assigned a unique name by the client application.
-	// Quotas can be applied based on user, client-id, or both.
-	// The most relevant quota is chosen for each connection.
-	// All connections within a quota group share the same quota.
-	// It is possible to set default quotas for each (user, client-id), user or client-id group by specifying 'default'
+	// Represents a logical group of clients, assigned a unique name by the client application. Quotas can be applied based on user, client-id, or both. The most relevant quota is chosen for each connection. All connections within a quota group share the same quota. At least one of the fields must be specified: `clientId` or `user`. Maximum length: `255`. Changing this property forces recreation of the resource.
 	ClientId *string `pulumi:"clientId"`
-	// Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota.
-	// Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis.
-	// Exceeding this limit results in client throttling.
+	// Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota. Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis. Exceeding this limit results in client throttling. At least one of the fields must be specified: `consumerByteRate`, `producerByteRate` or `requestPercentage`. Maximum value: `1073741824`.
 	ConsumerByteRate *int `pulumi:"consumerByteRate"`
-	// Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota.
-	// Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis.
-	// Exceeding this limit results in client throttling.
+	// Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota. Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis. Exceeding this limit results in client throttling. At least one of the fields must be specified: `consumerByteRate`, `producerByteRate` or `requestPercentage`. Maximum value: `1073741824`.
 	ProducerByteRate *int `pulumi:"producerByteRate"`
-	// The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+	// Project name. Changing this property forces recreation of the resource.
 	Project string `pulumi:"project"`
-	// Sets the maximum percentage of CPU time that a client group can use on request handler I/O and network threads per broker within a quota window.
-	// Exceeding this limit triggers throttling.
-	// The quota, expressed as a percentage, also indicates the total allowable CPU usage for the client groups sharing the quota.
+	// Sets the maximum percentage of CPU time that a client group can use on request handler I/O and network threads per broker within a quota window. Exceeding this limit triggers throttling. The quota, expressed as a percentage, also indicates the total allowable CPU usage for the client groups sharing the quota. At least one of the fields must be specified: `consumerByteRate`, `producerByteRate` or `requestPercentage`. Maximum value: `100`.
 	RequestPercentage *float64 `pulumi:"requestPercentage"`
-	// The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
-	ServiceName string `pulumi:"serviceName"`
-	// Represents a logical group of clients, assigned a unique name by the client application.
-	// Quotas can be applied based on user, client-id, or both.
-	// The most relevant quota is chosen for each connection.
-	// All connections within a quota group share the same quota.
-	// It is possible to set default quotas for each (user, client-id), user or client-id group by specifying 'default'
+	// Service name. Changing this property forces recreation of the resource.
+	ServiceName string              `pulumi:"serviceName"`
+	Timeouts    *KafkaQuotaTimeouts `pulumi:"timeouts"`
+	// Represents a logical group of clients, assigned a unique name by the client application. Quotas can be applied based on user, client-id, or both. The most relevant quota is chosen for each connection. All connections within a quota group share the same quota. At least one of the fields must be specified: `clientId` or `user`. Maximum length: `64`. Must match pattern: `^(\*$|[a-zA-Z0-9_?][a-zA-Z0-9-_?*.].{0,62})$`. Changing this property forces recreation of the resource.
 	User *string `pulumi:"user"`
 }
 
 // The set of arguments for constructing a KafkaQuota resource.
 type KafkaQuotaArgs struct {
-	// Represents a logical group of clients, assigned a unique name by the client application.
-	// Quotas can be applied based on user, client-id, or both.
-	// The most relevant quota is chosen for each connection.
-	// All connections within a quota group share the same quota.
-	// It is possible to set default quotas for each (user, client-id), user or client-id group by specifying 'default'
+	// Represents a logical group of clients, assigned a unique name by the client application. Quotas can be applied based on user, client-id, or both. The most relevant quota is chosen for each connection. All connections within a quota group share the same quota. At least one of the fields must be specified: `clientId` or `user`. Maximum length: `255`. Changing this property forces recreation of the resource.
 	ClientId pulumi.StringPtrInput
-	// Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota.
-	// Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis.
-	// Exceeding this limit results in client throttling.
+	// Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota. Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis. Exceeding this limit results in client throttling. At least one of the fields must be specified: `consumerByteRate`, `producerByteRate` or `requestPercentage`. Maximum value: `1073741824`.
 	ConsumerByteRate pulumi.IntPtrInput
-	// Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota.
-	// Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis.
-	// Exceeding this limit results in client throttling.
+	// Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota. Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis. Exceeding this limit results in client throttling. At least one of the fields must be specified: `consumerByteRate`, `producerByteRate` or `requestPercentage`. Maximum value: `1073741824`.
 	ProducerByteRate pulumi.IntPtrInput
-	// The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+	// Project name. Changing this property forces recreation of the resource.
 	Project pulumi.StringInput
-	// Sets the maximum percentage of CPU time that a client group can use on request handler I/O and network threads per broker within a quota window.
-	// Exceeding this limit triggers throttling.
-	// The quota, expressed as a percentage, also indicates the total allowable CPU usage for the client groups sharing the quota.
+	// Sets the maximum percentage of CPU time that a client group can use on request handler I/O and network threads per broker within a quota window. Exceeding this limit triggers throttling. The quota, expressed as a percentage, also indicates the total allowable CPU usage for the client groups sharing the quota. At least one of the fields must be specified: `consumerByteRate`, `producerByteRate` or `requestPercentage`. Maximum value: `100`.
 	RequestPercentage pulumi.Float64PtrInput
-	// The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+	// Service name. Changing this property forces recreation of the resource.
 	ServiceName pulumi.StringInput
-	// Represents a logical group of clients, assigned a unique name by the client application.
-	// Quotas can be applied based on user, client-id, or both.
-	// The most relevant quota is chosen for each connection.
-	// All connections within a quota group share the same quota.
-	// It is possible to set default quotas for each (user, client-id), user or client-id group by specifying 'default'
+	Timeouts    KafkaQuotaTimeoutsPtrInput
+	// Represents a logical group of clients, assigned a unique name by the client application. Quotas can be applied based on user, client-id, or both. The most relevant quota is chosen for each connection. All connections within a quota group share the same quota. At least one of the fields must be specified: `clientId` or `user`. Maximum length: `64`. Must match pattern: `^(\*$|[a-zA-Z0-9_?][a-zA-Z0-9-_?*.].{0,62})$`. Changing this property forces recreation of the resource.
 	User pulumi.StringPtrInput
 }
 
@@ -355,51 +286,41 @@ func (o KafkaQuotaOutput) ToKafkaQuotaOutputWithContext(ctx context.Context) Kaf
 	return o
 }
 
-// Represents a logical group of clients, assigned a unique name by the client application.
-// Quotas can be applied based on user, client-id, or both.
-// The most relevant quota is chosen for each connection.
-// All connections within a quota group share the same quota.
-// It is possible to set default quotas for each (user, client-id), user or client-id group by specifying 'default'
+// Represents a logical group of clients, assigned a unique name by the client application. Quotas can be applied based on user, client-id, or both. The most relevant quota is chosen for each connection. All connections within a quota group share the same quota. At least one of the fields must be specified: `clientId` or `user`. Maximum length: `255`. Changing this property forces recreation of the resource.
 func (o KafkaQuotaOutput) ClientId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *KafkaQuota) pulumi.StringPtrOutput { return v.ClientId }).(pulumi.StringPtrOutput)
 }
 
-// Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota.
-// Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis.
-// Exceeding this limit results in client throttling.
+// Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota. Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis. Exceeding this limit results in client throttling. At least one of the fields must be specified: `consumerByteRate`, `producerByteRate` or `requestPercentage`. Maximum value: `1073741824`.
 func (o KafkaQuotaOutput) ConsumerByteRate() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *KafkaQuota) pulumi.IntPtrOutput { return v.ConsumerByteRate }).(pulumi.IntPtrOutput)
 }
 
-// Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota.
-// Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis.
-// Exceeding this limit results in client throttling.
+// Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota. Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis. Exceeding this limit results in client throttling. At least one of the fields must be specified: `consumerByteRate`, `producerByteRate` or `requestPercentage`. Maximum value: `1073741824`.
 func (o KafkaQuotaOutput) ProducerByteRate() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *KafkaQuota) pulumi.IntPtrOutput { return v.ProducerByteRate }).(pulumi.IntPtrOutput)
 }
 
-// The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+// Project name. Changing this property forces recreation of the resource.
 func (o KafkaQuotaOutput) Project() pulumi.StringOutput {
 	return o.ApplyT(func(v *KafkaQuota) pulumi.StringOutput { return v.Project }).(pulumi.StringOutput)
 }
 
-// Sets the maximum percentage of CPU time that a client group can use on request handler I/O and network threads per broker within a quota window.
-// Exceeding this limit triggers throttling.
-// The quota, expressed as a percentage, also indicates the total allowable CPU usage for the client groups sharing the quota.
+// Sets the maximum percentage of CPU time that a client group can use on request handler I/O and network threads per broker within a quota window. Exceeding this limit triggers throttling. The quota, expressed as a percentage, also indicates the total allowable CPU usage for the client groups sharing the quota. At least one of the fields must be specified: `consumerByteRate`, `producerByteRate` or `requestPercentage`. Maximum value: `100`.
 func (o KafkaQuotaOutput) RequestPercentage() pulumi.Float64PtrOutput {
 	return o.ApplyT(func(v *KafkaQuota) pulumi.Float64PtrOutput { return v.RequestPercentage }).(pulumi.Float64PtrOutput)
 }
 
-// The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+// Service name. Changing this property forces recreation of the resource.
 func (o KafkaQuotaOutput) ServiceName() pulumi.StringOutput {
 	return o.ApplyT(func(v *KafkaQuota) pulumi.StringOutput { return v.ServiceName }).(pulumi.StringOutput)
 }
 
-// Represents a logical group of clients, assigned a unique name by the client application.
-// Quotas can be applied based on user, client-id, or both.
-// The most relevant quota is chosen for each connection.
-// All connections within a quota group share the same quota.
-// It is possible to set default quotas for each (user, client-id), user or client-id group by specifying 'default'
+func (o KafkaQuotaOutput) Timeouts() KafkaQuotaTimeoutsPtrOutput {
+	return o.ApplyT(func(v *KafkaQuota) KafkaQuotaTimeoutsPtrOutput { return v.Timeouts }).(KafkaQuotaTimeoutsPtrOutput)
+}
+
+// Represents a logical group of clients, assigned a unique name by the client application. Quotas can be applied based on user, client-id, or both. The most relevant quota is chosen for each connection. All connections within a quota group share the same quota. At least one of the fields must be specified: `clientId` or `user`. Maximum length: `64`. Must match pattern: `^(\*$|[a-zA-Z0-9_?][a-zA-Z0-9-_?*.].{0,62})$`. Changing this property forces recreation of the resource.
 func (o KafkaQuotaOutput) User() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *KafkaQuota) pulumi.StringPtrOutput { return v.User }).(pulumi.StringPtrOutput)
 }

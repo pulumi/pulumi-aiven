@@ -18,7 +18,7 @@ public final class OpenSearchOpensearchUserConfigOpensearchAuthFailureListenersI
      */
     private @Nullable Integer allowedTries;
     /**
-     * @return Enum: `internal`. internal*authentication*backend*limiting.authentication*backend.
+     * @return Enum: `internal`. `internal_authentication_backend_limiting.authentication_backend`.
      * 
      */
     private @Nullable String authenticationBackend;
@@ -28,7 +28,7 @@ public final class OpenSearchOpensearchUserConfigOpensearchAuthFailureListenersI
      */
     private @Nullable Integer blockExpirySeconds;
     /**
-     * @return internal*authentication*backend*limiting.max*blocked_clients. Example: `100000`.
+     * @return `internal_authentication_backend_limiting.max_blocked_clients`. Example: `100000`.
      * 
      */
     private @Nullable Integer maxBlockedClients;
@@ -43,7 +43,7 @@ public final class OpenSearchOpensearchUserConfigOpensearchAuthFailureListenersI
      */
     private @Nullable Integer timeWindowSeconds;
     /**
-     * @return Enum: `username`. internal*authentication*backend_limiting.type.
+     * @return Enum: `username`. `internal_authentication_backend_limiting.type`.
      * 
      */
     private @Nullable String type;
@@ -57,7 +57,7 @@ public final class OpenSearchOpensearchUserConfigOpensearchAuthFailureListenersI
         return Optional.ofNullable(this.allowedTries);
     }
     /**
-     * @return Enum: `internal`. internal*authentication*backend*limiting.authentication*backend.
+     * @return Enum: `internal`. `internal_authentication_backend_limiting.authentication_backend`.
      * 
      */
     public Optional<String> authenticationBackend() {
@@ -71,7 +71,7 @@ public final class OpenSearchOpensearchUserConfigOpensearchAuthFailureListenersI
         return Optional.ofNullable(this.blockExpirySeconds);
     }
     /**
-     * @return internal*authentication*backend*limiting.max*blocked_clients. Example: `100000`.
+     * @return `internal_authentication_backend_limiting.max_blocked_clients`. Example: `100000`.
      * 
      */
     public Optional<Integer> maxBlockedClients() {
@@ -92,7 +92,7 @@ public final class OpenSearchOpensearchUserConfigOpensearchAuthFailureListenersI
         return Optional.ofNullable(this.timeWindowSeconds);
     }
     /**
-     * @return Enum: `username`. internal*authentication*backend_limiting.type.
+     * @return Enum: `username`. `internal_authentication_backend_limiting.type`.
      * 
      */
     public Optional<String> type() {

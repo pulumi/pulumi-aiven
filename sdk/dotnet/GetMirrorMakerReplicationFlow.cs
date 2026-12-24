@@ -173,7 +173,7 @@ namespace Pulumi.Aiven
         /// </summary>
         public readonly ImmutableArray<string> ConfigPropertiesExcludes;
         /// <summary>
-        /// Adds a diskless_az= hint to the replication flow's Kafka client.id so that diskless Kafka clusters serve the flow from brokers in the same availability zone.
+        /// Adds a `diskless_az=` hint to the replication flow's Kafka `client.id` so that diskless Kafka clusters serve the flow from brokers in the same availability zone.
         /// </summary>
         public readonly bool DisklessAzEnabled;
         /// <summary>

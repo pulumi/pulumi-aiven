@@ -16,14 +16,14 @@ public final class ThanosThanosUserConfigPrivatelinkAccessArgs extends com.pulum
     public static final ThanosThanosUserConfigPrivatelinkAccessArgs Empty = new ThanosThanosUserConfigPrivatelinkAccessArgs();
 
     /**
-     * Enable query_frontend.
+     * Enable `queryFrontend`.
      * 
      */
     @Import(name="queryFrontend")
     private @Nullable Output<Boolean> queryFrontend;
 
     /**
-     * @return Enable query_frontend.
+     * @return Enable `queryFrontend`.
      * 
      */
     public Optional<Output<Boolean>> queryFrontend() {
@@ -31,14 +31,14 @@ public final class ThanosThanosUserConfigPrivatelinkAccessArgs extends com.pulum
     }
 
     /**
-     * Enable receiver_routing.
+     * Enable `receiverRouting`.
      * 
      */
     @Import(name="receiverRouting")
     private @Nullable Output<Boolean> receiverRouting;
 
     /**
-     * @return Enable receiver_routing.
+     * @return Enable `receiverRouting`.
      * 
      */
     public Optional<Output<Boolean>> receiverRouting() {
@@ -71,7 +71,7 @@ public final class ThanosThanosUserConfigPrivatelinkAccessArgs extends com.pulum
         }
 
         /**
-         * @param queryFrontend Enable query_frontend.
+         * @param queryFrontend Enable `queryFrontend`.
          * 
          * @return builder
          * 
@@ -82,7 +82,7 @@ public final class ThanosThanosUserConfigPrivatelinkAccessArgs extends com.pulum
         }
 
         /**
-         * @param queryFrontend Enable query_frontend.
+         * @param queryFrontend Enable `queryFrontend`.
          * 
          * @return builder
          * 
@@ -92,7 +92,7 @@ public final class ThanosThanosUserConfigPrivatelinkAccessArgs extends com.pulum
         }
 
         /**
-         * @param receiverRouting Enable receiver_routing.
+         * @param receiverRouting Enable `receiverRouting`.
          * 
          * @return builder
          * 
@@ -103,7 +103,7 @@ public final class ThanosThanosUserConfigPrivatelinkAccessArgs extends com.pulum
         }
 
         /**
-         * @param receiverRouting Enable receiver_routing.
+         * @param receiverRouting Enable `receiverRouting`.
          * 
          * @return builder
          * 

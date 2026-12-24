@@ -4,26 +4,26 @@
 package com.pulumi.aiven.outputs;
 
 import com.pulumi.core.annotations.CustomType;
+import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
 import java.util.List;
 import java.util.Objects;
-import javax.annotation.Nullable;
 
 @CustomType
 public final class GetServiceIntegrationExternalAwsCloudwatchLogsUserConfig {
     /**
-     * @return The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent.
+     * @return The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent. The possible values are `HOSTNAME`, `PRIORITY`, `REALTIME_TIMESTAMP`, `SYSTEMD_UNIT` and `serviceName`.
      * 
      */
-    private @Nullable List<String> selectedLogFields;
+    private List<String> selectedLogFields;
 
     private GetServiceIntegrationExternalAwsCloudwatchLogsUserConfig() {}
     /**
-     * @return The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent.
+     * @return The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent. The possible values are `HOSTNAME`, `PRIORITY`, `REALTIME_TIMESTAMP`, `SYSTEMD_UNIT` and `serviceName`.
      * 
      */
     public List<String> selectedLogFields() {
-        return this.selectedLogFields == null ? List.of() : this.selectedLogFields;
+        return this.selectedLogFields;
     }
 
     public static Builder builder() {
@@ -35,7 +35,7 @@ public final class GetServiceIntegrationExternalAwsCloudwatchLogsUserConfig {
     }
     @CustomType.Builder
     public static final class Builder {
-        private @Nullable List<String> selectedLogFields;
+        private List<String> selectedLogFields;
         public Builder() {}
         public Builder(GetServiceIntegrationExternalAwsCloudwatchLogsUserConfig defaults) {
     	      Objects.requireNonNull(defaults);
@@ -43,8 +43,10 @@ public final class GetServiceIntegrationExternalAwsCloudwatchLogsUserConfig {
         }
 
         @CustomType.Setter
-        public Builder selectedLogFields(@Nullable List<String> selectedLogFields) {
-
+        public Builder selectedLogFields(List<String> selectedLogFields) {
+            if (selectedLogFields == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationExternalAwsCloudwatchLogsUserConfig", "selectedLogFields");
+            }
             this.selectedLogFields = selectedLogFields;
             return this;
         }

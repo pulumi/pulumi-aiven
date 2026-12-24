@@ -20,14 +20,14 @@ public final class GetServicePlanArgs extends com.pulumi.resources.InvokeArgs {
     public static final GetServicePlanArgs Empty = new GetServicePlanArgs();
 
     /**
-     * Backup configuration for this service plan.
+     * Backup configuration for this service plan
      * 
      */
     @Import(name="backupConfigs")
     private @Nullable Output<List<GetServicePlanBackupConfigArgs>> backupConfigs;
 
     /**
-     * @return Backup configuration for this service plan.
+     * @return Backup configuration for this service plan
      * 
      */
     public Optional<Output<List<GetServicePlanBackupConfigArgs>>> backupConfigs() {
@@ -131,7 +131,7 @@ public final class GetServicePlanArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param backupConfigs Backup configuration for this service plan.
+         * @param backupConfigs Backup configuration for this service plan
          * 
          * @return builder
          * 
@@ -142,7 +142,7 @@ public final class GetServicePlanArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param backupConfigs Backup configuration for this service plan.
+         * @param backupConfigs Backup configuration for this service plan
          * 
          * @return builder
          * 
@@ -152,7 +152,7 @@ public final class GetServicePlanArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param backupConfigs Backup configuration for this service plan.
+         * @param backupConfigs Backup configuration for this service plan
          * 
          * @return builder
          * 

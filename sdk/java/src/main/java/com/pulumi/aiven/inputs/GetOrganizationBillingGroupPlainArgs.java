@@ -21,14 +21,14 @@ public final class GetOrganizationBillingGroupPlainArgs extends com.pulumi.resou
     public static final GetOrganizationBillingGroupPlainArgs Empty = new GetOrganizationBillingGroupPlainArgs();
 
     /**
-     * List of billing contact emails.
+     * List of billing contact emails
      * 
      */
     @Import(name="billingContactEmails")
     private @Nullable List<GetOrganizationBillingGroupBillingContactEmail> billingContactEmails;
 
     /**
-     * @return List of billing contact emails.
+     * @return List of billing contact emails
      * 
      */
     public Optional<List<GetOrganizationBillingGroupBillingContactEmail>> billingContactEmails() {
@@ -36,14 +36,14 @@ public final class GetOrganizationBillingGroupPlainArgs extends com.pulumi.resou
     }
 
     /**
-     * List of billing contact emails.
+     * List of billing contact emails
      * 
      */
     @Import(name="billingEmails")
     private @Nullable List<GetOrganizationBillingGroupBillingEmail> billingEmails;
 
     /**
-     * @return List of billing contact emails.
+     * @return List of billing contact emails
      * 
      */
     public Optional<List<GetOrganizationBillingGroupBillingEmail>> billingEmails() {
@@ -81,14 +81,14 @@ public final class GetOrganizationBillingGroupPlainArgs extends com.pulumi.resou
     }
 
     /**
-     * Payment method.
+     * Payment method
      * 
      */
     @Import(name="paymentMethods")
     private @Nullable List<GetOrganizationBillingGroupPaymentMethod> paymentMethods;
 
     /**
-     * @return Payment method.
+     * @return Payment method
      * 
      */
     public Optional<List<GetOrganizationBillingGroupPaymentMethod>> paymentMethods() {
@@ -132,7 +132,7 @@ public final class GetOrganizationBillingGroupPlainArgs extends com.pulumi.resou
         }
 
         /**
-         * @param billingContactEmails List of billing contact emails.
+         * @param billingContactEmails List of billing contact emails
          * 
          * @return builder
          * 
@@ -143,7 +143,7 @@ public final class GetOrganizationBillingGroupPlainArgs extends com.pulumi.resou
         }
 
         /**
-         * @param billingContactEmails List of billing contact emails.
+         * @param billingContactEmails List of billing contact emails
          * 
          * @return builder
          * 
@@ -153,7 +153,7 @@ public final class GetOrganizationBillingGroupPlainArgs extends com.pulumi.resou
         }
 
         /**
-         * @param billingEmails List of billing contact emails.
+         * @param billingEmails List of billing contact emails
          * 
          * @return builder
          * 
@@ -164,7 +164,7 @@ public final class GetOrganizationBillingGroupPlainArgs extends com.pulumi.resou
         }
 
         /**
-         * @param billingEmails List of billing contact emails.
+         * @param billingEmails List of billing contact emails
          * 
          * @return builder
          * 
@@ -196,7 +196,7 @@ public final class GetOrganizationBillingGroupPlainArgs extends com.pulumi.resou
         }
 
         /**
-         * @param paymentMethods Payment method.
+         * @param paymentMethods Payment method
          * 
          * @return builder
          * 
@@ -207,7 +207,7 @@ public final class GetOrganizationBillingGroupPlainArgs extends com.pulumi.resou
         }
 
         /**
-         * @param paymentMethods Payment method.
+         * @param paymentMethods Payment method
          * 
          * @return builder
          * 

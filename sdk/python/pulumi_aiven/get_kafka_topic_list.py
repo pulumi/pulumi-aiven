@@ -78,7 +78,7 @@ class GetKafkaTopicListResult:
     @pulumi.getter
     def topics(self) -> Optional[Sequence['outputs.GetKafkaTopicListTopicResult']]:
         """
-        List of Kafka topics.
+        List of Kafka topics
         """
         return pulumi.get(self, "topics")
 
@@ -117,7 +117,7 @@ def get_kafka_topic_list(project: Optional[_builtins.str] = None,
 
     :param _builtins.str project: Project name.
     :param _builtins.str service_name: Service name.
-    :param Sequence[Union['GetKafkaTopicListTopicArgs', 'GetKafkaTopicListTopicArgsDict', 'outputs.GetKafkaTopicListTopicResult']] topics: List of Kafka topics.
+    :param Sequence[Union['GetKafkaTopicListTopicArgs', 'GetKafkaTopicListTopicArgsDict', 'outputs.GetKafkaTopicListTopicResult']] topics: List of Kafka topics
     """
     __args__ = dict()
     __args__['project'] = project
@@ -154,7 +154,7 @@ def get_kafka_topic_list_output(project: pulumi.Input[Optional[_builtins.str]] =
 
     :param _builtins.str project: Project name.
     :param _builtins.str service_name: Service name.
-    :param Sequence[Union['GetKafkaTopicListTopicArgs', 'GetKafkaTopicListTopicArgsDict', 'outputs.GetKafkaTopicListTopicResult']] topics: List of Kafka topics.
+    :param Sequence[Union['GetKafkaTopicListTopicArgs', 'GetKafkaTopicListTopicArgsDict', 'outputs.GetKafkaTopicListTopicResult']] topics: List of Kafka topics
     """
     __args__ = dict()
     __args__['project'] = project

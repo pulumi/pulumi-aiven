@@ -34,7 +34,7 @@ export function getOrganizationBillingGroupList(args: GetOrganizationBillingGrou
  */
 export interface GetOrganizationBillingGroupListArgs {
     /**
-     * A list of all billing groups belonging to the organization.
+     * A list of all billing groups belonging to the organization
      */
     billingGroups?: inputs.GetOrganizationBillingGroupListBillingGroup[];
     /**
@@ -49,7 +49,7 @@ export interface GetOrganizationBillingGroupListArgs {
  */
 export interface GetOrganizationBillingGroupListResult {
     /**
-     * A list of all billing groups belonging to the organization.
+     * A list of all billing groups belonging to the organization
      */
     readonly billingGroups?: outputs.GetOrganizationBillingGroupListBillingGroup[];
     /**
@@ -90,7 +90,7 @@ export function getOrganizationBillingGroupListOutput(args: GetOrganizationBilli
  */
 export interface GetOrganizationBillingGroupListOutputArgs {
     /**
-     * A list of all billing groups belonging to the organization.
+     * A list of all billing groups belonging to the organization
      */
     billingGroups?: pulumi.Input<pulumi.Input<inputs.GetOrganizationBillingGroupListBillingGroupArgs>[] | undefined>;
     /**

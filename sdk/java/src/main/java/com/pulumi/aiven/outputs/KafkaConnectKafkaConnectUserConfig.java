@@ -35,7 +35,7 @@ public final class KafkaConnectKafkaConnectUserConfig {
      */
     private @Nullable List<KafkaConnectKafkaConnectUserConfigCustomPlugin> customPlugins;
     /**
-     * @return Allow-list of HTTPS URLs used to validate GCP credentialSource requests for Kafka Connect.
+     * @return Allow-list of HTTPS URLs used to validate GCP `credentialSource` requests for Kafka Connect.
      * 
      */
     private @Nullable List<String> gcpAuthAllowedUrls;
@@ -63,12 +63,17 @@ public final class KafkaConnectKafkaConnectUserConfig {
      */
     private @Nullable KafkaConnectKafkaConnectUserConfigKafkaConnect kafkaConnect;
     /**
+     * @return Enum: `3.9`, `4.2`, `4.3`, and newer. Kafka Connect major version.
+     * 
+     */
+    private @Nullable String kafkaConnectVersion;
+    /**
      * @return The plugin selected by the user
      * 
      */
     private @Nullable List<KafkaConnectKafkaConnectUserConfigPluginVersion> pluginVersions;
     /**
-     * @return List of preferred zone IDs for service node placement. Nodes will be placed in these zones when available. If a specified zone is unavailable (e.g., due to capacity constraints), nodes will be placed in other available zones to maintain the configured number of zones for availability. Invalid zone IDs are rejected at configuration time. Zone IDs are cloud-specific: AWS uses zone IDs like `euc1-az1`, GCP uses zone names like `europe-west1-a`, and Azure uses `location/zone` format like `germanywestcentral/1`. If single*zone is enabled with an availability*zone, that setting takes precedence over preferred_zones. Changes take effect on next node recreation (e.g., maintenance or plan change). For eligible plans, nodes outside preferred zones are automatically rebalanced once per day.
+     * @return List of preferred zone IDs for service node placement. Nodes will be placed in these zones when available. If a specified zone is unavailable (e.g., due to capacity constraints), nodes will be placed in other available zones to maintain the configured number of zones for availability. Invalid zone IDs are rejected at configuration time. Zone IDs are cloud-specific: AWS uses zone IDs like `euc1-az1`, GCP uses zone names like `europe-west1-a`, and Azure uses `location/zone` format like `germanywestcentral/1`. If `singleZone` is enabled with an `availabilityZone`, that setting takes precedence over `preferredZones`. Changes take effect on next node recreation (e.g., maintenance or plan change). For eligible plans, nodes outside preferred zones are automatically rebalanced once per day.
      * 
      */
     private @Nullable List<String> preferredZones;
@@ -93,7 +98,7 @@ public final class KafkaConnectKafkaConnectUserConfig {
      */
     private @Nullable List<String> saslOauthbearerAllowedUrls;
     /**
-     * @return Configure external secret providers in order to reference external secrets in connector configuration. Currently Hashicorp Vault (provider: vault, auth*method: token) and AWS Secrets Manager (provider: aws, auth*method: credentials) are supported. Secrets can be referenced in connector config with ${&#92;n&#92;n:&#92;n&#92;n:&#92;n&#92;n}
+     * @return Configure external secret providers in order to reference external secrets in connector configuration. Currently Hashicorp Vault (provider: vault, `authMethod`: token) and AWS Secrets Manager (provider: aws, `authMethod`: credentials) are supported. Secrets can be referenced in connector config with `${&lt;provider_name&gt;:&lt;secret_path&gt;:&lt;key_name&gt;}`
      * 
      */
     private @Nullable List<KafkaConnectKafkaConnectUserConfigSecretProvider> secretProviders;
@@ -127,7 +132,7 @@ public final class KafkaConnectKafkaConnectUserConfig {
         return this.customPlugins == null ? List.of() : this.customPlugins;
     }
     /**
-     * @return Allow-list of HTTPS URLs used to validate GCP credentialSource requests for Kafka Connect.
+     * @return Allow-list of HTTPS URLs used to validate GCP `credentialSource` requests for Kafka Connect.
      * 
      */
     public List<String> gcpAuthAllowedUrls() {
@@ -165,6 +170,13 @@ public final class KafkaConnectKafkaConnectUserConfig {
         return Optional.ofNullable(this.kafkaConnect);
     }
     /**
+     * @return Enum: `3.9`, `4.2`, `4.3`, and newer. Kafka Connect major version.
+     * 
+     */
+    public Optional<String> kafkaConnectVersion() {
+        return Optional.ofNullable(this.kafkaConnectVersion);
+    }
+    /**
      * @return The plugin selected by the user
      * 
      */
@@ -172,7 +184,7 @@ public final class KafkaConnectKafkaConnectUserConfig {
         return this.pluginVersions == null ? List.of() : this.pluginVersions;
     }
     /**
-     * @return List of preferred zone IDs for service node placement. Nodes will be placed in these zones when available. If a specified zone is unavailable (e.g., due to capacity constraints), nodes will be placed in other available zones to maintain the configured number of zones for availability. Invalid zone IDs are rejected at configuration time. Zone IDs are cloud-specific: AWS uses zone IDs like `euc1-az1`, GCP uses zone names like `europe-west1-a`, and Azure uses `location/zone` format like `germanywestcentral/1`. If single*zone is enabled with an availability*zone, that setting takes precedence over preferred_zones. Changes take effect on next node recreation (e.g., maintenance or plan change). For eligible plans, nodes outside preferred zones are automatically rebalanced once per day.
+     * @return List of preferred zone IDs for service node placement. Nodes will be placed in these zones when available. If a specified zone is unavailable (e.g., due to capacity constraints), nodes will be placed in other available zones to maintain the configured number of zones for availability. Invalid zone IDs are rejected at configuration time. Zone IDs are cloud-specific: AWS uses zone IDs like `euc1-az1`, GCP uses zone names like `europe-west1-a`, and Azure uses `location/zone` format like `germanywestcentral/1`. If `singleZone` is enabled with an `availabilityZone`, that setting takes precedence over `preferredZones`. Changes take effect on next node recreation (e.g., maintenance or plan change). For eligible plans, nodes outside preferred zones are automatically rebalanced once per day.
      * 
      */
     public List<String> preferredZones() {
@@ -207,7 +219,7 @@ public final class KafkaConnectKafkaConnectUserConfig {
         return this.saslOauthbearerAllowedUrls == null ? List.of() : this.saslOauthbearerAllowedUrls;
     }
     /**
-     * @return Configure external secret providers in order to reference external secrets in connector configuration. Currently Hashicorp Vault (provider: vault, auth*method: token) and AWS Secrets Manager (provider: aws, auth*method: credentials) are supported. Secrets can be referenced in connector config with ${&#92;n&#92;n:&#92;n&#92;n:&#92;n&#92;n}
+     * @return Configure external secret providers in order to reference external secrets in connector configuration. Currently Hashicorp Vault (provider: vault, `authMethod`: token) and AWS Secrets Manager (provider: aws, `authMethod`: credentials) are supported. Secrets can be referenced in connector config with `${&lt;provider_name&gt;:&lt;secret_path&gt;:&lt;key_name&gt;}`
      * 
      */
     public List<KafkaConnectKafkaConnectUserConfigSecretProvider> secretProviders() {
@@ -244,6 +256,7 @@ public final class KafkaConnectKafkaConnectUserConfig {
         private @Nullable List<String> ipFilterStrings;
         private @Nullable List<String> ipFilters;
         private @Nullable KafkaConnectKafkaConnectUserConfigKafkaConnect kafkaConnect;
+        private @Nullable String kafkaConnectVersion;
         private @Nullable List<KafkaConnectKafkaConnectUserConfigPluginVersion> pluginVersions;
         private @Nullable List<String> preferredZones;
         private @Nullable KafkaConnectKafkaConnectUserConfigPrivateAccess privateAccess;
@@ -263,6 +276,7 @@ public final class KafkaConnectKafkaConnectUserConfig {
     	      this.ipFilterStrings = defaults.ipFilterStrings;
     	      this.ipFilters = defaults.ipFilters;
     	      this.kafkaConnect = defaults.kafkaConnect;
+    	      this.kafkaConnectVersion = defaults.kafkaConnectVersion;
     	      this.pluginVersions = defaults.pluginVersions;
     	      this.preferredZones = defaults.preferredZones;
     	      this.privateAccess = defaults.privateAccess;
@@ -329,6 +343,12 @@ public final class KafkaConnectKafkaConnectUserConfig {
         public Builder kafkaConnect(@Nullable KafkaConnectKafkaConnectUserConfigKafkaConnect kafkaConnect) {
 
             this.kafkaConnect = kafkaConnect;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder kafkaConnectVersion(@Nullable String kafkaConnectVersion) {
+
+            this.kafkaConnectVersion = kafkaConnectVersion;
             return this;
         }
         @CustomType.Setter
@@ -406,6 +426,7 @@ public final class KafkaConnectKafkaConnectUserConfig {
             _resultValue.ipFilterStrings = ipFilterStrings;
             _resultValue.ipFilters = ipFilters;
             _resultValue.kafkaConnect = kafkaConnect;
+            _resultValue.kafkaConnectVersion = kafkaConnectVersion;
             _resultValue.pluginVersions = pluginVersions;
             _resultValue.preferredZones = preferredZones;
             _resultValue.privateAccess = privateAccess;

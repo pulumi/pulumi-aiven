@@ -16,7 +16,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetTransitGatewayVpcAttachmentResult {
     /**
-     * @return Terraform identifier for the VPC peering connection.
+     * @return Resource ID composed as: `project/project_vpc_id/peer_cloud_account/peer_vpc/peer_region`.
      * 
      */
     private String id;
@@ -41,6 +41,16 @@ public final class GetTransitGatewayVpcAttachmentResult {
      */
     private String peeringConnectionId;
     /**
+     * @return The name of the project the Aiven VPC belongs to. The field is required with `projectVpcId`.
+     * 
+     */
+    private String project;
+    /**
+     * @return The ID of the Aiven VPC. The field is required with `project`. The field conflicts with `vpcId`.
+     * 
+     */
+    private String projectVpcId;
+    /**
      * @return Project VPC peering connection state. The possible values are `ACTIVE`, `APPROVED`, `APPROVED_PEER_REQUESTED`, `DELETED`, `DELETED_BY_PEER`, `DELETING`, `ERROR`, `INVALID_SPECIFICATION`, `PENDING_PEER` and `REJECTED_BY_PEER`.
      * 
      */
@@ -57,14 +67,14 @@ public final class GetTransitGatewayVpcAttachmentResult {
      */
     private List<String> userPeerNetworkCidrs;
     /**
-     * @return Aiven project VPC ID in the `PROJECT/VPC_ID` format.
+     * @return Aiven project VPC ID in the `PROJECT/PROJECT_VPC_ID` format. Exactly one of the fields must be specified: `project` or `vpcId`.
      * 
      */
     private String vpcId;
 
     private GetTransitGatewayVpcAttachmentResult() {}
     /**
-     * @return Terraform identifier for the VPC peering connection.
+     * @return Resource ID composed as: `project/project_vpc_id/peer_cloud_account/peer_vpc/peer_region`.
      * 
      */
     public String id() {
@@ -99,6 +109,20 @@ public final class GetTransitGatewayVpcAttachmentResult {
         return this.peeringConnectionId;
     }
     /**
+     * @return The name of the project the Aiven VPC belongs to. The field is required with `projectVpcId`.
+     * 
+     */
+    public String project() {
+        return this.project;
+    }
+    /**
+     * @return The ID of the Aiven VPC. The field is required with `project`. The field conflicts with `vpcId`.
+     * 
+     */
+    public String projectVpcId() {
+        return this.projectVpcId;
+    }
+    /**
      * @return Project VPC peering connection state. The possible values are `ACTIVE`, `APPROVED`, `APPROVED_PEER_REQUESTED`, `DELETED`, `DELETED_BY_PEER`, `DELETING`, `ERROR`, `INVALID_SPECIFICATION`, `PENDING_PEER` and `REJECTED_BY_PEER`.
      * 
      */
@@ -123,7 +147,7 @@ public final class GetTransitGatewayVpcAttachmentResult {
         return this.userPeerNetworkCidrs;
     }
     /**
-     * @return Aiven project VPC ID in the `PROJECT/VPC_ID` format.
+     * @return Aiven project VPC ID in the `PROJECT/PROJECT_VPC_ID` format. Exactly one of the fields must be specified: `project` or `vpcId`.
      * 
      */
     public String vpcId() {
@@ -144,6 +168,8 @@ public final class GetTransitGatewayVpcAttachmentResult {
         private String peerRegion;
         private String peerVpc;
         private String peeringConnectionId;
+        private String project;
+        private String projectVpcId;
         private String state;
         private Map<String,String> stateInfo;
         private @Nullable GetTransitGatewayVpcAttachmentTimeouts timeouts;
@@ -157,6 +183,8 @@ public final class GetTransitGatewayVpcAttachmentResult {
     	      this.peerRegion = defaults.peerRegion;
     	      this.peerVpc = defaults.peerVpc;
     	      this.peeringConnectionId = defaults.peeringConnectionId;
+    	      this.project = defaults.project;
+    	      this.projectVpcId = defaults.projectVpcId;
     	      this.state = defaults.state;
     	      this.stateInfo = defaults.stateInfo;
     	      this.timeouts = defaults.timeouts;
@@ -202,6 +230,22 @@ public final class GetTransitGatewayVpcAttachmentResult {
               throw new MissingRequiredPropertyException("GetTransitGatewayVpcAttachmentResult", "peeringConnectionId");
             }
             this.peeringConnectionId = peeringConnectionId;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder project(String project) {
+            if (project == null) {
+              throw new MissingRequiredPropertyException("GetTransitGatewayVpcAttachmentResult", "project");
+            }
+            this.project = project;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder projectVpcId(String projectVpcId) {
+            if (projectVpcId == null) {
+              throw new MissingRequiredPropertyException("GetTransitGatewayVpcAttachmentResult", "projectVpcId");
+            }
+            this.projectVpcId = projectVpcId;
             return this;
         }
         @CustomType.Setter
@@ -252,6 +296,8 @@ public final class GetTransitGatewayVpcAttachmentResult {
             _resultValue.peerRegion = peerRegion;
             _resultValue.peerVpc = peerVpc;
             _resultValue.peeringConnectionId = peeringConnectionId;
+            _resultValue.project = project;
+            _resultValue.projectVpcId = projectVpcId;
             _resultValue.state = state;
             _resultValue.stateInfo = stateInfo;
             _resultValue.timeouts = timeouts;

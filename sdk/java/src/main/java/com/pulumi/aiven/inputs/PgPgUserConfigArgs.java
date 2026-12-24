@@ -6,6 +6,7 @@ package com.pulumi.aiven.inputs;
 import com.pulumi.aiven.inputs.PgPgUserConfigIpFilterObjectArgs;
 import com.pulumi.aiven.inputs.PgPgUserConfigMigrationArgs;
 import com.pulumi.aiven.inputs.PgPgUserConfigPgArgs;
+import com.pulumi.aiven.inputs.PgPgUserConfigPgCronArgs;
 import com.pulumi.aiven.inputs.PgPgUserConfigPgQualstatsArgs;
 import com.pulumi.aiven.inputs.PgPgUserConfigPgauditArgs;
 import com.pulumi.aiven.inputs.PgPgUserConfigPgbouncerArgs;
@@ -248,14 +249,14 @@ public final class PgPgUserConfigArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * postgresql.conf configuration values
+     * `postgresql.conf` configuration values
      * 
      */
     @Import(name="pg")
     private @Nullable Output<PgPgUserConfigPgArgs> pg;
 
     /**
-     * @return postgresql.conf configuration values
+     * @return `postgresql.conf` configuration values
      * 
      */
     public Optional<Output<PgPgUserConfigPgArgs>> pg() {
@@ -263,7 +264,22 @@ public final class PgPgUserConfigArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * System-wide settings for the pg*qualstats extension
+     * System-wide settings for the `pgCron` extension
+     * 
+     */
+    @Import(name="pgCron")
+    private @Nullable Output<PgPgUserConfigPgCronArgs> pgCron;
+
+    /**
+     * @return System-wide settings for the `pgCron` extension
+     * 
+     */
+    public Optional<Output<PgPgUserConfigPgCronArgs>> pgCron() {
+        return Optional.ofNullable(this.pgCron);
+    }
+
+    /**
+     * System-wide settings for the `pgQualstats` extension
      * 
      * @deprecated This property is deprecated.
      * 
@@ -273,7 +289,7 @@ public final class PgPgUserConfigArgs extends com.pulumi.resources.ResourceArgs 
     private @Nullable Output<PgPgUserConfigPgQualstatsArgs> pgQualstats;
 
     /**
-     * @return System-wide settings for the pg*qualstats extension
+     * @return System-wide settings for the `pgQualstats` extension
      * 
      * @deprecated This property is deprecated.
      * 
@@ -284,14 +300,14 @@ public final class PgPgUserConfigArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Should the service which is being forked be a read replica (deprecated, use readReplica service integration instead).
+     * Should the service which is being forked be a read replica (deprecated, use `readReplica` service integration instead).
      * 
      */
     @Import(name="pgReadReplica")
     private @Nullable Output<Boolean> pgReadReplica;
 
     /**
-     * @return Should the service which is being forked be a read replica (deprecated, use readReplica service integration instead).
+     * @return Should the service which is being forked be a read replica (deprecated, use `readReplica` service integration instead).
      * 
      */
     public Optional<Output<Boolean>> pgReadReplica() {
@@ -299,14 +315,14 @@ public final class PgPgUserConfigArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Name of the PG Service from which to fork (deprecated, use service*to*fork_from). This has effect only when a new service is being created. Example: `anotherservicename`.
+     * Name of the PG Service from which to fork (deprecated, use `serviceToForkFrom`). This has effect only when a new service is being created. Example: `anotherservicename`.
      * 
      */
     @Import(name="pgServiceToForkFrom")
     private @Nullable Output<String> pgServiceToForkFrom;
 
     /**
-     * @return Name of the PG Service from which to fork (deprecated, use service*to*fork_from). This has effect only when a new service is being created. Example: `anotherservicename`.
+     * @return Name of the PG Service from which to fork (deprecated, use `serviceToForkFrom`). This has effect only when a new service is being created. Example: `anotherservicename`.
      * 
      */
     public Optional<Output<String>> pgServiceToForkFrom() {
@@ -314,14 +330,14 @@ public final class PgPgUserConfigArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Enable the pg*stat*monitor extension. Changing this parameter causes a service restart. When this extension is enabled, pg*stat*statements results for utility commands are unreliable. Default: `false`.
+     * Enable the `pgStatMonitor` extension. Changing this parameter causes a service restart. When this extension is enabled, `pgStatStatements` results for utility commands are unreliable. Default: `false`.
      * 
      */
     @Import(name="pgStatMonitorEnable")
     private @Nullable Output<Boolean> pgStatMonitorEnable;
 
     /**
-     * @return Enable the pg*stat*monitor extension. Changing this parameter causes a service restart. When this extension is enabled, pg*stat*statements results for utility commands are unreliable. Default: `false`.
+     * @return Enable the `pgStatMonitor` extension. Changing this parameter causes a service restart. When this extension is enabled, `pgStatStatements` results for utility commands are unreliable. Default: `false`.
      * 
      */
     public Optional<Output<Boolean>> pgStatMonitorEnable() {
@@ -329,14 +345,14 @@ public final class PgPgUserConfigArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Enable the pg*stat*plans extension. Changing this parameter causes a service restart. Tracks execution plans for SQL queries. Default: `false`.
+     * Enable the `pgStatPlans` extension. Changing this parameter causes a service restart. Tracks execution plans for SQL queries. Default: `false`.
      * 
      */
     @Import(name="pgStatPlansEnable")
     private @Nullable Output<Boolean> pgStatPlansEnable;
 
     /**
-     * @return Enable the pg*stat*plans extension. Changing this parameter causes a service restart. Tracks execution plans for SQL queries. Default: `false`.
+     * @return Enable the `pgStatPlans` extension. Changing this parameter causes a service restart. Tracks execution plans for SQL queries. Default: `false`.
      * 
      */
     public Optional<Output<Boolean>> pgStatPlansEnable() {
@@ -344,14 +360,14 @@ public final class PgPgUserConfigArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Enum: `10`, `11`, `12`, `13`, `14`, `15`, `16`, `17`, `18`, and newer. PostgreSQL major version.
+     * Enum: `10`, `11`, `12`, `13`, `14`, `15`, `16`, `17`, `18`, `19`, and newer. PostgreSQL major version.
      * 
      */
     @Import(name="pgVersion")
     private @Nullable Output<String> pgVersion;
 
     /**
-     * @return Enum: `10`, `11`, `12`, `13`, `14`, `15`, `16`, `17`, `18`, and newer. PostgreSQL major version.
+     * @return Enum: `10`, `11`, `12`, `13`, `14`, `15`, `16`, `17`, `18`, `19`, and newer. PostgreSQL major version.
      * 
      */
     public Optional<Output<String>> pgVersion() {
@@ -509,14 +525,14 @@ public final class PgPgUserConfigArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Percentage of total RAM that the database server uses for shared memory buffers. Valid range is 20-60 (float), which corresponds to 20% - 60%. This setting adjusts the sharedBuffers configuration value. Changing this parameter causes a service restart. Example: `41.5`.
+     * Percentage of total RAM that the database server uses for shared memory buffers. Valid range is 20-60 (float), which corresponds to 20% - 60%. This setting adjusts the `sharedBuffers` configuration value. Changing this parameter causes a service restart. Example: `41.5`.
      * 
      */
     @Import(name="sharedBuffersPercentage")
     private @Nullable Output<Double> sharedBuffersPercentage;
 
     /**
-     * @return Percentage of total RAM that the database server uses for shared memory buffers. Valid range is 20-60 (float), which corresponds to 20% - 60%. This setting adjusts the sharedBuffers configuration value. Changing this parameter causes a service restart. Example: `41.5`.
+     * @return Percentage of total RAM that the database server uses for shared memory buffers. Valid range is 20-60 (float), which corresponds to 20% - 60%. This setting adjusts the `sharedBuffers` configuration value. Changing this parameter causes a service restart. Example: `41.5`.
      * 
      */
     public Optional<Output<Double>> sharedBuffersPercentage() {
@@ -546,14 +562,14 @@ public final class PgPgUserConfigArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Enum: `off`, `quorum`. Use synchronous*commit instead. Any change to this setting will automatically update synchronous*commit. Setting the value to quorum changes synchronous*commit to remote*write, while setting it to off changes synchronousCommit to off.
+     * Enum: `off`, `quorum`. Use `synchronousCommit` instead. Any change to this setting will automatically update `synchronousCommit`. Setting the value to quorum changes `synchronousCommit` to `remoteWrite`, while setting it to off changes `synchronousCommit` to off.
      * 
      */
     @Import(name="synchronousReplication")
     private @Nullable Output<String> synchronousReplication;
 
     /**
-     * @return Enum: `off`, `quorum`. Use synchronous*commit instead. Any change to this setting will automatically update synchronous*commit. Setting the value to quorum changes synchronous*commit to remote*write, while setting it to off changes synchronousCommit to off.
+     * @return Enum: `off`, `quorum`. Use `synchronousCommit` instead. Any change to this setting will automatically update `synchronousCommit`. Setting the value to quorum changes `synchronousCommit` to `remoteWrite`, while setting it to off changes `synchronousCommit` to off.
      * 
      */
     public Optional<Output<String>> synchronousReplication() {
@@ -623,6 +639,7 @@ public final class PgPgUserConfigArgs extends com.pulumi.resources.ResourceArgs 
         this.migration = $.migration;
         this.nodeCount = $.nodeCount;
         this.pg = $.pg;
+        this.pgCron = $.pgCron;
         this.pgQualstats = $.pgQualstats;
         this.pgReadReplica = $.pgReadReplica;
         this.pgServiceToForkFrom = $.pgServiceToForkFrom;
@@ -1000,7 +1017,7 @@ public final class PgPgUserConfigArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param pg postgresql.conf configuration values
+         * @param pg `postgresql.conf` configuration values
          * 
          * @return builder
          * 
@@ -1011,7 +1028,7 @@ public final class PgPgUserConfigArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param pg postgresql.conf configuration values
+         * @param pg `postgresql.conf` configuration values
          * 
          * @return builder
          * 
@@ -1021,7 +1038,28 @@ public final class PgPgUserConfigArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param pgQualstats System-wide settings for the pg*qualstats extension
+         * @param pgCron System-wide settings for the `pgCron` extension
+         * 
+         * @return builder
+         * 
+         */
+        public Builder pgCron(@Nullable Output<PgPgUserConfigPgCronArgs> pgCron) {
+            $.pgCron = pgCron;
+            return this;
+        }
+
+        /**
+         * @param pgCron System-wide settings for the `pgCron` extension
+         * 
+         * @return builder
+         * 
+         */
+        public Builder pgCron(PgPgUserConfigPgCronArgs pgCron) {
+            return pgCron(Output.of(pgCron));
+        }
+
+        /**
+         * @param pgQualstats System-wide settings for the `pgQualstats` extension
          * 
          * @return builder
          * 
@@ -1035,7 +1073,7 @@ public final class PgPgUserConfigArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param pgQualstats System-wide settings for the pg*qualstats extension
+         * @param pgQualstats System-wide settings for the `pgQualstats` extension
          * 
          * @return builder
          * 
@@ -1048,7 +1086,7 @@ public final class PgPgUserConfigArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param pgReadReplica Should the service which is being forked be a read replica (deprecated, use readReplica service integration instead).
+         * @param pgReadReplica Should the service which is being forked be a read replica (deprecated, use `readReplica` service integration instead).
          * 
          * @return builder
          * 
@@ -1059,7 +1097,7 @@ public final class PgPgUserConfigArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param pgReadReplica Should the service which is being forked be a read replica (deprecated, use readReplica service integration instead).
+         * @param pgReadReplica Should the service which is being forked be a read replica (deprecated, use `readReplica` service integration instead).
          * 
          * @return builder
          * 
@@ -1069,7 +1107,7 @@ public final class PgPgUserConfigArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param pgServiceToForkFrom Name of the PG Service from which to fork (deprecated, use service*to*fork_from). This has effect only when a new service is being created. Example: `anotherservicename`.
+         * @param pgServiceToForkFrom Name of the PG Service from which to fork (deprecated, use `serviceToForkFrom`). This has effect only when a new service is being created. Example: `anotherservicename`.
          * 
          * @return builder
          * 
@@ -1080,7 +1118,7 @@ public final class PgPgUserConfigArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param pgServiceToForkFrom Name of the PG Service from which to fork (deprecated, use service*to*fork_from). This has effect only when a new service is being created. Example: `anotherservicename`.
+         * @param pgServiceToForkFrom Name of the PG Service from which to fork (deprecated, use `serviceToForkFrom`). This has effect only when a new service is being created. Example: `anotherservicename`.
          * 
          * @return builder
          * 
@@ -1090,7 +1128,7 @@ public final class PgPgUserConfigArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param pgStatMonitorEnable Enable the pg*stat*monitor extension. Changing this parameter causes a service restart. When this extension is enabled, pg*stat*statements results for utility commands are unreliable. Default: `false`.
+         * @param pgStatMonitorEnable Enable the `pgStatMonitor` extension. Changing this parameter causes a service restart. When this extension is enabled, `pgStatStatements` results for utility commands are unreliable. Default: `false`.
          * 
          * @return builder
          * 
@@ -1101,7 +1139,7 @@ public final class PgPgUserConfigArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param pgStatMonitorEnable Enable the pg*stat*monitor extension. Changing this parameter causes a service restart. When this extension is enabled, pg*stat*statements results for utility commands are unreliable. Default: `false`.
+         * @param pgStatMonitorEnable Enable the `pgStatMonitor` extension. Changing this parameter causes a service restart. When this extension is enabled, `pgStatStatements` results for utility commands are unreliable. Default: `false`.
          * 
          * @return builder
          * 
@@ -1111,7 +1149,7 @@ public final class PgPgUserConfigArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param pgStatPlansEnable Enable the pg*stat*plans extension. Changing this parameter causes a service restart. Tracks execution plans for SQL queries. Default: `false`.
+         * @param pgStatPlansEnable Enable the `pgStatPlans` extension. Changing this parameter causes a service restart. Tracks execution plans for SQL queries. Default: `false`.
          * 
          * @return builder
          * 
@@ -1122,7 +1160,7 @@ public final class PgPgUserConfigArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param pgStatPlansEnable Enable the pg*stat*plans extension. Changing this parameter causes a service restart. Tracks execution plans for SQL queries. Default: `false`.
+         * @param pgStatPlansEnable Enable the `pgStatPlans` extension. Changing this parameter causes a service restart. Tracks execution plans for SQL queries. Default: `false`.
          * 
          * @return builder
          * 
@@ -1132,7 +1170,7 @@ public final class PgPgUserConfigArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param pgVersion Enum: `10`, `11`, `12`, `13`, `14`, `15`, `16`, `17`, `18`, and newer. PostgreSQL major version.
+         * @param pgVersion Enum: `10`, `11`, `12`, `13`, `14`, `15`, `16`, `17`, `18`, `19`, and newer. PostgreSQL major version.
          * 
          * @return builder
          * 
@@ -1143,7 +1181,7 @@ public final class PgPgUserConfigArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param pgVersion Enum: `10`, `11`, `12`, `13`, `14`, `15`, `16`, `17`, `18`, and newer. PostgreSQL major version.
+         * @param pgVersion Enum: `10`, `11`, `12`, `13`, `14`, `15`, `16`, `17`, `18`, `19`, and newer. PostgreSQL major version.
          * 
          * @return builder
          * 
@@ -1363,7 +1401,7 @@ public final class PgPgUserConfigArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param sharedBuffersPercentage Percentage of total RAM that the database server uses for shared memory buffers. Valid range is 20-60 (float), which corresponds to 20% - 60%. This setting adjusts the sharedBuffers configuration value. Changing this parameter causes a service restart. Example: `41.5`.
+         * @param sharedBuffersPercentage Percentage of total RAM that the database server uses for shared memory buffers. Valid range is 20-60 (float), which corresponds to 20% - 60%. This setting adjusts the `sharedBuffers` configuration value. Changing this parameter causes a service restart. Example: `41.5`.
          * 
          * @return builder
          * 
@@ -1374,7 +1412,7 @@ public final class PgPgUserConfigArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param sharedBuffersPercentage Percentage of total RAM that the database server uses for shared memory buffers. Valid range is 20-60 (float), which corresponds to 20% - 60%. This setting adjusts the sharedBuffers configuration value. Changing this parameter causes a service restart. Example: `41.5`.
+         * @param sharedBuffersPercentage Percentage of total RAM that the database server uses for shared memory buffers. Valid range is 20-60 (float), which corresponds to 20% - 60%. This setting adjusts the `sharedBuffers` configuration value. Changing this parameter causes a service restart. Example: `41.5`.
          * 
          * @return builder
          * 
@@ -1418,7 +1456,7 @@ public final class PgPgUserConfigArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param synchronousReplication Enum: `off`, `quorum`. Use synchronous*commit instead. Any change to this setting will automatically update synchronous*commit. Setting the value to quorum changes synchronous*commit to remote*write, while setting it to off changes synchronousCommit to off.
+         * @param synchronousReplication Enum: `off`, `quorum`. Use `synchronousCommit` instead. Any change to this setting will automatically update `synchronousCommit`. Setting the value to quorum changes `synchronousCommit` to `remoteWrite`, while setting it to off changes `synchronousCommit` to off.
          * 
          * @return builder
          * 
@@ -1429,7 +1467,7 @@ public final class PgPgUserConfigArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param synchronousReplication Enum: `off`, `quorum`. Use synchronous*commit instead. Any change to this setting will automatically update synchronous*commit. Setting the value to quorum changes synchronous*commit to remote*write, while setting it to off changes synchronousCommit to off.
+         * @param synchronousReplication Enum: `off`, `quorum`. Use `synchronousCommit` instead. Any change to this setting will automatically update `synchronousCommit`. Setting the value to quorum changes `synchronousCommit` to `remoteWrite`, while setting it to off changes `synchronousCommit` to off.
          * 
          * @return builder
          * 

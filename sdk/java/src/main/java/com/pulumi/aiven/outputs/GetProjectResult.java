@@ -19,7 +19,7 @@ public final class GetProjectResult {
      */
     private String accountId;
     /**
-     * @return If parentId is set, grant account owner team admin access to the new project. The default value is `true`.
+     * @return If `parentId` is set, grant account owner team admin access to the new project. The default value is `true`.
      * 
      */
     private Boolean addAccountOwnersAdminAccess;
@@ -98,7 +98,7 @@ public final class GetProjectResult {
         return this.accountId;
     }
     /**
-     * @return If parentId is set, grant account owner team admin access to the new project. The default value is `true`.
+     * @return If `parentId` is set, grant account owner team admin access to the new project. The default value is `true`.
      * 
      */
     public Boolean addAccountOwnersAdminAccess() {

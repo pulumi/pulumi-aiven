@@ -190,9 +190,9 @@ class OrganizationalUnit(pulumi.CustomResource):
         import pulumi
         import pulumi_aiven as aiven
 
-        example_organization = aiven.Organization("example", name="Aiven Ltd")
-        example = aiven.OrganizationalUnit("example",
-            parent_id=example_organization.id,
+        example = aiven.get_organization(name="Aiven Ltd")
+        example_organizational_unit = aiven.OrganizationalUnit("example",
+            parent_id=example.id,
             name="Aiven Ltd")
         ```
 
@@ -201,6 +201,8 @@ class OrganizationalUnit(pulumi.CustomResource):
         ```sh
         $ pulumi import aiven:index/organizationalUnit:OrganizationalUnit example ORGANIZATIONAL_UNIT_ID
         ```
+
+        With Terraform 1.12 or later, you can also import using resource identity:
 
 
         :param str resource_name: The name of the resource.
@@ -223,9 +225,9 @@ class OrganizationalUnit(pulumi.CustomResource):
         import pulumi
         import pulumi_aiven as aiven
 
-        example_organization = aiven.Organization("example", name="Aiven Ltd")
-        example = aiven.OrganizationalUnit("example",
-            parent_id=example_organization.id,
+        example = aiven.get_organization(name="Aiven Ltd")
+        example_organizational_unit = aiven.OrganizationalUnit("example",
+            parent_id=example.id,
             name="Aiven Ltd")
         ```
 
@@ -234,6 +236,8 @@ class OrganizationalUnit(pulumi.CustomResource):
         ```sh
         $ pulumi import aiven:index/organizationalUnit:OrganizationalUnit example ORGANIZATIONAL_UNIT_ID
         ```
+
+        With Terraform 1.12 or later, you can also import using resource identity:
 
 
         :param str resource_name: The name of the resource.

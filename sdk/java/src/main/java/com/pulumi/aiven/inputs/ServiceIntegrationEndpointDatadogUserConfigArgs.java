@@ -21,14 +21,14 @@ public final class ServiceIntegrationEndpointDatadogUserConfigArgs extends com.p
     public static final ServiceIntegrationEndpointDatadogUserConfigArgs Empty = new ServiceIntegrationEndpointDatadogUserConfigArgs();
 
     /**
-     * Datadog API key. Example: `848f30907c15c55d601fe45487cce9b6`.
+     * Datadog API key. Length must be between `1` and `256`. Must match pattern: `^[A-Za-z0-9]{1,256}$`. Example: `848f30907c15c55d601fe45487cce9b6`.
      * 
      */
     @Import(name="datadogApiKey", required=true)
     private Output<String> datadogApiKey;
 
     /**
-     * @return Datadog API key. Example: `848f30907c15c55d601fe45487cce9b6`.
+     * @return Datadog API key. Length must be between `1` and `256`. Must match pattern: `^[A-Za-z0-9]{1,256}$`. Example: `848f30907c15c55d601fe45487cce9b6`.
      * 
      */
     public Output<String> datadogApiKey() {
@@ -66,14 +66,14 @@ public final class ServiceIntegrationEndpointDatadogUserConfigArgs extends com.p
     }
 
     /**
-     * Extra tags prefix. Defaults to aiven.
+     * Extra tags prefix. Defaults to aiven. Maximum length: `64`. Must match pattern: `^[A-Za-z0-9-]{0,64}$`.
      * 
      */
     @Import(name="extraTagsPrefix")
     private @Nullable Output<String> extraTagsPrefix;
 
     /**
-     * @return Extra tags prefix. Defaults to aiven.
+     * @return Extra tags prefix. Defaults to aiven. Maximum length: `64`. Must match pattern: `^[A-Za-z0-9-]{0,64}$`.
      * 
      */
     public Optional<Output<String>> extraTagsPrefix() {
@@ -81,14 +81,14 @@ public final class ServiceIntegrationEndpointDatadogUserConfigArgs extends com.p
     }
 
     /**
-     * Number of separate instances to fetch kafka consumer statistics with. Example: `8`.
+     * Number of separate instances to fetch kafka consumer statistics with. Value must be between `1` and `100`. Example: `8`.
      * 
      */
     @Import(name="kafkaConsumerCheckInstances")
     private @Nullable Output<Integer> kafkaConsumerCheckInstances;
 
     /**
-     * @return Number of separate instances to fetch kafka consumer statistics with. Example: `8`.
+     * @return Number of separate instances to fetch kafka consumer statistics with. Value must be between `1` and `100`. Example: `8`.
      * 
      */
     public Optional<Output<Integer>> kafkaConsumerCheckInstances() {
@@ -96,14 +96,14 @@ public final class ServiceIntegrationEndpointDatadogUserConfigArgs extends com.p
     }
 
     /**
-     * Number of seconds that datadog will wait to get consumer statistics from brokers. Example: `60`.
+     * Number of seconds that datadog will wait to get consumer statistics from brokers. Value must be between `2` and `298`. Example: `60`.
      * 
      */
     @Import(name="kafkaConsumerStatsTimeout")
     private @Nullable Output<Integer> kafkaConsumerStatsTimeout;
 
     /**
-     * @return Number of seconds that datadog will wait to get consumer statistics from brokers. Example: `60`.
+     * @return Number of seconds that datadog will wait to get consumer statistics from brokers. Value must be between `2` and `298`. Example: `60`.
      * 
      */
     public Optional<Output<Integer>> kafkaConsumerStatsTimeout() {
@@ -111,14 +111,14 @@ public final class ServiceIntegrationEndpointDatadogUserConfigArgs extends com.p
     }
 
     /**
-     * Maximum number of partition contexts to send. Example: `32000`.
+     * Maximum number of partition contexts to send. Value must be between `200` and `200000`. Example: `32000`.
      * 
      */
     @Import(name="maxPartitionContexts")
     private @Nullable Output<Integer> maxPartitionContexts;
 
     /**
-     * @return Maximum number of partition contexts to send. Example: `32000`.
+     * @return Maximum number of partition contexts to send. Value must be between `200` and `200000`. Example: `32000`.
      * 
      */
     public Optional<Output<Integer>> maxPartitionContexts() {
@@ -126,14 +126,14 @@ public final class ServiceIntegrationEndpointDatadogUserConfigArgs extends com.p
     }
 
     /**
-     * Enum: `ap1.datadoghq.com`, `ap2.datadoghq.com`, `datadoghq.com`, `datadoghq.eu`, `ddog-gov.com`, `us2.ddog-gov.com`, `us3.datadoghq.com`, `us5.datadoghq.com`. Datadog intake site. Defaults to datadoghq.com.
+     * Datadog intake site. Defaults to `datadoghq.com`. The possible values are `ap1.datadoghq.com`, `ap2.datadoghq.com`, `datadoghq.com`, `datadoghq.eu`, `ddog-gov.com`, `us2.ddog-gov.com`, `us3.datadoghq.com` and `us5.datadoghq.com`.
      * 
      */
     @Import(name="site")
     private @Nullable Output<String> site;
 
     /**
-     * @return Enum: `ap1.datadoghq.com`, `ap2.datadoghq.com`, `datadoghq.com`, `datadoghq.eu`, `ddog-gov.com`, `us2.ddog-gov.com`, `us3.datadoghq.com`, `us5.datadoghq.com`. Datadog intake site. Defaults to datadoghq.com.
+     * @return Datadog intake site. Defaults to `datadoghq.com`. The possible values are `ap1.datadoghq.com`, `ap2.datadoghq.com`, `datadoghq.com`, `datadoghq.eu`, `ddog-gov.com`, `us2.ddog-gov.com`, `us3.datadoghq.com` and `us5.datadoghq.com`.
      * 
      */
     public Optional<Output<String>> site() {
@@ -172,7 +172,7 @@ public final class ServiceIntegrationEndpointDatadogUserConfigArgs extends com.p
         }
 
         /**
-         * @param datadogApiKey Datadog API key. Example: `848f30907c15c55d601fe45487cce9b6`.
+         * @param datadogApiKey Datadog API key. Length must be between `1` and `256`. Must match pattern: `^[A-Za-z0-9]{1,256}$`. Example: `848f30907c15c55d601fe45487cce9b6`.
          * 
          * @return builder
          * 
@@ -183,7 +183,7 @@ public final class ServiceIntegrationEndpointDatadogUserConfigArgs extends com.p
         }
 
         /**
-         * @param datadogApiKey Datadog API key. Example: `848f30907c15c55d601fe45487cce9b6`.
+         * @param datadogApiKey Datadog API key. Length must be between `1` and `256`. Must match pattern: `^[A-Za-z0-9]{1,256}$`. Example: `848f30907c15c55d601fe45487cce9b6`.
          * 
          * @return builder
          * 
@@ -245,7 +245,7 @@ public final class ServiceIntegrationEndpointDatadogUserConfigArgs extends com.p
         }
 
         /**
-         * @param extraTagsPrefix Extra tags prefix. Defaults to aiven.
+         * @param extraTagsPrefix Extra tags prefix. Defaults to aiven. Maximum length: `64`. Must match pattern: `^[A-Za-z0-9-]{0,64}$`.
          * 
          * @return builder
          * 
@@ -256,7 +256,7 @@ public final class ServiceIntegrationEndpointDatadogUserConfigArgs extends com.p
         }
 
         /**
-         * @param extraTagsPrefix Extra tags prefix. Defaults to aiven.
+         * @param extraTagsPrefix Extra tags prefix. Defaults to aiven. Maximum length: `64`. Must match pattern: `^[A-Za-z0-9-]{0,64}$`.
          * 
          * @return builder
          * 
@@ -266,7 +266,7 @@ public final class ServiceIntegrationEndpointDatadogUserConfigArgs extends com.p
         }
 
         /**
-         * @param kafkaConsumerCheckInstances Number of separate instances to fetch kafka consumer statistics with. Example: `8`.
+         * @param kafkaConsumerCheckInstances Number of separate instances to fetch kafka consumer statistics with. Value must be between `1` and `100`. Example: `8`.
          * 
          * @return builder
          * 
@@ -277,7 +277,7 @@ public final class ServiceIntegrationEndpointDatadogUserConfigArgs extends com.p
         }
 
         /**
-         * @param kafkaConsumerCheckInstances Number of separate instances to fetch kafka consumer statistics with. Example: `8`.
+         * @param kafkaConsumerCheckInstances Number of separate instances to fetch kafka consumer statistics with. Value must be between `1` and `100`. Example: `8`.
          * 
          * @return builder
          * 
@@ -287,7 +287,7 @@ public final class ServiceIntegrationEndpointDatadogUserConfigArgs extends com.p
         }
 
         /**
-         * @param kafkaConsumerStatsTimeout Number of seconds that datadog will wait to get consumer statistics from brokers. Example: `60`.
+         * @param kafkaConsumerStatsTimeout Number of seconds that datadog will wait to get consumer statistics from brokers. Value must be between `2` and `298`. Example: `60`.
          * 
          * @return builder
          * 
@@ -298,7 +298,7 @@ public final class ServiceIntegrationEndpointDatadogUserConfigArgs extends com.p
         }
 
         /**
-         * @param kafkaConsumerStatsTimeout Number of seconds that datadog will wait to get consumer statistics from brokers. Example: `60`.
+         * @param kafkaConsumerStatsTimeout Number of seconds that datadog will wait to get consumer statistics from brokers. Value must be between `2` and `298`. Example: `60`.
          * 
          * @return builder
          * 
@@ -308,7 +308,7 @@ public final class ServiceIntegrationEndpointDatadogUserConfigArgs extends com.p
         }
 
         /**
-         * @param maxPartitionContexts Maximum number of partition contexts to send. Example: `32000`.
+         * @param maxPartitionContexts Maximum number of partition contexts to send. Value must be between `200` and `200000`. Example: `32000`.
          * 
          * @return builder
          * 
@@ -319,7 +319,7 @@ public final class ServiceIntegrationEndpointDatadogUserConfigArgs extends com.p
         }
 
         /**
-         * @param maxPartitionContexts Maximum number of partition contexts to send. Example: `32000`.
+         * @param maxPartitionContexts Maximum number of partition contexts to send. Value must be between `200` and `200000`. Example: `32000`.
          * 
          * @return builder
          * 
@@ -329,7 +329,7 @@ public final class ServiceIntegrationEndpointDatadogUserConfigArgs extends com.p
         }
 
         /**
-         * @param site Enum: `ap1.datadoghq.com`, `ap2.datadoghq.com`, `datadoghq.com`, `datadoghq.eu`, `ddog-gov.com`, `us2.ddog-gov.com`, `us3.datadoghq.com`, `us5.datadoghq.com`. Datadog intake site. Defaults to datadoghq.com.
+         * @param site Datadog intake site. Defaults to `datadoghq.com`. The possible values are `ap1.datadoghq.com`, `ap2.datadoghq.com`, `datadoghq.com`, `datadoghq.eu`, `ddog-gov.com`, `us2.ddog-gov.com`, `us3.datadoghq.com` and `us5.datadoghq.com`.
          * 
          * @return builder
          * 
@@ -340,7 +340,7 @@ public final class ServiceIntegrationEndpointDatadogUserConfigArgs extends com.p
         }
 
         /**
-         * @param site Enum: `ap1.datadoghq.com`, `ap2.datadoghq.com`, `datadoghq.com`, `datadoghq.eu`, `ddog-gov.com`, `us2.ddog-gov.com`, `us3.datadoghq.com`, `us5.datadoghq.com`. Datadog intake site. Defaults to datadoghq.com.
+         * @param site Datadog intake site. Defaults to `datadoghq.com`. The possible values are `ap1.datadoghq.com`, `ap2.datadoghq.com`, `datadoghq.com`, `datadoghq.eu`, `ddog-gov.com`, `us2.ddog-gov.com`, `us3.datadoghq.com` and `us5.datadoghq.com`.
          * 
          * @return builder
          * 

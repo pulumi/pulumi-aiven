@@ -30,7 +30,7 @@ class OrganizationPermissionArgs:
         The set of arguments for constructing a OrganizationPermission resource.
 
         :param pulumi.Input[_builtins.str] organization_id: ID of an organization. Changing this property forces recreation of the resource.
-        :param pulumi.Input[Sequence[pulumi.Input['OrganizationPermissionPermissionArgs']]] permissions: List of roles to set.
+        :param pulumi.Input[Sequence[pulumi.Input['OrganizationPermissionPermissionArgs']]] permissions: List of roles to set
         :param pulumi.Input[_builtins.str] resource_id: The ID of the organization, unit, or project to grant permissions for. The project ID is the name of the project. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] resource_type: Resource type. The possible values are `organization`, `organization_unit` and `project`. Changing this property forces recreation of the resource.
         """
@@ -57,7 +57,7 @@ class OrganizationPermissionArgs:
     @pulumi.getter
     def permissions(self) -> pulumi.Input[Sequence[pulumi.Input['OrganizationPermissionPermissionArgs']]]:
         """
-        List of roles to set.
+        List of roles to set
         """
         return pulumi.get(self, "permissions")
 
@@ -111,7 +111,7 @@ class _OrganizationPermissionState:
         Input properties used for looking up and filtering OrganizationPermission resources.
 
         :param pulumi.Input[_builtins.str] organization_id: ID of an organization. Changing this property forces recreation of the resource.
-        :param pulumi.Input[Sequence[pulumi.Input['OrganizationPermissionPermissionArgs']]] permissions: List of roles to set.
+        :param pulumi.Input[Sequence[pulumi.Input['OrganizationPermissionPermissionArgs']]] permissions: List of roles to set
         :param pulumi.Input[_builtins.str] resource_id: The ID of the organization, unit, or project to grant permissions for. The project ID is the name of the project. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] resource_type: Resource type. The possible values are `organization`, `organization_unit` and `project`. Changing this property forces recreation of the resource.
         """
@@ -142,7 +142,7 @@ class _OrganizationPermissionState:
     @pulumi.getter
     def permissions(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['OrganizationPermissionPermissionArgs']]]]:
         """
-        List of roles to set.
+        List of roles to set
         """
         return pulumi.get(self, "permissions")
 
@@ -211,14 +211,14 @@ class OrganizationPermission(pulumi.CustomResource):
         import pulumi
         import pulumi_aiven as aiven
 
-        example_organization = aiven.Organization("example", name="Aiven Ltd")
-        example = aiven.OrganizationPermission("example",
+        example = aiven.get_organization(name="Aiven Ltd")
+        example_organization_permission = aiven.OrganizationPermission("example",
             permissions=[{
                 "principal_id": "u12345",
                 "permissions": ["read_only"],
                 "principal_type": "user",
             }],
-            organization_id=example_organization.id,
+            organization_id=example.id,
             resource_type="organization",
             resource_id="foo")
         ```
@@ -229,11 +229,13 @@ class OrganizationPermission(pulumi.CustomResource):
         $ pulumi import aiven:index/organizationPermission:OrganizationPermission example ORGANIZATION_ID/RESOURCE_TYPE/RESOURCE_ID
         ```
 
+        With Terraform 1.12 or later, you can also import using resource identity:
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] organization_id: ID of an organization. Changing this property forces recreation of the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['OrganizationPermissionPermissionArgs', 'OrganizationPermissionPermissionArgsDict', 'outputs.OrganizationPermissionPermission']]]] permissions: List of roles to set.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['OrganizationPermissionPermissionArgs', 'OrganizationPermissionPermissionArgsDict', 'outputs.OrganizationPermissionPermission']]]] permissions: List of roles to set
         :param pulumi.Input[_builtins.str] resource_id: The ID of the organization, unit, or project to grant permissions for. The project ID is the name of the project. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] resource_type: Resource type. The possible values are `organization`, `organization_unit` and `project`. Changing this property forces recreation of the resource.
         """
@@ -258,14 +260,14 @@ class OrganizationPermission(pulumi.CustomResource):
         import pulumi
         import pulumi_aiven as aiven
 
-        example_organization = aiven.Organization("example", name="Aiven Ltd")
-        example = aiven.OrganizationPermission("example",
+        example = aiven.get_organization(name="Aiven Ltd")
+        example_organization_permission = aiven.OrganizationPermission("example",
             permissions=[{
                 "principal_id": "u12345",
                 "permissions": ["read_only"],
                 "principal_type": "user",
             }],
-            organization_id=example_organization.id,
+            organization_id=example.id,
             resource_type="organization",
             resource_id="foo")
         ```
@@ -275,6 +277,8 @@ class OrganizationPermission(pulumi.CustomResource):
         ```sh
         $ pulumi import aiven:index/organizationPermission:OrganizationPermission example ORGANIZATION_ID/RESOURCE_TYPE/RESOURCE_ID
         ```
+
+        With Terraform 1.12 or later, you can also import using resource identity:
 
 
         :param str resource_name: The name of the resource.
@@ -342,7 +346,7 @@ class OrganizationPermission(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] organization_id: ID of an organization. Changing this property forces recreation of the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['OrganizationPermissionPermissionArgs', 'OrganizationPermissionPermissionArgsDict', 'outputs.OrganizationPermissionPermission']]]] permissions: List of roles to set.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['OrganizationPermissionPermissionArgs', 'OrganizationPermissionPermissionArgsDict', 'outputs.OrganizationPermissionPermission']]]] permissions: List of roles to set
         :param pulumi.Input[_builtins.str] resource_id: The ID of the organization, unit, or project to grant permissions for. The project ID is the name of the project. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] resource_type: Resource type. The possible values are `organization`, `organization_unit` and `project`. Changing this property forces recreation of the resource.
         """
@@ -385,7 +389,7 @@ class OrganizationPermission(pulumi.CustomResource):
     @pulumi.getter
     def permissions(self) -> pulumi.Output[Sequence['outputs.OrganizationPermissionPermission']]:
         """
-        List of roles to set.
+        List of roles to set
         """
         return pulumi.get(self, "permissions")
 

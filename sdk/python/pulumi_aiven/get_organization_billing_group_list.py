@@ -46,7 +46,7 @@ class GetOrganizationBillingGroupListResult:
     @pulumi.getter(name="billingGroups")
     def billing_groups(self) -> Optional[Sequence['outputs.GetOrganizationBillingGroupListBillingGroupResult']]:
         """
-        A list of all billing groups belonging to the organization.
+        A list of all billing groups belonging to the organization
         """
         return pulumi.get(self, "billing_groups")
 
@@ -101,7 +101,7 @@ def get_organization_billing_group_list(billing_groups: Optional[Sequence[Union[
     ```
 
 
-    :param Sequence[Union['GetOrganizationBillingGroupListBillingGroupArgs', 'GetOrganizationBillingGroupListBillingGroupArgsDict', 'outputs.GetOrganizationBillingGroupListBillingGroupResult']] billing_groups: A list of all billing groups belonging to the organization.
+    :param Sequence[Union['GetOrganizationBillingGroupListBillingGroupArgs', 'GetOrganizationBillingGroupListBillingGroupArgsDict', 'outputs.GetOrganizationBillingGroupListBillingGroupResult']] billing_groups: A list of all billing groups belonging to the organization
     :param _builtins.str organization_id: ID of an organization.
     """
     __args__ = dict()
@@ -133,7 +133,7 @@ def get_organization_billing_group_list_output(billing_groups: pulumi.Input[Opti
     ```
 
 
-    :param Sequence[Union['GetOrganizationBillingGroupListBillingGroupArgs', 'GetOrganizationBillingGroupListBillingGroupArgsDict', 'outputs.GetOrganizationBillingGroupListBillingGroupResult']] billing_groups: A list of all billing groups belonging to the organization.
+    :param Sequence[Union['GetOrganizationBillingGroupListBillingGroupArgs', 'GetOrganizationBillingGroupListBillingGroupArgsDict', 'outputs.GetOrganizationBillingGroupListBillingGroupResult']] billing_groups: A list of all billing groups belonging to the organization
     :param _builtins.str organization_id: ID of an organization.
     """
     __args__ = dict()

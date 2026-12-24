@@ -3,6 +3,7 @@
 
 package com.pulumi.aiven;
 
+import com.pulumi.aiven.inputs.KafkaQuotaTimeoutsArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
@@ -19,22 +20,14 @@ public final class KafkaQuotaArgs extends com.pulumi.resources.ResourceArgs {
     public static final KafkaQuotaArgs Empty = new KafkaQuotaArgs();
 
     /**
-     * Represents a logical group of clients, assigned a unique name by the client application.
-     * Quotas can be applied based on user, client-id, or both.
-     * The most relevant quota is chosen for each connection.
-     * All connections within a quota group share the same quota.
-     * It is possible to set default quotas for each (user, client-id), user or client-id group by specifying &#39;default&#39;
+     * Represents a logical group of clients, assigned a unique name by the client application. Quotas can be applied based on user, client-id, or both. The most relevant quota is chosen for each connection. All connections within a quota group share the same quota. At least one of the fields must be specified: `clientId` or `user`. Maximum length: `255`. Changing this property forces recreation of the resource.
      * 
      */
     @Import(name="clientId")
     private @Nullable Output<String> clientId;
 
     /**
-     * @return Represents a logical group of clients, assigned a unique name by the client application.
-     * Quotas can be applied based on user, client-id, or both.
-     * The most relevant quota is chosen for each connection.
-     * All connections within a quota group share the same quota.
-     * It is possible to set default quotas for each (user, client-id), user or client-id group by specifying &#39;default&#39;
+     * @return Represents a logical group of clients, assigned a unique name by the client application. Quotas can be applied based on user, client-id, or both. The most relevant quota is chosen for each connection. All connections within a quota group share the same quota. At least one of the fields must be specified: `clientId` or `user`. Maximum length: `255`. Changing this property forces recreation of the resource.
      * 
      */
     public Optional<Output<String>> clientId() {
@@ -42,18 +35,14 @@ public final class KafkaQuotaArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota.
-     * Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis.
-     * Exceeding this limit results in client throttling.
+     * Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota. Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis. Exceeding this limit results in client throttling. At least one of the fields must be specified: `consumerByteRate`, `producerByteRate` or `requestPercentage`. Maximum value: `1073741824`.
      * 
      */
     @Import(name="consumerByteRate")
     private @Nullable Output<Integer> consumerByteRate;
 
     /**
-     * @return Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota.
-     * Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis.
-     * Exceeding this limit results in client throttling.
+     * @return Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota. Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis. Exceeding this limit results in client throttling. At least one of the fields must be specified: `consumerByteRate`, `producerByteRate` or `requestPercentage`. Maximum value: `1073741824`.
      * 
      */
     public Optional<Output<Integer>> consumerByteRate() {
@@ -61,18 +50,14 @@ public final class KafkaQuotaArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota.
-     * Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis.
-     * Exceeding this limit results in client throttling.
+     * Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota. Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis. Exceeding this limit results in client throttling. At least one of the fields must be specified: `consumerByteRate`, `producerByteRate` or `requestPercentage`. Maximum value: `1073741824`.
      * 
      */
     @Import(name="producerByteRate")
     private @Nullable Output<Integer> producerByteRate;
 
     /**
-     * @return Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota.
-     * Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis.
-     * Exceeding this limit results in client throttling.
+     * @return Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota. Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis. Exceeding this limit results in client throttling. At least one of the fields must be specified: `consumerByteRate`, `producerByteRate` or `requestPercentage`. Maximum value: `1073741824`.
      * 
      */
     public Optional<Output<Integer>> producerByteRate() {
@@ -80,14 +65,14 @@ public final class KafkaQuotaArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+     * Project name. Changing this property forces recreation of the resource.
      * 
      */
     @Import(name="project", required=true)
     private Output<String> project;
 
     /**
-     * @return The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+     * @return Project name. Changing this property forces recreation of the resource.
      * 
      */
     public Output<String> project() {
@@ -95,18 +80,14 @@ public final class KafkaQuotaArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Sets the maximum percentage of CPU time that a client group can use on request handler I/O and network threads per broker within a quota window.
-     * Exceeding this limit triggers throttling.
-     * The quota, expressed as a percentage, also indicates the total allowable CPU usage for the client groups sharing the quota.
+     * Sets the maximum percentage of CPU time that a client group can use on request handler I/O and network threads per broker within a quota window. Exceeding this limit triggers throttling. The quota, expressed as a percentage, also indicates the total allowable CPU usage for the client groups sharing the quota. At least one of the fields must be specified: `consumerByteRate`, `producerByteRate` or `requestPercentage`. Maximum value: `100`.
      * 
      */
     @Import(name="requestPercentage")
     private @Nullable Output<Double> requestPercentage;
 
     /**
-     * @return Sets the maximum percentage of CPU time that a client group can use on request handler I/O and network threads per broker within a quota window.
-     * Exceeding this limit triggers throttling.
-     * The quota, expressed as a percentage, also indicates the total allowable CPU usage for the client groups sharing the quota.
+     * @return Sets the maximum percentage of CPU time that a client group can use on request handler I/O and network threads per broker within a quota window. Exceeding this limit triggers throttling. The quota, expressed as a percentage, also indicates the total allowable CPU usage for the client groups sharing the quota. At least one of the fields must be specified: `consumerByteRate`, `producerByteRate` or `requestPercentage`. Maximum value: `100`.
      * 
      */
     public Optional<Output<Double>> requestPercentage() {
@@ -114,37 +95,36 @@ public final class KafkaQuotaArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+     * Service name. Changing this property forces recreation of the resource.
      * 
      */
     @Import(name="serviceName", required=true)
     private Output<String> serviceName;
 
     /**
-     * @return The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+     * @return Service name. Changing this property forces recreation of the resource.
      * 
      */
     public Output<String> serviceName() {
         return this.serviceName;
     }
 
+    @Import(name="timeouts")
+    private @Nullable Output<KafkaQuotaTimeoutsArgs> timeouts;
+
+    public Optional<Output<KafkaQuotaTimeoutsArgs>> timeouts() {
+        return Optional.ofNullable(this.timeouts);
+    }
+
     /**
-     * Represents a logical group of clients, assigned a unique name by the client application.
-     * Quotas can be applied based on user, client-id, or both.
-     * The most relevant quota is chosen for each connection.
-     * All connections within a quota group share the same quota.
-     * It is possible to set default quotas for each (user, client-id), user or client-id group by specifying &#39;default&#39;
+     * Represents a logical group of clients, assigned a unique name by the client application. Quotas can be applied based on user, client-id, or both. The most relevant quota is chosen for each connection. All connections within a quota group share the same quota. At least one of the fields must be specified: `clientId` or `user`. Maximum length: `64`. Must match pattern: `^(&#92;*$|[a-zA-Z0-9_?][a-zA-Z0-9-_?*.].{0,62})$`. Changing this property forces recreation of the resource.
      * 
      */
     @Import(name="user")
     private @Nullable Output<String> user;
 
     /**
-     * @return Represents a logical group of clients, assigned a unique name by the client application.
-     * Quotas can be applied based on user, client-id, or both.
-     * The most relevant quota is chosen for each connection.
-     * All connections within a quota group share the same quota.
-     * It is possible to set default quotas for each (user, client-id), user or client-id group by specifying &#39;default&#39;
+     * @return Represents a logical group of clients, assigned a unique name by the client application. Quotas can be applied based on user, client-id, or both. The most relevant quota is chosen for each connection. All connections within a quota group share the same quota. At least one of the fields must be specified: `clientId` or `user`. Maximum length: `64`. Must match pattern: `^(&#92;*$|[a-zA-Z0-9_?][a-zA-Z0-9-_?*.].{0,62})$`. Changing this property forces recreation of the resource.
      * 
      */
     public Optional<Output<String>> user() {
@@ -160,6 +140,7 @@ public final class KafkaQuotaArgs extends com.pulumi.resources.ResourceArgs {
         this.project = $.project;
         this.requestPercentage = $.requestPercentage;
         this.serviceName = $.serviceName;
+        this.timeouts = $.timeouts;
         this.user = $.user;
     }
 
@@ -182,11 +163,7 @@ public final class KafkaQuotaArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param clientId Represents a logical group of clients, assigned a unique name by the client application.
-         * Quotas can be applied based on user, client-id, or both.
-         * The most relevant quota is chosen for each connection.
-         * All connections within a quota group share the same quota.
-         * It is possible to set default quotas for each (user, client-id), user or client-id group by specifying &#39;default&#39;
+         * @param clientId Represents a logical group of clients, assigned a unique name by the client application. Quotas can be applied based on user, client-id, or both. The most relevant quota is chosen for each connection. All connections within a quota group share the same quota. At least one of the fields must be specified: `clientId` or `user`. Maximum length: `255`. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -197,11 +174,7 @@ public final class KafkaQuotaArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param clientId Represents a logical group of clients, assigned a unique name by the client application.
-         * Quotas can be applied based on user, client-id, or both.
-         * The most relevant quota is chosen for each connection.
-         * All connections within a quota group share the same quota.
-         * It is possible to set default quotas for each (user, client-id), user or client-id group by specifying &#39;default&#39;
+         * @param clientId Represents a logical group of clients, assigned a unique name by the client application. Quotas can be applied based on user, client-id, or both. The most relevant quota is chosen for each connection. All connections within a quota group share the same quota. At least one of the fields must be specified: `clientId` or `user`. Maximum length: `255`. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -211,9 +184,7 @@ public final class KafkaQuotaArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param consumerByteRate Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota.
-         * Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis.
-         * Exceeding this limit results in client throttling.
+         * @param consumerByteRate Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota. Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis. Exceeding this limit results in client throttling. At least one of the fields must be specified: `consumerByteRate`, `producerByteRate` or `requestPercentage`. Maximum value: `1073741824`.
          * 
          * @return builder
          * 
@@ -224,9 +195,7 @@ public final class KafkaQuotaArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param consumerByteRate Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota.
-         * Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis.
-         * Exceeding this limit results in client throttling.
+         * @param consumerByteRate Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota. Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis. Exceeding this limit results in client throttling. At least one of the fields must be specified: `consumerByteRate`, `producerByteRate` or `requestPercentage`. Maximum value: `1073741824`.
          * 
          * @return builder
          * 
@@ -236,9 +205,7 @@ public final class KafkaQuotaArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param producerByteRate Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota.
-         * Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis.
-         * Exceeding this limit results in client throttling.
+         * @param producerByteRate Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota. Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis. Exceeding this limit results in client throttling. At least one of the fields must be specified: `consumerByteRate`, `producerByteRate` or `requestPercentage`. Maximum value: `1073741824`.
          * 
          * @return builder
          * 
@@ -249,9 +216,7 @@ public final class KafkaQuotaArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param producerByteRate Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota.
-         * Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis.
-         * Exceeding this limit results in client throttling.
+         * @param producerByteRate Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota. Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis. Exceeding this limit results in client throttling. At least one of the fields must be specified: `consumerByteRate`, `producerByteRate` or `requestPercentage`. Maximum value: `1073741824`.
          * 
          * @return builder
          * 
@@ -261,7 +226,7 @@ public final class KafkaQuotaArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param project The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+         * @param project Project name. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -272,7 +237,7 @@ public final class KafkaQuotaArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param project The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+         * @param project Project name. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -282,9 +247,7 @@ public final class KafkaQuotaArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param requestPercentage Sets the maximum percentage of CPU time that a client group can use on request handler I/O and network threads per broker within a quota window.
-         * Exceeding this limit triggers throttling.
-         * The quota, expressed as a percentage, also indicates the total allowable CPU usage for the client groups sharing the quota.
+         * @param requestPercentage Sets the maximum percentage of CPU time that a client group can use on request handler I/O and network threads per broker within a quota window. Exceeding this limit triggers throttling. The quota, expressed as a percentage, also indicates the total allowable CPU usage for the client groups sharing the quota. At least one of the fields must be specified: `consumerByteRate`, `producerByteRate` or `requestPercentage`. Maximum value: `100`.
          * 
          * @return builder
          * 
@@ -295,9 +258,7 @@ public final class KafkaQuotaArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param requestPercentage Sets the maximum percentage of CPU time that a client group can use on request handler I/O and network threads per broker within a quota window.
-         * Exceeding this limit triggers throttling.
-         * The quota, expressed as a percentage, also indicates the total allowable CPU usage for the client groups sharing the quota.
+         * @param requestPercentage Sets the maximum percentage of CPU time that a client group can use on request handler I/O and network threads per broker within a quota window. Exceeding this limit triggers throttling. The quota, expressed as a percentage, also indicates the total allowable CPU usage for the client groups sharing the quota. At least one of the fields must be specified: `consumerByteRate`, `producerByteRate` or `requestPercentage`. Maximum value: `100`.
          * 
          * @return builder
          * 
@@ -307,7 +268,7 @@ public final class KafkaQuotaArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param serviceName The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+         * @param serviceName Service name. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -318,7 +279,7 @@ public final class KafkaQuotaArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param serviceName The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+         * @param serviceName Service name. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -327,12 +288,17 @@ public final class KafkaQuotaArgs extends com.pulumi.resources.ResourceArgs {
             return serviceName(Output.of(serviceName));
         }
 
+        public Builder timeouts(@Nullable Output<KafkaQuotaTimeoutsArgs> timeouts) {
+            $.timeouts = timeouts;
+            return this;
+        }
+
+        public Builder timeouts(KafkaQuotaTimeoutsArgs timeouts) {
+            return timeouts(Output.of(timeouts));
+        }
+
         /**
-         * @param user Represents a logical group of clients, assigned a unique name by the client application.
-         * Quotas can be applied based on user, client-id, or both.
-         * The most relevant quota is chosen for each connection.
-         * All connections within a quota group share the same quota.
-         * It is possible to set default quotas for each (user, client-id), user or client-id group by specifying &#39;default&#39;
+         * @param user Represents a logical group of clients, assigned a unique name by the client application. Quotas can be applied based on user, client-id, or both. The most relevant quota is chosen for each connection. All connections within a quota group share the same quota. At least one of the fields must be specified: `clientId` or `user`. Maximum length: `64`. Must match pattern: `^(&#92;*$|[a-zA-Z0-9_?][a-zA-Z0-9-_?*.].{0,62})$`. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -343,11 +309,7 @@ public final class KafkaQuotaArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param user Represents a logical group of clients, assigned a unique name by the client application.
-         * Quotas can be applied based on user, client-id, or both.
-         * The most relevant quota is chosen for each connection.
-         * All connections within a quota group share the same quota.
-         * It is possible to set default quotas for each (user, client-id), user or client-id group by specifying &#39;default&#39;
+         * @param user Represents a logical group of clients, assigned a unique name by the client application. Quotas can be applied based on user, client-id, or both. The most relevant quota is chosen for each connection. All connections within a quota group share the same quota. At least one of the fields must be specified: `clientId` or `user`. Maximum length: `64`. Must match pattern: `^(&#92;*$|[a-zA-Z0-9_?][a-zA-Z0-9-_?*.].{0,62})$`. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 

@@ -27,17 +27,18 @@ class KafkaSchemaArgs:
                  subject_name: pulumi.Input[_builtins.str],
                  compatibility_level: pulumi.Input[Optional[_builtins.str]] = None,
                  references: pulumi.Input[Optional[Sequence[pulumi.Input['KafkaSchemaReferenceArgs']]]] = None,
-                 schema_type: pulumi.Input[Optional[_builtins.str]] = None):
+                 schema_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 timeouts: pulumi.Input[Optional['KafkaSchemaTimeoutsArgs']] = None):
         """
         The set of arguments for constructing a KafkaSchema resource.
 
-        :param pulumi.Input[_builtins.str] project: The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
-        :param pulumi.Input[_builtins.str] schema: Kafka Schema configuration. Should be a valid Avro, JSON, or Protobuf schema, depending on the schema type.
-        :param pulumi.Input[_builtins.str] service_name: The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
-        :param pulumi.Input[_builtins.str] subject_name: The Kafka Schema Subject name. Changing this property forces recreation of the resource.
-        :param pulumi.Input[_builtins.str] compatibility_level: Kafka Schemas compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
-        :param pulumi.Input[Sequence[pulumi.Input['KafkaSchemaReferenceArgs']]] references: Schema references.
-        :param pulumi.Input[_builtins.str] schema_type: Kafka Schema configuration type. Defaults to AVRO. The possible values are `AVRO`, `JSON` and `PROTOBUF`.
+        :param pulumi.Input[_builtins.str] project: Project name. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] schema: Kafka Schema configuration. Should be a valid Avro, JSON, or Protobuf schema, depending on the schema type. Maximum length: `1048576`.
+        :param pulumi.Input[_builtins.str] service_name: Service name. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] subject_name: Subject name. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] compatibility_level: Compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
+        :param pulumi.Input[Sequence[pulumi.Input['KafkaSchemaReferenceArgs']]] references: Schema references
+        :param pulumi.Input[_builtins.str] schema_type: Schema type, `AVRO` by default. Changing it forces recreation of the resource; removing it keeps the current type. The possible values are `AVRO`, `JSON` and `PROTOBUF`.
         """
         pulumi.set(__self__, "project", project)
         pulumi.set(__self__, "schema", schema)
@@ -49,12 +50,14 @@ class KafkaSchemaArgs:
             pulumi.set(__self__, "references", references)
         if schema_type is not None:
             pulumi.set(__self__, "schema_type", schema_type)
+        if timeouts is not None:
+            pulumi.set(__self__, "timeouts", timeouts)
 
     @_builtins.property
     @pulumi.getter
     def project(self) -> pulumi.Input[_builtins.str]:
         """
-        The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+        Project name. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "project")
 
@@ -66,7 +69,7 @@ class KafkaSchemaArgs:
     @pulumi.getter
     def schema(self) -> pulumi.Input[_builtins.str]:
         """
-        Kafka Schema configuration. Should be a valid Avro, JSON, or Protobuf schema, depending on the schema type.
+        Kafka Schema configuration. Should be a valid Avro, JSON, or Protobuf schema, depending on the schema type. Maximum length: `1048576`.
         """
         return pulumi.get(self, "schema")
 
@@ -78,7 +81,7 @@ class KafkaSchemaArgs:
     @pulumi.getter(name="serviceName")
     def service_name(self) -> pulumi.Input[_builtins.str]:
         """
-        The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+        Service name. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "service_name")
 
@@ -90,7 +93,7 @@ class KafkaSchemaArgs:
     @pulumi.getter(name="subjectName")
     def subject_name(self) -> pulumi.Input[_builtins.str]:
         """
-        The Kafka Schema Subject name. Changing this property forces recreation of the resource.
+        Subject name. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "subject_name")
 
@@ -102,7 +105,7 @@ class KafkaSchemaArgs:
     @pulumi.getter(name="compatibilityLevel")
     def compatibility_level(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Kafka Schemas compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
+        Compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
         """
         return pulumi.get(self, "compatibility_level")
 
@@ -114,7 +117,7 @@ class KafkaSchemaArgs:
     @pulumi.getter
     def references(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['KafkaSchemaReferenceArgs']]]]:
         """
-        Schema references.
+        Schema references
         """
         return pulumi.get(self, "references")
 
@@ -126,13 +129,22 @@ class KafkaSchemaArgs:
     @pulumi.getter(name="schemaType")
     def schema_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Kafka Schema configuration type. Defaults to AVRO. The possible values are `AVRO`, `JSON` and `PROTOBUF`.
+        Schema type, `AVRO` by default. Changing it forces recreation of the resource; removing it keeps the current type. The possible values are `AVRO`, `JSON` and `PROTOBUF`.
         """
         return pulumi.get(self, "schema_type")
 
     @schema_type.setter
     def schema_type(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "schema_type", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def timeouts(self) -> pulumi.Input[Optional['KafkaSchemaTimeoutsArgs']]:
+        return pulumi.get(self, "timeouts")
+
+    @timeouts.setter
+    def timeouts(self, value: pulumi.Input[Optional['KafkaSchemaTimeoutsArgs']]):
+        pulumi.set(self, "timeouts", value)
 
 
 @pulumi.input_type
@@ -145,18 +157,19 @@ class _KafkaSchemaState:
                  schema_type: pulumi.Input[Optional[_builtins.str]] = None,
                  service_name: pulumi.Input[Optional[_builtins.str]] = None,
                  subject_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 timeouts: pulumi.Input[Optional['KafkaSchemaTimeoutsArgs']] = None,
                  version: pulumi.Input[Optional[_builtins.int]] = None):
         """
         Input properties used for looking up and filtering KafkaSchema resources.
 
-        :param pulumi.Input[_builtins.str] compatibility_level: Kafka Schemas compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
-        :param pulumi.Input[_builtins.str] project: The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
-        :param pulumi.Input[Sequence[pulumi.Input['KafkaSchemaReferenceArgs']]] references: Schema references.
-        :param pulumi.Input[_builtins.str] schema: Kafka Schema configuration. Should be a valid Avro, JSON, or Protobuf schema, depending on the schema type.
-        :param pulumi.Input[_builtins.str] schema_type: Kafka Schema configuration type. Defaults to AVRO. The possible values are `AVRO`, `JSON` and `PROTOBUF`.
-        :param pulumi.Input[_builtins.str] service_name: The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
-        :param pulumi.Input[_builtins.str] subject_name: The Kafka Schema Subject name. Changing this property forces recreation of the resource.
-        :param pulumi.Input[_builtins.int] version: Kafka Schema configuration version.
+        :param pulumi.Input[_builtins.str] compatibility_level: Compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
+        :param pulumi.Input[_builtins.str] project: Project name. Changing this property forces recreation of the resource.
+        :param pulumi.Input[Sequence[pulumi.Input['KafkaSchemaReferenceArgs']]] references: Schema references
+        :param pulumi.Input[_builtins.str] schema: Kafka Schema configuration. Should be a valid Avro, JSON, or Protobuf schema, depending on the schema type. Maximum length: `1048576`.
+        :param pulumi.Input[_builtins.str] schema_type: Schema type, `AVRO` by default. Changing it forces recreation of the resource; removing it keeps the current type. The possible values are `AVRO`, `JSON` and `PROTOBUF`.
+        :param pulumi.Input[_builtins.str] service_name: Service name. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] subject_name: Subject name. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.int] version: Version.
         """
         if compatibility_level is not None:
             pulumi.set(__self__, "compatibility_level", compatibility_level)
@@ -172,6 +185,8 @@ class _KafkaSchemaState:
             pulumi.set(__self__, "service_name", service_name)
         if subject_name is not None:
             pulumi.set(__self__, "subject_name", subject_name)
+        if timeouts is not None:
+            pulumi.set(__self__, "timeouts", timeouts)
         if version is not None:
             pulumi.set(__self__, "version", version)
 
@@ -179,7 +194,7 @@ class _KafkaSchemaState:
     @pulumi.getter(name="compatibilityLevel")
     def compatibility_level(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Kafka Schemas compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
+        Compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
         """
         return pulumi.get(self, "compatibility_level")
 
@@ -191,7 +206,7 @@ class _KafkaSchemaState:
     @pulumi.getter
     def project(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+        Project name. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "project")
 
@@ -203,7 +218,7 @@ class _KafkaSchemaState:
     @pulumi.getter
     def references(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['KafkaSchemaReferenceArgs']]]]:
         """
-        Schema references.
+        Schema references
         """
         return pulumi.get(self, "references")
 
@@ -215,7 +230,7 @@ class _KafkaSchemaState:
     @pulumi.getter
     def schema(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Kafka Schema configuration. Should be a valid Avro, JSON, or Protobuf schema, depending on the schema type.
+        Kafka Schema configuration. Should be a valid Avro, JSON, or Protobuf schema, depending on the schema type. Maximum length: `1048576`.
         """
         return pulumi.get(self, "schema")
 
@@ -227,7 +242,7 @@ class _KafkaSchemaState:
     @pulumi.getter(name="schemaType")
     def schema_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Kafka Schema configuration type. Defaults to AVRO. The possible values are `AVRO`, `JSON` and `PROTOBUF`.
+        Schema type, `AVRO` by default. Changing it forces recreation of the resource; removing it keeps the current type. The possible values are `AVRO`, `JSON` and `PROTOBUF`.
         """
         return pulumi.get(self, "schema_type")
 
@@ -239,7 +254,7 @@ class _KafkaSchemaState:
     @pulumi.getter(name="serviceName")
     def service_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+        Service name. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "service_name")
 
@@ -251,7 +266,7 @@ class _KafkaSchemaState:
     @pulumi.getter(name="subjectName")
     def subject_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Kafka Schema Subject name. Changing this property forces recreation of the resource.
+        Subject name. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "subject_name")
 
@@ -261,9 +276,18 @@ class _KafkaSchemaState:
 
     @_builtins.property
     @pulumi.getter
+    def timeouts(self) -> pulumi.Input[Optional['KafkaSchemaTimeoutsArgs']]:
+        return pulumi.get(self, "timeouts")
+
+    @timeouts.setter
+    def timeouts(self, value: pulumi.Input[Optional['KafkaSchemaTimeoutsArgs']]):
+        pulumi.set(self, "timeouts", value)
+
+    @_builtins.property
+    @pulumi.getter
     def version(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Kafka Schema configuration version.
+        Version.
         """
         return pulumi.get(self, "version")
 
@@ -285,55 +309,58 @@ class KafkaSchema(pulumi.CustomResource):
                  schema_type: pulumi.Input[Optional[_builtins.str]] = None,
                  service_name: pulumi.Input[Optional[_builtins.str]] = None,
                  subject_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 timeouts: pulumi.Input[Optional[Union['KafkaSchemaTimeoutsArgs', 'KafkaSchemaTimeoutsArgsDict', 'outputs.KafkaSchemaTimeouts']]] = None,
                  __props__=None):
         """
-        The Kafka Schema resource allows the creation and management of Aiven Kafka Schemas. Schemas with references are hard deleted, while schemas without references are only soft deleted.
+        The Kafka Schema resource allows the creation and management of Aiven Kafka Schemas. Schemas with references are hard deleted, while schemas without references are only soft deleted. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
 
         ## Example Usage
 
         ```python
         import pulumi
+        import json
         import pulumi_aiven as aiven
 
-        kafka_schema1 = aiven.KafkaSchema("kafka-schema1",
-            project=kafka_schemas_project1["project"],
-            service_name=kafka_service1["serviceName"],
-            subject_name="kafka-schema1",
-            compatibility_level="FORWARD",
-            schema=\"\"\"    {
-              \\"doc\\": \\"example\\",
-              \\"fields\\": [
-                {
-                  \\"default\\": 5,
-                  \\"doc\\": \\"my test number\\",
-                  \\"name\\": \\"test\\",
-                  \\"namespace\\": \\"test\\",
-                  \\"type\\": \\"int\\"
-                }
-              ],
-              \\"name\\": \\"example\\",
-              \\"namespace\\": \\"example\\",
-              \\"type\\": \\"record\\"
-            }
-        \"\"\")
+        example_kafka = aiven.Kafka("example_kafka",
+            kafka_user_config={
+                "schema_registry": True,
+            },
+            project="my-project",
+            plan="business-4",
+            service_name="example-kafka")
+        example = aiven.KafkaSchema("example",
+            project=example_kafka.project,
+            service_name=example_kafka.service_name,
+            subject_name="my-topic-value",
+            compatibility_level="FULL",
+            schema=json.dumps({
+                "fields": [{
+                    "name": "id",
+                    "type": "string",
+                }],
+                "name": "Order",
+                "type": "record",
+            }))
         ```
 
         ## Import
 
         ```sh
-        $ pulumi import aiven:index/kafkaSchema:KafkaSchema kafka-schema1 project/service_name/subject_name
+        $ pulumi import aiven:index/kafkaSchema:KafkaSchema example PROJECT/SERVICE_NAME/SUBJECT_NAME
         ```
+
+        With Terraform 1.12 or later, you can also import using resource identity:
 
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] compatibility_level: Kafka Schemas compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
-        :param pulumi.Input[_builtins.str] project: The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['KafkaSchemaReferenceArgs', 'KafkaSchemaReferenceArgsDict', 'outputs.KafkaSchemaReference']]]] references: Schema references.
-        :param pulumi.Input[_builtins.str] schema: Kafka Schema configuration. Should be a valid Avro, JSON, or Protobuf schema, depending on the schema type.
-        :param pulumi.Input[_builtins.str] schema_type: Kafka Schema configuration type. Defaults to AVRO. The possible values are `AVRO`, `JSON` and `PROTOBUF`.
-        :param pulumi.Input[_builtins.str] service_name: The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
-        :param pulumi.Input[_builtins.str] subject_name: The Kafka Schema Subject name. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] compatibility_level: Compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
+        :param pulumi.Input[_builtins.str] project: Project name. Changing this property forces recreation of the resource.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['KafkaSchemaReferenceArgs', 'KafkaSchemaReferenceArgsDict', 'outputs.KafkaSchemaReference']]]] references: Schema references
+        :param pulumi.Input[_builtins.str] schema: Kafka Schema configuration. Should be a valid Avro, JSON, or Protobuf schema, depending on the schema type. Maximum length: `1048576`.
+        :param pulumi.Input[_builtins.str] schema_type: Schema type, `AVRO` by default. Changing it forces recreation of the resource; removing it keeps the current type. The possible values are `AVRO`, `JSON` and `PROTOBUF`.
+        :param pulumi.Input[_builtins.str] service_name: Service name. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] subject_name: Subject name. Changing this property forces recreation of the resource.
         """
         ...
     @overload
@@ -342,42 +369,44 @@ class KafkaSchema(pulumi.CustomResource):
                  args: KafkaSchemaArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        The Kafka Schema resource allows the creation and management of Aiven Kafka Schemas. Schemas with references are hard deleted, while schemas without references are only soft deleted.
+        The Kafka Schema resource allows the creation and management of Aiven Kafka Schemas. Schemas with references are hard deleted, while schemas without references are only soft deleted. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
 
         ## Example Usage
 
         ```python
         import pulumi
+        import json
         import pulumi_aiven as aiven
 
-        kafka_schema1 = aiven.KafkaSchema("kafka-schema1",
-            project=kafka_schemas_project1["project"],
-            service_name=kafka_service1["serviceName"],
-            subject_name="kafka-schema1",
-            compatibility_level="FORWARD",
-            schema=\"\"\"    {
-              \\"doc\\": \\"example\\",
-              \\"fields\\": [
-                {
-                  \\"default\\": 5,
-                  \\"doc\\": \\"my test number\\",
-                  \\"name\\": \\"test\\",
-                  \\"namespace\\": \\"test\\",
-                  \\"type\\": \\"int\\"
-                }
-              ],
-              \\"name\\": \\"example\\",
-              \\"namespace\\": \\"example\\",
-              \\"type\\": \\"record\\"
-            }
-        \"\"\")
+        example_kafka = aiven.Kafka("example_kafka",
+            kafka_user_config={
+                "schema_registry": True,
+            },
+            project="my-project",
+            plan="business-4",
+            service_name="example-kafka")
+        example = aiven.KafkaSchema("example",
+            project=example_kafka.project,
+            service_name=example_kafka.service_name,
+            subject_name="my-topic-value",
+            compatibility_level="FULL",
+            schema=json.dumps({
+                "fields": [{
+                    "name": "id",
+                    "type": "string",
+                }],
+                "name": "Order",
+                "type": "record",
+            }))
         ```
 
         ## Import
 
         ```sh
-        $ pulumi import aiven:index/kafkaSchema:KafkaSchema kafka-schema1 project/service_name/subject_name
+        $ pulumi import aiven:index/kafkaSchema:KafkaSchema example PROJECT/SERVICE_NAME/SUBJECT_NAME
         ```
+
+        With Terraform 1.12 or later, you can also import using resource identity:
 
 
         :param str resource_name: The name of the resource.
@@ -402,6 +431,7 @@ class KafkaSchema(pulumi.CustomResource):
                  schema_type: pulumi.Input[Optional[_builtins.str]] = None,
                  service_name: pulumi.Input[Optional[_builtins.str]] = None,
                  subject_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 timeouts: pulumi.Input[Optional[Union['KafkaSchemaTimeoutsArgs', 'KafkaSchemaTimeoutsArgsDict', 'outputs.KafkaSchemaTimeouts']]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -426,6 +456,7 @@ class KafkaSchema(pulumi.CustomResource):
             if subject_name is None and not opts.urn:
                 raise TypeError("Missing required property 'subject_name'")
             __props__.__dict__["subject_name"] = subject_name
+            __props__.__dict__["timeouts"] = timeouts
             __props__.__dict__["version"] = None
         super(KafkaSchema, __self__).__init__(
             'aiven:index/kafkaSchema:KafkaSchema',
@@ -444,6 +475,7 @@ class KafkaSchema(pulumi.CustomResource):
             schema_type: pulumi.Input[Optional[_builtins.str]] = None,
             service_name: pulumi.Input[Optional[_builtins.str]] = None,
             subject_name: pulumi.Input[Optional[_builtins.str]] = None,
+            timeouts: pulumi.Input[Optional[Union['KafkaSchemaTimeoutsArgs', 'KafkaSchemaTimeoutsArgsDict', 'outputs.KafkaSchemaTimeouts']]] = None,
             version: pulumi.Input[Optional[_builtins.int]] = None) -> 'KafkaSchema':
         """
         Get an existing KafkaSchema resource's state with the given name, id, and optional extra
@@ -452,14 +484,14 @@ class KafkaSchema(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] compatibility_level: Kafka Schemas compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
-        :param pulumi.Input[_builtins.str] project: The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['KafkaSchemaReferenceArgs', 'KafkaSchemaReferenceArgsDict', 'outputs.KafkaSchemaReference']]]] references: Schema references.
-        :param pulumi.Input[_builtins.str] schema: Kafka Schema configuration. Should be a valid Avro, JSON, or Protobuf schema, depending on the schema type.
-        :param pulumi.Input[_builtins.str] schema_type: Kafka Schema configuration type. Defaults to AVRO. The possible values are `AVRO`, `JSON` and `PROTOBUF`.
-        :param pulumi.Input[_builtins.str] service_name: The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
-        :param pulumi.Input[_builtins.str] subject_name: The Kafka Schema Subject name. Changing this property forces recreation of the resource.
-        :param pulumi.Input[_builtins.int] version: Kafka Schema configuration version.
+        :param pulumi.Input[_builtins.str] compatibility_level: Compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
+        :param pulumi.Input[_builtins.str] project: Project name. Changing this property forces recreation of the resource.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['KafkaSchemaReferenceArgs', 'KafkaSchemaReferenceArgsDict', 'outputs.KafkaSchemaReference']]]] references: Schema references
+        :param pulumi.Input[_builtins.str] schema: Kafka Schema configuration. Should be a valid Avro, JSON, or Protobuf schema, depending on the schema type. Maximum length: `1048576`.
+        :param pulumi.Input[_builtins.str] schema_type: Schema type, `AVRO` by default. Changing it forces recreation of the resource; removing it keeps the current type. The possible values are `AVRO`, `JSON` and `PROTOBUF`.
+        :param pulumi.Input[_builtins.str] service_name: Service name. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] subject_name: Subject name. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.int] version: Version.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -472,6 +504,7 @@ class KafkaSchema(pulumi.CustomResource):
         __props__.__dict__["schema_type"] = schema_type
         __props__.__dict__["service_name"] = service_name
         __props__.__dict__["subject_name"] = subject_name
+        __props__.__dict__["timeouts"] = timeouts
         __props__.__dict__["version"] = version
         return KafkaSchema(resource_name, opts=opts, __props__=__props__)
 
@@ -485,6 +518,7 @@ class KafkaSchema(pulumi.CustomResource):
             schema_type: pulumi.Input[Optional[_builtins.str]] = None,
             service_name: pulumi.Input[Optional[_builtins.str]] = None,
             subject_name: pulumi.Input[Optional[_builtins.str]] = None,
+            timeouts: pulumi.Input[Optional[Union['KafkaSchemaTimeoutsArgs', 'KafkaSchemaTimeoutsArgsDict', 'outputs.KafkaSchemaTimeouts']]] = None,
             version: pulumi.Input[Optional[_builtins.int]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["compatibilityLevel"] = compatibility_level
@@ -494,14 +528,15 @@ class KafkaSchema(pulumi.CustomResource):
         __props__["schemaType"] = schema_type
         __props__["serviceName"] = service_name
         __props__["subjectName"] = subject_name
+        __props__["timeouts"] = timeouts
         __props__["version"] = version
         return pulumi.runtime.exists_resource(None, 'aiven:index/kafkaSchema:KafkaSchema', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="compatibilityLevel")
-    def compatibility_level(self) -> pulumi.Output[Optional[_builtins.str]]:
+    def compatibility_level(self) -> pulumi.Output[_builtins.str]:
         """
-        Kafka Schemas compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
+        Compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
         """
         return pulumi.get(self, "compatibility_level")
 
@@ -509,7 +544,7 @@ class KafkaSchema(pulumi.CustomResource):
     @pulumi.getter
     def project(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+        Project name. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "project")
 
@@ -517,7 +552,7 @@ class KafkaSchema(pulumi.CustomResource):
     @pulumi.getter
     def references(self) -> pulumi.Output[Optional[Sequence['outputs.KafkaSchemaReference']]]:
         """
-        Schema references.
+        Schema references
         """
         return pulumi.get(self, "references")
 
@@ -525,15 +560,15 @@ class KafkaSchema(pulumi.CustomResource):
     @pulumi.getter
     def schema(self) -> pulumi.Output[_builtins.str]:
         """
-        Kafka Schema configuration. Should be a valid Avro, JSON, or Protobuf schema, depending on the schema type.
+        Kafka Schema configuration. Should be a valid Avro, JSON, or Protobuf schema, depending on the schema type. Maximum length: `1048576`.
         """
         return pulumi.get(self, "schema")
 
     @_builtins.property
     @pulumi.getter(name="schemaType")
-    def schema_type(self) -> pulumi.Output[Optional[_builtins.str]]:
+    def schema_type(self) -> pulumi.Output[_builtins.str]:
         """
-        Kafka Schema configuration type. Defaults to AVRO. The possible values are `AVRO`, `JSON` and `PROTOBUF`.
+        Schema type, `AVRO` by default. Changing it forces recreation of the resource; removing it keeps the current type. The possible values are `AVRO`, `JSON` and `PROTOBUF`.
         """
         return pulumi.get(self, "schema_type")
 
@@ -541,7 +576,7 @@ class KafkaSchema(pulumi.CustomResource):
     @pulumi.getter(name="serviceName")
     def service_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+        Service name. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "service_name")
 
@@ -549,15 +584,20 @@ class KafkaSchema(pulumi.CustomResource):
     @pulumi.getter(name="subjectName")
     def subject_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The Kafka Schema Subject name. Changing this property forces recreation of the resource.
+        Subject name. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "subject_name")
 
     @_builtins.property
     @pulumi.getter
+    def timeouts(self) -> pulumi.Output[Optional['outputs.KafkaSchemaTimeouts']]:
+        return pulumi.get(self, "timeouts")
+
+    @_builtins.property
+    @pulumi.getter
     def version(self) -> pulumi.Output[_builtins.int]:
         """
-        Kafka Schema configuration version.
+        Version.
         """
         return pulumi.get(self, "version")
 

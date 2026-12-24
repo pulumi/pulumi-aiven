@@ -36,14 +36,14 @@ public final class GetOrganizationBillingGroupListBillingGroupArgs extends com.p
     }
 
     /**
-     * List of billing contact emails.
+     * List of billing contact emails
      * 
      */
     @Import(name="billingContactEmails")
     private @Nullable Output<List<GetOrganizationBillingGroupListBillingGroupBillingContactEmailArgs>> billingContactEmails;
 
     /**
-     * @return List of billing contact emails.
+     * @return List of billing contact emails
      * 
      */
     public Optional<Output<List<GetOrganizationBillingGroupListBillingGroupBillingContactEmailArgs>>> billingContactEmails() {
@@ -51,14 +51,14 @@ public final class GetOrganizationBillingGroupListBillingGroupArgs extends com.p
     }
 
     /**
-     * List of billing contact emails.
+     * List of billing contact emails
      * 
      */
     @Import(name="billingEmails")
     private @Nullable Output<List<GetOrganizationBillingGroupListBillingGroupBillingEmailArgs>> billingEmails;
 
     /**
-     * @return List of billing contact emails.
+     * @return List of billing contact emails
      * 
      */
     public Optional<Output<List<GetOrganizationBillingGroupListBillingGroupBillingEmailArgs>>> billingEmails() {
@@ -141,14 +141,14 @@ public final class GetOrganizationBillingGroupListBillingGroupArgs extends com.p
     }
 
     /**
-     * Payment method.
+     * Payment method
      * 
      */
     @Import(name="paymentMethods")
     private @Nullable Output<List<GetOrganizationBillingGroupListBillingGroupPaymentMethodArgs>> paymentMethods;
 
     /**
-     * @return Payment method.
+     * @return Payment method
      * 
      */
     public Optional<Output<List<GetOrganizationBillingGroupListBillingGroupPaymentMethodArgs>>> paymentMethods() {
@@ -241,7 +241,7 @@ public final class GetOrganizationBillingGroupListBillingGroupArgs extends com.p
         }
 
         /**
-         * @param billingContactEmails List of billing contact emails.
+         * @param billingContactEmails List of billing contact emails
          * 
          * @return builder
          * 
@@ -252,7 +252,7 @@ public final class GetOrganizationBillingGroupListBillingGroupArgs extends com.p
         }
 
         /**
-         * @param billingContactEmails List of billing contact emails.
+         * @param billingContactEmails List of billing contact emails
          * 
          * @return builder
          * 
@@ -262,7 +262,7 @@ public final class GetOrganizationBillingGroupListBillingGroupArgs extends com.p
         }
 
         /**
-         * @param billingContactEmails List of billing contact emails.
+         * @param billingContactEmails List of billing contact emails
          * 
          * @return builder
          * 
@@ -272,7 +272,7 @@ public final class GetOrganizationBillingGroupListBillingGroupArgs extends com.p
         }
 
         /**
-         * @param billingEmails List of billing contact emails.
+         * @param billingEmails List of billing contact emails
          * 
          * @return builder
          * 
@@ -283,7 +283,7 @@ public final class GetOrganizationBillingGroupListBillingGroupArgs extends com.p
         }
 
         /**
-         * @param billingEmails List of billing contact emails.
+         * @param billingEmails List of billing contact emails
          * 
          * @return builder
          * 
@@ -293,7 +293,7 @@ public final class GetOrganizationBillingGroupListBillingGroupArgs extends com.p
         }
 
         /**
-         * @param billingEmails List of billing contact emails.
+         * @param billingEmails List of billing contact emails
          * 
          * @return builder
          * 
@@ -408,7 +408,7 @@ public final class GetOrganizationBillingGroupListBillingGroupArgs extends com.p
         }
 
         /**
-         * @param paymentMethods Payment method.
+         * @param paymentMethods Payment method
          * 
          * @return builder
          * 
@@ -419,7 +419,7 @@ public final class GetOrganizationBillingGroupListBillingGroupArgs extends com.p
         }
 
         /**
-         * @param paymentMethods Payment method.
+         * @param paymentMethods Payment method
          * 
          * @return builder
          * 
@@ -429,7 +429,7 @@ public final class GetOrganizationBillingGroupListBillingGroupArgs extends com.p
         }
 
         /**
-         * @param paymentMethods Payment method.
+         * @param paymentMethods Payment method
          * 
          * @return builder
          * 

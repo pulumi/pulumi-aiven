@@ -14,16 +14,14 @@ namespace Pulumi.Aiven
     /// 
     /// &gt; Services integrations are not supported for services running on hobbyist plans.
     /// 
-    /// You can set up an integration between two Aiven services or an Aiven service and an external
-    /// service. For example, you can send metrics from an Aiven service to a Grafana service to show dashboards, or create an observability pipeline by shipping logs
-    /// into Aiven for OpenSearch or Aiven for Clickhouse. For external integrations, you also need an
-    /// integration endpoint.
+    /// You can set up an integration between two Aiven services or an Aiven service and an external service. For example, you can send metrics from an Aiven service to a Grafana service to show dashboards, or create an observability pipeline by shipping logs into Aiven for OpenSearch or Aiven for Clickhouse. For external integrations, you also need an integration endpoint.
     /// 
     /// You can also use service integrations to enable and use the disk autoscaler.
     /// 
-    /// &gt; **Warning**
-    /// For services managed by Terraform, removing an autoscaler integration on services with `AdditionalDiskSpace` resets the service disk space to the service plan's disk size.
+    /// &gt; **Warning:** For services managed by Terraform, removing an autoscaler integration on services with `AdditionalDiskSpace` resets the service disk space to the service plan's disk size.
     /// See [Remove the autoscaler](https://www.terraform.io/providers/aiven/aiven/latest/docs/guides/disk-autoscaler#remove-the-autoscaler) for more.
+    /// 
+    /// If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
     /// 
     /// ## Example Usage
     /// 
@@ -77,12 +75,20 @@ namespace Pulumi.Aiven
     /// ## Import
     /// 
     /// ```sh
-    /// $ pulumi import aiven:index/serviceIntegration:ServiceIntegration example_integration PROJECT/INTEGRATION_ID
+    /// $ pulumi import aiven:index/serviceIntegration:ServiceIntegration example PROJECT/INTEGRATION_ID
     /// ```
+    /// 
+    /// With Terraform 1.12 or later, you can also import using resource identity:
     /// </summary>
     [AivenResourceType("aiven:index/serviceIntegration:ServiceIntegration")]
     public partial class ServiceIntegration : global::Pulumi.CustomResource
     {
+        /// <summary>
+        /// True when integration is active.
+        /// </summary>
+        [Output("active")]
+        public Output<bool> Active { get; private set; } = null!;
+
         /// <summary>
         /// ClickhouseCredentials user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         /// </summary>
@@ -108,22 +114,40 @@ namespace Pulumi.Aiven
         public Output<Outputs.ServiceIntegrationDatadogUserConfig?> DatadogUserConfig { get; private set; } = null!;
 
         /// <summary>
-        /// Destination endpoint for the integration.
+        /// Description of the integration.
+        /// </summary>
+        [Output("description")]
+        public Output<string> Description { get; private set; } = null!;
+
+        /// <summary>
+        /// Integration destination endpoint ID. The field conflicts with `DestinationServiceName`. Maximum length: `100`. Must match pattern: `^[a-zA-Z0-9_-]*/[a-zA-Z0-9_-]*$`. Changing this property forces recreation of the resource.
         /// </summary>
         [Output("destinationEndpointId")]
         public Output<string?> DestinationEndpointId { get; private set; } = null!;
 
         /// <summary>
-        /// Destination service for the integration.
+        /// Destination endpoint name.
+        /// </summary>
+        [Output("destinationEndpointName")]
+        public Output<string> DestinationEndpointName { get; private set; } = null!;
+
+        /// <summary>
+        /// Destination service name. Maximum length: `64`. Changing this property forces recreation of the resource.
         /// </summary>
         [Output("destinationServiceName")]
         public Output<string?> DestinationServiceName { get; private set; } = null!;
 
         /// <summary>
-        /// Destination service project name
+        /// Destination service project name. Defaults to `Project`. Maximum length: `63`. Changing this property forces recreation of the resource.
         /// </summary>
         [Output("destinationServiceProject")]
         public Output<string> DestinationServiceProject { get; private set; } = null!;
+
+        /// <summary>
+        /// Service type code.
+        /// </summary>
+        [Output("destinationServiceType")]
+        public Output<string> DestinationServiceType { get; private set; } = null!;
 
         /// <summary>
         /// ExternalAwsCloudwatchLogs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
@@ -156,13 +180,13 @@ namespace Pulumi.Aiven
         public Output<Outputs.ServiceIntegrationFlinkExternalPostgresqlUserConfig?> FlinkExternalPostgresqlUserConfig { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the Aiven service integration.
+        /// Integration ID.
         /// </summary>
         [Output("integrationId")]
         public Output<string> IntegrationId { get; private set; } = null!;
 
         /// <summary>
-        /// Type of the service integration. The possible values are `AlertTriageKafka`, `Alertmanager`, `Autoscaler`, `Caching`, `ClickhouseCredentials`, `ClickhouseKafka`, `ClickhousePostgresql`, `Dashboard`, `Datadog`, `DatahubMetadataIngestion`, `Datasource`, `DisasterRecovery`, `ExternalAwsCloudwatchLogs`, `ExternalAwsCloudwatchMetrics`, `ExternalElasticsearchLogs`, `ExternalGoogleCloudLogging`, `ExternalOpensearchLogs`, `Flink`, `FlinkExternalBigquery`, `FlinkExternalKafka`, `FlinkExternalPostgresql`, `InternalConnectivity`, `Jolokia`, `KafkaConnect`, `KafkaConnectPostgresql`, `KafkaLogs`, `KafkaMirrormaker`, `Logs`, `Metrics`, `OpensearchCrossClusterReplication`, `OpensearchCrossClusterSearch`, `Opentelemetry`, `PgForAnalyticsCredentials`, `PostgresqlClickhouseCdc`, `Prometheus`, `ReadReplica`, `Rsyslog`, `SchemaRegistryProxy`, `ServiceComposition`, `Stresstester`, `ThanosDistributedQuery`, `ThanosMigrate`, `ThanosObjectStorage`, `Thanoscompactor`, `Thanosquery`, `Thanosruler`, `Thanosstore`, `Vector` and `Vmalert`.
+        /// Service integration type. The possible values are `AlertTriageKafka`, `Alertmanager`, `Autoscaler`, `Caching`, `ClickhouseCredentials`, `ClickhouseKafka`, `ClickhousePostgresql`, `ContextCatalogPostgresql`, `Dashboard`, `Datadog`, `DatahubMetadataIngestion`, `Datasource`, `DisasterRecovery`, `ExternalAwsCloudwatchLogs`, `ExternalAwsCloudwatchMetrics`, `ExternalElasticsearchLogs`, `ExternalGoogleCloudLogging`, `ExternalOpensearchLogs`, `Flink`, `FlinkExternalBigquery`, `FlinkExternalKafka`, `FlinkExternalPostgresql`, `InternalConnectivity`, `Jolokia`, `KafkaConnect`, `KafkaConnectPostgresql`, `KafkaLogs`, `KafkaMirrormaker`, `Logs`, `Metrics`, `OpensearchCrossClusterReplication`, `OpensearchCrossClusterSearch`, `Opentelemetry`, `PgForAnalyticsCredentials`, `PostgresqlClickhouseCdc`, `Prometheus`, `ReadReplica`, `Rsyslog`, `SchemaRegistryProxy`, `ServiceComposition`, `Stresstester`, `ThanosDistributedQuery`, `ThanosMigrate`, `ThanosObjectStorage`, `Thanoscompactor`, `Thanosquery`, `Thanosruler`, `Thanosstore`, `Vector` and `Vmalert`. Changing this property forces recreation of the resource.
         /// </summary>
         [Output("integrationType")]
         public Output<string> IntegrationType { get; private set; } = null!;
@@ -198,7 +222,7 @@ namespace Pulumi.Aiven
         public Output<Outputs.ServiceIntegrationMetricsUserConfig?> MetricsUserConfig { get; private set; } = null!;
 
         /// <summary>
-        /// Project the integration belongs to.
+        /// Project name. Changing this property forces recreation of the resource.
         /// </summary>
         [Output("project")]
         public Output<string> Project { get; private set; } = null!;
@@ -216,22 +240,37 @@ namespace Pulumi.Aiven
         public Output<Outputs.ServiceIntegrationRsyslogUserConfig?> RsyslogUserConfig { get; private set; } = null!;
 
         /// <summary>
-        /// Source endpoint for the integration.
+        /// Integration source endpoint ID. The field conflicts with `SourceServiceName`. Maximum length: `100`. Must match pattern: `^[a-zA-Z0-9_-]*/[a-zA-Z0-9_-]*$`. Changing this property forces recreation of the resource.
         /// </summary>
         [Output("sourceEndpointId")]
         public Output<string?> SourceEndpointId { get; private set; } = null!;
 
         /// <summary>
-        /// Source service for the integration (if any)
+        /// Source endpoint name.
+        /// </summary>
+        [Output("sourceEndpointName")]
+        public Output<string> SourceEndpointName { get; private set; } = null!;
+
+        /// <summary>
+        /// Source service name. Maximum length: `64`. Changing this property forces recreation of the resource.
         /// </summary>
         [Output("sourceServiceName")]
         public Output<string> SourceServiceName { get; private set; } = null!;
 
         /// <summary>
-        /// Source service project name
+        /// Source service project name. Defaults to `Project`. Maximum length: `63`. Changing this property forces recreation of the resource.
         /// </summary>
         [Output("sourceServiceProject")]
         public Output<string> SourceServiceProject { get; private set; } = null!;
+
+        /// <summary>
+        /// Service type code.
+        /// </summary>
+        [Output("sourceServiceType")]
+        public Output<string> SourceServiceType { get; private set; } = null!;
+
+        [Output("timeouts")]
+        public Output<Outputs.ServiceIntegrationTimeouts?> Timeouts { get; private set; } = null!;
 
 
         /// <summary>
@@ -304,19 +343,19 @@ namespace Pulumi.Aiven
         public Input<Inputs.ServiceIntegrationDatadogUserConfigArgs>? DatadogUserConfig { get; set; }
 
         /// <summary>
-        /// Destination endpoint for the integration.
+        /// Integration destination endpoint ID. The field conflicts with `DestinationServiceName`. Maximum length: `100`. Must match pattern: `^[a-zA-Z0-9_-]*/[a-zA-Z0-9_-]*$`. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("destinationEndpointId")]
         public Input<string>? DestinationEndpointId { get; set; }
 
         /// <summary>
-        /// Destination service for the integration.
+        /// Destination service name. Maximum length: `64`. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("destinationServiceName")]
         public Input<string>? DestinationServiceName { get; set; }
 
         /// <summary>
-        /// Destination service project name
+        /// Destination service project name. Defaults to `Project`. Maximum length: `63`. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("destinationServiceProject")]
         public Input<string>? DestinationServiceProject { get; set; }
@@ -352,7 +391,7 @@ namespace Pulumi.Aiven
         public Input<Inputs.ServiceIntegrationFlinkExternalPostgresqlUserConfigArgs>? FlinkExternalPostgresqlUserConfig { get; set; }
 
         /// <summary>
-        /// Type of the service integration. The possible values are `AlertTriageKafka`, `Alertmanager`, `Autoscaler`, `Caching`, `ClickhouseCredentials`, `ClickhouseKafka`, `ClickhousePostgresql`, `Dashboard`, `Datadog`, `DatahubMetadataIngestion`, `Datasource`, `DisasterRecovery`, `ExternalAwsCloudwatchLogs`, `ExternalAwsCloudwatchMetrics`, `ExternalElasticsearchLogs`, `ExternalGoogleCloudLogging`, `ExternalOpensearchLogs`, `Flink`, `FlinkExternalBigquery`, `FlinkExternalKafka`, `FlinkExternalPostgresql`, `InternalConnectivity`, `Jolokia`, `KafkaConnect`, `KafkaConnectPostgresql`, `KafkaLogs`, `KafkaMirrormaker`, `Logs`, `Metrics`, `OpensearchCrossClusterReplication`, `OpensearchCrossClusterSearch`, `Opentelemetry`, `PgForAnalyticsCredentials`, `PostgresqlClickhouseCdc`, `Prometheus`, `ReadReplica`, `Rsyslog`, `SchemaRegistryProxy`, `ServiceComposition`, `Stresstester`, `ThanosDistributedQuery`, `ThanosMigrate`, `ThanosObjectStorage`, `Thanoscompactor`, `Thanosquery`, `Thanosruler`, `Thanosstore`, `Vector` and `Vmalert`.
+        /// Service integration type. The possible values are `AlertTriageKafka`, `Alertmanager`, `Autoscaler`, `Caching`, `ClickhouseCredentials`, `ClickhouseKafka`, `ClickhousePostgresql`, `ContextCatalogPostgresql`, `Dashboard`, `Datadog`, `DatahubMetadataIngestion`, `Datasource`, `DisasterRecovery`, `ExternalAwsCloudwatchLogs`, `ExternalAwsCloudwatchMetrics`, `ExternalElasticsearchLogs`, `ExternalGoogleCloudLogging`, `ExternalOpensearchLogs`, `Flink`, `FlinkExternalBigquery`, `FlinkExternalKafka`, `FlinkExternalPostgresql`, `InternalConnectivity`, `Jolokia`, `KafkaConnect`, `KafkaConnectPostgresql`, `KafkaLogs`, `KafkaMirrormaker`, `Logs`, `Metrics`, `OpensearchCrossClusterReplication`, `OpensearchCrossClusterSearch`, `Opentelemetry`, `PgForAnalyticsCredentials`, `PostgresqlClickhouseCdc`, `Prometheus`, `ReadReplica`, `Rsyslog`, `SchemaRegistryProxy`, `ServiceComposition`, `Stresstester`, `ThanosDistributedQuery`, `ThanosMigrate`, `ThanosObjectStorage`, `Thanoscompactor`, `Thanosquery`, `Thanosruler`, `Thanosstore`, `Vector` and `Vmalert`. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("integrationType", required: true)]
         public Input<string> IntegrationType { get; set; } = null!;
@@ -388,7 +427,7 @@ namespace Pulumi.Aiven
         public Input<Inputs.ServiceIntegrationMetricsUserConfigArgs>? MetricsUserConfig { get; set; }
 
         /// <summary>
-        /// Project the integration belongs to.
+        /// Project name. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("project", required: true)]
         public Input<string> Project { get; set; } = null!;
@@ -406,22 +445,25 @@ namespace Pulumi.Aiven
         public Input<Inputs.ServiceIntegrationRsyslogUserConfigArgs>? RsyslogUserConfig { get; set; }
 
         /// <summary>
-        /// Source endpoint for the integration.
+        /// Integration source endpoint ID. The field conflicts with `SourceServiceName`. Maximum length: `100`. Must match pattern: `^[a-zA-Z0-9_-]*/[a-zA-Z0-9_-]*$`. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("sourceEndpointId")]
         public Input<string>? SourceEndpointId { get; set; }
 
         /// <summary>
-        /// Source service for the integration (if any)
+        /// Source service name. Maximum length: `64`. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("sourceServiceName")]
         public Input<string>? SourceServiceName { get; set; }
 
         /// <summary>
-        /// Source service project name
+        /// Source service project name. Defaults to `Project`. Maximum length: `63`. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("sourceServiceProject")]
         public Input<string>? SourceServiceProject { get; set; }
+
+        [Input("timeouts")]
+        public Input<Inputs.ServiceIntegrationTimeoutsArgs>? Timeouts { get; set; }
 
         public ServiceIntegrationArgs()
         {
@@ -431,6 +473,12 @@ namespace Pulumi.Aiven
 
     public sealed class ServiceIntegrationState : global::Pulumi.ResourceArgs
     {
+        /// <summary>
+        /// True when integration is active.
+        /// </summary>
+        [Input("active")]
+        public Input<bool>? Active { get; set; }
+
         /// <summary>
         /// ClickhouseCredentials user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         /// </summary>
@@ -456,22 +504,40 @@ namespace Pulumi.Aiven
         public Input<Inputs.ServiceIntegrationDatadogUserConfigGetArgs>? DatadogUserConfig { get; set; }
 
         /// <summary>
-        /// Destination endpoint for the integration.
+        /// Description of the integration.
+        /// </summary>
+        [Input("description")]
+        public Input<string>? Description { get; set; }
+
+        /// <summary>
+        /// Integration destination endpoint ID. The field conflicts with `DestinationServiceName`. Maximum length: `100`. Must match pattern: `^[a-zA-Z0-9_-]*/[a-zA-Z0-9_-]*$`. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("destinationEndpointId")]
         public Input<string>? DestinationEndpointId { get; set; }
 
         /// <summary>
-        /// Destination service for the integration.
+        /// Destination endpoint name.
+        /// </summary>
+        [Input("destinationEndpointName")]
+        public Input<string>? DestinationEndpointName { get; set; }
+
+        /// <summary>
+        /// Destination service name. Maximum length: `64`. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("destinationServiceName")]
         public Input<string>? DestinationServiceName { get; set; }
 
         /// <summary>
-        /// Destination service project name
+        /// Destination service project name. Defaults to `Project`. Maximum length: `63`. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("destinationServiceProject")]
         public Input<string>? DestinationServiceProject { get; set; }
+
+        /// <summary>
+        /// Service type code.
+        /// </summary>
+        [Input("destinationServiceType")]
+        public Input<string>? DestinationServiceType { get; set; }
 
         /// <summary>
         /// ExternalAwsCloudwatchLogs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
@@ -504,13 +570,13 @@ namespace Pulumi.Aiven
         public Input<Inputs.ServiceIntegrationFlinkExternalPostgresqlUserConfigGetArgs>? FlinkExternalPostgresqlUserConfig { get; set; }
 
         /// <summary>
-        /// The ID of the Aiven service integration.
+        /// Integration ID.
         /// </summary>
         [Input("integrationId")]
         public Input<string>? IntegrationId { get; set; }
 
         /// <summary>
-        /// Type of the service integration. The possible values are `AlertTriageKafka`, `Alertmanager`, `Autoscaler`, `Caching`, `ClickhouseCredentials`, `ClickhouseKafka`, `ClickhousePostgresql`, `Dashboard`, `Datadog`, `DatahubMetadataIngestion`, `Datasource`, `DisasterRecovery`, `ExternalAwsCloudwatchLogs`, `ExternalAwsCloudwatchMetrics`, `ExternalElasticsearchLogs`, `ExternalGoogleCloudLogging`, `ExternalOpensearchLogs`, `Flink`, `FlinkExternalBigquery`, `FlinkExternalKafka`, `FlinkExternalPostgresql`, `InternalConnectivity`, `Jolokia`, `KafkaConnect`, `KafkaConnectPostgresql`, `KafkaLogs`, `KafkaMirrormaker`, `Logs`, `Metrics`, `OpensearchCrossClusterReplication`, `OpensearchCrossClusterSearch`, `Opentelemetry`, `PgForAnalyticsCredentials`, `PostgresqlClickhouseCdc`, `Prometheus`, `ReadReplica`, `Rsyslog`, `SchemaRegistryProxy`, `ServiceComposition`, `Stresstester`, `ThanosDistributedQuery`, `ThanosMigrate`, `ThanosObjectStorage`, `Thanoscompactor`, `Thanosquery`, `Thanosruler`, `Thanosstore`, `Vector` and `Vmalert`.
+        /// Service integration type. The possible values are `AlertTriageKafka`, `Alertmanager`, `Autoscaler`, `Caching`, `ClickhouseCredentials`, `ClickhouseKafka`, `ClickhousePostgresql`, `ContextCatalogPostgresql`, `Dashboard`, `Datadog`, `DatahubMetadataIngestion`, `Datasource`, `DisasterRecovery`, `ExternalAwsCloudwatchLogs`, `ExternalAwsCloudwatchMetrics`, `ExternalElasticsearchLogs`, `ExternalGoogleCloudLogging`, `ExternalOpensearchLogs`, `Flink`, `FlinkExternalBigquery`, `FlinkExternalKafka`, `FlinkExternalPostgresql`, `InternalConnectivity`, `Jolokia`, `KafkaConnect`, `KafkaConnectPostgresql`, `KafkaLogs`, `KafkaMirrormaker`, `Logs`, `Metrics`, `OpensearchCrossClusterReplication`, `OpensearchCrossClusterSearch`, `Opentelemetry`, `PgForAnalyticsCredentials`, `PostgresqlClickhouseCdc`, `Prometheus`, `ReadReplica`, `Rsyslog`, `SchemaRegistryProxy`, `ServiceComposition`, `Stresstester`, `ThanosDistributedQuery`, `ThanosMigrate`, `ThanosObjectStorage`, `Thanoscompactor`, `Thanosquery`, `Thanosruler`, `Thanosstore`, `Vector` and `Vmalert`. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("integrationType")]
         public Input<string>? IntegrationType { get; set; }
@@ -546,7 +612,7 @@ namespace Pulumi.Aiven
         public Input<Inputs.ServiceIntegrationMetricsUserConfigGetArgs>? MetricsUserConfig { get; set; }
 
         /// <summary>
-        /// Project the integration belongs to.
+        /// Project name. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("project")]
         public Input<string>? Project { get; set; }
@@ -564,22 +630,37 @@ namespace Pulumi.Aiven
         public Input<Inputs.ServiceIntegrationRsyslogUserConfigGetArgs>? RsyslogUserConfig { get; set; }
 
         /// <summary>
-        /// Source endpoint for the integration.
+        /// Integration source endpoint ID. The field conflicts with `SourceServiceName`. Maximum length: `100`. Must match pattern: `^[a-zA-Z0-9_-]*/[a-zA-Z0-9_-]*$`. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("sourceEndpointId")]
         public Input<string>? SourceEndpointId { get; set; }
 
         /// <summary>
-        /// Source service for the integration (if any)
+        /// Source endpoint name.
+        /// </summary>
+        [Input("sourceEndpointName")]
+        public Input<string>? SourceEndpointName { get; set; }
+
+        /// <summary>
+        /// Source service name. Maximum length: `64`. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("sourceServiceName")]
         public Input<string>? SourceServiceName { get; set; }
 
         /// <summary>
-        /// Source service project name
+        /// Source service project name. Defaults to `Project`. Maximum length: `63`. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("sourceServiceProject")]
         public Input<string>? SourceServiceProject { get; set; }
+
+        /// <summary>
+        /// Service type code.
+        /// </summary>
+        [Input("sourceServiceType")]
+        public Input<string>? SourceServiceType { get; set; }
+
+        [Input("timeouts")]
+        public Input<Inputs.ServiceIntegrationTimeoutsGetArgs>? Timeouts { get; set; }
 
         public ServiceIntegrationState()
         {

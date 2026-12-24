@@ -28,7 +28,7 @@ class GetTransitGatewayVpcAttachmentResult:
     """
     A collection of values returned by getTransitGatewayVpcAttachment.
     """
-    def __init__(__self__, id=None, peer_cloud_account=None, peer_region=None, peer_vpc=None, peering_connection_id=None, state=None, state_info=None, timeouts=None, user_peer_network_cidrs=None, vpc_id=None):
+    def __init__(__self__, id=None, peer_cloud_account=None, peer_region=None, peer_vpc=None, peering_connection_id=None, project=None, project_vpc_id=None, state=None, state_info=None, timeouts=None, user_peer_network_cidrs=None, vpc_id=None):
         if id and not isinstance(id, str):
             raise TypeError("Expected argument 'id' to be a str")
         pulumi.set(__self__, "id", id)
@@ -44,6 +44,12 @@ class GetTransitGatewayVpcAttachmentResult:
         if peering_connection_id and not isinstance(peering_connection_id, str):
             raise TypeError("Expected argument 'peering_connection_id' to be a str")
         pulumi.set(__self__, "peering_connection_id", peering_connection_id)
+        if project and not isinstance(project, str):
+            raise TypeError("Expected argument 'project' to be a str")
+        pulumi.set(__self__, "project", project)
+        if project_vpc_id and not isinstance(project_vpc_id, str):
+            raise TypeError("Expected argument 'project_vpc_id' to be a str")
+        pulumi.set(__self__, "project_vpc_id", project_vpc_id)
         if state and not isinstance(state, str):
             raise TypeError("Expected argument 'state' to be a str")
         pulumi.set(__self__, "state", state)
@@ -64,7 +70,7 @@ class GetTransitGatewayVpcAttachmentResult:
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        Terraform identifier for the VPC peering connection.
+        Resource ID composed as: `project/project_vpc_id/peer_cloud_account/peer_vpc/peer_region`.
         """
         return pulumi.get(self, "id")
 
@@ -102,6 +108,22 @@ class GetTransitGatewayVpcAttachmentResult:
 
     @_builtins.property
     @pulumi.getter
+    def project(self) -> _builtins.str:
+        """
+        The name of the project the Aiven VPC belongs to. The field is required with `project_vpc_id`.
+        """
+        return pulumi.get(self, "project")
+
+    @_builtins.property
+    @pulumi.getter(name="projectVpcId")
+    def project_vpc_id(self) -> _builtins.str:
+        """
+        The ID of the Aiven VPC. The field is required with `project`. The field conflicts with `vpc_id`.
+        """
+        return pulumi.get(self, "project_vpc_id")
+
+    @_builtins.property
+    @pulumi.getter
     def state(self) -> _builtins.str:
         """
         Project VPC peering connection state. The possible values are `ACTIVE`, `APPROVED`, `APPROVED_PEER_REQUESTED`, `DELETED`, `DELETED_BY_PEER`, `DELETING`, `ERROR`, `INVALID_SPECIFICATION`, `PENDING_PEER` and `REJECTED_BY_PEER`.
@@ -133,7 +155,7 @@ class GetTransitGatewayVpcAttachmentResult:
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> _builtins.str:
         """
-        Aiven project VPC ID in the `PROJECT/VPC_ID` format.
+        Aiven project VPC ID in the `PROJECT/PROJECT_VPC_ID` format. Exactly one of the fields must be specified: `project` or `vpc_id`.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -149,6 +171,8 @@ class AwaitableGetTransitGatewayVpcAttachmentResult(GetTransitGatewayVpcAttachme
             peer_region=self.peer_region,
             peer_vpc=self.peer_vpc,
             peering_connection_id=self.peering_connection_id,
+            project=self.project,
+            project_vpc_id=self.project_vpc_id,
             state=self.state,
             state_info=self.state_info,
             timeouts=self.timeouts,
@@ -159,6 +183,8 @@ class AwaitableGetTransitGatewayVpcAttachmentResult(GetTransitGatewayVpcAttachme
 def get_transit_gateway_vpc_attachment(peer_cloud_account: Optional[_builtins.str] = None,
                                        peer_region: Optional[_builtins.str] = None,
                                        peer_vpc: Optional[_builtins.str] = None,
+                                       project: Optional[_builtins.str] = None,
+                                       project_vpc_id: Optional[_builtins.str] = None,
                                        timeouts: Optional[Union['GetTransitGatewayVpcAttachmentTimeoutsArgs', 'GetTransitGatewayVpcAttachmentTimeoutsArgsDict', 'outputs.GetTransitGatewayVpcAttachmentTimeoutsResult']] = None,
                                        vpc_id: Optional[_builtins.str] = None,
                                        opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetTransitGatewayVpcAttachmentResult:
@@ -171,7 +197,8 @@ def get_transit_gateway_vpc_attachment(peer_cloud_account: Optional[_builtins.st
     import pulumi
     import pulumi_aiven as aiven
 
-    example = aiven.get_transit_gateway_vpc_attachment(vpc_id="example-project/example-vpc",
+    example = aiven.get_transit_gateway_vpc_attachment(project="my-project",
+        project_vpc_id="1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d",
         peer_cloud_account="123456789012",
         peer_vpc="tgw-0123456789abcdef0",
         peer_region="us-east-1")
@@ -181,12 +208,16 @@ def get_transit_gateway_vpc_attachment(peer_cloud_account: Optional[_builtins.st
     :param _builtins.str peer_cloud_account: AWS account ID that owns the Transit Gateway.
     :param _builtins.str peer_region: AWS region of the Transit Gateway. When omitted, the data source searches all regions and requires a single matching attachment.
     :param _builtins.str peer_vpc: AWS Transit Gateway ID.
-    :param _builtins.str vpc_id: Aiven project VPC ID in the `PROJECT/VPC_ID` format.
+    :param _builtins.str project: The name of the project the Aiven VPC belongs to. The field is required with `project_vpc_id`.
+    :param _builtins.str project_vpc_id: The ID of the Aiven VPC. The field is required with `project`. The field conflicts with `vpc_id`.
+    :param _builtins.str vpc_id: Aiven project VPC ID in the `PROJECT/PROJECT_VPC_ID` format. Exactly one of the fields must be specified: `project` or `vpc_id`.
     """
     __args__ = dict()
     __args__['peerCloudAccount'] = peer_cloud_account
     __args__['peerRegion'] = peer_region
     __args__['peerVpc'] = peer_vpc
+    __args__['project'] = project
+    __args__['projectVpcId'] = project_vpc_id
     __args__['timeouts'] = timeouts
     __args__['vpcId'] = vpc_id
     opts = pulumi.InvokeOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
@@ -198,6 +229,8 @@ def get_transit_gateway_vpc_attachment(peer_cloud_account: Optional[_builtins.st
         peer_region=pulumi.get(__ret__, 'peer_region'),
         peer_vpc=pulumi.get(__ret__, 'peer_vpc'),
         peering_connection_id=pulumi.get(__ret__, 'peering_connection_id'),
+        project=pulumi.get(__ret__, 'project'),
+        project_vpc_id=pulumi.get(__ret__, 'project_vpc_id'),
         state=pulumi.get(__ret__, 'state'),
         state_info=pulumi.get(__ret__, 'state_info'),
         timeouts=pulumi.get(__ret__, 'timeouts'),
@@ -206,6 +239,8 @@ def get_transit_gateway_vpc_attachment(peer_cloud_account: Optional[_builtins.st
 def get_transit_gateway_vpc_attachment_output(peer_cloud_account: pulumi.Input[Optional[_builtins.str]] = None,
                                               peer_region: pulumi.Input[Optional[_builtins.str]] = None,
                                               peer_vpc: pulumi.Input[Optional[_builtins.str]] = None,
+                                              project: pulumi.Input[Optional[_builtins.str]] = None,
+                                              project_vpc_id: pulumi.Input[Optional[_builtins.str]] = None,
                                               timeouts: pulumi.Input[Optional[Union['GetTransitGatewayVpcAttachmentTimeoutsArgs', 'GetTransitGatewayVpcAttachmentTimeoutsArgsDict', 'outputs.GetTransitGatewayVpcAttachmentTimeoutsResult']]] = None,
                                               vpc_id: pulumi.Input[Optional[_builtins.str]] = None,
                                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetTransitGatewayVpcAttachmentResult]:
@@ -218,7 +253,8 @@ def get_transit_gateway_vpc_attachment_output(peer_cloud_account: pulumi.Input[O
     import pulumi
     import pulumi_aiven as aiven
 
-    example = aiven.get_transit_gateway_vpc_attachment(vpc_id="example-project/example-vpc",
+    example = aiven.get_transit_gateway_vpc_attachment(project="my-project",
+        project_vpc_id="1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d",
         peer_cloud_account="123456789012",
         peer_vpc="tgw-0123456789abcdef0",
         peer_region="us-east-1")
@@ -228,12 +264,16 @@ def get_transit_gateway_vpc_attachment_output(peer_cloud_account: pulumi.Input[O
     :param _builtins.str peer_cloud_account: AWS account ID that owns the Transit Gateway.
     :param _builtins.str peer_region: AWS region of the Transit Gateway. When omitted, the data source searches all regions and requires a single matching attachment.
     :param _builtins.str peer_vpc: AWS Transit Gateway ID.
-    :param _builtins.str vpc_id: Aiven project VPC ID in the `PROJECT/VPC_ID` format.
+    :param _builtins.str project: The name of the project the Aiven VPC belongs to. The field is required with `project_vpc_id`.
+    :param _builtins.str project_vpc_id: The ID of the Aiven VPC. The field is required with `project`. The field conflicts with `vpc_id`.
+    :param _builtins.str vpc_id: Aiven project VPC ID in the `PROJECT/PROJECT_VPC_ID` format. Exactly one of the fields must be specified: `project` or `vpc_id`.
     """
     __args__ = dict()
     __args__['peerCloudAccount'] = peer_cloud_account
     __args__['peerRegion'] = peer_region
     __args__['peerVpc'] = peer_vpc
+    __args__['project'] = project
+    __args__['projectVpcId'] = project_vpc_id
     __args__['timeouts'] = timeouts
     __args__['vpcId'] = vpc_id
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
@@ -244,6 +284,8 @@ def get_transit_gateway_vpc_attachment_output(peer_cloud_account: pulumi.Input[O
         peer_region=pulumi.get(__response__, 'peer_region'),
         peer_vpc=pulumi.get(__response__, 'peer_vpc'),
         peering_connection_id=pulumi.get(__response__, 'peering_connection_id'),
+        project=pulumi.get(__response__, 'project'),
+        project_vpc_id=pulumi.get(__response__, 'project_vpc_id'),
         state=pulumi.get(__response__, 'state'),
         state_info=pulumi.get(__response__, 'state_info'),
         timeouts=pulumi.get(__response__, 'timeouts'),

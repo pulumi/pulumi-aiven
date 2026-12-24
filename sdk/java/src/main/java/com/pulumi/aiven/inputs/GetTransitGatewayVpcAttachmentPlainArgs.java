@@ -61,6 +61,36 @@ public final class GetTransitGatewayVpcAttachmentPlainArgs extends com.pulumi.re
         return this.peerVpc;
     }
 
+    /**
+     * The name of the project the Aiven VPC belongs to. The field is required with `projectVpcId`.
+     * 
+     */
+    @Import(name="project")
+    private @Nullable String project;
+
+    /**
+     * @return The name of the project the Aiven VPC belongs to. The field is required with `projectVpcId`.
+     * 
+     */
+    public Optional<String> project() {
+        return Optional.ofNullable(this.project);
+    }
+
+    /**
+     * The ID of the Aiven VPC. The field is required with `project`. The field conflicts with `vpcId`.
+     * 
+     */
+    @Import(name="projectVpcId")
+    private @Nullable String projectVpcId;
+
+    /**
+     * @return The ID of the Aiven VPC. The field is required with `project`. The field conflicts with `vpcId`.
+     * 
+     */
+    public Optional<String> projectVpcId() {
+        return Optional.ofNullable(this.projectVpcId);
+    }
+
     @Import(name="timeouts")
     private @Nullable GetTransitGatewayVpcAttachmentTimeouts timeouts;
 
@@ -69,18 +99,18 @@ public final class GetTransitGatewayVpcAttachmentPlainArgs extends com.pulumi.re
     }
 
     /**
-     * Aiven project VPC ID in the `PROJECT/VPC_ID` format.
+     * Aiven project VPC ID in the `PROJECT/PROJECT_VPC_ID` format. Exactly one of the fields must be specified: `project` or `vpcId`.
      * 
      */
-    @Import(name="vpcId", required=true)
-    private String vpcId;
+    @Import(name="vpcId")
+    private @Nullable String vpcId;
 
     /**
-     * @return Aiven project VPC ID in the `PROJECT/VPC_ID` format.
+     * @return Aiven project VPC ID in the `PROJECT/PROJECT_VPC_ID` format. Exactly one of the fields must be specified: `project` or `vpcId`.
      * 
      */
-    public String vpcId() {
-        return this.vpcId;
+    public Optional<String> vpcId() {
+        return Optional.ofNullable(this.vpcId);
     }
 
     private GetTransitGatewayVpcAttachmentPlainArgs() {}
@@ -89,6 +119,8 @@ public final class GetTransitGatewayVpcAttachmentPlainArgs extends com.pulumi.re
         this.peerCloudAccount = $.peerCloudAccount;
         this.peerRegion = $.peerRegion;
         this.peerVpc = $.peerVpc;
+        this.project = $.project;
+        this.projectVpcId = $.projectVpcId;
         this.timeouts = $.timeouts;
         this.vpcId = $.vpcId;
     }
@@ -144,18 +176,40 @@ public final class GetTransitGatewayVpcAttachmentPlainArgs extends com.pulumi.re
             return this;
         }
 
+        /**
+         * @param project The name of the project the Aiven VPC belongs to. The field is required with `projectVpcId`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder project(@Nullable String project) {
+            $.project = project;
+            return this;
+        }
+
+        /**
+         * @param projectVpcId The ID of the Aiven VPC. The field is required with `project`. The field conflicts with `vpcId`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder projectVpcId(@Nullable String projectVpcId) {
+            $.projectVpcId = projectVpcId;
+            return this;
+        }
+
         public Builder timeouts(@Nullable GetTransitGatewayVpcAttachmentTimeouts timeouts) {
             $.timeouts = timeouts;
             return this;
         }
 
         /**
-         * @param vpcId Aiven project VPC ID in the `PROJECT/VPC_ID` format.
+         * @param vpcId Aiven project VPC ID in the `PROJECT/PROJECT_VPC_ID` format. Exactly one of the fields must be specified: `project` or `vpcId`.
          * 
          * @return builder
          * 
          */
-        public Builder vpcId(String vpcId) {
+        public Builder vpcId(@Nullable String vpcId) {
             $.vpcId = vpcId;
             return this;
         }
@@ -166,9 +220,6 @@ public final class GetTransitGatewayVpcAttachmentPlainArgs extends com.pulumi.re
             }
             if ($.peerVpc == null) {
                 throw new MissingRequiredPropertyException("GetTransitGatewayVpcAttachmentPlainArgs", "peerVpc");
-            }
-            if ($.vpcId == null) {
-                throw new MissingRequiredPropertyException("GetTransitGatewayVpcAttachmentPlainArgs", "vpcId");
             }
             return $;
         }

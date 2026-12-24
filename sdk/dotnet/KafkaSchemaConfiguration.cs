@@ -10,7 +10,7 @@ using Pulumi.Serialization;
 namespace Pulumi.Aiven
 {
     /// <summary>
-    /// The Kafka Schema Configuration resource allows the creation and management of Aiven Kafka Schema Configurations.
+    /// The Kafka Schema Configuration resource allows the creation and management of Aiven Kafka Schema Configurations. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
     /// 
     /// ## Example Usage
     /// 
@@ -22,11 +22,22 @@ namespace Pulumi.Aiven
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var config = new Aiven.KafkaSchemaConfiguration("config", new()
+    ///     var exampleKafka = new Aiven.Kafka("example_kafka", new()
     ///     {
-    ///         Project = kafka_schemas_project1.Project,
-    ///         ServiceName = kafka_service1.ServiceName,
-    ///         CompatibilityLevel = "BACKWARD",
+    ///         KafkaUserConfig = new Aiven.Inputs.KafkaKafkaUserConfigArgs
+    ///         {
+    ///             SchemaRegistry = true,
+    ///         },
+    ///         Project = "my-project",
+    ///         Plan = "business-4",
+    ///         ServiceName = "example-kafka",
+    ///     });
+    /// 
+    ///     var example = new Aiven.KafkaSchemaConfiguration("example", new()
+    ///     {
+    ///         Project = exampleKafka.Project,
+    ///         ServiceName = exampleKafka.ServiceName,
+    ///         CompatibilityLevel = "FULL",
     ///     });
     /// 
     /// });
@@ -35,29 +46,34 @@ namespace Pulumi.Aiven
     /// ## Import
     /// 
     /// ```sh
-    /// $ pulumi import aiven:index/kafkaSchemaConfiguration:KafkaSchemaConfiguration config PROJECT/SERVICE_NAME
+    /// $ pulumi import aiven:index/kafkaSchemaConfiguration:KafkaSchemaConfiguration example PROJECT/SERVICE_NAME
     /// ```
+    /// 
+    /// With Terraform 1.12 or later, you can also import using resource identity:
     /// </summary>
     [AivenResourceType("aiven:index/kafkaSchemaConfiguration:KafkaSchemaConfiguration")]
     public partial class KafkaSchemaConfiguration : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Kafka Schemas compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
+        /// Compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
         /// </summary>
         [Output("compatibilityLevel")]
-        public Output<string?> CompatibilityLevel { get; private set; } = null!;
+        public Output<string> CompatibilityLevel { get; private set; } = null!;
 
         /// <summary>
-        /// The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+        /// Project name. Changing this property forces recreation of the resource.
         /// </summary>
         [Output("project")]
         public Output<string> Project { get; private set; } = null!;
 
         /// <summary>
-        /// The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+        /// Service name. Changing this property forces recreation of the resource.
         /// </summary>
         [Output("serviceName")]
         public Output<string> ServiceName { get; private set; } = null!;
+
+        [Output("timeouts")]
+        public Output<Outputs.KafkaSchemaConfigurationTimeouts?> Timeouts { get; private set; } = null!;
 
 
         /// <summary>
@@ -106,22 +122,25 @@ namespace Pulumi.Aiven
     public sealed class KafkaSchemaConfigurationArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Kafka Schemas compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
+        /// Compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
         /// </summary>
         [Input("compatibilityLevel")]
         public Input<string>? CompatibilityLevel { get; set; }
 
         /// <summary>
-        /// The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+        /// Project name. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("project", required: true)]
         public Input<string> Project { get; set; } = null!;
 
         /// <summary>
-        /// The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+        /// Service name. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("serviceName", required: true)]
         public Input<string> ServiceName { get; set; } = null!;
+
+        [Input("timeouts")]
+        public Input<Inputs.KafkaSchemaConfigurationTimeoutsArgs>? Timeouts { get; set; }
 
         public KafkaSchemaConfigurationArgs()
         {
@@ -132,22 +151,25 @@ namespace Pulumi.Aiven
     public sealed class KafkaSchemaConfigurationState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Kafka Schemas compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
+        /// Compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
         /// </summary>
         [Input("compatibilityLevel")]
         public Input<string>? CompatibilityLevel { get; set; }
 
         /// <summary>
-        /// The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+        /// Project name. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("project")]
         public Input<string>? Project { get; set; }
 
         /// <summary>
-        /// The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+        /// Service name. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("serviceName")]
         public Input<string>? ServiceName { get; set; }
+
+        [Input("timeouts")]
+        public Input<Inputs.KafkaSchemaConfigurationTimeoutsGetArgs>? Timeouts { get; set; }
 
         public KafkaSchemaConfigurationState()
         {

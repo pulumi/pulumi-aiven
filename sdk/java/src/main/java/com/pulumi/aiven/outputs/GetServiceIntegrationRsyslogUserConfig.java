@@ -4,10 +4,9 @@
 package com.pulumi.aiven.outputs;
 
 import com.pulumi.core.annotations.CustomType;
+import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Boolean;
 import java.util.Objects;
-import java.util.Optional;
-import javax.annotation.Nullable;
 
 @CustomType
 public final class GetServiceIntegrationRsyslogUserConfig {
@@ -15,15 +14,27 @@ public final class GetServiceIntegrationRsyslogUserConfig {
      * @return Per-service override for escaping embedded newlines in log messages. When set, it overrides the rsyslog endpoint setting for this service. When unset, the endpoint setting applies.
      * 
      */
-    private @Nullable Boolean escapeNewlines;
+    private Boolean escapeNewlines;
+    /**
+     * @return Per-service override for octet-counted framing (RFC 6587 section `3.4.1`). When set, it overrides the rsyslog endpoint setting for this service. When unset, the endpoint setting applies.
+     * 
+     */
+    private Boolean octetCountedFraming;
 
     private GetServiceIntegrationRsyslogUserConfig() {}
     /**
      * @return Per-service override for escaping embedded newlines in log messages. When set, it overrides the rsyslog endpoint setting for this service. When unset, the endpoint setting applies.
      * 
      */
-    public Optional<Boolean> escapeNewlines() {
-        return Optional.ofNullable(this.escapeNewlines);
+    public Boolean escapeNewlines() {
+        return this.escapeNewlines;
+    }
+    /**
+     * @return Per-service override for octet-counted framing (RFC 6587 section `3.4.1`). When set, it overrides the rsyslog endpoint setting for this service. When unset, the endpoint setting applies.
+     * 
+     */
+    public Boolean octetCountedFraming() {
+        return this.octetCountedFraming;
     }
 
     public static Builder builder() {
@@ -35,22 +46,35 @@ public final class GetServiceIntegrationRsyslogUserConfig {
     }
     @CustomType.Builder
     public static final class Builder {
-        private @Nullable Boolean escapeNewlines;
+        private Boolean escapeNewlines;
+        private Boolean octetCountedFraming;
         public Builder() {}
         public Builder(GetServiceIntegrationRsyslogUserConfig defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.escapeNewlines = defaults.escapeNewlines;
+    	      this.octetCountedFraming = defaults.octetCountedFraming;
         }
 
         @CustomType.Setter
-        public Builder escapeNewlines(@Nullable Boolean escapeNewlines) {
-
+        public Builder escapeNewlines(Boolean escapeNewlines) {
+            if (escapeNewlines == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationRsyslogUserConfig", "escapeNewlines");
+            }
             this.escapeNewlines = escapeNewlines;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder octetCountedFraming(Boolean octetCountedFraming) {
+            if (octetCountedFraming == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationRsyslogUserConfig", "octetCountedFraming");
+            }
+            this.octetCountedFraming = octetCountedFraming;
             return this;
         }
         public GetServiceIntegrationRsyslogUserConfig build() {
             final var _resultValue = new GetServiceIntegrationRsyslogUserConfig();
             _resultValue.escapeNewlines = escapeNewlines;
+            _resultValue.octetCountedFraming = octetCountedFraming;
             return _resultValue;
         }
     }

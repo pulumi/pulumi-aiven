@@ -16,7 +16,7 @@ namespace Pulumi.Aiven.Outputs
         /// <summary>
         /// Optional tag explanation. Example: `Used to tag primary replica metrics`.
         /// </summary>
-        public readonly string? Comment;
+        public readonly string Comment;
         /// <summary>
         /// Tag format and usage are described here: https://docs.datadoghq.com/getting_started/tagging. Tags with prefix `aiven-` are reserved for Aiven. Example: `replica:primary`.
         /// </summary>
@@ -24,7 +24,7 @@ namespace Pulumi.Aiven.Outputs
 
         [OutputConstructor]
         private GetServiceIntegrationEndpointDatadogUserConfigDatadogTagResult(
-            string? comment,
+            string comment,
 
             string tag)
         {

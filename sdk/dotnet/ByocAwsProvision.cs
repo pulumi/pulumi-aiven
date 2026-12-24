@@ -27,14 +27,14 @@ namespace Pulumi.Aiven
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var exampleOrganization = new Aiven.Organization("example", new()
+    ///     var example = Aiven.GetOrganization.Invoke(new()
     ///     {
     ///         Name = "Aiven Ltd",
     ///     });
     /// 
     ///     var exampleByocAwsEntity = new Aiven.ByocAwsEntity("example", new()
     ///     {
-    ///         OrganizationId = exampleOrganization.Id,
+    ///         OrganizationId = example.Apply(getOrganizationResult =&gt; getOrganizationResult.Id),
     ///         CloudProvider = "aws",
     ///         CloudRegion = "eu-west-1",
     ///         DeploymentModel = "standard",
@@ -42,9 +42,9 @@ namespace Pulumi.Aiven
     ///         ReservedCidr = "192.168.6.0/24",
     ///     });
     /// 
-    ///     var example = new Aiven.ByocAwsProvision("example", new()
+    ///     var exampleByocAwsProvision = new Aiven.ByocAwsProvision("example", new()
     ///     {
-    ///         OrganizationId = exampleOrganization.Id,
+    ///         OrganizationId = example.Apply(getOrganizationResult =&gt; getOrganizationResult.Id),
     ///         CustomCloudEnvironmentId = exampleByocAwsEntity.CustomCloudEnvironmentId,
     ///         AwsIamRoleArn = "arn:aws:iam::012345678901:root",
     ///     });
@@ -57,6 +57,8 @@ namespace Pulumi.Aiven
     /// ```sh
     /// $ pulumi import aiven:index/byocAwsProvision:ByocAwsProvision example ORGANIZATION_ID/CUSTOM_CLOUD_ENVIRONMENT_ID
     /// ```
+    /// 
+    /// With Terraform 1.12 or later, you can also import using resource identity:
     /// </summary>
     [AivenResourceType("aiven:index/byocAwsProvision:ByocAwsProvision")]
     public partial class ByocAwsProvision : global::Pulumi.CustomResource
@@ -80,7 +82,7 @@ namespace Pulumi.Aiven
         public Output<string> AwsIamRoleArn { get; private set; } = null!;
 
         /// <summary>
-        /// ID of a custom cloud environment. Length must be exactly `36`. Changing this property forces recreation of the resource.
+        /// ID of a custom cloud environment. Must be a valid UUID. Changing this property forces recreation of the resource.
         /// </summary>
         [Output("customCloudEnvironmentId")]
         public Output<string> CustomCloudEnvironmentId { get; private set; } = null!;
@@ -159,7 +161,7 @@ namespace Pulumi.Aiven
         public Input<string> AwsIamRoleArn { get; set; } = null!;
 
         /// <summary>
-        /// ID of a custom cloud environment. Length must be exactly `36`. Changing this property forces recreation of the resource.
+        /// ID of a custom cloud environment. Must be a valid UUID. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("customCloudEnvironmentId", required: true)]
         public Input<string> CustomCloudEnvironmentId { get; set; } = null!;
@@ -200,7 +202,7 @@ namespace Pulumi.Aiven
         public Input<string>? AwsIamRoleArn { get; set; }
 
         /// <summary>
-        /// ID of a custom cloud environment. Length must be exactly `36`. Changing this property forces recreation of the resource.
+        /// ID of a custom cloud environment. Must be a valid UUID. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("customCloudEnvironmentId")]
         public Input<string>? CustomCloudEnvironmentId { get; set; }

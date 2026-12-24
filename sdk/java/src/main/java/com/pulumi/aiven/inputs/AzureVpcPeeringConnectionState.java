@@ -3,6 +3,7 @@
 
 package com.pulumi.aiven.inputs;
 
+import com.pulumi.aiven.inputs.AzureVpcPeeringConnectionTimeoutsArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import java.lang.String;
@@ -17,14 +18,14 @@ public final class AzureVpcPeeringConnectionState extends com.pulumi.resources.R
     public static final AzureVpcPeeringConnectionState Empty = new AzureVpcPeeringConnectionState();
 
     /**
-     * The ID of the Azure subscription in UUID4 format. Changing this property forces recreation of the resource.
+     * The ID of the Azure subscription in UUID4 format. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`. Changing this property forces recreation of the resource.
      * 
      */
     @Import(name="azureSubscriptionId")
     private @Nullable Output<String> azureSubscriptionId;
 
     /**
-     * @return The ID of the Azure subscription in UUID4 format. Changing this property forces recreation of the resource.
+     * @return The ID of the Azure subscription in UUID4 format. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`. Changing this property forces recreation of the resource.
      * 
      */
     public Optional<Output<String>> azureSubscriptionId() {
@@ -32,14 +33,29 @@ public final class AzureVpcPeeringConnectionState extends com.pulumi.resources.R
     }
 
     /**
-     * The ID of the Azure app that is allowed to create a peering to the Azure Virtual Network (VNet) in UUID4 format. Changing this property forces recreation of the resource.
+     * VPC peering connection creation timestamp. Re-creating a connection updates this timestamp even when its ID stays the same.
+     * 
+     */
+    @Import(name="createTime")
+    private @Nullable Output<String> createTime;
+
+    /**
+     * @return VPC peering connection creation timestamp. Re-creating a connection updates this timestamp even when its ID stays the same.
+     * 
+     */
+    public Optional<Output<String>> createTime() {
+        return Optional.ofNullable(this.createTime);
+    }
+
+    /**
+     * Azure app registration id in UUID4 form that is allowed to create a peering to the peer vnet. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`. Changing this property forces recreation of the resource.
      * 
      */
     @Import(name="peerAzureAppId")
     private @Nullable Output<String> peerAzureAppId;
 
     /**
-     * @return The ID of the Azure app that is allowed to create a peering to the Azure Virtual Network (VNet) in UUID4 format. Changing this property forces recreation of the resource.
+     * @return Azure app registration id in UUID4 form that is allowed to create a peering to the peer vnet. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`. Changing this property forces recreation of the resource.
      * 
      */
     public Optional<Output<String>> peerAzureAppId() {
@@ -47,14 +63,14 @@ public final class AzureVpcPeeringConnectionState extends com.pulumi.resources.R
     }
 
     /**
-     * The Azure tenant ID in UUID4 format. Changing this property forces recreation of the resource.
+     * Azure tenant id in UUID4 form. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`. Changing this property forces recreation of the resource.
      * 
      */
     @Import(name="peerAzureTenantId")
     private @Nullable Output<String> peerAzureTenantId;
 
     /**
-     * @return The Azure tenant ID in UUID4 format. Changing this property forces recreation of the resource.
+     * @return Azure tenant id in UUID4 form. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`. Changing this property forces recreation of the resource.
      * 
      */
     public Optional<Output<String>> peerAzureTenantId() {
@@ -62,14 +78,14 @@ public final class AzureVpcPeeringConnectionState extends com.pulumi.resources.R
     }
 
     /**
-     * The name of the Azure resource group associated with the VNet. Changing this property forces recreation of the resource.
+     * Azure resource group name of the peered VPC. Maximum length: `1024`. Must match pattern: `^[a-z0-9_.()-]{0,89}[a-z0-9_()-]$`. Changing this property forces recreation of the resource.
      * 
      */
     @Import(name="peerResourceGroup")
     private @Nullable Output<String> peerResourceGroup;
 
     /**
-     * @return The name of the Azure resource group associated with the VNet. Changing this property forces recreation of the resource.
+     * @return Azure resource group name of the peered VPC. Maximum length: `1024`. Must match pattern: `^[a-z0-9_.()-]{0,89}[a-z0-9_()-]$`. Changing this property forces recreation of the resource.
      * 
      */
     public Optional<Output<String>> peerResourceGroup() {
@@ -77,14 +93,14 @@ public final class AzureVpcPeeringConnectionState extends com.pulumi.resources.R
     }
 
     /**
-     * The ID of the cloud provider for the peering connection.
+     * Legacy attribute retained for state compatibility. It is not populated by the Project VPC API.
      * 
      */
     @Import(name="peeringConnectionId")
     private @Nullable Output<String> peeringConnectionId;
 
     /**
-     * @return The ID of the cloud provider for the peering connection.
+     * @return Legacy attribute retained for state compatibility. It is not populated by the Project VPC API.
      * 
      */
     public Optional<Output<String>> peeringConnectionId() {
@@ -92,14 +108,44 @@ public final class AzureVpcPeeringConnectionState extends com.pulumi.resources.R
     }
 
     /**
-     * State of the peering connection
+     * The name of the project the Aiven VPC belongs to. Changing the Aiven VPC forces recreation of the resource. The field is required with `projectVpcId`.
+     * 
+     */
+    @Import(name="project")
+    private @Nullable Output<String> project;
+
+    /**
+     * @return The name of the project the Aiven VPC belongs to. Changing the Aiven VPC forces recreation of the resource. The field is required with `projectVpcId`.
+     * 
+     */
+    public Optional<Output<String>> project() {
+        return Optional.ofNullable(this.project);
+    }
+
+    /**
+     * The ID of the Aiven VPC. Changing the Aiven VPC forces recreation of the resource. The field is required with `project`. The field conflicts with `vpcId`. Must be a valid UUID. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
+     * 
+     */
+    @Import(name="projectVpcId")
+    private @Nullable Output<String> projectVpcId;
+
+    /**
+     * @return The ID of the Aiven VPC. Changing the Aiven VPC forces recreation of the resource. The field is required with `project`. The field conflicts with `vpcId`. Must be a valid UUID. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
+     * 
+     */
+    public Optional<Output<String>> projectVpcId() {
+        return Optional.ofNullable(this.projectVpcId);
+    }
+
+    /**
+     * Project VPC peering connection state. The possible values are `ACTIVE`, `APPROVED`, `APPROVED_PEER_REQUESTED`, `DELETED`, `DELETED_BY_PEER`, `DELETING`, `ERROR`, `INVALID_SPECIFICATION`, `PENDING_PEER` and `REJECTED_BY_PEER`.
      * 
      */
     @Import(name="state")
     private @Nullable Output<String> state;
 
     /**
-     * @return State of the peering connection
+     * @return Project VPC peering connection state. The possible values are `ACTIVE`, `APPROVED`, `APPROVED_PEER_REQUESTED`, `DELETED`, `DELETED_BY_PEER`, `DELETING`, `ERROR`, `INVALID_SPECIFICATION`, `PENDING_PEER` and `REJECTED_BY_PEER`.
      * 
      */
     public Optional<Output<String>> state() {
@@ -121,15 +167,22 @@ public final class AzureVpcPeeringConnectionState extends com.pulumi.resources.R
         return Optional.ofNullable(this.stateInfo);
     }
 
+    @Import(name="timeouts")
+    private @Nullable Output<AzureVpcPeeringConnectionTimeoutsArgs> timeouts;
+
+    public Optional<Output<AzureVpcPeeringConnectionTimeoutsArgs>> timeouts() {
+        return Optional.ofNullable(this.timeouts);
+    }
+
     /**
-     * The name of the Azure VNet. Changing this property forces recreation of the resource.
+     * The name of the Azure VNet. Maximum length: `1024`. Must match pattern: `^[a-z0-9][a-z0-9_.-]{0,62}[a-z0-9]$`. Changing this property forces recreation of the resource.
      * 
      */
     @Import(name="vnetName")
     private @Nullable Output<String> vnetName;
 
     /**
-     * @return The name of the Azure VNet. Changing this property forces recreation of the resource.
+     * @return The name of the Azure VNet. Maximum length: `1024`. Must match pattern: `^[a-z0-9][a-z0-9_.-]{0,62}[a-z0-9]$`. Changing this property forces recreation of the resource.
      * 
      */
     public Optional<Output<String>> vnetName() {
@@ -137,14 +190,14 @@ public final class AzureVpcPeeringConnectionState extends com.pulumi.resources.R
     }
 
     /**
-     * The ID of the Aiven VPC. Changing this property forces recreation of the resource.
+     * The ID of the Aiven VPC, in the `PROJECT/PROJECT_VPC_ID` format. Changing the Aiven VPC forces recreation of the resource; switching to `project` and `projectVpcId` doesn&#39;t. Exactly one of the fields must be specified: `project` or `vpcId`. Must match pattern: `^[^/]*&#47;[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
      * 
      */
     @Import(name="vpcId")
     private @Nullable Output<String> vpcId;
 
     /**
-     * @return The ID of the Aiven VPC. Changing this property forces recreation of the resource.
+     * @return The ID of the Aiven VPC, in the `PROJECT/PROJECT_VPC_ID` format. Changing the Aiven VPC forces recreation of the resource; switching to `project` and `projectVpcId` doesn&#39;t. Exactly one of the fields must be specified: `project` or `vpcId`. Must match pattern: `^[^/]*&#47;[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
      * 
      */
     public Optional<Output<String>> vpcId() {
@@ -155,12 +208,16 @@ public final class AzureVpcPeeringConnectionState extends com.pulumi.resources.R
 
     private AzureVpcPeeringConnectionState(AzureVpcPeeringConnectionState $) {
         this.azureSubscriptionId = $.azureSubscriptionId;
+        this.createTime = $.createTime;
         this.peerAzureAppId = $.peerAzureAppId;
         this.peerAzureTenantId = $.peerAzureTenantId;
         this.peerResourceGroup = $.peerResourceGroup;
         this.peeringConnectionId = $.peeringConnectionId;
+        this.project = $.project;
+        this.projectVpcId = $.projectVpcId;
         this.state = $.state;
         this.stateInfo = $.stateInfo;
+        this.timeouts = $.timeouts;
         this.vnetName = $.vnetName;
         this.vpcId = $.vpcId;
     }
@@ -184,7 +241,7 @@ public final class AzureVpcPeeringConnectionState extends com.pulumi.resources.R
         }
 
         /**
-         * @param azureSubscriptionId The ID of the Azure subscription in UUID4 format. Changing this property forces recreation of the resource.
+         * @param azureSubscriptionId The ID of the Azure subscription in UUID4 format. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -195,7 +252,7 @@ public final class AzureVpcPeeringConnectionState extends com.pulumi.resources.R
         }
 
         /**
-         * @param azureSubscriptionId The ID of the Azure subscription in UUID4 format. Changing this property forces recreation of the resource.
+         * @param azureSubscriptionId The ID of the Azure subscription in UUID4 format. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -205,7 +262,28 @@ public final class AzureVpcPeeringConnectionState extends com.pulumi.resources.R
         }
 
         /**
-         * @param peerAzureAppId The ID of the Azure app that is allowed to create a peering to the Azure Virtual Network (VNet) in UUID4 format. Changing this property forces recreation of the resource.
+         * @param createTime VPC peering connection creation timestamp. Re-creating a connection updates this timestamp even when its ID stays the same.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder createTime(@Nullable Output<String> createTime) {
+            $.createTime = createTime;
+            return this;
+        }
+
+        /**
+         * @param createTime VPC peering connection creation timestamp. Re-creating a connection updates this timestamp even when its ID stays the same.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder createTime(String createTime) {
+            return createTime(Output.of(createTime));
+        }
+
+        /**
+         * @param peerAzureAppId Azure app registration id in UUID4 form that is allowed to create a peering to the peer vnet. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -216,7 +294,7 @@ public final class AzureVpcPeeringConnectionState extends com.pulumi.resources.R
         }
 
         /**
-         * @param peerAzureAppId The ID of the Azure app that is allowed to create a peering to the Azure Virtual Network (VNet) in UUID4 format. Changing this property forces recreation of the resource.
+         * @param peerAzureAppId Azure app registration id in UUID4 form that is allowed to create a peering to the peer vnet. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -226,7 +304,7 @@ public final class AzureVpcPeeringConnectionState extends com.pulumi.resources.R
         }
 
         /**
-         * @param peerAzureTenantId The Azure tenant ID in UUID4 format. Changing this property forces recreation of the resource.
+         * @param peerAzureTenantId Azure tenant id in UUID4 form. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -237,7 +315,7 @@ public final class AzureVpcPeeringConnectionState extends com.pulumi.resources.R
         }
 
         /**
-         * @param peerAzureTenantId The Azure tenant ID in UUID4 format. Changing this property forces recreation of the resource.
+         * @param peerAzureTenantId Azure tenant id in UUID4 form. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -247,7 +325,7 @@ public final class AzureVpcPeeringConnectionState extends com.pulumi.resources.R
         }
 
         /**
-         * @param peerResourceGroup The name of the Azure resource group associated with the VNet. Changing this property forces recreation of the resource.
+         * @param peerResourceGroup Azure resource group name of the peered VPC. Maximum length: `1024`. Must match pattern: `^[a-z0-9_.()-]{0,89}[a-z0-9_()-]$`. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -258,7 +336,7 @@ public final class AzureVpcPeeringConnectionState extends com.pulumi.resources.R
         }
 
         /**
-         * @param peerResourceGroup The name of the Azure resource group associated with the VNet. Changing this property forces recreation of the resource.
+         * @param peerResourceGroup Azure resource group name of the peered VPC. Maximum length: `1024`. Must match pattern: `^[a-z0-9_.()-]{0,89}[a-z0-9_()-]$`. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -268,7 +346,7 @@ public final class AzureVpcPeeringConnectionState extends com.pulumi.resources.R
         }
 
         /**
-         * @param peeringConnectionId The ID of the cloud provider for the peering connection.
+         * @param peeringConnectionId Legacy attribute retained for state compatibility. It is not populated by the Project VPC API.
          * 
          * @return builder
          * 
@@ -279,7 +357,7 @@ public final class AzureVpcPeeringConnectionState extends com.pulumi.resources.R
         }
 
         /**
-         * @param peeringConnectionId The ID of the cloud provider for the peering connection.
+         * @param peeringConnectionId Legacy attribute retained for state compatibility. It is not populated by the Project VPC API.
          * 
          * @return builder
          * 
@@ -289,7 +367,49 @@ public final class AzureVpcPeeringConnectionState extends com.pulumi.resources.R
         }
 
         /**
-         * @param state State of the peering connection
+         * @param project The name of the project the Aiven VPC belongs to. Changing the Aiven VPC forces recreation of the resource. The field is required with `projectVpcId`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder project(@Nullable Output<String> project) {
+            $.project = project;
+            return this;
+        }
+
+        /**
+         * @param project The name of the project the Aiven VPC belongs to. Changing the Aiven VPC forces recreation of the resource. The field is required with `projectVpcId`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder project(String project) {
+            return project(Output.of(project));
+        }
+
+        /**
+         * @param projectVpcId The ID of the Aiven VPC. Changing the Aiven VPC forces recreation of the resource. The field is required with `project`. The field conflicts with `vpcId`. Must be a valid UUID. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder projectVpcId(@Nullable Output<String> projectVpcId) {
+            $.projectVpcId = projectVpcId;
+            return this;
+        }
+
+        /**
+         * @param projectVpcId The ID of the Aiven VPC. Changing the Aiven VPC forces recreation of the resource. The field is required with `project`. The field conflicts with `vpcId`. Must be a valid UUID. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder projectVpcId(String projectVpcId) {
+            return projectVpcId(Output.of(projectVpcId));
+        }
+
+        /**
+         * @param state Project VPC peering connection state. The possible values are `ACTIVE`, `APPROVED`, `APPROVED_PEER_REQUESTED`, `DELETED`, `DELETED_BY_PEER`, `DELETING`, `ERROR`, `INVALID_SPECIFICATION`, `PENDING_PEER` and `REJECTED_BY_PEER`.
          * 
          * @return builder
          * 
@@ -300,7 +420,7 @@ public final class AzureVpcPeeringConnectionState extends com.pulumi.resources.R
         }
 
         /**
-         * @param state State of the peering connection
+         * @param state Project VPC peering connection state. The possible values are `ACTIVE`, `APPROVED`, `APPROVED_PEER_REQUESTED`, `DELETED`, `DELETED_BY_PEER`, `DELETING`, `ERROR`, `INVALID_SPECIFICATION`, `PENDING_PEER` and `REJECTED_BY_PEER`.
          * 
          * @return builder
          * 
@@ -330,8 +450,17 @@ public final class AzureVpcPeeringConnectionState extends com.pulumi.resources.R
             return stateInfo(Output.of(stateInfo));
         }
 
+        public Builder timeouts(@Nullable Output<AzureVpcPeeringConnectionTimeoutsArgs> timeouts) {
+            $.timeouts = timeouts;
+            return this;
+        }
+
+        public Builder timeouts(AzureVpcPeeringConnectionTimeoutsArgs timeouts) {
+            return timeouts(Output.of(timeouts));
+        }
+
         /**
-         * @param vnetName The name of the Azure VNet. Changing this property forces recreation of the resource.
+         * @param vnetName The name of the Azure VNet. Maximum length: `1024`. Must match pattern: `^[a-z0-9][a-z0-9_.-]{0,62}[a-z0-9]$`. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -342,7 +471,7 @@ public final class AzureVpcPeeringConnectionState extends com.pulumi.resources.R
         }
 
         /**
-         * @param vnetName The name of the Azure VNet. Changing this property forces recreation of the resource.
+         * @param vnetName The name of the Azure VNet. Maximum length: `1024`. Must match pattern: `^[a-z0-9][a-z0-9_.-]{0,62}[a-z0-9]$`. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -352,7 +481,7 @@ public final class AzureVpcPeeringConnectionState extends com.pulumi.resources.R
         }
 
         /**
-         * @param vpcId The ID of the Aiven VPC. Changing this property forces recreation of the resource.
+         * @param vpcId The ID of the Aiven VPC, in the `PROJECT/PROJECT_VPC_ID` format. Changing the Aiven VPC forces recreation of the resource; switching to `project` and `projectVpcId` doesn&#39;t. Exactly one of the fields must be specified: `project` or `vpcId`. Must match pattern: `^[^/]*&#47;[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
          * 
          * @return builder
          * 
@@ -363,7 +492,7 @@ public final class AzureVpcPeeringConnectionState extends com.pulumi.resources.R
         }
 
         /**
-         * @param vpcId The ID of the Aiven VPC. Changing this property forces recreation of the resource.
+         * @param vpcId The ID of the Aiven VPC, in the `PROJECT/PROJECT_VPC_ID` format. Changing the Aiven VPC forces recreation of the resource; switching to `project` and `projectVpcId` doesn&#39;t. Exactly one of the fields must be specified: `project` or `vpcId`. Must match pattern: `^[^/]*&#47;[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
          * 
          * @return builder
          * 

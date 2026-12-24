@@ -24,7 +24,7 @@ public final class GetOpensearchUserResult {
      */
     private String password;
     /**
-     * @return The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. &#39;unknown&#39; is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
+     * @return The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. `unknown` is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
      * 
      */
     private String passwordEncryptionType;
@@ -45,7 +45,7 @@ public final class GetOpensearchUserResult {
      */
     private String type;
     /**
-     * @return Account username.
+     * @return Service username.
      * 
      */
     private String username;
@@ -66,7 +66,7 @@ public final class GetOpensearchUserResult {
         return this.password;
     }
     /**
-     * @return The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. &#39;unknown&#39; is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
+     * @return The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. `unknown` is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
      * 
      */
     public String passwordEncryptionType() {
@@ -97,7 +97,7 @@ public final class GetOpensearchUserResult {
         return this.type;
     }
     /**
-     * @return Account username.
+     * @return Service username.
      * 
      */
     public String username() {

@@ -35,9 +35,9 @@ class OrganizationApplicationUserTokenArgs:
         :param pulumi.Input[_builtins.str] organization_id: ID of an organization. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] user_id: User ID. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] description: Description. Maximum length: `1000`. Changing this property forces recreation of the resource.
-        :param pulumi.Input[_builtins.bool] extend_when_used: Extend token expiration time when token is used. Only applicable if max*age*seconds is specified. The default value is `false`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.bool] extend_when_used: Extend token expiration time when token is used. Only applicable if `max_age_seconds` is specified. The default value is `false`. Changing this property forces recreation of the resource.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ip_allowlists: List of allowed IP ranges. Changing this property forces recreation of the resource.
-        :param pulumi.Input[_builtins.int] max_age_seconds: Time the token remains valid since creation (or since last use if extend*when*used is true). Value must be between `600` and `315360000`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.int] max_age_seconds: Time the token remains valid since creation (or since last use if `extend_when_used` is true). Value must be between `600` and `315360000`. Changing this property forces recreation of the resource.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] scopes: Scopes this token is restricted to if specified. Changing this property forces recreation of the resource.
         """
         pulumi.set(__self__, "organization_id", organization_id)
@@ -95,7 +95,7 @@ class OrganizationApplicationUserTokenArgs:
     @pulumi.getter(name="extendWhenUsed")
     def extend_when_used(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Extend token expiration time when token is used. Only applicable if max*age*seconds is specified. The default value is `false`. Changing this property forces recreation of the resource.
+        Extend token expiration time when token is used. Only applicable if `max_age_seconds` is specified. The default value is `false`. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "extend_when_used")
 
@@ -119,7 +119,7 @@ class OrganizationApplicationUserTokenArgs:
     @pulumi.getter(name="maxAgeSeconds")
     def max_age_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Time the token remains valid since creation (or since last use if extend*when*used is true). Value must be between `600` and `315360000`. Changing this property forces recreation of the resource.
+        Time the token remains valid since creation (or since last use if `extend_when_used` is true). Value must be between `600` and `315360000`. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "max_age_seconds")
 
@@ -174,18 +174,18 @@ class _OrganizationApplicationUserTokenState:
         Input properties used for looking up and filtering OrganizationApplicationUserToken resources.
 
         :param pulumi.Input[_builtins.str] create_time: Create Time.
-        :param pulumi.Input[_builtins.bool] created_manually: True for tokens explicitly created via the access_tokens API, false for tokens created via login.
-        :param pulumi.Input[_builtins.bool] currently_active: true if API request was made with this access token.
+        :param pulumi.Input[_builtins.bool] created_manually: True for tokens explicitly created via the `access_tokens` API, false for tokens created via login.
+        :param pulumi.Input[_builtins.bool] currently_active: True if API request was made with this access token.
         :param pulumi.Input[_builtins.str] description: Description. Maximum length: `1000`. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] expiry_time: Timestamp when the access token will expire unless extended, if ever.
-        :param pulumi.Input[_builtins.bool] extend_when_used: Extend token expiration time when token is used. Only applicable if max*age*seconds is specified. The default value is `false`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.bool] extend_when_used: Extend token expiration time when token is used. Only applicable if `max_age_seconds` is specified. The default value is `false`. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] full_token: Full Token.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ip_allowlists: List of allowed IP ranges. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] last_ip: IP address the access token was last used from in case it has ever been used.
         :param pulumi.Input[_builtins.str] last_used_time: Timestamp when the access token was last used, if ever.
         :param pulumi.Input[_builtins.str] last_user_agent: User agent string of the client that last used the token in case it has ever been used.
         :param pulumi.Input[_builtins.str] last_user_agent_human_readable: Human readable user agent string of the client that last used the token in case user agent is known.
-        :param pulumi.Input[_builtins.int] max_age_seconds: Time the token remains valid since creation (or since last use if extend*when*used is true). Value must be between `600` and `315360000`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.int] max_age_seconds: Time the token remains valid since creation (or since last use if `extend_when_used` is true). Value must be between `600` and `315360000`. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] organization_id: ID of an organization. Changing this property forces recreation of the resource.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] scopes: Scopes this token is restricted to if specified. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] token_prefix: First characters of the actual token value. Full value is only exposed after creation. This value is used when updating or revoking tokens. Note that the value may contain /, + and = characters and must be URL encoded when used (/ =&gt; %2F, + =&gt; %2B, = =&gt; %3D).
@@ -244,7 +244,7 @@ class _OrganizationApplicationUserTokenState:
     @pulumi.getter(name="createdManually")
     def created_manually(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        True for tokens explicitly created via the access_tokens API, false for tokens created via login.
+        True for tokens explicitly created via the `access_tokens` API, false for tokens created via login.
         """
         return pulumi.get(self, "created_manually")
 
@@ -256,7 +256,7 @@ class _OrganizationApplicationUserTokenState:
     @pulumi.getter(name="currentlyActive")
     def currently_active(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        true if API request was made with this access token.
+        True if API request was made with this access token.
         """
         return pulumi.get(self, "currently_active")
 
@@ -292,7 +292,7 @@ class _OrganizationApplicationUserTokenState:
     @pulumi.getter(name="extendWhenUsed")
     def extend_when_used(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Extend token expiration time when token is used. Only applicable if max*age*seconds is specified. The default value is `false`. Changing this property forces recreation of the resource.
+        Extend token expiration time when token is used. Only applicable if `max_age_seconds` is specified. The default value is `false`. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "extend_when_used")
 
@@ -376,7 +376,7 @@ class _OrganizationApplicationUserTokenState:
     @pulumi.getter(name="maxAgeSeconds")
     def max_age_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Time the token remains valid since creation (or since last use if extend*when*used is true). Value must be between `600` and `315360000`. Changing this property forces recreation of the resource.
+        Time the token remains valid since creation (or since last use if `extend_when_used` is true). Value must be between `600` and `315360000`. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "max_age_seconds")
 
@@ -488,13 +488,15 @@ class OrganizationApplicationUserToken(pulumi.CustomResource):
         $ pulumi import aiven:index/organizationApplicationUserToken:OrganizationApplicationUserToken example ORGANIZATION_ID/USER_ID/TOKEN_PREFIX
         ```
 
+        With Terraform 1.12 or later, you can also import using resource identity:
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] description: Description. Maximum length: `1000`. Changing this property forces recreation of the resource.
-        :param pulumi.Input[_builtins.bool] extend_when_used: Extend token expiration time when token is used. Only applicable if max*age*seconds is specified. The default value is `false`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.bool] extend_when_used: Extend token expiration time when token is used. Only applicable if `max_age_seconds` is specified. The default value is `false`. Changing this property forces recreation of the resource.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ip_allowlists: List of allowed IP ranges. Changing this property forces recreation of the resource.
-        :param pulumi.Input[_builtins.int] max_age_seconds: Time the token remains valid since creation (or since last use if extend*when*used is true). Value must be between `600` and `315360000`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.int] max_age_seconds: Time the token remains valid since creation (or since last use if `extend_when_used` is true). Value must be between `600` and `315360000`. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] organization_id: ID of an organization. Changing this property forces recreation of the resource.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] scopes: Scopes this token is restricted to if specified. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] user_id: User ID. Changing this property forces recreation of the resource.
@@ -535,6 +537,8 @@ class OrganizationApplicationUserToken(pulumi.CustomResource):
         ```sh
         $ pulumi import aiven:index/organizationApplicationUserToken:OrganizationApplicationUserToken example ORGANIZATION_ID/USER_ID/TOKEN_PREFIX
         ```
+
+        With Terraform 1.12 or later, you can also import using resource identity:
 
 
         :param str resource_name: The name of the resource.
@@ -629,18 +633,18 @@ class OrganizationApplicationUserToken(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] create_time: Create Time.
-        :param pulumi.Input[_builtins.bool] created_manually: True for tokens explicitly created via the access_tokens API, false for tokens created via login.
-        :param pulumi.Input[_builtins.bool] currently_active: true if API request was made with this access token.
+        :param pulumi.Input[_builtins.bool] created_manually: True for tokens explicitly created via the `access_tokens` API, false for tokens created via login.
+        :param pulumi.Input[_builtins.bool] currently_active: True if API request was made with this access token.
         :param pulumi.Input[_builtins.str] description: Description. Maximum length: `1000`. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] expiry_time: Timestamp when the access token will expire unless extended, if ever.
-        :param pulumi.Input[_builtins.bool] extend_when_used: Extend token expiration time when token is used. Only applicable if max*age*seconds is specified. The default value is `false`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.bool] extend_when_used: Extend token expiration time when token is used. Only applicable if `max_age_seconds` is specified. The default value is `false`. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] full_token: Full Token.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ip_allowlists: List of allowed IP ranges. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] last_ip: IP address the access token was last used from in case it has ever been used.
         :param pulumi.Input[_builtins.str] last_used_time: Timestamp when the access token was last used, if ever.
         :param pulumi.Input[_builtins.str] last_user_agent: User agent string of the client that last used the token in case it has ever been used.
         :param pulumi.Input[_builtins.str] last_user_agent_human_readable: Human readable user agent string of the client that last used the token in case user agent is known.
-        :param pulumi.Input[_builtins.int] max_age_seconds: Time the token remains valid since creation (or since last use if extend*when*used is true). Value must be between `600` and `315360000`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.int] max_age_seconds: Time the token remains valid since creation (or since last use if `extend_when_used` is true). Value must be between `600` and `315360000`. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] organization_id: ID of an organization. Changing this property forces recreation of the resource.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] scopes: Scopes this token is restricted to if specified. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] token_prefix: First characters of the actual token value. Full value is only exposed after creation. This value is used when updating or revoking tokens. Note that the value may contain /, + and = characters and must be URL encoded when used (/ =&gt; %2F, + =&gt; %2B, = =&gt; %3D).
@@ -724,7 +728,7 @@ class OrganizationApplicationUserToken(pulumi.CustomResource):
     @pulumi.getter(name="createdManually")
     def created_manually(self) -> pulumi.Output[_builtins.bool]:
         """
-        True for tokens explicitly created via the access_tokens API, false for tokens created via login.
+        True for tokens explicitly created via the `access_tokens` API, false for tokens created via login.
         """
         return pulumi.get(self, "created_manually")
 
@@ -732,7 +736,7 @@ class OrganizationApplicationUserToken(pulumi.CustomResource):
     @pulumi.getter(name="currentlyActive")
     def currently_active(self) -> pulumi.Output[_builtins.bool]:
         """
-        true if API request was made with this access token.
+        True if API request was made with this access token.
         """
         return pulumi.get(self, "currently_active")
 
@@ -756,7 +760,7 @@ class OrganizationApplicationUserToken(pulumi.CustomResource):
     @pulumi.getter(name="extendWhenUsed")
     def extend_when_used(self) -> pulumi.Output[_builtins.bool]:
         """
-        Extend token expiration time when token is used. Only applicable if max*age*seconds is specified. The default value is `false`. Changing this property forces recreation of the resource.
+        Extend token expiration time when token is used. Only applicable if `max_age_seconds` is specified. The default value is `false`. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "extend_when_used")
 
@@ -812,7 +816,7 @@ class OrganizationApplicationUserToken(pulumi.CustomResource):
     @pulumi.getter(name="maxAgeSeconds")
     def max_age_seconds(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        Time the token remains valid since creation (or since last use if extend*when*used is true). Value must be between `600` and `315360000`. Changing this property forces recreation of the resource.
+        Time the token remains valid since creation (or since last use if `extend_when_used` is true). Value must be between `600` and `315360000`. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "max_age_seconds")
 

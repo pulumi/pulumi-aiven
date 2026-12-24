@@ -17,10 +17,10 @@ import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
- * Creates and manages [billing groups](https://aiven.io/docs/platform/concepts/billing-groups) and assigns them to projects.
+ * Reads and deletes existing [billing groups](https://aiven.io/docs/platform/concepts/billing-groups).
  * 
  * &gt; **This resource is deprecated**
- * Use `aiven.OrganizationBillingGroup` instead. This resource will be removed in the next major release.
+ * Use `aiven.OrganizationBillingGroup` instead. This resource can&#39;t be created or updated, and will be removed in the next major release.
  * 
  * ## Example Usage
  * 
@@ -48,20 +48,20 @@ import javax.annotation.Nullable;
  *     public static void stack(Context ctx) }{{@code
  *         var example = new BillingGroup("example", BillingGroupArgs.builder()
  *             .parentId("foo")
- *             .name("my billing group")
- *             .cardId("9330c086-8781-11e5-89ff-5404a64abfef")
- *             .vatId("FI27957435")
- *             .addressLines("Main Street 1")
+ *             .name("foo")
+ *             .cardId("foo")
+ *             .vatId("foo")
+ *             .addressLines("foo")
  *             .billingContactEmails("jane}{@literal @}{@code example.com")
- *             .billingCurrency("USD")
+ *             .billingCurrency("AUD")
  *             .billingEmails("test}{@literal @}{@code example.com")
- *             .billingExtraText("Purchase order: PO100018")
- *             .city("Helsinki")
- *             .company("My Company")
- *             .copyFromBillingGroup("ffb3f0cd-5532-4eb9-8867-f2cac5823492")
+ *             .billingExtraText("foo")
+ *             .city("foo")
+ *             .company("foo")
+ *             .copyFromBillingGroup("foo")
  *             .countryCode("FI")
  *             .state("foo")
- *             .zipCode("01234")
+ *             .zipCode("foo")
  *             .build());
  * 
  *     }}{@code
@@ -74,6 +74,8 @@ import javax.annotation.Nullable;
  * ```sh
  * $ pulumi import aiven:index/billingGroup:BillingGroup example BILLING_GROUP_ID
  * ```
+ * 
+ * With Terraform 1.12 or later, you can also import using resource identity:
  * 
  */
 @ResourceType(type="aiven:index/billingGroup:BillingGroup")
@@ -180,14 +182,14 @@ public class BillingGroup extends com.pulumi.resources.CustomResource {
         return this.billingGroupId;
     }
     /**
-     * Credit card ID. Maximum length: `64`.
+     * Credit card ID.
      * 
      */
     @Export(name="cardId", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> cardId;
 
     /**
-     * @return Credit card ID. Maximum length: `64`.
+     * @return Credit card ID.
      * 
      */
     public Output<Optional<String>> cardId() {
@@ -222,28 +224,28 @@ public class BillingGroup extends com.pulumi.resources.CustomResource {
         return this.company;
     }
     /**
-     * Billing group ID. Length must be exactly `36`. Changing this property forces recreation of the resource.
+     * Billing group ID.
      * 
      */
     @Export(name="copyFromBillingGroup", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> copyFromBillingGroup;
 
     /**
-     * @return Billing group ID. Length must be exactly `36`. Changing this property forces recreation of the resource.
+     * @return Billing group ID.
      * 
      */
     public Output<Optional<String>> copyFromBillingGroup() {
         return Codegen.optional(this.copyFromBillingGroup);
     }
     /**
-     * Two letter country code for billing country. Maximum length: `2`.
+     * Two letter ISO country code. Maximum length: `2`.
      * 
      */
     @Export(name="countryCode", refs={String.class}, tree="[0]")
     private Output<String> countryCode;
 
     /**
-     * @return Two letter country code for billing country. Maximum length: `2`.
+     * @return Two letter ISO country code. Maximum length: `2`.
      * 
      */
     public Output<String> countryCode() {

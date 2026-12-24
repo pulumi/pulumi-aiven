@@ -12,7 +12,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// Creates and manages an Aiven Kafka Connect custom plugin file at the organization level. The file is uploaded to the pre-signed URL the API returns, and the provider polls until the upload is verified. If this resource is missing (for example, after a service power off), it's removed from the state and a new create plan is generated.
+// Creates and manages an Aiven Kafka Connect custom plugin file at the organization level. The file is uploaded to the pre-signed URL the API returns, and the provider polls until the upload is verified. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
 //
 // > **Beta resource in limited availability**
 // This feature is in the limited availability stage and may change without notice. To enable this feature, contact the [sales team](http://aiven.io/contact). Once it's enabled, set the `PROVIDER_AIVEN_ENABLE_BETA` environment variable to use the resource.
@@ -31,14 +31,14 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			exampleOrganization, err := aiven.NewOrganization(ctx, "example", &aiven.OrganizationArgs{
-//				Name: pulumi.String("Aiven Ltd"),
-//			})
+//			example, err := aiven.GetOrganization(ctx, &aiven.LookupOrganizationArgs{
+//				Name: pulumi.StringRef("Aiven Ltd"),
+//			}, nil)
 //			if err != nil {
 //				return err
 //			}
 //			_, err = aiven.NewKafkaConnectCustomPluginFile(ctx, "example", &aiven.KafkaConnectCustomPluginFileArgs{
-//				OrganizationId:  exampleOrganization.ID(),
+//				OrganizationId:  pulumi.String(example.Id),
 //				PluginName:      pulumi.String("my-custom-connectors"),
 //				PluginVersion:   pulumi.String("2.7.14"),
 //				ServiceType:     pulumi.String("kafka_connect"),
@@ -60,10 +60,12 @@ import (
 // ```sh
 // $ pulumi import aiven:index/kafkaConnectCustomPluginFile:KafkaConnectCustomPluginFile example ORGANIZATION_ID/PLUGIN_FILE_ID
 // ```
+//
+// With Terraform 1.12 or later, you can also import using resource identity:
 type KafkaConnectCustomPluginFile struct {
 	pulumi.CustomResourceState
 
-	// MIME type of the plugin file being uploaded. Use 'application/java-archive' for a single JAR file or 'application/zip' for a ZIP plugin bundle. Defaults to 'application/java-archive' when omitted. The possible values are `application/java-archive` and `application/zip`. Changing this property forces recreation of the resource.
+	// MIME type of the plugin file being uploaded. Use `application/java-archive` for a single JAR file or `application/zip` for a ZIP plugin bundle. Defaults to `application/java-archive` when omitted. The possible values are `application/java-archive` and `application/zip`. Changing this property forces recreation of the resource.
 	ContentType pulumi.StringOutput `pulumi:"contentType"`
 	// Creation timestamp in ISO 8601 format, always in UTC.
 	CreatedAt pulumi.StringOutput `pulumi:"createdAt"`
@@ -79,15 +81,15 @@ type KafkaConnectCustomPluginFile struct {
 	FileStatus pulumi.StringOutput `pulumi:"fileStatus"`
 	// ID of an organization. Changing this property forces recreation of the resource.
 	OrganizationId pulumi.StringOutput `pulumi:"organizationId"`
-	// Plugin classes discovered within this JAR after successful verification. Empty until file*status is READY.
+	// Plugin classes discovered within this JAR after successful verification. Empty until `fileStatus` is READY
 	PluginClasses KafkaConnectCustomPluginFilePluginClassArrayOutput `pulumi:"pluginClasses"`
 	// Unique identifier for this custom plugin file upload.
 	PluginFileId pulumi.StringOutput `pulumi:"pluginFileId"`
 	// Unique identifier for the plugin identity record (shared across all versions).
 	PluginId pulumi.StringOutput `pulumi:"pluginId"`
-	// User-provided name identifying this custom plugin (e.g. 'my-custom-connectors'). Length must be between `1` and `64`. Changing this property forces recreation of the resource.
+	// User-provided name identifying this custom plugin (e.g. `my-custom-connectors`). Length must be between `1` and `64`. Changing this property forces recreation of the resource.
 	PluginName pulumi.StringOutput `pulumi:"pluginName"`
-	// User-provided version string for this plugin upload. Must be a valid PEP 440 version (e.g. '2.7.14', '1.0.0a1', '2.7.14.dev0'). Length must be between `1` and `32`. Changing this property forces recreation of the resource.
+	// User-provided version string for this plugin upload. Must be a valid PEP 440 version (e.g. `2.7.14`, `1.0.0a1`, `2.7.14.dev0`). Length must be between `1` and `32`. Changing this property forces recreation of the resource.
 	PluginVersion pulumi.StringOutput `pulumi:"pluginVersion"`
 	// The Aiven service type this plugin is intended for. The possible value is `kafkaConnect`. Changing this property forces recreation of the resource.
 	ServiceType pulumi.StringOutput `pulumi:"serviceType"`
@@ -98,9 +100,9 @@ type KafkaConnectCustomPluginFile struct {
 	UpdatedAt pulumi.StringOutput `pulumi:"updatedAt"`
 	// Email address of the user who last updated this entity.
 	UpdatedBy pulumi.StringOutput `pulumi:"updatedBy"`
-	// Machine-readable error code when fileStatus is FAILED.
+	// Machine-readable error code when `fileStatus` is FAILED.
 	VerifyErrorCode pulumi.IntOutput `pulumi:"verifyErrorCode"`
-	// Human-readable error message when fileStatus is FAILED.
+	// Human-readable error message when `fileStatus` is FAILED.
 	VerifyErrorMessage pulumi.StringOutput `pulumi:"verifyErrorMessage"`
 }
 
@@ -149,7 +151,7 @@ func GetKafkaConnectCustomPluginFile(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering KafkaConnectCustomPluginFile resources.
 type kafkaConnectCustomPluginFileState struct {
-	// MIME type of the plugin file being uploaded. Use 'application/java-archive' for a single JAR file or 'application/zip' for a ZIP plugin bundle. Defaults to 'application/java-archive' when omitted. The possible values are `application/java-archive` and `application/zip`. Changing this property forces recreation of the resource.
+	// MIME type of the plugin file being uploaded. Use `application/java-archive` for a single JAR file or `application/zip` for a ZIP plugin bundle. Defaults to `application/java-archive` when omitted. The possible values are `application/java-archive` and `application/zip`. Changing this property forces recreation of the resource.
 	ContentType *string `pulumi:"contentType"`
 	// Creation timestamp in ISO 8601 format, always in UTC.
 	CreatedAt *string `pulumi:"createdAt"`
@@ -165,15 +167,15 @@ type kafkaConnectCustomPluginFileState struct {
 	FileStatus *string `pulumi:"fileStatus"`
 	// ID of an organization. Changing this property forces recreation of the resource.
 	OrganizationId *string `pulumi:"organizationId"`
-	// Plugin classes discovered within this JAR after successful verification. Empty until file*status is READY.
+	// Plugin classes discovered within this JAR after successful verification. Empty until `fileStatus` is READY
 	PluginClasses []KafkaConnectCustomPluginFilePluginClass `pulumi:"pluginClasses"`
 	// Unique identifier for this custom plugin file upload.
 	PluginFileId *string `pulumi:"pluginFileId"`
 	// Unique identifier for the plugin identity record (shared across all versions).
 	PluginId *string `pulumi:"pluginId"`
-	// User-provided name identifying this custom plugin (e.g. 'my-custom-connectors'). Length must be between `1` and `64`. Changing this property forces recreation of the resource.
+	// User-provided name identifying this custom plugin (e.g. `my-custom-connectors`). Length must be between `1` and `64`. Changing this property forces recreation of the resource.
 	PluginName *string `pulumi:"pluginName"`
-	// User-provided version string for this plugin upload. Must be a valid PEP 440 version (e.g. '2.7.14', '1.0.0a1', '2.7.14.dev0'). Length must be between `1` and `32`. Changing this property forces recreation of the resource.
+	// User-provided version string for this plugin upload. Must be a valid PEP 440 version (e.g. `2.7.14`, `1.0.0a1`, `2.7.14.dev0`). Length must be between `1` and `32`. Changing this property forces recreation of the resource.
 	PluginVersion *string `pulumi:"pluginVersion"`
 	// The Aiven service type this plugin is intended for. The possible value is `kafkaConnect`. Changing this property forces recreation of the resource.
 	ServiceType *string `pulumi:"serviceType"`
@@ -184,14 +186,14 @@ type kafkaConnectCustomPluginFileState struct {
 	UpdatedAt *string `pulumi:"updatedAt"`
 	// Email address of the user who last updated this entity.
 	UpdatedBy *string `pulumi:"updatedBy"`
-	// Machine-readable error code when fileStatus is FAILED.
+	// Machine-readable error code when `fileStatus` is FAILED.
 	VerifyErrorCode *int `pulumi:"verifyErrorCode"`
-	// Human-readable error message when fileStatus is FAILED.
+	// Human-readable error message when `fileStatus` is FAILED.
 	VerifyErrorMessage *string `pulumi:"verifyErrorMessage"`
 }
 
 type KafkaConnectCustomPluginFileState struct {
-	// MIME type of the plugin file being uploaded. Use 'application/java-archive' for a single JAR file or 'application/zip' for a ZIP plugin bundle. Defaults to 'application/java-archive' when omitted. The possible values are `application/java-archive` and `application/zip`. Changing this property forces recreation of the resource.
+	// MIME type of the plugin file being uploaded. Use `application/java-archive` for a single JAR file or `application/zip` for a ZIP plugin bundle. Defaults to `application/java-archive` when omitted. The possible values are `application/java-archive` and `application/zip`. Changing this property forces recreation of the resource.
 	ContentType pulumi.StringPtrInput
 	// Creation timestamp in ISO 8601 format, always in UTC.
 	CreatedAt pulumi.StringPtrInput
@@ -207,15 +209,15 @@ type KafkaConnectCustomPluginFileState struct {
 	FileStatus pulumi.StringPtrInput
 	// ID of an organization. Changing this property forces recreation of the resource.
 	OrganizationId pulumi.StringPtrInput
-	// Plugin classes discovered within this JAR after successful verification. Empty until file*status is READY.
+	// Plugin classes discovered within this JAR after successful verification. Empty until `fileStatus` is READY
 	PluginClasses KafkaConnectCustomPluginFilePluginClassArrayInput
 	// Unique identifier for this custom plugin file upload.
 	PluginFileId pulumi.StringPtrInput
 	// Unique identifier for the plugin identity record (shared across all versions).
 	PluginId pulumi.StringPtrInput
-	// User-provided name identifying this custom plugin (e.g. 'my-custom-connectors'). Length must be between `1` and `64`. Changing this property forces recreation of the resource.
+	// User-provided name identifying this custom plugin (e.g. `my-custom-connectors`). Length must be between `1` and `64`. Changing this property forces recreation of the resource.
 	PluginName pulumi.StringPtrInput
-	// User-provided version string for this plugin upload. Must be a valid PEP 440 version (e.g. '2.7.14', '1.0.0a1', '2.7.14.dev0'). Length must be between `1` and `32`. Changing this property forces recreation of the resource.
+	// User-provided version string for this plugin upload. Must be a valid PEP 440 version (e.g. `2.7.14`, `1.0.0a1`, `2.7.14.dev0`). Length must be between `1` and `32`. Changing this property forces recreation of the resource.
 	PluginVersion pulumi.StringPtrInput
 	// The Aiven service type this plugin is intended for. The possible value is `kafkaConnect`. Changing this property forces recreation of the resource.
 	ServiceType pulumi.StringPtrInput
@@ -226,9 +228,9 @@ type KafkaConnectCustomPluginFileState struct {
 	UpdatedAt pulumi.StringPtrInput
 	// Email address of the user who last updated this entity.
 	UpdatedBy pulumi.StringPtrInput
-	// Machine-readable error code when fileStatus is FAILED.
+	// Machine-readable error code when `fileStatus` is FAILED.
 	VerifyErrorCode pulumi.IntPtrInput
-	// Human-readable error message when fileStatus is FAILED.
+	// Human-readable error message when `fileStatus` is FAILED.
 	VerifyErrorMessage pulumi.StringPtrInput
 }
 
@@ -243,15 +245,15 @@ func KafkaConnectCustomPluginFileExists(ctx *pulumi.Context,
 }
 
 type kafkaConnectCustomPluginFileArgs struct {
-	// MIME type of the plugin file being uploaded. Use 'application/java-archive' for a single JAR file or 'application/zip' for a ZIP plugin bundle. Defaults to 'application/java-archive' when omitted. The possible values are `application/java-archive` and `application/zip`. Changing this property forces recreation of the resource.
+	// MIME type of the plugin file being uploaded. Use `application/java-archive` for a single JAR file or `application/zip` for a ZIP plugin bundle. Defaults to `application/java-archive` when omitted. The possible values are `application/java-archive` and `application/zip`. Changing this property forces recreation of the resource.
 	ContentType *string `pulumi:"contentType"`
 	// Optional human-readable change notes specific to this plugin version. Maximum length: `256`.
 	FileDescription *string `pulumi:"fileDescription"`
 	// ID of an organization. Changing this property forces recreation of the resource.
 	OrganizationId string `pulumi:"organizationId"`
-	// User-provided name identifying this custom plugin (e.g. 'my-custom-connectors'). Length must be between `1` and `64`. Changing this property forces recreation of the resource.
+	// User-provided name identifying this custom plugin (e.g. `my-custom-connectors`). Length must be between `1` and `64`. Changing this property forces recreation of the resource.
 	PluginName string `pulumi:"pluginName"`
-	// User-provided version string for this plugin upload. Must be a valid PEP 440 version (e.g. '2.7.14', '1.0.0a1', '2.7.14.dev0'). Length must be between `1` and `32`. Changing this property forces recreation of the resource.
+	// User-provided version string for this plugin upload. Must be a valid PEP 440 version (e.g. `2.7.14`, `1.0.0a1`, `2.7.14.dev0`). Length must be between `1` and `32`. Changing this property forces recreation of the resource.
 	PluginVersion string `pulumi:"pluginVersion"`
 	// The Aiven service type this plugin is intended for. The possible value is `kafkaConnect`. Changing this property forces recreation of the resource.
 	ServiceType string `pulumi:"serviceType"`
@@ -262,15 +264,15 @@ type kafkaConnectCustomPluginFileArgs struct {
 
 // The set of arguments for constructing a KafkaConnectCustomPluginFile resource.
 type KafkaConnectCustomPluginFileArgs struct {
-	// MIME type of the plugin file being uploaded. Use 'application/java-archive' for a single JAR file or 'application/zip' for a ZIP plugin bundle. Defaults to 'application/java-archive' when omitted. The possible values are `application/java-archive` and `application/zip`. Changing this property forces recreation of the resource.
+	// MIME type of the plugin file being uploaded. Use `application/java-archive` for a single JAR file or `application/zip` for a ZIP plugin bundle. Defaults to `application/java-archive` when omitted. The possible values are `application/java-archive` and `application/zip`. Changing this property forces recreation of the resource.
 	ContentType pulumi.StringPtrInput
 	// Optional human-readable change notes specific to this plugin version. Maximum length: `256`.
 	FileDescription pulumi.StringPtrInput
 	// ID of an organization. Changing this property forces recreation of the resource.
 	OrganizationId pulumi.StringInput
-	// User-provided name identifying this custom plugin (e.g. 'my-custom-connectors'). Length must be between `1` and `64`. Changing this property forces recreation of the resource.
+	// User-provided name identifying this custom plugin (e.g. `my-custom-connectors`). Length must be between `1` and `64`. Changing this property forces recreation of the resource.
 	PluginName pulumi.StringInput
-	// User-provided version string for this plugin upload. Must be a valid PEP 440 version (e.g. '2.7.14', '1.0.0a1', '2.7.14.dev0'). Length must be between `1` and `32`. Changing this property forces recreation of the resource.
+	// User-provided version string for this plugin upload. Must be a valid PEP 440 version (e.g. `2.7.14`, `1.0.0a1`, `2.7.14.dev0`). Length must be between `1` and `32`. Changing this property forces recreation of the resource.
 	PluginVersion pulumi.StringInput
 	// The Aiven service type this plugin is intended for. The possible value is `kafkaConnect`. Changing this property forces recreation of the resource.
 	ServiceType pulumi.StringInput
@@ -366,7 +368,7 @@ func (o KafkaConnectCustomPluginFileOutput) ToKafkaConnectCustomPluginFileOutput
 	return o
 }
 
-// MIME type of the plugin file being uploaded. Use 'application/java-archive' for a single JAR file or 'application/zip' for a ZIP plugin bundle. Defaults to 'application/java-archive' when omitted. The possible values are `application/java-archive` and `application/zip`. Changing this property forces recreation of the resource.
+// MIME type of the plugin file being uploaded. Use `application/java-archive` for a single JAR file or `application/zip` for a ZIP plugin bundle. Defaults to `application/java-archive` when omitted. The possible values are `application/java-archive` and `application/zip`. Changing this property forces recreation of the resource.
 func (o KafkaConnectCustomPluginFileOutput) ContentType() pulumi.StringOutput {
 	return o.ApplyT(func(v *KafkaConnectCustomPluginFile) pulumi.StringOutput { return v.ContentType }).(pulumi.StringOutput)
 }
@@ -406,7 +408,7 @@ func (o KafkaConnectCustomPluginFileOutput) OrganizationId() pulumi.StringOutput
 	return o.ApplyT(func(v *KafkaConnectCustomPluginFile) pulumi.StringOutput { return v.OrganizationId }).(pulumi.StringOutput)
 }
 
-// Plugin classes discovered within this JAR after successful verification. Empty until file*status is READY.
+// Plugin classes discovered within this JAR after successful verification. Empty until `fileStatus` is READY
 func (o KafkaConnectCustomPluginFileOutput) PluginClasses() KafkaConnectCustomPluginFilePluginClassArrayOutput {
 	return o.ApplyT(func(v *KafkaConnectCustomPluginFile) KafkaConnectCustomPluginFilePluginClassArrayOutput {
 		return v.PluginClasses
@@ -423,12 +425,12 @@ func (o KafkaConnectCustomPluginFileOutput) PluginId() pulumi.StringOutput {
 	return o.ApplyT(func(v *KafkaConnectCustomPluginFile) pulumi.StringOutput { return v.PluginId }).(pulumi.StringOutput)
 }
 
-// User-provided name identifying this custom plugin (e.g. 'my-custom-connectors'). Length must be between `1` and `64`. Changing this property forces recreation of the resource.
+// User-provided name identifying this custom plugin (e.g. `my-custom-connectors`). Length must be between `1` and `64`. Changing this property forces recreation of the resource.
 func (o KafkaConnectCustomPluginFileOutput) PluginName() pulumi.StringOutput {
 	return o.ApplyT(func(v *KafkaConnectCustomPluginFile) pulumi.StringOutput { return v.PluginName }).(pulumi.StringOutput)
 }
 
-// User-provided version string for this plugin upload. Must be a valid PEP 440 version (e.g. '2.7.14', '1.0.0a1', '2.7.14.dev0'). Length must be between `1` and `32`. Changing this property forces recreation of the resource.
+// User-provided version string for this plugin upload. Must be a valid PEP 440 version (e.g. `2.7.14`, `1.0.0a1`, `2.7.14.dev0`). Length must be between `1` and `32`. Changing this property forces recreation of the resource.
 func (o KafkaConnectCustomPluginFileOutput) PluginVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v *KafkaConnectCustomPluginFile) pulumi.StringOutput { return v.PluginVersion }).(pulumi.StringOutput)
 }
@@ -457,12 +459,12 @@ func (o KafkaConnectCustomPluginFileOutput) UpdatedBy() pulumi.StringOutput {
 	return o.ApplyT(func(v *KafkaConnectCustomPluginFile) pulumi.StringOutput { return v.UpdatedBy }).(pulumi.StringOutput)
 }
 
-// Machine-readable error code when fileStatus is FAILED.
+// Machine-readable error code when `fileStatus` is FAILED.
 func (o KafkaConnectCustomPluginFileOutput) VerifyErrorCode() pulumi.IntOutput {
 	return o.ApplyT(func(v *KafkaConnectCustomPluginFile) pulumi.IntOutput { return v.VerifyErrorCode }).(pulumi.IntOutput)
 }
 
-// Human-readable error message when fileStatus is FAILED.
+// Human-readable error message when `fileStatus` is FAILED.
 func (o KafkaConnectCustomPluginFileOutput) VerifyErrorMessage() pulumi.StringOutput {
 	return o.ApplyT(func(v *KafkaConnectCustomPluginFile) pulumi.StringOutput { return v.VerifyErrorMessage }).(pulumi.StringOutput)
 }

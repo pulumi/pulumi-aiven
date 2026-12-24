@@ -16,7 +16,7 @@ namespace Pulumi.Aiven.Inputs
         private Input<string>? _basicAuthPassword;
 
         /// <summary>
-        /// Prometheus basic authentication password. Example: `fhyFNBjj3R`.
+        /// Prometheus basic authentication password. Length must be between `8` and `256`. Example: `fhyFNBjj3R`.
         /// </summary>
         public Input<string>? BasicAuthPassword
         {
@@ -29,7 +29,7 @@ namespace Pulumi.Aiven.Inputs
         }
 
         /// <summary>
-        /// Prometheus basic authentication username. Example: `Prom4851`.
+        /// Prometheus basic authentication username. Length must be between `5` and `32`. Must match pattern: `^[a-z0-9-@_]{5,32}$`. Example: `Prom4851`.
         /// </summary>
         [Input("basicAuthUsername")]
         public Input<string>? BasicAuthUsername { get; set; }

@@ -27,7 +27,7 @@ func GetServicePlan(ctx *pulumi.Context, args *GetServicePlanArgs, opts ...pulum
 
 // A collection of arguments for invoking getServicePlan.
 type GetServicePlanArgs struct {
-	// Backup configuration for this service plan.
+	// Backup configuration for this service plan
 	BackupConfigs []GetServicePlanBackupConfig `pulumi:"backupConfigs"`
 	// Cloud region name.
 	CloudName string `pulumi:"cloudName"`
@@ -42,7 +42,7 @@ type GetServicePlanArgs struct {
 
 // A collection of values returned by getServicePlan.
 type GetServicePlanResult struct {
-	// Backup configuration for this service plan.
+	// Backup configuration for this service plan
 	BackupConfigs []GetServicePlanBackupConfig `pulumi:"backupConfigs"`
 	// Hourly service price in this region in USD.
 	BasePriceUsd string `pulumi:"basePriceUsd"`
@@ -82,7 +82,7 @@ func GetServicePlanOutput(ctx *pulumi.Context, args GetServicePlanOutputArgs, op
 
 // A collection of arguments for invoking getServicePlan.
 type GetServicePlanOutputArgs struct {
-	// Backup configuration for this service plan.
+	// Backup configuration for this service plan
 	BackupConfigs GetServicePlanBackupConfigArrayInput `pulumi:"backupConfigs"`
 	// Cloud region name.
 	CloudName pulumi.StringInput `pulumi:"cloudName"`
@@ -114,7 +114,7 @@ func (o GetServicePlanResultOutput) ToGetServicePlanResultOutputWithContext(ctx 
 	return o
 }
 
-// Backup configuration for this service plan.
+// Backup configuration for this service plan
 func (o GetServicePlanResultOutput) BackupConfigs() GetServicePlanBackupConfigArrayOutput {
 	return o.ApplyT(func(v GetServicePlanResult) []GetServicePlanBackupConfig { return v.BackupConfigs }).(GetServicePlanBackupConfigArrayOutput)
 }

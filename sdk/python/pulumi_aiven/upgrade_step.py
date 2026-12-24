@@ -150,7 +150,7 @@ class _UpgradeStepState:
         :param pulumi.Input[_builtins.str] organization_id: ID of an organization. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] source_project_name: Source project name. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] source_service_name: Source service name. Changing this property forces recreation of the resource.
-        :param pulumi.Input[_builtins.str] step_id: Upgrade step ID. The possible value is `550e8400-e29b-41d4-a716-446655440000`.
+        :param pulumi.Input[_builtins.str] step_id: Upgrade step ID (UUIDv4, e.g. 550e8400-e29b-41d4-a716-446655440000).
         """
         if auto_validation_delay_days is not None:
             pulumi.set(__self__, "auto_validation_delay_days", auto_validation_delay_days)
@@ -245,7 +245,7 @@ class _UpgradeStepState:
     @pulumi.getter(name="stepId")
     def step_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Upgrade step ID. The possible value is `550e8400-e29b-41d4-a716-446655440000`.
+        Upgrade step ID (UUIDv4, e.g. 550e8400-e29b-41d4-a716-446655440000).
         """
         return pulumi.get(self, "step_id")
 
@@ -289,9 +289,9 @@ class UpgradeStep(pulumi.CustomResource):
         import pulumi
         import pulumi_aiven as aiven
 
-        example_organization = aiven.Organization("example", name="Aiven Ltd")
-        example = aiven.UpgradeStep("example",
-            organization_id=example_organization.id,
+        example = aiven.get_organization(name="Aiven Ltd")
+        example_upgrade_step = aiven.UpgradeStep("example",
+            organization_id=example.id,
             destination_project_name="prod-project",
             destination_service_name="pg-prod",
             source_project_name="dev-project",
@@ -304,6 +304,8 @@ class UpgradeStep(pulumi.CustomResource):
         ```sh
         $ pulumi import aiven:index/upgradeStep:UpgradeStep example ORGANIZATION_ID/STEP_ID
         ```
+
+        With Terraform 1.12 or later, you can also import using resource identity:
 
 
         :param str resource_name: The name of the resource.
@@ -333,9 +335,9 @@ class UpgradeStep(pulumi.CustomResource):
         import pulumi
         import pulumi_aiven as aiven
 
-        example_organization = aiven.Organization("example", name="Aiven Ltd")
-        example = aiven.UpgradeStep("example",
-            organization_id=example_organization.id,
+        example = aiven.get_organization(name="Aiven Ltd")
+        example_upgrade_step = aiven.UpgradeStep("example",
+            organization_id=example.id,
             destination_project_name="prod-project",
             destination_service_name="pg-prod",
             source_project_name="dev-project",
@@ -348,6 +350,8 @@ class UpgradeStep(pulumi.CustomResource):
         ```sh
         $ pulumi import aiven:index/upgradeStep:UpgradeStep example ORGANIZATION_ID/STEP_ID
         ```
+
+        With Terraform 1.12 or later, you can also import using resource identity:
 
 
         :param str resource_name: The name of the resource.
@@ -430,7 +434,7 @@ class UpgradeStep(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] organization_id: ID of an organization. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] source_project_name: Source project name. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] source_service_name: Source service name. Changing this property forces recreation of the resource.
-        :param pulumi.Input[_builtins.str] step_id: Upgrade step ID. The possible value is `550e8400-e29b-41d4-a716-446655440000`.
+        :param pulumi.Input[_builtins.str] step_id: Upgrade step ID (UUIDv4, e.g. 550e8400-e29b-41d4-a716-446655440000).
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -520,7 +524,7 @@ class UpgradeStep(pulumi.CustomResource):
     @pulumi.getter(name="stepId")
     def step_id(self) -> pulumi.Output[_builtins.str]:
         """
-        Upgrade step ID. The possible value is `550e8400-e29b-41d4-a716-446655440000`.
+        Upgrade step ID (UUIDv4, e.g. 550e8400-e29b-41d4-a716-446655440000).
         """
         return pulumi.get(self, "step_id")
 

@@ -33,14 +33,14 @@ public final class KafkaKafkaUserConfigKafkaAuditLogArgs extends com.pulumi.reso
     }
 
     /**
-     * Enum: `user`, `userAndIp`. Group audit log entries by user or by user and IP address. Only valid when record*type is user*operations. Default: `userAndIp`.
+     * Enum: `user`, `userAndIp`. Group audit log entries by user or by user and IP address. Only valid when `recordType` is `userOperations`. Default: `userAndIp`.
      * 
      */
     @Import(name="groupBy")
     private @Nullable Output<String> groupBy;
 
     /**
-     * @return Enum: `user`, `userAndIp`. Group audit log entries by user or by user and IP address. Only valid when record*type is user*operations. Default: `userAndIp`.
+     * @return Enum: `user`, `userAndIp`. Group audit log entries by user or by user and IP address. Only valid when `recordType` is `userOperations`. Default: `userAndIp`.
      * 
      */
     public Optional<Output<String>> groupBy() {
@@ -63,14 +63,14 @@ public final class KafkaKafkaUserConfigKafkaAuditLogArgs extends com.pulumi.reso
     }
 
     /**
-     * Enum: `userActivity`, `userOperations`. user*operations records individual Kafka API calls (produce, fetch, etc.). user*activity records higher-level user actions. Default: `userOperations`.
+     * Enum: `userActivity`, `userOperations`. `userOperations` records individual Kafka API calls (produce, fetch, etc.). `userActivity` records higher-level user actions. Default: `userOperations`.
      * 
      */
     @Import(name="recordType")
     private @Nullable Output<String> recordType;
 
     /**
-     * @return Enum: `userActivity`, `userOperations`. user*operations records individual Kafka API calls (produce, fetch, etc.). user*activity records higher-level user actions. Default: `userOperations`.
+     * @return Enum: `userActivity`, `userOperations`. `userOperations` records individual Kafka API calls (produce, fetch, etc.). `userActivity` records higher-level user actions. Default: `userOperations`.
      * 
      */
     public Optional<Output<String>> recordType() {
@@ -126,7 +126,7 @@ public final class KafkaKafkaUserConfigKafkaAuditLogArgs extends com.pulumi.reso
         }
 
         /**
-         * @param groupBy Enum: `user`, `userAndIp`. Group audit log entries by user or by user and IP address. Only valid when record*type is user*operations. Default: `userAndIp`.
+         * @param groupBy Enum: `user`, `userAndIp`. Group audit log entries by user or by user and IP address. Only valid when `recordType` is `userOperations`. Default: `userAndIp`.
          * 
          * @return builder
          * 
@@ -137,7 +137,7 @@ public final class KafkaKafkaUserConfigKafkaAuditLogArgs extends com.pulumi.reso
         }
 
         /**
-         * @param groupBy Enum: `user`, `userAndIp`. Group audit log entries by user or by user and IP address. Only valid when record*type is user*operations. Default: `userAndIp`.
+         * @param groupBy Enum: `user`, `userAndIp`. Group audit log entries by user or by user and IP address. Only valid when `recordType` is `userOperations`. Default: `userAndIp`.
          * 
          * @return builder
          * 
@@ -168,7 +168,7 @@ public final class KafkaKafkaUserConfigKafkaAuditLogArgs extends com.pulumi.reso
         }
 
         /**
-         * @param recordType Enum: `userActivity`, `userOperations`. user*operations records individual Kafka API calls (produce, fetch, etc.). user*activity records higher-level user actions. Default: `userOperations`.
+         * @param recordType Enum: `userActivity`, `userOperations`. `userOperations` records individual Kafka API calls (produce, fetch, etc.). `userActivity` records higher-level user actions. Default: `userOperations`.
          * 
          * @return builder
          * 
@@ -179,7 +179,7 @@ public final class KafkaKafkaUserConfigKafkaAuditLogArgs extends com.pulumi.reso
         }
 
         /**
-         * @param recordType Enum: `userActivity`, `userOperations`. user*operations records individual Kafka API calls (produce, fetch, etc.). user*activity records higher-level user actions. Default: `userOperations`.
+         * @param recordType Enum: `userActivity`, `userOperations`. `userOperations` records individual Kafka API calls (produce, fetch, etc.). `userActivity` records higher-level user actions. Default: `userOperations`.
          * 
          * @return builder
          * 

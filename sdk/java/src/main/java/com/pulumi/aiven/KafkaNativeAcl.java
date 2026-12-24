@@ -18,7 +18,7 @@ import javax.annotation.Nullable;
 /**
  * Creates and manages Kafka-native [access control lists](https://aiven.io/docs/products/kafka/concepts/acl) (ACLs) for an Aiven for Apache Kafka® service. ACLs control access to Kafka topics, consumer groups, clusters, and Schema Registry.
  * 
- * Kafka-native ACLs provide advanced resource-level access control with fine-grained permissions, including `ALLOW` and `DENY` rules. For simplified topic-level control you can use Aiven ACLs. If this resource is missing (for example, after a service power off), it&#39;s removed from the state and a new create plan is generated.
+ * Kafka-native ACLs provide advanced resource-level access control with fine-grained permissions, including `ALLOW` and `DENY` rules. For simplified topic-level control you can use Aiven ACLs. If a refresh can&#39;t find this resource, it&#39;s removed from the state and a new create plan is generated.
  * 
  * ## Example Usage
  * 
@@ -75,6 +75,8 @@ import javax.annotation.Nullable;
  * $ pulumi import aiven:index/kafkaNativeAcl:KafkaNativeAcl example PROJECT/SERVICE_NAME/ACL_ID
  * ```
  * 
+ * With Terraform 1.12 or later, you can also import using resource identity:
+ * 
  */
 @ResourceType(type="aiven:index/kafkaNativeAcl:KafkaNativeAcl")
 public class KafkaNativeAcl extends com.pulumi.resources.CustomResource {
@@ -93,14 +95,14 @@ public class KafkaNativeAcl extends com.pulumi.resources.CustomResource {
         return this.aclId;
     }
     /**
-     * the host or `*` for all hosts. Maximum length: `256`. The default value is `*`. Changing this property forces recreation of the resource.
+     * The host or `*` for all hosts. Maximum length: `256`. The default value is `*`. Changing this property forces recreation of the resource.
      * 
      */
     @Export(name="host", refs={String.class}, tree="[0]")
     private Output<String> host;
 
     /**
-     * @return the host or `*` for all hosts. Maximum length: `256`. The default value is `*`. Changing this property forces recreation of the resource.
+     * @return The host or `*` for all hosts. Maximum length: `256`. The default value is `*`. Changing this property forces recreation of the resource.
      * 
      */
     public Output<String> host() {
@@ -149,14 +151,14 @@ public class KafkaNativeAcl extends com.pulumi.resources.CustomResource {
         return this.permissionType;
     }
     /**
-     * principal is in &#39;principalType:name&#39; format. Maximum length: `256`. Changing this property forces recreation of the resource.
+     * Principal is in `principalType:name` format. Maximum length: `256`. Changing this property forces recreation of the resource.
      * 
      */
     @Export(name="principal", refs={String.class}, tree="[0]")
     private Output<String> principal;
 
     /**
-     * @return principal is in &#39;principalType:name&#39; format. Maximum length: `256`. Changing this property forces recreation of the resource.
+     * @return Principal is in `principalType:name` format. Maximum length: `256`. Changing this property forces recreation of the resource.
      * 
      */
     public Output<String> principal() {

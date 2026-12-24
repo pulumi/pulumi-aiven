@@ -10,10 +10,10 @@ using Pulumi.Serialization;
 namespace Pulumi.Aiven
 {
     /// <summary>
-    /// Creates and manages [billing groups](https://aiven.io/docs/platform/concepts/billing-groups) and assigns them to projects.
+    /// Reads and deletes existing [billing groups](https://aiven.io/docs/platform/concepts/billing-groups).
     /// 
     /// &gt; **This resource is deprecated**
-    /// Use `aiven.OrganizationBillingGroup` instead. This resource will be removed in the next major release.
+    /// Use `aiven.OrganizationBillingGroup` instead. This resource can't be created or updated, and will be removed in the next major release.
     /// 
     /// ## Example Usage
     /// 
@@ -28,29 +28,29 @@ namespace Pulumi.Aiven
     ///     var example = new Aiven.BillingGroup("example", new()
     ///     {
     ///         ParentId = "foo",
-    ///         Name = "my billing group",
-    ///         CardId = "9330c086-8781-11e5-89ff-5404a64abfef",
-    ///         VatId = "FI27957435",
+    ///         Name = "foo",
+    ///         CardId = "foo",
+    ///         VatId = "foo",
     ///         AddressLines = new[]
     ///         {
-    ///             "Main Street 1",
+    ///             "foo",
     ///         },
     ///         BillingContactEmails = new[]
     ///         {
     ///             "jane@example.com",
     ///         },
-    ///         BillingCurrency = "USD",
+    ///         BillingCurrency = "AUD",
     ///         BillingEmails = new[]
     ///         {
     ///             "test@example.com",
     ///         },
-    ///         BillingExtraText = "Purchase order: PO100018",
-    ///         City = "Helsinki",
-    ///         Company = "My Company",
-    ///         CopyFromBillingGroup = "ffb3f0cd-5532-4eb9-8867-f2cac5823492",
+    ///         BillingExtraText = "foo",
+    ///         City = "foo",
+    ///         Company = "foo",
+    ///         CopyFromBillingGroup = "foo",
     ///         CountryCode = "FI",
     ///         State = "foo",
-    ///         ZipCode = "01234",
+    ///         ZipCode = "foo",
     ///     });
     /// 
     /// });
@@ -61,6 +61,8 @@ namespace Pulumi.Aiven
     /// ```sh
     /// $ pulumi import aiven:index/billingGroup:BillingGroup example BILLING_GROUP_ID
     /// ```
+    /// 
+    /// With Terraform 1.12 or later, you can also import using resource identity:
     /// </summary>
     [AivenResourceType("aiven:index/billingGroup:BillingGroup")]
     public partial class BillingGroup : global::Pulumi.CustomResource
@@ -109,7 +111,7 @@ namespace Pulumi.Aiven
         public Output<string> BillingGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// Credit card ID. Maximum length: `64`.
+        /// Credit card ID.
         /// </summary>
         [Output("cardId")]
         public Output<string?> CardId { get; private set; } = null!;
@@ -127,13 +129,13 @@ namespace Pulumi.Aiven
         public Output<string> Company { get; private set; } = null!;
 
         /// <summary>
-        /// Billing group ID. Length must be exactly `36`. Changing this property forces recreation of the resource.
+        /// Billing group ID.
         /// </summary>
         [Output("copyFromBillingGroup")]
         public Output<string?> CopyFromBillingGroup { get; private set; } = null!;
 
         /// <summary>
-        /// Two letter country code for billing country. Maximum length: `2`.
+        /// Two letter ISO country code. Maximum length: `2`.
         /// </summary>
         [Output("countryCode")]
         public Output<string> CountryCode { get; private set; } = null!;
@@ -273,7 +275,7 @@ namespace Pulumi.Aiven
         public Input<string>? BillingExtraText { get; set; }
 
         /// <summary>
-        /// Credit card ID. Maximum length: `64`.
+        /// Credit card ID.
         /// </summary>
         [Input("cardId")]
         public Input<string>? CardId { get; set; }
@@ -291,13 +293,13 @@ namespace Pulumi.Aiven
         public Input<string>? Company { get; set; }
 
         /// <summary>
-        /// Billing group ID. Length must be exactly `36`. Changing this property forces recreation of the resource.
+        /// Billing group ID.
         /// </summary>
         [Input("copyFromBillingGroup")]
         public Input<string>? CopyFromBillingGroup { get; set; }
 
         /// <summary>
-        /// Two letter country code for billing country. Maximum length: `2`.
+        /// Two letter ISO country code. Maximum length: `2`.
         /// </summary>
         [Input("countryCode")]
         public Input<string>? CountryCode { get; set; }
@@ -405,7 +407,7 @@ namespace Pulumi.Aiven
         public Input<string>? BillingGroupId { get; set; }
 
         /// <summary>
-        /// Credit card ID. Maximum length: `64`.
+        /// Credit card ID.
         /// </summary>
         [Input("cardId")]
         public Input<string>? CardId { get; set; }
@@ -423,13 +425,13 @@ namespace Pulumi.Aiven
         public Input<string>? Company { get; set; }
 
         /// <summary>
-        /// Billing group ID. Length must be exactly `36`. Changing this property forces recreation of the resource.
+        /// Billing group ID.
         /// </summary>
         [Input("copyFromBillingGroup")]
         public Input<string>? CopyFromBillingGroup { get; set; }
 
         /// <summary>
-        /// Two letter country code for billing country. Maximum length: `2`.
+        /// Two letter ISO country code. Maximum length: `2`.
         /// </summary>
         [Input("countryCode")]
         public Input<string>? CountryCode { get; set; }

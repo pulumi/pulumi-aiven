@@ -13,13 +13,13 @@ namespace Pulumi.Aiven.Inputs
     public sealed class ServiceIntegrationEndpointExternalKafkaUserConfigGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Bootstrap servers. Example: `10.0.0.1:9092,10.0.0.2:9092`.
+        /// Bootstrap servers. Length must be between `3` and `256`. Example: `10.0.0.1:9092,10.0.0.2:9092`.
         /// </summary>
         [Input("bootstrapServers", required: true)]
         public Input<string> BootstrapServers { get; set; } = null!;
 
         /// <summary>
-        /// Enum: `PLAIN`, `SCRAM-SHA-256`, `SCRAM-SHA-512`. SASL mechanism used for connections to the Kafka server.
+        /// SASL mechanism used for connections to the Kafka server. The possible values are `PLAIN`, `SCRAM-SHA-256` and `SCRAM-SHA-512`.
         /// </summary>
         [Input("saslMechanism")]
         public Input<string>? SaslMechanism { get; set; }
@@ -28,7 +28,7 @@ namespace Pulumi.Aiven.Inputs
         private Input<string>? _saslPlainPassword;
 
         /// <summary>
-        /// Password for SASL PLAIN mechanism in the Kafka server. Example: `Admin`.
+        /// Password for SASL PLAIN mechanism in the Kafka server. Length must be between `1` and `256`. Example: `Admin`.
         /// </summary>
         public Input<string>? SaslPlainPassword
         {
@@ -41,19 +41,19 @@ namespace Pulumi.Aiven.Inputs
         }
 
         /// <summary>
-        /// Username for SASL PLAIN mechanism in the Kafka server. Example: `Admin`.
+        /// Username for SASL PLAIN mechanism in the Kafka server. Length must be between `1` and `256`. Example: `Admin`.
         /// </summary>
         [Input("saslPlainUsername")]
         public Input<string>? SaslPlainUsername { get; set; }
 
         /// <summary>
-        /// Enum: `PLAINTEXT`, `SASL_PLAINTEXT`, `SASL_SSL`, `SSL`. Security protocol.
+        /// Security protocol. The possible values are `PLAINTEXT`, `SASL_PLAINTEXT`, `SASL_SSL` and `SSL`.
         /// </summary>
         [Input("securityProtocol", required: true)]
         public Input<string> SecurityProtocol { get; set; } = null!;
 
         /// <summary>
-        /// PEM-encoded CA certificate. Example: `-----BEGIN CERTIFICATE-----
+        /// PEM-encoded CA certificate. Maximum length: `16384`. Example: `-----BEGIN CERTIFICATE-----
         /// ...
         /// -----END CERTIFICATE-----
         /// `.
@@ -62,7 +62,7 @@ namespace Pulumi.Aiven.Inputs
         public Input<string>? SslCaCert { get; set; }
 
         /// <summary>
-        /// PEM-encoded client certificate. Example: `-----BEGIN CERTIFICATE-----
+        /// PEM-encoded client certificate. Maximum length: `16384`. Example: `-----BEGIN CERTIFICATE-----
         /// ...
         /// -----END CERTIFICATE-----
         /// `.
@@ -74,7 +74,7 @@ namespace Pulumi.Aiven.Inputs
         private Input<string>? _sslClientKey;
 
         /// <summary>
-        /// PEM-encoded client key. Example: `-----BEGIN PRIVATE KEY-----
+        /// PEM-encoded client key. Maximum length: `16384`. Example: `-----BEGIN PRIVATE KEY-----
         /// ...
         /// -----END PRIVATE KEY-----
         /// `.
@@ -90,7 +90,7 @@ namespace Pulumi.Aiven.Inputs
         }
 
         /// <summary>
-        /// Enum: `Https`. The endpoint identification algorithm to validate server hostname using server certificate.
+        /// The endpoint identification algorithm to validate server hostname using server certificate. The possible value is `Https`.
         /// </summary>
         [Input("sslEndpointIdentificationAlgorithm")]
         public Input<string>? SslEndpointIdentificationAlgorithm { get; set; }

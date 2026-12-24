@@ -39,7 +39,7 @@ export interface GetOrganizationUserGroupListArgs {
     organizationId: string;
     timeouts?: inputs.GetOrganizationUserGroupListTimeouts;
     /**
-     * User Groups.
+     * User Groups
      */
     userGroups?: inputs.GetOrganizationUserGroupListUserGroup[];
 }
@@ -58,7 +58,7 @@ export interface GetOrganizationUserGroupListResult {
     readonly organizationId: string;
     readonly timeouts?: outputs.GetOrganizationUserGroupListTimeouts;
     /**
-     * User Groups.
+     * User Groups
      */
     readonly userGroups?: outputs.GetOrganizationUserGroupListUserGroup[];
 }
@@ -95,7 +95,7 @@ export interface GetOrganizationUserGroupListOutputArgs {
     organizationId: pulumi.Input<string>;
     timeouts?: pulumi.Input<inputs.GetOrganizationUserGroupListTimeoutsArgs | undefined>;
     /**
-     * User Groups.
+     * User Groups
      */
     userGroups?: pulumi.Input<pulumi.Input<inputs.GetOrganizationUserGroupListUserGroupArgs>[] | undefined>;
 }

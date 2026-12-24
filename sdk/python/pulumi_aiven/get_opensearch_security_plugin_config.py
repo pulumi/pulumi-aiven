@@ -58,7 +58,7 @@ class GetOpensearchSecurityPluginConfigResult:
     @pulumi.getter(name="adminEnabled")
     def admin_enabled(self) -> _builtins.bool:
         """
-        security plugin admin defined.
+        Security plugin admin defined.
         """
         return pulumi.get(self, "admin_enabled")
 

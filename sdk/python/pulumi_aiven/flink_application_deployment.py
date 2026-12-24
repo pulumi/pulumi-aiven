@@ -32,11 +32,11 @@ class FlinkApplicationDeploymentArgs:
         """
         The set of arguments for constructing a FlinkApplicationDeployment resource.
 
-        :param pulumi.Input[_builtins.str] application_id: Application Id. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] application_id: Application Id. Must be a valid UUID. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] project: Project name. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] service_name: Service name. Changing this property forces recreation of the resource.
-        :param pulumi.Input[_builtins.str] version_id: ApplicationVersion ID. Length must be exactly `36`. Changing this property forces recreation of the resource.
-        :param pulumi.Input[_builtins.int] parallelism: Reading of Flink parallel execution documentation is recommended before setting this value to other than 1. Please do not set this value higher than (total number of nodes x number*of*task_slots), or every new job created will fail. Value must be between `1` and `128`. The default value is `1`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] version_id: ApplicationVersion ID. Must be a valid UUID. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.int] parallelism: Reading of Flink parallel execution documentation is recommended before setting this value to other than 1. Please do not set this value higher than (total number of nodes x `number_of_task_slots`), or every new job created will fail. Value must be between `1` and `128`. The default value is `1`. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.bool] restart_enabled: Specifies whether a Flink Job is restarted in case it fails. The default value is `true`. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] starting_savepoint: Job savepoint. Length must be between `1` and `2048`. Changing this property forces recreation of the resource.
         """
@@ -57,7 +57,7 @@ class FlinkApplicationDeploymentArgs:
     @pulumi.getter(name="applicationId")
     def application_id(self) -> pulumi.Input[_builtins.str]:
         """
-        Application Id. Changing this property forces recreation of the resource.
+        Application Id. Must be a valid UUID. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "application_id")
 
@@ -93,7 +93,7 @@ class FlinkApplicationDeploymentArgs:
     @pulumi.getter(name="versionId")
     def version_id(self) -> pulumi.Input[_builtins.str]:
         """
-        ApplicationVersion ID. Length must be exactly `36`. Changing this property forces recreation of the resource.
+        ApplicationVersion ID. Must be a valid UUID. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "version_id")
 
@@ -105,7 +105,7 @@ class FlinkApplicationDeploymentArgs:
     @pulumi.getter
     def parallelism(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Reading of Flink parallel execution documentation is recommended before setting this value to other than 1. Please do not set this value higher than (total number of nodes x number*of*task_slots), or every new job created will fail. Value must be between `1` and `128`. The default value is `1`. Changing this property forces recreation of the resource.
+        Reading of Flink parallel execution documentation is recommended before setting this value to other than 1. Please do not set this value higher than (total number of nodes x `number_of_task_slots`), or every new job created will fail. Value must be between `1` and `128`. The default value is `1`. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "parallelism")
 
@@ -164,16 +164,16 @@ class _FlinkApplicationDeploymentState:
         """
         Input properties used for looking up and filtering FlinkApplicationDeployment resources.
 
-        :param pulumi.Input[_builtins.str] application_id: Application Id. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] application_id: Application Id. Must be a valid UUID. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] created_at: The creation timestamp of this entity in ISO 8601 format, always in UTC.
         :param pulumi.Input[_builtins.str] created_by: The creator of this entity.
         :param pulumi.Input[_builtins.str] deployment_id: Deployment ID.
-        :param pulumi.Input[_builtins.int] parallelism: Reading of Flink parallel execution documentation is recommended before setting this value to other than 1. Please do not set this value higher than (total number of nodes x number*of*task_slots), or every new job created will fail. Value must be between `1` and `128`. The default value is `1`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.int] parallelism: Reading of Flink parallel execution documentation is recommended before setting this value to other than 1. Please do not set this value higher than (total number of nodes x `number_of_task_slots`), or every new job created will fail. Value must be between `1` and `128`. The default value is `1`. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] project: Project name. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.bool] restart_enabled: Specifies whether a Flink Job is restarted in case it fails. The default value is `true`. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] service_name: Service name. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] starting_savepoint: Job savepoint. Length must be between `1` and `2048`. Changing this property forces recreation of the resource.
-        :param pulumi.Input[_builtins.str] version_id: ApplicationVersion ID. Length must be exactly `36`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] version_id: ApplicationVersion ID. Must be a valid UUID. Changing this property forces recreation of the resource.
         """
         if application_id is not None:
             pulumi.set(__self__, "application_id", application_id)
@@ -202,7 +202,7 @@ class _FlinkApplicationDeploymentState:
     @pulumi.getter(name="applicationId")
     def application_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Application Id. Changing this property forces recreation of the resource.
+        Application Id. Must be a valid UUID. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "application_id")
 
@@ -250,7 +250,7 @@ class _FlinkApplicationDeploymentState:
     @pulumi.getter
     def parallelism(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Reading of Flink parallel execution documentation is recommended before setting this value to other than 1. Please do not set this value higher than (total number of nodes x number*of*task_slots), or every new job created will fail. Value must be between `1` and `128`. The default value is `1`. Changing this property forces recreation of the resource.
+        Reading of Flink parallel execution documentation is recommended before setting this value to other than 1. Please do not set this value higher than (total number of nodes x `number_of_task_slots`), or every new job created will fail. Value must be between `1` and `128`. The default value is `1`. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "parallelism")
 
@@ -319,7 +319,7 @@ class _FlinkApplicationDeploymentState:
     @pulumi.getter(name="versionId")
     def version_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        ApplicationVersion ID. Length must be exactly `36`. Changing this property forces recreation of the resource.
+        ApplicationVersion ID. Must be a valid UUID. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "version_id")
 
@@ -344,7 +344,7 @@ class FlinkApplicationDeployment(pulumi.CustomResource):
                  version_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Creates and manages the deployment of an Aiven for Apache Flink® application. If this resource is missing (for example, after a service power off), it's removed from the state and a new create plan is generated.
+        Creates and manages the deployment of an Aiven for Apache Flink® application. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
 
         ## Example Usage
 
@@ -402,16 +402,18 @@ class FlinkApplicationDeployment(pulumi.CustomResource):
         $ pulumi import aiven:index/flinkApplicationDeployment:FlinkApplicationDeployment example PROJECT/SERVICE_NAME/APPLICATION_ID/DEPLOYMENT_ID
         ```
 
+        With Terraform 1.12 or later, you can also import using resource identity:
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] application_id: Application Id. Changing this property forces recreation of the resource.
-        :param pulumi.Input[_builtins.int] parallelism: Reading of Flink parallel execution documentation is recommended before setting this value to other than 1. Please do not set this value higher than (total number of nodes x number*of*task_slots), or every new job created will fail. Value must be between `1` and `128`. The default value is `1`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] application_id: Application Id. Must be a valid UUID. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.int] parallelism: Reading of Flink parallel execution documentation is recommended before setting this value to other than 1. Please do not set this value higher than (total number of nodes x `number_of_task_slots`), or every new job created will fail. Value must be between `1` and `128`. The default value is `1`. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] project: Project name. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.bool] restart_enabled: Specifies whether a Flink Job is restarted in case it fails. The default value is `true`. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] service_name: Service name. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] starting_savepoint: Job savepoint. Length must be between `1` and `2048`. Changing this property forces recreation of the resource.
-        :param pulumi.Input[_builtins.str] version_id: ApplicationVersion ID. Length must be exactly `36`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] version_id: ApplicationVersion ID. Must be a valid UUID. Changing this property forces recreation of the resource.
         """
         ...
     @overload
@@ -420,7 +422,7 @@ class FlinkApplicationDeployment(pulumi.CustomResource):
                  args: FlinkApplicationDeploymentArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Creates and manages the deployment of an Aiven for Apache Flink® application. If this resource is missing (for example, after a service power off), it's removed from the state and a new create plan is generated.
+        Creates and manages the deployment of an Aiven for Apache Flink® application. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
 
         ## Example Usage
 
@@ -477,6 +479,8 @@ class FlinkApplicationDeployment(pulumi.CustomResource):
         ```sh
         $ pulumi import aiven:index/flinkApplicationDeployment:FlinkApplicationDeployment example PROJECT/SERVICE_NAME/APPLICATION_ID/DEPLOYMENT_ID
         ```
+
+        With Terraform 1.12 or later, you can also import using resource identity:
 
 
         :param str resource_name: The name of the resource.
@@ -558,16 +562,16 @@ class FlinkApplicationDeployment(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] application_id: Application Id. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] application_id: Application Id. Must be a valid UUID. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] created_at: The creation timestamp of this entity in ISO 8601 format, always in UTC.
         :param pulumi.Input[_builtins.str] created_by: The creator of this entity.
         :param pulumi.Input[_builtins.str] deployment_id: Deployment ID.
-        :param pulumi.Input[_builtins.int] parallelism: Reading of Flink parallel execution documentation is recommended before setting this value to other than 1. Please do not set this value higher than (total number of nodes x number*of*task_slots), or every new job created will fail. Value must be between `1` and `128`. The default value is `1`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.int] parallelism: Reading of Flink parallel execution documentation is recommended before setting this value to other than 1. Please do not set this value higher than (total number of nodes x `number_of_task_slots`), or every new job created will fail. Value must be between `1` and `128`. The default value is `1`. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] project: Project name. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.bool] restart_enabled: Specifies whether a Flink Job is restarted in case it fails. The default value is `true`. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] service_name: Service name. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] starting_savepoint: Job savepoint. Length must be between `1` and `2048`. Changing this property forces recreation of the resource.
-        :param pulumi.Input[_builtins.str] version_id: ApplicationVersion ID. Length must be exactly `36`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] version_id: ApplicationVersion ID. Must be a valid UUID. Changing this property forces recreation of the resource.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -618,7 +622,7 @@ class FlinkApplicationDeployment(pulumi.CustomResource):
     @pulumi.getter(name="applicationId")
     def application_id(self) -> pulumi.Output[_builtins.str]:
         """
-        Application Id. Changing this property forces recreation of the resource.
+        Application Id. Must be a valid UUID. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "application_id")
 
@@ -650,7 +654,7 @@ class FlinkApplicationDeployment(pulumi.CustomResource):
     @pulumi.getter
     def parallelism(self) -> pulumi.Output[_builtins.int]:
         """
-        Reading of Flink parallel execution documentation is recommended before setting this value to other than 1. Please do not set this value higher than (total number of nodes x number*of*task_slots), or every new job created will fail. Value must be between `1` and `128`. The default value is `1`. Changing this property forces recreation of the resource.
+        Reading of Flink parallel execution documentation is recommended before setting this value to other than 1. Please do not set this value higher than (total number of nodes x `number_of_task_slots`), or every new job created will fail. Value must be between `1` and `128`. The default value is `1`. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "parallelism")
 
@@ -695,7 +699,7 @@ class FlinkApplicationDeployment(pulumi.CustomResource):
     @pulumi.getter(name="versionId")
     def version_id(self) -> pulumi.Output[_builtins.str]:
         """
-        ApplicationVersion ID. Length must be exactly `36`. Changing this property forces recreation of the resource.
+        ApplicationVersion ID. Must be a valid UUID. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "version_id")
 

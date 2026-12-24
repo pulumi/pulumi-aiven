@@ -22,7 +22,7 @@ import javax.annotation.Nullable;
  * 
  * After enabling OpenSearch Security management, **you can no longer use Aiven Terraform Provider to manage access controls for that service.** To manage user authentication and access control with OpenSearch Security management enabled, use the OpenSearch Security Dashboard or OpenSearch Security API.
  * 
- * **Once enabled, OpenSearch Security management cannot be disabled.** To disable it, [contact Aiven support](https://aiven.io/support-services). If this resource is missing (for example, after a service power off), it&#39;s removed from the state and a new create plan is generated.
+ * **Once enabled, OpenSearch Security management cannot be disabled.** To disable it, [contact Aiven support](https://aiven.io/support-services). If a refresh can&#39;t find this resource, it&#39;s removed from the state and a new create plan is generated.
  * 
  * ## Example Usage
  * 
@@ -73,18 +73,20 @@ import javax.annotation.Nullable;
  * $ pulumi import aiven:index/opensearchSecurityPluginConfig:OpensearchSecurityPluginConfig example PROJECT/SERVICE_NAME
  * ```
  * 
+ * With Terraform 1.12 or later, you can also import using resource identity:
+ * 
  */
 @ResourceType(type="aiven:index/opensearchSecurityPluginConfig:OpensearchSecurityPluginConfig")
 public class OpensearchSecurityPluginConfig extends com.pulumi.resources.CustomResource {
     /**
-     * security plugin admin defined.
+     * Security plugin admin defined.
      * 
      */
     @Export(name="adminEnabled", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> adminEnabled;
 
     /**
-     * @return security plugin admin defined.
+     * @return Security plugin admin defined.
      * 
      */
     public Output<Boolean> adminEnabled() {

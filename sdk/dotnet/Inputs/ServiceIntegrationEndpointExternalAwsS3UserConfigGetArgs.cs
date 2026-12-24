@@ -13,7 +13,7 @@ namespace Pulumi.Aiven.Inputs
     public sealed class ServiceIntegrationEndpointExternalAwsS3UserConfigGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Access Key Id. Example: `AAAAAAAAAAAAAAAAAAA`.
+        /// Access Key Id. Maximum length: `128`. Must match pattern: `^[A-Z0-9]+$`. Example: `AAAAAAAAAAAAAAAAAAA`.
         /// </summary>
         [Input("accessKeyId", required: true)]
         public Input<string> AccessKeyId { get; set; } = null!;
@@ -22,7 +22,7 @@ namespace Pulumi.Aiven.Inputs
         private Input<string>? _secretAccessKey;
 
         /// <summary>
-        /// Secret Access Key. Example: `AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA`.
+        /// Secret Access Key. Maximum length: `128`. Must match pattern: `^[A-Za-z0-9/+=]+$`. Example: `AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA`.
         /// </summary>
         public Input<string>? SecretAccessKey
         {
@@ -35,7 +35,7 @@ namespace Pulumi.Aiven.Inputs
         }
 
         /// <summary>
-        /// S3-compatible bucket URL. Example: `https://mybucket.s3-myregion.amazonaws.com/mydataset/`.
+        /// S3-compatible bucket URL. Maximum length: `2048`. Example: `https://mybucket.s3-myregion.amazonaws.com/mydataset/`.
         /// </summary>
         [Input("url", required: true)]
         public Input<string> Url { get; set; } = null!;

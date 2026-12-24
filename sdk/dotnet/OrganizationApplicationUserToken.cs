@@ -54,6 +54,8 @@ namespace Pulumi.Aiven
     /// ```sh
     /// $ pulumi import aiven:index/organizationApplicationUserToken:OrganizationApplicationUserToken example ORGANIZATION_ID/USER_ID/TOKEN_PREFIX
     /// ```
+    /// 
+    /// With Terraform 1.12 or later, you can also import using resource identity:
     /// </summary>
     [AivenResourceType("aiven:index/organizationApplicationUserToken:OrganizationApplicationUserToken")]
     public partial class OrganizationApplicationUserToken : global::Pulumi.CustomResource
@@ -65,13 +67,13 @@ namespace Pulumi.Aiven
         public Output<string> CreateTime { get; private set; } = null!;
 
         /// <summary>
-        /// True for tokens explicitly created via the AccessTokens API, false for tokens created via login.
+        /// True for tokens explicitly created via the `AccessTokens` API, false for tokens created via login.
         /// </summary>
         [Output("createdManually")]
         public Output<bool> CreatedManually { get; private set; } = null!;
 
         /// <summary>
-        /// true if API request was made with this access token.
+        /// True if API request was made with this access token.
         /// </summary>
         [Output("currentlyActive")]
         public Output<bool> CurrentlyActive { get; private set; } = null!;
@@ -89,7 +91,7 @@ namespace Pulumi.Aiven
         public Output<string> ExpiryTime { get; private set; } = null!;
 
         /// <summary>
-        /// Extend token expiration time when token is used. Only applicable if max*age*seconds is specified. The default value is `False`. Changing this property forces recreation of the resource.
+        /// Extend token expiration time when token is used. Only applicable if `MaxAgeSeconds` is specified. The default value is `False`. Changing this property forces recreation of the resource.
         /// </summary>
         [Output("extendWhenUsed")]
         public Output<bool> ExtendWhenUsed { get; private set; } = null!;
@@ -131,7 +133,7 @@ namespace Pulumi.Aiven
         public Output<string> LastUserAgentHumanReadable { get; private set; } = null!;
 
         /// <summary>
-        /// Time the token remains valid since creation (or since last use if extend*when*used is true). Value must be between `600` and `315360000`. Changing this property forces recreation of the resource.
+        /// Time the token remains valid since creation (or since last use if `ExtendWhenUsed` is true). Value must be between `600` and `315360000`. Changing this property forces recreation of the resource.
         /// </summary>
         [Output("maxAgeSeconds")]
         public Output<int?> MaxAgeSeconds { get; private set; } = null!;
@@ -220,7 +222,7 @@ namespace Pulumi.Aiven
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// Extend token expiration time when token is used. Only applicable if max*age*seconds is specified. The default value is `False`. Changing this property forces recreation of the resource.
+        /// Extend token expiration time when token is used. Only applicable if `MaxAgeSeconds` is specified. The default value is `False`. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("extendWhenUsed")]
         public Input<bool>? ExtendWhenUsed { get; set; }
@@ -238,7 +240,7 @@ namespace Pulumi.Aiven
         }
 
         /// <summary>
-        /// Time the token remains valid since creation (or since last use if extend*when*used is true). Value must be between `600` and `315360000`. Changing this property forces recreation of the resource.
+        /// Time the token remains valid since creation (or since last use if `ExtendWhenUsed` is true). Value must be between `600` and `315360000`. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("maxAgeSeconds")]
         public Input<int>? MaxAgeSeconds { get; set; }
@@ -285,13 +287,13 @@ namespace Pulumi.Aiven
         public Input<string>? CreateTime { get; set; }
 
         /// <summary>
-        /// True for tokens explicitly created via the AccessTokens API, false for tokens created via login.
+        /// True for tokens explicitly created via the `AccessTokens` API, false for tokens created via login.
         /// </summary>
         [Input("createdManually")]
         public Input<bool>? CreatedManually { get; set; }
 
         /// <summary>
-        /// true if API request was made with this access token.
+        /// True if API request was made with this access token.
         /// </summary>
         [Input("currentlyActive")]
         public Input<bool>? CurrentlyActive { get; set; }
@@ -309,7 +311,7 @@ namespace Pulumi.Aiven
         public Input<string>? ExpiryTime { get; set; }
 
         /// <summary>
-        /// Extend token expiration time when token is used. Only applicable if max*age*seconds is specified. The default value is `False`. Changing this property forces recreation of the resource.
+        /// Extend token expiration time when token is used. Only applicable if `MaxAgeSeconds` is specified. The default value is `False`. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("extendWhenUsed")]
         public Input<bool>? ExtendWhenUsed { get; set; }
@@ -367,7 +369,7 @@ namespace Pulumi.Aiven
         public Input<string>? LastUserAgentHumanReadable { get; set; }
 
         /// <summary>
-        /// Time the token remains valid since creation (or since last use if extend*when*used is true). Value must be between `600` and `315360000`. Changing this property forces recreation of the resource.
+        /// Time the token remains valid since creation (or since last use if `ExtendWhenUsed` is true). Value must be between `600` and `315360000`. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("maxAgeSeconds")]
         public Input<int>? MaxAgeSeconds { get; set; }

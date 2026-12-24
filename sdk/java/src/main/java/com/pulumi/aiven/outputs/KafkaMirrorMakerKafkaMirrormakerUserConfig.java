@@ -47,7 +47,12 @@ public final class KafkaMirrorMakerKafkaMirrormakerUserConfig {
      */
     private @Nullable KafkaMirrorMakerKafkaMirrormakerUserConfigKafkaMirrormaker kafkaMirrormaker;
     /**
-     * @return List of preferred zone IDs for service node placement. Nodes will be placed in these zones when available. If a specified zone is unavailable (e.g., due to capacity constraints), nodes will be placed in other available zones to maintain the configured number of zones for availability. Invalid zone IDs are rejected at configuration time. Zone IDs are cloud-specific: AWS uses zone IDs like `euc1-az1`, GCP uses zone names like `europe-west1-a`, and Azure uses `location/zone` format like `germanywestcentral/1`. If single*zone is enabled with an availability*zone, that setting takes precedence over preferred_zones. Changes take effect on next node recreation (e.g., maintenance or plan change). For eligible plans, nodes outside preferred zones are automatically rebalanced once per day.
+     * @return Enum: `3.9`, `4.2`, `4.3`, and newer. Kafka MirrorMaker major version.
+     * 
+     */
+    private @Nullable String kafkaMirrormakerVersion;
+    /**
+     * @return List of preferred zone IDs for service node placement. Nodes will be placed in these zones when available. If a specified zone is unavailable (e.g., due to capacity constraints), nodes will be placed in other available zones to maintain the configured number of zones for availability. Invalid zone IDs are rejected at configuration time. Zone IDs are cloud-specific: AWS uses zone IDs like `euc1-az1`, GCP uses zone names like `europe-west1-a`, and Azure uses `location/zone` format like `germanywestcentral/1`. If `singleZone` is enabled with an `availabilityZone`, that setting takes precedence over `preferredZones`. Changes take effect on next node recreation (e.g., maintenance or plan change). For eligible plans, nodes outside preferred zones are automatically rebalanced once per day.
      * 
      */
     private @Nullable List<String> preferredZones;
@@ -110,7 +115,14 @@ public final class KafkaMirrorMakerKafkaMirrormakerUserConfig {
         return Optional.ofNullable(this.kafkaMirrormaker);
     }
     /**
-     * @return List of preferred zone IDs for service node placement. Nodes will be placed in these zones when available. If a specified zone is unavailable (e.g., due to capacity constraints), nodes will be placed in other available zones to maintain the configured number of zones for availability. Invalid zone IDs are rejected at configuration time. Zone IDs are cloud-specific: AWS uses zone IDs like `euc1-az1`, GCP uses zone names like `europe-west1-a`, and Azure uses `location/zone` format like `germanywestcentral/1`. If single*zone is enabled with an availability*zone, that setting takes precedence over preferred_zones. Changes take effect on next node recreation (e.g., maintenance or plan change). For eligible plans, nodes outside preferred zones are automatically rebalanced once per day.
+     * @return Enum: `3.9`, `4.2`, `4.3`, and newer. Kafka MirrorMaker major version.
+     * 
+     */
+    public Optional<String> kafkaMirrormakerVersion() {
+        return Optional.ofNullable(this.kafkaMirrormakerVersion);
+    }
+    /**
+     * @return List of preferred zone IDs for service node placement. Nodes will be placed in these zones when available. If a specified zone is unavailable (e.g., due to capacity constraints), nodes will be placed in other available zones to maintain the configured number of zones for availability. Invalid zone IDs are rejected at configuration time. Zone IDs are cloud-specific: AWS uses zone IDs like `euc1-az1`, GCP uses zone names like `europe-west1-a`, and Azure uses `location/zone` format like `germanywestcentral/1`. If `singleZone` is enabled with an `availabilityZone`, that setting takes precedence over `preferredZones`. Changes take effect on next node recreation (e.g., maintenance or plan change). For eligible plans, nodes outside preferred zones are automatically rebalanced once per day.
      * 
      */
     public List<String> preferredZones() {
@@ -152,6 +164,7 @@ public final class KafkaMirrorMakerKafkaMirrormakerUserConfig {
         private @Nullable List<String> ipFilterStrings;
         private @Nullable List<String> ipFilters;
         private @Nullable KafkaMirrorMakerKafkaMirrormakerUserConfigKafkaMirrormaker kafkaMirrormaker;
+        private @Nullable String kafkaMirrormakerVersion;
         private @Nullable List<String> preferredZones;
         private @Nullable List<String> saslOauthbearerAllowedUrls;
         private @Nullable Boolean serviceLog;
@@ -164,6 +177,7 @@ public final class KafkaMirrorMakerKafkaMirrormakerUserConfig {
     	      this.ipFilterStrings = defaults.ipFilterStrings;
     	      this.ipFilters = defaults.ipFilters;
     	      this.kafkaMirrormaker = defaults.kafkaMirrormaker;
+    	      this.kafkaMirrormakerVersion = defaults.kafkaMirrormakerVersion;
     	      this.preferredZones = defaults.preferredZones;
     	      this.saslOauthbearerAllowedUrls = defaults.saslOauthbearerAllowedUrls;
     	      this.serviceLog = defaults.serviceLog;
@@ -210,6 +224,12 @@ public final class KafkaMirrorMakerKafkaMirrormakerUserConfig {
             return this;
         }
         @CustomType.Setter
+        public Builder kafkaMirrormakerVersion(@Nullable String kafkaMirrormakerVersion) {
+
+            this.kafkaMirrormakerVersion = kafkaMirrormakerVersion;
+            return this;
+        }
+        @CustomType.Setter
         public Builder preferredZones(@Nullable List<String> preferredZones) {
 
             this.preferredZones = preferredZones;
@@ -246,6 +266,7 @@ public final class KafkaMirrorMakerKafkaMirrormakerUserConfig {
             _resultValue.ipFilterStrings = ipFilterStrings;
             _resultValue.ipFilters = ipFilters;
             _resultValue.kafkaMirrormaker = kafkaMirrormaker;
+            _resultValue.kafkaMirrormakerVersion = kafkaMirrormakerVersion;
             _resultValue.preferredZones = preferredZones;
             _resultValue.saslOauthbearerAllowedUrls = saslOauthbearerAllowedUrls;
             _resultValue.serviceLog = serviceLog;

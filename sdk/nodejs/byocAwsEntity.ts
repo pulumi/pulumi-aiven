@@ -18,14 +18,16 @@ import * as utilities from "./utilities";
  * import * as pulumi from "@pulumi/pulumi";
  * import * as aiven from "@pulumi/aiven";
  *
- * const exampleOrganization = new aiven.Organization("example", {name: "Aiven Ltd"});
- * const example = new aiven.ByocAwsEntity("example", {
+ * const example = aiven.getOrganization({
+ *     name: "Aiven Ltd",
+ * });
+ * const exampleByocAwsEntity = new aiven.ByocAwsEntity("example", {
  *     contactEmails: [{
  *         email: "jane@example.com",
  *         realName: "Jane Smith",
  *         role: "admin",
  *     }],
- *     organizationId: exampleOrganization.id,
+ *     organizationId: example.then(example => example.id),
  *     cloudProvider: "aws",
  *     cloudRegion: "eu-west-1",
  *     deploymentModel: "standard",
@@ -42,6 +44,8 @@ import * as utilities from "./utilities";
  * ```sh
  * $ pulumi import aiven:index/byocAwsEntity:ByocAwsEntity example ORGANIZATION_ID/CUSTOM_CLOUD_ENVIRONMENT_ID
  * ```
+ *
+ * With Terraform 1.12 or later, you can also import using resource identity:
  */
 export class ByocAwsEntity extends pulumi.CustomResource {
     /**
@@ -135,7 +139,7 @@ export class ByocAwsEntity extends pulumi.CustomResource {
      */
     declare public readonly cloudRegion: pulumi.Output<string>;
     /**
-     * Email addresses for notifications and alerts for this BYOC cloud.
+     * Email addresses for notifications and alerts for this BYOC cloud
      */
     declare public readonly contactEmails: pulumi.Output<outputs.ByocAwsEntityContactEmail[] | undefined>;
     /**
@@ -155,7 +159,7 @@ export class ByocAwsEntity extends pulumi.CustomResource {
      */
     declare public readonly organizationId: pulumi.Output<string>;
     /**
-     * CIDR range reserved for Aiven provisioned networks in the BYOC cloud. Maximum length: `18`. Changing this property forces recreation of the resource.
+     * CIDR range reserved for Aiven provisioned networks in the BYOC cloud. Must be a valid IPv4 CIDR block, for example `10.0.0.0/24`. Changing this property forces recreation of the resource.
      */
     declare public readonly reservedCidr: pulumi.Output<string>;
     /**
@@ -308,7 +312,7 @@ export interface ByocAwsEntityState {
      */
     cloudRegion?: pulumi.Input<string | undefined>;
     /**
-     * Email addresses for notifications and alerts for this BYOC cloud.
+     * Email addresses for notifications and alerts for this BYOC cloud
      */
     contactEmails?: pulumi.Input<pulumi.Input<inputs.ByocAwsEntityContactEmail>[] | undefined>;
     /**
@@ -328,7 +332,7 @@ export interface ByocAwsEntityState {
      */
     organizationId?: pulumi.Input<string | undefined>;
     /**
-     * CIDR range reserved for Aiven provisioned networks in the BYOC cloud. Maximum length: `18`. Changing this property forces recreation of the resource.
+     * CIDR range reserved for Aiven provisioned networks in the BYOC cloud. Must be a valid IPv4 CIDR block, for example `10.0.0.0/24`. Changing this property forces recreation of the resource.
      */
     reservedCidr?: pulumi.Input<string | undefined>;
     /**
@@ -355,7 +359,7 @@ export interface ByocAwsEntityArgs {
      */
     cloudRegion: pulumi.Input<string>;
     /**
-     * Email addresses for notifications and alerts for this BYOC cloud.
+     * Email addresses for notifications and alerts for this BYOC cloud
      */
     contactEmails?: pulumi.Input<pulumi.Input<inputs.ByocAwsEntityContactEmail>[] | undefined>;
     /**
@@ -371,7 +375,7 @@ export interface ByocAwsEntityArgs {
      */
     organizationId: pulumi.Input<string>;
     /**
-     * CIDR range reserved for Aiven provisioned networks in the BYOC cloud. Maximum length: `18`. Changing this property forces recreation of the resource.
+     * CIDR range reserved for Aiven provisioned networks in the BYOC cloud. Must be a valid IPv4 CIDR block, for example `10.0.0.0/24`. Changing this property forces recreation of the resource.
      */
     reservedCidr: pulumi.Input<string>;
     /**

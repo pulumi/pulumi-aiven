@@ -13,7 +13,7 @@ namespace Pulumi.Aiven.Inputs
     public sealed class ServiceIntegrationEndpointExternalOpensearchLogsUserConfigArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// PEM encoded CA certificate. Example: `-----BEGIN CERTIFICATE-----
+        /// PEM encoded CA certificate. Maximum length: `16384`. Example: `-----BEGIN CERTIFICATE-----
         /// ...
         /// -----END CERTIFICATE-----
         /// `.
@@ -22,19 +22,19 @@ namespace Pulumi.Aiven.Inputs
         public Input<string>? Ca { get; set; }
 
         /// <summary>
-        /// Maximum number of days of logs to keep. Default: `3`.
+        /// Maximum number of days of logs to keep. Value must be between `1` and `10000`. The default value is `3`.
         /// </summary>
         [Input("indexDaysMax")]
         public Input<int>? IndexDaysMax { get; set; }
 
         /// <summary>
-        /// OpenSearch index prefix. Default: `Logs`.
+        /// OpenSearch index prefix. Length must be between `1` and `1000`. Must match pattern: `^[a-z0-9][a-z0-9-_.]+$`. The default value is `Logs`.
         /// </summary>
         [Input("indexPrefix", required: true)]
         public Input<string> IndexPrefix { get; set; } = null!;
 
         /// <summary>
-        /// OpenSearch request timeout limit. Default: `10`.
+        /// OpenSearch request timeout limit. Value must be between `10` and `120`. The default value is `10`.
         /// </summary>
         [Input("timeout")]
         public Input<double>? Timeout { get; set; }
@@ -43,7 +43,7 @@ namespace Pulumi.Aiven.Inputs
         private Input<string>? _url;
 
         /// <summary>
-        /// OpenSearch connection URL. Example: `https://user:passwd@logs.example.com/`.
+        /// OpenSearch connection URL. Length must be between `12` and `2048`. Example: `https://user:passwd@logs.example.com/`.
         /// </summary>
         public Input<string>? Url
         {

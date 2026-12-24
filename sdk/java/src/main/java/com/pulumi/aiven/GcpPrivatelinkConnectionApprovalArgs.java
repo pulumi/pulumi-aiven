@@ -3,6 +3,7 @@
 
 package com.pulumi.aiven;
 
+import com.pulumi.aiven.inputs.GcpPrivatelinkConnectionApprovalTimeoutsArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
@@ -17,14 +18,14 @@ public final class GcpPrivatelinkConnectionApprovalArgs extends com.pulumi.resou
     public static final GcpPrivatelinkConnectionApprovalArgs Empty = new GcpPrivatelinkConnectionApprovalArgs();
 
     /**
-     * The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+     * Project name. Changing this property forces recreation of the resource.
      * 
      */
     @Import(name="project", required=true)
     private Output<String> project;
 
     /**
-     * @return The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+     * @return Project name. Changing this property forces recreation of the resource.
      * 
      */
     public Output<String> project() {
@@ -32,14 +33,14 @@ public final class GcpPrivatelinkConnectionApprovalArgs extends com.pulumi.resou
     }
 
     /**
-     * The Google Private Service Connect connection ID.
+     * Google Private Service Connect connection ID for this connection. Changing to a different nonempty ID forces recreation of the resource. An empty string keeps the currently managed connection.
      * 
      */
     @Import(name="pscConnectionId")
     private @Nullable Output<String> pscConnectionId;
 
     /**
-     * @return The Google Private Service Connect connection ID.
+     * @return Google Private Service Connect connection ID for this connection. Changing to a different nonempty ID forces recreation of the resource. An empty string keeps the currently managed connection.
      * 
      */
     public Optional<Output<String>> pscConnectionId() {
@@ -47,29 +48,36 @@ public final class GcpPrivatelinkConnectionApprovalArgs extends com.pulumi.resou
     }
 
     /**
-     * The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+     * Service name. Changing this property forces recreation of the resource.
      * 
      */
     @Import(name="serviceName", required=true)
     private Output<String> serviceName;
 
     /**
-     * @return The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+     * @return Service name. Changing this property forces recreation of the resource.
      * 
      */
     public Output<String> serviceName() {
         return this.serviceName;
     }
 
+    @Import(name="timeouts")
+    private @Nullable Output<GcpPrivatelinkConnectionApprovalTimeoutsArgs> timeouts;
+
+    public Optional<Output<GcpPrivatelinkConnectionApprovalTimeoutsArgs>> timeouts() {
+        return Optional.ofNullable(this.timeouts);
+    }
+
     /**
-     * The Private Service Connect connection user IP address.
+     * Frontend IP address of the consumer forwarding rule. Changing this address on an approved connection fails during apply. To use a different IP, recreate the forwarding rule and approve the new connection using its new `pscConnectionId`. Must be a valid IPv4 address.
      * 
      */
     @Import(name="userIpAddress", required=true)
     private Output<String> userIpAddress;
 
     /**
-     * @return The Private Service Connect connection user IP address.
+     * @return Frontend IP address of the consumer forwarding rule. Changing this address on an approved connection fails during apply. To use a different IP, recreate the forwarding rule and approve the new connection using its new `pscConnectionId`. Must be a valid IPv4 address.
      * 
      */
     public Output<String> userIpAddress() {
@@ -82,6 +90,7 @@ public final class GcpPrivatelinkConnectionApprovalArgs extends com.pulumi.resou
         this.project = $.project;
         this.pscConnectionId = $.pscConnectionId;
         this.serviceName = $.serviceName;
+        this.timeouts = $.timeouts;
         this.userIpAddress = $.userIpAddress;
     }
 
@@ -104,7 +113,7 @@ public final class GcpPrivatelinkConnectionApprovalArgs extends com.pulumi.resou
         }
 
         /**
-         * @param project The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+         * @param project Project name. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -115,7 +124,7 @@ public final class GcpPrivatelinkConnectionApprovalArgs extends com.pulumi.resou
         }
 
         /**
-         * @param project The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+         * @param project Project name. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -125,7 +134,7 @@ public final class GcpPrivatelinkConnectionApprovalArgs extends com.pulumi.resou
         }
 
         /**
-         * @param pscConnectionId The Google Private Service Connect connection ID.
+         * @param pscConnectionId Google Private Service Connect connection ID for this connection. Changing to a different nonempty ID forces recreation of the resource. An empty string keeps the currently managed connection.
          * 
          * @return builder
          * 
@@ -136,7 +145,7 @@ public final class GcpPrivatelinkConnectionApprovalArgs extends com.pulumi.resou
         }
 
         /**
-         * @param pscConnectionId The Google Private Service Connect connection ID.
+         * @param pscConnectionId Google Private Service Connect connection ID for this connection. Changing to a different nonempty ID forces recreation of the resource. An empty string keeps the currently managed connection.
          * 
          * @return builder
          * 
@@ -146,7 +155,7 @@ public final class GcpPrivatelinkConnectionApprovalArgs extends com.pulumi.resou
         }
 
         /**
-         * @param serviceName The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+         * @param serviceName Service name. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -157,7 +166,7 @@ public final class GcpPrivatelinkConnectionApprovalArgs extends com.pulumi.resou
         }
 
         /**
-         * @param serviceName The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+         * @param serviceName Service name. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -166,8 +175,17 @@ public final class GcpPrivatelinkConnectionApprovalArgs extends com.pulumi.resou
             return serviceName(Output.of(serviceName));
         }
 
+        public Builder timeouts(@Nullable Output<GcpPrivatelinkConnectionApprovalTimeoutsArgs> timeouts) {
+            $.timeouts = timeouts;
+            return this;
+        }
+
+        public Builder timeouts(GcpPrivatelinkConnectionApprovalTimeoutsArgs timeouts) {
+            return timeouts(Output.of(timeouts));
+        }
+
         /**
-         * @param userIpAddress The Private Service Connect connection user IP address.
+         * @param userIpAddress Frontend IP address of the consumer forwarding rule. Changing this address on an approved connection fails during apply. To use a different IP, recreate the forwarding rule and approve the new connection using its new `pscConnectionId`. Must be a valid IPv4 address.
          * 
          * @return builder
          * 
@@ -178,7 +196,7 @@ public final class GcpPrivatelinkConnectionApprovalArgs extends com.pulumi.resou
         }
 
         /**
-         * @param userIpAddress The Private Service Connect connection user IP address.
+         * @param userIpAddress Frontend IP address of the consumer forwarding rule. Changing this address on an approved connection fails during apply. To use a different IP, recreate the forwarding rule and approve the new connection using its new `pscConnectionId`. Must be a valid IPv4 address.
          * 
          * @return builder
          * 

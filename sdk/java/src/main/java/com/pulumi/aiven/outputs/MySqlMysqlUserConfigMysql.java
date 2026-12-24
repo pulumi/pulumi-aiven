@@ -20,6 +20,11 @@ public final class MySqlMysqlUserConfigMysql {
      */
     private @Nullable Boolean automaticSpPrivileges;
     /**
+     * @return Enum: `utf8mb40900AiCi`, `utf8mb40900AsCi`, `utf8mb40900AsCs`, `utf8mb40900Bin`, `utf8mb4Bg0900AiCi`, `utf8mb4Bg0900AsCs`, `utf8mb4Bin`, `utf8mb4Bs0900AiCi`, `utf8mb4Bs0900AsCs`, `utf8mb4CroatianCi`, `utf8mb4Cs0900AiCi`, `utf8mb4Cs0900AsCs`, `utf8mb4CzechCi`, `utf8mb4Da0900AiCi`, `utf8mb4Da0900AsCs`, `utf8mb4DanishCi`, `utf8mb4DePb0900AiCi`, `utf8mb4DePb0900AsCs`, `utf8mb4Eo0900AiCi`, `utf8mb4Eo0900AsCs`, `utf8mb4Es0900AiCi`, `utf8mb4Es0900AsCs`, `utf8mb4EsTrad0900AiCi`, `utf8mb4EsTrad0900AsCs`, `utf8mb4EsperantoCi`, `utf8mb4EstonianCi`, `utf8mb4Et0900AiCi`, `utf8mb4Et0900AsCs`, `utf8mb4GeneralCi`, `utf8mb4German2Ci`, `utf8mb4Gl0900AiCi`, `utf8mb4Gl0900AsCs`, `utf8mb4Hr0900AiCi`, `utf8mb4Hr0900AsCs`, `utf8mb4Hu0900AiCi`, `utf8mb4Hu0900AsCs`, `utf8mb4HungarianCi`, `utf8mb4IcelandicCi`, `utf8mb4Is0900AiCi`, `utf8mb4Is0900AsCs`, `utf8mb4Ja0900AsCs`, `utf8mb4Ja0900AsCsKs`, `utf8mb4La0900AiCi`, `utf8mb4La0900AsCs`, `utf8mb4LatvianCi`, `utf8mb4LithuanianCi`, `utf8mb4Lt0900AiCi`, `utf8mb4Lt0900AsCs`, `utf8mb4Lv0900AiCi`, `utf8mb4Lv0900AsCs`, `utf8mb4MnCyrl0900AiCi`, `utf8mb4MnCyrl0900AsCs`, `utf8mb4Nb0900AiCi`, `utf8mb4Nb0900AsCs`, `utf8mb4Nn0900AiCi`, `utf8mb4Nn0900AsCs`, `utf8mb4PersianCi`, `utf8mb4Pl0900AiCi`, `utf8mb4Pl0900AsCs`, `utf8mb4PolishCi`, `utf8mb4Ro0900AiCi`, `utf8mb4Ro0900AsCs`, `utf8mb4RomanCi`, `utf8mb4RomanianCi`, `utf8mb4Ru0900AiCi`, `utf8mb4Ru0900AsCs`, `utf8mb4SinhalaCi`, `utf8mb4Sk0900AiCi`, `utf8mb4Sk0900AsCs`, `utf8mb4Sl0900AiCi`, `utf8mb4Sl0900AsCs`, `utf8mb4SlovakCi`, `utf8mb4SlovenianCi`, `utf8mb4Spanish2Ci`, `utf8mb4SpanishCi`, `utf8mb4SrLatn0900AiCi`, `utf8mb4SrLatn0900AsCs`, `utf8mb4Sv0900AiCi`, `utf8mb4Sv0900AsCs`, `utf8mb4SwedishCi`, `utf8mb4Tr0900AiCi`, `utf8mb4Tr0900AsCs`, `utf8mb4TurkishCi`, `utf8mb4Unicode520Ci`, `utf8mb4UnicodeCi`, `utf8mb4Vi0900AiCi`, `utf8mb4Vi0900AsCs`, `utf8mb4VietnameseCi`, `utf8mb4Zh0900AsCs`. The default collation for databases created without one, which their new tables then inherit. Only collations of the utf8mb4 character set are accepted. Databases Aiven creates, defaultdb and those added through the API or Console, keep `utf8mb40900AiCi`. Changing it leaves existing databases as they are. A change applies to new connections at once. After the next server restart, for example at maintenance, an upgrade, a plan change or a node replacement, sessions reset with `COM_RESET_CONNECTION` also compare strings with this collation, which a change without a restart does not do. Every 0900 collation except `utf8mb40900AiCi` has an id above 255, so after that restart MySQL announces a wrong character set to connecting clients. Clients that take their character set from the server, such as PHP mysqli and PDO without a charset option and MySQL Connector/NET (MySql.Data) without CharSet, must then set utf8mb4 themselves. Default is `utf8mb40900AiCi`.
+     * 
+     */
+    private @Nullable String collationServer;
+    /**
      * @return The number of seconds that the mysqld server waits for a connect packet before responding with Bad handshake. Example: `10`.
      * 
      */
@@ -45,7 +50,12 @@ public final class MySqlMysqlUserConfigMysql {
      */
     private @Nullable Integer eqRangeIndexDiveLimit;
     /**
-     * @return The maximum permitted result length in bytes for the GROUP_CONCAT() function. Example: `1024`.
+     * @return Enum: `OFF`, `ON`. Whether the event scheduler runs the events created with CREATE EVENT. Set OFF to stop every event on the service without dropping it, and ON to start them again. A change applies at once, without a restart. Events take effect only on the primary node. After a failover, they are re-enabled on the new primary. Default is ON.
+     * 
+     */
+    private @Nullable String eventScheduler;
+    /**
+     * @return The maximum permitted result length in bytes for the `GROUP_CONCAT()` function. Example: `1024`.
      * 
      */
     private @Nullable Integer groupConcatMaxLen;
@@ -65,10 +75,20 @@ public final class MySqlMysqlUserConfigMysql {
      */
     private @Nullable Integer innodbChangeBufferMaxSize;
     /**
+     * @return Enum: `all`, `changes`, `deletes`, `inserts`, `none`, `purges`. Which changes to secondary indexes InnoDB buffers and applies later: none, inserts, deletes, changes, purges or all. Buffering speeds up bulk loads and write-heavy workloads on tables whose secondary indexes are larger than the buffer pool. Default is all on MySQL `8.0` and none on MySQL `8.4`.
+     * 
+     */
+    private @Nullable String innodbChangeBuffering;
+    /**
      * @return Specifies whether flushing a page from the InnoDB buffer pool also flushes other dirty pages in the same extent (default is 1): 0 - dirty pages in the same extent are not flushed, 1 - flush contiguous dirty pages in the same extent, 2 - flush dirty pages in the same extent. Example: `0`.
      * 
      */
     private @Nullable Integer innodbFlushNeighbors;
+    /**
+     * @return The size in bytes of the InnoDB FULLTEXT index cache for each table. Pending index updates are flushed to disk when the cache reaches this limit. `innodbFtTotalCacheSize` controls the combined cache limit for all tables. Default is 8000000. Changing this parameter will lead to a restart of the MySQL service.
+     * 
+     */
+    private @Nullable Integer innodbFtCacheSize;
     /**
      * @return Whether stopword processing is applied when creating or rebuilding an InnoDB FULLTEXT index. Enabled by default.
      * 
@@ -100,17 +120,27 @@ public final class MySqlMysqlUserConfigMysql {
      */
     private @Nullable String innodbFtServerStopwordTable;
     /**
+     * @return The number of parallel threads used to tokenize and index text when building an InnoDB FULLTEXT index. Default is 2. Changing this parameter will lead to a restart of the MySQL service. Example: `2`.
+     * 
+     */
+    private @Nullable Integer innodbFtSortPllDegree;
+    /**
+     * @return The combined memory limit in bytes for InnoDB FULLTEXT index caches across all tables. When an index operation reaches this limit, InnoDB forces cached index updates to disk to reduce memory usage. Values above 5% of plan RAM are rejected. Changing this parameter will lead to a restart of the MySQL service.
+     * 
+     */
+    private @Nullable Integer innodbFtTotalCacheSize;
+    /**
      * @return This option is used to specify your own InnoDB FULLTEXT index stopword list for specific InnoDB tables. Example: `db_name/table_name`.
      * 
      */
     private @Nullable String innodbFtUserStopwordTable;
     /**
-     * @return The number of I/O operations per second (IOPS) available to InnoDB background tasks, such as flushing pages from the buffer pool and merging data from the change buffer. Set this to a value appropriate for the underlying storage; it must not exceed innodb*io*capacity_max. Example: `2000`.
+     * @return The number of I/O operations per second (IOPS) available to InnoDB background tasks, such as flushing pages from the buffer pool and merging data from the change buffer. Set this to a value appropriate for the underlying storage; it must not exceed `innodbIoCapacityMax`. Example: `2000`.
      * 
      */
     private @Nullable Integer innodbIoCapacity;
     /**
-     * @return The maximum number of I/O operations per second (IOPS) that InnoDB background tasks may perform when flushing falls behind. Defaults to twice innodb*io*capacity (minimum 2000). This must be greater than or equal to innodb*io*capacity.
+     * @return The maximum number of I/O operations per second (IOPS) that InnoDB background tasks may perform when flushing falls behind. Defaults to twice `innodbIoCapacity` (minimum 2000). This must be greater than or equal to `innodbIoCapacity`.
      * 
      */
     private @Nullable Integer innodbIoCapacityMax;
@@ -125,22 +155,22 @@ public final class MySqlMysqlUserConfigMysql {
      */
     private @Nullable Integer innodbLogBufferSize;
     /**
-     * @return Percentage of dirty pages in the InnoDB buffer pool at which InnoDB starts flushing aggressively. Lowering it spreads write I/O more evenly and shortens crash recovery, at the cost of flushing pages that might have been modified again. Must stay at or above innodb*max*dirty*pages*pct_lwm. Default is 90. Example: `75`.
+     * @return Percentage of dirty pages in the InnoDB buffer pool at which InnoDB starts flushing aggressively. Lowering it spreads write I/O more evenly and shortens crash recovery, at the cost of flushing pages that might have been modified again. Must stay at or above `innodbMaxDirtyPagesPctLwm`. Default is 90. Example: `75`.
      * 
      */
     private @Nullable Double innodbMaxDirtyPagesPct;
     /**
-     * @return Percentage of dirty pages in the InnoDB buffer pool at which InnoDB starts pre-flushing, to keep the dirty page ratio from reaching innodb*max*dirty*pages*pct. 0 turns pre-flushing off. Cannot be set above innodb*max*dirty*pages*pct. Default is 10. Example: `10`.
+     * @return Percentage of dirty pages in the InnoDB buffer pool at which InnoDB starts pre-flushing, to keep the dirty page ratio from reaching `innodbMaxDirtyPagesPct`. 0 turns pre-flushing off. Cannot be set above `innodbMaxDirtyPagesPct`. Default is 10. Example: `10`.
      * 
      */
     private @Nullable Double innodbMaxDirtyPagesPctLwm;
     /**
-     * @return Number of outstanding transactions the InnoDB purge operation may fall behind by before INSERT, UPDATE and DELETE are delayed to let it catch up. The delay applies per row and grows with the lag, and it is capped by innodb*max*purge*lag*delay, which has to be set as well for this option to have any effect. Default is 0, which never delays anything.
+     * @return Number of outstanding transactions the InnoDB purge operation may fall behind by before INSERT, UPDATE and DELETE are delayed to let it catch up. The delay applies per row and grows with the lag, and it is capped by `innodbMaxPurgeLagDelay`, which has to be set as well for this option to have any effect. Default is 0, which never delays anything.
      * 
      */
     private @Nullable Integer innodbMaxPurgeLag;
     /**
-     * @return Cap in microseconds on the per-row delay innodb*max*purge*lag applies to INSERT, UPDATE and DELETE. MySQL clamps the delay to this value unconditionally, so while this is 0 no delay is ever applied and innodb*max*purge*lag on its own does nothing. Both options must be non-zero for either to take effect. Default is 0. Example: `10000`.
+     * @return Cap in microseconds on the per-row delay `innodbMaxPurgeLag` applies to INSERT, UPDATE and DELETE. MySQL clamps the delay to this value unconditionally, so while this is 0 no delay is ever applied and `innodbMaxPurgeLag` on its own does nothing. Both options must be non-zero for either to take effect. Default is 0. Example: `10000`.
      * 
      */
     private @Nullable Integer innodbMaxPurgeLagDelay;
@@ -170,6 +200,11 @@ public final class MySqlMysqlUserConfigMysql {
      */
     private @Nullable Boolean innodbRollbackOnTimeout;
     /**
+     * @return The size in bytes of the sort buffer used when creating InnoDB indexes. Also controls the read and write buffer sizes for the temporary log used during online DDL operations. Default is 1048576 (1 MiB). Changing this parameter will lead to a restart of the MySQL service.
+     * 
+     */
+    private @Nullable Integer innodbSortBufferSize;
+    /**
      * @return Defines the maximum number of threads permitted inside of InnoDB. Default is 0 (infinite concurrency - no limit). Example: `10`.
      * 
      */
@@ -190,12 +225,12 @@ public final class MySqlMysqlUserConfigMysql {
      */
     private @Nullable String internalTmpMemStorageEngine;
     /**
-     * @return Enum: `INSIGHTS`, `INSIGHTS,TABLE`, `NONE`, `TABLE`. The slow log output destination when slow*query*log is ON. To enable MySQL AI Insights, choose INSIGHTS. To use MySQL AI Insights and the mysql.slow*log table at the same time, choose INSIGHTS,TABLE. To only use the mysql.slow*log table, choose TABLE. To silence slow logs, choose NONE.
+     * @return Enum: `INSIGHTS`, `INSIGHTS,TABLE`, `NONE`, `TABLE`. The slow log output destination when `slowQueryLog` is ON. To enable MySQL AI Insights, choose INSIGHTS. To use MySQL AI Insights and the `mysql.slow_log` table at the same time, choose INSIGHTS,TABLE. To only use the `mysql.slow_log` table, choose TABLE. To silence slow logs, choose NONE.
      * 
      */
     private @Nullable String logOutput;
     /**
-     * @return The slow*query*logs work as SQL statements that take more than long*query*time seconds to execute. Example: `10`.
+     * @return The `slowQueryLogs` work as SQL statements that take more than `longQueryTime` seconds to execute. Requests to set this below `0.05` seconds are rejected. Lower values log almost every statement, which can fill the disk, and AI Insights ignores queries under 50 ms. Example: `10`.
      * 
      */
     private @Nullable Double longQueryTime;
@@ -220,7 +255,7 @@ public final class MySqlMysqlUserConfigMysql {
      */
     private @Nullable Integer maxExecutionTime;
     /**
-     * @return Limits the size of internal in-memory tables. Also set tmp*table*size. Default is 16777216 (16M).
+     * @return Limits the size of internal in-memory tables. Also set `tmpTableSize`. Default is 16777216 (16M).
      * 
      */
     private @Nullable Integer maxHeapTableSize;
@@ -230,7 +265,7 @@ public final class MySqlMysqlUserConfigMysql {
      */
     private @Nullable Integer maxSeeksForKey;
     /**
-     * @return The maximum number of simultaneous connections permitted to any single user account. 0, the default, means no per-account limit. Any other value must be at least 10 below max_connections, so that monitoring and your own admin sessions can still connect when an application saturates its own limit. Aiven&#39;s replication and management connections are unaffected however low you set this. Example: `50`.
+     * @return The maximum number of simultaneous connections permitted to any single user account. 0, the default, means no per-account limit. Any other value must be at least 10 below `maxConnections`, so that monitoring and your own admin sessions can still connect when an application saturates its own limit. Aiven&#39;s replication and management connections are unaffected however low you set this. Example: `50`.
      * 
      */
     private @Nullable Integer maxUserConnections;
@@ -265,7 +300,7 @@ public final class MySqlMysqlUserConfigMysql {
      */
     private @Nullable String optimizerSwitch;
     /**
-     * @return The number of rows per thread in the events*statements*history table. Changing this parameter will lead to a restart of the MySQL service.
+     * @return The number of rows per thread in the `eventsStatementsHistory` table. Changing this parameter will lead to a restart of the MySQL service.
      * 
      */
     private @Nullable Integer performanceSchemaEventsStatementsHistorySize;
@@ -275,7 +310,12 @@ public final class MySqlMysqlUserConfigMysql {
      */
     private @Nullable Integer relayLogSpaceLimit;
     /**
-     * @return Slow query log enables capturing of slow queries. Setting slow*query*log to false also truncates the mysql.slow_log table.
+     * @return The number of schema definition objects the data dictionary object cache can hold. Raise it above the number of schemas on the service to keep their definitions in memory. Each cached definition uses a small amount of memory, and the cache never holds more than the service&#39;s own schemas, so a high value costs nothing extra on a service with few schemas. Default is 256. Example: `4000`.
+     * 
+     */
+    private @Nullable Integer schemaDefinitionCache;
+    /**
+     * @return Slow query log enables capturing of slow queries. Setting `slowQueryLog` to false also truncates the `mysql.slow_log` table.
      * 
      */
     private @Nullable Boolean slowQueryLog;
@@ -295,7 +335,12 @@ public final class MySqlMysqlUserConfigMysql {
      */
     private @Nullable Boolean sqlRequirePrimaryKey;
     /**
-     * @return Limits the size of internal in-memory tables. Also set max*heap*table_size. Default is 16777216 (16M).
+     * @return The number of tablespace definition objects the data dictionary object cache can hold. Each InnoDB table stored in its own file is a separate tablespace, so raise it above the number of tables on the service to keep their tablespace definitions in memory. Each cached definition uses a small amount of memory, and the cache never holds more than the service&#39;s own tables, so a high value costs nothing extra on a service with few tables. Default is 256. Example: `10000`.
+     * 
+     */
+    private @Nullable Integer tablespaceDefinitionCache;
+    /**
+     * @return Limits the size of internal in-memory tables. Also set `maxHeapTableSize`. Default is 16777216 (16M).
      * 
      */
     private @Nullable Integer tmpTableSize;
@@ -317,6 +362,13 @@ public final class MySqlMysqlUserConfigMysql {
      */
     public Optional<Boolean> automaticSpPrivileges() {
         return Optional.ofNullable(this.automaticSpPrivileges);
+    }
+    /**
+     * @return Enum: `utf8mb40900AiCi`, `utf8mb40900AsCi`, `utf8mb40900AsCs`, `utf8mb40900Bin`, `utf8mb4Bg0900AiCi`, `utf8mb4Bg0900AsCs`, `utf8mb4Bin`, `utf8mb4Bs0900AiCi`, `utf8mb4Bs0900AsCs`, `utf8mb4CroatianCi`, `utf8mb4Cs0900AiCi`, `utf8mb4Cs0900AsCs`, `utf8mb4CzechCi`, `utf8mb4Da0900AiCi`, `utf8mb4Da0900AsCs`, `utf8mb4DanishCi`, `utf8mb4DePb0900AiCi`, `utf8mb4DePb0900AsCs`, `utf8mb4Eo0900AiCi`, `utf8mb4Eo0900AsCs`, `utf8mb4Es0900AiCi`, `utf8mb4Es0900AsCs`, `utf8mb4EsTrad0900AiCi`, `utf8mb4EsTrad0900AsCs`, `utf8mb4EsperantoCi`, `utf8mb4EstonianCi`, `utf8mb4Et0900AiCi`, `utf8mb4Et0900AsCs`, `utf8mb4GeneralCi`, `utf8mb4German2Ci`, `utf8mb4Gl0900AiCi`, `utf8mb4Gl0900AsCs`, `utf8mb4Hr0900AiCi`, `utf8mb4Hr0900AsCs`, `utf8mb4Hu0900AiCi`, `utf8mb4Hu0900AsCs`, `utf8mb4HungarianCi`, `utf8mb4IcelandicCi`, `utf8mb4Is0900AiCi`, `utf8mb4Is0900AsCs`, `utf8mb4Ja0900AsCs`, `utf8mb4Ja0900AsCsKs`, `utf8mb4La0900AiCi`, `utf8mb4La0900AsCs`, `utf8mb4LatvianCi`, `utf8mb4LithuanianCi`, `utf8mb4Lt0900AiCi`, `utf8mb4Lt0900AsCs`, `utf8mb4Lv0900AiCi`, `utf8mb4Lv0900AsCs`, `utf8mb4MnCyrl0900AiCi`, `utf8mb4MnCyrl0900AsCs`, `utf8mb4Nb0900AiCi`, `utf8mb4Nb0900AsCs`, `utf8mb4Nn0900AiCi`, `utf8mb4Nn0900AsCs`, `utf8mb4PersianCi`, `utf8mb4Pl0900AiCi`, `utf8mb4Pl0900AsCs`, `utf8mb4PolishCi`, `utf8mb4Ro0900AiCi`, `utf8mb4Ro0900AsCs`, `utf8mb4RomanCi`, `utf8mb4RomanianCi`, `utf8mb4Ru0900AiCi`, `utf8mb4Ru0900AsCs`, `utf8mb4SinhalaCi`, `utf8mb4Sk0900AiCi`, `utf8mb4Sk0900AsCs`, `utf8mb4Sl0900AiCi`, `utf8mb4Sl0900AsCs`, `utf8mb4SlovakCi`, `utf8mb4SlovenianCi`, `utf8mb4Spanish2Ci`, `utf8mb4SpanishCi`, `utf8mb4SrLatn0900AiCi`, `utf8mb4SrLatn0900AsCs`, `utf8mb4Sv0900AiCi`, `utf8mb4Sv0900AsCs`, `utf8mb4SwedishCi`, `utf8mb4Tr0900AiCi`, `utf8mb4Tr0900AsCs`, `utf8mb4TurkishCi`, `utf8mb4Unicode520Ci`, `utf8mb4UnicodeCi`, `utf8mb4Vi0900AiCi`, `utf8mb4Vi0900AsCs`, `utf8mb4VietnameseCi`, `utf8mb4Zh0900AsCs`. The default collation for databases created without one, which their new tables then inherit. Only collations of the utf8mb4 character set are accepted. Databases Aiven creates, defaultdb and those added through the API or Console, keep `utf8mb40900AiCi`. Changing it leaves existing databases as they are. A change applies to new connections at once. After the next server restart, for example at maintenance, an upgrade, a plan change or a node replacement, sessions reset with `COM_RESET_CONNECTION` also compare strings with this collation, which a change without a restart does not do. Every 0900 collation except `utf8mb40900AiCi` has an id above 255, so after that restart MySQL announces a wrong character set to connecting clients. Clients that take their character set from the server, such as PHP mysqli and PDO without a charset option and MySQL Connector/NET (MySql.Data) without CharSet, must then set utf8mb4 themselves. Default is `utf8mb40900AiCi`.
+     * 
+     */
+    public Optional<String> collationServer() {
+        return Optional.ofNullable(this.collationServer);
     }
     /**
      * @return The number of seconds that the mysqld server waits for a connect packet before responding with Bad handshake. Example: `10`.
@@ -354,7 +406,14 @@ public final class MySqlMysqlUserConfigMysql {
         return Optional.ofNullable(this.eqRangeIndexDiveLimit);
     }
     /**
-     * @return The maximum permitted result length in bytes for the GROUP_CONCAT() function. Example: `1024`.
+     * @return Enum: `OFF`, `ON`. Whether the event scheduler runs the events created with CREATE EVENT. Set OFF to stop every event on the service without dropping it, and ON to start them again. A change applies at once, without a restart. Events take effect only on the primary node. After a failover, they are re-enabled on the new primary. Default is ON.
+     * 
+     */
+    public Optional<String> eventScheduler() {
+        return Optional.ofNullable(this.eventScheduler);
+    }
+    /**
+     * @return The maximum permitted result length in bytes for the `GROUP_CONCAT()` function. Example: `1024`.
      * 
      */
     public Optional<Integer> groupConcatMaxLen() {
@@ -382,11 +441,25 @@ public final class MySqlMysqlUserConfigMysql {
         return Optional.ofNullable(this.innodbChangeBufferMaxSize);
     }
     /**
+     * @return Enum: `all`, `changes`, `deletes`, `inserts`, `none`, `purges`. Which changes to secondary indexes InnoDB buffers and applies later: none, inserts, deletes, changes, purges or all. Buffering speeds up bulk loads and write-heavy workloads on tables whose secondary indexes are larger than the buffer pool. Default is all on MySQL `8.0` and none on MySQL `8.4`.
+     * 
+     */
+    public Optional<String> innodbChangeBuffering() {
+        return Optional.ofNullable(this.innodbChangeBuffering);
+    }
+    /**
      * @return Specifies whether flushing a page from the InnoDB buffer pool also flushes other dirty pages in the same extent (default is 1): 0 - dirty pages in the same extent are not flushed, 1 - flush contiguous dirty pages in the same extent, 2 - flush dirty pages in the same extent. Example: `0`.
      * 
      */
     public Optional<Integer> innodbFlushNeighbors() {
         return Optional.ofNullable(this.innodbFlushNeighbors);
+    }
+    /**
+     * @return The size in bytes of the InnoDB FULLTEXT index cache for each table. Pending index updates are flushed to disk when the cache reaches this limit. `innodbFtTotalCacheSize` controls the combined cache limit for all tables. Default is 8000000. Changing this parameter will lead to a restart of the MySQL service.
+     * 
+     */
+    public Optional<Integer> innodbFtCacheSize() {
+        return Optional.ofNullable(this.innodbFtCacheSize);
     }
     /**
      * @return Whether stopword processing is applied when creating or rebuilding an InnoDB FULLTEXT index. Enabled by default.
@@ -431,6 +504,20 @@ public final class MySqlMysqlUserConfigMysql {
         return Optional.ofNullable(this.innodbFtServerStopwordTable);
     }
     /**
+     * @return The number of parallel threads used to tokenize and index text when building an InnoDB FULLTEXT index. Default is 2. Changing this parameter will lead to a restart of the MySQL service. Example: `2`.
+     * 
+     */
+    public Optional<Integer> innodbFtSortPllDegree() {
+        return Optional.ofNullable(this.innodbFtSortPllDegree);
+    }
+    /**
+     * @return The combined memory limit in bytes for InnoDB FULLTEXT index caches across all tables. When an index operation reaches this limit, InnoDB forces cached index updates to disk to reduce memory usage. Values above 5% of plan RAM are rejected. Changing this parameter will lead to a restart of the MySQL service.
+     * 
+     */
+    public Optional<Integer> innodbFtTotalCacheSize() {
+        return Optional.ofNullable(this.innodbFtTotalCacheSize);
+    }
+    /**
      * @return This option is used to specify your own InnoDB FULLTEXT index stopword list for specific InnoDB tables. Example: `db_name/table_name`.
      * 
      */
@@ -438,14 +525,14 @@ public final class MySqlMysqlUserConfigMysql {
         return Optional.ofNullable(this.innodbFtUserStopwordTable);
     }
     /**
-     * @return The number of I/O operations per second (IOPS) available to InnoDB background tasks, such as flushing pages from the buffer pool and merging data from the change buffer. Set this to a value appropriate for the underlying storage; it must not exceed innodb*io*capacity_max. Example: `2000`.
+     * @return The number of I/O operations per second (IOPS) available to InnoDB background tasks, such as flushing pages from the buffer pool and merging data from the change buffer. Set this to a value appropriate for the underlying storage; it must not exceed `innodbIoCapacityMax`. Example: `2000`.
      * 
      */
     public Optional<Integer> innodbIoCapacity() {
         return Optional.ofNullable(this.innodbIoCapacity);
     }
     /**
-     * @return The maximum number of I/O operations per second (IOPS) that InnoDB background tasks may perform when flushing falls behind. Defaults to twice innodb*io*capacity (minimum 2000). This must be greater than or equal to innodb*io*capacity.
+     * @return The maximum number of I/O operations per second (IOPS) that InnoDB background tasks may perform when flushing falls behind. Defaults to twice `innodbIoCapacity` (minimum 2000). This must be greater than or equal to `innodbIoCapacity`.
      * 
      */
     public Optional<Integer> innodbIoCapacityMax() {
@@ -466,28 +553,28 @@ public final class MySqlMysqlUserConfigMysql {
         return Optional.ofNullable(this.innodbLogBufferSize);
     }
     /**
-     * @return Percentage of dirty pages in the InnoDB buffer pool at which InnoDB starts flushing aggressively. Lowering it spreads write I/O more evenly and shortens crash recovery, at the cost of flushing pages that might have been modified again. Must stay at or above innodb*max*dirty*pages*pct_lwm. Default is 90. Example: `75`.
+     * @return Percentage of dirty pages in the InnoDB buffer pool at which InnoDB starts flushing aggressively. Lowering it spreads write I/O more evenly and shortens crash recovery, at the cost of flushing pages that might have been modified again. Must stay at or above `innodbMaxDirtyPagesPctLwm`. Default is 90. Example: `75`.
      * 
      */
     public Optional<Double> innodbMaxDirtyPagesPct() {
         return Optional.ofNullable(this.innodbMaxDirtyPagesPct);
     }
     /**
-     * @return Percentage of dirty pages in the InnoDB buffer pool at which InnoDB starts pre-flushing, to keep the dirty page ratio from reaching innodb*max*dirty*pages*pct. 0 turns pre-flushing off. Cannot be set above innodb*max*dirty*pages*pct. Default is 10. Example: `10`.
+     * @return Percentage of dirty pages in the InnoDB buffer pool at which InnoDB starts pre-flushing, to keep the dirty page ratio from reaching `innodbMaxDirtyPagesPct`. 0 turns pre-flushing off. Cannot be set above `innodbMaxDirtyPagesPct`. Default is 10. Example: `10`.
      * 
      */
     public Optional<Double> innodbMaxDirtyPagesPctLwm() {
         return Optional.ofNullable(this.innodbMaxDirtyPagesPctLwm);
     }
     /**
-     * @return Number of outstanding transactions the InnoDB purge operation may fall behind by before INSERT, UPDATE and DELETE are delayed to let it catch up. The delay applies per row and grows with the lag, and it is capped by innodb*max*purge*lag*delay, which has to be set as well for this option to have any effect. Default is 0, which never delays anything.
+     * @return Number of outstanding transactions the InnoDB purge operation may fall behind by before INSERT, UPDATE and DELETE are delayed to let it catch up. The delay applies per row and grows with the lag, and it is capped by `innodbMaxPurgeLagDelay`, which has to be set as well for this option to have any effect. Default is 0, which never delays anything.
      * 
      */
     public Optional<Integer> innodbMaxPurgeLag() {
         return Optional.ofNullable(this.innodbMaxPurgeLag);
     }
     /**
-     * @return Cap in microseconds on the per-row delay innodb*max*purge*lag applies to INSERT, UPDATE and DELETE. MySQL clamps the delay to this value unconditionally, so while this is 0 no delay is ever applied and innodb*max*purge*lag on its own does nothing. Both options must be non-zero for either to take effect. Default is 0. Example: `10000`.
+     * @return Cap in microseconds on the per-row delay `innodbMaxPurgeLag` applies to INSERT, UPDATE and DELETE. MySQL clamps the delay to this value unconditionally, so while this is 0 no delay is ever applied and `innodbMaxPurgeLag` on its own does nothing. Both options must be non-zero for either to take effect. Default is 0. Example: `10000`.
      * 
      */
     public Optional<Integer> innodbMaxPurgeLagDelay() {
@@ -529,6 +616,13 @@ public final class MySqlMysqlUserConfigMysql {
         return Optional.ofNullable(this.innodbRollbackOnTimeout);
     }
     /**
+     * @return The size in bytes of the sort buffer used when creating InnoDB indexes. Also controls the read and write buffer sizes for the temporary log used during online DDL operations. Default is 1048576 (1 MiB). Changing this parameter will lead to a restart of the MySQL service.
+     * 
+     */
+    public Optional<Integer> innodbSortBufferSize() {
+        return Optional.ofNullable(this.innodbSortBufferSize);
+    }
+    /**
      * @return Defines the maximum number of threads permitted inside of InnoDB. Default is 0 (infinite concurrency - no limit). Example: `10`.
      * 
      */
@@ -557,14 +651,14 @@ public final class MySqlMysqlUserConfigMysql {
         return Optional.ofNullable(this.internalTmpMemStorageEngine);
     }
     /**
-     * @return Enum: `INSIGHTS`, `INSIGHTS,TABLE`, `NONE`, `TABLE`. The slow log output destination when slow*query*log is ON. To enable MySQL AI Insights, choose INSIGHTS. To use MySQL AI Insights and the mysql.slow*log table at the same time, choose INSIGHTS,TABLE. To only use the mysql.slow*log table, choose TABLE. To silence slow logs, choose NONE.
+     * @return Enum: `INSIGHTS`, `INSIGHTS,TABLE`, `NONE`, `TABLE`. The slow log output destination when `slowQueryLog` is ON. To enable MySQL AI Insights, choose INSIGHTS. To use MySQL AI Insights and the `mysql.slow_log` table at the same time, choose INSIGHTS,TABLE. To only use the `mysql.slow_log` table, choose TABLE. To silence slow logs, choose NONE.
      * 
      */
     public Optional<String> logOutput() {
         return Optional.ofNullable(this.logOutput);
     }
     /**
-     * @return The slow*query*logs work as SQL statements that take more than long*query*time seconds to execute. Example: `10`.
+     * @return The `slowQueryLogs` work as SQL statements that take more than `longQueryTime` seconds to execute. Requests to set this below `0.05` seconds are rejected. Lower values log almost every statement, which can fill the disk, and AI Insights ignores queries under 50 ms. Example: `10`.
      * 
      */
     public Optional<Double> longQueryTime() {
@@ -599,7 +693,7 @@ public final class MySqlMysqlUserConfigMysql {
         return Optional.ofNullable(this.maxExecutionTime);
     }
     /**
-     * @return Limits the size of internal in-memory tables. Also set tmp*table*size. Default is 16777216 (16M).
+     * @return Limits the size of internal in-memory tables. Also set `tmpTableSize`. Default is 16777216 (16M).
      * 
      */
     public Optional<Integer> maxHeapTableSize() {
@@ -613,7 +707,7 @@ public final class MySqlMysqlUserConfigMysql {
         return Optional.ofNullable(this.maxSeeksForKey);
     }
     /**
-     * @return The maximum number of simultaneous connections permitted to any single user account. 0, the default, means no per-account limit. Any other value must be at least 10 below max_connections, so that monitoring and your own admin sessions can still connect when an application saturates its own limit. Aiven&#39;s replication and management connections are unaffected however low you set this. Example: `50`.
+     * @return The maximum number of simultaneous connections permitted to any single user account. 0, the default, means no per-account limit. Any other value must be at least 10 below `maxConnections`, so that monitoring and your own admin sessions can still connect when an application saturates its own limit. Aiven&#39;s replication and management connections are unaffected however low you set this. Example: `50`.
      * 
      */
     public Optional<Integer> maxUserConnections() {
@@ -662,7 +756,7 @@ public final class MySqlMysqlUserConfigMysql {
         return Optional.ofNullable(this.optimizerSwitch);
     }
     /**
-     * @return The number of rows per thread in the events*statements*history table. Changing this parameter will lead to a restart of the MySQL service.
+     * @return The number of rows per thread in the `eventsStatementsHistory` table. Changing this parameter will lead to a restart of the MySQL service.
      * 
      */
     public Optional<Integer> performanceSchemaEventsStatementsHistorySize() {
@@ -676,7 +770,14 @@ public final class MySqlMysqlUserConfigMysql {
         return Optional.ofNullable(this.relayLogSpaceLimit);
     }
     /**
-     * @return Slow query log enables capturing of slow queries. Setting slow*query*log to false also truncates the mysql.slow_log table.
+     * @return The number of schema definition objects the data dictionary object cache can hold. Raise it above the number of schemas on the service to keep their definitions in memory. Each cached definition uses a small amount of memory, and the cache never holds more than the service&#39;s own schemas, so a high value costs nothing extra on a service with few schemas. Default is 256. Example: `4000`.
+     * 
+     */
+    public Optional<Integer> schemaDefinitionCache() {
+        return Optional.ofNullable(this.schemaDefinitionCache);
+    }
+    /**
+     * @return Slow query log enables capturing of slow queries. Setting `slowQueryLog` to false also truncates the `mysql.slow_log` table.
      * 
      */
     public Optional<Boolean> slowQueryLog() {
@@ -704,7 +805,14 @@ public final class MySqlMysqlUserConfigMysql {
         return Optional.ofNullable(this.sqlRequirePrimaryKey);
     }
     /**
-     * @return Limits the size of internal in-memory tables. Also set max*heap*table_size. Default is 16777216 (16M).
+     * @return The number of tablespace definition objects the data dictionary object cache can hold. Each InnoDB table stored in its own file is a separate tablespace, so raise it above the number of tables on the service to keep their tablespace definitions in memory. Each cached definition uses a small amount of memory, and the cache never holds more than the service&#39;s own tables, so a high value costs nothing extra on a service with few tables. Default is 256. Example: `10000`.
+     * 
+     */
+    public Optional<Integer> tablespaceDefinitionCache() {
+        return Optional.ofNullable(this.tablespaceDefinitionCache);
+    }
+    /**
+     * @return Limits the size of internal in-memory tables. Also set `maxHeapTableSize`. Default is 16777216 (16M).
      * 
      */
     public Optional<Integer> tmpTableSize() {
@@ -735,22 +843,28 @@ public final class MySqlMysqlUserConfigMysql {
     @CustomType.Builder
     public static final class Builder {
         private @Nullable Boolean automaticSpPrivileges;
+        private @Nullable String collationServer;
         private @Nullable Integer connectTimeout;
         private @Nullable String defaultTimeZone;
         private @Nullable Integer divPrecisionIncrement;
         private @Nullable Boolean endMarkersInJson;
         private @Nullable Integer eqRangeIndexDiveLimit;
+        private @Nullable String eventScheduler;
         private @Nullable Integer groupConcatMaxLen;
         private @Nullable Integer informationSchemaStatsExpiry;
         private @Nullable Boolean innodbAdaptiveHashIndex;
         private @Nullable Integer innodbChangeBufferMaxSize;
+        private @Nullable String innodbChangeBuffering;
         private @Nullable Integer innodbFlushNeighbors;
+        private @Nullable Integer innodbFtCacheSize;
         private @Nullable Boolean innodbFtEnableStopword;
         private @Nullable Integer innodbFtMaxTokenSize;
         private @Nullable Integer innodbFtMinTokenSize;
         private @Nullable Integer innodbFtNumWordOptimize;
         private @Nullable Integer innodbFtResultCacheLimit;
         private @Nullable String innodbFtServerStopwordTable;
+        private @Nullable Integer innodbFtSortPllDegree;
+        private @Nullable Integer innodbFtTotalCacheSize;
         private @Nullable String innodbFtUserStopwordTable;
         private @Nullable Integer innodbIoCapacity;
         private @Nullable Integer innodbIoCapacityMax;
@@ -765,6 +879,7 @@ public final class MySqlMysqlUserConfigMysql {
         private @Nullable Boolean innodbPrintAllDeadlocks;
         private @Nullable Integer innodbReadIoThreads;
         private @Nullable Boolean innodbRollbackOnTimeout;
+        private @Nullable Integer innodbSortBufferSize;
         private @Nullable Integer innodbThreadConcurrency;
         private @Nullable Integer innodbWriteIoThreads;
         private @Nullable Integer interactiveTimeout;
@@ -786,10 +901,12 @@ public final class MySqlMysqlUserConfigMysql {
         private @Nullable String optimizerSwitch;
         private @Nullable Integer performanceSchemaEventsStatementsHistorySize;
         private @Nullable Integer relayLogSpaceLimit;
+        private @Nullable Integer schemaDefinitionCache;
         private @Nullable Boolean slowQueryLog;
         private @Nullable Integer sortBufferSize;
         private @Nullable String sqlMode;
         private @Nullable Boolean sqlRequirePrimaryKey;
+        private @Nullable Integer tablespaceDefinitionCache;
         private @Nullable Integer tmpTableSize;
         private @Nullable Integer waitTimeout;
         private @Nullable Boolean windowingUseHighPrecision;
@@ -797,22 +914,28 @@ public final class MySqlMysqlUserConfigMysql {
         public Builder(MySqlMysqlUserConfigMysql defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.automaticSpPrivileges = defaults.automaticSpPrivileges;
+    	      this.collationServer = defaults.collationServer;
     	      this.connectTimeout = defaults.connectTimeout;
     	      this.defaultTimeZone = defaults.defaultTimeZone;
     	      this.divPrecisionIncrement = defaults.divPrecisionIncrement;
     	      this.endMarkersInJson = defaults.endMarkersInJson;
     	      this.eqRangeIndexDiveLimit = defaults.eqRangeIndexDiveLimit;
+    	      this.eventScheduler = defaults.eventScheduler;
     	      this.groupConcatMaxLen = defaults.groupConcatMaxLen;
     	      this.informationSchemaStatsExpiry = defaults.informationSchemaStatsExpiry;
     	      this.innodbAdaptiveHashIndex = defaults.innodbAdaptiveHashIndex;
     	      this.innodbChangeBufferMaxSize = defaults.innodbChangeBufferMaxSize;
+    	      this.innodbChangeBuffering = defaults.innodbChangeBuffering;
     	      this.innodbFlushNeighbors = defaults.innodbFlushNeighbors;
+    	      this.innodbFtCacheSize = defaults.innodbFtCacheSize;
     	      this.innodbFtEnableStopword = defaults.innodbFtEnableStopword;
     	      this.innodbFtMaxTokenSize = defaults.innodbFtMaxTokenSize;
     	      this.innodbFtMinTokenSize = defaults.innodbFtMinTokenSize;
     	      this.innodbFtNumWordOptimize = defaults.innodbFtNumWordOptimize;
     	      this.innodbFtResultCacheLimit = defaults.innodbFtResultCacheLimit;
     	      this.innodbFtServerStopwordTable = defaults.innodbFtServerStopwordTable;
+    	      this.innodbFtSortPllDegree = defaults.innodbFtSortPllDegree;
+    	      this.innodbFtTotalCacheSize = defaults.innodbFtTotalCacheSize;
     	      this.innodbFtUserStopwordTable = defaults.innodbFtUserStopwordTable;
     	      this.innodbIoCapacity = defaults.innodbIoCapacity;
     	      this.innodbIoCapacityMax = defaults.innodbIoCapacityMax;
@@ -827,6 +950,7 @@ public final class MySqlMysqlUserConfigMysql {
     	      this.innodbPrintAllDeadlocks = defaults.innodbPrintAllDeadlocks;
     	      this.innodbReadIoThreads = defaults.innodbReadIoThreads;
     	      this.innodbRollbackOnTimeout = defaults.innodbRollbackOnTimeout;
+    	      this.innodbSortBufferSize = defaults.innodbSortBufferSize;
     	      this.innodbThreadConcurrency = defaults.innodbThreadConcurrency;
     	      this.innodbWriteIoThreads = defaults.innodbWriteIoThreads;
     	      this.interactiveTimeout = defaults.interactiveTimeout;
@@ -848,10 +972,12 @@ public final class MySqlMysqlUserConfigMysql {
     	      this.optimizerSwitch = defaults.optimizerSwitch;
     	      this.performanceSchemaEventsStatementsHistorySize = defaults.performanceSchemaEventsStatementsHistorySize;
     	      this.relayLogSpaceLimit = defaults.relayLogSpaceLimit;
+    	      this.schemaDefinitionCache = defaults.schemaDefinitionCache;
     	      this.slowQueryLog = defaults.slowQueryLog;
     	      this.sortBufferSize = defaults.sortBufferSize;
     	      this.sqlMode = defaults.sqlMode;
     	      this.sqlRequirePrimaryKey = defaults.sqlRequirePrimaryKey;
+    	      this.tablespaceDefinitionCache = defaults.tablespaceDefinitionCache;
     	      this.tmpTableSize = defaults.tmpTableSize;
     	      this.waitTimeout = defaults.waitTimeout;
     	      this.windowingUseHighPrecision = defaults.windowingUseHighPrecision;
@@ -861,6 +987,12 @@ public final class MySqlMysqlUserConfigMysql {
         public Builder automaticSpPrivileges(@Nullable Boolean automaticSpPrivileges) {
 
             this.automaticSpPrivileges = automaticSpPrivileges;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder collationServer(@Nullable String collationServer) {
+
+            this.collationServer = collationServer;
             return this;
         }
         @CustomType.Setter
@@ -894,6 +1026,12 @@ public final class MySqlMysqlUserConfigMysql {
             return this;
         }
         @CustomType.Setter
+        public Builder eventScheduler(@Nullable String eventScheduler) {
+
+            this.eventScheduler = eventScheduler;
+            return this;
+        }
+        @CustomType.Setter
         public Builder groupConcatMaxLen(@Nullable Integer groupConcatMaxLen) {
 
             this.groupConcatMaxLen = groupConcatMaxLen;
@@ -918,9 +1056,21 @@ public final class MySqlMysqlUserConfigMysql {
             return this;
         }
         @CustomType.Setter
+        public Builder innodbChangeBuffering(@Nullable String innodbChangeBuffering) {
+
+            this.innodbChangeBuffering = innodbChangeBuffering;
+            return this;
+        }
+        @CustomType.Setter
         public Builder innodbFlushNeighbors(@Nullable Integer innodbFlushNeighbors) {
 
             this.innodbFlushNeighbors = innodbFlushNeighbors;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder innodbFtCacheSize(@Nullable Integer innodbFtCacheSize) {
+
+            this.innodbFtCacheSize = innodbFtCacheSize;
             return this;
         }
         @CustomType.Setter
@@ -957,6 +1107,18 @@ public final class MySqlMysqlUserConfigMysql {
         public Builder innodbFtServerStopwordTable(@Nullable String innodbFtServerStopwordTable) {
 
             this.innodbFtServerStopwordTable = innodbFtServerStopwordTable;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder innodbFtSortPllDegree(@Nullable Integer innodbFtSortPllDegree) {
+
+            this.innodbFtSortPllDegree = innodbFtSortPllDegree;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder innodbFtTotalCacheSize(@Nullable Integer innodbFtTotalCacheSize) {
+
+            this.innodbFtTotalCacheSize = innodbFtTotalCacheSize;
             return this;
         }
         @CustomType.Setter
@@ -1041,6 +1203,12 @@ public final class MySqlMysqlUserConfigMysql {
         public Builder innodbRollbackOnTimeout(@Nullable Boolean innodbRollbackOnTimeout) {
 
             this.innodbRollbackOnTimeout = innodbRollbackOnTimeout;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder innodbSortBufferSize(@Nullable Integer innodbSortBufferSize) {
+
+            this.innodbSortBufferSize = innodbSortBufferSize;
             return this;
         }
         @CustomType.Setter
@@ -1170,6 +1338,12 @@ public final class MySqlMysqlUserConfigMysql {
             return this;
         }
         @CustomType.Setter
+        public Builder schemaDefinitionCache(@Nullable Integer schemaDefinitionCache) {
+
+            this.schemaDefinitionCache = schemaDefinitionCache;
+            return this;
+        }
+        @CustomType.Setter
         public Builder slowQueryLog(@Nullable Boolean slowQueryLog) {
 
             this.slowQueryLog = slowQueryLog;
@@ -1194,6 +1368,12 @@ public final class MySqlMysqlUserConfigMysql {
             return this;
         }
         @CustomType.Setter
+        public Builder tablespaceDefinitionCache(@Nullable Integer tablespaceDefinitionCache) {
+
+            this.tablespaceDefinitionCache = tablespaceDefinitionCache;
+            return this;
+        }
+        @CustomType.Setter
         public Builder tmpTableSize(@Nullable Integer tmpTableSize) {
 
             this.tmpTableSize = tmpTableSize;
@@ -1214,22 +1394,28 @@ public final class MySqlMysqlUserConfigMysql {
         public MySqlMysqlUserConfigMysql build() {
             final var _resultValue = new MySqlMysqlUserConfigMysql();
             _resultValue.automaticSpPrivileges = automaticSpPrivileges;
+            _resultValue.collationServer = collationServer;
             _resultValue.connectTimeout = connectTimeout;
             _resultValue.defaultTimeZone = defaultTimeZone;
             _resultValue.divPrecisionIncrement = divPrecisionIncrement;
             _resultValue.endMarkersInJson = endMarkersInJson;
             _resultValue.eqRangeIndexDiveLimit = eqRangeIndexDiveLimit;
+            _resultValue.eventScheduler = eventScheduler;
             _resultValue.groupConcatMaxLen = groupConcatMaxLen;
             _resultValue.informationSchemaStatsExpiry = informationSchemaStatsExpiry;
             _resultValue.innodbAdaptiveHashIndex = innodbAdaptiveHashIndex;
             _resultValue.innodbChangeBufferMaxSize = innodbChangeBufferMaxSize;
+            _resultValue.innodbChangeBuffering = innodbChangeBuffering;
             _resultValue.innodbFlushNeighbors = innodbFlushNeighbors;
+            _resultValue.innodbFtCacheSize = innodbFtCacheSize;
             _resultValue.innodbFtEnableStopword = innodbFtEnableStopword;
             _resultValue.innodbFtMaxTokenSize = innodbFtMaxTokenSize;
             _resultValue.innodbFtMinTokenSize = innodbFtMinTokenSize;
             _resultValue.innodbFtNumWordOptimize = innodbFtNumWordOptimize;
             _resultValue.innodbFtResultCacheLimit = innodbFtResultCacheLimit;
             _resultValue.innodbFtServerStopwordTable = innodbFtServerStopwordTable;
+            _resultValue.innodbFtSortPllDegree = innodbFtSortPllDegree;
+            _resultValue.innodbFtTotalCacheSize = innodbFtTotalCacheSize;
             _resultValue.innodbFtUserStopwordTable = innodbFtUserStopwordTable;
             _resultValue.innodbIoCapacity = innodbIoCapacity;
             _resultValue.innodbIoCapacityMax = innodbIoCapacityMax;
@@ -1244,6 +1430,7 @@ public final class MySqlMysqlUserConfigMysql {
             _resultValue.innodbPrintAllDeadlocks = innodbPrintAllDeadlocks;
             _resultValue.innodbReadIoThreads = innodbReadIoThreads;
             _resultValue.innodbRollbackOnTimeout = innodbRollbackOnTimeout;
+            _resultValue.innodbSortBufferSize = innodbSortBufferSize;
             _resultValue.innodbThreadConcurrency = innodbThreadConcurrency;
             _resultValue.innodbWriteIoThreads = innodbWriteIoThreads;
             _resultValue.interactiveTimeout = interactiveTimeout;
@@ -1265,10 +1452,12 @@ public final class MySqlMysqlUserConfigMysql {
             _resultValue.optimizerSwitch = optimizerSwitch;
             _resultValue.performanceSchemaEventsStatementsHistorySize = performanceSchemaEventsStatementsHistorySize;
             _resultValue.relayLogSpaceLimit = relayLogSpaceLimit;
+            _resultValue.schemaDefinitionCache = schemaDefinitionCache;
             _resultValue.slowQueryLog = slowQueryLog;
             _resultValue.sortBufferSize = sortBufferSize;
             _resultValue.sqlMode = sqlMode;
             _resultValue.sqlRequirePrimaryKey = sqlRequirePrimaryKey;
+            _resultValue.tablespaceDefinitionCache = tablespaceDefinitionCache;
             _resultValue.tmpTableSize = tmpTableSize;
             _resultValue.waitTimeout = waitTimeout;
             _resultValue.windowingUseHighPrecision = windowingUseHighPrecision;

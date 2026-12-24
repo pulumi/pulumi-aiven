@@ -97,7 +97,7 @@ namespace Pulumi.Aiven
         private List<Inputs.GetKafkaTopicConfigArgs>? _configs;
 
         /// <summary>
-        /// [Advanced parameters](https://aiven.io/docs/products/kafka/reference/advanced-params) to configure topics. Removing the block won't reset the topic configuration to default values. Instead, the topic will retain its last known configuration.
+        /// [Advanced parameters](https://aiven.io/docs/products/kafka/reference/advanced-params) to configure topics. Removing the block won't reset the topic configuration to default values. Instead, the topic will retain its last known configuration
         /// </summary>
         public List<Inputs.GetKafkaTopicConfigArgs> Configs
         {
@@ -121,7 +121,7 @@ namespace Pulumi.Aiven
         private List<Inputs.GetKafkaTopicTagArgs>? _tags;
 
         /// <summary>
-        /// Topic tags.
+        /// Topic tags
         /// </summary>
         public List<Inputs.GetKafkaTopicTagArgs> Tags
         {
@@ -150,7 +150,7 @@ namespace Pulumi.Aiven
         private InputList<Inputs.GetKafkaTopicConfigInputArgs>? _configs;
 
         /// <summary>
-        /// [Advanced parameters](https://aiven.io/docs/products/kafka/reference/advanced-params) to configure topics. Removing the block won't reset the topic configuration to default values. Instead, the topic will retain its last known configuration.
+        /// [Advanced parameters](https://aiven.io/docs/products/kafka/reference/advanced-params) to configure topics. Removing the block won't reset the topic configuration to default values. Instead, the topic will retain its last known configuration
         /// </summary>
         public InputList<Inputs.GetKafkaTopicConfigInputArgs> Configs
         {
@@ -174,7 +174,7 @@ namespace Pulumi.Aiven
         private InputList<Inputs.GetKafkaTopicTagInputArgs>? _tags;
 
         /// <summary>
-        /// Topic tags.
+        /// Topic tags
         /// </summary>
         public InputList<Inputs.GetKafkaTopicTagInputArgs> Tags
         {
@@ -202,7 +202,7 @@ namespace Pulumi.Aiven
     public sealed class GetKafkaTopicResult
     {
         /// <summary>
-        /// [Advanced parameters](https://aiven.io/docs/products/kafka/reference/advanced-params) to configure topics. Removing the block won't reset the topic configuration to default values. Instead, the topic will retain its last known configuration.
+        /// [Advanced parameters](https://aiven.io/docs/products/kafka/reference/advanced-params) to configure topics. Removing the block won't reset the topic configuration to default values. Instead, the topic will retain its last known configuration
         /// </summary>
         public readonly ImmutableArray<Outputs.GetKafkaTopicConfigResult> Configs;
         /// <summary>
@@ -230,11 +230,11 @@ namespace Pulumi.Aiven
         /// </summary>
         public readonly string ServiceName;
         /// <summary>
-        /// Topic tags.
+        /// Topic tags
         /// </summary>
         public readonly ImmutableArray<Outputs.GetKafkaTopicTagResult> Tags;
         /// <summary>
-        /// Client-side deletion protection that prevents the resource from being deleted by Terraform. **Resource can still be deleted in the Aiven Console**. The default value is `False`. **Deprecated**: Instead, use `PreventDestroy`
+        /// Client-side deletion protection that prevents the resource from being deleted by Terraform. **Resource can still be deleted in the Aiven Console**. The default value is `False`. **Deprecated**: Instead, use `PreventDestroy`.
         /// </summary>
         [Obsolete(@"Instead, use [`PreventDestroy`](https://developer.hashicorp.com/terraform/tutorials/state/resource-lifecycle#prevent-resource-deletion)")]
         public readonly bool TerminationProtection;

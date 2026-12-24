@@ -14,19 +14,19 @@ namespace Pulumi.Aiven.Outputs
     public sealed class ServiceIntegrationEndpointExternalAwsCloudwatchLogsUserConfig
     {
         /// <summary>
-        /// AWS access key. Required permissions are logs:CreateLogGroup, logs:CreateLogStream, logs:PutLogEvents and logs:DescribeLogStreams. Example: `AAAAAAAAAAAAAAAAAAAA`.
+        /// AWS access key. Required permissions are logs:CreateLogGroup, logs:CreateLogStream, logs:PutLogEvents and logs:DescribeLogStreams. Maximum length: `4096`. Example: `AAAAAAAAAAAAAAAAAAAA`.
         /// </summary>
         public readonly string AccessKey;
         /// <summary>
-        /// AWS CloudWatch log group name. Example: `my-log-group`.
+        /// AWS CloudWatch log group name. Length must be between `1` and `512`. Must match pattern: `^[\.-_/#A-Za-z0-9]+$`. Example: `my-log-group`.
         /// </summary>
         public readonly string? LogGroupName;
         /// <summary>
-        /// AWS region. Example: `us-east-1`.
+        /// AWS region. Maximum length: `32`. Example: `us-east-1`.
         /// </summary>
         public readonly string Region;
         /// <summary>
-        /// AWS secret key. Example: `AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA`.
+        /// AWS secret key. Maximum length: `4096`. Example: `AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA`.
         /// </summary>
         public readonly string SecretKey;
 

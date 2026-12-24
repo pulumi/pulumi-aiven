@@ -11,14 +11,14 @@ import java.util.Objects;
 @CustomType
 public final class ServiceIntegrationClickhouseKafkaUserConfigTableTopic {
     /**
-     * @return The name of the Kafka topic to read messages from or write messages to. The topic must exist in the Kafka cluster. Example: `topicName`.
+     * @return The name of the Kafka topic to read messages from or write messages to. The topic must exist in the Kafka cluster. Length must be between `1` and `249`. Example: `topicName`.
      * 
      */
     private String name;
 
     private ServiceIntegrationClickhouseKafkaUserConfigTableTopic() {}
     /**
-     * @return The name of the Kafka topic to read messages from or write messages to. The topic must exist in the Kafka cluster. Example: `topicName`.
+     * @return The name of the Kafka topic to read messages from or write messages to. The topic must exist in the Kafka cluster. Length must be between `1` and `249`. Example: `topicName`.
      * 
      */
     public String name() {

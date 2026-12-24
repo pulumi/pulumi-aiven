@@ -14,19 +14,19 @@ namespace Pulumi.Aiven.Outputs
     public sealed class ServiceIntegrationEndpointExternalSchemaRegistryUserConfig
     {
         /// <summary>
-        /// Enum: `Basic`, `None`. Authentication method.
+        /// Authentication method. The possible values are `Basic` and `None`.
         /// </summary>
         public readonly string Authentication;
         /// <summary>
-        /// Basic authentication password. Example: `Zm9vYg==`.
+        /// Basic authentication password. Maximum length: `256`. Example: `Zm9vYg==`.
         /// </summary>
         public readonly string? BasicAuthPassword;
         /// <summary>
-        /// Basic authentication user name. Example: `Avnadmin`.
+        /// Basic authentication user name. Maximum length: `256`. Example: `Avnadmin`.
         /// </summary>
         public readonly string? BasicAuthUsername;
         /// <summary>
-        /// Schema Registry URL. Example: `https://schema-registry.kafka.company.com:28419`.
+        /// Schema Registry URL. Maximum length: `2048`. Example: `https://schema-registry.kafka.company.com:28419`.
         /// </summary>
         public readonly string Url;
 

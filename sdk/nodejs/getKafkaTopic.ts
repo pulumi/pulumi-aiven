@@ -39,7 +39,7 @@ export function getKafkaTopic(args: GetKafkaTopicArgs, opts?: pulumi.InvokeOptio
  */
 export interface GetKafkaTopicArgs {
     /**
-     * [Advanced parameters](https://aiven.io/docs/products/kafka/reference/advanced-params) to configure topics. Removing the block won't reset the topic configuration to default values. Instead, the topic will retain its last known configuration.
+     * [Advanced parameters](https://aiven.io/docs/products/kafka/reference/advanced-params) to configure topics. Removing the block won't reset the topic configuration to default values. Instead, the topic will retain its last known configuration
      */
     configs?: inputs.GetKafkaTopicConfig[];
     /**
@@ -51,7 +51,7 @@ export interface GetKafkaTopicArgs {
      */
     serviceName: string;
     /**
-     * Topic tags.
+     * Topic tags
      */
     tags?: inputs.GetKafkaTopicTag[];
     timeouts?: inputs.GetKafkaTopicTimeouts;
@@ -66,7 +66,7 @@ export interface GetKafkaTopicArgs {
  */
 export interface GetKafkaTopicResult {
     /**
-     * [Advanced parameters](https://aiven.io/docs/products/kafka/reference/advanced-params) to configure topics. Removing the block won't reset the topic configuration to default values. Instead, the topic will retain its last known configuration.
+     * [Advanced parameters](https://aiven.io/docs/products/kafka/reference/advanced-params) to configure topics. Removing the block won't reset the topic configuration to default values. Instead, the topic will retain its last known configuration
      */
     readonly configs?: outputs.GetKafkaTopicConfig[];
     /**
@@ -94,11 +94,11 @@ export interface GetKafkaTopicResult {
      */
     readonly serviceName: string;
     /**
-     * Topic tags.
+     * Topic tags
      */
     readonly tags?: outputs.GetKafkaTopicTag[];
     /**
-     * Client-side deletion protection that prevents the resource from being deleted by Terraform. **Resource can still be deleted in the Aiven Console**. The default value is `false`. **Deprecated**: Instead, use `preventDestroy`
+     * Client-side deletion protection that prevents the resource from being deleted by Terraform. **Resource can still be deleted in the Aiven Console**. The default value is `false`. **Deprecated**: Instead, use `preventDestroy`.
      *
      * @deprecated Instead, use [`preventDestroy`](https://developer.hashicorp.com/terraform/tutorials/state/resource-lifecycle#prevent-resource-deletion)
      */
@@ -146,7 +146,7 @@ export function getKafkaTopicOutput(args: GetKafkaTopicOutputArgs, opts?: pulumi
  */
 export interface GetKafkaTopicOutputArgs {
     /**
-     * [Advanced parameters](https://aiven.io/docs/products/kafka/reference/advanced-params) to configure topics. Removing the block won't reset the topic configuration to default values. Instead, the topic will retain its last known configuration.
+     * [Advanced parameters](https://aiven.io/docs/products/kafka/reference/advanced-params) to configure topics. Removing the block won't reset the topic configuration to default values. Instead, the topic will retain its last known configuration
      */
     configs?: pulumi.Input<pulumi.Input<inputs.GetKafkaTopicConfigArgs>[] | undefined>;
     /**
@@ -158,7 +158,7 @@ export interface GetKafkaTopicOutputArgs {
      */
     serviceName: pulumi.Input<string>;
     /**
-     * Topic tags.
+     * Topic tags
      */
     tags?: pulumi.Input<pulumi.Input<inputs.GetKafkaTopicTagArgs>[] | undefined>;
     timeouts?: pulumi.Input<inputs.GetKafkaTopicTimeoutsArgs | undefined>;

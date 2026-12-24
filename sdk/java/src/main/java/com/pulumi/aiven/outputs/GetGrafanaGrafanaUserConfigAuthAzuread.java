@@ -45,6 +45,16 @@ public final class GetGrafanaGrafanaUserConfigAuthAzuread {
      */
     private String clientSecret;
     /**
+     * @return Map Azure AD groups to Grafana organizations and roles. Each entry is `&lt;group object ID&gt;:&lt;organization ID&gt;:&lt;role&gt;`. Use `*` as the group to match all users, or as the organization to match all organizations. The role defaults to Viewer. Users matching at least one entry are removed from organizations they are not mapped to.
+     * 
+     */
+    private @Nullable List<String> orgMappings;
+    /**
+     * @return Stop automatically syncing user organizations and roles at sign-in.
+     * 
+     */
+    private @Nullable Boolean skipOrgRoleSync;
+    /**
      * @return Token URL. Example: `https://login.microsoftonline.com/&lt;AZURE_TENANT_ID&gt;/oauth2/v2.0/token`.
      * 
      */
@@ -94,6 +104,20 @@ public final class GetGrafanaGrafanaUserConfigAuthAzuread {
         return this.clientSecret;
     }
     /**
+     * @return Map Azure AD groups to Grafana organizations and roles. Each entry is `&lt;group object ID&gt;:&lt;organization ID&gt;:&lt;role&gt;`. Use `*` as the group to match all users, or as the organization to match all organizations. The role defaults to Viewer. Users matching at least one entry are removed from organizations they are not mapped to.
+     * 
+     */
+    public List<String> orgMappings() {
+        return this.orgMappings == null ? List.of() : this.orgMappings;
+    }
+    /**
+     * @return Stop automatically syncing user organizations and roles at sign-in.
+     * 
+     */
+    public Optional<Boolean> skipOrgRoleSync() {
+        return Optional.ofNullable(this.skipOrgRoleSync);
+    }
+    /**
      * @return Token URL. Example: `https://login.microsoftonline.com/&lt;AZURE_TENANT_ID&gt;/oauth2/v2.0/token`.
      * 
      */
@@ -116,6 +140,8 @@ public final class GetGrafanaGrafanaUserConfigAuthAzuread {
         private String authUrl;
         private String clientId;
         private String clientSecret;
+        private @Nullable List<String> orgMappings;
+        private @Nullable Boolean skipOrgRoleSync;
         private String tokenUrl;
         public Builder() {}
         public Builder(GetGrafanaGrafanaUserConfigAuthAzuread defaults) {
@@ -126,6 +152,8 @@ public final class GetGrafanaGrafanaUserConfigAuthAzuread {
     	      this.authUrl = defaults.authUrl;
     	      this.clientId = defaults.clientId;
     	      this.clientSecret = defaults.clientSecret;
+    	      this.orgMappings = defaults.orgMappings;
+    	      this.skipOrgRoleSync = defaults.skipOrgRoleSync;
     	      this.tokenUrl = defaults.tokenUrl;
         }
 
@@ -178,6 +206,21 @@ public final class GetGrafanaGrafanaUserConfigAuthAzuread {
             return this;
         }
         @CustomType.Setter
+        public Builder orgMappings(@Nullable List<String> orgMappings) {
+
+            this.orgMappings = orgMappings;
+            return this;
+        }
+        public Builder orgMappings(String... orgMappings) {
+            return orgMappings(List.of(orgMappings));
+        }
+        @CustomType.Setter
+        public Builder skipOrgRoleSync(@Nullable Boolean skipOrgRoleSync) {
+
+            this.skipOrgRoleSync = skipOrgRoleSync;
+            return this;
+        }
+        @CustomType.Setter
         public Builder tokenUrl(String tokenUrl) {
             if (tokenUrl == null) {
               throw new MissingRequiredPropertyException("GetGrafanaGrafanaUserConfigAuthAzuread", "tokenUrl");
@@ -193,6 +236,8 @@ public final class GetGrafanaGrafanaUserConfigAuthAzuread {
             _resultValue.authUrl = authUrl;
             _resultValue.clientId = clientId;
             _resultValue.clientSecret = clientSecret;
+            _resultValue.orgMappings = orgMappings;
+            _resultValue.skipOrgRoleSync = skipOrgRoleSync;
             _resultValue.tokenUrl = tokenUrl;
             return _resultValue;
         }

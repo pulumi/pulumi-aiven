@@ -4,26 +4,25 @@
 package com.pulumi.aiven.outputs;
 
 import com.pulumi.core.annotations.CustomType;
+import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
 import java.util.Objects;
-import java.util.Optional;
-import javax.annotation.Nullable;
 
 @CustomType
 public final class GetServiceIntegrationFlinkExternalPostgresqlUserConfig {
     /**
-     * @return Enum: `unspecified`. If stringtype is set to unspecified, parameters will be sent to the server as untyped values.
+     * @return If stringtype is set to unspecified, parameters will be sent to the server as untyped values. The possible value is `unspecified`.
      * 
      */
-    private @Nullable String stringtype;
+    private String stringtype;
 
     private GetServiceIntegrationFlinkExternalPostgresqlUserConfig() {}
     /**
-     * @return Enum: `unspecified`. If stringtype is set to unspecified, parameters will be sent to the server as untyped values.
+     * @return If stringtype is set to unspecified, parameters will be sent to the server as untyped values. The possible value is `unspecified`.
      * 
      */
-    public Optional<String> stringtype() {
-        return Optional.ofNullable(this.stringtype);
+    public String stringtype() {
+        return this.stringtype;
     }
 
     public static Builder builder() {
@@ -35,7 +34,7 @@ public final class GetServiceIntegrationFlinkExternalPostgresqlUserConfig {
     }
     @CustomType.Builder
     public static final class Builder {
-        private @Nullable String stringtype;
+        private String stringtype;
         public Builder() {}
         public Builder(GetServiceIntegrationFlinkExternalPostgresqlUserConfig defaults) {
     	      Objects.requireNonNull(defaults);
@@ -43,8 +42,10 @@ public final class GetServiceIntegrationFlinkExternalPostgresqlUserConfig {
         }
 
         @CustomType.Setter
-        public Builder stringtype(@Nullable String stringtype) {
-
+        public Builder stringtype(String stringtype) {
+            if (stringtype == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationFlinkExternalPostgresqlUserConfig", "stringtype");
+            }
             this.stringtype = stringtype;
             return this;
         }

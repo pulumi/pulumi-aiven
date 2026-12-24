@@ -21,14 +21,16 @@ import * as utilities from "./utilities";
  * import * as pulumi from "@pulumi/pulumi";
  * import * as aiven from "@pulumi/aiven";
  *
- * const exampleOrganization = new aiven.Organization("example", {name: "Aiven Ltd"});
- * const example = new aiven.OrganizationPermission("example", {
+ * const example = aiven.getOrganization({
+ *     name: "Aiven Ltd",
+ * });
+ * const exampleOrganizationPermission = new aiven.OrganizationPermission("example", {
  *     permissions: [{
  *         principalId: "u12345",
  *         permissions: ["read_only"],
  *         principalType: "user",
  *     }],
- *     organizationId: exampleOrganization.id,
+ *     organizationId: example.then(example => example.id),
  *     resourceType: "organization",
  *     resourceId: "foo",
  * });
@@ -39,6 +41,8 @@ import * as utilities from "./utilities";
  * ```sh
  * $ pulumi import aiven:index/organizationPermission:OrganizationPermission example ORGANIZATION_ID/RESOURCE_TYPE/RESOURCE_ID
  * ```
+ *
+ * With Terraform 1.12 or later, you can also import using resource identity:
  */
 export class OrganizationPermission extends pulumi.CustomResource {
     /**
@@ -84,7 +88,7 @@ export class OrganizationPermission extends pulumi.CustomResource {
      */
     declare public readonly organizationId: pulumi.Output<string>;
     /**
-     * List of roles to set.
+     * List of roles to set
      */
     declare public readonly permissions: pulumi.Output<outputs.OrganizationPermissionPermission[]>;
     /**
@@ -149,7 +153,7 @@ export interface OrganizationPermissionState {
      */
     organizationId?: pulumi.Input<string | undefined>;
     /**
-     * List of roles to set.
+     * List of roles to set
      */
     permissions?: pulumi.Input<pulumi.Input<inputs.OrganizationPermissionPermission>[] | undefined>;
     /**
@@ -172,7 +176,7 @@ export interface OrganizationPermissionArgs {
      */
     organizationId: pulumi.Input<string>;
     /**
-     * List of roles to set.
+     * List of roles to set
      */
     permissions: pulumi.Input<pulumi.Input<inputs.OrganizationPermissionPermission>[]>;
     /**

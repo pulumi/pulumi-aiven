@@ -16,14 +16,14 @@ public final class ServiceIntegrationEndpointJolokiaUserConfigArgs extends com.p
     public static final ServiceIntegrationEndpointJolokiaUserConfigArgs Empty = new ServiceIntegrationEndpointJolokiaUserConfigArgs();
 
     /**
-     * Jolokia basic authentication password. Example: `yhfBNFii4C`.
+     * Jolokia basic authentication password. Length must be between `8` and `64`. Example: `yhfBNFii4C`.
      * 
      */
     @Import(name="basicAuthPassword")
     private @Nullable Output<String> basicAuthPassword;
 
     /**
-     * @return Jolokia basic authentication password. Example: `yhfBNFii4C`.
+     * @return Jolokia basic authentication password. Length must be between `8` and `64`. Example: `yhfBNFii4C`.
      * 
      */
     public Optional<Output<String>> basicAuthPassword() {
@@ -31,14 +31,14 @@ public final class ServiceIntegrationEndpointJolokiaUserConfigArgs extends com.p
     }
 
     /**
-     * Jolokia basic authentication username. Example: `jol48k51`.
+     * Jolokia basic authentication username. Length must be between `5` and `32`. Must match pattern: `^[a-z0-9-{@literal @}_]{5,32}$`. Example: `jol48k51`.
      * 
      */
     @Import(name="basicAuthUsername")
     private @Nullable Output<String> basicAuthUsername;
 
     /**
-     * @return Jolokia basic authentication username. Example: `jol48k51`.
+     * @return Jolokia basic authentication username. Length must be between `5` and `32`. Must match pattern: `^[a-z0-9-{@literal @}_]{5,32}$`. Example: `jol48k51`.
      * 
      */
     public Optional<Output<String>> basicAuthUsername() {
@@ -71,7 +71,7 @@ public final class ServiceIntegrationEndpointJolokiaUserConfigArgs extends com.p
         }
 
         /**
-         * @param basicAuthPassword Jolokia basic authentication password. Example: `yhfBNFii4C`.
+         * @param basicAuthPassword Jolokia basic authentication password. Length must be between `8` and `64`. Example: `yhfBNFii4C`.
          * 
          * @return builder
          * 
@@ -82,7 +82,7 @@ public final class ServiceIntegrationEndpointJolokiaUserConfigArgs extends com.p
         }
 
         /**
-         * @param basicAuthPassword Jolokia basic authentication password. Example: `yhfBNFii4C`.
+         * @param basicAuthPassword Jolokia basic authentication password. Length must be between `8` and `64`. Example: `yhfBNFii4C`.
          * 
          * @return builder
          * 
@@ -92,7 +92,7 @@ public final class ServiceIntegrationEndpointJolokiaUserConfigArgs extends com.p
         }
 
         /**
-         * @param basicAuthUsername Jolokia basic authentication username. Example: `jol48k51`.
+         * @param basicAuthUsername Jolokia basic authentication username. Length must be between `5` and `32`. Must match pattern: `^[a-z0-9-{@literal @}_]{5,32}$`. Example: `jol48k51`.
          * 
          * @return builder
          * 
@@ -103,7 +103,7 @@ public final class ServiceIntegrationEndpointJolokiaUserConfigArgs extends com.p
         }
 
         /**
-         * @param basicAuthUsername Jolokia basic authentication username. Example: `jol48k51`.
+         * @param basicAuthUsername Jolokia basic authentication username. Length must be between `5` and `32`. Must match pattern: `^[a-z0-9-{@literal @}_]{5,32}$`. Example: `jol48k51`.
          * 
          * @return builder
          * 

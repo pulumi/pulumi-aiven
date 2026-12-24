@@ -30,10 +30,26 @@ public final class ServiceIntegrationRsyslogUserConfigArgs extends com.pulumi.re
         return Optional.ofNullable(this.escapeNewlines);
     }
 
+    /**
+     * Per-service override for octet-counted framing (RFC 6587 section `3.4.1`). When set, it overrides the rsyslog endpoint setting for this service. When unset, the endpoint setting applies.
+     * 
+     */
+    @Import(name="octetCountedFraming")
+    private @Nullable Output<Boolean> octetCountedFraming;
+
+    /**
+     * @return Per-service override for octet-counted framing (RFC 6587 section `3.4.1`). When set, it overrides the rsyslog endpoint setting for this service. When unset, the endpoint setting applies.
+     * 
+     */
+    public Optional<Output<Boolean>> octetCountedFraming() {
+        return Optional.ofNullable(this.octetCountedFraming);
+    }
+
     private ServiceIntegrationRsyslogUserConfigArgs() {}
 
     private ServiceIntegrationRsyslogUserConfigArgs(ServiceIntegrationRsyslogUserConfigArgs $) {
         this.escapeNewlines = $.escapeNewlines;
+        this.octetCountedFraming = $.octetCountedFraming;
     }
 
     public static Builder builder() {
@@ -73,6 +89,27 @@ public final class ServiceIntegrationRsyslogUserConfigArgs extends com.pulumi.re
          */
         public Builder escapeNewlines(Boolean escapeNewlines) {
             return escapeNewlines(Output.of(escapeNewlines));
+        }
+
+        /**
+         * @param octetCountedFraming Per-service override for octet-counted framing (RFC 6587 section `3.4.1`). When set, it overrides the rsyslog endpoint setting for this service. When unset, the endpoint setting applies.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder octetCountedFraming(@Nullable Output<Boolean> octetCountedFraming) {
+            $.octetCountedFraming = octetCountedFraming;
+            return this;
+        }
+
+        /**
+         * @param octetCountedFraming Per-service override for octet-counted framing (RFC 6587 section `3.4.1`). When set, it overrides the rsyslog endpoint setting for this service. When unset, the endpoint setting applies.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder octetCountedFraming(Boolean octetCountedFraming) {
+            return octetCountedFraming(Output.of(octetCountedFraming));
         }
 
         public ServiceIntegrationRsyslogUserConfigArgs build() {

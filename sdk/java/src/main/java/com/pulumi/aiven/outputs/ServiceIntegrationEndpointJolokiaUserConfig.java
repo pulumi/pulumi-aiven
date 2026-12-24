@@ -12,26 +12,26 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ServiceIntegrationEndpointJolokiaUserConfig {
     /**
-     * @return Jolokia basic authentication password. Example: `yhfBNFii4C`.
+     * @return Jolokia basic authentication password. Length must be between `8` and `64`. Example: `yhfBNFii4C`.
      * 
      */
     private @Nullable String basicAuthPassword;
     /**
-     * @return Jolokia basic authentication username. Example: `jol48k51`.
+     * @return Jolokia basic authentication username. Length must be between `5` and `32`. Must match pattern: `^[a-z0-9-{@literal @}_]{5,32}$`. Example: `jol48k51`.
      * 
      */
     private @Nullable String basicAuthUsername;
 
     private ServiceIntegrationEndpointJolokiaUserConfig() {}
     /**
-     * @return Jolokia basic authentication password. Example: `yhfBNFii4C`.
+     * @return Jolokia basic authentication password. Length must be between `8` and `64`. Example: `yhfBNFii4C`.
      * 
      */
     public Optional<String> basicAuthPassword() {
         return Optional.ofNullable(this.basicAuthPassword);
     }
     /**
-     * @return Jolokia basic authentication username. Example: `jol48k51`.
+     * @return Jolokia basic authentication username. Length must be between `5` and `32`. Must match pattern: `^[a-z0-9-{@literal @}_]{5,32}$`. Example: `jol48k51`.
      * 
      */
     public Optional<String> basicAuthUsername() {

@@ -24,6 +24,7 @@ import com.pulumi.aiven.inputs.ServiceIntegrationEndpointJolokiaUserConfigArgs;
 import com.pulumi.aiven.inputs.ServiceIntegrationEndpointOpentelemetryUserConfigArgs;
 import com.pulumi.aiven.inputs.ServiceIntegrationEndpointPrometheusUserConfigArgs;
 import com.pulumi.aiven.inputs.ServiceIntegrationEndpointRsyslogUserConfigArgs;
+import com.pulumi.aiven.inputs.ServiceIntegrationEndpointTimeoutsArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import java.lang.String;
@@ -68,14 +69,14 @@ public final class ServiceIntegrationEndpointState extends com.pulumi.resources.
     }
 
     /**
-     * Backend configuration for the endpoint.
+     * Service integration endpoint backend settings.
      * 
      */
     @Import(name="endpointConfig")
     private @Nullable Output<Map<String,String>> endpointConfig;
 
     /**
-     * @return Backend configuration for the endpoint.
+     * @return Service integration endpoint backend settings.
      * 
      */
     public Optional<Output<Map<String,String>>> endpointConfig() {
@@ -83,14 +84,29 @@ public final class ServiceIntegrationEndpointState extends com.pulumi.resources.
     }
 
     /**
-     * Name of the service integration endpoint.
+     * Integration endpoint ID.
+     * 
+     */
+    @Import(name="endpointId")
+    private @Nullable Output<String> endpointId;
+
+    /**
+     * @return Integration endpoint ID.
+     * 
+     */
+    public Optional<Output<String>> endpointId() {
+        return Optional.ofNullable(this.endpointId);
+    }
+
+    /**
+     * Integration endpoint name. Length must be between `1` and `40`. Changing this property forces recreation of the resource.
      * 
      */
     @Import(name="endpointName")
     private @Nullable Output<String> endpointName;
 
     /**
-     * @return Name of the service integration endpoint.
+     * @return Integration endpoint name. Length must be between `1` and `40`. Changing this property forces recreation of the resource.
      * 
      */
     public Optional<Output<String>> endpointName() {
@@ -98,14 +114,14 @@ public final class ServiceIntegrationEndpointState extends com.pulumi.resources.
     }
 
     /**
-     * The type of service integration endpoint. The possible values are `autoscaler`, `datadog`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalAwsS3`, `externalAzureBlobStorage`, `externalClickhouse`, `externalElasticsearchLogs`, `externalGoogleCloudBigquery`, `externalGoogleCloudLogging`, `externalKafka`, `externalMysql`, `externalObjectStorageConfig`, `externalOpensearchLogs`, `externalPostgresql`, `externalPrometheus`, `externalRedis`, `externalSchemaRegistry`, `externalSumologicLogs`, `jolokia`, `opentelemetry`, `prometheus` and `rsyslog`.
+     * Service integration endpoint type. The possible values are `autoscaler`, `datadog`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalAwsS3`, `externalAzureBlobStorage`, `externalClickhouse`, `externalElasticsearchLogs`, `externalGoogleCloudBigquery`, `externalGoogleCloudLogging`, `externalKafka`, `externalMysql`, `externalObjectStorageConfig`, `externalOpensearchLogs`, `externalPostgresql`, `externalPrometheus`, `externalRedis`, `externalSchemaRegistry`, `externalSumologicLogs`, `jolokia`, `opentelemetry`, `prometheus` and `rsyslog`. Changing this property forces recreation of the resource.
      * 
      */
     @Import(name="endpointType")
     private @Nullable Output<String> endpointType;
 
     /**
-     * @return The type of service integration endpoint. The possible values are `autoscaler`, `datadog`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalAwsS3`, `externalAzureBlobStorage`, `externalClickhouse`, `externalElasticsearchLogs`, `externalGoogleCloudBigquery`, `externalGoogleCloudLogging`, `externalKafka`, `externalMysql`, `externalObjectStorageConfig`, `externalOpensearchLogs`, `externalPostgresql`, `externalPrometheus`, `externalRedis`, `externalSchemaRegistry`, `externalSumologicLogs`, `jolokia`, `opentelemetry`, `prometheus` and `rsyslog`.
+     * @return Service integration endpoint type. The possible values are `autoscaler`, `datadog`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalAwsS3`, `externalAzureBlobStorage`, `externalClickhouse`, `externalElasticsearchLogs`, `externalGoogleCloudBigquery`, `externalGoogleCloudLogging`, `externalKafka`, `externalMysql`, `externalObjectStorageConfig`, `externalOpensearchLogs`, `externalPostgresql`, `externalPrometheus`, `externalRedis`, `externalSchemaRegistry`, `externalSumologicLogs`, `jolokia`, `opentelemetry`, `prometheus` and `rsyslog`. Changing this property forces recreation of the resource.
      * 
      */
     public Optional<Output<String>> endpointType() {
@@ -368,14 +384,14 @@ public final class ServiceIntegrationEndpointState extends com.pulumi.resources.
     }
 
     /**
-     * Project the service integration endpoint is in.
+     * Project name. Changing this property forces recreation of the resource.
      * 
      */
     @Import(name="project")
     private @Nullable Output<String> project;
 
     /**
-     * @return Project the service integration endpoint is in.
+     * @return Project name. Changing this property forces recreation of the resource.
      * 
      */
     public Optional<Output<String>> project() {
@@ -412,12 +428,20 @@ public final class ServiceIntegrationEndpointState extends com.pulumi.resources.
         return Optional.ofNullable(this.rsyslogUserConfig);
     }
 
+    @Import(name="timeouts")
+    private @Nullable Output<ServiceIntegrationEndpointTimeoutsArgs> timeouts;
+
+    public Optional<Output<ServiceIntegrationEndpointTimeoutsArgs>> timeouts() {
+        return Optional.ofNullable(this.timeouts);
+    }
+
     private ServiceIntegrationEndpointState() {}
 
     private ServiceIntegrationEndpointState(ServiceIntegrationEndpointState $) {
         this.autoscalerUserConfig = $.autoscalerUserConfig;
         this.datadogUserConfig = $.datadogUserConfig;
         this.endpointConfig = $.endpointConfig;
+        this.endpointId = $.endpointId;
         this.endpointName = $.endpointName;
         this.endpointType = $.endpointType;
         this.externalAwsCloudwatchLogsUserConfig = $.externalAwsCloudwatchLogsUserConfig;
@@ -440,6 +464,7 @@ public final class ServiceIntegrationEndpointState extends com.pulumi.resources.
         this.project = $.project;
         this.prometheusUserConfig = $.prometheusUserConfig;
         this.rsyslogUserConfig = $.rsyslogUserConfig;
+        this.timeouts = $.timeouts;
     }
 
     public static Builder builder() {
@@ -503,7 +528,7 @@ public final class ServiceIntegrationEndpointState extends com.pulumi.resources.
         }
 
         /**
-         * @param endpointConfig Backend configuration for the endpoint.
+         * @param endpointConfig Service integration endpoint backend settings.
          * 
          * @return builder
          * 
@@ -514,7 +539,7 @@ public final class ServiceIntegrationEndpointState extends com.pulumi.resources.
         }
 
         /**
-         * @param endpointConfig Backend configuration for the endpoint.
+         * @param endpointConfig Service integration endpoint backend settings.
          * 
          * @return builder
          * 
@@ -524,7 +549,28 @@ public final class ServiceIntegrationEndpointState extends com.pulumi.resources.
         }
 
         /**
-         * @param endpointName Name of the service integration endpoint.
+         * @param endpointId Integration endpoint ID.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder endpointId(@Nullable Output<String> endpointId) {
+            $.endpointId = endpointId;
+            return this;
+        }
+
+        /**
+         * @param endpointId Integration endpoint ID.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder endpointId(String endpointId) {
+            return endpointId(Output.of(endpointId));
+        }
+
+        /**
+         * @param endpointName Integration endpoint name. Length must be between `1` and `40`. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -535,7 +581,7 @@ public final class ServiceIntegrationEndpointState extends com.pulumi.resources.
         }
 
         /**
-         * @param endpointName Name of the service integration endpoint.
+         * @param endpointName Integration endpoint name. Length must be between `1` and `40`. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -545,7 +591,7 @@ public final class ServiceIntegrationEndpointState extends com.pulumi.resources.
         }
 
         /**
-         * @param endpointType The type of service integration endpoint. The possible values are `autoscaler`, `datadog`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalAwsS3`, `externalAzureBlobStorage`, `externalClickhouse`, `externalElasticsearchLogs`, `externalGoogleCloudBigquery`, `externalGoogleCloudLogging`, `externalKafka`, `externalMysql`, `externalObjectStorageConfig`, `externalOpensearchLogs`, `externalPostgresql`, `externalPrometheus`, `externalRedis`, `externalSchemaRegistry`, `externalSumologicLogs`, `jolokia`, `opentelemetry`, `prometheus` and `rsyslog`.
+         * @param endpointType Service integration endpoint type. The possible values are `autoscaler`, `datadog`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalAwsS3`, `externalAzureBlobStorage`, `externalClickhouse`, `externalElasticsearchLogs`, `externalGoogleCloudBigquery`, `externalGoogleCloudLogging`, `externalKafka`, `externalMysql`, `externalObjectStorageConfig`, `externalOpensearchLogs`, `externalPostgresql`, `externalPrometheus`, `externalRedis`, `externalSchemaRegistry`, `externalSumologicLogs`, `jolokia`, `opentelemetry`, `prometheus` and `rsyslog`. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -556,7 +602,7 @@ public final class ServiceIntegrationEndpointState extends com.pulumi.resources.
         }
 
         /**
-         * @param endpointType The type of service integration endpoint. The possible values are `autoscaler`, `datadog`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalAwsS3`, `externalAzureBlobStorage`, `externalClickhouse`, `externalElasticsearchLogs`, `externalGoogleCloudBigquery`, `externalGoogleCloudLogging`, `externalKafka`, `externalMysql`, `externalObjectStorageConfig`, `externalOpensearchLogs`, `externalPostgresql`, `externalPrometheus`, `externalRedis`, `externalSchemaRegistry`, `externalSumologicLogs`, `jolokia`, `opentelemetry`, `prometheus` and `rsyslog`.
+         * @param endpointType Service integration endpoint type. The possible values are `autoscaler`, `datadog`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalAwsS3`, `externalAzureBlobStorage`, `externalClickhouse`, `externalElasticsearchLogs`, `externalGoogleCloudBigquery`, `externalGoogleCloudLogging`, `externalKafka`, `externalMysql`, `externalObjectStorageConfig`, `externalOpensearchLogs`, `externalPostgresql`, `externalPrometheus`, `externalRedis`, `externalSchemaRegistry`, `externalSumologicLogs`, `jolokia`, `opentelemetry`, `prometheus` and `rsyslog`. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -923,7 +969,7 @@ public final class ServiceIntegrationEndpointState extends com.pulumi.resources.
         }
 
         /**
-         * @param project Project the service integration endpoint is in.
+         * @param project Project name. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -934,7 +980,7 @@ public final class ServiceIntegrationEndpointState extends com.pulumi.resources.
         }
 
         /**
-         * @param project Project the service integration endpoint is in.
+         * @param project Project name. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -983,6 +1029,15 @@ public final class ServiceIntegrationEndpointState extends com.pulumi.resources.
          */
         public Builder rsyslogUserConfig(ServiceIntegrationEndpointRsyslogUserConfigArgs rsyslogUserConfig) {
             return rsyslogUserConfig(Output.of(rsyslogUserConfig));
+        }
+
+        public Builder timeouts(@Nullable Output<ServiceIntegrationEndpointTimeoutsArgs> timeouts) {
+            $.timeouts = timeouts;
+            return this;
+        }
+
+        public Builder timeouts(ServiceIntegrationEndpointTimeoutsArgs timeouts) {
+            return timeouts(Output.of(timeouts));
         }
 
         public ServiceIntegrationEndpointState build() {

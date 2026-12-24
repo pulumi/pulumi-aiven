@@ -7,10 +7,10 @@ import * as outputs from "./types/output";
 import * as utilities from "./utilities";
 
 /**
- * Creates and manages [billing groups](https://aiven.io/docs/platform/concepts/billing-groups) and assigns them to projects.
+ * Reads and deletes existing [billing groups](https://aiven.io/docs/platform/concepts/billing-groups).
  *
  * > **This resource is deprecated**
- * Use `aiven.OrganizationBillingGroup` instead. This resource will be removed in the next major release.
+ * Use `aiven.OrganizationBillingGroup` instead. This resource can't be created or updated, and will be removed in the next major release.
  *
  * ## Example Usage
  *
@@ -20,20 +20,20 @@ import * as utilities from "./utilities";
  *
  * const example = new aiven.BillingGroup("example", {
  *     parentId: "foo",
- *     name: "my billing group",
- *     cardId: "9330c086-8781-11e5-89ff-5404a64abfef",
- *     vatId: "FI27957435",
- *     addressLines: ["Main Street 1"],
+ *     name: "foo",
+ *     cardId: "foo",
+ *     vatId: "foo",
+ *     addressLines: ["foo"],
  *     billingContactEmails: ["jane@example.com"],
- *     billingCurrency: "USD",
+ *     billingCurrency: "AUD",
  *     billingEmails: ["test@example.com"],
- *     billingExtraText: "Purchase order: PO100018",
- *     city: "Helsinki",
- *     company: "My Company",
- *     copyFromBillingGroup: "ffb3f0cd-5532-4eb9-8867-f2cac5823492",
+ *     billingExtraText: "foo",
+ *     city: "foo",
+ *     company: "foo",
+ *     copyFromBillingGroup: "foo",
  *     countryCode: "FI",
  *     state: "foo",
- *     zipCode: "01234",
+ *     zipCode: "foo",
  * });
  * ```
  *
@@ -42,6 +42,8 @@ import * as utilities from "./utilities";
  * ```sh
  * $ pulumi import aiven:index/billingGroup:BillingGroup example BILLING_GROUP_ID
  * ```
+ *
+ * With Terraform 1.12 or later, you can also import using resource identity:
  */
 export class BillingGroup extends pulumi.CustomResource {
     /**
@@ -113,7 +115,7 @@ export class BillingGroup extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly billingGroupId: pulumi.Output<string>;
     /**
-     * Credit card ID. Maximum length: `64`.
+     * Credit card ID.
      */
     declare public readonly cardId: pulumi.Output<string | undefined>;
     /**
@@ -125,11 +127,11 @@ export class BillingGroup extends pulumi.CustomResource {
      */
     declare public readonly company: pulumi.Output<string>;
     /**
-     * Billing group ID. Length must be exactly `36`. Changing this property forces recreation of the resource.
+     * Billing group ID.
      */
     declare public readonly copyFromBillingGroup: pulumi.Output<string | undefined>;
     /**
-     * Two letter country code for billing country. Maximum length: `2`.
+     * Two letter ISO country code. Maximum length: `2`.
      */
     declare public readonly countryCode: pulumi.Output<string>;
     /**
@@ -249,7 +251,7 @@ export interface BillingGroupState {
      */
     billingGroupId?: pulumi.Input<string | undefined>;
     /**
-     * Credit card ID. Maximum length: `64`.
+     * Credit card ID.
      */
     cardId?: pulumi.Input<string | undefined>;
     /**
@@ -261,11 +263,11 @@ export interface BillingGroupState {
      */
     company?: pulumi.Input<string | undefined>;
     /**
-     * Billing group ID. Length must be exactly `36`. Changing this property forces recreation of the resource.
+     * Billing group ID.
      */
     copyFromBillingGroup?: pulumi.Input<string | undefined>;
     /**
-     * Two letter country code for billing country. Maximum length: `2`.
+     * Two letter ISO country code. Maximum length: `2`.
      */
     countryCode?: pulumi.Input<string | undefined>;
     /**
@@ -322,7 +324,7 @@ export interface BillingGroupArgs {
      */
     billingExtraText?: pulumi.Input<string | undefined>;
     /**
-     * Credit card ID. Maximum length: `64`.
+     * Credit card ID.
      */
     cardId?: pulumi.Input<string | undefined>;
     /**
@@ -334,11 +336,11 @@ export interface BillingGroupArgs {
      */
     company?: pulumi.Input<string | undefined>;
     /**
-     * Billing group ID. Length must be exactly `36`. Changing this property forces recreation of the resource.
+     * Billing group ID.
      */
     copyFromBillingGroup?: pulumi.Input<string | undefined>;
     /**
-     * Two letter country code for billing country. Maximum length: `2`.
+     * Two letter ISO country code. Maximum length: `2`.
      */
     countryCode?: pulumi.Input<string | undefined>;
     /**

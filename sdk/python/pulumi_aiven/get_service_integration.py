@@ -14,6 +14,7 @@ else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
 from . import _utilities
 from . import outputs
+from ._inputs import *
 
 __all__ = [
     'GetServiceIntegrationResult',
@@ -27,7 +28,10 @@ class GetServiceIntegrationResult:
     """
     A collection of values returned by getServiceIntegration.
     """
-    def __init__(__self__, clickhouse_credentials_user_configs=None, clickhouse_kafka_user_configs=None, clickhouse_postgresql_user_configs=None, datadog_user_configs=None, destination_endpoint_id=None, destination_service_name=None, destination_service_project=None, external_aws_cloudwatch_logs_user_configs=None, external_aws_cloudwatch_metrics_user_configs=None, external_elasticsearch_logs_user_configs=None, external_opensearch_logs_user_configs=None, flink_external_postgresql_user_configs=None, id=None, integration_id=None, integration_type=None, kafka_connect_user_configs=None, kafka_logs_user_configs=None, kafka_mirrormaker_user_configs=None, logs_user_configs=None, metrics_user_configs=None, project=None, prometheus_user_configs=None, rsyslog_user_configs=None, source_endpoint_id=None, source_service_name=None, source_service_project=None):
+    def __init__(__self__, active=None, clickhouse_credentials_user_configs=None, clickhouse_kafka_user_configs=None, clickhouse_postgresql_user_configs=None, datadog_user_configs=None, description=None, destination_endpoint_id=None, destination_endpoint_name=None, destination_service_name=None, destination_service_project=None, destination_service_type=None, external_aws_cloudwatch_logs_user_configs=None, external_aws_cloudwatch_metrics_user_configs=None, external_elasticsearch_logs_user_configs=None, external_opensearch_logs_user_configs=None, flink_external_postgresql_user_configs=None, id=None, integration_id=None, integration_type=None, kafka_connect_user_configs=None, kafka_logs_user_configs=None, kafka_mirrormaker_user_configs=None, logs_user_configs=None, metrics_user_configs=None, project=None, prometheus_user_configs=None, rsyslog_user_configs=None, source_endpoint_id=None, source_endpoint_name=None, source_service_name=None, source_service_project=None, source_service_type=None, timeouts=None):
+        if active and not isinstance(active, bool):
+            raise TypeError("Expected argument 'active' to be a bool")
+        pulumi.set(__self__, "active", active)
         if clickhouse_credentials_user_configs and not isinstance(clickhouse_credentials_user_configs, list):
             raise TypeError("Expected argument 'clickhouse_credentials_user_configs' to be a list")
         pulumi.set(__self__, "clickhouse_credentials_user_configs", clickhouse_credentials_user_configs)
@@ -40,15 +44,24 @@ class GetServiceIntegrationResult:
         if datadog_user_configs and not isinstance(datadog_user_configs, list):
             raise TypeError("Expected argument 'datadog_user_configs' to be a list")
         pulumi.set(__self__, "datadog_user_configs", datadog_user_configs)
+        if description and not isinstance(description, str):
+            raise TypeError("Expected argument 'description' to be a str")
+        pulumi.set(__self__, "description", description)
         if destination_endpoint_id and not isinstance(destination_endpoint_id, str):
             raise TypeError("Expected argument 'destination_endpoint_id' to be a str")
         pulumi.set(__self__, "destination_endpoint_id", destination_endpoint_id)
+        if destination_endpoint_name and not isinstance(destination_endpoint_name, str):
+            raise TypeError("Expected argument 'destination_endpoint_name' to be a str")
+        pulumi.set(__self__, "destination_endpoint_name", destination_endpoint_name)
         if destination_service_name and not isinstance(destination_service_name, str):
             raise TypeError("Expected argument 'destination_service_name' to be a str")
         pulumi.set(__self__, "destination_service_name", destination_service_name)
         if destination_service_project and not isinstance(destination_service_project, str):
             raise TypeError("Expected argument 'destination_service_project' to be a str")
         pulumi.set(__self__, "destination_service_project", destination_service_project)
+        if destination_service_type and not isinstance(destination_service_type, str):
+            raise TypeError("Expected argument 'destination_service_type' to be a str")
+        pulumi.set(__self__, "destination_service_type", destination_service_type)
         if external_aws_cloudwatch_logs_user_configs and not isinstance(external_aws_cloudwatch_logs_user_configs, list):
             raise TypeError("Expected argument 'external_aws_cloudwatch_logs_user_configs' to be a list")
         pulumi.set(__self__, "external_aws_cloudwatch_logs_user_configs", external_aws_cloudwatch_logs_user_configs)
@@ -100,16 +113,33 @@ class GetServiceIntegrationResult:
         if source_endpoint_id and not isinstance(source_endpoint_id, str):
             raise TypeError("Expected argument 'source_endpoint_id' to be a str")
         pulumi.set(__self__, "source_endpoint_id", source_endpoint_id)
+        if source_endpoint_name and not isinstance(source_endpoint_name, str):
+            raise TypeError("Expected argument 'source_endpoint_name' to be a str")
+        pulumi.set(__self__, "source_endpoint_name", source_endpoint_name)
         if source_service_name and not isinstance(source_service_name, str):
             raise TypeError("Expected argument 'source_service_name' to be a str")
         pulumi.set(__self__, "source_service_name", source_service_name)
         if source_service_project and not isinstance(source_service_project, str):
             raise TypeError("Expected argument 'source_service_project' to be a str")
         pulumi.set(__self__, "source_service_project", source_service_project)
+        if source_service_type and not isinstance(source_service_type, str):
+            raise TypeError("Expected argument 'source_service_type' to be a str")
+        pulumi.set(__self__, "source_service_type", source_service_type)
+        if timeouts and not isinstance(timeouts, dict):
+            raise TypeError("Expected argument 'timeouts' to be a dict")
+        pulumi.set(__self__, "timeouts", timeouts)
+
+    @_builtins.property
+    @pulumi.getter
+    def active(self) -> _builtins.bool:
+        """
+        True when integration is active.
+        """
+        return pulumi.get(self, "active")
 
     @_builtins.property
     @pulumi.getter(name="clickhouseCredentialsUserConfigs")
-    def clickhouse_credentials_user_configs(self) -> Sequence['outputs.GetServiceIntegrationClickhouseCredentialsUserConfigResult']:
+    def clickhouse_credentials_user_configs(self) -> Optional[Sequence['outputs.GetServiceIntegrationClickhouseCredentialsUserConfigResult']]:
         """
         ClickhouseCredentials user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         """
@@ -117,7 +147,7 @@ class GetServiceIntegrationResult:
 
     @_builtins.property
     @pulumi.getter(name="clickhouseKafkaUserConfigs")
-    def clickhouse_kafka_user_configs(self) -> Sequence['outputs.GetServiceIntegrationClickhouseKafkaUserConfigResult']:
+    def clickhouse_kafka_user_configs(self) -> Optional[Sequence['outputs.GetServiceIntegrationClickhouseKafkaUserConfigResult']]:
         """
         ClickhouseKafka user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         """
@@ -125,7 +155,7 @@ class GetServiceIntegrationResult:
 
     @_builtins.property
     @pulumi.getter(name="clickhousePostgresqlUserConfigs")
-    def clickhouse_postgresql_user_configs(self) -> Sequence['outputs.GetServiceIntegrationClickhousePostgresqlUserConfigResult']:
+    def clickhouse_postgresql_user_configs(self) -> Optional[Sequence['outputs.GetServiceIntegrationClickhousePostgresqlUserConfigResult']]:
         """
         ClickhousePostgresql user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         """
@@ -133,25 +163,41 @@ class GetServiceIntegrationResult:
 
     @_builtins.property
     @pulumi.getter(name="datadogUserConfigs")
-    def datadog_user_configs(self) -> Sequence['outputs.GetServiceIntegrationDatadogUserConfigResult']:
+    def datadog_user_configs(self) -> Optional[Sequence['outputs.GetServiceIntegrationDatadogUserConfigResult']]:
         """
         Datadog user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         """
         return pulumi.get(self, "datadog_user_configs")
 
     @_builtins.property
+    @pulumi.getter
+    def description(self) -> _builtins.str:
+        """
+        Description of the integration.
+        """
+        return pulumi.get(self, "description")
+
+    @_builtins.property
     @pulumi.getter(name="destinationEndpointId")
     def destination_endpoint_id(self) -> _builtins.str:
         """
-        Destination endpoint for the integration.
+        Integration destination endpoint ID. The field conflicts with `destination_service_name`.
         """
         return pulumi.get(self, "destination_endpoint_id")
+
+    @_builtins.property
+    @pulumi.getter(name="destinationEndpointName")
+    def destination_endpoint_name(self) -> _builtins.str:
+        """
+        Destination endpoint name.
+        """
+        return pulumi.get(self, "destination_endpoint_name")
 
     @_builtins.property
     @pulumi.getter(name="destinationServiceName")
     def destination_service_name(self) -> _builtins.str:
         """
-        Destination service for the integration.
+        Destination service name. Provide either `integration_id`, or all of `destination_service_name`, `integration_type` and `source_service_name` together.
         """
         return pulumi.get(self, "destination_service_name")
 
@@ -159,13 +205,21 @@ class GetServiceIntegrationResult:
     @pulumi.getter(name="destinationServiceProject")
     def destination_service_project(self) -> _builtins.str:
         """
-        Destination service project name
+        Destination service project name. Defaults to `project`.
         """
         return pulumi.get(self, "destination_service_project")
 
     @_builtins.property
+    @pulumi.getter(name="destinationServiceType")
+    def destination_service_type(self) -> _builtins.str:
+        """
+        Service type code.
+        """
+        return pulumi.get(self, "destination_service_type")
+
+    @_builtins.property
     @pulumi.getter(name="externalAwsCloudwatchLogsUserConfigs")
-    def external_aws_cloudwatch_logs_user_configs(self) -> Sequence['outputs.GetServiceIntegrationExternalAwsCloudwatchLogsUserConfigResult']:
+    def external_aws_cloudwatch_logs_user_configs(self) -> Optional[Sequence['outputs.GetServiceIntegrationExternalAwsCloudwatchLogsUserConfigResult']]:
         """
         ExternalAwsCloudwatchLogs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         """
@@ -173,7 +227,7 @@ class GetServiceIntegrationResult:
 
     @_builtins.property
     @pulumi.getter(name="externalAwsCloudwatchMetricsUserConfigs")
-    def external_aws_cloudwatch_metrics_user_configs(self) -> Sequence['outputs.GetServiceIntegrationExternalAwsCloudwatchMetricsUserConfigResult']:
+    def external_aws_cloudwatch_metrics_user_configs(self) -> Optional[Sequence['outputs.GetServiceIntegrationExternalAwsCloudwatchMetricsUserConfigResult']]:
         """
         ExternalAwsCloudwatchMetrics user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         """
@@ -181,7 +235,7 @@ class GetServiceIntegrationResult:
 
     @_builtins.property
     @pulumi.getter(name="externalElasticsearchLogsUserConfigs")
-    def external_elasticsearch_logs_user_configs(self) -> Sequence['outputs.GetServiceIntegrationExternalElasticsearchLogsUserConfigResult']:
+    def external_elasticsearch_logs_user_configs(self) -> Optional[Sequence['outputs.GetServiceIntegrationExternalElasticsearchLogsUserConfigResult']]:
         """
         ExternalElasticsearchLogs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         """
@@ -189,7 +243,7 @@ class GetServiceIntegrationResult:
 
     @_builtins.property
     @pulumi.getter(name="externalOpensearchLogsUserConfigs")
-    def external_opensearch_logs_user_configs(self) -> Sequence['outputs.GetServiceIntegrationExternalOpensearchLogsUserConfigResult']:
+    def external_opensearch_logs_user_configs(self) -> Optional[Sequence['outputs.GetServiceIntegrationExternalOpensearchLogsUserConfigResult']]:
         """
         ExternalOpensearchLogs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         """
@@ -197,7 +251,7 @@ class GetServiceIntegrationResult:
 
     @_builtins.property
     @pulumi.getter(name="flinkExternalPostgresqlUserConfigs")
-    def flink_external_postgresql_user_configs(self) -> Sequence['outputs.GetServiceIntegrationFlinkExternalPostgresqlUserConfigResult']:
+    def flink_external_postgresql_user_configs(self) -> Optional[Sequence['outputs.GetServiceIntegrationFlinkExternalPostgresqlUserConfigResult']]:
         """
         FlinkExternalPostgresql user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         """
@@ -207,7 +261,7 @@ class GetServiceIntegrationResult:
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The provider-assigned unique ID for this managed resource.
+        Resource ID composed as: `project/integration_id`.
         """
         return pulumi.get(self, "id")
 
@@ -215,7 +269,7 @@ class GetServiceIntegrationResult:
     @pulumi.getter(name="integrationId")
     def integration_id(self) -> _builtins.str:
         """
-        The ID of the Aiven service integration.
+        Integration ID. Provide either `integration_id`, or all of `destination_service_name`, `integration_type` and `source_service_name` together.
         """
         return pulumi.get(self, "integration_id")
 
@@ -223,13 +277,13 @@ class GetServiceIntegrationResult:
     @pulumi.getter(name="integrationType")
     def integration_type(self) -> _builtins.str:
         """
-        Type of the service integration. The possible values are `alert_triage_kafka`, `alertmanager`, `autoscaler`, `caching`, `clickhouse_credentials`, `clickhouse_kafka`, `clickhouse_postgresql`, `dashboard`, `datadog`, `datahub_metadata_ingestion`, `datasource`, `disaster_recovery`, `external_aws_cloudwatch_logs`, `external_aws_cloudwatch_metrics`, `external_elasticsearch_logs`, `external_google_cloud_logging`, `external_opensearch_logs`, `flink`, `flink_external_bigquery`, `flink_external_kafka`, `flink_external_postgresql`, `internal_connectivity`, `jolokia`, `kafka_connect`, `kafka_connect_postgresql`, `kafka_logs`, `kafka_mirrormaker`, `logs`, `metrics`, `opensearch_cross_cluster_replication`, `opensearch_cross_cluster_search`, `opentelemetry`, `pg_for_analytics_credentials`, `postgresql_clickhouse_cdc`, `prometheus`, `read_replica`, `rsyslog`, `schema_registry_proxy`, `service_composition`, `stresstester`, `thanos_distributed_query`, `thanos_migrate`, `thanos_object_storage`, `thanoscompactor`, `thanosquery`, `thanosruler`, `thanosstore`, `vector` and `vmalert`.
+        Service integration type. The possible values are `alert_triage_kafka`, `alertmanager`, `autoscaler`, `caching`, `clickhouse_credentials`, `clickhouse_kafka`, `clickhouse_postgresql`, `context_catalog_postgresql`, `dashboard`, `datadog`, `datahub_metadata_ingestion`, `datasource`, `disaster_recovery`, `external_aws_cloudwatch_logs`, `external_aws_cloudwatch_metrics`, `external_elasticsearch_logs`, `external_google_cloud_logging`, `external_opensearch_logs`, `flink`, `flink_external_bigquery`, `flink_external_kafka`, `flink_external_postgresql`, `internal_connectivity`, `jolokia`, `kafka_connect`, `kafka_connect_postgresql`, `kafka_logs`, `kafka_mirrormaker`, `logs`, `metrics`, `opensearch_cross_cluster_replication`, `opensearch_cross_cluster_search`, `opentelemetry`, `pg_for_analytics_credentials`, `postgresql_clickhouse_cdc`, `prometheus`, `read_replica`, `rsyslog`, `schema_registry_proxy`, `service_composition`, `stresstester`, `thanos_distributed_query`, `thanos_migrate`, `thanos_object_storage`, `thanoscompactor`, `thanosquery`, `thanosruler`, `thanosstore`, `vector` and `vmalert`. Provide either `integration_id`, or all of `destination_service_name`, `integration_type` and `source_service_name` together.
         """
         return pulumi.get(self, "integration_type")
 
     @_builtins.property
     @pulumi.getter(name="kafkaConnectUserConfigs")
-    def kafka_connect_user_configs(self) -> Sequence['outputs.GetServiceIntegrationKafkaConnectUserConfigResult']:
+    def kafka_connect_user_configs(self) -> Optional[Sequence['outputs.GetServiceIntegrationKafkaConnectUserConfigResult']]:
         """
         KafkaConnect user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         """
@@ -237,7 +291,7 @@ class GetServiceIntegrationResult:
 
     @_builtins.property
     @pulumi.getter(name="kafkaLogsUserConfigs")
-    def kafka_logs_user_configs(self) -> Sequence['outputs.GetServiceIntegrationKafkaLogsUserConfigResult']:
+    def kafka_logs_user_configs(self) -> Optional[Sequence['outputs.GetServiceIntegrationKafkaLogsUserConfigResult']]:
         """
         KafkaLogs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         """
@@ -245,7 +299,7 @@ class GetServiceIntegrationResult:
 
     @_builtins.property
     @pulumi.getter(name="kafkaMirrormakerUserConfigs")
-    def kafka_mirrormaker_user_configs(self) -> Sequence['outputs.GetServiceIntegrationKafkaMirrormakerUserConfigResult']:
+    def kafka_mirrormaker_user_configs(self) -> Optional[Sequence['outputs.GetServiceIntegrationKafkaMirrormakerUserConfigResult']]:
         """
         KafkaMirrormaker user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         """
@@ -253,7 +307,7 @@ class GetServiceIntegrationResult:
 
     @_builtins.property
     @pulumi.getter(name="logsUserConfigs")
-    def logs_user_configs(self) -> Sequence['outputs.GetServiceIntegrationLogsUserConfigResult']:
+    def logs_user_configs(self) -> Optional[Sequence['outputs.GetServiceIntegrationLogsUserConfigResult']]:
         """
         Logs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         """
@@ -261,7 +315,7 @@ class GetServiceIntegrationResult:
 
     @_builtins.property
     @pulumi.getter(name="metricsUserConfigs")
-    def metrics_user_configs(self) -> Sequence['outputs.GetServiceIntegrationMetricsUserConfigResult']:
+    def metrics_user_configs(self) -> Optional[Sequence['outputs.GetServiceIntegrationMetricsUserConfigResult']]:
         """
         Metrics user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         """
@@ -271,13 +325,13 @@ class GetServiceIntegrationResult:
     @pulumi.getter
     def project(self) -> _builtins.str:
         """
-        Project the integration belongs to.
+        Project name.
         """
         return pulumi.get(self, "project")
 
     @_builtins.property
     @pulumi.getter(name="prometheusUserConfigs")
-    def prometheus_user_configs(self) -> Sequence['outputs.GetServiceIntegrationPrometheusUserConfigResult']:
+    def prometheus_user_configs(self) -> Optional[Sequence['outputs.GetServiceIntegrationPrometheusUserConfigResult']]:
         """
         Prometheus user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         """
@@ -285,7 +339,7 @@ class GetServiceIntegrationResult:
 
     @_builtins.property
     @pulumi.getter(name="rsyslogUserConfigs")
-    def rsyslog_user_configs(self) -> Sequence['outputs.GetServiceIntegrationRsyslogUserConfigResult']:
+    def rsyslog_user_configs(self) -> Optional[Sequence['outputs.GetServiceIntegrationRsyslogUserConfigResult']]:
         """
         Rsyslog user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         """
@@ -295,15 +349,23 @@ class GetServiceIntegrationResult:
     @pulumi.getter(name="sourceEndpointId")
     def source_endpoint_id(self) -> _builtins.str:
         """
-        Source endpoint for the integration.
+        Integration source endpoint ID. The field conflicts with `source_service_name`.
         """
         return pulumi.get(self, "source_endpoint_id")
+
+    @_builtins.property
+    @pulumi.getter(name="sourceEndpointName")
+    def source_endpoint_name(self) -> _builtins.str:
+        """
+        Source endpoint name.
+        """
+        return pulumi.get(self, "source_endpoint_name")
 
     @_builtins.property
     @pulumi.getter(name="sourceServiceName")
     def source_service_name(self) -> _builtins.str:
         """
-        Source service for the integration (if any)
+        Source service name. Provide either `integration_id`, or all of `destination_service_name`, `integration_type` and `source_service_name` together.
         """
         return pulumi.get(self, "source_service_name")
 
@@ -311,9 +373,22 @@ class GetServiceIntegrationResult:
     @pulumi.getter(name="sourceServiceProject")
     def source_service_project(self) -> _builtins.str:
         """
-        Source service project name
+        Source service project name. Defaults to `project`.
         """
         return pulumi.get(self, "source_service_project")
+
+    @_builtins.property
+    @pulumi.getter(name="sourceServiceType")
+    def source_service_type(self) -> _builtins.str:
+        """
+        Service type code.
+        """
+        return pulumi.get(self, "source_service_type")
+
+    @_builtins.property
+    @pulumi.getter
+    def timeouts(self) -> Optional['outputs.GetServiceIntegrationTimeoutsResult']:
+        return pulumi.get(self, "timeouts")
 
 
 class AwaitableGetServiceIntegrationResult(GetServiceIntegrationResult):
@@ -322,13 +397,17 @@ class AwaitableGetServiceIntegrationResult(GetServiceIntegrationResult):
         if False:
             yield self
         return GetServiceIntegrationResult(
+            active=self.active,
             clickhouse_credentials_user_configs=self.clickhouse_credentials_user_configs,
             clickhouse_kafka_user_configs=self.clickhouse_kafka_user_configs,
             clickhouse_postgresql_user_configs=self.clickhouse_postgresql_user_configs,
             datadog_user_configs=self.datadog_user_configs,
+            description=self.description,
             destination_endpoint_id=self.destination_endpoint_id,
+            destination_endpoint_name=self.destination_endpoint_name,
             destination_service_name=self.destination_service_name,
             destination_service_project=self.destination_service_project,
+            destination_service_type=self.destination_service_type,
             external_aws_cloudwatch_logs_user_configs=self.external_aws_cloudwatch_logs_user_configs,
             external_aws_cloudwatch_metrics_user_configs=self.external_aws_cloudwatch_metrics_user_configs,
             external_elasticsearch_logs_user_configs=self.external_elasticsearch_logs_user_configs,
@@ -346,14 +425,35 @@ class AwaitableGetServiceIntegrationResult(GetServiceIntegrationResult):
             prometheus_user_configs=self.prometheus_user_configs,
             rsyslog_user_configs=self.rsyslog_user_configs,
             source_endpoint_id=self.source_endpoint_id,
+            source_endpoint_name=self.source_endpoint_name,
             source_service_name=self.source_service_name,
-            source_service_project=self.source_service_project)
+            source_service_project=self.source_service_project,
+            source_service_type=self.source_service_type,
+            timeouts=self.timeouts)
 
 
-def get_service_integration(destination_service_name: Optional[_builtins.str] = None,
+def get_service_integration(clickhouse_credentials_user_configs: Optional[Sequence[Union['GetServiceIntegrationClickhouseCredentialsUserConfigArgs', 'GetServiceIntegrationClickhouseCredentialsUserConfigArgsDict', 'outputs.GetServiceIntegrationClickhouseCredentialsUserConfigResult']]] = None,
+                            clickhouse_kafka_user_configs: Optional[Sequence[Union['GetServiceIntegrationClickhouseKafkaUserConfigArgs', 'GetServiceIntegrationClickhouseKafkaUserConfigArgsDict', 'outputs.GetServiceIntegrationClickhouseKafkaUserConfigResult']]] = None,
+                            clickhouse_postgresql_user_configs: Optional[Sequence[Union['GetServiceIntegrationClickhousePostgresqlUserConfigArgs', 'GetServiceIntegrationClickhousePostgresqlUserConfigArgsDict', 'outputs.GetServiceIntegrationClickhousePostgresqlUserConfigResult']]] = None,
+                            datadog_user_configs: Optional[Sequence[Union['GetServiceIntegrationDatadogUserConfigArgs', 'GetServiceIntegrationDatadogUserConfigArgsDict', 'outputs.GetServiceIntegrationDatadogUserConfigResult']]] = None,
+                            destination_service_name: Optional[_builtins.str] = None,
+                            external_aws_cloudwatch_logs_user_configs: Optional[Sequence[Union['GetServiceIntegrationExternalAwsCloudwatchLogsUserConfigArgs', 'GetServiceIntegrationExternalAwsCloudwatchLogsUserConfigArgsDict', 'outputs.GetServiceIntegrationExternalAwsCloudwatchLogsUserConfigResult']]] = None,
+                            external_aws_cloudwatch_metrics_user_configs: Optional[Sequence[Union['GetServiceIntegrationExternalAwsCloudwatchMetricsUserConfigArgs', 'GetServiceIntegrationExternalAwsCloudwatchMetricsUserConfigArgsDict', 'outputs.GetServiceIntegrationExternalAwsCloudwatchMetricsUserConfigResult']]] = None,
+                            external_elasticsearch_logs_user_configs: Optional[Sequence[Union['GetServiceIntegrationExternalElasticsearchLogsUserConfigArgs', 'GetServiceIntegrationExternalElasticsearchLogsUserConfigArgsDict', 'outputs.GetServiceIntegrationExternalElasticsearchLogsUserConfigResult']]] = None,
+                            external_opensearch_logs_user_configs: Optional[Sequence[Union['GetServiceIntegrationExternalOpensearchLogsUserConfigArgs', 'GetServiceIntegrationExternalOpensearchLogsUserConfigArgsDict', 'outputs.GetServiceIntegrationExternalOpensearchLogsUserConfigResult']]] = None,
+                            flink_external_postgresql_user_configs: Optional[Sequence[Union['GetServiceIntegrationFlinkExternalPostgresqlUserConfigArgs', 'GetServiceIntegrationFlinkExternalPostgresqlUserConfigArgsDict', 'outputs.GetServiceIntegrationFlinkExternalPostgresqlUserConfigResult']]] = None,
+                            integration_id: Optional[_builtins.str] = None,
                             integration_type: Optional[_builtins.str] = None,
+                            kafka_connect_user_configs: Optional[Sequence[Union['GetServiceIntegrationKafkaConnectUserConfigArgs', 'GetServiceIntegrationKafkaConnectUserConfigArgsDict', 'outputs.GetServiceIntegrationKafkaConnectUserConfigResult']]] = None,
+                            kafka_logs_user_configs: Optional[Sequence[Union['GetServiceIntegrationKafkaLogsUserConfigArgs', 'GetServiceIntegrationKafkaLogsUserConfigArgsDict', 'outputs.GetServiceIntegrationKafkaLogsUserConfigResult']]] = None,
+                            kafka_mirrormaker_user_configs: Optional[Sequence[Union['GetServiceIntegrationKafkaMirrormakerUserConfigArgs', 'GetServiceIntegrationKafkaMirrormakerUserConfigArgsDict', 'outputs.GetServiceIntegrationKafkaMirrormakerUserConfigResult']]] = None,
+                            logs_user_configs: Optional[Sequence[Union['GetServiceIntegrationLogsUserConfigArgs', 'GetServiceIntegrationLogsUserConfigArgsDict', 'outputs.GetServiceIntegrationLogsUserConfigResult']]] = None,
+                            metrics_user_configs: Optional[Sequence[Union['GetServiceIntegrationMetricsUserConfigArgs', 'GetServiceIntegrationMetricsUserConfigArgsDict', 'outputs.GetServiceIntegrationMetricsUserConfigResult']]] = None,
                             project: Optional[_builtins.str] = None,
+                            prometheus_user_configs: Optional[Sequence[Union['GetServiceIntegrationPrometheusUserConfigArgs', 'GetServiceIntegrationPrometheusUserConfigArgsDict', 'outputs.GetServiceIntegrationPrometheusUserConfigResult']]] = None,
+                            rsyslog_user_configs: Optional[Sequence[Union['GetServiceIntegrationRsyslogUserConfigArgs', 'GetServiceIntegrationRsyslogUserConfigArgsDict', 'outputs.GetServiceIntegrationRsyslogUserConfigResult']]] = None,
                             source_service_name: Optional[_builtins.str] = None,
+                            timeouts: Optional[Union['GetServiceIntegrationTimeoutsArgs', 'GetServiceIntegrationTimeoutsArgsDict', 'outputs.GetServiceIntegrationTimeoutsResult']] = None,
                             opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetServiceIntegrationResult:
     """
     Gets information about an Aiven service integration.
@@ -371,27 +471,66 @@ def get_service_integration(destination_service_name: Optional[_builtins.str] = 
     ```
 
 
-    :param _builtins.str destination_service_name: Destination service for the integration.
-    :param _builtins.str integration_type: Type of the service integration. The possible values are `alert_triage_kafka`, `alertmanager`, `autoscaler`, `caching`, `clickhouse_credentials`, `clickhouse_kafka`, `clickhouse_postgresql`, `dashboard`, `datadog`, `datahub_metadata_ingestion`, `datasource`, `disaster_recovery`, `external_aws_cloudwatch_logs`, `external_aws_cloudwatch_metrics`, `external_elasticsearch_logs`, `external_google_cloud_logging`, `external_opensearch_logs`, `flink`, `flink_external_bigquery`, `flink_external_kafka`, `flink_external_postgresql`, `internal_connectivity`, `jolokia`, `kafka_connect`, `kafka_connect_postgresql`, `kafka_logs`, `kafka_mirrormaker`, `logs`, `metrics`, `opensearch_cross_cluster_replication`, `opensearch_cross_cluster_search`, `opentelemetry`, `pg_for_analytics_credentials`, `postgresql_clickhouse_cdc`, `prometheus`, `read_replica`, `rsyslog`, `schema_registry_proxy`, `service_composition`, `stresstester`, `thanos_distributed_query`, `thanos_migrate`, `thanos_object_storage`, `thanoscompactor`, `thanosquery`, `thanosruler`, `thanosstore`, `vector` and `vmalert`.
-    :param _builtins.str project: Project the integration belongs to.
-    :param _builtins.str source_service_name: Source service for the integration (if any)
+    :param Sequence[Union['GetServiceIntegrationClickhouseCredentialsUserConfigArgs', 'GetServiceIntegrationClickhouseCredentialsUserConfigArgsDict', 'outputs.GetServiceIntegrationClickhouseCredentialsUserConfigResult']] clickhouse_credentials_user_configs: ClickhouseCredentials user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+    :param Sequence[Union['GetServiceIntegrationClickhouseKafkaUserConfigArgs', 'GetServiceIntegrationClickhouseKafkaUserConfigArgsDict', 'outputs.GetServiceIntegrationClickhouseKafkaUserConfigResult']] clickhouse_kafka_user_configs: ClickhouseKafka user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+    :param Sequence[Union['GetServiceIntegrationClickhousePostgresqlUserConfigArgs', 'GetServiceIntegrationClickhousePostgresqlUserConfigArgsDict', 'outputs.GetServiceIntegrationClickhousePostgresqlUserConfigResult']] clickhouse_postgresql_user_configs: ClickhousePostgresql user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+    :param Sequence[Union['GetServiceIntegrationDatadogUserConfigArgs', 'GetServiceIntegrationDatadogUserConfigArgsDict', 'outputs.GetServiceIntegrationDatadogUserConfigResult']] datadog_user_configs: Datadog user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+    :param _builtins.str destination_service_name: Destination service name. Provide either `integration_id`, or all of `destination_service_name`, `integration_type` and `source_service_name` together.
+    :param Sequence[Union['GetServiceIntegrationExternalAwsCloudwatchLogsUserConfigArgs', 'GetServiceIntegrationExternalAwsCloudwatchLogsUserConfigArgsDict', 'outputs.GetServiceIntegrationExternalAwsCloudwatchLogsUserConfigResult']] external_aws_cloudwatch_logs_user_configs: ExternalAwsCloudwatchLogs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+    :param Sequence[Union['GetServiceIntegrationExternalAwsCloudwatchMetricsUserConfigArgs', 'GetServiceIntegrationExternalAwsCloudwatchMetricsUserConfigArgsDict', 'outputs.GetServiceIntegrationExternalAwsCloudwatchMetricsUserConfigResult']] external_aws_cloudwatch_metrics_user_configs: ExternalAwsCloudwatchMetrics user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+    :param Sequence[Union['GetServiceIntegrationExternalElasticsearchLogsUserConfigArgs', 'GetServiceIntegrationExternalElasticsearchLogsUserConfigArgsDict', 'outputs.GetServiceIntegrationExternalElasticsearchLogsUserConfigResult']] external_elasticsearch_logs_user_configs: ExternalElasticsearchLogs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+    :param Sequence[Union['GetServiceIntegrationExternalOpensearchLogsUserConfigArgs', 'GetServiceIntegrationExternalOpensearchLogsUserConfigArgsDict', 'outputs.GetServiceIntegrationExternalOpensearchLogsUserConfigResult']] external_opensearch_logs_user_configs: ExternalOpensearchLogs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+    :param Sequence[Union['GetServiceIntegrationFlinkExternalPostgresqlUserConfigArgs', 'GetServiceIntegrationFlinkExternalPostgresqlUserConfigArgsDict', 'outputs.GetServiceIntegrationFlinkExternalPostgresqlUserConfigResult']] flink_external_postgresql_user_configs: FlinkExternalPostgresql user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+    :param _builtins.str integration_id: Integration ID. Provide either `integration_id`, or all of `destination_service_name`, `integration_type` and `source_service_name` together.
+    :param _builtins.str integration_type: Service integration type. The possible values are `alert_triage_kafka`, `alertmanager`, `autoscaler`, `caching`, `clickhouse_credentials`, `clickhouse_kafka`, `clickhouse_postgresql`, `context_catalog_postgresql`, `dashboard`, `datadog`, `datahub_metadata_ingestion`, `datasource`, `disaster_recovery`, `external_aws_cloudwatch_logs`, `external_aws_cloudwatch_metrics`, `external_elasticsearch_logs`, `external_google_cloud_logging`, `external_opensearch_logs`, `flink`, `flink_external_bigquery`, `flink_external_kafka`, `flink_external_postgresql`, `internal_connectivity`, `jolokia`, `kafka_connect`, `kafka_connect_postgresql`, `kafka_logs`, `kafka_mirrormaker`, `logs`, `metrics`, `opensearch_cross_cluster_replication`, `opensearch_cross_cluster_search`, `opentelemetry`, `pg_for_analytics_credentials`, `postgresql_clickhouse_cdc`, `prometheus`, `read_replica`, `rsyslog`, `schema_registry_proxy`, `service_composition`, `stresstester`, `thanos_distributed_query`, `thanos_migrate`, `thanos_object_storage`, `thanoscompactor`, `thanosquery`, `thanosruler`, `thanosstore`, `vector` and `vmalert`. Provide either `integration_id`, or all of `destination_service_name`, `integration_type` and `source_service_name` together.
+    :param Sequence[Union['GetServiceIntegrationKafkaConnectUserConfigArgs', 'GetServiceIntegrationKafkaConnectUserConfigArgsDict', 'outputs.GetServiceIntegrationKafkaConnectUserConfigResult']] kafka_connect_user_configs: KafkaConnect user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+    :param Sequence[Union['GetServiceIntegrationKafkaLogsUserConfigArgs', 'GetServiceIntegrationKafkaLogsUserConfigArgsDict', 'outputs.GetServiceIntegrationKafkaLogsUserConfigResult']] kafka_logs_user_configs: KafkaLogs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+    :param Sequence[Union['GetServiceIntegrationKafkaMirrormakerUserConfigArgs', 'GetServiceIntegrationKafkaMirrormakerUserConfigArgsDict', 'outputs.GetServiceIntegrationKafkaMirrormakerUserConfigResult']] kafka_mirrormaker_user_configs: KafkaMirrormaker user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+    :param Sequence[Union['GetServiceIntegrationLogsUserConfigArgs', 'GetServiceIntegrationLogsUserConfigArgsDict', 'outputs.GetServiceIntegrationLogsUserConfigResult']] logs_user_configs: Logs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+    :param Sequence[Union['GetServiceIntegrationMetricsUserConfigArgs', 'GetServiceIntegrationMetricsUserConfigArgsDict', 'outputs.GetServiceIntegrationMetricsUserConfigResult']] metrics_user_configs: Metrics user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+    :param _builtins.str project: Project name.
+    :param Sequence[Union['GetServiceIntegrationPrometheusUserConfigArgs', 'GetServiceIntegrationPrometheusUserConfigArgsDict', 'outputs.GetServiceIntegrationPrometheusUserConfigResult']] prometheus_user_configs: Prometheus user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+    :param Sequence[Union['GetServiceIntegrationRsyslogUserConfigArgs', 'GetServiceIntegrationRsyslogUserConfigArgsDict', 'outputs.GetServiceIntegrationRsyslogUserConfigResult']] rsyslog_user_configs: Rsyslog user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+    :param _builtins.str source_service_name: Source service name. Provide either `integration_id`, or all of `destination_service_name`, `integration_type` and `source_service_name` together.
     """
     __args__ = dict()
+    __args__['clickhouseCredentialsUserConfigs'] = clickhouse_credentials_user_configs
+    __args__['clickhouseKafkaUserConfigs'] = clickhouse_kafka_user_configs
+    __args__['clickhousePostgresqlUserConfigs'] = clickhouse_postgresql_user_configs
+    __args__['datadogUserConfigs'] = datadog_user_configs
     __args__['destinationServiceName'] = destination_service_name
+    __args__['externalAwsCloudwatchLogsUserConfigs'] = external_aws_cloudwatch_logs_user_configs
+    __args__['externalAwsCloudwatchMetricsUserConfigs'] = external_aws_cloudwatch_metrics_user_configs
+    __args__['externalElasticsearchLogsUserConfigs'] = external_elasticsearch_logs_user_configs
+    __args__['externalOpensearchLogsUserConfigs'] = external_opensearch_logs_user_configs
+    __args__['flinkExternalPostgresqlUserConfigs'] = flink_external_postgresql_user_configs
+    __args__['integrationId'] = integration_id
     __args__['integrationType'] = integration_type
+    __args__['kafkaConnectUserConfigs'] = kafka_connect_user_configs
+    __args__['kafkaLogsUserConfigs'] = kafka_logs_user_configs
+    __args__['kafkaMirrormakerUserConfigs'] = kafka_mirrormaker_user_configs
+    __args__['logsUserConfigs'] = logs_user_configs
+    __args__['metricsUserConfigs'] = metrics_user_configs
     __args__['project'] = project
+    __args__['prometheusUserConfigs'] = prometheus_user_configs
+    __args__['rsyslogUserConfigs'] = rsyslog_user_configs
     __args__['sourceServiceName'] = source_service_name
+    __args__['timeouts'] = timeouts
     opts = pulumi.InvokeOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke('aiven:index/getServiceIntegration:getServiceIntegration', __args__, opts=opts, typ=GetServiceIntegrationResult).value
 
     return AwaitableGetServiceIntegrationResult(
+        active=pulumi.get(__ret__, 'active'),
         clickhouse_credentials_user_configs=pulumi.get(__ret__, 'clickhouse_credentials_user_configs'),
         clickhouse_kafka_user_configs=pulumi.get(__ret__, 'clickhouse_kafka_user_configs'),
         clickhouse_postgresql_user_configs=pulumi.get(__ret__, 'clickhouse_postgresql_user_configs'),
         datadog_user_configs=pulumi.get(__ret__, 'datadog_user_configs'),
+        description=pulumi.get(__ret__, 'description'),
         destination_endpoint_id=pulumi.get(__ret__, 'destination_endpoint_id'),
+        destination_endpoint_name=pulumi.get(__ret__, 'destination_endpoint_name'),
         destination_service_name=pulumi.get(__ret__, 'destination_service_name'),
         destination_service_project=pulumi.get(__ret__, 'destination_service_project'),
+        destination_service_type=pulumi.get(__ret__, 'destination_service_type'),
         external_aws_cloudwatch_logs_user_configs=pulumi.get(__ret__, 'external_aws_cloudwatch_logs_user_configs'),
         external_aws_cloudwatch_metrics_user_configs=pulumi.get(__ret__, 'external_aws_cloudwatch_metrics_user_configs'),
         external_elasticsearch_logs_user_configs=pulumi.get(__ret__, 'external_elasticsearch_logs_user_configs'),
@@ -409,12 +548,33 @@ def get_service_integration(destination_service_name: Optional[_builtins.str] = 
         prometheus_user_configs=pulumi.get(__ret__, 'prometheus_user_configs'),
         rsyslog_user_configs=pulumi.get(__ret__, 'rsyslog_user_configs'),
         source_endpoint_id=pulumi.get(__ret__, 'source_endpoint_id'),
+        source_endpoint_name=pulumi.get(__ret__, 'source_endpoint_name'),
         source_service_name=pulumi.get(__ret__, 'source_service_name'),
-        source_service_project=pulumi.get(__ret__, 'source_service_project'))
-def get_service_integration_output(destination_service_name: pulumi.Input[Optional[_builtins.str]] = None,
+        source_service_project=pulumi.get(__ret__, 'source_service_project'),
+        source_service_type=pulumi.get(__ret__, 'source_service_type'),
+        timeouts=pulumi.get(__ret__, 'timeouts'))
+def get_service_integration_output(clickhouse_credentials_user_configs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetServiceIntegrationClickhouseCredentialsUserConfigArgs', 'GetServiceIntegrationClickhouseCredentialsUserConfigArgsDict', 'outputs.GetServiceIntegrationClickhouseCredentialsUserConfigResult']]]]] = None,
+                                   clickhouse_kafka_user_configs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetServiceIntegrationClickhouseKafkaUserConfigArgs', 'GetServiceIntegrationClickhouseKafkaUserConfigArgsDict', 'outputs.GetServiceIntegrationClickhouseKafkaUserConfigResult']]]]] = None,
+                                   clickhouse_postgresql_user_configs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetServiceIntegrationClickhousePostgresqlUserConfigArgs', 'GetServiceIntegrationClickhousePostgresqlUserConfigArgsDict', 'outputs.GetServiceIntegrationClickhousePostgresqlUserConfigResult']]]]] = None,
+                                   datadog_user_configs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetServiceIntegrationDatadogUserConfigArgs', 'GetServiceIntegrationDatadogUserConfigArgsDict', 'outputs.GetServiceIntegrationDatadogUserConfigResult']]]]] = None,
+                                   destination_service_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                   external_aws_cloudwatch_logs_user_configs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetServiceIntegrationExternalAwsCloudwatchLogsUserConfigArgs', 'GetServiceIntegrationExternalAwsCloudwatchLogsUserConfigArgsDict', 'outputs.GetServiceIntegrationExternalAwsCloudwatchLogsUserConfigResult']]]]] = None,
+                                   external_aws_cloudwatch_metrics_user_configs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetServiceIntegrationExternalAwsCloudwatchMetricsUserConfigArgs', 'GetServiceIntegrationExternalAwsCloudwatchMetricsUserConfigArgsDict', 'outputs.GetServiceIntegrationExternalAwsCloudwatchMetricsUserConfigResult']]]]] = None,
+                                   external_elasticsearch_logs_user_configs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetServiceIntegrationExternalElasticsearchLogsUserConfigArgs', 'GetServiceIntegrationExternalElasticsearchLogsUserConfigArgsDict', 'outputs.GetServiceIntegrationExternalElasticsearchLogsUserConfigResult']]]]] = None,
+                                   external_opensearch_logs_user_configs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetServiceIntegrationExternalOpensearchLogsUserConfigArgs', 'GetServiceIntegrationExternalOpensearchLogsUserConfigArgsDict', 'outputs.GetServiceIntegrationExternalOpensearchLogsUserConfigResult']]]]] = None,
+                                   flink_external_postgresql_user_configs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetServiceIntegrationFlinkExternalPostgresqlUserConfigArgs', 'GetServiceIntegrationFlinkExternalPostgresqlUserConfigArgsDict', 'outputs.GetServiceIntegrationFlinkExternalPostgresqlUserConfigResult']]]]] = None,
+                                   integration_id: pulumi.Input[Optional[_builtins.str]] = None,
                                    integration_type: pulumi.Input[Optional[_builtins.str]] = None,
+                                   kafka_connect_user_configs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetServiceIntegrationKafkaConnectUserConfigArgs', 'GetServiceIntegrationKafkaConnectUserConfigArgsDict', 'outputs.GetServiceIntegrationKafkaConnectUserConfigResult']]]]] = None,
+                                   kafka_logs_user_configs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetServiceIntegrationKafkaLogsUserConfigArgs', 'GetServiceIntegrationKafkaLogsUserConfigArgsDict', 'outputs.GetServiceIntegrationKafkaLogsUserConfigResult']]]]] = None,
+                                   kafka_mirrormaker_user_configs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetServiceIntegrationKafkaMirrormakerUserConfigArgs', 'GetServiceIntegrationKafkaMirrormakerUserConfigArgsDict', 'outputs.GetServiceIntegrationKafkaMirrormakerUserConfigResult']]]]] = None,
+                                   logs_user_configs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetServiceIntegrationLogsUserConfigArgs', 'GetServiceIntegrationLogsUserConfigArgsDict', 'outputs.GetServiceIntegrationLogsUserConfigResult']]]]] = None,
+                                   metrics_user_configs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetServiceIntegrationMetricsUserConfigArgs', 'GetServiceIntegrationMetricsUserConfigArgsDict', 'outputs.GetServiceIntegrationMetricsUserConfigResult']]]]] = None,
                                    project: pulumi.Input[Optional[_builtins.str]] = None,
+                                   prometheus_user_configs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetServiceIntegrationPrometheusUserConfigArgs', 'GetServiceIntegrationPrometheusUserConfigArgsDict', 'outputs.GetServiceIntegrationPrometheusUserConfigResult']]]]] = None,
+                                   rsyslog_user_configs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetServiceIntegrationRsyslogUserConfigArgs', 'GetServiceIntegrationRsyslogUserConfigArgsDict', 'outputs.GetServiceIntegrationRsyslogUserConfigResult']]]]] = None,
                                    source_service_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                   timeouts: pulumi.Input[Optional[Union['GetServiceIntegrationTimeoutsArgs', 'GetServiceIntegrationTimeoutsArgsDict', 'outputs.GetServiceIntegrationTimeoutsResult']]] = None,
                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetServiceIntegrationResult]:
     """
     Gets information about an Aiven service integration.
@@ -432,26 +592,65 @@ def get_service_integration_output(destination_service_name: pulumi.Input[Option
     ```
 
 
-    :param _builtins.str destination_service_name: Destination service for the integration.
-    :param _builtins.str integration_type: Type of the service integration. The possible values are `alert_triage_kafka`, `alertmanager`, `autoscaler`, `caching`, `clickhouse_credentials`, `clickhouse_kafka`, `clickhouse_postgresql`, `dashboard`, `datadog`, `datahub_metadata_ingestion`, `datasource`, `disaster_recovery`, `external_aws_cloudwatch_logs`, `external_aws_cloudwatch_metrics`, `external_elasticsearch_logs`, `external_google_cloud_logging`, `external_opensearch_logs`, `flink`, `flink_external_bigquery`, `flink_external_kafka`, `flink_external_postgresql`, `internal_connectivity`, `jolokia`, `kafka_connect`, `kafka_connect_postgresql`, `kafka_logs`, `kafka_mirrormaker`, `logs`, `metrics`, `opensearch_cross_cluster_replication`, `opensearch_cross_cluster_search`, `opentelemetry`, `pg_for_analytics_credentials`, `postgresql_clickhouse_cdc`, `prometheus`, `read_replica`, `rsyslog`, `schema_registry_proxy`, `service_composition`, `stresstester`, `thanos_distributed_query`, `thanos_migrate`, `thanos_object_storage`, `thanoscompactor`, `thanosquery`, `thanosruler`, `thanosstore`, `vector` and `vmalert`.
-    :param _builtins.str project: Project the integration belongs to.
-    :param _builtins.str source_service_name: Source service for the integration (if any)
+    :param Sequence[Union['GetServiceIntegrationClickhouseCredentialsUserConfigArgs', 'GetServiceIntegrationClickhouseCredentialsUserConfigArgsDict', 'outputs.GetServiceIntegrationClickhouseCredentialsUserConfigResult']] clickhouse_credentials_user_configs: ClickhouseCredentials user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+    :param Sequence[Union['GetServiceIntegrationClickhouseKafkaUserConfigArgs', 'GetServiceIntegrationClickhouseKafkaUserConfigArgsDict', 'outputs.GetServiceIntegrationClickhouseKafkaUserConfigResult']] clickhouse_kafka_user_configs: ClickhouseKafka user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+    :param Sequence[Union['GetServiceIntegrationClickhousePostgresqlUserConfigArgs', 'GetServiceIntegrationClickhousePostgresqlUserConfigArgsDict', 'outputs.GetServiceIntegrationClickhousePostgresqlUserConfigResult']] clickhouse_postgresql_user_configs: ClickhousePostgresql user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+    :param Sequence[Union['GetServiceIntegrationDatadogUserConfigArgs', 'GetServiceIntegrationDatadogUserConfigArgsDict', 'outputs.GetServiceIntegrationDatadogUserConfigResult']] datadog_user_configs: Datadog user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+    :param _builtins.str destination_service_name: Destination service name. Provide either `integration_id`, or all of `destination_service_name`, `integration_type` and `source_service_name` together.
+    :param Sequence[Union['GetServiceIntegrationExternalAwsCloudwatchLogsUserConfigArgs', 'GetServiceIntegrationExternalAwsCloudwatchLogsUserConfigArgsDict', 'outputs.GetServiceIntegrationExternalAwsCloudwatchLogsUserConfigResult']] external_aws_cloudwatch_logs_user_configs: ExternalAwsCloudwatchLogs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+    :param Sequence[Union['GetServiceIntegrationExternalAwsCloudwatchMetricsUserConfigArgs', 'GetServiceIntegrationExternalAwsCloudwatchMetricsUserConfigArgsDict', 'outputs.GetServiceIntegrationExternalAwsCloudwatchMetricsUserConfigResult']] external_aws_cloudwatch_metrics_user_configs: ExternalAwsCloudwatchMetrics user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+    :param Sequence[Union['GetServiceIntegrationExternalElasticsearchLogsUserConfigArgs', 'GetServiceIntegrationExternalElasticsearchLogsUserConfigArgsDict', 'outputs.GetServiceIntegrationExternalElasticsearchLogsUserConfigResult']] external_elasticsearch_logs_user_configs: ExternalElasticsearchLogs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+    :param Sequence[Union['GetServiceIntegrationExternalOpensearchLogsUserConfigArgs', 'GetServiceIntegrationExternalOpensearchLogsUserConfigArgsDict', 'outputs.GetServiceIntegrationExternalOpensearchLogsUserConfigResult']] external_opensearch_logs_user_configs: ExternalOpensearchLogs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+    :param Sequence[Union['GetServiceIntegrationFlinkExternalPostgresqlUserConfigArgs', 'GetServiceIntegrationFlinkExternalPostgresqlUserConfigArgsDict', 'outputs.GetServiceIntegrationFlinkExternalPostgresqlUserConfigResult']] flink_external_postgresql_user_configs: FlinkExternalPostgresql user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+    :param _builtins.str integration_id: Integration ID. Provide either `integration_id`, or all of `destination_service_name`, `integration_type` and `source_service_name` together.
+    :param _builtins.str integration_type: Service integration type. The possible values are `alert_triage_kafka`, `alertmanager`, `autoscaler`, `caching`, `clickhouse_credentials`, `clickhouse_kafka`, `clickhouse_postgresql`, `context_catalog_postgresql`, `dashboard`, `datadog`, `datahub_metadata_ingestion`, `datasource`, `disaster_recovery`, `external_aws_cloudwatch_logs`, `external_aws_cloudwatch_metrics`, `external_elasticsearch_logs`, `external_google_cloud_logging`, `external_opensearch_logs`, `flink`, `flink_external_bigquery`, `flink_external_kafka`, `flink_external_postgresql`, `internal_connectivity`, `jolokia`, `kafka_connect`, `kafka_connect_postgresql`, `kafka_logs`, `kafka_mirrormaker`, `logs`, `metrics`, `opensearch_cross_cluster_replication`, `opensearch_cross_cluster_search`, `opentelemetry`, `pg_for_analytics_credentials`, `postgresql_clickhouse_cdc`, `prometheus`, `read_replica`, `rsyslog`, `schema_registry_proxy`, `service_composition`, `stresstester`, `thanos_distributed_query`, `thanos_migrate`, `thanos_object_storage`, `thanoscompactor`, `thanosquery`, `thanosruler`, `thanosstore`, `vector` and `vmalert`. Provide either `integration_id`, or all of `destination_service_name`, `integration_type` and `source_service_name` together.
+    :param Sequence[Union['GetServiceIntegrationKafkaConnectUserConfigArgs', 'GetServiceIntegrationKafkaConnectUserConfigArgsDict', 'outputs.GetServiceIntegrationKafkaConnectUserConfigResult']] kafka_connect_user_configs: KafkaConnect user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+    :param Sequence[Union['GetServiceIntegrationKafkaLogsUserConfigArgs', 'GetServiceIntegrationKafkaLogsUserConfigArgsDict', 'outputs.GetServiceIntegrationKafkaLogsUserConfigResult']] kafka_logs_user_configs: KafkaLogs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+    :param Sequence[Union['GetServiceIntegrationKafkaMirrormakerUserConfigArgs', 'GetServiceIntegrationKafkaMirrormakerUserConfigArgsDict', 'outputs.GetServiceIntegrationKafkaMirrormakerUserConfigResult']] kafka_mirrormaker_user_configs: KafkaMirrormaker user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+    :param Sequence[Union['GetServiceIntegrationLogsUserConfigArgs', 'GetServiceIntegrationLogsUserConfigArgsDict', 'outputs.GetServiceIntegrationLogsUserConfigResult']] logs_user_configs: Logs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+    :param Sequence[Union['GetServiceIntegrationMetricsUserConfigArgs', 'GetServiceIntegrationMetricsUserConfigArgsDict', 'outputs.GetServiceIntegrationMetricsUserConfigResult']] metrics_user_configs: Metrics user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+    :param _builtins.str project: Project name.
+    :param Sequence[Union['GetServiceIntegrationPrometheusUserConfigArgs', 'GetServiceIntegrationPrometheusUserConfigArgsDict', 'outputs.GetServiceIntegrationPrometheusUserConfigResult']] prometheus_user_configs: Prometheus user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+    :param Sequence[Union['GetServiceIntegrationRsyslogUserConfigArgs', 'GetServiceIntegrationRsyslogUserConfigArgsDict', 'outputs.GetServiceIntegrationRsyslogUserConfigResult']] rsyslog_user_configs: Rsyslog user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+    :param _builtins.str source_service_name: Source service name. Provide either `integration_id`, or all of `destination_service_name`, `integration_type` and `source_service_name` together.
     """
     __args__ = dict()
+    __args__['clickhouseCredentialsUserConfigs'] = clickhouse_credentials_user_configs
+    __args__['clickhouseKafkaUserConfigs'] = clickhouse_kafka_user_configs
+    __args__['clickhousePostgresqlUserConfigs'] = clickhouse_postgresql_user_configs
+    __args__['datadogUserConfigs'] = datadog_user_configs
     __args__['destinationServiceName'] = destination_service_name
+    __args__['externalAwsCloudwatchLogsUserConfigs'] = external_aws_cloudwatch_logs_user_configs
+    __args__['externalAwsCloudwatchMetricsUserConfigs'] = external_aws_cloudwatch_metrics_user_configs
+    __args__['externalElasticsearchLogsUserConfigs'] = external_elasticsearch_logs_user_configs
+    __args__['externalOpensearchLogsUserConfigs'] = external_opensearch_logs_user_configs
+    __args__['flinkExternalPostgresqlUserConfigs'] = flink_external_postgresql_user_configs
+    __args__['integrationId'] = integration_id
     __args__['integrationType'] = integration_type
+    __args__['kafkaConnectUserConfigs'] = kafka_connect_user_configs
+    __args__['kafkaLogsUserConfigs'] = kafka_logs_user_configs
+    __args__['kafkaMirrormakerUserConfigs'] = kafka_mirrormaker_user_configs
+    __args__['logsUserConfigs'] = logs_user_configs
+    __args__['metricsUserConfigs'] = metrics_user_configs
     __args__['project'] = project
+    __args__['prometheusUserConfigs'] = prometheus_user_configs
+    __args__['rsyslogUserConfigs'] = rsyslog_user_configs
     __args__['sourceServiceName'] = source_service_name
+    __args__['timeouts'] = timeouts
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke_output('aiven:index/getServiceIntegration:getServiceIntegration', __args__, opts=opts, typ=GetServiceIntegrationResult)
     return __ret__.apply(lambda __response__: GetServiceIntegrationResult(
+        active=pulumi.get(__response__, 'active'),
         clickhouse_credentials_user_configs=pulumi.get(__response__, 'clickhouse_credentials_user_configs'),
         clickhouse_kafka_user_configs=pulumi.get(__response__, 'clickhouse_kafka_user_configs'),
         clickhouse_postgresql_user_configs=pulumi.get(__response__, 'clickhouse_postgresql_user_configs'),
         datadog_user_configs=pulumi.get(__response__, 'datadog_user_configs'),
+        description=pulumi.get(__response__, 'description'),
         destination_endpoint_id=pulumi.get(__response__, 'destination_endpoint_id'),
+        destination_endpoint_name=pulumi.get(__response__, 'destination_endpoint_name'),
         destination_service_name=pulumi.get(__response__, 'destination_service_name'),
         destination_service_project=pulumi.get(__response__, 'destination_service_project'),
+        destination_service_type=pulumi.get(__response__, 'destination_service_type'),
         external_aws_cloudwatch_logs_user_configs=pulumi.get(__response__, 'external_aws_cloudwatch_logs_user_configs'),
         external_aws_cloudwatch_metrics_user_configs=pulumi.get(__response__, 'external_aws_cloudwatch_metrics_user_configs'),
         external_elasticsearch_logs_user_configs=pulumi.get(__response__, 'external_elasticsearch_logs_user_configs'),
@@ -469,5 +668,8 @@ def get_service_integration_output(destination_service_name: pulumi.Input[Option
         prometheus_user_configs=pulumi.get(__response__, 'prometheus_user_configs'),
         rsyslog_user_configs=pulumi.get(__response__, 'rsyslog_user_configs'),
         source_endpoint_id=pulumi.get(__response__, 'source_endpoint_id'),
+        source_endpoint_name=pulumi.get(__response__, 'source_endpoint_name'),
         source_service_name=pulumi.get(__response__, 'source_service_name'),
-        source_service_project=pulumi.get(__response__, 'source_service_project')))
+        source_service_project=pulumi.get(__response__, 'source_service_project'),
+        source_service_type=pulumi.get(__response__, 'source_service_type'),
+        timeouts=pulumi.get(__response__, 'timeouts')))

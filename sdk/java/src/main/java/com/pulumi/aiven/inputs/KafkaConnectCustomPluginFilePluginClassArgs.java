@@ -91,14 +91,14 @@ public final class KafkaConnectCustomPluginFilePluginClassArgs extends com.pulum
     }
 
     /**
-     * Fully qualified connector class name. Immutable after creation.
+     * Fully qualified plugin class name. Immutable after creation.
      * 
      */
     @Import(name="pluginClass")
     private @Nullable Output<String> pluginClass;
 
     /**
-     * @return Fully qualified connector class name. Immutable after creation.
+     * @return Fully qualified plugin class name. Immutable after creation.
      * 
      */
     public Optional<Output<String>> pluginClass() {
@@ -106,14 +106,14 @@ public final class KafkaConnectCustomPluginFilePluginClassArgs extends com.pulum
     }
 
     /**
-     * Type of plugin class: source, sink, transformation. The possible values are `sink`, `source` and `transformation`.
+     * Type of plugin class: source, sink, transformation, predicate, converter, `headerConverter`. The possible values are `converter`, `headerConverter`, `predicate`, `sink`, `source` and `transformation`.
      * 
      */
     @Import(name="pluginClassType")
     private @Nullable Output<String> pluginClassType;
 
     /**
-     * @return Type of plugin class: source, sink, transformation. The possible values are `sink`, `source` and `transformation`.
+     * @return Type of plugin class: source, sink, transformation, predicate, converter, `headerConverter`. The possible values are `converter`, `headerConverter`, `predicate`, `sink`, `source` and `transformation`.
      * 
      */
     public Optional<Output<String>> pluginClassType() {
@@ -304,7 +304,7 @@ public final class KafkaConnectCustomPluginFilePluginClassArgs extends com.pulum
         }
 
         /**
-         * @param pluginClass Fully qualified connector class name. Immutable after creation.
+         * @param pluginClass Fully qualified plugin class name. Immutable after creation.
          * 
          * @return builder
          * 
@@ -315,7 +315,7 @@ public final class KafkaConnectCustomPluginFilePluginClassArgs extends com.pulum
         }
 
         /**
-         * @param pluginClass Fully qualified connector class name. Immutable after creation.
+         * @param pluginClass Fully qualified plugin class name. Immutable after creation.
          * 
          * @return builder
          * 
@@ -325,7 +325,7 @@ public final class KafkaConnectCustomPluginFilePluginClassArgs extends com.pulum
         }
 
         /**
-         * @param pluginClassType Type of plugin class: source, sink, transformation. The possible values are `sink`, `source` and `transformation`.
+         * @param pluginClassType Type of plugin class: source, sink, transformation, predicate, converter, `headerConverter`. The possible values are `converter`, `headerConverter`, `predicate`, `sink`, `source` and `transformation`.
          * 
          * @return builder
          * 
@@ -336,7 +336,7 @@ public final class KafkaConnectCustomPluginFilePluginClassArgs extends com.pulum
         }
 
         /**
-         * @param pluginClassType Type of plugin class: source, sink, transformation. The possible values are `sink`, `source` and `transformation`.
+         * @param pluginClassType Type of plugin class: source, sink, transformation, predicate, converter, `headerConverter`. The possible values are `converter`, `headerConverter`, `predicate`, `sink`, `source` and `transformation`.
          * 
          * @return builder
          * 

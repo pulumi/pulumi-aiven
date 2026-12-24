@@ -62,14 +62,14 @@ public final class KafkaConnectKafkaConnectUserConfigArgs extends com.pulumi.res
     }
 
     /**
-     * Allow-list of HTTPS URLs used to validate GCP credentialSource requests for Kafka Connect.
+     * Allow-list of HTTPS URLs used to validate GCP `credentialSource` requests for Kafka Connect.
      * 
      */
     @Import(name="gcpAuthAllowedUrls")
     private @Nullable Output<List<String>> gcpAuthAllowedUrls;
 
     /**
-     * @return Allow-list of HTTPS URLs used to validate GCP credentialSource requests for Kafka Connect.
+     * @return Allow-list of HTTPS URLs used to validate GCP `credentialSource` requests for Kafka Connect.
      * 
      */
     public Optional<Output<List<String>>> gcpAuthAllowedUrls() {
@@ -143,6 +143,21 @@ public final class KafkaConnectKafkaConnectUserConfigArgs extends com.pulumi.res
     }
 
     /**
+     * Enum: `3.9`, `4.2`, `4.3`, and newer. Kafka Connect major version.
+     * 
+     */
+    @Import(name="kafkaConnectVersion")
+    private @Nullable Output<String> kafkaConnectVersion;
+
+    /**
+     * @return Enum: `3.9`, `4.2`, `4.3`, and newer. Kafka Connect major version.
+     * 
+     */
+    public Optional<Output<String>> kafkaConnectVersion() {
+        return Optional.ofNullable(this.kafkaConnectVersion);
+    }
+
+    /**
      * The plugin selected by the user
      * 
      */
@@ -158,14 +173,14 @@ public final class KafkaConnectKafkaConnectUserConfigArgs extends com.pulumi.res
     }
 
     /**
-     * List of preferred zone IDs for service node placement. Nodes will be placed in these zones when available. If a specified zone is unavailable (e.g., due to capacity constraints), nodes will be placed in other available zones to maintain the configured number of zones for availability. Invalid zone IDs are rejected at configuration time. Zone IDs are cloud-specific: AWS uses zone IDs like `euc1-az1`, GCP uses zone names like `europe-west1-a`, and Azure uses `location/zone` format like `germanywestcentral/1`. If single*zone is enabled with an availability*zone, that setting takes precedence over preferred_zones. Changes take effect on next node recreation (e.g., maintenance or plan change). For eligible plans, nodes outside preferred zones are automatically rebalanced once per day.
+     * List of preferred zone IDs for service node placement. Nodes will be placed in these zones when available. If a specified zone is unavailable (e.g., due to capacity constraints), nodes will be placed in other available zones to maintain the configured number of zones for availability. Invalid zone IDs are rejected at configuration time. Zone IDs are cloud-specific: AWS uses zone IDs like `euc1-az1`, GCP uses zone names like `europe-west1-a`, and Azure uses `location/zone` format like `germanywestcentral/1`. If `singleZone` is enabled with an `availabilityZone`, that setting takes precedence over `preferredZones`. Changes take effect on next node recreation (e.g., maintenance or plan change). For eligible plans, nodes outside preferred zones are automatically rebalanced once per day.
      * 
      */
     @Import(name="preferredZones")
     private @Nullable Output<List<String>> preferredZones;
 
     /**
-     * @return List of preferred zone IDs for service node placement. Nodes will be placed in these zones when available. If a specified zone is unavailable (e.g., due to capacity constraints), nodes will be placed in other available zones to maintain the configured number of zones for availability. Invalid zone IDs are rejected at configuration time. Zone IDs are cloud-specific: AWS uses zone IDs like `euc1-az1`, GCP uses zone names like `europe-west1-a`, and Azure uses `location/zone` format like `germanywestcentral/1`. If single*zone is enabled with an availability*zone, that setting takes precedence over preferred_zones. Changes take effect on next node recreation (e.g., maintenance or plan change). For eligible plans, nodes outside preferred zones are automatically rebalanced once per day.
+     * @return List of preferred zone IDs for service node placement. Nodes will be placed in these zones when available. If a specified zone is unavailable (e.g., due to capacity constraints), nodes will be placed in other available zones to maintain the configured number of zones for availability. Invalid zone IDs are rejected at configuration time. Zone IDs are cloud-specific: AWS uses zone IDs like `euc1-az1`, GCP uses zone names like `europe-west1-a`, and Azure uses `location/zone` format like `germanywestcentral/1`. If `singleZone` is enabled with an `availabilityZone`, that setting takes precedence over `preferredZones`. Changes take effect on next node recreation (e.g., maintenance or plan change). For eligible plans, nodes outside preferred zones are automatically rebalanced once per day.
      * 
      */
     public Optional<Output<List<String>>> preferredZones() {
@@ -233,14 +248,14 @@ public final class KafkaConnectKafkaConnectUserConfigArgs extends com.pulumi.res
     }
 
     /**
-     * Configure external secret providers in order to reference external secrets in connector configuration. Currently Hashicorp Vault (provider: vault, auth*method: token) and AWS Secrets Manager (provider: aws, auth*method: credentials) are supported. Secrets can be referenced in connector config with ${&#92;n&#92;n:&#92;n&#92;n:&#92;n&#92;n}
+     * Configure external secret providers in order to reference external secrets in connector configuration. Currently Hashicorp Vault (provider: vault, `authMethod`: token) and AWS Secrets Manager (provider: aws, `authMethod`: credentials) are supported. Secrets can be referenced in connector config with `${&lt;provider_name&gt;:&lt;secret_path&gt;:&lt;key_name&gt;}`
      * 
      */
     @Import(name="secretProviders")
     private @Nullable Output<List<KafkaConnectKafkaConnectUserConfigSecretProviderArgs>> secretProviders;
 
     /**
-     * @return Configure external secret providers in order to reference external secrets in connector configuration. Currently Hashicorp Vault (provider: vault, auth*method: token) and AWS Secrets Manager (provider: aws, auth*method: credentials) are supported. Secrets can be referenced in connector config with ${&#92;n&#92;n:&#92;n&#92;n:&#92;n&#92;n}
+     * @return Configure external secret providers in order to reference external secrets in connector configuration. Currently Hashicorp Vault (provider: vault, `authMethod`: token) and AWS Secrets Manager (provider: aws, `authMethod`: credentials) are supported. Secrets can be referenced in connector config with `${&lt;provider_name&gt;:&lt;secret_path&gt;:&lt;key_name&gt;}`
      * 
      */
     public Optional<Output<List<KafkaConnectKafkaConnectUserConfigSecretProviderArgs>>> secretProviders() {
@@ -287,6 +302,7 @@ public final class KafkaConnectKafkaConnectUserConfigArgs extends com.pulumi.res
         this.ipFilterStrings = $.ipFilterStrings;
         this.ipFilters = $.ipFilters;
         this.kafkaConnect = $.kafkaConnect;
+        this.kafkaConnectVersion = $.kafkaConnectVersion;
         this.pluginVersions = $.pluginVersions;
         this.preferredZones = $.preferredZones;
         this.privateAccess = $.privateAccess;
@@ -375,7 +391,7 @@ public final class KafkaConnectKafkaConnectUserConfigArgs extends com.pulumi.res
         }
 
         /**
-         * @param gcpAuthAllowedUrls Allow-list of HTTPS URLs used to validate GCP credentialSource requests for Kafka Connect.
+         * @param gcpAuthAllowedUrls Allow-list of HTTPS URLs used to validate GCP `credentialSource` requests for Kafka Connect.
          * 
          * @return builder
          * 
@@ -386,7 +402,7 @@ public final class KafkaConnectKafkaConnectUserConfigArgs extends com.pulumi.res
         }
 
         /**
-         * @param gcpAuthAllowedUrls Allow-list of HTTPS URLs used to validate GCP credentialSource requests for Kafka Connect.
+         * @param gcpAuthAllowedUrls Allow-list of HTTPS URLs used to validate GCP `credentialSource` requests for Kafka Connect.
          * 
          * @return builder
          * 
@@ -396,7 +412,7 @@ public final class KafkaConnectKafkaConnectUserConfigArgs extends com.pulumi.res
         }
 
         /**
-         * @param gcpAuthAllowedUrls Allow-list of HTTPS URLs used to validate GCP credentialSource requests for Kafka Connect.
+         * @param gcpAuthAllowedUrls Allow-list of HTTPS URLs used to validate GCP `credentialSource` requests for Kafka Connect.
          * 
          * @return builder
          * 
@@ -529,6 +545,27 @@ public final class KafkaConnectKafkaConnectUserConfigArgs extends com.pulumi.res
         }
 
         /**
+         * @param kafkaConnectVersion Enum: `3.9`, `4.2`, `4.3`, and newer. Kafka Connect major version.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder kafkaConnectVersion(@Nullable Output<String> kafkaConnectVersion) {
+            $.kafkaConnectVersion = kafkaConnectVersion;
+            return this;
+        }
+
+        /**
+         * @param kafkaConnectVersion Enum: `3.9`, `4.2`, `4.3`, and newer. Kafka Connect major version.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder kafkaConnectVersion(String kafkaConnectVersion) {
+            return kafkaConnectVersion(Output.of(kafkaConnectVersion));
+        }
+
+        /**
          * @param pluginVersions The plugin selected by the user
          * 
          * @return builder
@@ -560,7 +597,7 @@ public final class KafkaConnectKafkaConnectUserConfigArgs extends com.pulumi.res
         }
 
         /**
-         * @param preferredZones List of preferred zone IDs for service node placement. Nodes will be placed in these zones when available. If a specified zone is unavailable (e.g., due to capacity constraints), nodes will be placed in other available zones to maintain the configured number of zones for availability. Invalid zone IDs are rejected at configuration time. Zone IDs are cloud-specific: AWS uses zone IDs like `euc1-az1`, GCP uses zone names like `europe-west1-a`, and Azure uses `location/zone` format like `germanywestcentral/1`. If single*zone is enabled with an availability*zone, that setting takes precedence over preferred_zones. Changes take effect on next node recreation (e.g., maintenance or plan change). For eligible plans, nodes outside preferred zones are automatically rebalanced once per day.
+         * @param preferredZones List of preferred zone IDs for service node placement. Nodes will be placed in these zones when available. If a specified zone is unavailable (e.g., due to capacity constraints), nodes will be placed in other available zones to maintain the configured number of zones for availability. Invalid zone IDs are rejected at configuration time. Zone IDs are cloud-specific: AWS uses zone IDs like `euc1-az1`, GCP uses zone names like `europe-west1-a`, and Azure uses `location/zone` format like `germanywestcentral/1`. If `singleZone` is enabled with an `availabilityZone`, that setting takes precedence over `preferredZones`. Changes take effect on next node recreation (e.g., maintenance or plan change). For eligible plans, nodes outside preferred zones are automatically rebalanced once per day.
          * 
          * @return builder
          * 
@@ -571,7 +608,7 @@ public final class KafkaConnectKafkaConnectUserConfigArgs extends com.pulumi.res
         }
 
         /**
-         * @param preferredZones List of preferred zone IDs for service node placement. Nodes will be placed in these zones when available. If a specified zone is unavailable (e.g., due to capacity constraints), nodes will be placed in other available zones to maintain the configured number of zones for availability. Invalid zone IDs are rejected at configuration time. Zone IDs are cloud-specific: AWS uses zone IDs like `euc1-az1`, GCP uses zone names like `europe-west1-a`, and Azure uses `location/zone` format like `germanywestcentral/1`. If single*zone is enabled with an availability*zone, that setting takes precedence over preferred_zones. Changes take effect on next node recreation (e.g., maintenance or plan change). For eligible plans, nodes outside preferred zones are automatically rebalanced once per day.
+         * @param preferredZones List of preferred zone IDs for service node placement. Nodes will be placed in these zones when available. If a specified zone is unavailable (e.g., due to capacity constraints), nodes will be placed in other available zones to maintain the configured number of zones for availability. Invalid zone IDs are rejected at configuration time. Zone IDs are cloud-specific: AWS uses zone IDs like `euc1-az1`, GCP uses zone names like `europe-west1-a`, and Azure uses `location/zone` format like `germanywestcentral/1`. If `singleZone` is enabled with an `availabilityZone`, that setting takes precedence over `preferredZones`. Changes take effect on next node recreation (e.g., maintenance or plan change). For eligible plans, nodes outside preferred zones are automatically rebalanced once per day.
          * 
          * @return builder
          * 
@@ -581,7 +618,7 @@ public final class KafkaConnectKafkaConnectUserConfigArgs extends com.pulumi.res
         }
 
         /**
-         * @param preferredZones List of preferred zone IDs for service node placement. Nodes will be placed in these zones when available. If a specified zone is unavailable (e.g., due to capacity constraints), nodes will be placed in other available zones to maintain the configured number of zones for availability. Invalid zone IDs are rejected at configuration time. Zone IDs are cloud-specific: AWS uses zone IDs like `euc1-az1`, GCP uses zone names like `europe-west1-a`, and Azure uses `location/zone` format like `germanywestcentral/1`. If single*zone is enabled with an availability*zone, that setting takes precedence over preferred_zones. Changes take effect on next node recreation (e.g., maintenance or plan change). For eligible plans, nodes outside preferred zones are automatically rebalanced once per day.
+         * @param preferredZones List of preferred zone IDs for service node placement. Nodes will be placed in these zones when available. If a specified zone is unavailable (e.g., due to capacity constraints), nodes will be placed in other available zones to maintain the configured number of zones for availability. Invalid zone IDs are rejected at configuration time. Zone IDs are cloud-specific: AWS uses zone IDs like `euc1-az1`, GCP uses zone names like `europe-west1-a`, and Azure uses `location/zone` format like `germanywestcentral/1`. If `singleZone` is enabled with an `availabilityZone`, that setting takes precedence over `preferredZones`. Changes take effect on next node recreation (e.g., maintenance or plan change). For eligible plans, nodes outside preferred zones are automatically rebalanced once per day.
          * 
          * @return builder
          * 
@@ -685,7 +722,7 @@ public final class KafkaConnectKafkaConnectUserConfigArgs extends com.pulumi.res
         }
 
         /**
-         * @param secretProviders Configure external secret providers in order to reference external secrets in connector configuration. Currently Hashicorp Vault (provider: vault, auth*method: token) and AWS Secrets Manager (provider: aws, auth*method: credentials) are supported. Secrets can be referenced in connector config with ${&#92;n&#92;n:&#92;n&#92;n:&#92;n&#92;n}
+         * @param secretProviders Configure external secret providers in order to reference external secrets in connector configuration. Currently Hashicorp Vault (provider: vault, `authMethod`: token) and AWS Secrets Manager (provider: aws, `authMethod`: credentials) are supported. Secrets can be referenced in connector config with `${&lt;provider_name&gt;:&lt;secret_path&gt;:&lt;key_name&gt;}`
          * 
          * @return builder
          * 
@@ -696,7 +733,7 @@ public final class KafkaConnectKafkaConnectUserConfigArgs extends com.pulumi.res
         }
 
         /**
-         * @param secretProviders Configure external secret providers in order to reference external secrets in connector configuration. Currently Hashicorp Vault (provider: vault, auth*method: token) and AWS Secrets Manager (provider: aws, auth*method: credentials) are supported. Secrets can be referenced in connector config with ${&#92;n&#92;n:&#92;n&#92;n:&#92;n&#92;n}
+         * @param secretProviders Configure external secret providers in order to reference external secrets in connector configuration. Currently Hashicorp Vault (provider: vault, `authMethod`: token) and AWS Secrets Manager (provider: aws, `authMethod`: credentials) are supported. Secrets can be referenced in connector config with `${&lt;provider_name&gt;:&lt;secret_path&gt;:&lt;key_name&gt;}`
          * 
          * @return builder
          * 
@@ -706,7 +743,7 @@ public final class KafkaConnectKafkaConnectUserConfigArgs extends com.pulumi.res
         }
 
         /**
-         * @param secretProviders Configure external secret providers in order to reference external secrets in connector configuration. Currently Hashicorp Vault (provider: vault, auth*method: token) and AWS Secrets Manager (provider: aws, auth*method: credentials) are supported. Secrets can be referenced in connector config with ${&#92;n&#92;n:&#92;n&#92;n:&#92;n&#92;n}
+         * @param secretProviders Configure external secret providers in order to reference external secrets in connector configuration. Currently Hashicorp Vault (provider: vault, `authMethod`: token) and AWS Secrets Manager (provider: aws, `authMethod`: credentials) are supported. Secrets can be referenced in connector config with `${&lt;provider_name&gt;:&lt;secret_path&gt;:&lt;key_name&gt;}`
          * 
          * @return builder
          * 

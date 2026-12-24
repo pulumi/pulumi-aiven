@@ -20,17 +20,19 @@ import * as utilities from "./utilities";
  * import * as pulumi from "@pulumi/pulumi";
  * import * as aiven from "@pulumi/aiven";
  *
- * const exampleOrganization = new aiven.Organization("example", {name: "Aiven Ltd"});
+ * const example = aiven.getOrganization({
+ *     name: "Aiven Ltd",
+ * });
  * const exampleByocAwsEntity = new aiven.ByocAwsEntity("example", {
- *     organizationId: exampleOrganization.id,
+ *     organizationId: example.then(example => example.id),
  *     cloudProvider: "aws",
  *     cloudRegion: "eu-west-1",
  *     deploymentModel: "standard",
  *     displayName: "byoc-cloud-prod-eu-west-1",
  *     reservedCidr: "192.168.6.0/24",
  * });
- * const example = new aiven.ByocAwsProvision("example", {
- *     organizationId: exampleOrganization.id,
+ * const exampleByocAwsProvision = new aiven.ByocAwsProvision("example", {
+ *     organizationId: example.then(example => example.id),
  *     customCloudEnvironmentId: exampleByocAwsEntity.customCloudEnvironmentId,
  *     awsIamRoleArn: "arn:aws:iam::012345678901:root",
  * });
@@ -41,6 +43,8 @@ import * as utilities from "./utilities";
  * ```sh
  * $ pulumi import aiven:index/byocAwsProvision:ByocAwsProvision example ORGANIZATION_ID/CUSTOM_CLOUD_ENVIRONMENT_ID
  * ```
+ *
+ * With Terraform 1.12 or later, you can also import using resource identity:
  */
 export class ByocAwsProvision extends pulumi.CustomResource {
     /**
@@ -94,7 +98,7 @@ export class ByocAwsProvision extends pulumi.CustomResource {
      */
     declare public readonly awsIamRoleArn: pulumi.Output<string>;
     /**
-     * ID of a custom cloud environment. Length must be exactly `36`. Changing this property forces recreation of the resource.
+     * ID of a custom cloud environment. Must be a valid UUID. Changing this property forces recreation of the resource.
      */
     declare public readonly customCloudEnvironmentId: pulumi.Output<string>;
     /**
@@ -174,7 +178,7 @@ export interface ByocAwsProvisionState {
      */
     awsIamRoleArn?: pulumi.Input<string | undefined>;
     /**
-     * ID of a custom cloud environment. Length must be exactly `36`. Changing this property forces recreation of the resource.
+     * ID of a custom cloud environment. Must be a valid UUID. Changing this property forces recreation of the resource.
      */
     customCloudEnvironmentId?: pulumi.Input<string | undefined>;
     /**
@@ -201,7 +205,7 @@ export interface ByocAwsProvisionArgs {
      */
     awsIamRoleArn: pulumi.Input<string>;
     /**
-     * ID of a custom cloud environment. Length must be exactly `36`. Changing this property forces recreation of the resource.
+     * ID of a custom cloud environment. Must be a valid UUID. Changing this property forces recreation of the resource.
      */
     customCloudEnvironmentId: pulumi.Input<string>;
     /**

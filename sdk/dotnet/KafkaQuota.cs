@@ -10,7 +10,7 @@ using Pulumi.Serialization;
 namespace Pulumi.Aiven
 {
     /// <summary>
-    /// Creates and manages quotas for an Aiven for Apache Kafka® service user.
+    /// Creates and manages quotas for an Aiven for Apache Kafka® service user. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
     /// 
     /// ## Example Usage
     /// 
@@ -22,15 +22,22 @@ namespace Pulumi.Aiven
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var exampleQuota = new Aiven.KafkaQuota("example_quota", new()
+    ///     var exampleKafka = new Aiven.Kafka("example_kafka", new()
     ///     {
-    ///         Project = foo.Project,
+    ///         Project = "my-project",
+    ///         Plan = "business-4",
+    ///         ServiceName = "example-kafka",
+    ///     });
+    /// 
+    ///     var example = new Aiven.KafkaQuota("example", new()
+    ///     {
+    ///         Project = exampleKafka.Project,
     ///         ServiceName = exampleKafka.ServiceName,
-    ///         User = "example-kafka-user",
-    ///         ClientId = "example_client",
-    ///         ConsumerByteRate = 1000,
-    ///         ProducerByteRate = 1000,
-    ///         RequestPercentage = 50.0,
+    ///         ClientId = "abc123",
+    ///         User = "alice",
+    ///         ConsumerByteRate = 1073741824,
+    ///         ProducerByteRate = 1073741824,
+    ///         RequestPercentage = 100.0,
     ///     });
     /// 
     /// });
@@ -38,79 +45,56 @@ namespace Pulumi.Aiven
     /// 
     /// ## Import
     /// 
-    /// When both USER and CLIENT_ID are specified
-    /// 
     /// ```sh
-    /// $ pulumi import aiven:index/kafkaQuota:KafkaQuota example_quota PROJECT/SERVICE_NAME/CLIENT_ID/USER
+    /// $ pulumi import aiven:index/kafkaQuota:KafkaQuota example PROJECT/SERVICE_NAME/CLIENT_ID/USER
     /// ```
     /// 
-    /// When only USER is specified
-    /// 
-    /// ```sh
-    /// $ pulumi import aiven:index/kafkaQuota:KafkaQuota example_quota PROJECT/SERVICE_NAME//USER
-    /// ```
-    /// 
-    /// When only CLIENT_ID is specified
-    /// 
-    /// ```sh
-    /// $ pulumi import aiven:index/kafkaQuota:KafkaQuota example_quota PROJECT/SERVICE_NAME/CLIENT_ID/
-    /// ```
+    /// With Terraform 1.12 or later, you can also import using resource identity:
     /// </summary>
     [AivenResourceType("aiven:index/kafkaQuota:KafkaQuota")]
     public partial class KafkaQuota : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Represents a logical group of clients, assigned a unique name by the client application.
-        /// Quotas can be applied based on user, client-id, or both.
-        /// The most relevant quota is chosen for each connection.
-        /// All connections within a quota group share the same quota.
-        /// It is possible to set default quotas for each (user, client-id), user or client-id group by specifying 'default'
+        /// Represents a logical group of clients, assigned a unique name by the client application. Quotas can be applied based on user, client-id, or both. The most relevant quota is chosen for each connection. All connections within a quota group share the same quota. At least one of the fields must be specified: `ClientId` or `User`. Maximum length: `255`. Changing this property forces recreation of the resource.
         /// </summary>
         [Output("clientId")]
         public Output<string?> ClientId { get; private set; } = null!;
 
         /// <summary>
-        /// Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota.
-        /// Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis.
-        /// Exceeding this limit results in client throttling.
+        /// Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota. Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis. Exceeding this limit results in client throttling. At least one of the fields must be specified: `ConsumerByteRate`, `ProducerByteRate` or `RequestPercentage`. Maximum value: `1073741824`.
         /// </summary>
         [Output("consumerByteRate")]
         public Output<int?> ConsumerByteRate { get; private set; } = null!;
 
         /// <summary>
-        /// Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota.
-        /// Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis.
-        /// Exceeding this limit results in client throttling.
+        /// Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota. Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis. Exceeding this limit results in client throttling. At least one of the fields must be specified: `ConsumerByteRate`, `ProducerByteRate` or `RequestPercentage`. Maximum value: `1073741824`.
         /// </summary>
         [Output("producerByteRate")]
         public Output<int?> ProducerByteRate { get; private set; } = null!;
 
         /// <summary>
-        /// The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+        /// Project name. Changing this property forces recreation of the resource.
         /// </summary>
         [Output("project")]
         public Output<string> Project { get; private set; } = null!;
 
         /// <summary>
-        /// Sets the maximum percentage of CPU time that a client group can use on request handler I/O and network threads per broker within a quota window.
-        /// Exceeding this limit triggers throttling.
-        /// The quota, expressed as a percentage, also indicates the total allowable CPU usage for the client groups sharing the quota.
+        /// Sets the maximum percentage of CPU time that a client group can use on request handler I/O and network threads per broker within a quota window. Exceeding this limit triggers throttling. The quota, expressed as a percentage, also indicates the total allowable CPU usage for the client groups sharing the quota. At least one of the fields must be specified: `ConsumerByteRate`, `ProducerByteRate` or `RequestPercentage`. Maximum value: `100`.
         /// </summary>
         [Output("requestPercentage")]
         public Output<double?> RequestPercentage { get; private set; } = null!;
 
         /// <summary>
-        /// The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+        /// Service name. Changing this property forces recreation of the resource.
         /// </summary>
         [Output("serviceName")]
         public Output<string> ServiceName { get; private set; } = null!;
 
+        [Output("timeouts")]
+        public Output<Outputs.KafkaQuotaTimeouts?> Timeouts { get; private set; } = null!;
+
         /// <summary>
-        /// Represents a logical group of clients, assigned a unique name by the client application.
-        /// Quotas can be applied based on user, client-id, or both.
-        /// The most relevant quota is chosen for each connection.
-        /// All connections within a quota group share the same quota.
-        /// It is possible to set default quotas for each (user, client-id), user or client-id group by specifying 'default'
+        /// Represents a logical group of clients, assigned a unique name by the client application. Quotas can be applied based on user, client-id, or both. The most relevant quota is chosen for each connection. All connections within a quota group share the same quota. At least one of the fields must be specified: `ClientId` or `User`. Maximum length: `64`. Must match pattern: `^(\*$|[a-zA-Z0-9_?][a-zA-Z0-9-_?*.].{0,62})$`. Changing this property forces recreation of the resource.
         /// </summary>
         [Output("user")]
         public Output<string?> User { get; private set; } = null!;
@@ -162,57 +146,46 @@ namespace Pulumi.Aiven
     public sealed class KafkaQuotaArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Represents a logical group of clients, assigned a unique name by the client application.
-        /// Quotas can be applied based on user, client-id, or both.
-        /// The most relevant quota is chosen for each connection.
-        /// All connections within a quota group share the same quota.
-        /// It is possible to set default quotas for each (user, client-id), user or client-id group by specifying 'default'
+        /// Represents a logical group of clients, assigned a unique name by the client application. Quotas can be applied based on user, client-id, or both. The most relevant quota is chosen for each connection. All connections within a quota group share the same quota. At least one of the fields must be specified: `ClientId` or `User`. Maximum length: `255`. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("clientId")]
         public Input<string>? ClientId { get; set; }
 
         /// <summary>
-        /// Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota.
-        /// Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis.
-        /// Exceeding this limit results in client throttling.
+        /// Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota. Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis. Exceeding this limit results in client throttling. At least one of the fields must be specified: `ConsumerByteRate`, `ProducerByteRate` or `RequestPercentage`. Maximum value: `1073741824`.
         /// </summary>
         [Input("consumerByteRate")]
         public Input<int>? ConsumerByteRate { get; set; }
 
         /// <summary>
-        /// Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota.
-        /// Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis.
-        /// Exceeding this limit results in client throttling.
+        /// Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota. Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis. Exceeding this limit results in client throttling. At least one of the fields must be specified: `ConsumerByteRate`, `ProducerByteRate` or `RequestPercentage`. Maximum value: `1073741824`.
         /// </summary>
         [Input("producerByteRate")]
         public Input<int>? ProducerByteRate { get; set; }
 
         /// <summary>
-        /// The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+        /// Project name. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("project", required: true)]
         public Input<string> Project { get; set; } = null!;
 
         /// <summary>
-        /// Sets the maximum percentage of CPU time that a client group can use on request handler I/O and network threads per broker within a quota window.
-        /// Exceeding this limit triggers throttling.
-        /// The quota, expressed as a percentage, also indicates the total allowable CPU usage for the client groups sharing the quota.
+        /// Sets the maximum percentage of CPU time that a client group can use on request handler I/O and network threads per broker within a quota window. Exceeding this limit triggers throttling. The quota, expressed as a percentage, also indicates the total allowable CPU usage for the client groups sharing the quota. At least one of the fields must be specified: `ConsumerByteRate`, `ProducerByteRate` or `RequestPercentage`. Maximum value: `100`.
         /// </summary>
         [Input("requestPercentage")]
         public Input<double>? RequestPercentage { get; set; }
 
         /// <summary>
-        /// The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+        /// Service name. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("serviceName", required: true)]
         public Input<string> ServiceName { get; set; } = null!;
 
+        [Input("timeouts")]
+        public Input<Inputs.KafkaQuotaTimeoutsArgs>? Timeouts { get; set; }
+
         /// <summary>
-        /// Represents a logical group of clients, assigned a unique name by the client application.
-        /// Quotas can be applied based on user, client-id, or both.
-        /// The most relevant quota is chosen for each connection.
-        /// All connections within a quota group share the same quota.
-        /// It is possible to set default quotas for each (user, client-id), user or client-id group by specifying 'default'
+        /// Represents a logical group of clients, assigned a unique name by the client application. Quotas can be applied based on user, client-id, or both. The most relevant quota is chosen for each connection. All connections within a quota group share the same quota. At least one of the fields must be specified: `ClientId` or `User`. Maximum length: `64`. Must match pattern: `^(\*$|[a-zA-Z0-9_?][a-zA-Z0-9-_?*.].{0,62})$`. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("user")]
         public Input<string>? User { get; set; }
@@ -226,57 +199,46 @@ namespace Pulumi.Aiven
     public sealed class KafkaQuotaState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Represents a logical group of clients, assigned a unique name by the client application.
-        /// Quotas can be applied based on user, client-id, or both.
-        /// The most relevant quota is chosen for each connection.
-        /// All connections within a quota group share the same quota.
-        /// It is possible to set default quotas for each (user, client-id), user or client-id group by specifying 'default'
+        /// Represents a logical group of clients, assigned a unique name by the client application. Quotas can be applied based on user, client-id, or both. The most relevant quota is chosen for each connection. All connections within a quota group share the same quota. At least one of the fields must be specified: `ClientId` or `User`. Maximum length: `255`. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("clientId")]
         public Input<string>? ClientId { get; set; }
 
         /// <summary>
-        /// Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota.
-        /// Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis.
-        /// Exceeding this limit results in client throttling.
+        /// Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota. Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis. Exceeding this limit results in client throttling. At least one of the fields must be specified: `ConsumerByteRate`, `ProducerByteRate` or `RequestPercentage`. Maximum value: `1073741824`.
         /// </summary>
         [Input("consumerByteRate")]
         public Input<int>? ConsumerByteRate { get; set; }
 
         /// <summary>
-        /// Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota.
-        /// Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis.
-        /// Exceeding this limit results in client throttling.
+        /// Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota. Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis. Exceeding this limit results in client throttling. At least one of the fields must be specified: `ConsumerByteRate`, `ProducerByteRate` or `RequestPercentage`. Maximum value: `1073741824`.
         /// </summary>
         [Input("producerByteRate")]
         public Input<int>? ProducerByteRate { get; set; }
 
         /// <summary>
-        /// The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+        /// Project name. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("project")]
         public Input<string>? Project { get; set; }
 
         /// <summary>
-        /// Sets the maximum percentage of CPU time that a client group can use on request handler I/O and network threads per broker within a quota window.
-        /// Exceeding this limit triggers throttling.
-        /// The quota, expressed as a percentage, also indicates the total allowable CPU usage for the client groups sharing the quota.
+        /// Sets the maximum percentage of CPU time that a client group can use on request handler I/O and network threads per broker within a quota window. Exceeding this limit triggers throttling. The quota, expressed as a percentage, also indicates the total allowable CPU usage for the client groups sharing the quota. At least one of the fields must be specified: `ConsumerByteRate`, `ProducerByteRate` or `RequestPercentage`. Maximum value: `100`.
         /// </summary>
         [Input("requestPercentage")]
         public Input<double>? RequestPercentage { get; set; }
 
         /// <summary>
-        /// The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+        /// Service name. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("serviceName")]
         public Input<string>? ServiceName { get; set; }
 
+        [Input("timeouts")]
+        public Input<Inputs.KafkaQuotaTimeoutsGetArgs>? Timeouts { get; set; }
+
         /// <summary>
-        /// Represents a logical group of clients, assigned a unique name by the client application.
-        /// Quotas can be applied based on user, client-id, or both.
-        /// The most relevant quota is chosen for each connection.
-        /// All connections within a quota group share the same quota.
-        /// It is possible to set default quotas for each (user, client-id), user or client-id group by specifying 'default'
+        /// Represents a logical group of clients, assigned a unique name by the client application. Quotas can be applied based on user, client-id, or both. The most relevant quota is chosen for each connection. All connections within a quota group share the same quota. At least one of the fields must be specified: `ClientId` or `User`. Maximum length: `64`. Must match pattern: `^(\*$|[a-zA-Z0-9_?][a-zA-Z0-9-_?*.].{0,62})$`. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("user")]
         public Input<string>? User { get; set; }

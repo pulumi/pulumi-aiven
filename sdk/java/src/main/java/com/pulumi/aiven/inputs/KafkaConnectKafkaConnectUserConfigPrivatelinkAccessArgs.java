@@ -31,14 +31,14 @@ public final class KafkaConnectKafkaConnectUserConfigPrivatelinkAccessArgs exten
     }
 
     /**
-     * Enable kafka_connect.
+     * Enable `kafkaConnect`.
      * 
      */
     @Import(name="kafkaConnect")
     private @Nullable Output<Boolean> kafkaConnect;
 
     /**
-     * @return Enable kafka_connect.
+     * @return Enable `kafkaConnect`.
      * 
      */
     public Optional<Output<Boolean>> kafkaConnect() {
@@ -108,7 +108,7 @@ public final class KafkaConnectKafkaConnectUserConfigPrivatelinkAccessArgs exten
         }
 
         /**
-         * @param kafkaConnect Enable kafka_connect.
+         * @param kafkaConnect Enable `kafkaConnect`.
          * 
          * @return builder
          * 
@@ -119,7 +119,7 @@ public final class KafkaConnectKafkaConnectUserConfigPrivatelinkAccessArgs exten
         }
 
         /**
-         * @param kafkaConnect Enable kafka_connect.
+         * @param kafkaConnect Enable `kafkaConnect`.
          * 
          * @return builder
          * 

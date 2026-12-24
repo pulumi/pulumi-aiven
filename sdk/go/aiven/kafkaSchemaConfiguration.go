@@ -12,7 +12,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// The Kafka Schema Configuration resource allows the creation and management of Aiven Kafka Schema Configurations.
+// The Kafka Schema Configuration resource allows the creation and management of Aiven Kafka Schema Configurations. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
 //
 // ## Example Usage
 //
@@ -28,10 +28,21 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := aiven.NewKafkaSchemaConfiguration(ctx, "config", &aiven.KafkaSchemaConfigurationArgs{
-//				Project:            pulumi.Any(kafka_schemas_project1.Project),
-//				ServiceName:        pulumi.Any(kafka_service1.ServiceName),
-//				CompatibilityLevel: pulumi.String("BACKWARD"),
+//			exampleKafka, err := aiven.NewKafka(ctx, "example_kafka", &aiven.KafkaArgs{
+//				KafkaUserConfig: &aiven.KafkaKafkaUserConfigArgs{
+//					SchemaRegistry: pulumi.Bool(true),
+//				},
+//				Project:     pulumi.String("my-project"),
+//				Plan:        pulumi.String("business-4"),
+//				ServiceName: pulumi.String("example-kafka"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = aiven.NewKafkaSchemaConfiguration(ctx, "example", &aiven.KafkaSchemaConfigurationArgs{
+//				Project:            exampleKafka.Project,
+//				ServiceName:        exampleKafka.ServiceName,
+//				CompatibilityLevel: pulumi.String("FULL"),
 //			})
 //			if err != nil {
 //				return err
@@ -45,17 +56,20 @@ import (
 // ## Import
 //
 // ```sh
-// $ pulumi import aiven:index/kafkaSchemaConfiguration:KafkaSchemaConfiguration config PROJECT/SERVICE_NAME
+// $ pulumi import aiven:index/kafkaSchemaConfiguration:KafkaSchemaConfiguration example PROJECT/SERVICE_NAME
 // ```
+//
+// With Terraform 1.12 or later, you can also import using resource identity:
 type KafkaSchemaConfiguration struct {
 	pulumi.CustomResourceState
 
-	// Kafka Schemas compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
-	CompatibilityLevel pulumi.StringPtrOutput `pulumi:"compatibilityLevel"`
-	// The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+	// Compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
+	CompatibilityLevel pulumi.StringOutput `pulumi:"compatibilityLevel"`
+	// Project name. Changing this property forces recreation of the resource.
 	Project pulumi.StringOutput `pulumi:"project"`
-	// The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
-	ServiceName pulumi.StringOutput `pulumi:"serviceName"`
+	// Service name. Changing this property forces recreation of the resource.
+	ServiceName pulumi.StringOutput                       `pulumi:"serviceName"`
+	Timeouts    KafkaSchemaConfigurationTimeoutsPtrOutput `pulumi:"timeouts"`
 }
 
 // NewKafkaSchemaConfiguration registers a new resource with the given unique name, arguments, and options.
@@ -94,21 +108,23 @@ func GetKafkaSchemaConfiguration(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering KafkaSchemaConfiguration resources.
 type kafkaSchemaConfigurationState struct {
-	// Kafka Schemas compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
+	// Compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
 	CompatibilityLevel *string `pulumi:"compatibilityLevel"`
-	// The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+	// Project name. Changing this property forces recreation of the resource.
 	Project *string `pulumi:"project"`
-	// The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
-	ServiceName *string `pulumi:"serviceName"`
+	// Service name. Changing this property forces recreation of the resource.
+	ServiceName *string                           `pulumi:"serviceName"`
+	Timeouts    *KafkaSchemaConfigurationTimeouts `pulumi:"timeouts"`
 }
 
 type KafkaSchemaConfigurationState struct {
-	// Kafka Schemas compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
+	// Compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
 	CompatibilityLevel pulumi.StringPtrInput
-	// The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+	// Project name. Changing this property forces recreation of the resource.
 	Project pulumi.StringPtrInput
-	// The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+	// Service name. Changing this property forces recreation of the resource.
 	ServiceName pulumi.StringPtrInput
+	Timeouts    KafkaSchemaConfigurationTimeoutsPtrInput
 }
 
 func (KafkaSchemaConfigurationState) ElementType() reflect.Type {
@@ -122,22 +138,24 @@ func KafkaSchemaConfigurationExists(ctx *pulumi.Context,
 }
 
 type kafkaSchemaConfigurationArgs struct {
-	// Kafka Schemas compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
+	// Compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
 	CompatibilityLevel *string `pulumi:"compatibilityLevel"`
-	// The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+	// Project name. Changing this property forces recreation of the resource.
 	Project string `pulumi:"project"`
-	// The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
-	ServiceName string `pulumi:"serviceName"`
+	// Service name. Changing this property forces recreation of the resource.
+	ServiceName string                            `pulumi:"serviceName"`
+	Timeouts    *KafkaSchemaConfigurationTimeouts `pulumi:"timeouts"`
 }
 
 // The set of arguments for constructing a KafkaSchemaConfiguration resource.
 type KafkaSchemaConfigurationArgs struct {
-	// Kafka Schemas compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
+	// Compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
 	CompatibilityLevel pulumi.StringPtrInput
-	// The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+	// Project name. Changing this property forces recreation of the resource.
 	Project pulumi.StringInput
-	// The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+	// Service name. Changing this property forces recreation of the resource.
 	ServiceName pulumi.StringInput
+	Timeouts    KafkaSchemaConfigurationTimeoutsPtrInput
 }
 
 func (KafkaSchemaConfigurationArgs) ElementType() reflect.Type {
@@ -227,19 +245,23 @@ func (o KafkaSchemaConfigurationOutput) ToKafkaSchemaConfigurationOutputWithCont
 	return o
 }
 
-// Kafka Schemas compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
-func (o KafkaSchemaConfigurationOutput) CompatibilityLevel() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *KafkaSchemaConfiguration) pulumi.StringPtrOutput { return v.CompatibilityLevel }).(pulumi.StringPtrOutput)
+// Compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
+func (o KafkaSchemaConfigurationOutput) CompatibilityLevel() pulumi.StringOutput {
+	return o.ApplyT(func(v *KafkaSchemaConfiguration) pulumi.StringOutput { return v.CompatibilityLevel }).(pulumi.StringOutput)
 }
 
-// The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+// Project name. Changing this property forces recreation of the resource.
 func (o KafkaSchemaConfigurationOutput) Project() pulumi.StringOutput {
 	return o.ApplyT(func(v *KafkaSchemaConfiguration) pulumi.StringOutput { return v.Project }).(pulumi.StringOutput)
 }
 
-// The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+// Service name. Changing this property forces recreation of the resource.
 func (o KafkaSchemaConfigurationOutput) ServiceName() pulumi.StringOutput {
 	return o.ApplyT(func(v *KafkaSchemaConfiguration) pulumi.StringOutput { return v.ServiceName }).(pulumi.StringOutput)
+}
+
+func (o KafkaSchemaConfigurationOutput) Timeouts() KafkaSchemaConfigurationTimeoutsPtrOutput {
+	return o.ApplyT(func(v *KafkaSchemaConfiguration) KafkaSchemaConfigurationTimeoutsPtrOutput { return v.Timeouts }).(KafkaSchemaConfigurationTimeoutsPtrOutput)
 }
 
 type KafkaSchemaConfigurationArrayOutput struct{ *pulumi.OutputState }

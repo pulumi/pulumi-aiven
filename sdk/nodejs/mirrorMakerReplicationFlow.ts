@@ -7,7 +7,7 @@ import * as outputs from "./types/output";
 import * as utilities from "./utilities";
 
 /**
- * Creates and manages an [Aiven for Apache Kafka® MirrorMaker 2](https://aiven.io/docs/products/kafka/kafka-mirrormaker) replication flow. If this resource is missing (for example, after a service power off), it's removed from the state and a new create plan is generated.
+ * Creates and manages an [Aiven for Apache Kafka® MirrorMaker 2](https://aiven.io/docs/products/kafka/kafka-mirrormaker) replication flow. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
  *
  * ## Example Usage
  *
@@ -59,6 +59,8 @@ import * as utilities from "./utilities";
  * ```sh
  * $ pulumi import aiven:index/mirrorMakerReplicationFlow:MirrorMakerReplicationFlow example PROJECT/SERVICE_NAME/SOURCE_CLUSTER/TARGET_CLUSTER
  * ```
+ *
+ * With Terraform 1.12 or later, you can also import using resource identity:
  */
 export class MirrorMakerReplicationFlow extends pulumi.CustomResource {
     /**
@@ -104,7 +106,7 @@ export class MirrorMakerReplicationFlow extends pulumi.CustomResource {
      */
     declare public readonly configPropertiesExcludes: pulumi.Output<string[] | undefined>;
     /**
-     * Adds a diskless_az= hint to the replication flow's Kafka client.id so that diskless Kafka clusters serve the flow from brokers in the same availability zone.
+     * Adds a `diskless_az=` hint to the replication flow's Kafka `client.id` so that diskless Kafka clusters serve the flow from brokers in the same availability zone.
      */
     declare public readonly disklessAzEnabled: pulumi.Output<boolean>;
     /**
@@ -262,7 +264,7 @@ export interface MirrorMakerReplicationFlowState {
      */
     configPropertiesExcludes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Adds a diskless_az= hint to the replication flow's Kafka client.id so that diskless Kafka clusters serve the flow from brokers in the same availability zone.
+     * Adds a `diskless_az=` hint to the replication flow's Kafka `client.id` so that diskless Kafka clusters serve the flow from brokers in the same availability zone.
      */
     disklessAzEnabled?: pulumi.Input<boolean | undefined>;
     /**
@@ -345,7 +347,7 @@ export interface MirrorMakerReplicationFlowArgs {
      */
     configPropertiesExcludes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Adds a diskless_az= hint to the replication flow's Kafka client.id so that diskless Kafka clusters serve the flow from brokers in the same availability zone.
+     * Adds a `diskless_az=` hint to the replication flow's Kafka `client.id` so that diskless Kafka clusters serve the flow from brokers in the same availability zone.
      */
     disklessAzEnabled?: pulumi.Input<boolean | undefined>;
     /**

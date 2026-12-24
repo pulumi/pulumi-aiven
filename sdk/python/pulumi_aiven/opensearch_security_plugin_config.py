@@ -97,7 +97,7 @@ class _OpensearchSecurityPluginConfigState:
         """
         Input properties used for looking up and filtering OpensearchSecurityPluginConfig resources.
 
-        :param pulumi.Input[_builtins.bool] admin_enabled: security plugin admin defined.
+        :param pulumi.Input[_builtins.bool] admin_enabled: Security plugin admin defined.
         :param pulumi.Input[_builtins.str] admin_password: Current os-sec-admin password. Length must be between `8` and `256`.
         :param pulumi.Input[_builtins.bool] available: Opensearch security available for the service.
         :param pulumi.Input[_builtins.bool] enabled: Opensearch security enabled for the service.
@@ -123,7 +123,7 @@ class _OpensearchSecurityPluginConfigState:
     @pulumi.getter(name="adminEnabled")
     def admin_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        security plugin admin defined.
+        Security plugin admin defined.
         """
         return pulumi.get(self, "admin_enabled")
 
@@ -217,7 +217,7 @@ class OpensearchSecurityPluginConfig(pulumi.CustomResource):
 
         After enabling OpenSearch Security management, **you can no longer use Aiven Terraform Provider to manage access controls for that service.** To manage user authentication and access control with OpenSearch Security management enabled, use the OpenSearch Security Dashboard or OpenSearch Security API.
 
-        **Once enabled, OpenSearch Security management cannot be disabled.** To disable it, [contact Aiven support](https://aiven.io/support-services). If this resource is missing (for example, after a service power off), it's removed from the state and a new create plan is generated.
+        **Once enabled, OpenSearch Security management cannot be disabled.** To disable it, [contact Aiven support](https://aiven.io/support-services). If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
 
         ## Example Usage
 
@@ -240,6 +240,8 @@ class OpensearchSecurityPluginConfig(pulumi.CustomResource):
         ```sh
         $ pulumi import aiven:index/opensearchSecurityPluginConfig:OpensearchSecurityPluginConfig example PROJECT/SERVICE_NAME
         ```
+
+        With Terraform 1.12 or later, you can also import using resource identity:
 
 
         :param str resource_name: The name of the resource.
@@ -259,7 +261,7 @@ class OpensearchSecurityPluginConfig(pulumi.CustomResource):
 
         After enabling OpenSearch Security management, **you can no longer use Aiven Terraform Provider to manage access controls for that service.** To manage user authentication and access control with OpenSearch Security management enabled, use the OpenSearch Security Dashboard or OpenSearch Security API.
 
-        **Once enabled, OpenSearch Security management cannot be disabled.** To disable it, [contact Aiven support](https://aiven.io/support-services). If this resource is missing (for example, after a service power off), it's removed from the state and a new create plan is generated.
+        **Once enabled, OpenSearch Security management cannot be disabled.** To disable it, [contact Aiven support](https://aiven.io/support-services). If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
 
         ## Example Usage
 
@@ -282,6 +284,8 @@ class OpensearchSecurityPluginConfig(pulumi.CustomResource):
         ```sh
         $ pulumi import aiven:index/opensearchSecurityPluginConfig:OpensearchSecurityPluginConfig example PROJECT/SERVICE_NAME
         ```
+
+        With Terraform 1.12 or later, you can also import using resource identity:
 
 
         :param str resource_name: The name of the resource.
@@ -351,7 +355,7 @@ class OpensearchSecurityPluginConfig(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.bool] admin_enabled: security plugin admin defined.
+        :param pulumi.Input[_builtins.bool] admin_enabled: Security plugin admin defined.
         :param pulumi.Input[_builtins.str] admin_password: Current os-sec-admin password. Length must be between `8` and `256`.
         :param pulumi.Input[_builtins.bool] available: Opensearch security available for the service.
         :param pulumi.Input[_builtins.bool] enabled: Opensearch security enabled for the service.
@@ -395,7 +399,7 @@ class OpensearchSecurityPluginConfig(pulumi.CustomResource):
     @pulumi.getter(name="adminEnabled")
     def admin_enabled(self) -> pulumi.Output[_builtins.bool]:
         """
-        security plugin admin defined.
+        Security plugin admin defined.
         """
         return pulumi.get(self, "admin_enabled")
 

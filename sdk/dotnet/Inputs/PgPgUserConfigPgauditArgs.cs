@@ -19,7 +19,7 @@ namespace Pulumi.Aiven.Inputs
         public Input<bool>? FeatureEnabled { get; set; }
 
         /// <summary>
-        /// Specifies that session logging should be enabled in the case where all relations in a statement are in pg_catalog. Default: `True`.
+        /// Specifies that session logging should be enabled in the case where all relations in a statement are in `PgCatalog`. Default: `True`.
         /// </summary>
         [Input("logCatalog")]
         public Input<bool>? LogCatalog { get; set; }
@@ -37,7 +37,7 @@ namespace Pulumi.Aiven.Inputs
         public Input<string>? LogLevel { get; set; }
 
         /// <summary>
-        /// Crop parameters representation and whole statements if they exceed this threshold. A (default) value of -1 disable the truncation. Default: `-1`.
+        /// Crop parameters representation and whole statements if they exceed this threshold. A (default) value of `-1` disable the truncation. Default: `-1`.
         /// </summary>
         [Input("logMaxStringLength")]
         public Input<int>? LogMaxStringLength { get; set; }
@@ -55,7 +55,7 @@ namespace Pulumi.Aiven.Inputs
         public Input<bool>? LogParameter { get; set; }
 
         /// <summary>
-        /// Specifies that parameter values longer than this setting (in bytes) should not be logged, but replaced with \n\n. Default: `0`.
+        /// Specifies that parameter values longer than this setting (in bytes) should not be logged, but replaced with `&lt;long param suppressed&gt;`. Default: `0`.
         /// </summary>
         [Input("logParameterMaxSize")]
         public Input<int>? LogParameterMaxSize { get; set; }

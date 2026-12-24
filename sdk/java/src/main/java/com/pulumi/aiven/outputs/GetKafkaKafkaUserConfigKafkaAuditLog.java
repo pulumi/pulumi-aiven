@@ -19,7 +19,7 @@ public final class GetKafkaKafkaUserConfigKafkaAuditLog {
      */
     private @Nullable Integer aggregationPeriodSec;
     /**
-     * @return Enum: `user`, `userAndIp`. Group audit log entries by user or by user and IP address. Only valid when recordType is user_operations. Default: `userAndIp`.
+     * @return Enum: `user`, `userAndIp`. Group audit log entries by user or by user and IP address. Only valid when `recordType` is `userOperations`. Default: `userAndIp`.
      * 
      */
     private @Nullable String groupBy;
@@ -29,7 +29,7 @@ public final class GetKafkaKafkaUserConfigKafkaAuditLog {
      */
     private @Nullable Boolean includeDenials;
     /**
-     * @return Enum: `userActivity`, `userOperations`. userOperations records individual Kafka API calls (produce, fetch, etc.). userActivity records higher-level user actions. Default: `userOperations`.
+     * @return Enum: `userActivity`, `userOperations`. `userOperations` records individual Kafka API calls (produce, fetch, etc.). `userActivity` records higher-level user actions. Default: `userOperations`.
      * 
      */
     private @Nullable String recordType;
@@ -43,7 +43,7 @@ public final class GetKafkaKafkaUserConfigKafkaAuditLog {
         return Optional.ofNullable(this.aggregationPeriodSec);
     }
     /**
-     * @return Enum: `user`, `userAndIp`. Group audit log entries by user or by user and IP address. Only valid when recordType is user_operations. Default: `userAndIp`.
+     * @return Enum: `user`, `userAndIp`. Group audit log entries by user or by user and IP address. Only valid when `recordType` is `userOperations`. Default: `userAndIp`.
      * 
      */
     public Optional<String> groupBy() {
@@ -57,7 +57,7 @@ public final class GetKafkaKafkaUserConfigKafkaAuditLog {
         return Optional.ofNullable(this.includeDenials);
     }
     /**
-     * @return Enum: `userActivity`, `userOperations`. userOperations records individual Kafka API calls (produce, fetch, etc.). userActivity records higher-level user actions. Default: `userOperations`.
+     * @return Enum: `userActivity`, `userOperations`. `userOperations` records individual Kafka API calls (produce, fetch, etc.). `userActivity` records higher-level user actions. Default: `userOperations`.
      * 
      */
     public Optional<String> recordType() {

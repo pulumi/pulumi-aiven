@@ -10,8 +10,6 @@ import java.lang.String;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
-import java.util.Optional;
-import javax.annotation.Nullable;
 
 @CustomType
 public final class GetServiceIntegrationEndpointOpentelemetryUserConfig {
@@ -19,32 +17,32 @@ public final class GetServiceIntegrationEndpointOpentelemetryUserConfig {
      * @return Resource attributes to attach to every exported metric.
      * 
      */
-    private @Nullable Map<String,String> attributes;
+    private Map<String,String> attributes;
     /**
-     * @return Enum: `gzip`, `none`. Payload compression.
+     * @return Payload compression. The possible values are `gzip` and `none`.
      * 
      */
     private String compression;
     /**
-     * @return Enum: `json`, `protobuf`. Encoding used for exported metrics. Leave unset to use telegraf&#39;s default.
+     * @return Encoding used for exported metrics. Leave unset to use telegraf&#39;s default. The possible values are `json` and `protobuf`.
      * 
      */
-    private @Nullable String encodingType;
+    private String encodingType;
     /**
-     * @return If set, only these measurements are sent to this endpoint; everything else is dropped for this destination only, leaving every other destination (other integrations, Prometheus, etc.) unaffected. Matched after bucketing and any overrideMeasurements rename, i.e. against the final measurement name as it will appear at the destination (e.g. `kafka`, or `do.databases.kafka` if renamed). Leave unset to export every measurement, same as today. Telegraf&#39;s underlying namepass filter treats an empty list the same as unset (both export everything), so an empty list isn&#39;t accepted here -- it wouldn&#39;t do what it looks like it does.
+     * @return If set, only these measurements are sent to this endpoint; everything else is dropped for this destination only, leaving every other destination (other integrations, Prometheus, etc.) unaffected. Matched after bucketing and any `overrideMeasurements` rename, i.e. against the final measurement name as it will appear at the destination (e.g. `kafka`, or `do.databases.kafka` if renamed). Leave unset to export every measurement, same as today. Telegraf&#39;s underlying namepass filter treats an empty list the same as unset (both export everything), so an empty list isn&#39;t accepted here -- it wouldn&#39;t do what it looks like it does.
      * 
      */
-    private @Nullable List<String> filterMeasurements;
+    private List<String> filterMeasurements;
     /**
      * @return Additional gRPC metadata headers sent with every export request.
      * 
      */
-    private @Nullable Map<String,String> headers;
+    private Map<String,String> headers;
     /**
      * @return Every metric belonging to a known service (mysql, postgresql, valkey -- which also covers redis, Valkey&#39;s predecessor -- opensearch, kafka) is exported here under a single bucket measurement per service -- e.g. every Kafka JMX metric, however deep its raw name, becomes measurement `kafka` (its specific identity moves into the field name instead). This map renames that bucket as a whole -- key on the bucket name (e.g. `kafka`, `postgresql`), not the metric&#39;s original raw name; it cannot target one specific metric within a bucket. Metrics outside these known services (e.g. cpu, mem, disk) are exported unchanged and can&#39;t be renamed here. The original metric name is left untouched for every other destination (other integrations, Prometheus, etc.) -- only the copy sent here is bucketed and, if listed, renamed.
      * 
      */
-    private @Nullable Map<String,String> overrideMeasurements;
+    private Map<String,String> overrideMeasurements;
     /**
      * @return Either a bare `host:port` (OTLP/gRPC, no URL scheme) or an `http://`/`https://` URL (OTLP/HTTP). Example: `otel-collector.example.avns.net:4317`.
      * 
@@ -62,42 +60,42 @@ public final class GetServiceIntegrationEndpointOpentelemetryUserConfig {
      * 
      */
     public Map<String,String> attributes() {
-        return this.attributes == null ? Map.of() : this.attributes;
+        return this.attributes;
     }
     /**
-     * @return Enum: `gzip`, `none`. Payload compression.
+     * @return Payload compression. The possible values are `gzip` and `none`.
      * 
      */
     public String compression() {
         return this.compression;
     }
     /**
-     * @return Enum: `json`, `protobuf`. Encoding used for exported metrics. Leave unset to use telegraf&#39;s default.
+     * @return Encoding used for exported metrics. Leave unset to use telegraf&#39;s default. The possible values are `json` and `protobuf`.
      * 
      */
-    public Optional<String> encodingType() {
-        return Optional.ofNullable(this.encodingType);
+    public String encodingType() {
+        return this.encodingType;
     }
     /**
-     * @return If set, only these measurements are sent to this endpoint; everything else is dropped for this destination only, leaving every other destination (other integrations, Prometheus, etc.) unaffected. Matched after bucketing and any overrideMeasurements rename, i.e. against the final measurement name as it will appear at the destination (e.g. `kafka`, or `do.databases.kafka` if renamed). Leave unset to export every measurement, same as today. Telegraf&#39;s underlying namepass filter treats an empty list the same as unset (both export everything), so an empty list isn&#39;t accepted here -- it wouldn&#39;t do what it looks like it does.
+     * @return If set, only these measurements are sent to this endpoint; everything else is dropped for this destination only, leaving every other destination (other integrations, Prometheus, etc.) unaffected. Matched after bucketing and any `overrideMeasurements` rename, i.e. against the final measurement name as it will appear at the destination (e.g. `kafka`, or `do.databases.kafka` if renamed). Leave unset to export every measurement, same as today. Telegraf&#39;s underlying namepass filter treats an empty list the same as unset (both export everything), so an empty list isn&#39;t accepted here -- it wouldn&#39;t do what it looks like it does.
      * 
      */
     public List<String> filterMeasurements() {
-        return this.filterMeasurements == null ? List.of() : this.filterMeasurements;
+        return this.filterMeasurements;
     }
     /**
      * @return Additional gRPC metadata headers sent with every export request.
      * 
      */
     public Map<String,String> headers() {
-        return this.headers == null ? Map.of() : this.headers;
+        return this.headers;
     }
     /**
      * @return Every metric belonging to a known service (mysql, postgresql, valkey -- which also covers redis, Valkey&#39;s predecessor -- opensearch, kafka) is exported here under a single bucket measurement per service -- e.g. every Kafka JMX metric, however deep its raw name, becomes measurement `kafka` (its specific identity moves into the field name instead). This map renames that bucket as a whole -- key on the bucket name (e.g. `kafka`, `postgresql`), not the metric&#39;s original raw name; it cannot target one specific metric within a bucket. Metrics outside these known services (e.g. cpu, mem, disk) are exported unchanged and can&#39;t be renamed here. The original metric name is left untouched for every other destination (other integrations, Prometheus, etc.) -- only the copy sent here is bucketed and, if listed, renamed.
      * 
      */
     public Map<String,String> overrideMeasurements() {
-        return this.overrideMeasurements == null ? Map.of() : this.overrideMeasurements;
+        return this.overrideMeasurements;
     }
     /**
      * @return Either a bare `host:port` (OTLP/gRPC, no URL scheme) or an `http://`/`https://` URL (OTLP/HTTP). Example: `otel-collector.example.avns.net:4317`.
@@ -123,12 +121,12 @@ public final class GetServiceIntegrationEndpointOpentelemetryUserConfig {
     }
     @CustomType.Builder
     public static final class Builder {
-        private @Nullable Map<String,String> attributes;
+        private Map<String,String> attributes;
         private String compression;
-        private @Nullable String encodingType;
-        private @Nullable List<String> filterMeasurements;
-        private @Nullable Map<String,String> headers;
-        private @Nullable Map<String,String> overrideMeasurements;
+        private String encodingType;
+        private List<String> filterMeasurements;
+        private Map<String,String> headers;
+        private Map<String,String> overrideMeasurements;
         private String serviceAddress;
         private Integer timeout;
         public Builder() {}
@@ -145,8 +143,10 @@ public final class GetServiceIntegrationEndpointOpentelemetryUserConfig {
         }
 
         @CustomType.Setter
-        public Builder attributes(@Nullable Map<String,String> attributes) {
-
+        public Builder attributes(Map<String,String> attributes) {
+            if (attributes == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationEndpointOpentelemetryUserConfig", "attributes");
+            }
             this.attributes = attributes;
             return this;
         }
@@ -159,14 +159,18 @@ public final class GetServiceIntegrationEndpointOpentelemetryUserConfig {
             return this;
         }
         @CustomType.Setter
-        public Builder encodingType(@Nullable String encodingType) {
-
+        public Builder encodingType(String encodingType) {
+            if (encodingType == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationEndpointOpentelemetryUserConfig", "encodingType");
+            }
             this.encodingType = encodingType;
             return this;
         }
         @CustomType.Setter
-        public Builder filterMeasurements(@Nullable List<String> filterMeasurements) {
-
+        public Builder filterMeasurements(List<String> filterMeasurements) {
+            if (filterMeasurements == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationEndpointOpentelemetryUserConfig", "filterMeasurements");
+            }
             this.filterMeasurements = filterMeasurements;
             return this;
         }
@@ -174,14 +178,18 @@ public final class GetServiceIntegrationEndpointOpentelemetryUserConfig {
             return filterMeasurements(List.of(filterMeasurements));
         }
         @CustomType.Setter
-        public Builder headers(@Nullable Map<String,String> headers) {
-
+        public Builder headers(Map<String,String> headers) {
+            if (headers == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationEndpointOpentelemetryUserConfig", "headers");
+            }
             this.headers = headers;
             return this;
         }
         @CustomType.Setter
-        public Builder overrideMeasurements(@Nullable Map<String,String> overrideMeasurements) {
-
+        public Builder overrideMeasurements(Map<String,String> overrideMeasurements) {
+            if (overrideMeasurements == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationEndpointOpentelemetryUserConfig", "overrideMeasurements");
+            }
             this.overrideMeasurements = overrideMeasurements;
             return this;
         }

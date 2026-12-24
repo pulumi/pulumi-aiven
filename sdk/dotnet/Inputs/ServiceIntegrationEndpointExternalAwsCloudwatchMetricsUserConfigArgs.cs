@@ -13,19 +13,19 @@ namespace Pulumi.Aiven.Inputs
     public sealed class ServiceIntegrationEndpointExternalAwsCloudwatchMetricsUserConfigArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// AWS access key. Required permissions are cloudwatch:PutMetricData. Example: `AAAAAAAAAAAAAAAAAAAA`.
+        /// AWS access key. Required permissions are cloudwatch:PutMetricData. Maximum length: `4096`. Example: `AAAAAAAAAAAAAAAAAAAA`.
         /// </summary>
         [Input("accessKey", required: true)]
         public Input<string> AccessKey { get; set; } = null!;
 
         /// <summary>
-        /// AWS CloudWatch Metrics Namespace. Example: `my-metrics-namespace`.
+        /// AWS CloudWatch Metrics Namespace. Length must be between `1` and `255`. Example: `my-metrics-namespace`.
         /// </summary>
         [Input("namespace", required: true)]
         public Input<string> Namespace { get; set; } = null!;
 
         /// <summary>
-        /// AWS region. Example: `us-east-1`.
+        /// AWS region. Maximum length: `32`. Example: `us-east-1`.
         /// </summary>
         [Input("region", required: true)]
         public Input<string> Region { get; set; } = null!;
@@ -34,7 +34,7 @@ namespace Pulumi.Aiven.Inputs
         private Input<string>? _secretKey;
 
         /// <summary>
-        /// AWS secret key. Example: `AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA`.
+        /// AWS secret key. Maximum length: `4096`. Example: `AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA`.
         /// </summary>
         public Input<string>? SecretKey
         {

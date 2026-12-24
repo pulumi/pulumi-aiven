@@ -122,7 +122,7 @@ namespace Pulumi.Aiven
         /// </summary>
         public readonly string AccountId;
         /// <summary>
-        /// If ParentId is set, grant account owner team admin access to the new project. The default value is `True`.
+        /// If `ParentId` is set, grant account owner team admin access to the new project. The default value is `True`.
         /// </summary>
         public readonly bool AddAccountOwnersAdminAccess;
         /// <summary>

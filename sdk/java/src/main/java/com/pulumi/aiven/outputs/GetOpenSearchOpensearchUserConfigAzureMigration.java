@@ -54,7 +54,7 @@ public final class GetOpenSearchOpensearchUserConfigAzureMigration {
      */
     private String indices;
     /**
-     * @return Azure account secret key. One of key or sasToken should be specified.
+     * @return Azure account secret key. One of key or `sasToken` should be specified.
      * 
      */
     private @Nullable String key;
@@ -79,7 +79,7 @@ public final class GetOpenSearchOpensearchUserConfigAzureMigration {
      */
     private @Nullable Boolean restoreGlobalState;
     /**
-     * @return A shared access signatures (SAS) token. One of key or sasToken should be specified.
+     * @return A shared access signatures (SAS) token. One of key or `sasToken` should be specified.
      * 
      */
     private @Nullable String sasToken;
@@ -147,7 +147,7 @@ public final class GetOpenSearchOpensearchUserConfigAzureMigration {
         return this.indices;
     }
     /**
-     * @return Azure account secret key. One of key or sasToken should be specified.
+     * @return Azure account secret key. One of key or `sasToken` should be specified.
      * 
      */
     public Optional<String> key() {
@@ -182,7 +182,7 @@ public final class GetOpenSearchOpensearchUserConfigAzureMigration {
         return Optional.ofNullable(this.restoreGlobalState);
     }
     /**
-     * @return A shared access signatures (SAS) token. One of key or sasToken should be specified.
+     * @return A shared access signatures (SAS) token. One of key or `sasToken` should be specified.
      * 
      */
     public Optional<String> sasToken() {

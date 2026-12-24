@@ -20,14 +20,14 @@ public final class MysqlUserArgs extends com.pulumi.resources.ResourceArgs {
     public static final MysqlUserArgs Empty = new MysqlUserArgs();
 
     /**
-     * Service specific authentication details. Currently only used for MySQL where accepted options are &#39;mysql_native_password&#39; and &#39;caching_sha2_password&#39;, latter being default when this is not explicitly set. The possible values are `cachingSha2Password` and `mysqlNativePassword`.
+     * Service specific authentication details. Currently only used for MySQL where accepted options are `mysqlNativePassword` and `cachingSha2Password`, latter being default when this is not explicitly set. The possible values are `cachingSha2Password` and `mysqlNativePassword`.
      * 
      */
     @Import(name="authentication")
     private @Nullable Output<String> authentication;
 
     /**
-     * @return Service specific authentication details. Currently only used for MySQL where accepted options are &#39;mysql_native_password&#39; and &#39;caching_sha2_password&#39;, latter being default when this is not explicitly set. The possible values are `cachingSha2Password` and `mysqlNativePassword`.
+     * @return Service specific authentication details. Currently only used for MySQL where accepted options are `mysqlNativePassword` and `cachingSha2Password`, latter being default when this is not explicitly set. The possible values are `cachingSha2Password` and `mysqlNativePassword`.
      * 
      */
     public Optional<Output<String>> authentication() {
@@ -181,7 +181,7 @@ public final class MysqlUserArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param authentication Service specific authentication details. Currently only used for MySQL where accepted options are &#39;mysql_native_password&#39; and &#39;caching_sha2_password&#39;, latter being default when this is not explicitly set. The possible values are `cachingSha2Password` and `mysqlNativePassword`.
+         * @param authentication Service specific authentication details. Currently only used for MySQL where accepted options are `mysqlNativePassword` and `cachingSha2Password`, latter being default when this is not explicitly set. The possible values are `cachingSha2Password` and `mysqlNativePassword`.
          * 
          * @return builder
          * 
@@ -192,7 +192,7 @@ public final class MysqlUserArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param authentication Service specific authentication details. Currently only used for MySQL where accepted options are &#39;mysql_native_password&#39; and &#39;caching_sha2_password&#39;, latter being default when this is not explicitly set. The possible values are `cachingSha2Password` and `mysqlNativePassword`.
+         * @param authentication Service specific authentication details. Currently only used for MySQL where accepted options are `mysqlNativePassword` and `cachingSha2Password`, latter being default when this is not explicitly set. The possible values are `cachingSha2Password` and `mysqlNativePassword`.
          * 
          * @return builder
          * 

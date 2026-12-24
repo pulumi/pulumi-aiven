@@ -3,11 +3,31 @@
 
 package com.pulumi.aiven.inputs;
 
+import com.pulumi.aiven.inputs.GetServiceIntegrationClickhouseCredentialsUserConfigArgs;
+import com.pulumi.aiven.inputs.GetServiceIntegrationClickhouseKafkaUserConfigArgs;
+import com.pulumi.aiven.inputs.GetServiceIntegrationClickhousePostgresqlUserConfigArgs;
+import com.pulumi.aiven.inputs.GetServiceIntegrationDatadogUserConfigArgs;
+import com.pulumi.aiven.inputs.GetServiceIntegrationExternalAwsCloudwatchLogsUserConfigArgs;
+import com.pulumi.aiven.inputs.GetServiceIntegrationExternalAwsCloudwatchMetricsUserConfigArgs;
+import com.pulumi.aiven.inputs.GetServiceIntegrationExternalElasticsearchLogsUserConfigArgs;
+import com.pulumi.aiven.inputs.GetServiceIntegrationExternalOpensearchLogsUserConfigArgs;
+import com.pulumi.aiven.inputs.GetServiceIntegrationFlinkExternalPostgresqlUserConfigArgs;
+import com.pulumi.aiven.inputs.GetServiceIntegrationKafkaConnectUserConfigArgs;
+import com.pulumi.aiven.inputs.GetServiceIntegrationKafkaLogsUserConfigArgs;
+import com.pulumi.aiven.inputs.GetServiceIntegrationKafkaMirrormakerUserConfigArgs;
+import com.pulumi.aiven.inputs.GetServiceIntegrationLogsUserConfigArgs;
+import com.pulumi.aiven.inputs.GetServiceIntegrationMetricsUserConfigArgs;
+import com.pulumi.aiven.inputs.GetServiceIntegrationPrometheusUserConfigArgs;
+import com.pulumi.aiven.inputs.GetServiceIntegrationRsyslogUserConfigArgs;
+import com.pulumi.aiven.inputs.GetServiceIntegrationTimeoutsArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
+import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
+import javax.annotation.Nullable;
 
 
 public final class GetServiceIntegrationArgs extends com.pulumi.resources.InvokeArgs {
@@ -15,44 +35,269 @@ public final class GetServiceIntegrationArgs extends com.pulumi.resources.Invoke
     public static final GetServiceIntegrationArgs Empty = new GetServiceIntegrationArgs();
 
     /**
-     * Destination service for the integration.
+     * ClickhouseCredentials user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
      * 
      */
-    @Import(name="destinationServiceName", required=true)
-    private Output<String> destinationServiceName;
+    @Import(name="clickhouseCredentialsUserConfigs")
+    private @Nullable Output<List<GetServiceIntegrationClickhouseCredentialsUserConfigArgs>> clickhouseCredentialsUserConfigs;
 
     /**
-     * @return Destination service for the integration.
+     * @return ClickhouseCredentials user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
      * 
      */
-    public Output<String> destinationServiceName() {
-        return this.destinationServiceName;
+    public Optional<Output<List<GetServiceIntegrationClickhouseCredentialsUserConfigArgs>>> clickhouseCredentialsUserConfigs() {
+        return Optional.ofNullable(this.clickhouseCredentialsUserConfigs);
     }
 
     /**
-     * Type of the service integration. The possible values are `alertTriageKafka`, `alertmanager`, `autoscaler`, `caching`, `clickhouseCredentials`, `clickhouseKafka`, `clickhousePostgresql`, `dashboard`, `datadog`, `datahubMetadataIngestion`, `datasource`, `disasterRecovery`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalElasticsearchLogs`, `externalGoogleCloudLogging`, `externalOpensearchLogs`, `flink`, `flinkExternalBigquery`, `flinkExternalKafka`, `flinkExternalPostgresql`, `internalConnectivity`, `jolokia`, `kafkaConnect`, `kafkaConnectPostgresql`, `kafkaLogs`, `kafkaMirrormaker`, `logs`, `metrics`, `opensearchCrossClusterReplication`, `opensearchCrossClusterSearch`, `opentelemetry`, `pgForAnalyticsCredentials`, `postgresqlClickhouseCdc`, `prometheus`, `readReplica`, `rsyslog`, `schemaRegistryProxy`, `serviceComposition`, `stresstester`, `thanosDistributedQuery`, `thanosMigrate`, `thanosObjectStorage`, `thanoscompactor`, `thanosquery`, `thanosruler`, `thanosstore`, `vector` and `vmalert`.
+     * ClickhouseKafka user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
      * 
      */
-    @Import(name="integrationType", required=true)
-    private Output<String> integrationType;
+    @Import(name="clickhouseKafkaUserConfigs")
+    private @Nullable Output<List<GetServiceIntegrationClickhouseKafkaUserConfigArgs>> clickhouseKafkaUserConfigs;
 
     /**
-     * @return Type of the service integration. The possible values are `alertTriageKafka`, `alertmanager`, `autoscaler`, `caching`, `clickhouseCredentials`, `clickhouseKafka`, `clickhousePostgresql`, `dashboard`, `datadog`, `datahubMetadataIngestion`, `datasource`, `disasterRecovery`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalElasticsearchLogs`, `externalGoogleCloudLogging`, `externalOpensearchLogs`, `flink`, `flinkExternalBigquery`, `flinkExternalKafka`, `flinkExternalPostgresql`, `internalConnectivity`, `jolokia`, `kafkaConnect`, `kafkaConnectPostgresql`, `kafkaLogs`, `kafkaMirrormaker`, `logs`, `metrics`, `opensearchCrossClusterReplication`, `opensearchCrossClusterSearch`, `opentelemetry`, `pgForAnalyticsCredentials`, `postgresqlClickhouseCdc`, `prometheus`, `readReplica`, `rsyslog`, `schemaRegistryProxy`, `serviceComposition`, `stresstester`, `thanosDistributedQuery`, `thanosMigrate`, `thanosObjectStorage`, `thanoscompactor`, `thanosquery`, `thanosruler`, `thanosstore`, `vector` and `vmalert`.
+     * @return ClickhouseKafka user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
      * 
      */
-    public Output<String> integrationType() {
-        return this.integrationType;
+    public Optional<Output<List<GetServiceIntegrationClickhouseKafkaUserConfigArgs>>> clickhouseKafkaUserConfigs() {
+        return Optional.ofNullable(this.clickhouseKafkaUserConfigs);
     }
 
     /**
-     * Project the integration belongs to.
+     * ClickhousePostgresql user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+     * 
+     */
+    @Import(name="clickhousePostgresqlUserConfigs")
+    private @Nullable Output<List<GetServiceIntegrationClickhousePostgresqlUserConfigArgs>> clickhousePostgresqlUserConfigs;
+
+    /**
+     * @return ClickhousePostgresql user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+     * 
+     */
+    public Optional<Output<List<GetServiceIntegrationClickhousePostgresqlUserConfigArgs>>> clickhousePostgresqlUserConfigs() {
+        return Optional.ofNullable(this.clickhousePostgresqlUserConfigs);
+    }
+
+    /**
+     * Datadog user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+     * 
+     */
+    @Import(name="datadogUserConfigs")
+    private @Nullable Output<List<GetServiceIntegrationDatadogUserConfigArgs>> datadogUserConfigs;
+
+    /**
+     * @return Datadog user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+     * 
+     */
+    public Optional<Output<List<GetServiceIntegrationDatadogUserConfigArgs>>> datadogUserConfigs() {
+        return Optional.ofNullable(this.datadogUserConfigs);
+    }
+
+    /**
+     * Destination service name. Provide either `integrationId`, or all of `destinationServiceName`, `integrationType` and `sourceServiceName` together.
+     * 
+     */
+    @Import(name="destinationServiceName")
+    private @Nullable Output<String> destinationServiceName;
+
+    /**
+     * @return Destination service name. Provide either `integrationId`, or all of `destinationServiceName`, `integrationType` and `sourceServiceName` together.
+     * 
+     */
+    public Optional<Output<String>> destinationServiceName() {
+        return Optional.ofNullable(this.destinationServiceName);
+    }
+
+    /**
+     * ExternalAwsCloudwatchLogs user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+     * 
+     */
+    @Import(name="externalAwsCloudwatchLogsUserConfigs")
+    private @Nullable Output<List<GetServiceIntegrationExternalAwsCloudwatchLogsUserConfigArgs>> externalAwsCloudwatchLogsUserConfigs;
+
+    /**
+     * @return ExternalAwsCloudwatchLogs user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+     * 
+     */
+    public Optional<Output<List<GetServiceIntegrationExternalAwsCloudwatchLogsUserConfigArgs>>> externalAwsCloudwatchLogsUserConfigs() {
+        return Optional.ofNullable(this.externalAwsCloudwatchLogsUserConfigs);
+    }
+
+    /**
+     * ExternalAwsCloudwatchMetrics user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+     * 
+     */
+    @Import(name="externalAwsCloudwatchMetricsUserConfigs")
+    private @Nullable Output<List<GetServiceIntegrationExternalAwsCloudwatchMetricsUserConfigArgs>> externalAwsCloudwatchMetricsUserConfigs;
+
+    /**
+     * @return ExternalAwsCloudwatchMetrics user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+     * 
+     */
+    public Optional<Output<List<GetServiceIntegrationExternalAwsCloudwatchMetricsUserConfigArgs>>> externalAwsCloudwatchMetricsUserConfigs() {
+        return Optional.ofNullable(this.externalAwsCloudwatchMetricsUserConfigs);
+    }
+
+    /**
+     * ExternalElasticsearchLogs user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+     * 
+     */
+    @Import(name="externalElasticsearchLogsUserConfigs")
+    private @Nullable Output<List<GetServiceIntegrationExternalElasticsearchLogsUserConfigArgs>> externalElasticsearchLogsUserConfigs;
+
+    /**
+     * @return ExternalElasticsearchLogs user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+     * 
+     */
+    public Optional<Output<List<GetServiceIntegrationExternalElasticsearchLogsUserConfigArgs>>> externalElasticsearchLogsUserConfigs() {
+        return Optional.ofNullable(this.externalElasticsearchLogsUserConfigs);
+    }
+
+    /**
+     * ExternalOpensearchLogs user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+     * 
+     */
+    @Import(name="externalOpensearchLogsUserConfigs")
+    private @Nullable Output<List<GetServiceIntegrationExternalOpensearchLogsUserConfigArgs>> externalOpensearchLogsUserConfigs;
+
+    /**
+     * @return ExternalOpensearchLogs user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+     * 
+     */
+    public Optional<Output<List<GetServiceIntegrationExternalOpensearchLogsUserConfigArgs>>> externalOpensearchLogsUserConfigs() {
+        return Optional.ofNullable(this.externalOpensearchLogsUserConfigs);
+    }
+
+    /**
+     * FlinkExternalPostgresql user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+     * 
+     */
+    @Import(name="flinkExternalPostgresqlUserConfigs")
+    private @Nullable Output<List<GetServiceIntegrationFlinkExternalPostgresqlUserConfigArgs>> flinkExternalPostgresqlUserConfigs;
+
+    /**
+     * @return FlinkExternalPostgresql user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+     * 
+     */
+    public Optional<Output<List<GetServiceIntegrationFlinkExternalPostgresqlUserConfigArgs>>> flinkExternalPostgresqlUserConfigs() {
+        return Optional.ofNullable(this.flinkExternalPostgresqlUserConfigs);
+    }
+
+    /**
+     * Integration ID. Provide either `integrationId`, or all of `destinationServiceName`, `integrationType` and `sourceServiceName` together.
+     * 
+     */
+    @Import(name="integrationId")
+    private @Nullable Output<String> integrationId;
+
+    /**
+     * @return Integration ID. Provide either `integrationId`, or all of `destinationServiceName`, `integrationType` and `sourceServiceName` together.
+     * 
+     */
+    public Optional<Output<String>> integrationId() {
+        return Optional.ofNullable(this.integrationId);
+    }
+
+    /**
+     * Service integration type. The possible values are `alertTriageKafka`, `alertmanager`, `autoscaler`, `caching`, `clickhouseCredentials`, `clickhouseKafka`, `clickhousePostgresql`, `contextCatalogPostgresql`, `dashboard`, `datadog`, `datahubMetadataIngestion`, `datasource`, `disasterRecovery`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalElasticsearchLogs`, `externalGoogleCloudLogging`, `externalOpensearchLogs`, `flink`, `flinkExternalBigquery`, `flinkExternalKafka`, `flinkExternalPostgresql`, `internalConnectivity`, `jolokia`, `kafkaConnect`, `kafkaConnectPostgresql`, `kafkaLogs`, `kafkaMirrormaker`, `logs`, `metrics`, `opensearchCrossClusterReplication`, `opensearchCrossClusterSearch`, `opentelemetry`, `pgForAnalyticsCredentials`, `postgresqlClickhouseCdc`, `prometheus`, `readReplica`, `rsyslog`, `schemaRegistryProxy`, `serviceComposition`, `stresstester`, `thanosDistributedQuery`, `thanosMigrate`, `thanosObjectStorage`, `thanoscompactor`, `thanosquery`, `thanosruler`, `thanosstore`, `vector` and `vmalert`. Provide either `integrationId`, or all of `destinationServiceName`, `integrationType` and `sourceServiceName` together.
+     * 
+     */
+    @Import(name="integrationType")
+    private @Nullable Output<String> integrationType;
+
+    /**
+     * @return Service integration type. The possible values are `alertTriageKafka`, `alertmanager`, `autoscaler`, `caching`, `clickhouseCredentials`, `clickhouseKafka`, `clickhousePostgresql`, `contextCatalogPostgresql`, `dashboard`, `datadog`, `datahubMetadataIngestion`, `datasource`, `disasterRecovery`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalElasticsearchLogs`, `externalGoogleCloudLogging`, `externalOpensearchLogs`, `flink`, `flinkExternalBigquery`, `flinkExternalKafka`, `flinkExternalPostgresql`, `internalConnectivity`, `jolokia`, `kafkaConnect`, `kafkaConnectPostgresql`, `kafkaLogs`, `kafkaMirrormaker`, `logs`, `metrics`, `opensearchCrossClusterReplication`, `opensearchCrossClusterSearch`, `opentelemetry`, `pgForAnalyticsCredentials`, `postgresqlClickhouseCdc`, `prometheus`, `readReplica`, `rsyslog`, `schemaRegistryProxy`, `serviceComposition`, `stresstester`, `thanosDistributedQuery`, `thanosMigrate`, `thanosObjectStorage`, `thanoscompactor`, `thanosquery`, `thanosruler`, `thanosstore`, `vector` and `vmalert`. Provide either `integrationId`, or all of `destinationServiceName`, `integrationType` and `sourceServiceName` together.
+     * 
+     */
+    public Optional<Output<String>> integrationType() {
+        return Optional.ofNullable(this.integrationType);
+    }
+
+    /**
+     * KafkaConnect user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+     * 
+     */
+    @Import(name="kafkaConnectUserConfigs")
+    private @Nullable Output<List<GetServiceIntegrationKafkaConnectUserConfigArgs>> kafkaConnectUserConfigs;
+
+    /**
+     * @return KafkaConnect user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+     * 
+     */
+    public Optional<Output<List<GetServiceIntegrationKafkaConnectUserConfigArgs>>> kafkaConnectUserConfigs() {
+        return Optional.ofNullable(this.kafkaConnectUserConfigs);
+    }
+
+    /**
+     * KafkaLogs user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+     * 
+     */
+    @Import(name="kafkaLogsUserConfigs")
+    private @Nullable Output<List<GetServiceIntegrationKafkaLogsUserConfigArgs>> kafkaLogsUserConfigs;
+
+    /**
+     * @return KafkaLogs user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+     * 
+     */
+    public Optional<Output<List<GetServiceIntegrationKafkaLogsUserConfigArgs>>> kafkaLogsUserConfigs() {
+        return Optional.ofNullable(this.kafkaLogsUserConfigs);
+    }
+
+    /**
+     * KafkaMirrormaker user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+     * 
+     */
+    @Import(name="kafkaMirrormakerUserConfigs")
+    private @Nullable Output<List<GetServiceIntegrationKafkaMirrormakerUserConfigArgs>> kafkaMirrormakerUserConfigs;
+
+    /**
+     * @return KafkaMirrormaker user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+     * 
+     */
+    public Optional<Output<List<GetServiceIntegrationKafkaMirrormakerUserConfigArgs>>> kafkaMirrormakerUserConfigs() {
+        return Optional.ofNullable(this.kafkaMirrormakerUserConfigs);
+    }
+
+    /**
+     * Logs user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+     * 
+     */
+    @Import(name="logsUserConfigs")
+    private @Nullable Output<List<GetServiceIntegrationLogsUserConfigArgs>> logsUserConfigs;
+
+    /**
+     * @return Logs user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+     * 
+     */
+    public Optional<Output<List<GetServiceIntegrationLogsUserConfigArgs>>> logsUserConfigs() {
+        return Optional.ofNullable(this.logsUserConfigs);
+    }
+
+    /**
+     * Metrics user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+     * 
+     */
+    @Import(name="metricsUserConfigs")
+    private @Nullable Output<List<GetServiceIntegrationMetricsUserConfigArgs>> metricsUserConfigs;
+
+    /**
+     * @return Metrics user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+     * 
+     */
+    public Optional<Output<List<GetServiceIntegrationMetricsUserConfigArgs>>> metricsUserConfigs() {
+        return Optional.ofNullable(this.metricsUserConfigs);
+    }
+
+    /**
+     * Project name.
      * 
      */
     @Import(name="project", required=true)
     private Output<String> project;
 
     /**
-     * @return Project the integration belongs to.
+     * @return Project name.
      * 
      */
     public Output<String> project() {
@@ -60,27 +305,82 @@ public final class GetServiceIntegrationArgs extends com.pulumi.resources.Invoke
     }
 
     /**
-     * Source service for the integration (if any)
+     * Prometheus user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
      * 
      */
-    @Import(name="sourceServiceName", required=true)
-    private Output<String> sourceServiceName;
+    @Import(name="prometheusUserConfigs")
+    private @Nullable Output<List<GetServiceIntegrationPrometheusUserConfigArgs>> prometheusUserConfigs;
 
     /**
-     * @return Source service for the integration (if any)
+     * @return Prometheus user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
      * 
      */
-    public Output<String> sourceServiceName() {
-        return this.sourceServiceName;
+    public Optional<Output<List<GetServiceIntegrationPrometheusUserConfigArgs>>> prometheusUserConfigs() {
+        return Optional.ofNullable(this.prometheusUserConfigs);
+    }
+
+    /**
+     * Rsyslog user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+     * 
+     */
+    @Import(name="rsyslogUserConfigs")
+    private @Nullable Output<List<GetServiceIntegrationRsyslogUserConfigArgs>> rsyslogUserConfigs;
+
+    /**
+     * @return Rsyslog user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+     * 
+     */
+    public Optional<Output<List<GetServiceIntegrationRsyslogUserConfigArgs>>> rsyslogUserConfigs() {
+        return Optional.ofNullable(this.rsyslogUserConfigs);
+    }
+
+    /**
+     * Source service name. Provide either `integrationId`, or all of `destinationServiceName`, `integrationType` and `sourceServiceName` together.
+     * 
+     */
+    @Import(name="sourceServiceName")
+    private @Nullable Output<String> sourceServiceName;
+
+    /**
+     * @return Source service name. Provide either `integrationId`, or all of `destinationServiceName`, `integrationType` and `sourceServiceName` together.
+     * 
+     */
+    public Optional<Output<String>> sourceServiceName() {
+        return Optional.ofNullable(this.sourceServiceName);
+    }
+
+    @Import(name="timeouts")
+    private @Nullable Output<GetServiceIntegrationTimeoutsArgs> timeouts;
+
+    public Optional<Output<GetServiceIntegrationTimeoutsArgs>> timeouts() {
+        return Optional.ofNullable(this.timeouts);
     }
 
     private GetServiceIntegrationArgs() {}
 
     private GetServiceIntegrationArgs(GetServiceIntegrationArgs $) {
+        this.clickhouseCredentialsUserConfigs = $.clickhouseCredentialsUserConfigs;
+        this.clickhouseKafkaUserConfigs = $.clickhouseKafkaUserConfigs;
+        this.clickhousePostgresqlUserConfigs = $.clickhousePostgresqlUserConfigs;
+        this.datadogUserConfigs = $.datadogUserConfigs;
         this.destinationServiceName = $.destinationServiceName;
+        this.externalAwsCloudwatchLogsUserConfigs = $.externalAwsCloudwatchLogsUserConfigs;
+        this.externalAwsCloudwatchMetricsUserConfigs = $.externalAwsCloudwatchMetricsUserConfigs;
+        this.externalElasticsearchLogsUserConfigs = $.externalElasticsearchLogsUserConfigs;
+        this.externalOpensearchLogsUserConfigs = $.externalOpensearchLogsUserConfigs;
+        this.flinkExternalPostgresqlUserConfigs = $.flinkExternalPostgresqlUserConfigs;
+        this.integrationId = $.integrationId;
         this.integrationType = $.integrationType;
+        this.kafkaConnectUserConfigs = $.kafkaConnectUserConfigs;
+        this.kafkaLogsUserConfigs = $.kafkaLogsUserConfigs;
+        this.kafkaMirrormakerUserConfigs = $.kafkaMirrormakerUserConfigs;
+        this.logsUserConfigs = $.logsUserConfigs;
+        this.metricsUserConfigs = $.metricsUserConfigs;
         this.project = $.project;
+        this.prometheusUserConfigs = $.prometheusUserConfigs;
+        this.rsyslogUserConfigs = $.rsyslogUserConfigs;
         this.sourceServiceName = $.sourceServiceName;
+        this.timeouts = $.timeouts;
     }
 
     public static Builder builder() {
@@ -102,18 +402,142 @@ public final class GetServiceIntegrationArgs extends com.pulumi.resources.Invoke
         }
 
         /**
-         * @param destinationServiceName Destination service for the integration.
+         * @param clickhouseCredentialsUserConfigs ClickhouseCredentials user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
          * 
          * @return builder
          * 
          */
-        public Builder destinationServiceName(Output<String> destinationServiceName) {
+        public Builder clickhouseCredentialsUserConfigs(@Nullable Output<List<GetServiceIntegrationClickhouseCredentialsUserConfigArgs>> clickhouseCredentialsUserConfigs) {
+            $.clickhouseCredentialsUserConfigs = clickhouseCredentialsUserConfigs;
+            return this;
+        }
+
+        /**
+         * @param clickhouseCredentialsUserConfigs ClickhouseCredentials user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder clickhouseCredentialsUserConfigs(List<GetServiceIntegrationClickhouseCredentialsUserConfigArgs> clickhouseCredentialsUserConfigs) {
+            return clickhouseCredentialsUserConfigs(Output.of(clickhouseCredentialsUserConfigs));
+        }
+
+        /**
+         * @param clickhouseCredentialsUserConfigs ClickhouseCredentials user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder clickhouseCredentialsUserConfigs(GetServiceIntegrationClickhouseCredentialsUserConfigArgs... clickhouseCredentialsUserConfigs) {
+            return clickhouseCredentialsUserConfigs(List.of(clickhouseCredentialsUserConfigs));
+        }
+
+        /**
+         * @param clickhouseKafkaUserConfigs ClickhouseKafka user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder clickhouseKafkaUserConfigs(@Nullable Output<List<GetServiceIntegrationClickhouseKafkaUserConfigArgs>> clickhouseKafkaUserConfigs) {
+            $.clickhouseKafkaUserConfigs = clickhouseKafkaUserConfigs;
+            return this;
+        }
+
+        /**
+         * @param clickhouseKafkaUserConfigs ClickhouseKafka user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder clickhouseKafkaUserConfigs(List<GetServiceIntegrationClickhouseKafkaUserConfigArgs> clickhouseKafkaUserConfigs) {
+            return clickhouseKafkaUserConfigs(Output.of(clickhouseKafkaUserConfigs));
+        }
+
+        /**
+         * @param clickhouseKafkaUserConfigs ClickhouseKafka user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder clickhouseKafkaUserConfigs(GetServiceIntegrationClickhouseKafkaUserConfigArgs... clickhouseKafkaUserConfigs) {
+            return clickhouseKafkaUserConfigs(List.of(clickhouseKafkaUserConfigs));
+        }
+
+        /**
+         * @param clickhousePostgresqlUserConfigs ClickhousePostgresql user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder clickhousePostgresqlUserConfigs(@Nullable Output<List<GetServiceIntegrationClickhousePostgresqlUserConfigArgs>> clickhousePostgresqlUserConfigs) {
+            $.clickhousePostgresqlUserConfigs = clickhousePostgresqlUserConfigs;
+            return this;
+        }
+
+        /**
+         * @param clickhousePostgresqlUserConfigs ClickhousePostgresql user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder clickhousePostgresqlUserConfigs(List<GetServiceIntegrationClickhousePostgresqlUserConfigArgs> clickhousePostgresqlUserConfigs) {
+            return clickhousePostgresqlUserConfigs(Output.of(clickhousePostgresqlUserConfigs));
+        }
+
+        /**
+         * @param clickhousePostgresqlUserConfigs ClickhousePostgresql user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder clickhousePostgresqlUserConfigs(GetServiceIntegrationClickhousePostgresqlUserConfigArgs... clickhousePostgresqlUserConfigs) {
+            return clickhousePostgresqlUserConfigs(List.of(clickhousePostgresqlUserConfigs));
+        }
+
+        /**
+         * @param datadogUserConfigs Datadog user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder datadogUserConfigs(@Nullable Output<List<GetServiceIntegrationDatadogUserConfigArgs>> datadogUserConfigs) {
+            $.datadogUserConfigs = datadogUserConfigs;
+            return this;
+        }
+
+        /**
+         * @param datadogUserConfigs Datadog user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder datadogUserConfigs(List<GetServiceIntegrationDatadogUserConfigArgs> datadogUserConfigs) {
+            return datadogUserConfigs(Output.of(datadogUserConfigs));
+        }
+
+        /**
+         * @param datadogUserConfigs Datadog user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder datadogUserConfigs(GetServiceIntegrationDatadogUserConfigArgs... datadogUserConfigs) {
+            return datadogUserConfigs(List.of(datadogUserConfigs));
+        }
+
+        /**
+         * @param destinationServiceName Destination service name. Provide either `integrationId`, or all of `destinationServiceName`, `integrationType` and `sourceServiceName` together.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder destinationServiceName(@Nullable Output<String> destinationServiceName) {
             $.destinationServiceName = destinationServiceName;
             return this;
         }
 
         /**
-         * @param destinationServiceName Destination service for the integration.
+         * @param destinationServiceName Destination service name. Provide either `integrationId`, or all of `destinationServiceName`, `integrationType` and `sourceServiceName` together.
          * 
          * @return builder
          * 
@@ -123,18 +547,194 @@ public final class GetServiceIntegrationArgs extends com.pulumi.resources.Invoke
         }
 
         /**
-         * @param integrationType Type of the service integration. The possible values are `alertTriageKafka`, `alertmanager`, `autoscaler`, `caching`, `clickhouseCredentials`, `clickhouseKafka`, `clickhousePostgresql`, `dashboard`, `datadog`, `datahubMetadataIngestion`, `datasource`, `disasterRecovery`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalElasticsearchLogs`, `externalGoogleCloudLogging`, `externalOpensearchLogs`, `flink`, `flinkExternalBigquery`, `flinkExternalKafka`, `flinkExternalPostgresql`, `internalConnectivity`, `jolokia`, `kafkaConnect`, `kafkaConnectPostgresql`, `kafkaLogs`, `kafkaMirrormaker`, `logs`, `metrics`, `opensearchCrossClusterReplication`, `opensearchCrossClusterSearch`, `opentelemetry`, `pgForAnalyticsCredentials`, `postgresqlClickhouseCdc`, `prometheus`, `readReplica`, `rsyslog`, `schemaRegistryProxy`, `serviceComposition`, `stresstester`, `thanosDistributedQuery`, `thanosMigrate`, `thanosObjectStorage`, `thanoscompactor`, `thanosquery`, `thanosruler`, `thanosstore`, `vector` and `vmalert`.
+         * @param externalAwsCloudwatchLogsUserConfigs ExternalAwsCloudwatchLogs user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
          * 
          * @return builder
          * 
          */
-        public Builder integrationType(Output<String> integrationType) {
+        public Builder externalAwsCloudwatchLogsUserConfigs(@Nullable Output<List<GetServiceIntegrationExternalAwsCloudwatchLogsUserConfigArgs>> externalAwsCloudwatchLogsUserConfigs) {
+            $.externalAwsCloudwatchLogsUserConfigs = externalAwsCloudwatchLogsUserConfigs;
+            return this;
+        }
+
+        /**
+         * @param externalAwsCloudwatchLogsUserConfigs ExternalAwsCloudwatchLogs user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder externalAwsCloudwatchLogsUserConfigs(List<GetServiceIntegrationExternalAwsCloudwatchLogsUserConfigArgs> externalAwsCloudwatchLogsUserConfigs) {
+            return externalAwsCloudwatchLogsUserConfigs(Output.of(externalAwsCloudwatchLogsUserConfigs));
+        }
+
+        /**
+         * @param externalAwsCloudwatchLogsUserConfigs ExternalAwsCloudwatchLogs user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder externalAwsCloudwatchLogsUserConfigs(GetServiceIntegrationExternalAwsCloudwatchLogsUserConfigArgs... externalAwsCloudwatchLogsUserConfigs) {
+            return externalAwsCloudwatchLogsUserConfigs(List.of(externalAwsCloudwatchLogsUserConfigs));
+        }
+
+        /**
+         * @param externalAwsCloudwatchMetricsUserConfigs ExternalAwsCloudwatchMetrics user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder externalAwsCloudwatchMetricsUserConfigs(@Nullable Output<List<GetServiceIntegrationExternalAwsCloudwatchMetricsUserConfigArgs>> externalAwsCloudwatchMetricsUserConfigs) {
+            $.externalAwsCloudwatchMetricsUserConfigs = externalAwsCloudwatchMetricsUserConfigs;
+            return this;
+        }
+
+        /**
+         * @param externalAwsCloudwatchMetricsUserConfigs ExternalAwsCloudwatchMetrics user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder externalAwsCloudwatchMetricsUserConfigs(List<GetServiceIntegrationExternalAwsCloudwatchMetricsUserConfigArgs> externalAwsCloudwatchMetricsUserConfigs) {
+            return externalAwsCloudwatchMetricsUserConfigs(Output.of(externalAwsCloudwatchMetricsUserConfigs));
+        }
+
+        /**
+         * @param externalAwsCloudwatchMetricsUserConfigs ExternalAwsCloudwatchMetrics user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder externalAwsCloudwatchMetricsUserConfigs(GetServiceIntegrationExternalAwsCloudwatchMetricsUserConfigArgs... externalAwsCloudwatchMetricsUserConfigs) {
+            return externalAwsCloudwatchMetricsUserConfigs(List.of(externalAwsCloudwatchMetricsUserConfigs));
+        }
+
+        /**
+         * @param externalElasticsearchLogsUserConfigs ExternalElasticsearchLogs user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder externalElasticsearchLogsUserConfigs(@Nullable Output<List<GetServiceIntegrationExternalElasticsearchLogsUserConfigArgs>> externalElasticsearchLogsUserConfigs) {
+            $.externalElasticsearchLogsUserConfigs = externalElasticsearchLogsUserConfigs;
+            return this;
+        }
+
+        /**
+         * @param externalElasticsearchLogsUserConfigs ExternalElasticsearchLogs user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder externalElasticsearchLogsUserConfigs(List<GetServiceIntegrationExternalElasticsearchLogsUserConfigArgs> externalElasticsearchLogsUserConfigs) {
+            return externalElasticsearchLogsUserConfigs(Output.of(externalElasticsearchLogsUserConfigs));
+        }
+
+        /**
+         * @param externalElasticsearchLogsUserConfigs ExternalElasticsearchLogs user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder externalElasticsearchLogsUserConfigs(GetServiceIntegrationExternalElasticsearchLogsUserConfigArgs... externalElasticsearchLogsUserConfigs) {
+            return externalElasticsearchLogsUserConfigs(List.of(externalElasticsearchLogsUserConfigs));
+        }
+
+        /**
+         * @param externalOpensearchLogsUserConfigs ExternalOpensearchLogs user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder externalOpensearchLogsUserConfigs(@Nullable Output<List<GetServiceIntegrationExternalOpensearchLogsUserConfigArgs>> externalOpensearchLogsUserConfigs) {
+            $.externalOpensearchLogsUserConfigs = externalOpensearchLogsUserConfigs;
+            return this;
+        }
+
+        /**
+         * @param externalOpensearchLogsUserConfigs ExternalOpensearchLogs user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder externalOpensearchLogsUserConfigs(List<GetServiceIntegrationExternalOpensearchLogsUserConfigArgs> externalOpensearchLogsUserConfigs) {
+            return externalOpensearchLogsUserConfigs(Output.of(externalOpensearchLogsUserConfigs));
+        }
+
+        /**
+         * @param externalOpensearchLogsUserConfigs ExternalOpensearchLogs user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder externalOpensearchLogsUserConfigs(GetServiceIntegrationExternalOpensearchLogsUserConfigArgs... externalOpensearchLogsUserConfigs) {
+            return externalOpensearchLogsUserConfigs(List.of(externalOpensearchLogsUserConfigs));
+        }
+
+        /**
+         * @param flinkExternalPostgresqlUserConfigs FlinkExternalPostgresql user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder flinkExternalPostgresqlUserConfigs(@Nullable Output<List<GetServiceIntegrationFlinkExternalPostgresqlUserConfigArgs>> flinkExternalPostgresqlUserConfigs) {
+            $.flinkExternalPostgresqlUserConfigs = flinkExternalPostgresqlUserConfigs;
+            return this;
+        }
+
+        /**
+         * @param flinkExternalPostgresqlUserConfigs FlinkExternalPostgresql user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder flinkExternalPostgresqlUserConfigs(List<GetServiceIntegrationFlinkExternalPostgresqlUserConfigArgs> flinkExternalPostgresqlUserConfigs) {
+            return flinkExternalPostgresqlUserConfigs(Output.of(flinkExternalPostgresqlUserConfigs));
+        }
+
+        /**
+         * @param flinkExternalPostgresqlUserConfigs FlinkExternalPostgresql user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder flinkExternalPostgresqlUserConfigs(GetServiceIntegrationFlinkExternalPostgresqlUserConfigArgs... flinkExternalPostgresqlUserConfigs) {
+            return flinkExternalPostgresqlUserConfigs(List.of(flinkExternalPostgresqlUserConfigs));
+        }
+
+        /**
+         * @param integrationId Integration ID. Provide either `integrationId`, or all of `destinationServiceName`, `integrationType` and `sourceServiceName` together.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder integrationId(@Nullable Output<String> integrationId) {
+            $.integrationId = integrationId;
+            return this;
+        }
+
+        /**
+         * @param integrationId Integration ID. Provide either `integrationId`, or all of `destinationServiceName`, `integrationType` and `sourceServiceName` together.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder integrationId(String integrationId) {
+            return integrationId(Output.of(integrationId));
+        }
+
+        /**
+         * @param integrationType Service integration type. The possible values are `alertTriageKafka`, `alertmanager`, `autoscaler`, `caching`, `clickhouseCredentials`, `clickhouseKafka`, `clickhousePostgresql`, `contextCatalogPostgresql`, `dashboard`, `datadog`, `datahubMetadataIngestion`, `datasource`, `disasterRecovery`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalElasticsearchLogs`, `externalGoogleCloudLogging`, `externalOpensearchLogs`, `flink`, `flinkExternalBigquery`, `flinkExternalKafka`, `flinkExternalPostgresql`, `internalConnectivity`, `jolokia`, `kafkaConnect`, `kafkaConnectPostgresql`, `kafkaLogs`, `kafkaMirrormaker`, `logs`, `metrics`, `opensearchCrossClusterReplication`, `opensearchCrossClusterSearch`, `opentelemetry`, `pgForAnalyticsCredentials`, `postgresqlClickhouseCdc`, `prometheus`, `readReplica`, `rsyslog`, `schemaRegistryProxy`, `serviceComposition`, `stresstester`, `thanosDistributedQuery`, `thanosMigrate`, `thanosObjectStorage`, `thanoscompactor`, `thanosquery`, `thanosruler`, `thanosstore`, `vector` and `vmalert`. Provide either `integrationId`, or all of `destinationServiceName`, `integrationType` and `sourceServiceName` together.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder integrationType(@Nullable Output<String> integrationType) {
             $.integrationType = integrationType;
             return this;
         }
 
         /**
-         * @param integrationType Type of the service integration. The possible values are `alertTriageKafka`, `alertmanager`, `autoscaler`, `caching`, `clickhouseCredentials`, `clickhouseKafka`, `clickhousePostgresql`, `dashboard`, `datadog`, `datahubMetadataIngestion`, `datasource`, `disasterRecovery`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalElasticsearchLogs`, `externalGoogleCloudLogging`, `externalOpensearchLogs`, `flink`, `flinkExternalBigquery`, `flinkExternalKafka`, `flinkExternalPostgresql`, `internalConnectivity`, `jolokia`, `kafkaConnect`, `kafkaConnectPostgresql`, `kafkaLogs`, `kafkaMirrormaker`, `logs`, `metrics`, `opensearchCrossClusterReplication`, `opensearchCrossClusterSearch`, `opentelemetry`, `pgForAnalyticsCredentials`, `postgresqlClickhouseCdc`, `prometheus`, `readReplica`, `rsyslog`, `schemaRegistryProxy`, `serviceComposition`, `stresstester`, `thanosDistributedQuery`, `thanosMigrate`, `thanosObjectStorage`, `thanoscompactor`, `thanosquery`, `thanosruler`, `thanosstore`, `vector` and `vmalert`.
+         * @param integrationType Service integration type. The possible values are `alertTriageKafka`, `alertmanager`, `autoscaler`, `caching`, `clickhouseCredentials`, `clickhouseKafka`, `clickhousePostgresql`, `contextCatalogPostgresql`, `dashboard`, `datadog`, `datahubMetadataIngestion`, `datasource`, `disasterRecovery`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalElasticsearchLogs`, `externalGoogleCloudLogging`, `externalOpensearchLogs`, `flink`, `flinkExternalBigquery`, `flinkExternalKafka`, `flinkExternalPostgresql`, `internalConnectivity`, `jolokia`, `kafkaConnect`, `kafkaConnectPostgresql`, `kafkaLogs`, `kafkaMirrormaker`, `logs`, `metrics`, `opensearchCrossClusterReplication`, `opensearchCrossClusterSearch`, `opentelemetry`, `pgForAnalyticsCredentials`, `postgresqlClickhouseCdc`, `prometheus`, `readReplica`, `rsyslog`, `schemaRegistryProxy`, `serviceComposition`, `stresstester`, `thanosDistributedQuery`, `thanosMigrate`, `thanosObjectStorage`, `thanoscompactor`, `thanosquery`, `thanosruler`, `thanosstore`, `vector` and `vmalert`. Provide either `integrationId`, or all of `destinationServiceName`, `integrationType` and `sourceServiceName` together.
          * 
          * @return builder
          * 
@@ -144,7 +744,162 @@ public final class GetServiceIntegrationArgs extends com.pulumi.resources.Invoke
         }
 
         /**
-         * @param project Project the integration belongs to.
+         * @param kafkaConnectUserConfigs KafkaConnect user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder kafkaConnectUserConfigs(@Nullable Output<List<GetServiceIntegrationKafkaConnectUserConfigArgs>> kafkaConnectUserConfigs) {
+            $.kafkaConnectUserConfigs = kafkaConnectUserConfigs;
+            return this;
+        }
+
+        /**
+         * @param kafkaConnectUserConfigs KafkaConnect user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder kafkaConnectUserConfigs(List<GetServiceIntegrationKafkaConnectUserConfigArgs> kafkaConnectUserConfigs) {
+            return kafkaConnectUserConfigs(Output.of(kafkaConnectUserConfigs));
+        }
+
+        /**
+         * @param kafkaConnectUserConfigs KafkaConnect user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder kafkaConnectUserConfigs(GetServiceIntegrationKafkaConnectUserConfigArgs... kafkaConnectUserConfigs) {
+            return kafkaConnectUserConfigs(List.of(kafkaConnectUserConfigs));
+        }
+
+        /**
+         * @param kafkaLogsUserConfigs KafkaLogs user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder kafkaLogsUserConfigs(@Nullable Output<List<GetServiceIntegrationKafkaLogsUserConfigArgs>> kafkaLogsUserConfigs) {
+            $.kafkaLogsUserConfigs = kafkaLogsUserConfigs;
+            return this;
+        }
+
+        /**
+         * @param kafkaLogsUserConfigs KafkaLogs user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder kafkaLogsUserConfigs(List<GetServiceIntegrationKafkaLogsUserConfigArgs> kafkaLogsUserConfigs) {
+            return kafkaLogsUserConfigs(Output.of(kafkaLogsUserConfigs));
+        }
+
+        /**
+         * @param kafkaLogsUserConfigs KafkaLogs user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder kafkaLogsUserConfigs(GetServiceIntegrationKafkaLogsUserConfigArgs... kafkaLogsUserConfigs) {
+            return kafkaLogsUserConfigs(List.of(kafkaLogsUserConfigs));
+        }
+
+        /**
+         * @param kafkaMirrormakerUserConfigs KafkaMirrormaker user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder kafkaMirrormakerUserConfigs(@Nullable Output<List<GetServiceIntegrationKafkaMirrormakerUserConfigArgs>> kafkaMirrormakerUserConfigs) {
+            $.kafkaMirrormakerUserConfigs = kafkaMirrormakerUserConfigs;
+            return this;
+        }
+
+        /**
+         * @param kafkaMirrormakerUserConfigs KafkaMirrormaker user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder kafkaMirrormakerUserConfigs(List<GetServiceIntegrationKafkaMirrormakerUserConfigArgs> kafkaMirrormakerUserConfigs) {
+            return kafkaMirrormakerUserConfigs(Output.of(kafkaMirrormakerUserConfigs));
+        }
+
+        /**
+         * @param kafkaMirrormakerUserConfigs KafkaMirrormaker user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder kafkaMirrormakerUserConfigs(GetServiceIntegrationKafkaMirrormakerUserConfigArgs... kafkaMirrormakerUserConfigs) {
+            return kafkaMirrormakerUserConfigs(List.of(kafkaMirrormakerUserConfigs));
+        }
+
+        /**
+         * @param logsUserConfigs Logs user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder logsUserConfigs(@Nullable Output<List<GetServiceIntegrationLogsUserConfigArgs>> logsUserConfigs) {
+            $.logsUserConfigs = logsUserConfigs;
+            return this;
+        }
+
+        /**
+         * @param logsUserConfigs Logs user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder logsUserConfigs(List<GetServiceIntegrationLogsUserConfigArgs> logsUserConfigs) {
+            return logsUserConfigs(Output.of(logsUserConfigs));
+        }
+
+        /**
+         * @param logsUserConfigs Logs user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder logsUserConfigs(GetServiceIntegrationLogsUserConfigArgs... logsUserConfigs) {
+            return logsUserConfigs(List.of(logsUserConfigs));
+        }
+
+        /**
+         * @param metricsUserConfigs Metrics user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder metricsUserConfigs(@Nullable Output<List<GetServiceIntegrationMetricsUserConfigArgs>> metricsUserConfigs) {
+            $.metricsUserConfigs = metricsUserConfigs;
+            return this;
+        }
+
+        /**
+         * @param metricsUserConfigs Metrics user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder metricsUserConfigs(List<GetServiceIntegrationMetricsUserConfigArgs> metricsUserConfigs) {
+            return metricsUserConfigs(Output.of(metricsUserConfigs));
+        }
+
+        /**
+         * @param metricsUserConfigs Metrics user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder metricsUserConfigs(GetServiceIntegrationMetricsUserConfigArgs... metricsUserConfigs) {
+            return metricsUserConfigs(List.of(metricsUserConfigs));
+        }
+
+        /**
+         * @param project Project name.
          * 
          * @return builder
          * 
@@ -155,7 +910,7 @@ public final class GetServiceIntegrationArgs extends com.pulumi.resources.Invoke
         }
 
         /**
-         * @param project Project the integration belongs to.
+         * @param project Project name.
          * 
          * @return builder
          * 
@@ -165,18 +920,80 @@ public final class GetServiceIntegrationArgs extends com.pulumi.resources.Invoke
         }
 
         /**
-         * @param sourceServiceName Source service for the integration (if any)
+         * @param prometheusUserConfigs Prometheus user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
          * 
          * @return builder
          * 
          */
-        public Builder sourceServiceName(Output<String> sourceServiceName) {
+        public Builder prometheusUserConfigs(@Nullable Output<List<GetServiceIntegrationPrometheusUserConfigArgs>> prometheusUserConfigs) {
+            $.prometheusUserConfigs = prometheusUserConfigs;
+            return this;
+        }
+
+        /**
+         * @param prometheusUserConfigs Prometheus user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder prometheusUserConfigs(List<GetServiceIntegrationPrometheusUserConfigArgs> prometheusUserConfigs) {
+            return prometheusUserConfigs(Output.of(prometheusUserConfigs));
+        }
+
+        /**
+         * @param prometheusUserConfigs Prometheus user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder prometheusUserConfigs(GetServiceIntegrationPrometheusUserConfigArgs... prometheusUserConfigs) {
+            return prometheusUserConfigs(List.of(prometheusUserConfigs));
+        }
+
+        /**
+         * @param rsyslogUserConfigs Rsyslog user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder rsyslogUserConfigs(@Nullable Output<List<GetServiceIntegrationRsyslogUserConfigArgs>> rsyslogUserConfigs) {
+            $.rsyslogUserConfigs = rsyslogUserConfigs;
+            return this;
+        }
+
+        /**
+         * @param rsyslogUserConfigs Rsyslog user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder rsyslogUserConfigs(List<GetServiceIntegrationRsyslogUserConfigArgs> rsyslogUserConfigs) {
+            return rsyslogUserConfigs(Output.of(rsyslogUserConfigs));
+        }
+
+        /**
+         * @param rsyslogUserConfigs Rsyslog user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
+         * 
+         * @return builder
+         * 
+         */
+        public Builder rsyslogUserConfigs(GetServiceIntegrationRsyslogUserConfigArgs... rsyslogUserConfigs) {
+            return rsyslogUserConfigs(List.of(rsyslogUserConfigs));
+        }
+
+        /**
+         * @param sourceServiceName Source service name. Provide either `integrationId`, or all of `destinationServiceName`, `integrationType` and `sourceServiceName` together.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder sourceServiceName(@Nullable Output<String> sourceServiceName) {
             $.sourceServiceName = sourceServiceName;
             return this;
         }
 
         /**
-         * @param sourceServiceName Source service for the integration (if any)
+         * @param sourceServiceName Source service name. Provide either `integrationId`, or all of `destinationServiceName`, `integrationType` and `sourceServiceName` together.
          * 
          * @return builder
          * 
@@ -185,18 +1002,18 @@ public final class GetServiceIntegrationArgs extends com.pulumi.resources.Invoke
             return sourceServiceName(Output.of(sourceServiceName));
         }
 
+        public Builder timeouts(@Nullable Output<GetServiceIntegrationTimeoutsArgs> timeouts) {
+            $.timeouts = timeouts;
+            return this;
+        }
+
+        public Builder timeouts(GetServiceIntegrationTimeoutsArgs timeouts) {
+            return timeouts(Output.of(timeouts));
+        }
+
         public GetServiceIntegrationArgs build() {
-            if ($.destinationServiceName == null) {
-                throw new MissingRequiredPropertyException("GetServiceIntegrationArgs", "destinationServiceName");
-            }
-            if ($.integrationType == null) {
-                throw new MissingRequiredPropertyException("GetServiceIntegrationArgs", "integrationType");
-            }
             if ($.project == null) {
                 throw new MissingRequiredPropertyException("GetServiceIntegrationArgs", "project");
-            }
-            if ($.sourceServiceName == null) {
-                throw new MissingRequiredPropertyException("GetServiceIntegrationArgs", "sourceServiceName");
             }
             return $;
         }

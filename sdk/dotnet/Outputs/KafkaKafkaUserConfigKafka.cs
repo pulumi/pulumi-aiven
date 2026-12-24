@@ -34,27 +34,27 @@ namespace Pulumi.Aiven.Outputs
         /// </summary>
         public readonly int? DefaultReplicationFactor;
         /// <summary>
-        /// The heartbeat interval given to the members of a consumer group using the consumer rebalance protocol. Must be between group.consumer.min.heartbeat.interval.ms and group.consumer.max.heartbeat.interval.ms, and lower than group.consumer.session.timeout.ms. (Default: 5000 ms (5 seconds)) Requires Kafka 4.0 or later. Example: `5000`.
+        /// The heartbeat interval given to the members of a consumer group using the consumer rebalance protocol. Must be between `group.consumer.min.heartbeat.interval.ms` and `group.consumer.max.heartbeat.interval.ms`, and lower than `group.consumer.session.timeout.ms`. (Default: 5000 ms (5 seconds)) Requires Kafka `4.0` or later. Example: `5000`.
         /// </summary>
         public readonly int? GroupConsumerHeartbeatIntervalMs;
         /// <summary>
-        /// The maximum heartbeat interval allowed for consumer group members using the consumer rebalance protocol. Must not be less than group.consumer.min.heartbeat.interval.ms. (Default: 15000 ms (15 seconds)) Requires Kafka 4.0 or later. Example: `15000`.
+        /// The maximum heartbeat interval allowed for consumer group members using the consumer rebalance protocol. Must not be less than `group.consumer.min.heartbeat.interval.ms`. (Default: 15000 ms (15 seconds)) Requires Kafka `4.0` or later. Example: `15000`.
         /// </summary>
         public readonly int? GroupConsumerMaxHeartbeatIntervalMs;
         /// <summary>
-        /// The maximum session timeout allowed for consumer group members using the consumer rebalance protocol. Must not be less than group.consumer.min.session.timeout.ms. (Default: 60000 ms (60 seconds)) Requires Kafka 4.0 or later. Example: `60000`.
+        /// The maximum session timeout allowed for consumer group members using the consumer rebalance protocol. Must not be less than `group.consumer.min.session.timeout.ms`. (Default: 60000 ms (60 seconds)) Requires Kafka `4.0` or later. Example: `60000`.
         /// </summary>
         public readonly int? GroupConsumerMaxSessionTimeoutMs;
         /// <summary>
-        /// The minimum heartbeat interval allowed for consumer group members using the consumer rebalance protocol. Must not be greater than group.consumer.max.heartbeat.interval.ms. (Default: 5000 ms (5 seconds)) Requires Kafka 4.0 or later. Example: `5000`.
+        /// The minimum heartbeat interval allowed for consumer group members using the consumer rebalance protocol. Must not be greater than `group.consumer.max.heartbeat.interval.ms`. (Default: 5000 ms (5 seconds)) Requires Kafka `4.0` or later. Example: `5000`.
         /// </summary>
         public readonly int? GroupConsumerMinHeartbeatIntervalMs;
         /// <summary>
-        /// The minimum session timeout allowed for consumer group members using the consumer rebalance protocol. Must not be greater than group.consumer.max.session.timeout.ms. (Default: 45000 ms (45 seconds)) Requires Kafka 4.0 or later. Example: `45000`.
+        /// The minimum session timeout allowed for consumer group members using the consumer rebalance protocol. Must not be greater than `group.consumer.max.session.timeout.ms`. (Default: 45000 ms (45 seconds)) Requires Kafka `4.0` or later. Example: `45000`.
         /// </summary>
         public readonly int? GroupConsumerMinSessionTimeoutMs;
         /// <summary>
-        /// The timeout used to detect consumer group member failures when using the consumer rebalance protocol. Must be between group.consumer.min.session.timeout.ms and group.consumer.max.session.timeout.ms. (Default: 45000 ms (45 seconds)) Requires Kafka 4.0 or later. Example: `45000`.
+        /// The timeout used to detect consumer group member failures when using the consumer rebalance protocol. Must be between `group.consumer.min.session.timeout.ms` and `group.consumer.max.session.timeout.ms`. (Default: 45000 ms (45 seconds)) Requires Kafka `4.0` or later. Example: `45000`.
         /// </summary>
         public readonly int? GroupConsumerSessionTimeoutMs;
         /// <summary>
@@ -134,7 +134,7 @@ namespace Pulumi.Aiven.Outputs
         /// </summary>
         public readonly int? LogCleanerMaxCompactionLagMs;
         /// <summary>
-        /// Controls log compactor frequency. Larger value means more frequent compactions but also more space wasted for logs. Consider setting log.cleaner.max.compaction.lag.ms to enforce compactions sooner, instead of setting a very high value for this option. (Default: 0.5). Example: `0.5`.
+        /// Controls log compactor frequency. Larger value means more frequent compactions but also more space wasted for logs. Consider setting `log.cleaner.max.compaction.lag.ms` to enforce compactions sooner, instead of setting a very high value for this option. (Default: `0.5`). Example: `0.5`.
         /// </summary>
         public readonly double? LogCleanerMinCleanableRatio;
         /// <summary>
@@ -150,7 +150,7 @@ namespace Pulumi.Aiven.Outputs
         /// </summary>
         public readonly int? LogFlushIntervalMessages;
         /// <summary>
-        /// The maximum time in ms that a message in any topic is kept in memory (page-cache) before flushed to disk. If not set, the value in log.flush.scheduler.interval.ms is used (Default: null).
+        /// The maximum time in ms that a message in any topic is kept in memory (page-cache) before flushed to disk. If not set, the value in `log.flush.scheduler.interval.ms` is used (Default: null).
         /// </summary>
         public readonly int? LogFlushIntervalMs;
         /// <summary>
@@ -162,11 +162,11 @@ namespace Pulumi.Aiven.Outputs
         /// </summary>
         public readonly int? LogIndexSizeMaxBytes;
         /// <summary>
-        /// The maximum size of local log segments that can grow for a partition before it gets eligible for deletion. If set to -2, the value of log.retention.bytes is used. The effective value should always be less than or equal to log.retention.bytes value. (Default: -2).
+        /// The maximum size of local log segments that can grow for a partition before it gets eligible for deletion. If set to `-2`, the value of `log.retention.bytes` is used. The effective value should always be less than or equal to `log.retention.bytes` value. (Default: `-2`).
         /// </summary>
         public readonly int? LogLocalRetentionBytes;
         /// <summary>
-        /// The number of milliseconds to keep the local log segments before it gets eligible for deletion. If set to -2, the value of log.retention.ms is used. The effective value should always be less than or equal to log.retention.ms value. (Default: -2).
+        /// The number of milliseconds to keep the local log segments before it gets eligible for deletion. If set to `-2`, the value of `log.retention.ms` is used. The effective value should always be less than or equal to `log.retention.ms` value. (Default: `-2`).
         /// </summary>
         public readonly int? LogLocalRetentionMs;
         /// <summary>
@@ -174,11 +174,11 @@ namespace Pulumi.Aiven.Outputs
         /// </summary>
         public readonly bool? LogMessageDownconversionEnable;
         /// <summary>
-        /// The maximum difference allowed between the timestamp when a broker receives a message and the timestamp specified in the message. If message.timestamp.type=CreateTime, a message will be rejected if the difference in timestamp exceeds this threshold. Applies only for messages with timestamps later than the broker's timestamp. (Default: 9223372036854775807 (Long.MAX_VALUE)).
+        /// The maximum difference allowed between the timestamp when a broker receives a message and the timestamp specified in the message. If `message.timestamp.type=CreateTime`, a message will be rejected if the difference in timestamp exceeds this threshold. Applies only for messages with timestamps later than the broker's timestamp. (Default: 9223372036854775807 (Long.MAX_VALUE)).
         /// </summary>
         public readonly int? LogMessageTimestampAfterMaxMs;
         /// <summary>
-        /// The maximum difference allowed between the timestamp when a broker receives a message and the timestamp specified in the message. If message.timestamp.type=CreateTime, a message will be rejected if the difference in timestamp exceeds this threshold. Applies only for messages with timestamps earlier than the broker's timestamp. (Default: 9223372036854775807 (Long.MAX_VALUE)).
+        /// The maximum difference allowed between the timestamp when a broker receives a message and the timestamp specified in the message. If `message.timestamp.type=CreateTime`, a message will be rejected if the difference in timestamp exceeds this threshold. Applies only for messages with timestamps earlier than the broker's timestamp. (Default: 9223372036854775807 (Long.MAX_VALUE)).
         /// </summary>
         public readonly int? LogMessageTimestampBeforeMaxMs;
         /// <summary>
@@ -194,23 +194,23 @@ namespace Pulumi.Aiven.Outputs
         /// </summary>
         public readonly bool? LogPreallocate;
         /// <summary>
-        /// The maximum size of the log before deleting messages (Default: -1).
+        /// The maximum size of the log before deleting messages (Default: `-1`).
         /// </summary>
         public readonly int? LogRetentionBytes;
         /// <summary>
-        /// The number of hours to keep a log file before deleting it. Use -1 for unlimited retention or 1 or higher. Setting 0 is invalid and prevents Kafka from starting. (Default: 168 hours, or 1 week).
+        /// The number of hours to keep a log file before deleting it. Use `-1` for unlimited retention or 1 or higher. Setting 0 is invalid and prevents Kafka from starting. (Default: 168 hours, or 1 week).
         /// </summary>
         public readonly int? LogRetentionHours;
         /// <summary>
-        /// The number of milliseconds to keep a log file before deleting it (in milliseconds), If not set, the value in log.retention.minutes is used. If set to -1, no time limit is applied. (Default: null, log.retention.hours applies).
+        /// The number of milliseconds to keep a log file before deleting it (in milliseconds), If not set, the value in `log.retention.minutes` is used. If set to `-1`, no time limit is applied. (Default: null, `log.retention.hours` applies).
         /// </summary>
         public readonly int? LogRetentionMs;
         /// <summary>
-        /// The maximum jitter to subtract from logRollTimeMillis (in milliseconds). If not set, the value in log.roll.jitter.hours is used (Default: null).
+        /// The maximum jitter to subtract from logRollTimeMillis (in milliseconds). If not set, the value in `log.roll.jitter.hours` is used (Default: null).
         /// </summary>
         public readonly int? LogRollJitterMs;
         /// <summary>
-        /// The maximum time before a new log segment is rolled out (in milliseconds). (Default: null, log.roll.hours applies (Default: 168, 7 days)).
+        /// The maximum time before a new log segment is rolled out (in milliseconds). (Default: null, `log.roll.hours` applies (Default: 168, 7 days)).
         /// </summary>
         public readonly int? LogRollMs;
         /// <summary>
@@ -234,7 +234,7 @@ namespace Pulumi.Aiven.Outputs
         /// </summary>
         public readonly int? MessageMaxBytes;
         /// <summary>
-        /// When a producer sets acks to `All` (or `-1`), min.insync.replicas specifies the minimum number of replicas that must acknowledge a write for the write to be considered successful. (Default: 1). Example: `1`.
+        /// When a producer sets acks to `All` (or `-1`), `min.insync.replicas` specifies the minimum number of replicas that must acknowledge a write for the write to be considered successful. (Default: 1). Example: `1`.
         /// </summary>
         public readonly int? MinInsyncReplicas;
         /// <summary>
@@ -258,11 +258,19 @@ namespace Pulumi.Aiven.Outputs
         /// </summary>
         public readonly int? ReplicaFetchResponseMaxBytes;
         /// <summary>
-        /// The (optional) comma-delimited setting for the broker to use to verify that the JWT was issued for one of the expected audiences. (Default: null).
+        /// Accept tokens whatever their audience when `SaslOauthbearerExpectedAudience` is not set. Either this or `SaslOauthbearerExpectedAudience` is required when `SaslOauthbearerJwksEndpointUrl` is set. Apache Kafka only has this option from version `4.4`: before that, the audience is not verified unless `SaslOauthbearerExpectedAudience` is set (Default: false).
+        /// </summary>
+        public readonly bool? SaslOauthbearerAllowUnverifiedAudience;
+        /// <summary>
+        /// Accept tokens whatever their issuer when `SaslOauthbearerExpectedIssuer` is not set. Either this or `SaslOauthbearerExpectedIssuer` is required when `SaslOauthbearerJwksEndpointUrl` is set. Apache Kafka only has this option from version `4.4`: before that, the issuer is not verified unless `SaslOauthbearerExpectedIssuer` is set (Default: false).
+        /// </summary>
+        public readonly bool? SaslOauthbearerAllowUnverifiedIssuer;
+        /// <summary>
+        /// The comma-delimited setting for the broker to use to verify that the JWT was issued for one of the expected audiences.
         /// </summary>
         public readonly string? SaslOauthbearerExpectedAudience;
         /// <summary>
-        /// Optional setting for the broker to use to verify that the JWT was created by the expected issuer.(Default: null).
+        /// The broker uses this setting to verify that the JWT was created by the expected issuer.
         /// </summary>
         public readonly string? SaslOauthbearerExpectedIssuer;
         /// <summary>
@@ -282,7 +290,7 @@ namespace Pulumi.Aiven.Outputs
         /// </summary>
         public readonly bool? TransactionPartitionVerificationEnable;
         /// <summary>
-        /// The interval at which to remove transactions that have expired due to transactional.id.expiration.ms passing (Default: 3600000 ms (1 hour)).
+        /// The interval at which to remove transactions that have expired due to `transactional.id.expiration.ms` passing (Default: 3600000 ms (1 hour)).
         /// </summary>
         public readonly int? TransactionRemoveExpiredTransactionCleanupIntervalMs;
         /// <summary>
@@ -414,6 +422,10 @@ namespace Pulumi.Aiven.Outputs
 
             int? replicaFetchResponseMaxBytes,
 
+            bool? saslOauthbearerAllowUnverifiedAudience,
+
+            bool? saslOauthbearerAllowUnverifiedIssuer,
+
             string? saslOauthbearerExpectedAudience,
 
             string? saslOauthbearerExpectedIssuer,
@@ -491,6 +503,8 @@ namespace Pulumi.Aiven.Outputs
             ProducerPurgatoryPurgeIntervalRequests = producerPurgatoryPurgeIntervalRequests;
             ReplicaFetchMaxBytes = replicaFetchMaxBytes;
             ReplicaFetchResponseMaxBytes = replicaFetchResponseMaxBytes;
+            SaslOauthbearerAllowUnverifiedAudience = saslOauthbearerAllowUnverifiedAudience;
+            SaslOauthbearerAllowUnverifiedIssuer = saslOauthbearerAllowUnverifiedIssuer;
             SaslOauthbearerExpectedAudience = saslOauthbearerExpectedAudience;
             SaslOauthbearerExpectedIssuer = saslOauthbearerExpectedIssuer;
             SaslOauthbearerJwksEndpointUrl = saslOauthbearerJwksEndpointUrl;

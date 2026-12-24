@@ -28,7 +28,7 @@ func GetServiceList(ctx *pulumi.Context, args *GetServiceListArgs, opts ...pulum
 type GetServiceListArgs struct {
 	// Project name.
 	Project string `pulumi:"project"`
-	// List of services under the project.
+	// List of services under the project
 	Services []GetServiceListService `pulumi:"services"`
 	Timeouts *GetServiceListTimeouts `pulumi:"timeouts"`
 }
@@ -39,7 +39,7 @@ type GetServiceListResult struct {
 	Id string `pulumi:"id"`
 	// Project name.
 	Project string `pulumi:"project"`
-	// List of services under the project.
+	// List of services under the project
 	Services []GetServiceListService `pulumi:"services"`
 	Timeouts *GetServiceListTimeouts `pulumi:"timeouts"`
 }
@@ -53,7 +53,7 @@ func GetServiceListOutput(ctx *pulumi.Context, args GetServiceListOutputArgs, op
 type GetServiceListOutputArgs struct {
 	// Project name.
 	Project pulumi.StringInput `pulumi:"project"`
-	// List of services under the project.
+	// List of services under the project
 	Services GetServiceListServiceArrayInput `pulumi:"services"`
 	Timeouts GetServiceListTimeoutsPtrInput  `pulumi:"timeouts"`
 }
@@ -87,7 +87,7 @@ func (o GetServiceListResultOutput) Project() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceListResult) string { return v.Project }).(pulumi.StringOutput)
 }
 
-// List of services under the project.
+// List of services under the project
 func (o GetServiceListResultOutput) Services() GetServiceListServiceArrayOutput {
 	return o.ApplyT(func(v GetServiceListResult) []GetServiceListService { return v.Services }).(GetServiceListServiceArrayOutput)
 }

@@ -13,26 +13,26 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ServiceIntegrationKafkaLogsUserConfig {
     /**
-     * @return Topic name. Example: `mytopic`.
+     * @return Topic name. Length must be between `1` and `249`. Example: `mytopic`.
      * 
      */
     private String kafkaTopic;
     /**
-     * @return The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent.
+     * @return The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent. The possible values are `HOSTNAME`, `PRIORITY`, `REALTIME_TIMESTAMP`, `SYSTEMD_UNIT` and `serviceName`.
      * 
      */
     private @Nullable List<String> selectedLogFields;
 
     private ServiceIntegrationKafkaLogsUserConfig() {}
     /**
-     * @return Topic name. Example: `mytopic`.
+     * @return Topic name. Length must be between `1` and `249`. Example: `mytopic`.
      * 
      */
     public String kafkaTopic() {
         return this.kafkaTopic;
     }
     /**
-     * @return The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent.
+     * @return The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent. The possible values are `HOSTNAME`, `PRIORITY`, `REALTIME_TIMESTAMP`, `SYSTEMD_UNIT` and `serviceName`.
      * 
      */
     public List<String> selectedLogFields() {

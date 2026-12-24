@@ -12,7 +12,11 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// Creates and manages an Azure VPC peering connection with an Aiven VPC.
+// Creates and manages an Azure VPC peering connection with an Aiven VPC. Configure either `vpcId` or both `project` and `projectVpcId` to select the Aiven VPC.
+//
+// The import ID does not include the resource group. Import requires a unique subscription and VNet name among the Aiven VPC's peering connections, even when `peerResourceGroup` is configured.
+//
+// If creation succeeds but the readiness check fails, Terraform keeps the connection in state for replacement. To retry with the same peer identifiers, use destroy-before-create for the recovery apply. With `createBeforeDestroy`, the existing connection prevents creation of its replacement. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
 //
 // ## Example Usage
 //
@@ -28,21 +32,14 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			exampleVpc, err := aiven.NewProjectVpc(ctx, "example_vpc", &aiven.ProjectVpcArgs{
-//				Project:     pulumi.Any(exampleProject.Project),
-//				CloudName:   pulumi.String("google-europe-west1"),
-//				NetworkCidr: pulumi.String("192.168.1.0/24"),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			_, err = aiven.NewAzureVpcPeeringConnection(ctx, "azure_to_aiven_peering", &aiven.AzureVpcPeeringConnectionArgs{
-//				VpcId:               exampleVpc.ID(),
-//				AzureSubscriptionId: pulumi.String("00000000-0000-0000-0000-000000000000"),
-//				PeerResourceGroup:   pulumi.String("example-resource-group"),
-//				VnetName:            pulumi.String("example-vnet"),
-//				PeerAzureAppId:      pulumi.String("00000000-0000-0000-0000-000000000000"),
-//				PeerAzureTenantId:   pulumi.String("00000000-0000-0000-0000-000000000000"),
+//			_, err := aiven.NewAzureVpcPeeringConnection(ctx, "example", &aiven.AzureVpcPeeringConnectionArgs{
+//				Project:             pulumi.String("example-project"),
+//				ProjectVpcId:        pulumi.String("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d"),
+//				AzureSubscriptionId: pulumi.String("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d"),
+//				VnetName:            pulumi.String("my-vnet"),
+//				PeerAzureAppId:      pulumi.String("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d"),
+//				PeerAzureTenantId:   pulumi.String("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d"),
+//				PeerResourceGroup:   pulumi.String("my-resource-group"),
 //			})
 //			if err != nil {
 //				return err
@@ -56,28 +53,37 @@ import (
 // ## Import
 //
 // ```sh
-// $ pulumi import aiven:index/azureVpcPeeringConnection:AzureVpcPeeringConnection azure_to_aiven_peering PROJECT/VPC_ID/AZURE_SUBSCRIPTION_ID/VNET_NAME
+// $ pulumi import aiven:index/azureVpcPeeringConnection:AzureVpcPeeringConnection example PROJECT/PROJECT_VPC_ID/AZURE_SUBSCRIPTION_ID/VNET_NAME
 // ```
+//
+// With Terraform 1.12 or later, you can also import using resource identity:
 type AzureVpcPeeringConnection struct {
 	pulumi.CustomResourceState
 
-	// The ID of the Azure subscription in UUID4 format. Changing this property forces recreation of the resource.
+	// The ID of the Azure subscription in UUID4 format. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`. Changing this property forces recreation of the resource.
 	AzureSubscriptionId pulumi.StringOutput `pulumi:"azureSubscriptionId"`
-	// The ID of the Azure app that is allowed to create a peering to the Azure Virtual Network (VNet) in UUID4 format. Changing this property forces recreation of the resource.
+	// VPC peering connection creation timestamp. Re-creating a connection updates this timestamp even when its ID stays the same.
+	CreateTime pulumi.StringOutput `pulumi:"createTime"`
+	// Azure app registration id in UUID4 form that is allowed to create a peering to the peer vnet. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`. Changing this property forces recreation of the resource.
 	PeerAzureAppId pulumi.StringOutput `pulumi:"peerAzureAppId"`
-	// The Azure tenant ID in UUID4 format. Changing this property forces recreation of the resource.
+	// Azure tenant id in UUID4 form. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`. Changing this property forces recreation of the resource.
 	PeerAzureTenantId pulumi.StringOutput `pulumi:"peerAzureTenantId"`
-	// The name of the Azure resource group associated with the VNet. Changing this property forces recreation of the resource.
+	// Azure resource group name of the peered VPC. Maximum length: `1024`. Must match pattern: `^[a-z0-9_.()-]{0,89}[a-z0-9_()-]$`. Changing this property forces recreation of the resource.
 	PeerResourceGroup pulumi.StringOutput `pulumi:"peerResourceGroup"`
-	// The ID of the cloud provider for the peering connection.
+	// Legacy attribute retained for state compatibility. It is not populated by the Project VPC API.
 	PeeringConnectionId pulumi.StringOutput `pulumi:"peeringConnectionId"`
-	// State of the peering connection
+	// The name of the project the Aiven VPC belongs to. Changing the Aiven VPC forces recreation of the resource. The field is required with `projectVpcId`.
+	Project pulumi.StringOutput `pulumi:"project"`
+	// The ID of the Aiven VPC. Changing the Aiven VPC forces recreation of the resource. The field is required with `project`. The field conflicts with `vpcId`. Must be a valid UUID. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
+	ProjectVpcId pulumi.StringOutput `pulumi:"projectVpcId"`
+	// Project VPC peering connection state. The possible values are `ACTIVE`, `APPROVED`, `APPROVED_PEER_REQUESTED`, `DELETED`, `DELETED_BY_PEER`, `DELETING`, `ERROR`, `INVALID_SPECIFICATION`, `PENDING_PEER` and `REJECTED_BY_PEER`.
 	State pulumi.StringOutput `pulumi:"state"`
 	// State-specific help or error information.
-	StateInfo pulumi.StringMapOutput `pulumi:"stateInfo"`
-	// The name of the Azure VNet. Changing this property forces recreation of the resource.
+	StateInfo pulumi.StringMapOutput                     `pulumi:"stateInfo"`
+	Timeouts  AzureVpcPeeringConnectionTimeoutsPtrOutput `pulumi:"timeouts"`
+	// The name of the Azure VNet. Maximum length: `1024`. Must match pattern: `^[a-z0-9][a-z0-9_.-]{0,62}[a-z0-9]$`. Changing this property forces recreation of the resource.
 	VnetName pulumi.StringOutput `pulumi:"vnetName"`
-	// The ID of the Aiven VPC. Changing this property forces recreation of the resource.
+	// The ID of the Aiven VPC, in the `PROJECT/PROJECT_VPC_ID` format. Changing the Aiven VPC forces recreation of the resource; switching to `project` and `projectVpcId` doesn't. Exactly one of the fields must be specified: `project` or `vpcId`. Must match pattern: `^[^/]*/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
 	VpcId pulumi.StringOutput `pulumi:"vpcId"`
 }
 
@@ -103,9 +109,6 @@ func NewAzureVpcPeeringConnection(ctx *pulumi.Context,
 	if args.VnetName == nil {
 		return nil, errors.New("invalid value for required argument 'VnetName'")
 	}
-	if args.VpcId == nil {
-		return nil, errors.New("invalid value for required argument 'VpcId'")
-	}
 	opts = internal.PkgResourceDefaultOpts(opts)
 	var resource AzureVpcPeeringConnection
 	err := ctx.RegisterResource("aiven:index/azureVpcPeeringConnection:AzureVpcPeeringConnection", name, args, &resource, opts...)
@@ -129,44 +132,58 @@ func GetAzureVpcPeeringConnection(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering AzureVpcPeeringConnection resources.
 type azureVpcPeeringConnectionState struct {
-	// The ID of the Azure subscription in UUID4 format. Changing this property forces recreation of the resource.
+	// The ID of the Azure subscription in UUID4 format. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`. Changing this property forces recreation of the resource.
 	AzureSubscriptionId *string `pulumi:"azureSubscriptionId"`
-	// The ID of the Azure app that is allowed to create a peering to the Azure Virtual Network (VNet) in UUID4 format. Changing this property forces recreation of the resource.
+	// VPC peering connection creation timestamp. Re-creating a connection updates this timestamp even when its ID stays the same.
+	CreateTime *string `pulumi:"createTime"`
+	// Azure app registration id in UUID4 form that is allowed to create a peering to the peer vnet. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`. Changing this property forces recreation of the resource.
 	PeerAzureAppId *string `pulumi:"peerAzureAppId"`
-	// The Azure tenant ID in UUID4 format. Changing this property forces recreation of the resource.
+	// Azure tenant id in UUID4 form. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`. Changing this property forces recreation of the resource.
 	PeerAzureTenantId *string `pulumi:"peerAzureTenantId"`
-	// The name of the Azure resource group associated with the VNet. Changing this property forces recreation of the resource.
+	// Azure resource group name of the peered VPC. Maximum length: `1024`. Must match pattern: `^[a-z0-9_.()-]{0,89}[a-z0-9_()-]$`. Changing this property forces recreation of the resource.
 	PeerResourceGroup *string `pulumi:"peerResourceGroup"`
-	// The ID of the cloud provider for the peering connection.
+	// Legacy attribute retained for state compatibility. It is not populated by the Project VPC API.
 	PeeringConnectionId *string `pulumi:"peeringConnectionId"`
-	// State of the peering connection
+	// The name of the project the Aiven VPC belongs to. Changing the Aiven VPC forces recreation of the resource. The field is required with `projectVpcId`.
+	Project *string `pulumi:"project"`
+	// The ID of the Aiven VPC. Changing the Aiven VPC forces recreation of the resource. The field is required with `project`. The field conflicts with `vpcId`. Must be a valid UUID. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
+	ProjectVpcId *string `pulumi:"projectVpcId"`
+	// Project VPC peering connection state. The possible values are `ACTIVE`, `APPROVED`, `APPROVED_PEER_REQUESTED`, `DELETED`, `DELETED_BY_PEER`, `DELETING`, `ERROR`, `INVALID_SPECIFICATION`, `PENDING_PEER` and `REJECTED_BY_PEER`.
 	State *string `pulumi:"state"`
 	// State-specific help or error information.
-	StateInfo map[string]string `pulumi:"stateInfo"`
-	// The name of the Azure VNet. Changing this property forces recreation of the resource.
+	StateInfo map[string]string                  `pulumi:"stateInfo"`
+	Timeouts  *AzureVpcPeeringConnectionTimeouts `pulumi:"timeouts"`
+	// The name of the Azure VNet. Maximum length: `1024`. Must match pattern: `^[a-z0-9][a-z0-9_.-]{0,62}[a-z0-9]$`. Changing this property forces recreation of the resource.
 	VnetName *string `pulumi:"vnetName"`
-	// The ID of the Aiven VPC. Changing this property forces recreation of the resource.
+	// The ID of the Aiven VPC, in the `PROJECT/PROJECT_VPC_ID` format. Changing the Aiven VPC forces recreation of the resource; switching to `project` and `projectVpcId` doesn't. Exactly one of the fields must be specified: `project` or `vpcId`. Must match pattern: `^[^/]*/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
 	VpcId *string `pulumi:"vpcId"`
 }
 
 type AzureVpcPeeringConnectionState struct {
-	// The ID of the Azure subscription in UUID4 format. Changing this property forces recreation of the resource.
+	// The ID of the Azure subscription in UUID4 format. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`. Changing this property forces recreation of the resource.
 	AzureSubscriptionId pulumi.StringPtrInput
-	// The ID of the Azure app that is allowed to create a peering to the Azure Virtual Network (VNet) in UUID4 format. Changing this property forces recreation of the resource.
+	// VPC peering connection creation timestamp. Re-creating a connection updates this timestamp even when its ID stays the same.
+	CreateTime pulumi.StringPtrInput
+	// Azure app registration id in UUID4 form that is allowed to create a peering to the peer vnet. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`. Changing this property forces recreation of the resource.
 	PeerAzureAppId pulumi.StringPtrInput
-	// The Azure tenant ID in UUID4 format. Changing this property forces recreation of the resource.
+	// Azure tenant id in UUID4 form. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`. Changing this property forces recreation of the resource.
 	PeerAzureTenantId pulumi.StringPtrInput
-	// The name of the Azure resource group associated with the VNet. Changing this property forces recreation of the resource.
+	// Azure resource group name of the peered VPC. Maximum length: `1024`. Must match pattern: `^[a-z0-9_.()-]{0,89}[a-z0-9_()-]$`. Changing this property forces recreation of the resource.
 	PeerResourceGroup pulumi.StringPtrInput
-	// The ID of the cloud provider for the peering connection.
+	// Legacy attribute retained for state compatibility. It is not populated by the Project VPC API.
 	PeeringConnectionId pulumi.StringPtrInput
-	// State of the peering connection
+	// The name of the project the Aiven VPC belongs to. Changing the Aiven VPC forces recreation of the resource. The field is required with `projectVpcId`.
+	Project pulumi.StringPtrInput
+	// The ID of the Aiven VPC. Changing the Aiven VPC forces recreation of the resource. The field is required with `project`. The field conflicts with `vpcId`. Must be a valid UUID. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
+	ProjectVpcId pulumi.StringPtrInput
+	// Project VPC peering connection state. The possible values are `ACTIVE`, `APPROVED`, `APPROVED_PEER_REQUESTED`, `DELETED`, `DELETED_BY_PEER`, `DELETING`, `ERROR`, `INVALID_SPECIFICATION`, `PENDING_PEER` and `REJECTED_BY_PEER`.
 	State pulumi.StringPtrInput
 	// State-specific help or error information.
 	StateInfo pulumi.StringMapInput
-	// The name of the Azure VNet. Changing this property forces recreation of the resource.
+	Timeouts  AzureVpcPeeringConnectionTimeoutsPtrInput
+	// The name of the Azure VNet. Maximum length: `1024`. Must match pattern: `^[a-z0-9][a-z0-9_.-]{0,62}[a-z0-9]$`. Changing this property forces recreation of the resource.
 	VnetName pulumi.StringPtrInput
-	// The ID of the Aiven VPC. Changing this property forces recreation of the resource.
+	// The ID of the Aiven VPC, in the `PROJECT/PROJECT_VPC_ID` format. Changing the Aiven VPC forces recreation of the resource; switching to `project` and `projectVpcId` doesn't. Exactly one of the fields must be specified: `project` or `vpcId`. Must match pattern: `^[^/]*/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
 	VpcId pulumi.StringPtrInput
 }
 
@@ -181,34 +198,44 @@ func AzureVpcPeeringConnectionExists(ctx *pulumi.Context,
 }
 
 type azureVpcPeeringConnectionArgs struct {
-	// The ID of the Azure subscription in UUID4 format. Changing this property forces recreation of the resource.
+	// The ID of the Azure subscription in UUID4 format. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`. Changing this property forces recreation of the resource.
 	AzureSubscriptionId string `pulumi:"azureSubscriptionId"`
-	// The ID of the Azure app that is allowed to create a peering to the Azure Virtual Network (VNet) in UUID4 format. Changing this property forces recreation of the resource.
+	// Azure app registration id in UUID4 form that is allowed to create a peering to the peer vnet. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`. Changing this property forces recreation of the resource.
 	PeerAzureAppId string `pulumi:"peerAzureAppId"`
-	// The Azure tenant ID in UUID4 format. Changing this property forces recreation of the resource.
+	// Azure tenant id in UUID4 form. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`. Changing this property forces recreation of the resource.
 	PeerAzureTenantId string `pulumi:"peerAzureTenantId"`
-	// The name of the Azure resource group associated with the VNet. Changing this property forces recreation of the resource.
+	// Azure resource group name of the peered VPC. Maximum length: `1024`. Must match pattern: `^[a-z0-9_.()-]{0,89}[a-z0-9_()-]$`. Changing this property forces recreation of the resource.
 	PeerResourceGroup string `pulumi:"peerResourceGroup"`
-	// The name of the Azure VNet. Changing this property forces recreation of the resource.
+	// The name of the project the Aiven VPC belongs to. Changing the Aiven VPC forces recreation of the resource. The field is required with `projectVpcId`.
+	Project *string `pulumi:"project"`
+	// The ID of the Aiven VPC. Changing the Aiven VPC forces recreation of the resource. The field is required with `project`. The field conflicts with `vpcId`. Must be a valid UUID. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
+	ProjectVpcId *string                            `pulumi:"projectVpcId"`
+	Timeouts     *AzureVpcPeeringConnectionTimeouts `pulumi:"timeouts"`
+	// The name of the Azure VNet. Maximum length: `1024`. Must match pattern: `^[a-z0-9][a-z0-9_.-]{0,62}[a-z0-9]$`. Changing this property forces recreation of the resource.
 	VnetName string `pulumi:"vnetName"`
-	// The ID of the Aiven VPC. Changing this property forces recreation of the resource.
-	VpcId string `pulumi:"vpcId"`
+	// The ID of the Aiven VPC, in the `PROJECT/PROJECT_VPC_ID` format. Changing the Aiven VPC forces recreation of the resource; switching to `project` and `projectVpcId` doesn't. Exactly one of the fields must be specified: `project` or `vpcId`. Must match pattern: `^[^/]*/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
+	VpcId *string `pulumi:"vpcId"`
 }
 
 // The set of arguments for constructing a AzureVpcPeeringConnection resource.
 type AzureVpcPeeringConnectionArgs struct {
-	// The ID of the Azure subscription in UUID4 format. Changing this property forces recreation of the resource.
+	// The ID of the Azure subscription in UUID4 format. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`. Changing this property forces recreation of the resource.
 	AzureSubscriptionId pulumi.StringInput
-	// The ID of the Azure app that is allowed to create a peering to the Azure Virtual Network (VNet) in UUID4 format. Changing this property forces recreation of the resource.
+	// Azure app registration id in UUID4 form that is allowed to create a peering to the peer vnet. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`. Changing this property forces recreation of the resource.
 	PeerAzureAppId pulumi.StringInput
-	// The Azure tenant ID in UUID4 format. Changing this property forces recreation of the resource.
+	// Azure tenant id in UUID4 form. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`. Changing this property forces recreation of the resource.
 	PeerAzureTenantId pulumi.StringInput
-	// The name of the Azure resource group associated with the VNet. Changing this property forces recreation of the resource.
+	// Azure resource group name of the peered VPC. Maximum length: `1024`. Must match pattern: `^[a-z0-9_.()-]{0,89}[a-z0-9_()-]$`. Changing this property forces recreation of the resource.
 	PeerResourceGroup pulumi.StringInput
-	// The name of the Azure VNet. Changing this property forces recreation of the resource.
+	// The name of the project the Aiven VPC belongs to. Changing the Aiven VPC forces recreation of the resource. The field is required with `projectVpcId`.
+	Project pulumi.StringPtrInput
+	// The ID of the Aiven VPC. Changing the Aiven VPC forces recreation of the resource. The field is required with `project`. The field conflicts with `vpcId`. Must be a valid UUID. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
+	ProjectVpcId pulumi.StringPtrInput
+	Timeouts     AzureVpcPeeringConnectionTimeoutsPtrInput
+	// The name of the Azure VNet. Maximum length: `1024`. Must match pattern: `^[a-z0-9][a-z0-9_.-]{0,62}[a-z0-9]$`. Changing this property forces recreation of the resource.
 	VnetName pulumi.StringInput
-	// The ID of the Aiven VPC. Changing this property forces recreation of the resource.
-	VpcId pulumi.StringInput
+	// The ID of the Aiven VPC, in the `PROJECT/PROJECT_VPC_ID` format. Changing the Aiven VPC forces recreation of the resource; switching to `project` and `projectVpcId` doesn't. Exactly one of the fields must be specified: `project` or `vpcId`. Must match pattern: `^[^/]*/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
+	VpcId pulumi.StringPtrInput
 }
 
 func (AzureVpcPeeringConnectionArgs) ElementType() reflect.Type {
@@ -298,32 +325,47 @@ func (o AzureVpcPeeringConnectionOutput) ToAzureVpcPeeringConnectionOutputWithCo
 	return o
 }
 
-// The ID of the Azure subscription in UUID4 format. Changing this property forces recreation of the resource.
+// The ID of the Azure subscription in UUID4 format. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`. Changing this property forces recreation of the resource.
 func (o AzureVpcPeeringConnectionOutput) AzureSubscriptionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *AzureVpcPeeringConnection) pulumi.StringOutput { return v.AzureSubscriptionId }).(pulumi.StringOutput)
 }
 
-// The ID of the Azure app that is allowed to create a peering to the Azure Virtual Network (VNet) in UUID4 format. Changing this property forces recreation of the resource.
+// VPC peering connection creation timestamp. Re-creating a connection updates this timestamp even when its ID stays the same.
+func (o AzureVpcPeeringConnectionOutput) CreateTime() pulumi.StringOutput {
+	return o.ApplyT(func(v *AzureVpcPeeringConnection) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
+}
+
+// Azure app registration id in UUID4 form that is allowed to create a peering to the peer vnet. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`. Changing this property forces recreation of the resource.
 func (o AzureVpcPeeringConnectionOutput) PeerAzureAppId() pulumi.StringOutput {
 	return o.ApplyT(func(v *AzureVpcPeeringConnection) pulumi.StringOutput { return v.PeerAzureAppId }).(pulumi.StringOutput)
 }
 
-// The Azure tenant ID in UUID4 format. Changing this property forces recreation of the resource.
+// Azure tenant id in UUID4 form. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`. Changing this property forces recreation of the resource.
 func (o AzureVpcPeeringConnectionOutput) PeerAzureTenantId() pulumi.StringOutput {
 	return o.ApplyT(func(v *AzureVpcPeeringConnection) pulumi.StringOutput { return v.PeerAzureTenantId }).(pulumi.StringOutput)
 }
 
-// The name of the Azure resource group associated with the VNet. Changing this property forces recreation of the resource.
+// Azure resource group name of the peered VPC. Maximum length: `1024`. Must match pattern: `^[a-z0-9_.()-]{0,89}[a-z0-9_()-]$`. Changing this property forces recreation of the resource.
 func (o AzureVpcPeeringConnectionOutput) PeerResourceGroup() pulumi.StringOutput {
 	return o.ApplyT(func(v *AzureVpcPeeringConnection) pulumi.StringOutput { return v.PeerResourceGroup }).(pulumi.StringOutput)
 }
 
-// The ID of the cloud provider for the peering connection.
+// Legacy attribute retained for state compatibility. It is not populated by the Project VPC API.
 func (o AzureVpcPeeringConnectionOutput) PeeringConnectionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *AzureVpcPeeringConnection) pulumi.StringOutput { return v.PeeringConnectionId }).(pulumi.StringOutput)
 }
 
-// State of the peering connection
+// The name of the project the Aiven VPC belongs to. Changing the Aiven VPC forces recreation of the resource. The field is required with `projectVpcId`.
+func (o AzureVpcPeeringConnectionOutput) Project() pulumi.StringOutput {
+	return o.ApplyT(func(v *AzureVpcPeeringConnection) pulumi.StringOutput { return v.Project }).(pulumi.StringOutput)
+}
+
+// The ID of the Aiven VPC. Changing the Aiven VPC forces recreation of the resource. The field is required with `project`. The field conflicts with `vpcId`. Must be a valid UUID. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
+func (o AzureVpcPeeringConnectionOutput) ProjectVpcId() pulumi.StringOutput {
+	return o.ApplyT(func(v *AzureVpcPeeringConnection) pulumi.StringOutput { return v.ProjectVpcId }).(pulumi.StringOutput)
+}
+
+// Project VPC peering connection state. The possible values are `ACTIVE`, `APPROVED`, `APPROVED_PEER_REQUESTED`, `DELETED`, `DELETED_BY_PEER`, `DELETING`, `ERROR`, `INVALID_SPECIFICATION`, `PENDING_PEER` and `REJECTED_BY_PEER`.
 func (o AzureVpcPeeringConnectionOutput) State() pulumi.StringOutput {
 	return o.ApplyT(func(v *AzureVpcPeeringConnection) pulumi.StringOutput { return v.State }).(pulumi.StringOutput)
 }
@@ -333,12 +375,16 @@ func (o AzureVpcPeeringConnectionOutput) StateInfo() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *AzureVpcPeeringConnection) pulumi.StringMapOutput { return v.StateInfo }).(pulumi.StringMapOutput)
 }
 
-// The name of the Azure VNet. Changing this property forces recreation of the resource.
+func (o AzureVpcPeeringConnectionOutput) Timeouts() AzureVpcPeeringConnectionTimeoutsPtrOutput {
+	return o.ApplyT(func(v *AzureVpcPeeringConnection) AzureVpcPeeringConnectionTimeoutsPtrOutput { return v.Timeouts }).(AzureVpcPeeringConnectionTimeoutsPtrOutput)
+}
+
+// The name of the Azure VNet. Maximum length: `1024`. Must match pattern: `^[a-z0-9][a-z0-9_.-]{0,62}[a-z0-9]$`. Changing this property forces recreation of the resource.
 func (o AzureVpcPeeringConnectionOutput) VnetName() pulumi.StringOutput {
 	return o.ApplyT(func(v *AzureVpcPeeringConnection) pulumi.StringOutput { return v.VnetName }).(pulumi.StringOutput)
 }
 
-// The ID of the Aiven VPC. Changing this property forces recreation of the resource.
+// The ID of the Aiven VPC, in the `PROJECT/PROJECT_VPC_ID` format. Changing the Aiven VPC forces recreation of the resource; switching to `project` and `projectVpcId` doesn't. Exactly one of the fields must be specified: `project` or `vpcId`. Must match pattern: `^[^/]*/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
 func (o AzureVpcPeeringConnectionOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v *AzureVpcPeeringConnection) pulumi.StringOutput { return v.VpcId }).(pulumi.StringOutput)
 }

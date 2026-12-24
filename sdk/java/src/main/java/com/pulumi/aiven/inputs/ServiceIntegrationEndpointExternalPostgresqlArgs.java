@@ -18,14 +18,14 @@ public final class ServiceIntegrationEndpointExternalPostgresqlArgs extends com.
     public static final ServiceIntegrationEndpointExternalPostgresqlArgs Empty = new ServiceIntegrationEndpointExternalPostgresqlArgs();
 
     /**
-     * Default database. Example: `testdb`.
+     * Default database. Maximum length: `63`. Must match pattern: `^[_A-Za-z0-9][-_A-Za-z0-9]{0,62}$`. Example: `testdb`.
      * 
      */
     @Import(name="defaultDatabase")
     private @Nullable Output<String> defaultDatabase;
 
     /**
-     * @return Default database. Example: `testdb`.
+     * @return Default database. Maximum length: `63`. Must match pattern: `^[_A-Za-z0-9][-_A-Za-z0-9]{0,62}$`. Example: `testdb`.
      * 
      */
     public Optional<Output<String>> defaultDatabase() {
@@ -33,14 +33,14 @@ public final class ServiceIntegrationEndpointExternalPostgresqlArgs extends com.
     }
 
     /**
-     * Hostname or IP address of the server. Example: `my.server.com`.
+     * Hostname or IP address of the server. Maximum length: `255`. Example: `my.server.com`.
      * 
      */
     @Import(name="host", required=true)
     private Output<String> host;
 
     /**
-     * @return Hostname or IP address of the server. Example: `my.server.com`.
+     * @return Hostname or IP address of the server. Maximum length: `255`. Example: `my.server.com`.
      * 
      */
     public Output<String> host() {
@@ -48,14 +48,14 @@ public final class ServiceIntegrationEndpointExternalPostgresqlArgs extends com.
     }
 
     /**
-     * Password. Example: `jjKk45Nnd`.
+     * Password. Maximum length: `256`. Example: `jjKk45Nnd`.
      * 
      */
     @Import(name="password")
     private @Nullable Output<String> password;
 
     /**
-     * @return Password. Example: `jjKk45Nnd`.
+     * @return Password. Maximum length: `256`. Example: `jjKk45Nnd`.
      * 
      */
     public Optional<Output<String>> password() {
@@ -63,14 +63,14 @@ public final class ServiceIntegrationEndpointExternalPostgresqlArgs extends com.
     }
 
     /**
-     * Port number of the server. Example: `5432`.
+     * Port number of the server. Value must be between `1` and `65535`. Example: `5432`.
      * 
      */
     @Import(name="port", required=true)
     private Output<Integer> port;
 
     /**
-     * @return Port number of the server. Example: `5432`.
+     * @return Port number of the server. Value must be between `1` and `65535`. Example: `5432`.
      * 
      */
     public Output<Integer> port() {
@@ -78,7 +78,7 @@ public final class ServiceIntegrationEndpointExternalPostgresqlArgs extends com.
     }
 
     /**
-     * Client certificate. Example: `-----BEGIN CERTIFICATE-----
+     * Client certificate. Maximum length: `16384`. Example: `-----BEGIN CERTIFICATE-----
      * ...
      * -----END CERTIFICATE-----
      * `.
@@ -88,7 +88,7 @@ public final class ServiceIntegrationEndpointExternalPostgresqlArgs extends com.
     private @Nullable Output<String> sslClientCertificate;
 
     /**
-     * @return Client certificate. Example: `-----BEGIN CERTIFICATE-----
+     * @return Client certificate. Maximum length: `16384`. Example: `-----BEGIN CERTIFICATE-----
      * ...
      * -----END CERTIFICATE-----
      * `.
@@ -99,7 +99,7 @@ public final class ServiceIntegrationEndpointExternalPostgresqlArgs extends com.
     }
 
     /**
-     * Client key. Example: `-----BEGIN PRIVATE KEY-----
+     * Client key. Maximum length: `16384`. Example: `-----BEGIN PRIVATE KEY-----
      * ...
      * -----END PRIVATE KEY-----`.
      * 
@@ -108,7 +108,7 @@ public final class ServiceIntegrationEndpointExternalPostgresqlArgs extends com.
     private @Nullable Output<String> sslClientKey;
 
     /**
-     * @return Client key. Example: `-----BEGIN PRIVATE KEY-----
+     * @return Client key. Maximum length: `16384`. Example: `-----BEGIN PRIVATE KEY-----
      * ...
      * -----END PRIVATE KEY-----`.
      * 
@@ -118,14 +118,14 @@ public final class ServiceIntegrationEndpointExternalPostgresqlArgs extends com.
     }
 
     /**
-     * Enum: `allow`, `disable`, `prefer`, `require`, `verify-ca`, `verify-full`. SSL mode to use for the connection. Please note that Aiven requires TLS for all connections to external PostgreSQL services. Default: `verify-full`.
+     * SSL mode to use for the connection. Please note that Aiven requires TLS for all connections to external PostgreSQL services. The possible values are `require`, `verify-ca` and `verify-full`. The default value is `verify-full`.
      * 
      */
     @Import(name="sslMode")
     private @Nullable Output<String> sslMode;
 
     /**
-     * @return Enum: `allow`, `disable`, `prefer`, `require`, `verify-ca`, `verify-full`. SSL mode to use for the connection. Please note that Aiven requires TLS for all connections to external PostgreSQL services. Default: `verify-full`.
+     * @return SSL mode to use for the connection. Please note that Aiven requires TLS for all connections to external PostgreSQL services. The possible values are `require`, `verify-ca` and `verify-full`. The default value is `verify-full`.
      * 
      */
     public Optional<Output<String>> sslMode() {
@@ -133,7 +133,7 @@ public final class ServiceIntegrationEndpointExternalPostgresqlArgs extends com.
     }
 
     /**
-     * SSL Root Cert. Example: `-----BEGIN CERTIFICATE-----
+     * SSL Root Cert. Maximum length: `16384`. Example: `-----BEGIN CERTIFICATE-----
      * ...
      * -----END CERTIFICATE-----
      * `.
@@ -143,7 +143,7 @@ public final class ServiceIntegrationEndpointExternalPostgresqlArgs extends com.
     private @Nullable Output<String> sslRootCert;
 
     /**
-     * @return SSL Root Cert. Example: `-----BEGIN CERTIFICATE-----
+     * @return SSL Root Cert. Maximum length: `16384`. Example: `-----BEGIN CERTIFICATE-----
      * ...
      * -----END CERTIFICATE-----
      * `.
@@ -154,14 +154,14 @@ public final class ServiceIntegrationEndpointExternalPostgresqlArgs extends com.
     }
 
     /**
-     * User name. Example: `myname`.
+     * User name. Maximum length: `256`. Example: `myname`.
      * 
      */
     @Import(name="username", required=true)
     private Output<String> username;
 
     /**
-     * @return User name. Example: `myname`.
+     * @return User name. Maximum length: `256`. Example: `myname`.
      * 
      */
     public Output<String> username() {
@@ -201,7 +201,7 @@ public final class ServiceIntegrationEndpointExternalPostgresqlArgs extends com.
         }
 
         /**
-         * @param defaultDatabase Default database. Example: `testdb`.
+         * @param defaultDatabase Default database. Maximum length: `63`. Must match pattern: `^[_A-Za-z0-9][-_A-Za-z0-9]{0,62}$`. Example: `testdb`.
          * 
          * @return builder
          * 
@@ -212,7 +212,7 @@ public final class ServiceIntegrationEndpointExternalPostgresqlArgs extends com.
         }
 
         /**
-         * @param defaultDatabase Default database. Example: `testdb`.
+         * @param defaultDatabase Default database. Maximum length: `63`. Must match pattern: `^[_A-Za-z0-9][-_A-Za-z0-9]{0,62}$`. Example: `testdb`.
          * 
          * @return builder
          * 
@@ -222,7 +222,7 @@ public final class ServiceIntegrationEndpointExternalPostgresqlArgs extends com.
         }
 
         /**
-         * @param host Hostname or IP address of the server. Example: `my.server.com`.
+         * @param host Hostname or IP address of the server. Maximum length: `255`. Example: `my.server.com`.
          * 
          * @return builder
          * 
@@ -233,7 +233,7 @@ public final class ServiceIntegrationEndpointExternalPostgresqlArgs extends com.
         }
 
         /**
-         * @param host Hostname or IP address of the server. Example: `my.server.com`.
+         * @param host Hostname or IP address of the server. Maximum length: `255`. Example: `my.server.com`.
          * 
          * @return builder
          * 
@@ -243,7 +243,7 @@ public final class ServiceIntegrationEndpointExternalPostgresqlArgs extends com.
         }
 
         /**
-         * @param password Password. Example: `jjKk45Nnd`.
+         * @param password Password. Maximum length: `256`. Example: `jjKk45Nnd`.
          * 
          * @return builder
          * 
@@ -254,7 +254,7 @@ public final class ServiceIntegrationEndpointExternalPostgresqlArgs extends com.
         }
 
         /**
-         * @param password Password. Example: `jjKk45Nnd`.
+         * @param password Password. Maximum length: `256`. Example: `jjKk45Nnd`.
          * 
          * @return builder
          * 
@@ -264,7 +264,7 @@ public final class ServiceIntegrationEndpointExternalPostgresqlArgs extends com.
         }
 
         /**
-         * @param port Port number of the server. Example: `5432`.
+         * @param port Port number of the server. Value must be between `1` and `65535`. Example: `5432`.
          * 
          * @return builder
          * 
@@ -275,7 +275,7 @@ public final class ServiceIntegrationEndpointExternalPostgresqlArgs extends com.
         }
 
         /**
-         * @param port Port number of the server. Example: `5432`.
+         * @param port Port number of the server. Value must be between `1` and `65535`. Example: `5432`.
          * 
          * @return builder
          * 
@@ -285,7 +285,7 @@ public final class ServiceIntegrationEndpointExternalPostgresqlArgs extends com.
         }
 
         /**
-         * @param sslClientCertificate Client certificate. Example: `-----BEGIN CERTIFICATE-----
+         * @param sslClientCertificate Client certificate. Maximum length: `16384`. Example: `-----BEGIN CERTIFICATE-----
          * ...
          * -----END CERTIFICATE-----
          * `.
@@ -299,7 +299,7 @@ public final class ServiceIntegrationEndpointExternalPostgresqlArgs extends com.
         }
 
         /**
-         * @param sslClientCertificate Client certificate. Example: `-----BEGIN CERTIFICATE-----
+         * @param sslClientCertificate Client certificate. Maximum length: `16384`. Example: `-----BEGIN CERTIFICATE-----
          * ...
          * -----END CERTIFICATE-----
          * `.
@@ -312,7 +312,7 @@ public final class ServiceIntegrationEndpointExternalPostgresqlArgs extends com.
         }
 
         /**
-         * @param sslClientKey Client key. Example: `-----BEGIN PRIVATE KEY-----
+         * @param sslClientKey Client key. Maximum length: `16384`. Example: `-----BEGIN PRIVATE KEY-----
          * ...
          * -----END PRIVATE KEY-----`.
          * 
@@ -325,7 +325,7 @@ public final class ServiceIntegrationEndpointExternalPostgresqlArgs extends com.
         }
 
         /**
-         * @param sslClientKey Client key. Example: `-----BEGIN PRIVATE KEY-----
+         * @param sslClientKey Client key. Maximum length: `16384`. Example: `-----BEGIN PRIVATE KEY-----
          * ...
          * -----END PRIVATE KEY-----`.
          * 
@@ -337,7 +337,7 @@ public final class ServiceIntegrationEndpointExternalPostgresqlArgs extends com.
         }
 
         /**
-         * @param sslMode Enum: `allow`, `disable`, `prefer`, `require`, `verify-ca`, `verify-full`. SSL mode to use for the connection. Please note that Aiven requires TLS for all connections to external PostgreSQL services. Default: `verify-full`.
+         * @param sslMode SSL mode to use for the connection. Please note that Aiven requires TLS for all connections to external PostgreSQL services. The possible values are `require`, `verify-ca` and `verify-full`. The default value is `verify-full`.
          * 
          * @return builder
          * 
@@ -348,7 +348,7 @@ public final class ServiceIntegrationEndpointExternalPostgresqlArgs extends com.
         }
 
         /**
-         * @param sslMode Enum: `allow`, `disable`, `prefer`, `require`, `verify-ca`, `verify-full`. SSL mode to use for the connection. Please note that Aiven requires TLS for all connections to external PostgreSQL services. Default: `verify-full`.
+         * @param sslMode SSL mode to use for the connection. Please note that Aiven requires TLS for all connections to external PostgreSQL services. The possible values are `require`, `verify-ca` and `verify-full`. The default value is `verify-full`.
          * 
          * @return builder
          * 
@@ -358,7 +358,7 @@ public final class ServiceIntegrationEndpointExternalPostgresqlArgs extends com.
         }
 
         /**
-         * @param sslRootCert SSL Root Cert. Example: `-----BEGIN CERTIFICATE-----
+         * @param sslRootCert SSL Root Cert. Maximum length: `16384`. Example: `-----BEGIN CERTIFICATE-----
          * ...
          * -----END CERTIFICATE-----
          * `.
@@ -372,7 +372,7 @@ public final class ServiceIntegrationEndpointExternalPostgresqlArgs extends com.
         }
 
         /**
-         * @param sslRootCert SSL Root Cert. Example: `-----BEGIN CERTIFICATE-----
+         * @param sslRootCert SSL Root Cert. Maximum length: `16384`. Example: `-----BEGIN CERTIFICATE-----
          * ...
          * -----END CERTIFICATE-----
          * `.
@@ -385,7 +385,7 @@ public final class ServiceIntegrationEndpointExternalPostgresqlArgs extends com.
         }
 
         /**
-         * @param username User name. Example: `myname`.
+         * @param username User name. Maximum length: `256`. Example: `myname`.
          * 
          * @return builder
          * 
@@ -396,7 +396,7 @@ public final class ServiceIntegrationEndpointExternalPostgresqlArgs extends com.
         }
 
         /**
-         * @param username User name. Example: `myname`.
+         * @param username User name. Maximum length: `256`. Example: `myname`.
          * 
          * @return builder
          * 

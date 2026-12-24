@@ -10,7 +10,9 @@ using Pulumi.Serialization;
 namespace Pulumi.Aiven
 {
     /// <summary>
-    /// Creates and manages an AWS Transit Gateway VPC attachment for an Aiven project VPC. If this resource is missing (for example, after a service power off), it's removed from the state and a new create plan is generated.
+    /// Creates and manages an AWS Transit Gateway VPC attachment for an Aiven project VPC. Configure either `VpcId` or both `Project` and `ProjectVpcId` to select the Aiven VPC.
+    /// 
+    /// Legacy configurations using an AWS VPC ID (`vpc-*`) as `PeerVpc` create ordinary AWS VPC peerings. When `PeerRegion` is omitted, the initial lookup requires a single matching connection across all regions. The provider saves its region for subsequent refresh and deletion, including replacement cleanup. Use `aiven.AwsVpcPeeringConnection` for new AWS VPC peerings. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
     /// 
     /// ## Example Usage
     /// 
@@ -22,69 +24,17 @@ namespace Pulumi.Aiven
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var exampleOrganization = new Aiven.Organization("example", new()
-    ///     {
-    ///         Name = "Aiven Ltd",
-    ///     });
-    /// 
-    ///     var exampleOrganizationAddress = new Aiven.OrganizationAddress("example", new()
-    ///     {
-    ///         OrganizationId = exampleOrganization.Id,
-    ///         AddressLines = new[]
-    ///         {
-    ///             "Street 1",
-    ///             "Street 2",
-    ///         },
-    ///         City = "Helsinki",
-    ///         CountryCode = "FI",
-    ///         Name = "Aiven Oy",
-    ///     });
-    /// 
-    ///     var exampleOrganizationBillingGroup = new Aiven.OrganizationBillingGroup("example", new()
-    ///     {
-    ///         PaymentMethod = new Aiven.Inputs.OrganizationBillingGroupPaymentMethodArgs
-    ///         {
-    ///             PaymentMethodId = "pm4b1ff1ceeaa",
-    ///             PaymentMethodType = "credit_card",
-    ///         },
-    ///         BillingContactEmails = new[]
-    ///         {
-    ///             new Aiven.Inputs.OrganizationBillingGroupBillingContactEmailArgs
-    ///             {
-    ///                 Email = "jane@example.com",
-    ///             },
-    ///         },
-    ///         BillingEmails = new[]
-    ///         {
-    ///             new Aiven.Inputs.OrganizationBillingGroupBillingEmailArgs
-    ///             {
-    ///                 Email = "jane@example.com",
-    ///             },
-    ///         },
-    ///         OrganizationId = exampleOrganization.Id,
-    ///         BillingAddressId = exampleOrganizationAddress.AddressId,
-    ///         ShippingAddressId = exampleOrganizationAddress.AddressId,
-    ///         BillingGroupName = "Default billing group for the organization",
-    ///     });
-    /// 
-    ///     var exampleOrganizationProject = new Aiven.OrganizationProject("example", new()
-    ///     {
-    ///         OrganizationId = exampleOrganization.Id,
-    ///         ProjectId = "project-1",
-    ///         BillingGroupId = exampleOrganizationBillingGroup.BillingGroupId,
-    ///         ParentId = exampleOrganization.Id,
-    ///     });
-    /// 
     ///     var exampleProjectVpc = new Aiven.ProjectVpc("example", new()
     ///     {
-    ///         Project = exampleOrganizationProject.ProjectId,
+    ///         Project = "my-project",
     ///         CloudName = "aws-eu-central-1",
     ///         NetworkCidr = "192.168.6.0/24",
     ///     });
     /// 
     ///     var example = new Aiven.TransitGatewayVpcAttachment("example", new()
     ///     {
-    ///         VpcId = exampleProjectVpc.Id,
+    ///         Project = exampleProjectVpc.Project,
+    ///         ProjectVpcId = exampleProjectVpc.ProjectVpcId,
     ///         PeerCloudAccount = "123456789012",
     ///         PeerVpc = "tgw-0123456789abcdef0",
     ///         PeerRegion = "us-east-1",
@@ -99,12 +49,11 @@ namespace Pulumi.Aiven
     /// 
     /// ## Import
     /// 
-    /// Import is supported using one of the following formats:
-    /// 
     /// ```sh
-    /// $ pulumi import aiven:index/transitGatewayVpcAttachment:TransitGatewayVpcAttachment example PROJECT/VPC_ID/PEER_CLOUD_ACCOUNT/PEER_VPC
-    /// $ pulumi import aiven:index/transitGatewayVpcAttachment:TransitGatewayVpcAttachment example PROJECT/VPC_ID/PEER_CLOUD_ACCOUNT/PEER_VPC/PEER_REGION
+    /// $ pulumi import aiven:index/transitGatewayVpcAttachment:TransitGatewayVpcAttachment example PROJECT/PROJECT_VPC_ID/PEER_CLOUD_ACCOUNT/PEER_VPC/PEER_REGION
     /// ```
+    /// 
+    /// With Terraform 1.12 or later, you can also import using resource identity:
     /// </summary>
     [AivenResourceType("aiven:index/transitGatewayVpcAttachment:TransitGatewayVpcAttachment")]
     public partial class TransitGatewayVpcAttachment : global::Pulumi.CustomResource
@@ -134,6 +83,18 @@ namespace Pulumi.Aiven
         public Output<string> PeeringConnectionId { get; private set; } = null!;
 
         /// <summary>
+        /// The name of the project the Aiven VPC belongs to. Changing the Aiven VPC forces recreation of the resource. The field is required with `ProjectVpcId`.
+        /// </summary>
+        [Output("project")]
+        public Output<string> Project { get; private set; } = null!;
+
+        /// <summary>
+        /// The ID of the Aiven VPC. Changing the Aiven VPC forces recreation of the resource. The field is required with `Project`. The field conflicts with `VpcId`. Must be a valid UUID. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
+        /// </summary>
+        [Output("projectVpcId")]
+        public Output<string> ProjectVpcId { get; private set; } = null!;
+
+        /// <summary>
         /// Project VPC peering connection state. The possible values are `ACTIVE`, `APPROVED`, `APPROVED_PEER_REQUESTED`, `DELETED`, `DELETED_BY_PEER`, `DELETING`, `ERROR`, `INVALID_SPECIFICATION`, `PENDING_PEER` and `REJECTED_BY_PEER`.
         /// </summary>
         [Output("state")]
@@ -155,7 +116,7 @@ namespace Pulumi.Aiven
         public Output<ImmutableArray<string>> UserPeerNetworkCidrs { get; private set; } = null!;
 
         /// <summary>
-        /// Aiven project VPC ID in the `PROJECT/VPC_ID` format. Changing this property forces recreation of the resource.
+        /// Aiven project VPC ID in the `PROJECT/PROJECT_VPC_ID` format. Changing the Aiven VPC forces recreation of the resource; switching to `Project` and `ProjectVpcId` doesn't. Exactly one of the fields must be specified: `Project` or `VpcId`. Must match pattern: `^[^/]*/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
         /// </summary>
         [Output("vpcId")]
         public Output<string> VpcId { get; private set; } = null!;
@@ -224,6 +185,18 @@ namespace Pulumi.Aiven
         [Input("peerVpc", required: true)]
         public Input<string> PeerVpc { get; set; } = null!;
 
+        /// <summary>
+        /// The name of the project the Aiven VPC belongs to. Changing the Aiven VPC forces recreation of the resource. The field is required with `ProjectVpcId`.
+        /// </summary>
+        [Input("project")]
+        public Input<string>? Project { get; set; }
+
+        /// <summary>
+        /// The ID of the Aiven VPC. Changing the Aiven VPC forces recreation of the resource. The field is required with `Project`. The field conflicts with `VpcId`. Must be a valid UUID. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
+        /// </summary>
+        [Input("projectVpcId")]
+        public Input<string>? ProjectVpcId { get; set; }
+
         [Input("timeouts")]
         public Input<Inputs.TransitGatewayVpcAttachmentTimeoutsArgs>? Timeouts { get; set; }
 
@@ -240,10 +213,10 @@ namespace Pulumi.Aiven
         }
 
         /// <summary>
-        /// Aiven project VPC ID in the `PROJECT/VPC_ID` format. Changing this property forces recreation of the resource.
+        /// Aiven project VPC ID in the `PROJECT/PROJECT_VPC_ID` format. Changing the Aiven VPC forces recreation of the resource; switching to `Project` and `ProjectVpcId` doesn't. Exactly one of the fields must be specified: `Project` or `VpcId`. Must match pattern: `^[^/]*/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
         /// </summary>
-        [Input("vpcId", required: true)]
-        public Input<string> VpcId { get; set; } = null!;
+        [Input("vpcId")]
+        public Input<string>? VpcId { get; set; }
 
         public TransitGatewayVpcAttachmentArgs()
         {
@@ -276,6 +249,18 @@ namespace Pulumi.Aiven
         /// </summary>
         [Input("peeringConnectionId")]
         public Input<string>? PeeringConnectionId { get; set; }
+
+        /// <summary>
+        /// The name of the project the Aiven VPC belongs to. Changing the Aiven VPC forces recreation of the resource. The field is required with `ProjectVpcId`.
+        /// </summary>
+        [Input("project")]
+        public Input<string>? Project { get; set; }
+
+        /// <summary>
+        /// The ID of the Aiven VPC. Changing the Aiven VPC forces recreation of the resource. The field is required with `Project`. The field conflicts with `VpcId`. Must be a valid UUID. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
+        /// </summary>
+        [Input("projectVpcId")]
+        public Input<string>? ProjectVpcId { get; set; }
 
         /// <summary>
         /// Project VPC peering connection state. The possible values are `ACTIVE`, `APPROVED`, `APPROVED_PEER_REQUESTED`, `DELETED`, `DELETED_BY_PEER`, `DELETING`, `ERROR`, `INVALID_SPECIFICATION`, `PENDING_PEER` and `REJECTED_BY_PEER`.
@@ -311,7 +296,7 @@ namespace Pulumi.Aiven
         }
 
         /// <summary>
-        /// Aiven project VPC ID in the `PROJECT/VPC_ID` format. Changing this property forces recreation of the resource.
+        /// Aiven project VPC ID in the `PROJECT/PROJECT_VPC_ID` format. Changing the Aiven VPC forces recreation of the resource; switching to `Project` and `ProjectVpcId` doesn't. Exactly one of the fields must be specified: `Project` or `VpcId`. Must match pattern: `^[^/]*/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
         /// </summary>
         [Input("vpcId")]
         public Input<string>? VpcId { get; set; }

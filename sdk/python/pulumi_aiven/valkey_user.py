@@ -31,6 +31,7 @@ class ValkeyUserArgs:
                  valkey_acl_categories: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  valkey_acl_channels: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  valkey_acl_commands: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 valkey_acl_databases: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  valkey_acl_keys: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
         The set of arguments for constructing a ValkeyUser resource.
@@ -45,6 +46,7 @@ class ValkeyUserArgs:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] valkey_acl_categories: Allow or disallow command categories. To allow a category use the prefix `+@` and to disallow use `-@`. See the [Valkey documentation](https://valkey.io/topics/acl/) for details on the ACL feature. The field is required with `valkey_acl_commands` and `valkey_acl_keys`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] valkey_acl_channels: Allows and disallows access to pub/sub channels. Entries are defined as standard glob patterns.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] valkey_acl_commands: Defines rules for individual commands. To allow a command use the prefix `+` and to disallow use `-`. The field is required with `valkey_acl_categories` and `valkey_acl_keys`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] valkey_acl_databases: Database ids the user can access. Requires Valkey `9.1` or later. Leave empty to grant all databases, or set the only item to `alldbs` to grant all databases or `resetdbs` to grant none.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] valkey_acl_keys: Key access rules. Entries are defined as standard glob patterns. The field is required with `valkey_acl_categories` and `valkey_acl_commands`.
         """
         pulumi.set(__self__, "project", project)
@@ -64,6 +66,8 @@ class ValkeyUserArgs:
             pulumi.set(__self__, "valkey_acl_channels", valkey_acl_channels)
         if valkey_acl_commands is not None:
             pulumi.set(__self__, "valkey_acl_commands", valkey_acl_commands)
+        if valkey_acl_databases is not None:
+            pulumi.set(__self__, "valkey_acl_databases", valkey_acl_databases)
         if valkey_acl_keys is not None:
             pulumi.set(__self__, "valkey_acl_keys", valkey_acl_keys)
 
@@ -186,6 +190,18 @@ class ValkeyUserArgs:
         pulumi.set(self, "valkey_acl_commands", value)
 
     @_builtins.property
+    @pulumi.getter(name="valkeyAclDatabases")
+    def valkey_acl_databases(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Database ids the user can access. Requires Valkey `9.1` or later. Leave empty to grant all databases, or set the only item to `alldbs` to grant all databases or `resetdbs` to grant none.
+        """
+        return pulumi.get(self, "valkey_acl_databases")
+
+    @valkey_acl_databases.setter
+    def valkey_acl_databases(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "valkey_acl_databases", value)
+
+    @_builtins.property
     @pulumi.getter(name="valkeyAclKeys")
     def valkey_acl_keys(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
@@ -213,12 +229,13 @@ class _ValkeyUserState:
                  valkey_acl_categories: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  valkey_acl_channels: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  valkey_acl_commands: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 valkey_acl_databases: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  valkey_acl_keys: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
         Input properties used for looking up and filtering ValkeyUser resources.
 
         :param pulumi.Input[_builtins.str] password: The password of the service user (auto-generated if not provided). The field conflicts with `password_wo`. Length must be between `8` and `256`.
-        :param pulumi.Input[_builtins.str] password_encryption_type: The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. 'unknown' is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
+        :param pulumi.Input[_builtins.str] password_encryption_type: The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. `unknown` is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
         :param pulumi.Input[_builtins.str] password_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                The password of the service user (write-only, not stored in state). The field is required with `password_wo_version`. The field conflicts with `password`. Length must be between `8` and `256`.
         :param pulumi.Input[_builtins.int] password_wo_version: Version number for `password_wo`. Increment this to rotate the password. The field is required with `password_wo`. Minimum value: `1`.
@@ -229,6 +246,7 @@ class _ValkeyUserState:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] valkey_acl_categories: Allow or disallow command categories. To allow a category use the prefix `+@` and to disallow use `-@`. See the [Valkey documentation](https://valkey.io/topics/acl/) for details on the ACL feature. The field is required with `valkey_acl_commands` and `valkey_acl_keys`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] valkey_acl_channels: Allows and disallows access to pub/sub channels. Entries are defined as standard glob patterns.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] valkey_acl_commands: Defines rules for individual commands. To allow a command use the prefix `+` and to disallow use `-`. The field is required with `valkey_acl_categories` and `valkey_acl_keys`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] valkey_acl_databases: Database ids the user can access. Requires Valkey `9.1` or later. Leave empty to grant all databases, or set the only item to `alldbs` to grant all databases or `resetdbs` to grant none.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] valkey_acl_keys: Key access rules. Entries are defined as standard glob patterns. The field is required with `valkey_acl_categories` and `valkey_acl_commands`.
         """
         if password is not None:
@@ -255,6 +273,8 @@ class _ValkeyUserState:
             pulumi.set(__self__, "valkey_acl_channels", valkey_acl_channels)
         if valkey_acl_commands is not None:
             pulumi.set(__self__, "valkey_acl_commands", valkey_acl_commands)
+        if valkey_acl_databases is not None:
+            pulumi.set(__self__, "valkey_acl_databases", valkey_acl_databases)
         if valkey_acl_keys is not None:
             pulumi.set(__self__, "valkey_acl_keys", valkey_acl_keys)
 
@@ -274,7 +294,7 @@ class _ValkeyUserState:
     @pulumi.getter(name="passwordEncryptionType")
     def password_encryption_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. 'unknown' is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
+        The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. `unknown` is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
         """
         return pulumi.get(self, "password_encryption_type")
 
@@ -401,6 +421,18 @@ class _ValkeyUserState:
         pulumi.set(self, "valkey_acl_commands", value)
 
     @_builtins.property
+    @pulumi.getter(name="valkeyAclDatabases")
+    def valkey_acl_databases(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Database ids the user can access. Requires Valkey `9.1` or later. Leave empty to grant all databases, or set the only item to `alldbs` to grant all databases or `resetdbs` to grant none.
+        """
+        return pulumi.get(self, "valkey_acl_databases")
+
+    @valkey_acl_databases.setter
+    def valkey_acl_databases(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "valkey_acl_databases", value)
+
+    @_builtins.property
     @pulumi.getter(name="valkeyAclKeys")
     def valkey_acl_keys(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
@@ -429,10 +461,11 @@ class ValkeyUser(pulumi.CustomResource):
                  valkey_acl_categories: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  valkey_acl_channels: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  valkey_acl_commands: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 valkey_acl_databases: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  valkey_acl_keys: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  __props__=None):
         """
-        Creates and manages an [Aiven for Valkey™](https://aiven.io/docs/products/valkey) service user. If this resource is missing (for example, after a service power off), it's removed from the state and a new create plan is generated.
+        Creates and manages an [Aiven for Valkey™](https://aiven.io/docs/products/valkey) service user. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
 
         ## Example Usage
 
@@ -462,6 +495,7 @@ class ValkeyUser(pulumi.CustomResource):
                 "-flushall",
                 "-flushdb",
             ],
+            valkey_acl_databases=["0"],
             valkey_acl_keys=["session:*"])
         ```
 
@@ -470,6 +504,8 @@ class ValkeyUser(pulumi.CustomResource):
         ```sh
         $ pulumi import aiven:index/valkeyUser:ValkeyUser example PROJECT/SERVICE_NAME/USERNAME
         ```
+
+        With Terraform 1.12 or later, you can also import using resource identity:
 
 
         :param str resource_name: The name of the resource.
@@ -484,6 +520,7 @@ class ValkeyUser(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] valkey_acl_categories: Allow or disallow command categories. To allow a category use the prefix `+@` and to disallow use `-@`. See the [Valkey documentation](https://valkey.io/topics/acl/) for details on the ACL feature. The field is required with `valkey_acl_commands` and `valkey_acl_keys`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] valkey_acl_channels: Allows and disallows access to pub/sub channels. Entries are defined as standard glob patterns.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] valkey_acl_commands: Defines rules for individual commands. To allow a command use the prefix `+` and to disallow use `-`. The field is required with `valkey_acl_categories` and `valkey_acl_keys`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] valkey_acl_databases: Database ids the user can access. Requires Valkey `9.1` or later. Leave empty to grant all databases, or set the only item to `alldbs` to grant all databases or `resetdbs` to grant none.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] valkey_acl_keys: Key access rules. Entries are defined as standard glob patterns. The field is required with `valkey_acl_categories` and `valkey_acl_commands`.
         """
         ...
@@ -493,7 +530,7 @@ class ValkeyUser(pulumi.CustomResource):
                  args: ValkeyUserArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Creates and manages an [Aiven for Valkey™](https://aiven.io/docs/products/valkey) service user. If this resource is missing (for example, after a service power off), it's removed from the state and a new create plan is generated.
+        Creates and manages an [Aiven for Valkey™](https://aiven.io/docs/products/valkey) service user. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
 
         ## Example Usage
 
@@ -523,6 +560,7 @@ class ValkeyUser(pulumi.CustomResource):
                 "-flushall",
                 "-flushdb",
             ],
+            valkey_acl_databases=["0"],
             valkey_acl_keys=["session:*"])
         ```
 
@@ -531,6 +569,8 @@ class ValkeyUser(pulumi.CustomResource):
         ```sh
         $ pulumi import aiven:index/valkeyUser:ValkeyUser example PROJECT/SERVICE_NAME/USERNAME
         ```
+
+        With Terraform 1.12 or later, you can also import using resource identity:
 
 
         :param str resource_name: The name of the resource.
@@ -558,6 +598,7 @@ class ValkeyUser(pulumi.CustomResource):
                  valkey_acl_categories: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  valkey_acl_channels: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  valkey_acl_commands: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 valkey_acl_databases: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  valkey_acl_keys: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
@@ -584,6 +625,7 @@ class ValkeyUser(pulumi.CustomResource):
             __props__.__dict__["valkey_acl_categories"] = valkey_acl_categories
             __props__.__dict__["valkey_acl_channels"] = valkey_acl_channels
             __props__.__dict__["valkey_acl_commands"] = valkey_acl_commands
+            __props__.__dict__["valkey_acl_databases"] = valkey_acl_databases
             __props__.__dict__["valkey_acl_keys"] = valkey_acl_keys
             __props__.__dict__["password_encryption_type"] = None
             __props__.__dict__["type"] = None
@@ -611,6 +653,7 @@ class ValkeyUser(pulumi.CustomResource):
             valkey_acl_categories: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             valkey_acl_channels: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             valkey_acl_commands: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            valkey_acl_databases: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             valkey_acl_keys: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None) -> 'ValkeyUser':
         """
         Get an existing ValkeyUser resource's state with the given name, id, and optional extra
@@ -620,7 +663,7 @@ class ValkeyUser(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] password: The password of the service user (auto-generated if not provided). The field conflicts with `password_wo`. Length must be between `8` and `256`.
-        :param pulumi.Input[_builtins.str] password_encryption_type: The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. 'unknown' is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
+        :param pulumi.Input[_builtins.str] password_encryption_type: The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. `unknown` is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
         :param pulumi.Input[_builtins.str] password_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                The password of the service user (write-only, not stored in state). The field is required with `password_wo_version`. The field conflicts with `password`. Length must be between `8` and `256`.
         :param pulumi.Input[_builtins.int] password_wo_version: Version number for `password_wo`. Increment this to rotate the password. The field is required with `password_wo`. Minimum value: `1`.
@@ -631,6 +674,7 @@ class ValkeyUser(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] valkey_acl_categories: Allow or disallow command categories. To allow a category use the prefix `+@` and to disallow use `-@`. See the [Valkey documentation](https://valkey.io/topics/acl/) for details on the ACL feature. The field is required with `valkey_acl_commands` and `valkey_acl_keys`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] valkey_acl_channels: Allows and disallows access to pub/sub channels. Entries are defined as standard glob patterns.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] valkey_acl_commands: Defines rules for individual commands. To allow a command use the prefix `+` and to disallow use `-`. The field is required with `valkey_acl_categories` and `valkey_acl_keys`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] valkey_acl_databases: Database ids the user can access. Requires Valkey `9.1` or later. Leave empty to grant all databases, or set the only item to `alldbs` to grant all databases or `resetdbs` to grant none.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] valkey_acl_keys: Key access rules. Entries are defined as standard glob patterns. The field is required with `valkey_acl_categories` and `valkey_acl_commands`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -649,6 +693,7 @@ class ValkeyUser(pulumi.CustomResource):
         __props__.__dict__["valkey_acl_categories"] = valkey_acl_categories
         __props__.__dict__["valkey_acl_channels"] = valkey_acl_channels
         __props__.__dict__["valkey_acl_commands"] = valkey_acl_commands
+        __props__.__dict__["valkey_acl_databases"] = valkey_acl_databases
         __props__.__dict__["valkey_acl_keys"] = valkey_acl_keys
         return ValkeyUser(resource_name, opts=opts, __props__=__props__)
 
@@ -667,6 +712,7 @@ class ValkeyUser(pulumi.CustomResource):
             valkey_acl_categories: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             valkey_acl_channels: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             valkey_acl_commands: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            valkey_acl_databases: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             valkey_acl_keys: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["password"] = password
@@ -681,6 +727,7 @@ class ValkeyUser(pulumi.CustomResource):
         __props__["valkeyAclCategories"] = valkey_acl_categories
         __props__["valkeyAclChannels"] = valkey_acl_channels
         __props__["valkeyAclCommands"] = valkey_acl_commands
+        __props__["valkeyAclDatabases"] = valkey_acl_databases
         __props__["valkeyAclKeys"] = valkey_acl_keys
         return pulumi.runtime.exists_resource(None, 'aiven:index/valkeyUser:ValkeyUser', id, __props__, opts or pulumi.ResourceOptions())
 
@@ -696,7 +743,7 @@ class ValkeyUser(pulumi.CustomResource):
     @pulumi.getter(name="passwordEncryptionType")
     def password_encryption_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. 'unknown' is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
+        The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. `unknown` is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
         """
         return pulumi.get(self, "password_encryption_type")
 
@@ -777,6 +824,14 @@ class ValkeyUser(pulumi.CustomResource):
         Defines rules for individual commands. To allow a command use the prefix `+` and to disallow use `-`. The field is required with `valkey_acl_categories` and `valkey_acl_keys`.
         """
         return pulumi.get(self, "valkey_acl_commands")
+
+    @_builtins.property
+    @pulumi.getter(name="valkeyAclDatabases")
+    def valkey_acl_databases(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
+        """
+        Database ids the user can access. Requires Valkey `9.1` or later. Leave empty to grant all databases, or set the only item to `alldbs` to grant all databases or `resetdbs` to grant none.
+        """
+        return pulumi.get(self, "valkey_acl_databases")
 
     @_builtins.property
     @pulumi.getter(name="valkeyAclKeys")

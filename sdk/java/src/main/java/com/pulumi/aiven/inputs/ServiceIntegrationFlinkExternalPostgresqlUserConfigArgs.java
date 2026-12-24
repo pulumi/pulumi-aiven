@@ -16,14 +16,14 @@ public final class ServiceIntegrationFlinkExternalPostgresqlUserConfigArgs exten
     public static final ServiceIntegrationFlinkExternalPostgresqlUserConfigArgs Empty = new ServiceIntegrationFlinkExternalPostgresqlUserConfigArgs();
 
     /**
-     * Enum: `unspecified`. If stringtype is set to unspecified, parameters will be sent to the server as untyped values.
+     * If stringtype is set to unspecified, parameters will be sent to the server as untyped values. The possible value is `unspecified`.
      * 
      */
     @Import(name="stringtype")
     private @Nullable Output<String> stringtype;
 
     /**
-     * @return Enum: `unspecified`. If stringtype is set to unspecified, parameters will be sent to the server as untyped values.
+     * @return If stringtype is set to unspecified, parameters will be sent to the server as untyped values. The possible value is `unspecified`.
      * 
      */
     public Optional<Output<String>> stringtype() {
@@ -55,7 +55,7 @@ public final class ServiceIntegrationFlinkExternalPostgresqlUserConfigArgs exten
         }
 
         /**
-         * @param stringtype Enum: `unspecified`. If stringtype is set to unspecified, parameters will be sent to the server as untyped values.
+         * @param stringtype If stringtype is set to unspecified, parameters will be sent to the server as untyped values. The possible value is `unspecified`.
          * 
          * @return builder
          * 
@@ -66,7 +66,7 @@ public final class ServiceIntegrationFlinkExternalPostgresqlUserConfigArgs exten
         }
 
         /**
-         * @param stringtype Enum: `unspecified`. If stringtype is set to unspecified, parameters will be sent to the server as untyped values.
+         * @param stringtype If stringtype is set to unspecified, parameters will be sent to the server as untyped values. The possible value is `unspecified`.
          * 
          * @return builder
          * 

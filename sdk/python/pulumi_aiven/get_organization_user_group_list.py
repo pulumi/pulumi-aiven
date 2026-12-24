@@ -67,7 +67,7 @@ class GetOrganizationUserGroupListResult:
     @pulumi.getter(name="userGroups")
     def user_groups(self) -> Optional[Sequence['outputs.GetOrganizationUserGroupListUserGroupResult']]:
         """
-        User Groups.
+        User Groups
         """
         return pulumi.get(self, "user_groups")
 
@@ -102,7 +102,7 @@ def get_organization_user_group_list(organization_id: Optional[_builtins.str] = 
 
 
     :param _builtins.str organization_id: ID of an organization.
-    :param Sequence[Union['GetOrganizationUserGroupListUserGroupArgs', 'GetOrganizationUserGroupListUserGroupArgsDict', 'outputs.GetOrganizationUserGroupListUserGroupResult']] user_groups: User Groups.
+    :param Sequence[Union['GetOrganizationUserGroupListUserGroupArgs', 'GetOrganizationUserGroupListUserGroupArgsDict', 'outputs.GetOrganizationUserGroupListUserGroupResult']] user_groups: User Groups
     """
     __args__ = dict()
     __args__['organizationId'] = organization_id
@@ -134,7 +134,7 @@ def get_organization_user_group_list_output(organization_id: pulumi.Input[Option
 
 
     :param _builtins.str organization_id: ID of an organization.
-    :param Sequence[Union['GetOrganizationUserGroupListUserGroupArgs', 'GetOrganizationUserGroupListUserGroupArgsDict', 'outputs.GetOrganizationUserGroupListUserGroupResult']] user_groups: User Groups.
+    :param Sequence[Union['GetOrganizationUserGroupListUserGroupArgs', 'GetOrganizationUserGroupListUserGroupArgsDict', 'outputs.GetOrganizationUserGroupListUserGroupResult']] user_groups: User Groups
     """
     __args__ = dict()
     __args__['organizationId'] = organization_id

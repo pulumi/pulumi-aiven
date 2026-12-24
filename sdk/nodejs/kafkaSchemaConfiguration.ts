@@ -2,10 +2,12 @@
 // *** Do not edit by hand unless you're certain you know what you are doing! ***
 
 import * as pulumi from "@pulumi/pulumi";
+import * as inputs from "./types/input";
+import * as outputs from "./types/output";
 import * as utilities from "./utilities";
 
 /**
- * The Kafka Schema Configuration resource allows the creation and management of Aiven Kafka Schema Configurations.
+ * The Kafka Schema Configuration resource allows the creation and management of Aiven Kafka Schema Configurations. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
  *
  * ## Example Usage
  *
@@ -13,18 +15,28 @@ import * as utilities from "./utilities";
  * import * as pulumi from "@pulumi/pulumi";
  * import * as aiven from "@pulumi/aiven";
  *
- * const config = new aiven.KafkaSchemaConfiguration("config", {
- *     project: kafka_schemas_project1.project,
- *     serviceName: kafka_service1.serviceName,
- *     compatibilityLevel: "BACKWARD",
+ * const exampleKafka = new aiven.Kafka("example_kafka", {
+ *     kafkaUserConfig: {
+ *         schemaRegistry: true,
+ *     },
+ *     project: "my-project",
+ *     plan: "business-4",
+ *     serviceName: "example-kafka",
+ * });
+ * const example = new aiven.KafkaSchemaConfiguration("example", {
+ *     project: exampleKafka.project,
+ *     serviceName: exampleKafka.serviceName,
+ *     compatibilityLevel: "FULL",
  * });
  * ```
  *
  * ## Import
  *
  * ```sh
- * $ pulumi import aiven:index/kafkaSchemaConfiguration:KafkaSchemaConfiguration config PROJECT/SERVICE_NAME
+ * $ pulumi import aiven:index/kafkaSchemaConfiguration:KafkaSchemaConfiguration example PROJECT/SERVICE_NAME
  * ```
+ *
+ * With Terraform 1.12 or later, you can also import using resource identity:
  */
 export class KafkaSchemaConfiguration extends pulumi.CustomResource {
     /**
@@ -66,17 +78,18 @@ export class KafkaSchemaConfiguration extends pulumi.CustomResource {
     }
 
     /**
-     * Kafka Schemas compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
+     * Compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
      */
-    declare public readonly compatibilityLevel: pulumi.Output<string | undefined>;
+    declare public readonly compatibilityLevel: pulumi.Output<string>;
     /**
-     * The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+     * Project name. Changing this property forces recreation of the resource.
      */
     declare public readonly project: pulumi.Output<string>;
     /**
-     * The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+     * Service name. Changing this property forces recreation of the resource.
      */
     declare public readonly serviceName: pulumi.Output<string>;
+    declare public readonly timeouts: pulumi.Output<outputs.KafkaSchemaConfigurationTimeouts | undefined>;
 
     /**
      * Create a KafkaSchemaConfiguration resource with the given unique name, arguments, and options.
@@ -94,6 +107,7 @@ export class KafkaSchemaConfiguration extends pulumi.CustomResource {
             resourceInputs["compatibilityLevel"] = state?.compatibilityLevel;
             resourceInputs["project"] = state?.project;
             resourceInputs["serviceName"] = state?.serviceName;
+            resourceInputs["timeouts"] = state?.timeouts;
         } else {
             const args = argsOrState as KafkaSchemaConfigurationArgs | undefined;
             if (args?.project === undefined && !opts.urn) {
@@ -105,6 +119,7 @@ export class KafkaSchemaConfiguration extends pulumi.CustomResource {
             resourceInputs["compatibilityLevel"] = args?.compatibilityLevel;
             resourceInputs["project"] = args?.project;
             resourceInputs["serviceName"] = args?.serviceName;
+            resourceInputs["timeouts"] = args?.timeouts;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(KafkaSchemaConfiguration.__pulumiType, name, resourceInputs, opts);
@@ -116,17 +131,18 @@ export class KafkaSchemaConfiguration extends pulumi.CustomResource {
  */
 export interface KafkaSchemaConfigurationState {
     /**
-     * Kafka Schemas compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
+     * Compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
      */
     compatibilityLevel?: pulumi.Input<string | undefined>;
     /**
-     * The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+     * Project name. Changing this property forces recreation of the resource.
      */
     project?: pulumi.Input<string | undefined>;
     /**
-     * The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+     * Service name. Changing this property forces recreation of the resource.
      */
     serviceName?: pulumi.Input<string | undefined>;
+    timeouts?: pulumi.Input<inputs.KafkaSchemaConfigurationTimeouts | undefined>;
 }
 
 /**
@@ -134,15 +150,16 @@ export interface KafkaSchemaConfigurationState {
  */
 export interface KafkaSchemaConfigurationArgs {
     /**
-     * Kafka Schemas compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
+     * Compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
      */
     compatibilityLevel?: pulumi.Input<string | undefined>;
     /**
-     * The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+     * Project name. Changing this property forces recreation of the resource.
      */
     project: pulumi.Input<string>;
     /**
-     * The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+     * Service name. Changing this property forces recreation of the resource.
      */
     serviceName: pulumi.Input<string>;
+    timeouts?: pulumi.Input<inputs.KafkaSchemaConfigurationTimeouts | undefined>;
 }

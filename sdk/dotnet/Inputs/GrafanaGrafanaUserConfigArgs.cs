@@ -19,7 +19,7 @@ namespace Pulumi.Aiven.Inputs
         public Input<string>? AdditionalBackupRegions { get; set; }
 
         /// <summary>
-        /// Setting has no effect with Grafana 11 and onward. Enable or disable Grafana legacy alerting functionality. This should not be enabled with unified*alerting*enabled.
+        /// Setting has no effect with Grafana 11 and onward. Enable or disable Grafana legacy alerting functionality. This should not be enabled with `UnifiedAlertingEnabled`.
         /// </summary>
         [Input("alertingEnabled")]
         public Input<bool>? AlertingEnabled { get; set; }
@@ -91,19 +91,19 @@ namespace Pulumi.Aiven.Inputs
         public Input<string>? CookieSamesite { get; set; }
 
         /// <summary>
-        /// Serve the web frontend using a custom CNAME pointing to the Aiven DNS name. When you set a custom domain for a service deployed in a VPC, the service certificate is only created for the public-* hostname and the custom domain. Example: `grafana.example.org`.
+        /// Serve the web frontend using a custom CNAME pointing to the Aiven DNS name. When you set a custom domain for a service deployed in a VPC, the service certificate is only created for the `public-*` hostname and the custom domain. Example: `grafana.example.org`.
         /// </summary>
         [Input("customDomain")]
         public Input<string>? CustomDomain { get; set; }
 
         /// <summary>
-        /// Enable browsing of dashboards in grid (pictures) mode. This feature is new in Grafana 9 and is quite resource intensive. It may cause low-end plans to work more slowly while the dashboard previews are rendering.
+        /// Setting has no effect. Dashboard previews were removed from Grafana upstream, and Aiven for Grafana no longer ships the image renderer plugin that this setting used to enable.
         /// </summary>
         [Input("dashboardPreviewsEnabled")]
         public Input<bool>? DashboardPreviewsEnabled { get; set; }
 
         /// <summary>
-        /// Enable use of the Grafana Scenes Library as the dashboard engine. i.e. the `dashboardScene` feature flag. Upstream blog post at https://grafana.com/blog/2024/10/31/grafana-dashboards-are-now-powered-by-scenes-big-changes-same-ui/.
+        /// Setting has no effect with Grafana 11 and onward. Grafana renders dashboards with the Scenes Library by default.
         /// </summary>
         [Input("dashboardScenesEnabled")]
         public Input<bool>? DashboardScenesEnabled { get; set; }
@@ -163,7 +163,7 @@ namespace Pulumi.Aiven.Inputs
         public Input<string>? GoogleAnalyticsUaId { get; set; }
 
         /// <summary>
-        /// Enum: `11`, and newer. Grafana major version.
+        /// Enum: `11`, `12`, `13`, and newer. Grafana major version.
         /// </summary>
         [Input("grafanaVersion")]
         public Input<string>? GrafanaVersion { get; set; }
@@ -204,6 +204,12 @@ namespace Pulumi.Aiven.Inputs
             get => _ipFilters ?? (_ipFilters = new InputList<string>());
             set => _ipFilters = value;
         }
+
+        /// <summary>
+        /// Do not collect the `grafana_stat_total_*` and `grafana_stat_totals_*` metrics, which require periodic database queries. Defaults to true, unless `MetricsEnabled` is set.
+        /// </summary>
+        [Input("metricsDisableTotalStats")]
+        public Input<bool>? MetricsDisableTotalStats { get; set; }
 
         /// <summary>
         /// Enable Grafana's /metrics endpoint.
@@ -272,7 +278,7 @@ namespace Pulumi.Aiven.Inputs
         public Input<bool>? StaticIps { get; set; }
 
         /// <summary>
-        /// Enable or disable Grafana unified alerting functionality. By default this is enabled and any legacy alerts will be migrated on upgrade to Grafana 9+. To stay on legacy alerting, set unified*alerting*enabled to false and AlertingEnabled to true. See https://grafana.com/docs/grafana/latest/alerting/ for more details.
+        /// Enable or disable Grafana unified alerting functionality. By default this is enabled and any legacy alerts will be migrated on upgrade to Grafana 9+. To stay on legacy alerting, set `UnifiedAlertingEnabled` to false and `AlertingEnabled` to true. See https://grafana.com/docs/grafana/latest/alerting/ for more details.
         /// </summary>
         [Input("unifiedAlertingEnabled")]
         public Input<bool>? UnifiedAlertingEnabled { get; set; }

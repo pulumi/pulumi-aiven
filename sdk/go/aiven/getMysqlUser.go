@@ -67,7 +67,7 @@ type LookupMysqlUserResult struct {
 	AccessCert string `pulumi:"accessCert"`
 	// Access key for TLS client authentication.
 	AccessKey string `pulumi:"accessKey"`
-	// Service specific authentication details. Currently only used for MySQL where accepted options are 'mysql*native*password' and 'caching*sha2*password', latter being default when this is not explicitly set. The possible values are `cachingSha2Password` and `mysqlNativePassword`.
+	// Service specific authentication details. Currently only used for MySQL where accepted options are `mysqlNativePassword` and `cachingSha2Password`, latter being default when this is not explicitly set. The possible values are `cachingSha2Password` and `mysqlNativePassword`.
 	Authentication string `pulumi:"authentication"`
 	// Resource ID composed as: `project/service_name/username`.
 	Id string `pulumi:"id"`
@@ -75,7 +75,7 @@ type LookupMysqlUserResult struct {
 	MysqlGrants []string `pulumi:"mysqlGrants"`
 	// The password of the service user (auto-generated if not provided). The field conflicts with `passwordWo`.
 	Password string `pulumi:"password"`
-	// The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. 'unknown' is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
+	// The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. `unknown` is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
 	PasswordEncryptionType string `pulumi:"passwordEncryptionType"`
 	// Project name.
 	Project string `pulumi:"project"`
@@ -133,7 +133,7 @@ func (o LookupMysqlUserResultOutput) AccessKey() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupMysqlUserResult) string { return v.AccessKey }).(pulumi.StringOutput)
 }
 
-// Service specific authentication details. Currently only used for MySQL where accepted options are 'mysql*native*password' and 'caching*sha2*password', latter being default when this is not explicitly set. The possible values are `cachingSha2Password` and `mysqlNativePassword`.
+// Service specific authentication details. Currently only used for MySQL where accepted options are `mysqlNativePassword` and `cachingSha2Password`, latter being default when this is not explicitly set. The possible values are `cachingSha2Password` and `mysqlNativePassword`.
 func (o LookupMysqlUserResultOutput) Authentication() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupMysqlUserResult) string { return v.Authentication }).(pulumi.StringOutput)
 }
@@ -153,7 +153,7 @@ func (o LookupMysqlUserResultOutput) Password() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupMysqlUserResult) string { return v.Password }).(pulumi.StringOutput)
 }
 
-// The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. 'unknown' is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
+// The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. `unknown` is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
 func (o LookupMysqlUserResultOutput) PasswordEncryptionType() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupMysqlUserResult) string { return v.PasswordEncryptionType }).(pulumi.StringOutput)
 }

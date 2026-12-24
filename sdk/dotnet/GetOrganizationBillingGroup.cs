@@ -27,7 +27,7 @@ namespace Pulumi.Aiven
         ///     var example = Aiven.GetOrganizationBillingGroup.Invoke(new()
         ///     {
         ///         OrganizationId = "org1a23f456789",
-        ///         BillingGroupId = "1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d",
+        ///         BillingGroupId = "1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d",
         ///     });
         /// 
         /// });
@@ -52,7 +52,7 @@ namespace Pulumi.Aiven
         ///     var example = Aiven.GetOrganizationBillingGroup.Invoke(new()
         ///     {
         ///         OrganizationId = "org1a23f456789",
-        ///         BillingGroupId = "1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d",
+        ///         BillingGroupId = "1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d",
         ///     });
         /// 
         /// });
@@ -77,7 +77,7 @@ namespace Pulumi.Aiven
         ///     var example = Aiven.GetOrganizationBillingGroup.Invoke(new()
         ///     {
         ///         OrganizationId = "org1a23f456789",
-        ///         BillingGroupId = "1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d",
+        ///         BillingGroupId = "1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d",
         ///     });
         /// 
         /// });
@@ -94,7 +94,7 @@ namespace Pulumi.Aiven
         private List<Inputs.GetOrganizationBillingGroupBillingContactEmailArgs>? _billingContactEmails;
 
         /// <summary>
-        /// List of billing contact emails.
+        /// List of billing contact emails
         /// </summary>
         public List<Inputs.GetOrganizationBillingGroupBillingContactEmailArgs> BillingContactEmails
         {
@@ -106,7 +106,7 @@ namespace Pulumi.Aiven
         private List<Inputs.GetOrganizationBillingGroupBillingEmailArgs>? _billingEmails;
 
         /// <summary>
-        /// List of billing contact emails.
+        /// List of billing contact emails
         /// </summary>
         public List<Inputs.GetOrganizationBillingGroupBillingEmailArgs> BillingEmails
         {
@@ -130,7 +130,7 @@ namespace Pulumi.Aiven
         private List<Inputs.GetOrganizationBillingGroupPaymentMethodArgs>? _paymentMethods;
 
         /// <summary>
-        /// Payment method.
+        /// Payment method
         /// </summary>
         public List<Inputs.GetOrganizationBillingGroupPaymentMethodArgs> PaymentMethods
         {
@@ -153,7 +153,7 @@ namespace Pulumi.Aiven
         private InputList<Inputs.GetOrganizationBillingGroupBillingContactEmailInputArgs>? _billingContactEmails;
 
         /// <summary>
-        /// List of billing contact emails.
+        /// List of billing contact emails
         /// </summary>
         public InputList<Inputs.GetOrganizationBillingGroupBillingContactEmailInputArgs> BillingContactEmails
         {
@@ -165,7 +165,7 @@ namespace Pulumi.Aiven
         private InputList<Inputs.GetOrganizationBillingGroupBillingEmailInputArgs>? _billingEmails;
 
         /// <summary>
-        /// List of billing contact emails.
+        /// List of billing contact emails
         /// </summary>
         public InputList<Inputs.GetOrganizationBillingGroupBillingEmailInputArgs> BillingEmails
         {
@@ -189,7 +189,7 @@ namespace Pulumi.Aiven
         private InputList<Inputs.GetOrganizationBillingGroupPaymentMethodInputArgs>? _paymentMethods;
 
         /// <summary>
-        /// Payment method.
+        /// Payment method
         /// </summary>
         public InputList<Inputs.GetOrganizationBillingGroupPaymentMethodInputArgs> PaymentMethods
         {
@@ -215,11 +215,11 @@ namespace Pulumi.Aiven
         /// </summary>
         public readonly string BillingAddressId;
         /// <summary>
-        /// List of billing contact emails.
+        /// List of billing contact emails
         /// </summary>
         public readonly ImmutableArray<Outputs.GetOrganizationBillingGroupBillingContactEmailResult> BillingContactEmails;
         /// <summary>
-        /// List of billing contact emails.
+        /// List of billing contact emails
         /// </summary>
         public readonly ImmutableArray<Outputs.GetOrganizationBillingGroupBillingEmailResult> BillingEmails;
         /// <summary>
@@ -247,7 +247,7 @@ namespace Pulumi.Aiven
         /// </summary>
         public readonly string OrganizationId;
         /// <summary>
-        /// Payment method.
+        /// Payment method
         /// </summary>
         public readonly ImmutableArray<Outputs.GetOrganizationBillingGroupPaymentMethodResult> PaymentMethods;
         /// <summary>

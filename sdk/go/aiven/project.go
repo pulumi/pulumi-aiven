@@ -26,7 +26,7 @@ type Project struct {
 	//
 	// Deprecated: Use parentId instead. This field will be removed in the next major release.
 	AccountId pulumi.StringOutput `pulumi:"accountId"`
-	// If parentId is set, grant account owner team admin access to the new project. The default value is `true`.
+	// If `parentId` is set, grant account owner team admin access to the new project. The default value is `true`.
 	//
 	// Deprecated: This field is deprecated and will be removed in the next major release. Currently, it will always be set to true, regardless of the value set in the manifest.
 	AddAccountOwnersAdminAccess pulumi.BoolPtrOutput `pulumi:"addAccountOwnersAdminAccess"`
@@ -103,7 +103,7 @@ type projectState struct {
 	//
 	// Deprecated: Use parentId instead. This field will be removed in the next major release.
 	AccountId *string `pulumi:"accountId"`
-	// If parentId is set, grant account owner team admin access to the new project. The default value is `true`.
+	// If `parentId` is set, grant account owner team admin access to the new project. The default value is `true`.
 	//
 	// Deprecated: This field is deprecated and will be removed in the next major release. Currently, it will always be set to true, regardless of the value set in the manifest.
 	AddAccountOwnersAdminAccess *bool `pulumi:"addAccountOwnersAdminAccess"`
@@ -144,7 +144,7 @@ type ProjectState struct {
 	//
 	// Deprecated: Use parentId instead. This field will be removed in the next major release.
 	AccountId pulumi.StringPtrInput
-	// If parentId is set, grant account owner team admin access to the new project. The default value is `true`.
+	// If `parentId` is set, grant account owner team admin access to the new project. The default value is `true`.
 	//
 	// Deprecated: This field is deprecated and will be removed in the next major release. Currently, it will always be set to true, regardless of the value set in the manifest.
 	AddAccountOwnersAdminAccess pulumi.BoolPtrInput
@@ -195,7 +195,7 @@ type projectArgs struct {
 	//
 	// Deprecated: Use parentId instead. This field will be removed in the next major release.
 	AccountId *string `pulumi:"accountId"`
-	// If parentId is set, grant account owner team admin access to the new project. The default value is `true`.
+	// If `parentId` is set, grant account owner team admin access to the new project. The default value is `true`.
 	//
 	// Deprecated: This field is deprecated and will be removed in the next major release. Currently, it will always be set to true, regardless of the value set in the manifest.
 	AddAccountOwnersAdminAccess *bool `pulumi:"addAccountOwnersAdminAccess"`
@@ -225,7 +225,7 @@ type ProjectArgs struct {
 	//
 	// Deprecated: Use parentId instead. This field will be removed in the next major release.
 	AccountId pulumi.StringPtrInput
-	// If parentId is set, grant account owner team admin access to the new project. The default value is `true`.
+	// If `parentId` is set, grant account owner team admin access to the new project. The default value is `true`.
 	//
 	// Deprecated: This field is deprecated and will be removed in the next major release. Currently, it will always be set to true, regardless of the value set in the manifest.
 	AddAccountOwnersAdminAccess pulumi.BoolPtrInput
@@ -343,7 +343,7 @@ func (o ProjectOutput) AccountId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Project) pulumi.StringOutput { return v.AccountId }).(pulumi.StringOutput)
 }
 
-// If parentId is set, grant account owner team admin access to the new project. The default value is `true`.
+// If `parentId` is set, grant account owner team admin access to the new project. The default value is `true`.
 //
 // Deprecated: This field is deprecated and will be removed in the next major release. Currently, it will always be set to true, regardless of the value set in the manifest.
 func (o ProjectOutput) AddAccountOwnersAdminAccess() pulumi.BoolPtrOutput {

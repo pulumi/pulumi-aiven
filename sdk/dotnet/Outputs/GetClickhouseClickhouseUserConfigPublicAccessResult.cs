@@ -18,15 +18,15 @@ namespace Pulumi.Aiven.Outputs
         /// </summary>
         public readonly bool? Clickhouse;
         /// <summary>
-        /// Allow clients to connect to ClickhouseArrowflight from the public internet for service nodes that are in a project VPC or another type of private network.
+        /// Allow clients to connect to `ClickhouseArrowflight` from the public internet for service nodes that are in a project VPC or another type of private network.
         /// </summary>
         public readonly bool? ClickhouseArrowflight;
         /// <summary>
-        /// Allow clients to connect to ClickhouseHttps from the public internet for service nodes that are in a project VPC or another type of private network.
+        /// Allow clients to connect to `ClickhouseHttps` from the public internet for service nodes that are in a project VPC or another type of private network.
         /// </summary>
         public readonly bool? ClickhouseHttps;
         /// <summary>
-        /// Allow clients to connect to ClickhouseMysql from the public internet for service nodes that are in a project VPC or another type of private network.
+        /// Allow clients to connect to `ClickhouseMysql` from the public internet for service nodes that are in a project VPC or another type of private network.
         /// </summary>
         public readonly bool? ClickhouseMysql;
         /// <summary>

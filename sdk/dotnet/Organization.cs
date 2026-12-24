@@ -35,6 +35,8 @@ namespace Pulumi.Aiven
     /// ```sh
     /// $ pulumi import aiven:index/organization:Organization example ORGANIZATION_ID
     /// ```
+    /// 
+    /// With Terraform 1.12 or later, you can also import using resource identity:
     /// </summary>
     [AivenResourceType("aiven:index/organization:Organization")]
     public partial class Organization : global::Pulumi.CustomResource

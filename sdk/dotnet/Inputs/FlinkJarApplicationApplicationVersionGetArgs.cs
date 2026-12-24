@@ -28,7 +28,7 @@ namespace Pulumi.Aiven.Inputs
         private InputList<Inputs.FlinkJarApplicationApplicationVersionFileInfoGetArgs>? _fileInfos;
 
         /// <summary>
-        /// Flink JarApplicationVersion FileInfo.
+        /// Flink JarApplicationVersion FileInfo
         /// </summary>
         public InputList<Inputs.FlinkJarApplicationApplicationVersionFileInfoGetArgs> FileInfos
         {

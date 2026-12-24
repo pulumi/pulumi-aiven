@@ -17,14 +17,14 @@ public final class ServiceIntegrationMetricsUserConfigSourceMysqlTelegrafArgs ex
     public static final ServiceIntegrationMetricsUserConfigSourceMysqlTelegrafArgs Empty = new ServiceIntegrationMetricsUserConfigSourceMysqlTelegrafArgs();
 
     /**
-     * Gather metrics from PERFORMANCE*SCHEMA.EVENT*WAITS.
+     * Gather metrics from `PERFORMANCE_SCHEMA.EVENT_WAITS`.
      * 
      */
     @Import(name="gatherEventWaits")
     private @Nullable Output<Boolean> gatherEventWaits;
 
     /**
-     * @return Gather metrics from PERFORMANCE*SCHEMA.EVENT*WAITS.
+     * @return Gather metrics from `PERFORMANCE_SCHEMA.EVENT_WAITS`.
      * 
      */
     public Optional<Output<Boolean>> gatherEventWaits() {
@@ -32,14 +32,14 @@ public final class ServiceIntegrationMetricsUserConfigSourceMysqlTelegrafArgs ex
     }
 
     /**
-     * Gather metrics from PERFORMANCE*SCHEMA.FILE*SUMMARY*BY*EVENT_NAME.
+     * Gather metrics from `PERFORMANCE_SCHEMA.FILE_SUMMARY_BY_EVENT_NAME`.
      * 
      */
     @Import(name="gatherFileEventsStats")
     private @Nullable Output<Boolean> gatherFileEventsStats;
 
     /**
-     * @return Gather metrics from PERFORMANCE*SCHEMA.FILE*SUMMARY*BY*EVENT_NAME.
+     * @return Gather metrics from `PERFORMANCE_SCHEMA.FILE_SUMMARY_BY_EVENT_NAME`.
      * 
      */
     public Optional<Output<Boolean>> gatherFileEventsStats() {
@@ -47,14 +47,14 @@ public final class ServiceIntegrationMetricsUserConfigSourceMysqlTelegrafArgs ex
     }
 
     /**
-     * Gather metrics from PERFORMANCE*SCHEMA.TABLE*IO*WAITS*SUMMARY*BY*INDEX_USAGE.
+     * Gather metrics from `PERFORMANCE_SCHEMA.TABLE_IO_WAITS_SUMMARY_BY_INDEX_USAGE`.
      * 
      */
     @Import(name="gatherIndexIoWaits")
     private @Nullable Output<Boolean> gatherIndexIoWaits;
 
     /**
-     * @return Gather metrics from PERFORMANCE*SCHEMA.TABLE*IO*WAITS*SUMMARY*BY*INDEX_USAGE.
+     * @return Gather metrics from `PERFORMANCE_SCHEMA.TABLE_IO_WAITS_SUMMARY_BY_INDEX_USAGE`.
      * 
      */
     public Optional<Output<Boolean>> gatherIndexIoWaits() {
@@ -62,14 +62,14 @@ public final class ServiceIntegrationMetricsUserConfigSourceMysqlTelegrafArgs ex
     }
 
     /**
-     * Gather autoIncrement columns and max values from information schema.
+     * Gather `autoIncrement` columns and max values from information schema.
      * 
      */
     @Import(name="gatherInfoSchemaAutoInc")
     private @Nullable Output<Boolean> gatherInfoSchemaAutoInc;
 
     /**
-     * @return Gather autoIncrement columns and max values from information schema.
+     * @return Gather `autoIncrement` columns and max values from information schema.
      * 
      */
     public Optional<Output<Boolean>> gatherInfoSchemaAutoInc() {
@@ -77,14 +77,14 @@ public final class ServiceIntegrationMetricsUserConfigSourceMysqlTelegrafArgs ex
     }
 
     /**
-     * Gather metrics from INFORMATION*SCHEMA.INNODB*METRICS.
+     * Gather metrics from `INFORMATION_SCHEMA.INNODB_METRICS`.
      * 
      */
     @Import(name="gatherInnodbMetrics")
     private @Nullable Output<Boolean> gatherInnodbMetrics;
 
     /**
-     * @return Gather metrics from INFORMATION*SCHEMA.INNODB*METRICS.
+     * @return Gather metrics from `INFORMATION_SCHEMA.INNODB_METRICS`.
      * 
      */
     public Optional<Output<Boolean>> gatherInnodbMetrics() {
@@ -92,14 +92,14 @@ public final class ServiceIntegrationMetricsUserConfigSourceMysqlTelegrafArgs ex
     }
 
     /**
-     * Gather metrics from PERFORMANCE*SCHEMA.EVENTS*STATEMENTS*SUMMARY*BY_DIGEST.
+     * Gather metrics from `PERFORMANCE_SCHEMA.EVENTS_STATEMENTS_SUMMARY_BY_DIGEST`.
      * 
      */
     @Import(name="gatherPerfEventsStatements")
     private @Nullable Output<Boolean> gatherPerfEventsStatements;
 
     /**
-     * @return Gather metrics from PERFORMANCE*SCHEMA.EVENTS*STATEMENTS*SUMMARY*BY_DIGEST.
+     * @return Gather metrics from `PERFORMANCE_SCHEMA.EVENTS_STATEMENTS_SUMMARY_BY_DIGEST`.
      * 
      */
     public Optional<Output<Boolean>> gatherPerfEventsStatements() {
@@ -107,14 +107,14 @@ public final class ServiceIntegrationMetricsUserConfigSourceMysqlTelegrafArgs ex
     }
 
     /**
-     * Gather thread state counts from INFORMATION_SCHEMA.PROCESSLIST.
+     * Gather thread state counts from `INFORMATION_SCHEMA.PROCESSLIST`.
      * 
      */
     @Import(name="gatherProcessList")
     private @Nullable Output<Boolean> gatherProcessList;
 
     /**
-     * @return Gather thread state counts from INFORMATION_SCHEMA.PROCESSLIST.
+     * @return Gather thread state counts from `INFORMATION_SCHEMA.PROCESSLIST`.
      * 
      */
     public Optional<Output<Boolean>> gatherProcessList() {
@@ -152,14 +152,14 @@ public final class ServiceIntegrationMetricsUserConfigSourceMysqlTelegrafArgs ex
     }
 
     /**
-     * Gather metrics from PERFORMANCE*SCHEMA.TABLE*IO*WAITS*SUMMARY*BY*TABLE.
+     * Gather metrics from `PERFORMANCE_SCHEMA.TABLE_IO_WAITS_SUMMARY_BY_TABLE`.
      * 
      */
     @Import(name="gatherTableIoWaits")
     private @Nullable Output<Boolean> gatherTableIoWaits;
 
     /**
-     * @return Gather metrics from PERFORMANCE*SCHEMA.TABLE*IO*WAITS*SUMMARY*BY*TABLE.
+     * @return Gather metrics from `PERFORMANCE_SCHEMA.TABLE_IO_WAITS_SUMMARY_BY_TABLE`.
      * 
      */
     public Optional<Output<Boolean>> gatherTableIoWaits() {
@@ -167,14 +167,14 @@ public final class ServiceIntegrationMetricsUserConfigSourceMysqlTelegrafArgs ex
     }
 
     /**
-     * Gather metrics from PERFORMANCE*SCHEMA.TABLE*LOCK_WAITS.
+     * Gather metrics from `PERFORMANCE_SCHEMA.TABLE_LOCK_WAITS`.
      * 
      */
     @Import(name="gatherTableLockWaits")
     private @Nullable Output<Boolean> gatherTableLockWaits;
 
     /**
-     * @return Gather metrics from PERFORMANCE*SCHEMA.TABLE*LOCK_WAITS.
+     * @return Gather metrics from `PERFORMANCE_SCHEMA.TABLE_LOCK_WAITS`.
      * 
      */
     public Optional<Output<Boolean>> gatherTableLockWaits() {
@@ -182,14 +182,14 @@ public final class ServiceIntegrationMetricsUserConfigSourceMysqlTelegrafArgs ex
     }
 
     /**
-     * Gather metrics from INFORMATION_SCHEMA.TABLES.
+     * Gather metrics from `INFORMATION_SCHEMA.TABLES`.
      * 
      */
     @Import(name="gatherTableSchema")
     private @Nullable Output<Boolean> gatherTableSchema;
 
     /**
-     * @return Gather metrics from INFORMATION_SCHEMA.TABLES.
+     * @return Gather metrics from `INFORMATION_SCHEMA.TABLES`.
      * 
      */
     public Optional<Output<Boolean>> gatherTableSchema() {
@@ -197,14 +197,14 @@ public final class ServiceIntegrationMetricsUserConfigSourceMysqlTelegrafArgs ex
     }
 
     /**
-     * Truncates digest text from perf*events*statements into this many characters. Example: `120`.
+     * Truncates digest text from `perfEventsStatements` into this many characters. Value must be between `1` and `2048`. Example: `120`.
      * 
      */
     @Import(name="perfEventsStatementsDigestTextLimit")
     private @Nullable Output<Integer> perfEventsStatementsDigestTextLimit;
 
     /**
-     * @return Truncates digest text from perf*events*statements into this many characters. Example: `120`.
+     * @return Truncates digest text from `perfEventsStatements` into this many characters. Value must be between `1` and `2048`. Example: `120`.
      * 
      */
     public Optional<Output<Integer>> perfEventsStatementsDigestTextLimit() {
@@ -212,14 +212,14 @@ public final class ServiceIntegrationMetricsUserConfigSourceMysqlTelegrafArgs ex
     }
 
     /**
-     * Limits metrics from perf*events*statements. Example: `250`.
+     * Limits metrics from `perfEventsStatements`. Value must be between `1` and `4000`. Example: `250`.
      * 
      */
     @Import(name="perfEventsStatementsLimit")
     private @Nullable Output<Integer> perfEventsStatementsLimit;
 
     /**
-     * @return Limits metrics from perf*events*statements. Example: `250`.
+     * @return Limits metrics from `perfEventsStatements`. Value must be between `1` and `4000`. Example: `250`.
      * 
      */
     public Optional<Output<Integer>> perfEventsStatementsLimit() {
@@ -227,14 +227,14 @@ public final class ServiceIntegrationMetricsUserConfigSourceMysqlTelegrafArgs ex
     }
 
     /**
-     * Only include perf*events*statements whose last seen is less than this many seconds. Example: `86400`.
+     * Only include `perfEventsStatements` whose last seen is less than this many seconds. Value must be between `1` and `2592000`. Example: `86400`.
      * 
      */
     @Import(name="perfEventsStatementsTimeLimit")
     private @Nullable Output<Integer> perfEventsStatementsTimeLimit;
 
     /**
-     * @return Only include perf*events*statements whose last seen is less than this many seconds. Example: `86400`.
+     * @return Only include `perfEventsStatements` whose last seen is less than this many seconds. Value must be between `1` and `2592000`. Example: `86400`.
      * 
      */
     public Optional<Output<Integer>> perfEventsStatementsTimeLimit() {
@@ -280,7 +280,7 @@ public final class ServiceIntegrationMetricsUserConfigSourceMysqlTelegrafArgs ex
         }
 
         /**
-         * @param gatherEventWaits Gather metrics from PERFORMANCE*SCHEMA.EVENT*WAITS.
+         * @param gatherEventWaits Gather metrics from `PERFORMANCE_SCHEMA.EVENT_WAITS`.
          * 
          * @return builder
          * 
@@ -291,7 +291,7 @@ public final class ServiceIntegrationMetricsUserConfigSourceMysqlTelegrafArgs ex
         }
 
         /**
-         * @param gatherEventWaits Gather metrics from PERFORMANCE*SCHEMA.EVENT*WAITS.
+         * @param gatherEventWaits Gather metrics from `PERFORMANCE_SCHEMA.EVENT_WAITS`.
          * 
          * @return builder
          * 
@@ -301,7 +301,7 @@ public final class ServiceIntegrationMetricsUserConfigSourceMysqlTelegrafArgs ex
         }
 
         /**
-         * @param gatherFileEventsStats Gather metrics from PERFORMANCE*SCHEMA.FILE*SUMMARY*BY*EVENT_NAME.
+         * @param gatherFileEventsStats Gather metrics from `PERFORMANCE_SCHEMA.FILE_SUMMARY_BY_EVENT_NAME`.
          * 
          * @return builder
          * 
@@ -312,7 +312,7 @@ public final class ServiceIntegrationMetricsUserConfigSourceMysqlTelegrafArgs ex
         }
 
         /**
-         * @param gatherFileEventsStats Gather metrics from PERFORMANCE*SCHEMA.FILE*SUMMARY*BY*EVENT_NAME.
+         * @param gatherFileEventsStats Gather metrics from `PERFORMANCE_SCHEMA.FILE_SUMMARY_BY_EVENT_NAME`.
          * 
          * @return builder
          * 
@@ -322,7 +322,7 @@ public final class ServiceIntegrationMetricsUserConfigSourceMysqlTelegrafArgs ex
         }
 
         /**
-         * @param gatherIndexIoWaits Gather metrics from PERFORMANCE*SCHEMA.TABLE*IO*WAITS*SUMMARY*BY*INDEX_USAGE.
+         * @param gatherIndexIoWaits Gather metrics from `PERFORMANCE_SCHEMA.TABLE_IO_WAITS_SUMMARY_BY_INDEX_USAGE`.
          * 
          * @return builder
          * 
@@ -333,7 +333,7 @@ public final class ServiceIntegrationMetricsUserConfigSourceMysqlTelegrafArgs ex
         }
 
         /**
-         * @param gatherIndexIoWaits Gather metrics from PERFORMANCE*SCHEMA.TABLE*IO*WAITS*SUMMARY*BY*INDEX_USAGE.
+         * @param gatherIndexIoWaits Gather metrics from `PERFORMANCE_SCHEMA.TABLE_IO_WAITS_SUMMARY_BY_INDEX_USAGE`.
          * 
          * @return builder
          * 
@@ -343,7 +343,7 @@ public final class ServiceIntegrationMetricsUserConfigSourceMysqlTelegrafArgs ex
         }
 
         /**
-         * @param gatherInfoSchemaAutoInc Gather autoIncrement columns and max values from information schema.
+         * @param gatherInfoSchemaAutoInc Gather `autoIncrement` columns and max values from information schema.
          * 
          * @return builder
          * 
@@ -354,7 +354,7 @@ public final class ServiceIntegrationMetricsUserConfigSourceMysqlTelegrafArgs ex
         }
 
         /**
-         * @param gatherInfoSchemaAutoInc Gather autoIncrement columns and max values from information schema.
+         * @param gatherInfoSchemaAutoInc Gather `autoIncrement` columns and max values from information schema.
          * 
          * @return builder
          * 
@@ -364,7 +364,7 @@ public final class ServiceIntegrationMetricsUserConfigSourceMysqlTelegrafArgs ex
         }
 
         /**
-         * @param gatherInnodbMetrics Gather metrics from INFORMATION*SCHEMA.INNODB*METRICS.
+         * @param gatherInnodbMetrics Gather metrics from `INFORMATION_SCHEMA.INNODB_METRICS`.
          * 
          * @return builder
          * 
@@ -375,7 +375,7 @@ public final class ServiceIntegrationMetricsUserConfigSourceMysqlTelegrafArgs ex
         }
 
         /**
-         * @param gatherInnodbMetrics Gather metrics from INFORMATION*SCHEMA.INNODB*METRICS.
+         * @param gatherInnodbMetrics Gather metrics from `INFORMATION_SCHEMA.INNODB_METRICS`.
          * 
          * @return builder
          * 
@@ -385,7 +385,7 @@ public final class ServiceIntegrationMetricsUserConfigSourceMysqlTelegrafArgs ex
         }
 
         /**
-         * @param gatherPerfEventsStatements Gather metrics from PERFORMANCE*SCHEMA.EVENTS*STATEMENTS*SUMMARY*BY_DIGEST.
+         * @param gatherPerfEventsStatements Gather metrics from `PERFORMANCE_SCHEMA.EVENTS_STATEMENTS_SUMMARY_BY_DIGEST`.
          * 
          * @return builder
          * 
@@ -396,7 +396,7 @@ public final class ServiceIntegrationMetricsUserConfigSourceMysqlTelegrafArgs ex
         }
 
         /**
-         * @param gatherPerfEventsStatements Gather metrics from PERFORMANCE*SCHEMA.EVENTS*STATEMENTS*SUMMARY*BY_DIGEST.
+         * @param gatherPerfEventsStatements Gather metrics from `PERFORMANCE_SCHEMA.EVENTS_STATEMENTS_SUMMARY_BY_DIGEST`.
          * 
          * @return builder
          * 
@@ -406,7 +406,7 @@ public final class ServiceIntegrationMetricsUserConfigSourceMysqlTelegrafArgs ex
         }
 
         /**
-         * @param gatherProcessList Gather thread state counts from INFORMATION_SCHEMA.PROCESSLIST.
+         * @param gatherProcessList Gather thread state counts from `INFORMATION_SCHEMA.PROCESSLIST`.
          * 
          * @return builder
          * 
@@ -417,7 +417,7 @@ public final class ServiceIntegrationMetricsUserConfigSourceMysqlTelegrafArgs ex
         }
 
         /**
-         * @param gatherProcessList Gather thread state counts from INFORMATION_SCHEMA.PROCESSLIST.
+         * @param gatherProcessList Gather thread state counts from `INFORMATION_SCHEMA.PROCESSLIST`.
          * 
          * @return builder
          * 
@@ -469,7 +469,7 @@ public final class ServiceIntegrationMetricsUserConfigSourceMysqlTelegrafArgs ex
         }
 
         /**
-         * @param gatherTableIoWaits Gather metrics from PERFORMANCE*SCHEMA.TABLE*IO*WAITS*SUMMARY*BY*TABLE.
+         * @param gatherTableIoWaits Gather metrics from `PERFORMANCE_SCHEMA.TABLE_IO_WAITS_SUMMARY_BY_TABLE`.
          * 
          * @return builder
          * 
@@ -480,7 +480,7 @@ public final class ServiceIntegrationMetricsUserConfigSourceMysqlTelegrafArgs ex
         }
 
         /**
-         * @param gatherTableIoWaits Gather metrics from PERFORMANCE*SCHEMA.TABLE*IO*WAITS*SUMMARY*BY*TABLE.
+         * @param gatherTableIoWaits Gather metrics from `PERFORMANCE_SCHEMA.TABLE_IO_WAITS_SUMMARY_BY_TABLE`.
          * 
          * @return builder
          * 
@@ -490,7 +490,7 @@ public final class ServiceIntegrationMetricsUserConfigSourceMysqlTelegrafArgs ex
         }
 
         /**
-         * @param gatherTableLockWaits Gather metrics from PERFORMANCE*SCHEMA.TABLE*LOCK_WAITS.
+         * @param gatherTableLockWaits Gather metrics from `PERFORMANCE_SCHEMA.TABLE_LOCK_WAITS`.
          * 
          * @return builder
          * 
@@ -501,7 +501,7 @@ public final class ServiceIntegrationMetricsUserConfigSourceMysqlTelegrafArgs ex
         }
 
         /**
-         * @param gatherTableLockWaits Gather metrics from PERFORMANCE*SCHEMA.TABLE*LOCK_WAITS.
+         * @param gatherTableLockWaits Gather metrics from `PERFORMANCE_SCHEMA.TABLE_LOCK_WAITS`.
          * 
          * @return builder
          * 
@@ -511,7 +511,7 @@ public final class ServiceIntegrationMetricsUserConfigSourceMysqlTelegrafArgs ex
         }
 
         /**
-         * @param gatherTableSchema Gather metrics from INFORMATION_SCHEMA.TABLES.
+         * @param gatherTableSchema Gather metrics from `INFORMATION_SCHEMA.TABLES`.
          * 
          * @return builder
          * 
@@ -522,7 +522,7 @@ public final class ServiceIntegrationMetricsUserConfigSourceMysqlTelegrafArgs ex
         }
 
         /**
-         * @param gatherTableSchema Gather metrics from INFORMATION_SCHEMA.TABLES.
+         * @param gatherTableSchema Gather metrics from `INFORMATION_SCHEMA.TABLES`.
          * 
          * @return builder
          * 
@@ -532,7 +532,7 @@ public final class ServiceIntegrationMetricsUserConfigSourceMysqlTelegrafArgs ex
         }
 
         /**
-         * @param perfEventsStatementsDigestTextLimit Truncates digest text from perf*events*statements into this many characters. Example: `120`.
+         * @param perfEventsStatementsDigestTextLimit Truncates digest text from `perfEventsStatements` into this many characters. Value must be between `1` and `2048`. Example: `120`.
          * 
          * @return builder
          * 
@@ -543,7 +543,7 @@ public final class ServiceIntegrationMetricsUserConfigSourceMysqlTelegrafArgs ex
         }
 
         /**
-         * @param perfEventsStatementsDigestTextLimit Truncates digest text from perf*events*statements into this many characters. Example: `120`.
+         * @param perfEventsStatementsDigestTextLimit Truncates digest text from `perfEventsStatements` into this many characters. Value must be between `1` and `2048`. Example: `120`.
          * 
          * @return builder
          * 
@@ -553,7 +553,7 @@ public final class ServiceIntegrationMetricsUserConfigSourceMysqlTelegrafArgs ex
         }
 
         /**
-         * @param perfEventsStatementsLimit Limits metrics from perf*events*statements. Example: `250`.
+         * @param perfEventsStatementsLimit Limits metrics from `perfEventsStatements`. Value must be between `1` and `4000`. Example: `250`.
          * 
          * @return builder
          * 
@@ -564,7 +564,7 @@ public final class ServiceIntegrationMetricsUserConfigSourceMysqlTelegrafArgs ex
         }
 
         /**
-         * @param perfEventsStatementsLimit Limits metrics from perf*events*statements. Example: `250`.
+         * @param perfEventsStatementsLimit Limits metrics from `perfEventsStatements`. Value must be between `1` and `4000`. Example: `250`.
          * 
          * @return builder
          * 
@@ -574,7 +574,7 @@ public final class ServiceIntegrationMetricsUserConfigSourceMysqlTelegrafArgs ex
         }
 
         /**
-         * @param perfEventsStatementsTimeLimit Only include perf*events*statements whose last seen is less than this many seconds. Example: `86400`.
+         * @param perfEventsStatementsTimeLimit Only include `perfEventsStatements` whose last seen is less than this many seconds. Value must be between `1` and `2592000`. Example: `86400`.
          * 
          * @return builder
          * 
@@ -585,7 +585,7 @@ public final class ServiceIntegrationMetricsUserConfigSourceMysqlTelegrafArgs ex
         }
 
         /**
-         * @param perfEventsStatementsTimeLimit Only include perf*events*statements whose last seen is less than this many seconds. Example: `86400`.
+         * @param perfEventsStatementsTimeLimit Only include `perfEventsStatements` whose last seen is less than this many seconds. Value must be between `1` and `2592000`. Example: `86400`.
          * 
          * @return builder
          * 

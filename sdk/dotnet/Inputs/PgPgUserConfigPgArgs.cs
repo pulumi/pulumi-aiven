@@ -13,7 +13,7 @@ namespace Pulumi.Aiven.Inputs
     public sealed class PgPgUserConfigPgArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Specifies a fraction of the table size to add to autovacuum*analyze*threshold when deciding whether to trigger an ANALYZE (e.g. `0.2` for 20% of the table size). The default is `0.2`.
+        /// Specifies a fraction of the table size to add to `AutovacuumAnalyzeThreshold` when deciding whether to trigger an ANALYZE (e.g. `0.2` for 20% of the table size). The default is `0.2`.
         /// </summary>
         [Input("autovacuumAnalyzeScaleFactor")]
         public Input<double>? AutovacuumAnalyzeScaleFactor { get; set; }
@@ -25,7 +25,7 @@ namespace Pulumi.Aiven.Inputs
         public Input<int>? AutovacuumAnalyzeThreshold { get; set; }
 
         /// <summary>
-        /// Specifies the maximum age (in transactions) that a table's pg_class.relfrozenxid field can attain before a VACUUM operation is forced to prevent transaction ID wraparound within the table. The system launches autovacuum processes to prevent wraparound even when autovacuum is otherwise disabled. Changing this parameter causes a service restart.
+        /// Specifies the maximum age (in transactions) that a table's `pg_class.relfrozenxid` field can attain before a VACUUM operation is forced to prevent transaction ID wraparound within the table. The system launches autovacuum processes to prevent wraparound even when autovacuum is otherwise disabled. Changing this parameter causes a service restart.
         /// </summary>
         [Input("autovacuumFreezeMaxAge")]
         public Input<int>? AutovacuumFreezeMaxAge { get; set; }
@@ -43,19 +43,19 @@ namespace Pulumi.Aiven.Inputs
         public Input<int>? AutovacuumNaptime { get; set; }
 
         /// <summary>
-        /// Specifies the cost delay value that will be used in automatic VACUUM operations. If `-1` is specified, the regular vacuum*cost*delay value will be used. The default is `2` (upstream default).
+        /// Specifies the cost delay value that will be used in automatic VACUUM operations. If `-1` is specified, the regular `VacuumCostDelay` value will be used. The default is `2` (upstream default).
         /// </summary>
         [Input("autovacuumVacuumCostDelay")]
         public Input<int>? AutovacuumVacuumCostDelay { get; set; }
 
         /// <summary>
-        /// Specifies the cost limit value that will be used in automatic VACUUM operations. If `-1` is specified, the regular vacuum*cost*limit value will be used. The default is `-1` (upstream default).
+        /// Specifies the cost limit value that will be used in automatic VACUUM operations. If `-1` is specified, the regular `VacuumCostLimit` value will be used. The default is `-1` (upstream default).
         /// </summary>
         [Input("autovacuumVacuumCostLimit")]
         public Input<int>? AutovacuumVacuumCostLimit { get; set; }
 
         /// <summary>
-        /// Specifies a fraction of the table size to add to autovacuum*vacuum*threshold when deciding whether to trigger a VACUUM (e.g. `0.2` for 20% of the table size). The default is `0.2`.
+        /// Specifies a fraction of the table size to add to `AutovacuumVacuumThreshold` when deciding whether to trigger a VACUUM (e.g. `0.2` for 20% of the table size). The default is `0.2`.
         /// </summary>
         [Input("autovacuumVacuumScaleFactor")]
         public Input<double>? AutovacuumVacuumScaleFactor { get; set; }
@@ -73,7 +73,7 @@ namespace Pulumi.Aiven.Inputs
         public Input<int>? BgwriterDelay { get; set; }
 
         /// <summary>
-        /// Whenever more than bgwriter*flush*after bytes have been written by the background writer, attempt to force the OS to issue these writes to the underlying storage. Specified in kilobytes. Setting of 0 disables forced writeback. The default is `512`. Example: `512`.
+        /// Whenever more than `BgwriterFlushAfter` bytes have been written by the background writer, attempt to force the OS to issue these writes to the underlying storage. Specified in kilobytes. Setting of 0 disables forced writeback. The default is `512`. Example: `512`.
         /// </summary>
         [Input("bgwriterFlushAfter")]
         public Input<int>? BgwriterFlushAfter { get; set; }
@@ -85,7 +85,7 @@ namespace Pulumi.Aiven.Inputs
         public Input<int>? BgwriterLruMaxpages { get; set; }
 
         /// <summary>
-        /// The average recent need for new buffers is multiplied by bgwriter*lru*multiplier to arrive at an estimate of the number that will be needed during the next round, (up to bgwriter*lru*maxpages). 1.0 represents a “just in time” policy of writing exactly the number of buffers predicted to be needed. Larger values provide some cushion against spikes in demand, while smaller values intentionally leave writes to be done by server processes. The default is `2.0`. Example: `2`.
+        /// The average recent need for new buffers is multiplied by `BgwriterLruMultiplier` to arrive at an estimate of the number that will be needed during the next round, (up to `BgwriterLruMaxpages`). `1.0` represents a “just in time” policy of writing exactly the number of buffers predicted to be needed. Larger values provide some cushion against spikes in demand, while smaller values intentionally leave writes to be done by server processes. The default is `2.0`. Example: `2`.
         /// </summary>
         [Input("bgwriterLruMultiplier")]
         public Input<double>? BgwriterLruMultiplier { get; set; }
@@ -115,7 +115,7 @@ namespace Pulumi.Aiven.Inputs
         public Input<int>? IoCombineLimit { get; set; }
 
         /// <summary>
-        /// EXPERIMENTAL: Controls the largest I/O size in operations that combine I/O in 8kB units, and silently limits the user-settable parameter io*combine*limit. Version 18 and up only. Changing this parameter causes a service restart. Default: `16`.
+        /// EXPERIMENTAL: Controls the largest I/O size in operations that combine I/O in 8kB units, and silently limits the user-settable parameter `IoCombineLimit`. Version 18 and up only. Changing this parameter causes a service restart. Default: `16`.
         /// </summary>
         [Input("ioMaxCombineLimit")]
         public Input<int>? IoMaxCombineLimit { get; set; }
@@ -133,7 +133,7 @@ namespace Pulumi.Aiven.Inputs
         public Input<string>? IoMethod { get; set; }
 
         /// <summary>
-        /// EXPERIMENTAL: Number of IO worker processes, for io_method=worker. Version 18 and up only.
+        /// EXPERIMENTAL: Number of IO worker processes, for `io_method=worker`. Version 18 and up only.
         /// </summary>
         [Input("ioWorkers")]
         public Input<int>? IoWorkers { get; set; }
@@ -163,13 +163,13 @@ namespace Pulumi.Aiven.Inputs
         public Input<string>? LogLinePrefix { get; set; }
 
         /// <summary>
-        /// Log statements that take more than this number of milliseconds to run, -1 disables.
+        /// Log statements that take more than this number of milliseconds to run, `-1` disables.
         /// </summary>
         [Input("logMinDurationStatement")]
         public Input<int>? LogMinDurationStatement { get; set; }
 
         /// <summary>
-        /// Log statements for each temporary file created larger than this number of kilobytes, -1 disables.
+        /// Log statements for each temporary file created larger than this number of kilobytes, `-1` disables.
         /// </summary>
         [Input("logTempFiles")]
         public Input<int>? LogTempFiles { get; set; }
@@ -193,7 +193,7 @@ namespace Pulumi.Aiven.Inputs
         public Input<int>? MaxLocksPerTransaction { get; set; }
 
         /// <summary>
-        /// PostgreSQL maximum logical replication workers (taken from the pool defined by max*worker*processes). The default is `4` (upstream default). Changing this parameter causes a service restart.
+        /// PostgreSQL maximum logical replication workers (taken from the pool defined by `MaxWorkerProcesses`). The default is `4` (upstream default). Changing this parameter causes a service restart.
         /// </summary>
         [Input("maxLogicalReplicationWorkers")]
         public Input<int>? MaxLogicalReplicationWorkers { get; set; }
@@ -229,7 +229,7 @@ namespace Pulumi.Aiven.Inputs
         public Input<int>? MaxReplicationSlots { get; set; }
 
         /// <summary>
-        /// PostgreSQL maximum WAL size (MB) reserved for replication slots. If `-1` is specified, replication slots may retain an unlimited amount of WAL files. The default is `-1` (upstream default). wal*keep*size minimum WAL size setting takes precedence over this.
+        /// PostgreSQL maximum WAL size (MB) reserved for replication slots. If `-1` is specified, replication slots may retain an unlimited amount of WAL files. The default is `-1` (upstream default). `WalKeepSize` minimum WAL size setting takes precedence over this.
         /// </summary>
         [Input("maxSlotWalKeepSize")]
         public Input<int>? MaxSlotWalKeepSize { get; set; }
@@ -277,13 +277,13 @@ namespace Pulumi.Aiven.Inputs
         public Input<string>? PasswordEncryption { get; set; }
 
         /// <summary>
-        /// Sets the time interval in seconds to run pg_partman's scheduled tasks. The default is `3600`. Example: `3600`.
+        /// Sets the time interval in seconds to run `PgPartman`'s scheduled tasks. The default is `3600`. Example: `3600`.
         /// </summary>
         [Input("pgPartmanBgwDotInterval")]
         public Input<int>? PgPartmanBgwDotInterval { get; set; }
 
         /// <summary>
-        /// Controls which role to use for pg_partman's scheduled background tasks. Example: `Myrolename`.
+        /// Controls which role to use for `PgPartman`'s scheduled background tasks. Example: `Myrolename`.
         /// </summary>
         [Input("pgPartmanBgwDotRole")]
         public Input<string>? PgPartmanBgwDotRole { get; set; }
@@ -319,7 +319,7 @@ namespace Pulumi.Aiven.Inputs
         public Input<string>? SynchronousCommit { get; set; }
 
         /// <summary>
-        /// PostgreSQL temporary file limit in KiB, -1 for unlimited.
+        /// PostgreSQL temporary file limit in KiB, `-1` for unlimited.
         /// </summary>
         [Input("tempFileLimit")]
         public Input<int>? TempFileLimit { get; set; }

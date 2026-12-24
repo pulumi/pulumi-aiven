@@ -24,27 +24,27 @@ namespace Pulumi.Aiven.Outputs
         /// <summary>
         /// Disable consumer group metrics.
         /// </summary>
-        public readonly bool? DisableConsumerStats;
+        public readonly bool DisableConsumerStats;
         /// <summary>
         /// Extra tags prefix. Defaults to aiven.
         /// </summary>
-        public readonly string? ExtraTagsPrefix;
+        public readonly string ExtraTagsPrefix;
         /// <summary>
         /// Number of separate instances to fetch kafka consumer statistics with. Example: `8`.
         /// </summary>
-        public readonly int? KafkaConsumerCheckInstances;
+        public readonly int KafkaConsumerCheckInstances;
         /// <summary>
         /// Number of seconds that datadog will wait to get consumer statistics from brokers. Example: `60`.
         /// </summary>
-        public readonly int? KafkaConsumerStatsTimeout;
+        public readonly int KafkaConsumerStatsTimeout;
         /// <summary>
         /// Maximum number of partition contexts to send. Example: `32000`.
         /// </summary>
-        public readonly int? MaxPartitionContexts;
+        public readonly int MaxPartitionContexts;
         /// <summary>
-        /// Enum: `ap1.datadoghq.com`, `ap2.datadoghq.com`, `datadoghq.com`, `datadoghq.eu`, `ddog-gov.com`, `us2.ddog-gov.com`, `us3.datadoghq.com`, `us5.datadoghq.com`. Datadog intake site. Defaults to datadoghq.com.
+        /// Datadog intake site. Defaults to `datadoghq.com`. The possible values are `ap1.datadoghq.com`, `ap2.datadoghq.com`, `datadoghq.com`, `datadoghq.eu`, `ddog-gov.com`, `us2.ddog-gov.com`, `us3.datadoghq.com` and `us5.datadoghq.com`.
         /// </summary>
-        public readonly string? Site;
+        public readonly string Site;
 
         [OutputConstructor]
         private GetServiceIntegrationEndpointDatadogUserConfigResult(
@@ -52,17 +52,17 @@ namespace Pulumi.Aiven.Outputs
 
             ImmutableArray<Outputs.GetServiceIntegrationEndpointDatadogUserConfigDatadogTagResult> datadogTags,
 
-            bool? disableConsumerStats,
+            bool disableConsumerStats,
 
-            string? extraTagsPrefix,
+            string extraTagsPrefix,
 
-            int? kafkaConsumerCheckInstances,
+            int kafkaConsumerCheckInstances,
 
-            int? kafkaConsumerStatsTimeout,
+            int kafkaConsumerStatsTimeout,
 
-            int? maxPartitionContexts,
+            int maxPartitionContexts,
 
-            string? site)
+            string site)
         {
             DatadogApiKey = datadogApiKey;
             DatadogTags = datadogTags;

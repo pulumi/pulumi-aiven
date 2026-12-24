@@ -34,14 +34,14 @@ public final class ValkeyUserState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. &#39;unknown&#39; is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
+     * The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. `unknown` is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
      * 
      */
     @Import(name="passwordEncryptionType")
     private @Nullable Output<String> passwordEncryptionType;
 
     /**
-     * @return The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. &#39;unknown&#39; is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
+     * @return The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. `unknown` is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
      * 
      */
     public Optional<Output<String>> passwordEncryptionType() {
@@ -193,6 +193,21 @@ public final class ValkeyUserState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * Database ids the user can access. Requires Valkey `9.1` or later. Leave empty to grant all databases, or set the only item to `alldbs` to grant all databases or `resetdbs` to grant none.
+     * 
+     */
+    @Import(name="valkeyAclDatabases")
+    private @Nullable Output<List<String>> valkeyAclDatabases;
+
+    /**
+     * @return Database ids the user can access. Requires Valkey `9.1` or later. Leave empty to grant all databases, or set the only item to `alldbs` to grant all databases or `resetdbs` to grant none.
+     * 
+     */
+    public Optional<Output<List<String>>> valkeyAclDatabases() {
+        return Optional.ofNullable(this.valkeyAclDatabases);
+    }
+
+    /**
      * Key access rules. Entries are defined as standard glob patterns. The field is required with `valkeyAclCategories` and `valkeyAclCommands`.
      * 
      */
@@ -222,6 +237,7 @@ public final class ValkeyUserState extends com.pulumi.resources.ResourceArgs {
         this.valkeyAclCategories = $.valkeyAclCategories;
         this.valkeyAclChannels = $.valkeyAclChannels;
         this.valkeyAclCommands = $.valkeyAclCommands;
+        this.valkeyAclDatabases = $.valkeyAclDatabases;
         this.valkeyAclKeys = $.valkeyAclKeys;
     }
 
@@ -265,7 +281,7 @@ public final class ValkeyUserState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param passwordEncryptionType The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. &#39;unknown&#39; is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
+         * @param passwordEncryptionType The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. `unknown` is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
          * 
          * @return builder
          * 
@@ -276,7 +292,7 @@ public final class ValkeyUserState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param passwordEncryptionType The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. &#39;unknown&#39; is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
+         * @param passwordEncryptionType The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. `unknown` is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
          * 
          * @return builder
          * 
@@ -513,6 +529,37 @@ public final class ValkeyUserState extends com.pulumi.resources.ResourceArgs {
          */
         public Builder valkeyAclCommands(String... valkeyAclCommands) {
             return valkeyAclCommands(List.of(valkeyAclCommands));
+        }
+
+        /**
+         * @param valkeyAclDatabases Database ids the user can access. Requires Valkey `9.1` or later. Leave empty to grant all databases, or set the only item to `alldbs` to grant all databases or `resetdbs` to grant none.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder valkeyAclDatabases(@Nullable Output<List<String>> valkeyAclDatabases) {
+            $.valkeyAclDatabases = valkeyAclDatabases;
+            return this;
+        }
+
+        /**
+         * @param valkeyAclDatabases Database ids the user can access. Requires Valkey `9.1` or later. Leave empty to grant all databases, or set the only item to `alldbs` to grant all databases or `resetdbs` to grant none.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder valkeyAclDatabases(List<String> valkeyAclDatabases) {
+            return valkeyAclDatabases(Output.of(valkeyAclDatabases));
+        }
+
+        /**
+         * @param valkeyAclDatabases Database ids the user can access. Requires Valkey `9.1` or later. Leave empty to grant all databases, or set the only item to `alldbs` to grant all databases or `resetdbs` to grant none.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder valkeyAclDatabases(String... valkeyAclDatabases) {
+            return valkeyAclDatabases(List.of(valkeyAclDatabases));
         }
 
         /**

@@ -41,32 +41,32 @@ public final class KafkaKafkaUserConfigKafka {
      */
     private @Nullable Integer defaultReplicationFactor;
     /**
-     * @return The heartbeat interval given to the members of a consumer group using the consumer rebalance protocol. Must be between group.consumer.min.heartbeat.interval.ms and group.consumer.max.heartbeat.interval.ms, and lower than group.consumer.session.timeout.ms. (Default: 5000 ms (5 seconds)) Requires Kafka 4.0 or later. Example: `5000`.
+     * @return The heartbeat interval given to the members of a consumer group using the consumer rebalance protocol. Must be between `group.consumer.min.heartbeat.interval.ms` and `group.consumer.max.heartbeat.interval.ms`, and lower than `group.consumer.session.timeout.ms`. (Default: 5000 ms (5 seconds)) Requires Kafka `4.0` or later. Example: `5000`.
      * 
      */
     private @Nullable Integer groupConsumerHeartbeatIntervalMs;
     /**
-     * @return The maximum heartbeat interval allowed for consumer group members using the consumer rebalance protocol. Must not be less than group.consumer.min.heartbeat.interval.ms. (Default: 15000 ms (15 seconds)) Requires Kafka 4.0 or later. Example: `15000`.
+     * @return The maximum heartbeat interval allowed for consumer group members using the consumer rebalance protocol. Must not be less than `group.consumer.min.heartbeat.interval.ms`. (Default: 15000 ms (15 seconds)) Requires Kafka `4.0` or later. Example: `15000`.
      * 
      */
     private @Nullable Integer groupConsumerMaxHeartbeatIntervalMs;
     /**
-     * @return The maximum session timeout allowed for consumer group members using the consumer rebalance protocol. Must not be less than group.consumer.min.session.timeout.ms. (Default: 60000 ms (60 seconds)) Requires Kafka 4.0 or later. Example: `60000`.
+     * @return The maximum session timeout allowed for consumer group members using the consumer rebalance protocol. Must not be less than `group.consumer.min.session.timeout.ms`. (Default: 60000 ms (60 seconds)) Requires Kafka `4.0` or later. Example: `60000`.
      * 
      */
     private @Nullable Integer groupConsumerMaxSessionTimeoutMs;
     /**
-     * @return The minimum heartbeat interval allowed for consumer group members using the consumer rebalance protocol. Must not be greater than group.consumer.max.heartbeat.interval.ms. (Default: 5000 ms (5 seconds)) Requires Kafka 4.0 or later. Example: `5000`.
+     * @return The minimum heartbeat interval allowed for consumer group members using the consumer rebalance protocol. Must not be greater than `group.consumer.max.heartbeat.interval.ms`. (Default: 5000 ms (5 seconds)) Requires Kafka `4.0` or later. Example: `5000`.
      * 
      */
     private @Nullable Integer groupConsumerMinHeartbeatIntervalMs;
     /**
-     * @return The minimum session timeout allowed for consumer group members using the consumer rebalance protocol. Must not be greater than group.consumer.max.session.timeout.ms. (Default: 45000 ms (45 seconds)) Requires Kafka 4.0 or later. Example: `45000`.
+     * @return The minimum session timeout allowed for consumer group members using the consumer rebalance protocol. Must not be greater than `group.consumer.max.session.timeout.ms`. (Default: 45000 ms (45 seconds)) Requires Kafka `4.0` or later. Example: `45000`.
      * 
      */
     private @Nullable Integer groupConsumerMinSessionTimeoutMs;
     /**
-     * @return The timeout used to detect consumer group member failures when using the consumer rebalance protocol. Must be between group.consumer.min.session.timeout.ms and group.consumer.max.session.timeout.ms. (Default: 45000 ms (45 seconds)) Requires Kafka 4.0 or later. Example: `45000`.
+     * @return The timeout used to detect consumer group member failures when using the consumer rebalance protocol. Must be between `group.consumer.min.session.timeout.ms` and `group.consumer.max.session.timeout.ms`. (Default: 45000 ms (45 seconds)) Requires Kafka `4.0` or later. Example: `45000`.
      * 
      */
     private @Nullable Integer groupConsumerSessionTimeoutMs;
@@ -166,7 +166,7 @@ public final class KafkaKafkaUserConfigKafka {
      */
     private @Nullable Integer logCleanerMaxCompactionLagMs;
     /**
-     * @return Controls log compactor frequency. Larger value means more frequent compactions but also more space wasted for logs. Consider setting log.cleaner.max.compaction.lag.ms to enforce compactions sooner, instead of setting a very high value for this option. (Default: 0.5). Example: `0.5`.
+     * @return Controls log compactor frequency. Larger value means more frequent compactions but also more space wasted for logs. Consider setting `log.cleaner.max.compaction.lag.ms` to enforce compactions sooner, instead of setting a very high value for this option. (Default: `0.5`). Example: `0.5`.
      * 
      */
     private @Nullable Double logCleanerMinCleanableRatio;
@@ -186,7 +186,7 @@ public final class KafkaKafkaUserConfigKafka {
      */
     private @Nullable Integer logFlushIntervalMessages;
     /**
-     * @return The maximum time in ms that a message in any topic is kept in memory (page-cache) before flushed to disk. If not set, the value in log.flush.scheduler.interval.ms is used (Default: null).
+     * @return The maximum time in ms that a message in any topic is kept in memory (page-cache) before flushed to disk. If not set, the value in `log.flush.scheduler.interval.ms` is used (Default: null).
      * 
      */
     private @Nullable Integer logFlushIntervalMs;
@@ -201,12 +201,12 @@ public final class KafkaKafkaUserConfigKafka {
      */
     private @Nullable Integer logIndexSizeMaxBytes;
     /**
-     * @return The maximum size of local log segments that can grow for a partition before it gets eligible for deletion. If set to -2, the value of log.retention.bytes is used. The effective value should always be less than or equal to log.retention.bytes value. (Default: -2).
+     * @return The maximum size of local log segments that can grow for a partition before it gets eligible for deletion. If set to `-2`, the value of `log.retention.bytes` is used. The effective value should always be less than or equal to `log.retention.bytes` value. (Default: `-2`).
      * 
      */
     private @Nullable Integer logLocalRetentionBytes;
     /**
-     * @return The number of milliseconds to keep the local log segments before it gets eligible for deletion. If set to -2, the value of log.retention.ms is used. The effective value should always be less than or equal to log.retention.ms value. (Default: -2).
+     * @return The number of milliseconds to keep the local log segments before it gets eligible for deletion. If set to `-2`, the value of `log.retention.ms` is used. The effective value should always be less than or equal to `log.retention.ms` value. (Default: `-2`).
      * 
      */
     private @Nullable Integer logLocalRetentionMs;
@@ -216,12 +216,12 @@ public final class KafkaKafkaUserConfigKafka {
      */
     private @Nullable Boolean logMessageDownconversionEnable;
     /**
-     * @return The maximum difference allowed between the timestamp when a broker receives a message and the timestamp specified in the message. If message.timestamp.type=CreateTime, a message will be rejected if the difference in timestamp exceeds this threshold. Applies only for messages with timestamps later than the broker&#39;s timestamp. (Default: 9223372036854775807 (Long.MAX_VALUE)).
+     * @return The maximum difference allowed between the timestamp when a broker receives a message and the timestamp specified in the message. If `message.timestamp.type=CreateTime`, a message will be rejected if the difference in timestamp exceeds this threshold. Applies only for messages with timestamps later than the broker&#39;s timestamp. (Default: 9223372036854775807 (Long.MAX_VALUE)).
      * 
      */
     private @Nullable Integer logMessageTimestampAfterMaxMs;
     /**
-     * @return The maximum difference allowed between the timestamp when a broker receives a message and the timestamp specified in the message. If message.timestamp.type=CreateTime, a message will be rejected if the difference in timestamp exceeds this threshold. Applies only for messages with timestamps earlier than the broker&#39;s timestamp. (Default: 9223372036854775807 (Long.MAX_VALUE)).
+     * @return The maximum difference allowed between the timestamp when a broker receives a message and the timestamp specified in the message. If `message.timestamp.type=CreateTime`, a message will be rejected if the difference in timestamp exceeds this threshold. Applies only for messages with timestamps earlier than the broker&#39;s timestamp. (Default: 9223372036854775807 (Long.MAX_VALUE)).
      * 
      */
     private @Nullable Integer logMessageTimestampBeforeMaxMs;
@@ -241,27 +241,27 @@ public final class KafkaKafkaUserConfigKafka {
      */
     private @Nullable Boolean logPreallocate;
     /**
-     * @return The maximum size of the log before deleting messages (Default: -1).
+     * @return The maximum size of the log before deleting messages (Default: `-1`).
      * 
      */
     private @Nullable Integer logRetentionBytes;
     /**
-     * @return The number of hours to keep a log file before deleting it. Use -1 for unlimited retention or 1 or higher. Setting 0 is invalid and prevents Kafka from starting. (Default: 168 hours, or 1 week).
+     * @return The number of hours to keep a log file before deleting it. Use `-1` for unlimited retention or 1 or higher. Setting 0 is invalid and prevents Kafka from starting. (Default: 168 hours, or 1 week).
      * 
      */
     private @Nullable Integer logRetentionHours;
     /**
-     * @return The number of milliseconds to keep a log file before deleting it (in milliseconds), If not set, the value in log.retention.minutes is used. If set to -1, no time limit is applied. (Default: null, log.retention.hours applies).
+     * @return The number of milliseconds to keep a log file before deleting it (in milliseconds), If not set, the value in `log.retention.minutes` is used. If set to `-1`, no time limit is applied. (Default: null, `log.retention.hours` applies).
      * 
      */
     private @Nullable Integer logRetentionMs;
     /**
-     * @return The maximum jitter to subtract from logRollTimeMillis (in milliseconds). If not set, the value in log.roll.jitter.hours is used (Default: null).
+     * @return The maximum jitter to subtract from logRollTimeMillis (in milliseconds). If not set, the value in `log.roll.jitter.hours` is used (Default: null).
      * 
      */
     private @Nullable Integer logRollJitterMs;
     /**
-     * @return The maximum time before a new log segment is rolled out (in milliseconds). (Default: null, log.roll.hours applies (Default: 168, 7 days)).
+     * @return The maximum time before a new log segment is rolled out (in milliseconds). (Default: null, `log.roll.hours` applies (Default: 168, 7 days)).
      * 
      */
     private @Nullable Integer logRollMs;
@@ -291,7 +291,7 @@ public final class KafkaKafkaUserConfigKafka {
      */
     private @Nullable Integer messageMaxBytes;
     /**
-     * @return When a producer sets acks to `all` (or `-1`), min.insync.replicas specifies the minimum number of replicas that must acknowledge a write for the write to be considered successful. (Default: 1). Example: `1`.
+     * @return When a producer sets acks to `all` (or `-1`), `min.insync.replicas` specifies the minimum number of replicas that must acknowledge a write for the write to be considered successful. (Default: 1). Example: `1`.
      * 
      */
     private @Nullable Integer minInsyncReplicas;
@@ -321,12 +321,22 @@ public final class KafkaKafkaUserConfigKafka {
      */
     private @Nullable Integer replicaFetchResponseMaxBytes;
     /**
-     * @return The (optional) comma-delimited setting for the broker to use to verify that the JWT was issued for one of the expected audiences. (Default: null).
+     * @return Accept tokens whatever their audience when `saslOauthbearerExpectedAudience` is not set. Either this or `saslOauthbearerExpectedAudience` is required when `saslOauthbearerJwksEndpointUrl` is set. Apache Kafka only has this option from version `4.4`: before that, the audience is not verified unless `saslOauthbearerExpectedAudience` is set (Default: false).
+     * 
+     */
+    private @Nullable Boolean saslOauthbearerAllowUnverifiedAudience;
+    /**
+     * @return Accept tokens whatever their issuer when `saslOauthbearerExpectedIssuer` is not set. Either this or `saslOauthbearerExpectedIssuer` is required when `saslOauthbearerJwksEndpointUrl` is set. Apache Kafka only has this option from version `4.4`: before that, the issuer is not verified unless `saslOauthbearerExpectedIssuer` is set (Default: false).
+     * 
+     */
+    private @Nullable Boolean saslOauthbearerAllowUnverifiedIssuer;
+    /**
+     * @return The comma-delimited setting for the broker to use to verify that the JWT was issued for one of the expected audiences.
      * 
      */
     private @Nullable String saslOauthbearerExpectedAudience;
     /**
-     * @return Optional setting for the broker to use to verify that the JWT was created by the expected issuer.(Default: null).
+     * @return The broker uses this setting to verify that the JWT was created by the expected issuer.
      * 
      */
     private @Nullable String saslOauthbearerExpectedIssuer;
@@ -351,7 +361,7 @@ public final class KafkaKafkaUserConfigKafka {
      */
     private @Nullable Boolean transactionPartitionVerificationEnable;
     /**
-     * @return The interval at which to remove transactions that have expired due to transactional.id.expiration.ms passing (Default: 3600000 ms (1 hour)).
+     * @return The interval at which to remove transactions that have expired due to `transactional.id.expiration.ms` passing (Default: 3600000 ms (1 hour)).
      * 
      */
     private @Nullable Integer transactionRemoveExpiredTransactionCleanupIntervalMs;
@@ -398,42 +408,42 @@ public final class KafkaKafkaUserConfigKafka {
         return Optional.ofNullable(this.defaultReplicationFactor);
     }
     /**
-     * @return The heartbeat interval given to the members of a consumer group using the consumer rebalance protocol. Must be between group.consumer.min.heartbeat.interval.ms and group.consumer.max.heartbeat.interval.ms, and lower than group.consumer.session.timeout.ms. (Default: 5000 ms (5 seconds)) Requires Kafka 4.0 or later. Example: `5000`.
+     * @return The heartbeat interval given to the members of a consumer group using the consumer rebalance protocol. Must be between `group.consumer.min.heartbeat.interval.ms` and `group.consumer.max.heartbeat.interval.ms`, and lower than `group.consumer.session.timeout.ms`. (Default: 5000 ms (5 seconds)) Requires Kafka `4.0` or later. Example: `5000`.
      * 
      */
     public Optional<Integer> groupConsumerHeartbeatIntervalMs() {
         return Optional.ofNullable(this.groupConsumerHeartbeatIntervalMs);
     }
     /**
-     * @return The maximum heartbeat interval allowed for consumer group members using the consumer rebalance protocol. Must not be less than group.consumer.min.heartbeat.interval.ms. (Default: 15000 ms (15 seconds)) Requires Kafka 4.0 or later. Example: `15000`.
+     * @return The maximum heartbeat interval allowed for consumer group members using the consumer rebalance protocol. Must not be less than `group.consumer.min.heartbeat.interval.ms`. (Default: 15000 ms (15 seconds)) Requires Kafka `4.0` or later. Example: `15000`.
      * 
      */
     public Optional<Integer> groupConsumerMaxHeartbeatIntervalMs() {
         return Optional.ofNullable(this.groupConsumerMaxHeartbeatIntervalMs);
     }
     /**
-     * @return The maximum session timeout allowed for consumer group members using the consumer rebalance protocol. Must not be less than group.consumer.min.session.timeout.ms. (Default: 60000 ms (60 seconds)) Requires Kafka 4.0 or later. Example: `60000`.
+     * @return The maximum session timeout allowed for consumer group members using the consumer rebalance protocol. Must not be less than `group.consumer.min.session.timeout.ms`. (Default: 60000 ms (60 seconds)) Requires Kafka `4.0` or later. Example: `60000`.
      * 
      */
     public Optional<Integer> groupConsumerMaxSessionTimeoutMs() {
         return Optional.ofNullable(this.groupConsumerMaxSessionTimeoutMs);
     }
     /**
-     * @return The minimum heartbeat interval allowed for consumer group members using the consumer rebalance protocol. Must not be greater than group.consumer.max.heartbeat.interval.ms. (Default: 5000 ms (5 seconds)) Requires Kafka 4.0 or later. Example: `5000`.
+     * @return The minimum heartbeat interval allowed for consumer group members using the consumer rebalance protocol. Must not be greater than `group.consumer.max.heartbeat.interval.ms`. (Default: 5000 ms (5 seconds)) Requires Kafka `4.0` or later. Example: `5000`.
      * 
      */
     public Optional<Integer> groupConsumerMinHeartbeatIntervalMs() {
         return Optional.ofNullable(this.groupConsumerMinHeartbeatIntervalMs);
     }
     /**
-     * @return The minimum session timeout allowed for consumer group members using the consumer rebalance protocol. Must not be greater than group.consumer.max.session.timeout.ms. (Default: 45000 ms (45 seconds)) Requires Kafka 4.0 or later. Example: `45000`.
+     * @return The minimum session timeout allowed for consumer group members using the consumer rebalance protocol. Must not be greater than `group.consumer.max.session.timeout.ms`. (Default: 45000 ms (45 seconds)) Requires Kafka `4.0` or later. Example: `45000`.
      * 
      */
     public Optional<Integer> groupConsumerMinSessionTimeoutMs() {
         return Optional.ofNullable(this.groupConsumerMinSessionTimeoutMs);
     }
     /**
-     * @return The timeout used to detect consumer group member failures when using the consumer rebalance protocol. Must be between group.consumer.min.session.timeout.ms and group.consumer.max.session.timeout.ms. (Default: 45000 ms (45 seconds)) Requires Kafka 4.0 or later. Example: `45000`.
+     * @return The timeout used to detect consumer group member failures when using the consumer rebalance protocol. Must be between `group.consumer.min.session.timeout.ms` and `group.consumer.max.session.timeout.ms`. (Default: 45000 ms (45 seconds)) Requires Kafka `4.0` or later. Example: `45000`.
      * 
      */
     public Optional<Integer> groupConsumerSessionTimeoutMs() {
@@ -573,7 +583,7 @@ public final class KafkaKafkaUserConfigKafka {
         return Optional.ofNullable(this.logCleanerMaxCompactionLagMs);
     }
     /**
-     * @return Controls log compactor frequency. Larger value means more frequent compactions but also more space wasted for logs. Consider setting log.cleaner.max.compaction.lag.ms to enforce compactions sooner, instead of setting a very high value for this option. (Default: 0.5). Example: `0.5`.
+     * @return Controls log compactor frequency. Larger value means more frequent compactions but also more space wasted for logs. Consider setting `log.cleaner.max.compaction.lag.ms` to enforce compactions sooner, instead of setting a very high value for this option. (Default: `0.5`). Example: `0.5`.
      * 
      */
     public Optional<Double> logCleanerMinCleanableRatio() {
@@ -601,7 +611,7 @@ public final class KafkaKafkaUserConfigKafka {
         return Optional.ofNullable(this.logFlushIntervalMessages);
     }
     /**
-     * @return The maximum time in ms that a message in any topic is kept in memory (page-cache) before flushed to disk. If not set, the value in log.flush.scheduler.interval.ms is used (Default: null).
+     * @return The maximum time in ms that a message in any topic is kept in memory (page-cache) before flushed to disk. If not set, the value in `log.flush.scheduler.interval.ms` is used (Default: null).
      * 
      */
     public Optional<Integer> logFlushIntervalMs() {
@@ -622,14 +632,14 @@ public final class KafkaKafkaUserConfigKafka {
         return Optional.ofNullable(this.logIndexSizeMaxBytes);
     }
     /**
-     * @return The maximum size of local log segments that can grow for a partition before it gets eligible for deletion. If set to -2, the value of log.retention.bytes is used. The effective value should always be less than or equal to log.retention.bytes value. (Default: -2).
+     * @return The maximum size of local log segments that can grow for a partition before it gets eligible for deletion. If set to `-2`, the value of `log.retention.bytes` is used. The effective value should always be less than or equal to `log.retention.bytes` value. (Default: `-2`).
      * 
      */
     public Optional<Integer> logLocalRetentionBytes() {
         return Optional.ofNullable(this.logLocalRetentionBytes);
     }
     /**
-     * @return The number of milliseconds to keep the local log segments before it gets eligible for deletion. If set to -2, the value of log.retention.ms is used. The effective value should always be less than or equal to log.retention.ms value. (Default: -2).
+     * @return The number of milliseconds to keep the local log segments before it gets eligible for deletion. If set to `-2`, the value of `log.retention.ms` is used. The effective value should always be less than or equal to `log.retention.ms` value. (Default: `-2`).
      * 
      */
     public Optional<Integer> logLocalRetentionMs() {
@@ -643,14 +653,14 @@ public final class KafkaKafkaUserConfigKafka {
         return Optional.ofNullable(this.logMessageDownconversionEnable);
     }
     /**
-     * @return The maximum difference allowed between the timestamp when a broker receives a message and the timestamp specified in the message. If message.timestamp.type=CreateTime, a message will be rejected if the difference in timestamp exceeds this threshold. Applies only for messages with timestamps later than the broker&#39;s timestamp. (Default: 9223372036854775807 (Long.MAX_VALUE)).
+     * @return The maximum difference allowed between the timestamp when a broker receives a message and the timestamp specified in the message. If `message.timestamp.type=CreateTime`, a message will be rejected if the difference in timestamp exceeds this threshold. Applies only for messages with timestamps later than the broker&#39;s timestamp. (Default: 9223372036854775807 (Long.MAX_VALUE)).
      * 
      */
     public Optional<Integer> logMessageTimestampAfterMaxMs() {
         return Optional.ofNullable(this.logMessageTimestampAfterMaxMs);
     }
     /**
-     * @return The maximum difference allowed between the timestamp when a broker receives a message and the timestamp specified in the message. If message.timestamp.type=CreateTime, a message will be rejected if the difference in timestamp exceeds this threshold. Applies only for messages with timestamps earlier than the broker&#39;s timestamp. (Default: 9223372036854775807 (Long.MAX_VALUE)).
+     * @return The maximum difference allowed between the timestamp when a broker receives a message and the timestamp specified in the message. If `message.timestamp.type=CreateTime`, a message will be rejected if the difference in timestamp exceeds this threshold. Applies only for messages with timestamps earlier than the broker&#39;s timestamp. (Default: 9223372036854775807 (Long.MAX_VALUE)).
      * 
      */
     public Optional<Integer> logMessageTimestampBeforeMaxMs() {
@@ -678,35 +688,35 @@ public final class KafkaKafkaUserConfigKafka {
         return Optional.ofNullable(this.logPreallocate);
     }
     /**
-     * @return The maximum size of the log before deleting messages (Default: -1).
+     * @return The maximum size of the log before deleting messages (Default: `-1`).
      * 
      */
     public Optional<Integer> logRetentionBytes() {
         return Optional.ofNullable(this.logRetentionBytes);
     }
     /**
-     * @return The number of hours to keep a log file before deleting it. Use -1 for unlimited retention or 1 or higher. Setting 0 is invalid and prevents Kafka from starting. (Default: 168 hours, or 1 week).
+     * @return The number of hours to keep a log file before deleting it. Use `-1` for unlimited retention or 1 or higher. Setting 0 is invalid and prevents Kafka from starting. (Default: 168 hours, or 1 week).
      * 
      */
     public Optional<Integer> logRetentionHours() {
         return Optional.ofNullable(this.logRetentionHours);
     }
     /**
-     * @return The number of milliseconds to keep a log file before deleting it (in milliseconds), If not set, the value in log.retention.minutes is used. If set to -1, no time limit is applied. (Default: null, log.retention.hours applies).
+     * @return The number of milliseconds to keep a log file before deleting it (in milliseconds), If not set, the value in `log.retention.minutes` is used. If set to `-1`, no time limit is applied. (Default: null, `log.retention.hours` applies).
      * 
      */
     public Optional<Integer> logRetentionMs() {
         return Optional.ofNullable(this.logRetentionMs);
     }
     /**
-     * @return The maximum jitter to subtract from logRollTimeMillis (in milliseconds). If not set, the value in log.roll.jitter.hours is used (Default: null).
+     * @return The maximum jitter to subtract from logRollTimeMillis (in milliseconds). If not set, the value in `log.roll.jitter.hours` is used (Default: null).
      * 
      */
     public Optional<Integer> logRollJitterMs() {
         return Optional.ofNullable(this.logRollJitterMs);
     }
     /**
-     * @return The maximum time before a new log segment is rolled out (in milliseconds). (Default: null, log.roll.hours applies (Default: 168, 7 days)).
+     * @return The maximum time before a new log segment is rolled out (in milliseconds). (Default: null, `log.roll.hours` applies (Default: 168, 7 days)).
      * 
      */
     public Optional<Integer> logRollMs() {
@@ -748,7 +758,7 @@ public final class KafkaKafkaUserConfigKafka {
         return Optional.ofNullable(this.messageMaxBytes);
     }
     /**
-     * @return When a producer sets acks to `all` (or `-1`), min.insync.replicas specifies the minimum number of replicas that must acknowledge a write for the write to be considered successful. (Default: 1). Example: `1`.
+     * @return When a producer sets acks to `all` (or `-1`), `min.insync.replicas` specifies the minimum number of replicas that must acknowledge a write for the write to be considered successful. (Default: 1). Example: `1`.
      * 
      */
     public Optional<Integer> minInsyncReplicas() {
@@ -790,14 +800,28 @@ public final class KafkaKafkaUserConfigKafka {
         return Optional.ofNullable(this.replicaFetchResponseMaxBytes);
     }
     /**
-     * @return The (optional) comma-delimited setting for the broker to use to verify that the JWT was issued for one of the expected audiences. (Default: null).
+     * @return Accept tokens whatever their audience when `saslOauthbearerExpectedAudience` is not set. Either this or `saslOauthbearerExpectedAudience` is required when `saslOauthbearerJwksEndpointUrl` is set. Apache Kafka only has this option from version `4.4`: before that, the audience is not verified unless `saslOauthbearerExpectedAudience` is set (Default: false).
+     * 
+     */
+    public Optional<Boolean> saslOauthbearerAllowUnverifiedAudience() {
+        return Optional.ofNullable(this.saslOauthbearerAllowUnverifiedAudience);
+    }
+    /**
+     * @return Accept tokens whatever their issuer when `saslOauthbearerExpectedIssuer` is not set. Either this or `saslOauthbearerExpectedIssuer` is required when `saslOauthbearerJwksEndpointUrl` is set. Apache Kafka only has this option from version `4.4`: before that, the issuer is not verified unless `saslOauthbearerExpectedIssuer` is set (Default: false).
+     * 
+     */
+    public Optional<Boolean> saslOauthbearerAllowUnverifiedIssuer() {
+        return Optional.ofNullable(this.saslOauthbearerAllowUnverifiedIssuer);
+    }
+    /**
+     * @return The comma-delimited setting for the broker to use to verify that the JWT was issued for one of the expected audiences.
      * 
      */
     public Optional<String> saslOauthbearerExpectedAudience() {
         return Optional.ofNullable(this.saslOauthbearerExpectedAudience);
     }
     /**
-     * @return Optional setting for the broker to use to verify that the JWT was created by the expected issuer.(Default: null).
+     * @return The broker uses this setting to verify that the JWT was created by the expected issuer.
      * 
      */
     public Optional<String> saslOauthbearerExpectedIssuer() {
@@ -832,7 +856,7 @@ public final class KafkaKafkaUserConfigKafka {
         return Optional.ofNullable(this.transactionPartitionVerificationEnable);
     }
     /**
-     * @return The interval at which to remove transactions that have expired due to transactional.id.expiration.ms passing (Default: 3600000 ms (1 hour)).
+     * @return The interval at which to remove transactions that have expired due to `transactional.id.expiration.ms` passing (Default: 3600000 ms (1 hour)).
      * 
      */
     public Optional<Integer> transactionRemoveExpiredTransactionCleanupIntervalMs() {
@@ -916,6 +940,8 @@ public final class KafkaKafkaUserConfigKafka {
         private @Nullable Integer producerPurgatoryPurgeIntervalRequests;
         private @Nullable Integer replicaFetchMaxBytes;
         private @Nullable Integer replicaFetchResponseMaxBytes;
+        private @Nullable Boolean saslOauthbearerAllowUnverifiedAudience;
+        private @Nullable Boolean saslOauthbearerAllowUnverifiedIssuer;
         private @Nullable String saslOauthbearerExpectedAudience;
         private @Nullable String saslOauthbearerExpectedIssuer;
         private @Nullable String saslOauthbearerJwksEndpointUrl;
@@ -988,6 +1014,8 @@ public final class KafkaKafkaUserConfigKafka {
     	      this.producerPurgatoryPurgeIntervalRequests = defaults.producerPurgatoryPurgeIntervalRequests;
     	      this.replicaFetchMaxBytes = defaults.replicaFetchMaxBytes;
     	      this.replicaFetchResponseMaxBytes = defaults.replicaFetchResponseMaxBytes;
+    	      this.saslOauthbearerAllowUnverifiedAudience = defaults.saslOauthbearerAllowUnverifiedAudience;
+    	      this.saslOauthbearerAllowUnverifiedIssuer = defaults.saslOauthbearerAllowUnverifiedIssuer;
     	      this.saslOauthbearerExpectedAudience = defaults.saslOauthbearerExpectedAudience;
     	      this.saslOauthbearerExpectedIssuer = defaults.saslOauthbearerExpectedIssuer;
     	      this.saslOauthbearerJwksEndpointUrl = defaults.saslOauthbearerJwksEndpointUrl;
@@ -1365,6 +1393,18 @@ public final class KafkaKafkaUserConfigKafka {
             return this;
         }
         @CustomType.Setter
+        public Builder saslOauthbearerAllowUnverifiedAudience(@Nullable Boolean saslOauthbearerAllowUnverifiedAudience) {
+
+            this.saslOauthbearerAllowUnverifiedAudience = saslOauthbearerAllowUnverifiedAudience;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder saslOauthbearerAllowUnverifiedIssuer(@Nullable Boolean saslOauthbearerAllowUnverifiedIssuer) {
+
+            this.saslOauthbearerAllowUnverifiedIssuer = saslOauthbearerAllowUnverifiedIssuer;
+            return this;
+        }
+        @CustomType.Setter
         public Builder saslOauthbearerExpectedAudience(@Nullable String saslOauthbearerExpectedAudience) {
 
             this.saslOauthbearerExpectedAudience = saslOauthbearerExpectedAudience;
@@ -1475,6 +1515,8 @@ public final class KafkaKafkaUserConfigKafka {
             _resultValue.producerPurgatoryPurgeIntervalRequests = producerPurgatoryPurgeIntervalRequests;
             _resultValue.replicaFetchMaxBytes = replicaFetchMaxBytes;
             _resultValue.replicaFetchResponseMaxBytes = replicaFetchResponseMaxBytes;
+            _resultValue.saslOauthbearerAllowUnverifiedAudience = saslOauthbearerAllowUnverifiedAudience;
+            _resultValue.saslOauthbearerAllowUnverifiedIssuer = saslOauthbearerAllowUnverifiedIssuer;
             _resultValue.saslOauthbearerExpectedAudience = saslOauthbearerExpectedAudience;
             _resultValue.saslOauthbearerExpectedIssuer = saslOauthbearerExpectedIssuer;
             _resultValue.saslOauthbearerJwksEndpointUrl = saslOauthbearerJwksEndpointUrl;

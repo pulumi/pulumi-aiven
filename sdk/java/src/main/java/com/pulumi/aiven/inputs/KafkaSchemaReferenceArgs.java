@@ -16,14 +16,14 @@ public final class KafkaSchemaReferenceArgs extends com.pulumi.resources.Resourc
     public static final KafkaSchemaReferenceArgs Empty = new KafkaSchemaReferenceArgs();
 
     /**
-     * The name used to reference the provided subject and version. Maximum length: `1024`.
+     * The name used to reference the provided subject and version. Length must be between `1` and `1024`.
      * 
      */
     @Import(name="name", required=true)
     private Output<String> name;
 
     /**
-     * @return The name used to reference the provided subject and version. Maximum length: `1024`.
+     * @return The name used to reference the provided subject and version. Length must be between `1` and `1024`.
      * 
      */
     public Output<String> name() {
@@ -31,14 +31,14 @@ public final class KafkaSchemaReferenceArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * Subject. Maximum length: `1024`.
+     * Subject. Length must be between `1` and `1024`.
      * 
      */
     @Import(name="subject", required=true)
     private Output<String> subject;
 
     /**
-     * @return Subject. Maximum length: `1024`.
+     * @return Subject. Length must be between `1` and `1024`.
      * 
      */
     public Output<String> subject() {
@@ -87,7 +87,7 @@ public final class KafkaSchemaReferenceArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param name The name used to reference the provided subject and version. Maximum length: `1024`.
+         * @param name The name used to reference the provided subject and version. Length must be between `1` and `1024`.
          * 
          * @return builder
          * 
@@ -98,7 +98,7 @@ public final class KafkaSchemaReferenceArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param name The name used to reference the provided subject and version. Maximum length: `1024`.
+         * @param name The name used to reference the provided subject and version. Length must be between `1` and `1024`.
          * 
          * @return builder
          * 
@@ -108,7 +108,7 @@ public final class KafkaSchemaReferenceArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param subject Subject. Maximum length: `1024`.
+         * @param subject Subject. Length must be between `1` and `1024`.
          * 
          * @return builder
          * 
@@ -119,7 +119,7 @@ public final class KafkaSchemaReferenceArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param subject Subject. Maximum length: `1024`.
+         * @param subject Subject. Length must be between `1` and `1024`.
          * 
          * @return builder
          * 

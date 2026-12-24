@@ -12,7 +12,7 @@ namespace Pulumi.Aiven
     /// <summary>
     /// Creates and manages Kafka-native [access control lists](https://aiven.io/docs/products/kafka/concepts/acl) (ACLs) for an Aiven for Apache Kafka® service. ACLs control access to Kafka topics, consumer groups, clusters, and Schema Registry.
     /// 
-    /// Kafka-native ACLs provide advanced resource-level access control with fine-grained permissions, including `ALLOW` and `DENY` rules. For simplified topic-level control you can use Aiven ACLs. If this resource is missing (for example, after a service power off), it's removed from the state and a new create plan is generated.
+    /// Kafka-native ACLs provide advanced resource-level access control with fine-grained permissions, including `ALLOW` and `DENY` rules. For simplified topic-level control you can use Aiven ACLs. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
     /// 
     /// ## Example Usage
     /// 
@@ -52,6 +52,8 @@ namespace Pulumi.Aiven
     /// ```sh
     /// $ pulumi import aiven:index/kafkaNativeAcl:KafkaNativeAcl example PROJECT/SERVICE_NAME/ACL_ID
     /// ```
+    /// 
+    /// With Terraform 1.12 or later, you can also import using resource identity:
     /// </summary>
     [AivenResourceType("aiven:index/kafkaNativeAcl:KafkaNativeAcl")]
     public partial class KafkaNativeAcl : global::Pulumi.CustomResource
@@ -63,7 +65,7 @@ namespace Pulumi.Aiven
         public Output<string> AclId { get; private set; } = null!;
 
         /// <summary>
-        /// the host or `*` for all hosts. Maximum length: `256`. The default value is `*`. Changing this property forces recreation of the resource.
+        /// The host or `*` for all hosts. Maximum length: `256`. The default value is `*`. Changing this property forces recreation of the resource.
         /// </summary>
         [Output("host")]
         public Output<string> Host { get; private set; } = null!;
@@ -87,7 +89,7 @@ namespace Pulumi.Aiven
         public Output<string> PermissionType { get; private set; } = null!;
 
         /// <summary>
-        /// principal is in 'principalType:name' format. Maximum length: `256`. Changing this property forces recreation of the resource.
+        /// Principal is in `principalType:name` format. Maximum length: `256`. Changing this property forces recreation of the resource.
         /// </summary>
         [Output("principal")]
         public Output<string> Principal { get; private set; } = null!;
@@ -166,7 +168,7 @@ namespace Pulumi.Aiven
     public sealed class KafkaNativeAclArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// the host or `*` for all hosts. Maximum length: `256`. The default value is `*`. Changing this property forces recreation of the resource.
+        /// The host or `*` for all hosts. Maximum length: `256`. The default value is `*`. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("host")]
         public Input<string>? Host { get; set; }
@@ -190,7 +192,7 @@ namespace Pulumi.Aiven
         public Input<string> PermissionType { get; set; } = null!;
 
         /// <summary>
-        /// principal is in 'principalType:name' format. Maximum length: `256`. Changing this property forces recreation of the resource.
+        /// Principal is in `principalType:name` format. Maximum length: `256`. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("principal", required: true)]
         public Input<string> Principal { get; set; } = null!;
@@ -237,7 +239,7 @@ namespace Pulumi.Aiven
         public Input<string>? AclId { get; set; }
 
         /// <summary>
-        /// the host or `*` for all hosts. Maximum length: `256`. The default value is `*`. Changing this property forces recreation of the resource.
+        /// The host or `*` for all hosts. Maximum length: `256`. The default value is `*`. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("host")]
         public Input<string>? Host { get; set; }
@@ -261,7 +263,7 @@ namespace Pulumi.Aiven
         public Input<string>? PermissionType { get; set; }
 
         /// <summary>
-        /// principal is in 'principalType:name' format. Maximum length: `256`. Changing this property forces recreation of the resource.
+        /// Principal is in `principalType:name` format. Maximum length: `256`. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("principal")]
         public Input<string>? Principal { get; set; }

@@ -8,8 +8,6 @@ import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Integer;
 import java.lang.String;
 import java.util.Objects;
-import java.util.Optional;
-import javax.annotation.Nullable;
 
 @CustomType
 public final class GetServiceIntegrationEndpointExternalMysqlUserConfig {
@@ -29,10 +27,10 @@ public final class GetServiceIntegrationEndpointExternalMysqlUserConfig {
      */
     private Integer port;
     /**
-     * @return Enum: `verify-full`. SSL Mode. Default: `verify-full`.
+     * @return SSL Mode. The possible value is `verify-full`. The default value is `verify-full`.
      * 
      */
-    private @Nullable String sslMode;
+    private String sslMode;
     /**
      * @return SSL Root Cert. Example: `-----BEGIN CERTIFICATE-----
      * ...
@@ -40,7 +38,7 @@ public final class GetServiceIntegrationEndpointExternalMysqlUserConfig {
      * `.
      * 
      */
-    private @Nullable String sslRootCert;
+    private String sslRootCert;
     /**
      * @return User name. Example: `myname`.
      * 
@@ -70,11 +68,11 @@ public final class GetServiceIntegrationEndpointExternalMysqlUserConfig {
         return this.port;
     }
     /**
-     * @return Enum: `verify-full`. SSL Mode. Default: `verify-full`.
+     * @return SSL Mode. The possible value is `verify-full`. The default value is `verify-full`.
      * 
      */
-    public Optional<String> sslMode() {
-        return Optional.ofNullable(this.sslMode);
+    public String sslMode() {
+        return this.sslMode;
     }
     /**
      * @return SSL Root Cert. Example: `-----BEGIN CERTIFICATE-----
@@ -83,8 +81,8 @@ public final class GetServiceIntegrationEndpointExternalMysqlUserConfig {
      * `.
      * 
      */
-    public Optional<String> sslRootCert() {
-        return Optional.ofNullable(this.sslRootCert);
+    public String sslRootCert() {
+        return this.sslRootCert;
     }
     /**
      * @return User name. Example: `myname`.
@@ -106,8 +104,8 @@ public final class GetServiceIntegrationEndpointExternalMysqlUserConfig {
         private String host;
         private String password;
         private Integer port;
-        private @Nullable String sslMode;
-        private @Nullable String sslRootCert;
+        private String sslMode;
+        private String sslRootCert;
         private String username;
         public Builder() {}
         public Builder(GetServiceIntegrationEndpointExternalMysqlUserConfig defaults) {
@@ -145,14 +143,18 @@ public final class GetServiceIntegrationEndpointExternalMysqlUserConfig {
             return this;
         }
         @CustomType.Setter
-        public Builder sslMode(@Nullable String sslMode) {
-
+        public Builder sslMode(String sslMode) {
+            if (sslMode == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationEndpointExternalMysqlUserConfig", "sslMode");
+            }
             this.sslMode = sslMode;
             return this;
         }
         @CustomType.Setter
-        public Builder sslRootCert(@Nullable String sslRootCert) {
-
+        public Builder sslRootCert(String sslRootCert) {
+            if (sslRootCert == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationEndpointExternalMysqlUserConfig", "sslRootCert");
+            }
             this.sslRootCert = sslRootCert;
             return this;
         }

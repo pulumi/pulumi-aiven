@@ -16,7 +16,7 @@ import (
 //
 // Note! The `accounts` and `projects` lists are authoritative. This differs from the `avn byoc cloud permissions add`, which merges into the existing set.
 //
-// Create this resource after `ByocAwsEntity` and `ByocAwsProvision` so the custom cloud environment is active before permissions are granted. If this resource is missing (for example, after a service power off), it's removed from the state and a new create plan is generated.
+// Create this resource after `ByocAwsEntity` and `ByocAwsProvision` so the custom cloud environment is active before permissions are granted. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
 //
 // > **Beta resource**
 // This resource is in the beta stage and may change without notice. Set the `PROVIDER_AIVEN_ENABLE_BETA` environment variable to use the resource.
@@ -35,14 +35,14 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			exampleOrganization, err := aiven.NewOrganization(ctx, "example", &aiven.OrganizationArgs{
-//				Name: pulumi.String("Aiven Ltd"),
-//			})
+//			example, err := aiven.GetOrganization(ctx, &aiven.LookupOrganizationArgs{
+//				Name: pulumi.StringRef("Aiven Ltd"),
+//			}, nil)
 //			if err != nil {
 //				return err
 //			}
 //			exampleByocAwsEntity, err := aiven.NewByocAwsEntity(ctx, "example", &aiven.ByocAwsEntityArgs{
-//				OrganizationId:  exampleOrganization.ID(),
+//				OrganizationId:  pulumi.String(example.Id),
 //				CloudProvider:   pulumi.String("aws"),
 //				CloudRegion:     pulumi.String("eu-west-1"),
 //				DeploymentModel: pulumi.String("standard"),
@@ -53,7 +53,7 @@ import (
 //				return err
 //			}
 //			exampleByocAwsProvision, err := aiven.NewByocAwsProvision(ctx, "example", &aiven.ByocAwsProvisionArgs{
-//				OrganizationId:           exampleOrganization.ID(),
+//				OrganizationId:           pulumi.String(example.Id),
 //				CustomCloudEnvironmentId: exampleByocAwsEntity.CustomCloudEnvironmentId,
 //				AwsIamRoleArn:            pulumi.String("arn:aws:iam::012345678901:root"),
 //			})
@@ -61,7 +61,7 @@ import (
 //				return err
 //			}
 //			_, err = aiven.NewByocPermissions(ctx, "example", &aiven.ByocPermissionsArgs{
-//				OrganizationId:           exampleOrganization.ID(),
+//				OrganizationId:           pulumi.String(example.Id),
 //				CustomCloudEnvironmentId: exampleByocAwsProvision.CustomCloudEnvironmentId,
 //				Accounts: pulumi.StringArray{
 //					pulumi.String("a22ba494e096"),
@@ -86,12 +86,14 @@ import (
 // ```sh
 // $ pulumi import aiven:index/byocPermissions:ByocPermissions example ORGANIZATION_ID/CUSTOM_CLOUD_ENVIRONMENT_ID
 // ```
+//
+// With Terraform 1.12 or later, you can also import using resource identity:
 type ByocPermissions struct {
 	pulumi.CustomResourceState
 
 	// Accounts.
 	Accounts pulumi.StringArrayOutput `pulumi:"accounts"`
-	// ID of a custom cloud environment. Changing this property forces recreation of the resource.
+	// ID of a custom cloud environment. Must be a valid UUID. Changing this property forces recreation of the resource.
 	CustomCloudEnvironmentId pulumi.StringOutput `pulumi:"customCloudEnvironmentId"`
 	// ID of an organization. Changing this property forces recreation of the resource.
 	OrganizationId pulumi.StringOutput `pulumi:"organizationId"`
@@ -144,7 +146,7 @@ func GetByocPermissions(ctx *pulumi.Context,
 type byocPermissionsState struct {
 	// Accounts.
 	Accounts []string `pulumi:"accounts"`
-	// ID of a custom cloud environment. Changing this property forces recreation of the resource.
+	// ID of a custom cloud environment. Must be a valid UUID. Changing this property forces recreation of the resource.
 	CustomCloudEnvironmentId *string `pulumi:"customCloudEnvironmentId"`
 	// ID of an organization. Changing this property forces recreation of the resource.
 	OrganizationId *string `pulumi:"organizationId"`
@@ -156,7 +158,7 @@ type byocPermissionsState struct {
 type ByocPermissionsState struct {
 	// Accounts.
 	Accounts pulumi.StringArrayInput
-	// ID of a custom cloud environment. Changing this property forces recreation of the resource.
+	// ID of a custom cloud environment. Must be a valid UUID. Changing this property forces recreation of the resource.
 	CustomCloudEnvironmentId pulumi.StringPtrInput
 	// ID of an organization. Changing this property forces recreation of the resource.
 	OrganizationId pulumi.StringPtrInput
@@ -178,7 +180,7 @@ func ByocPermissionsExists(ctx *pulumi.Context,
 type byocPermissionsArgs struct {
 	// Accounts.
 	Accounts []string `pulumi:"accounts"`
-	// ID of a custom cloud environment. Changing this property forces recreation of the resource.
+	// ID of a custom cloud environment. Must be a valid UUID. Changing this property forces recreation of the resource.
 	CustomCloudEnvironmentId string `pulumi:"customCloudEnvironmentId"`
 	// ID of an organization. Changing this property forces recreation of the resource.
 	OrganizationId string `pulumi:"organizationId"`
@@ -191,7 +193,7 @@ type byocPermissionsArgs struct {
 type ByocPermissionsArgs struct {
 	// Accounts.
 	Accounts pulumi.StringArrayInput
-	// ID of a custom cloud environment. Changing this property forces recreation of the resource.
+	// ID of a custom cloud environment. Must be a valid UUID. Changing this property forces recreation of the resource.
 	CustomCloudEnvironmentId pulumi.StringInput
 	// ID of an organization. Changing this property forces recreation of the resource.
 	OrganizationId pulumi.StringInput
@@ -292,7 +294,7 @@ func (o ByocPermissionsOutput) Accounts() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *ByocPermissions) pulumi.StringArrayOutput { return v.Accounts }).(pulumi.StringArrayOutput)
 }
 
-// ID of a custom cloud environment. Changing this property forces recreation of the resource.
+// ID of a custom cloud environment. Must be a valid UUID. Changing this property forces recreation of the resource.
 func (o ByocPermissionsOutput) CustomCloudEnvironmentId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ByocPermissions) pulumi.StringOutput { return v.CustomCloudEnvironmentId }).(pulumi.StringOutput)
 }

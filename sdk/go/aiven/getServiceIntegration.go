@@ -29,9 +29,9 @@ import (
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := aiven.GetServiceIntegration(ctx, &aiven.LookupServiceIntegrationArgs{
 //				Project:                exampleProject.Project,
-//				DestinationServiceName: exampleThanos.ServiceName,
-//				IntegrationType:        "metrics",
-//				SourceServiceName:      exampleKafka.ServiceName,
+//				DestinationServiceName: pulumi.StringRef(exampleThanos.ServiceName),
+//				IntegrationType:        pulumi.StringRef("metrics"),
+//				SourceServiceName:      pulumi.StringRef(exampleKafka.ServiceName),
 //			}, nil)
 //			if err != nil {
 //				return err
@@ -53,18 +53,6 @@ func LookupServiceIntegration(ctx *pulumi.Context, args *LookupServiceIntegratio
 
 // A collection of arguments for invoking getServiceIntegration.
 type LookupServiceIntegrationArgs struct {
-	// Destination service for the integration.
-	DestinationServiceName string `pulumi:"destinationServiceName"`
-	// Type of the service integration. The possible values are `alertTriageKafka`, `alertmanager`, `autoscaler`, `caching`, `clickhouseCredentials`, `clickhouseKafka`, `clickhousePostgresql`, `dashboard`, `datadog`, `datahubMetadataIngestion`, `datasource`, `disasterRecovery`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalElasticsearchLogs`, `externalGoogleCloudLogging`, `externalOpensearchLogs`, `flink`, `flinkExternalBigquery`, `flinkExternalKafka`, `flinkExternalPostgresql`, `internalConnectivity`, `jolokia`, `kafkaConnect`, `kafkaConnectPostgresql`, `kafkaLogs`, `kafkaMirrormaker`, `logs`, `metrics`, `opensearchCrossClusterReplication`, `opensearchCrossClusterSearch`, `opentelemetry`, `pgForAnalyticsCredentials`, `postgresqlClickhouseCdc`, `prometheus`, `readReplica`, `rsyslog`, `schemaRegistryProxy`, `serviceComposition`, `stresstester`, `thanosDistributedQuery`, `thanosMigrate`, `thanosObjectStorage`, `thanoscompactor`, `thanosquery`, `thanosruler`, `thanosstore`, `vector` and `vmalert`.
-	IntegrationType string `pulumi:"integrationType"`
-	// Project the integration belongs to.
-	Project string `pulumi:"project"`
-	// Source service for the integration (if any)
-	SourceServiceName string `pulumi:"sourceServiceName"`
-}
-
-// A collection of values returned by getServiceIntegration.
-type LookupServiceIntegrationResult struct {
 	// ClickhouseCredentials user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
 	ClickhouseCredentialsUserConfigs []GetServiceIntegrationClickhouseCredentialsUserConfig `pulumi:"clickhouseCredentialsUserConfigs"`
 	// ClickhouseKafka user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
@@ -73,12 +61,8 @@ type LookupServiceIntegrationResult struct {
 	ClickhousePostgresqlUserConfigs []GetServiceIntegrationClickhousePostgresqlUserConfig `pulumi:"clickhousePostgresqlUserConfigs"`
 	// Datadog user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
 	DatadogUserConfigs []GetServiceIntegrationDatadogUserConfig `pulumi:"datadogUserConfigs"`
-	// Destination endpoint for the integration.
-	DestinationEndpointId string `pulumi:"destinationEndpointId"`
-	// Destination service for the integration.
-	DestinationServiceName string `pulumi:"destinationServiceName"`
-	// Destination service project name
-	DestinationServiceProject string `pulumi:"destinationServiceProject"`
+	// Destination service name. Provide either `integrationId`, or all of `destinationServiceName`, `integrationType` and `sourceServiceName` together.
+	DestinationServiceName *string `pulumi:"destinationServiceName"`
 	// ExternalAwsCloudwatchLogs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
 	ExternalAwsCloudwatchLogsUserConfigs []GetServiceIntegrationExternalAwsCloudwatchLogsUserConfig `pulumi:"externalAwsCloudwatchLogsUserConfigs"`
 	// ExternalAwsCloudwatchMetrics user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
@@ -89,11 +73,70 @@ type LookupServiceIntegrationResult struct {
 	ExternalOpensearchLogsUserConfigs []GetServiceIntegrationExternalOpensearchLogsUserConfig `pulumi:"externalOpensearchLogsUserConfigs"`
 	// FlinkExternalPostgresql user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
 	FlinkExternalPostgresqlUserConfigs []GetServiceIntegrationFlinkExternalPostgresqlUserConfig `pulumi:"flinkExternalPostgresqlUserConfigs"`
-	// The provider-assigned unique ID for this managed resource.
+	// Integration ID. Provide either `integrationId`, or all of `destinationServiceName`, `integrationType` and `sourceServiceName` together.
+	IntegrationId *string `pulumi:"integrationId"`
+	// Service integration type. The possible values are `alertTriageKafka`, `alertmanager`, `autoscaler`, `caching`, `clickhouseCredentials`, `clickhouseKafka`, `clickhousePostgresql`, `contextCatalogPostgresql`, `dashboard`, `datadog`, `datahubMetadataIngestion`, `datasource`, `disasterRecovery`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalElasticsearchLogs`, `externalGoogleCloudLogging`, `externalOpensearchLogs`, `flink`, `flinkExternalBigquery`, `flinkExternalKafka`, `flinkExternalPostgresql`, `internalConnectivity`, `jolokia`, `kafkaConnect`, `kafkaConnectPostgresql`, `kafkaLogs`, `kafkaMirrormaker`, `logs`, `metrics`, `opensearchCrossClusterReplication`, `opensearchCrossClusterSearch`, `opentelemetry`, `pgForAnalyticsCredentials`, `postgresqlClickhouseCdc`, `prometheus`, `readReplica`, `rsyslog`, `schemaRegistryProxy`, `serviceComposition`, `stresstester`, `thanosDistributedQuery`, `thanosMigrate`, `thanosObjectStorage`, `thanoscompactor`, `thanosquery`, `thanosruler`, `thanosstore`, `vector` and `vmalert`. Provide either `integrationId`, or all of `destinationServiceName`, `integrationType` and `sourceServiceName` together.
+	IntegrationType *string `pulumi:"integrationType"`
+	// KafkaConnect user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+	KafkaConnectUserConfigs []GetServiceIntegrationKafkaConnectUserConfig `pulumi:"kafkaConnectUserConfigs"`
+	// KafkaLogs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+	KafkaLogsUserConfigs []GetServiceIntegrationKafkaLogsUserConfig `pulumi:"kafkaLogsUserConfigs"`
+	// KafkaMirrormaker user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+	KafkaMirrormakerUserConfigs []GetServiceIntegrationKafkaMirrormakerUserConfig `pulumi:"kafkaMirrormakerUserConfigs"`
+	// Logs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+	LogsUserConfigs []GetServiceIntegrationLogsUserConfig `pulumi:"logsUserConfigs"`
+	// Metrics user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+	MetricsUserConfigs []GetServiceIntegrationMetricsUserConfig `pulumi:"metricsUserConfigs"`
+	// Project name.
+	Project string `pulumi:"project"`
+	// Prometheus user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+	PrometheusUserConfigs []GetServiceIntegrationPrometheusUserConfig `pulumi:"prometheusUserConfigs"`
+	// Rsyslog user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+	RsyslogUserConfigs []GetServiceIntegrationRsyslogUserConfig `pulumi:"rsyslogUserConfigs"`
+	// Source service name. Provide either `integrationId`, or all of `destinationServiceName`, `integrationType` and `sourceServiceName` together.
+	SourceServiceName *string                        `pulumi:"sourceServiceName"`
+	Timeouts          *GetServiceIntegrationTimeouts `pulumi:"timeouts"`
+}
+
+// A collection of values returned by getServiceIntegration.
+type LookupServiceIntegrationResult struct {
+	// True when integration is active.
+	Active bool `pulumi:"active"`
+	// ClickhouseCredentials user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+	ClickhouseCredentialsUserConfigs []GetServiceIntegrationClickhouseCredentialsUserConfig `pulumi:"clickhouseCredentialsUserConfigs"`
+	// ClickhouseKafka user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+	ClickhouseKafkaUserConfigs []GetServiceIntegrationClickhouseKafkaUserConfig `pulumi:"clickhouseKafkaUserConfigs"`
+	// ClickhousePostgresql user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+	ClickhousePostgresqlUserConfigs []GetServiceIntegrationClickhousePostgresqlUserConfig `pulumi:"clickhousePostgresqlUserConfigs"`
+	// Datadog user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+	DatadogUserConfigs []GetServiceIntegrationDatadogUserConfig `pulumi:"datadogUserConfigs"`
+	// Description of the integration.
+	Description string `pulumi:"description"`
+	// Integration destination endpoint ID. The field conflicts with `destinationServiceName`.
+	DestinationEndpointId string `pulumi:"destinationEndpointId"`
+	// Destination endpoint name.
+	DestinationEndpointName string `pulumi:"destinationEndpointName"`
+	// Destination service name. Provide either `integrationId`, or all of `destinationServiceName`, `integrationType` and `sourceServiceName` together.
+	DestinationServiceName string `pulumi:"destinationServiceName"`
+	// Destination service project name. Defaults to `project`.
+	DestinationServiceProject string `pulumi:"destinationServiceProject"`
+	// Service type code.
+	DestinationServiceType string `pulumi:"destinationServiceType"`
+	// ExternalAwsCloudwatchLogs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+	ExternalAwsCloudwatchLogsUserConfigs []GetServiceIntegrationExternalAwsCloudwatchLogsUserConfig `pulumi:"externalAwsCloudwatchLogsUserConfigs"`
+	// ExternalAwsCloudwatchMetrics user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+	ExternalAwsCloudwatchMetricsUserConfigs []GetServiceIntegrationExternalAwsCloudwatchMetricsUserConfig `pulumi:"externalAwsCloudwatchMetricsUserConfigs"`
+	// ExternalElasticsearchLogs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+	ExternalElasticsearchLogsUserConfigs []GetServiceIntegrationExternalElasticsearchLogsUserConfig `pulumi:"externalElasticsearchLogsUserConfigs"`
+	// ExternalOpensearchLogs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+	ExternalOpensearchLogsUserConfigs []GetServiceIntegrationExternalOpensearchLogsUserConfig `pulumi:"externalOpensearchLogsUserConfigs"`
+	// FlinkExternalPostgresql user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+	FlinkExternalPostgresqlUserConfigs []GetServiceIntegrationFlinkExternalPostgresqlUserConfig `pulumi:"flinkExternalPostgresqlUserConfigs"`
+	// Resource ID composed as: `project/integration_id`.
 	Id string `pulumi:"id"`
-	// The ID of the Aiven service integration.
+	// Integration ID. Provide either `integrationId`, or all of `destinationServiceName`, `integrationType` and `sourceServiceName` together.
 	IntegrationId string `pulumi:"integrationId"`
-	// Type of the service integration. The possible values are `alertTriageKafka`, `alertmanager`, `autoscaler`, `caching`, `clickhouseCredentials`, `clickhouseKafka`, `clickhousePostgresql`, `dashboard`, `datadog`, `datahubMetadataIngestion`, `datasource`, `disasterRecovery`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalElasticsearchLogs`, `externalGoogleCloudLogging`, `externalOpensearchLogs`, `flink`, `flinkExternalBigquery`, `flinkExternalKafka`, `flinkExternalPostgresql`, `internalConnectivity`, `jolokia`, `kafkaConnect`, `kafkaConnectPostgresql`, `kafkaLogs`, `kafkaMirrormaker`, `logs`, `metrics`, `opensearchCrossClusterReplication`, `opensearchCrossClusterSearch`, `opentelemetry`, `pgForAnalyticsCredentials`, `postgresqlClickhouseCdc`, `prometheus`, `readReplica`, `rsyslog`, `schemaRegistryProxy`, `serviceComposition`, `stresstester`, `thanosDistributedQuery`, `thanosMigrate`, `thanosObjectStorage`, `thanoscompactor`, `thanosquery`, `thanosruler`, `thanosstore`, `vector` and `vmalert`.
+	// Service integration type. The possible values are `alertTriageKafka`, `alertmanager`, `autoscaler`, `caching`, `clickhouseCredentials`, `clickhouseKafka`, `clickhousePostgresql`, `contextCatalogPostgresql`, `dashboard`, `datadog`, `datahubMetadataIngestion`, `datasource`, `disasterRecovery`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalElasticsearchLogs`, `externalGoogleCloudLogging`, `externalOpensearchLogs`, `flink`, `flinkExternalBigquery`, `flinkExternalKafka`, `flinkExternalPostgresql`, `internalConnectivity`, `jolokia`, `kafkaConnect`, `kafkaConnectPostgresql`, `kafkaLogs`, `kafkaMirrormaker`, `logs`, `metrics`, `opensearchCrossClusterReplication`, `opensearchCrossClusterSearch`, `opentelemetry`, `pgForAnalyticsCredentials`, `postgresqlClickhouseCdc`, `prometheus`, `readReplica`, `rsyslog`, `schemaRegistryProxy`, `serviceComposition`, `stresstester`, `thanosDistributedQuery`, `thanosMigrate`, `thanosObjectStorage`, `thanoscompactor`, `thanosquery`, `thanosruler`, `thanosstore`, `vector` and `vmalert`. Provide either `integrationId`, or all of `destinationServiceName`, `integrationType` and `sourceServiceName` together.
 	IntegrationType string `pulumi:"integrationType"`
 	// KafkaConnect user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
 	KafkaConnectUserConfigs []GetServiceIntegrationKafkaConnectUserConfig `pulumi:"kafkaConnectUserConfigs"`
@@ -105,18 +148,23 @@ type LookupServiceIntegrationResult struct {
 	LogsUserConfigs []GetServiceIntegrationLogsUserConfig `pulumi:"logsUserConfigs"`
 	// Metrics user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
 	MetricsUserConfigs []GetServiceIntegrationMetricsUserConfig `pulumi:"metricsUserConfigs"`
-	// Project the integration belongs to.
+	// Project name.
 	Project string `pulumi:"project"`
 	// Prometheus user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
 	PrometheusUserConfigs []GetServiceIntegrationPrometheusUserConfig `pulumi:"prometheusUserConfigs"`
 	// Rsyslog user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
 	RsyslogUserConfigs []GetServiceIntegrationRsyslogUserConfig `pulumi:"rsyslogUserConfigs"`
-	// Source endpoint for the integration.
+	// Integration source endpoint ID. The field conflicts with `sourceServiceName`.
 	SourceEndpointId string `pulumi:"sourceEndpointId"`
-	// Source service for the integration (if any)
+	// Source endpoint name.
+	SourceEndpointName string `pulumi:"sourceEndpointName"`
+	// Source service name. Provide either `integrationId`, or all of `destinationServiceName`, `integrationType` and `sourceServiceName` together.
 	SourceServiceName string `pulumi:"sourceServiceName"`
-	// Source service project name
+	// Source service project name. Defaults to `project`.
 	SourceServiceProject string `pulumi:"sourceServiceProject"`
+	// Service type code.
+	SourceServiceType string                         `pulumi:"sourceServiceType"`
+	Timeouts          *GetServiceIntegrationTimeouts `pulumi:"timeouts"`
 }
 
 func LookupServiceIntegrationOutput(ctx *pulumi.Context, args LookupServiceIntegrationOutputArgs, opts ...pulumi.InvokeOption) LookupServiceIntegrationResultOutput {
@@ -126,14 +174,49 @@ func LookupServiceIntegrationOutput(ctx *pulumi.Context, args LookupServiceInteg
 
 // A collection of arguments for invoking getServiceIntegration.
 type LookupServiceIntegrationOutputArgs struct {
-	// Destination service for the integration.
-	DestinationServiceName pulumi.StringInput `pulumi:"destinationServiceName"`
-	// Type of the service integration. The possible values are `alertTriageKafka`, `alertmanager`, `autoscaler`, `caching`, `clickhouseCredentials`, `clickhouseKafka`, `clickhousePostgresql`, `dashboard`, `datadog`, `datahubMetadataIngestion`, `datasource`, `disasterRecovery`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalElasticsearchLogs`, `externalGoogleCloudLogging`, `externalOpensearchLogs`, `flink`, `flinkExternalBigquery`, `flinkExternalKafka`, `flinkExternalPostgresql`, `internalConnectivity`, `jolokia`, `kafkaConnect`, `kafkaConnectPostgresql`, `kafkaLogs`, `kafkaMirrormaker`, `logs`, `metrics`, `opensearchCrossClusterReplication`, `opensearchCrossClusterSearch`, `opentelemetry`, `pgForAnalyticsCredentials`, `postgresqlClickhouseCdc`, `prometheus`, `readReplica`, `rsyslog`, `schemaRegistryProxy`, `serviceComposition`, `stresstester`, `thanosDistributedQuery`, `thanosMigrate`, `thanosObjectStorage`, `thanoscompactor`, `thanosquery`, `thanosruler`, `thanosstore`, `vector` and `vmalert`.
-	IntegrationType pulumi.StringInput `pulumi:"integrationType"`
-	// Project the integration belongs to.
+	// ClickhouseCredentials user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+	ClickhouseCredentialsUserConfigs GetServiceIntegrationClickhouseCredentialsUserConfigArrayInput `pulumi:"clickhouseCredentialsUserConfigs"`
+	// ClickhouseKafka user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+	ClickhouseKafkaUserConfigs GetServiceIntegrationClickhouseKafkaUserConfigArrayInput `pulumi:"clickhouseKafkaUserConfigs"`
+	// ClickhousePostgresql user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+	ClickhousePostgresqlUserConfigs GetServiceIntegrationClickhousePostgresqlUserConfigArrayInput `pulumi:"clickhousePostgresqlUserConfigs"`
+	// Datadog user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+	DatadogUserConfigs GetServiceIntegrationDatadogUserConfigArrayInput `pulumi:"datadogUserConfigs"`
+	// Destination service name. Provide either `integrationId`, or all of `destinationServiceName`, `integrationType` and `sourceServiceName` together.
+	DestinationServiceName pulumi.StringPtrInput `pulumi:"destinationServiceName"`
+	// ExternalAwsCloudwatchLogs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+	ExternalAwsCloudwatchLogsUserConfigs GetServiceIntegrationExternalAwsCloudwatchLogsUserConfigArrayInput `pulumi:"externalAwsCloudwatchLogsUserConfigs"`
+	// ExternalAwsCloudwatchMetrics user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+	ExternalAwsCloudwatchMetricsUserConfigs GetServiceIntegrationExternalAwsCloudwatchMetricsUserConfigArrayInput `pulumi:"externalAwsCloudwatchMetricsUserConfigs"`
+	// ExternalElasticsearchLogs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+	ExternalElasticsearchLogsUserConfigs GetServiceIntegrationExternalElasticsearchLogsUserConfigArrayInput `pulumi:"externalElasticsearchLogsUserConfigs"`
+	// ExternalOpensearchLogs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+	ExternalOpensearchLogsUserConfigs GetServiceIntegrationExternalOpensearchLogsUserConfigArrayInput `pulumi:"externalOpensearchLogsUserConfigs"`
+	// FlinkExternalPostgresql user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+	FlinkExternalPostgresqlUserConfigs GetServiceIntegrationFlinkExternalPostgresqlUserConfigArrayInput `pulumi:"flinkExternalPostgresqlUserConfigs"`
+	// Integration ID. Provide either `integrationId`, or all of `destinationServiceName`, `integrationType` and `sourceServiceName` together.
+	IntegrationId pulumi.StringPtrInput `pulumi:"integrationId"`
+	// Service integration type. The possible values are `alertTriageKafka`, `alertmanager`, `autoscaler`, `caching`, `clickhouseCredentials`, `clickhouseKafka`, `clickhousePostgresql`, `contextCatalogPostgresql`, `dashboard`, `datadog`, `datahubMetadataIngestion`, `datasource`, `disasterRecovery`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalElasticsearchLogs`, `externalGoogleCloudLogging`, `externalOpensearchLogs`, `flink`, `flinkExternalBigquery`, `flinkExternalKafka`, `flinkExternalPostgresql`, `internalConnectivity`, `jolokia`, `kafkaConnect`, `kafkaConnectPostgresql`, `kafkaLogs`, `kafkaMirrormaker`, `logs`, `metrics`, `opensearchCrossClusterReplication`, `opensearchCrossClusterSearch`, `opentelemetry`, `pgForAnalyticsCredentials`, `postgresqlClickhouseCdc`, `prometheus`, `readReplica`, `rsyslog`, `schemaRegistryProxy`, `serviceComposition`, `stresstester`, `thanosDistributedQuery`, `thanosMigrate`, `thanosObjectStorage`, `thanoscompactor`, `thanosquery`, `thanosruler`, `thanosstore`, `vector` and `vmalert`. Provide either `integrationId`, or all of `destinationServiceName`, `integrationType` and `sourceServiceName` together.
+	IntegrationType pulumi.StringPtrInput `pulumi:"integrationType"`
+	// KafkaConnect user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+	KafkaConnectUserConfigs GetServiceIntegrationKafkaConnectUserConfigArrayInput `pulumi:"kafkaConnectUserConfigs"`
+	// KafkaLogs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+	KafkaLogsUserConfigs GetServiceIntegrationKafkaLogsUserConfigArrayInput `pulumi:"kafkaLogsUserConfigs"`
+	// KafkaMirrormaker user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+	KafkaMirrormakerUserConfigs GetServiceIntegrationKafkaMirrormakerUserConfigArrayInput `pulumi:"kafkaMirrormakerUserConfigs"`
+	// Logs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+	LogsUserConfigs GetServiceIntegrationLogsUserConfigArrayInput `pulumi:"logsUserConfigs"`
+	// Metrics user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+	MetricsUserConfigs GetServiceIntegrationMetricsUserConfigArrayInput `pulumi:"metricsUserConfigs"`
+	// Project name.
 	Project pulumi.StringInput `pulumi:"project"`
-	// Source service for the integration (if any)
-	SourceServiceName pulumi.StringInput `pulumi:"sourceServiceName"`
+	// Prometheus user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+	PrometheusUserConfigs GetServiceIntegrationPrometheusUserConfigArrayInput `pulumi:"prometheusUserConfigs"`
+	// Rsyslog user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+	RsyslogUserConfigs GetServiceIntegrationRsyslogUserConfigArrayInput `pulumi:"rsyslogUserConfigs"`
+	// Source service name. Provide either `integrationId`, or all of `destinationServiceName`, `integrationType` and `sourceServiceName` together.
+	SourceServiceName pulumi.StringPtrInput                 `pulumi:"sourceServiceName"`
+	Timeouts          GetServiceIntegrationTimeoutsPtrInput `pulumi:"timeouts"`
 }
 
 func (LookupServiceIntegrationOutputArgs) ElementType() reflect.Type {
@@ -153,6 +236,11 @@ func (o LookupServiceIntegrationResultOutput) ToLookupServiceIntegrationResultOu
 
 func (o LookupServiceIntegrationResultOutput) ToLookupServiceIntegrationResultOutputWithContext(ctx context.Context) LookupServiceIntegrationResultOutput {
 	return o
+}
+
+// True when integration is active.
+func (o LookupServiceIntegrationResultOutput) Active() pulumi.BoolOutput {
+	return o.ApplyT(func(v LookupServiceIntegrationResult) bool { return v.Active }).(pulumi.BoolOutput)
 }
 
 // ClickhouseCredentials user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
@@ -183,19 +271,34 @@ func (o LookupServiceIntegrationResultOutput) DatadogUserConfigs() GetServiceInt
 	}).(GetServiceIntegrationDatadogUserConfigArrayOutput)
 }
 
-// Destination endpoint for the integration.
+// Description of the integration.
+func (o LookupServiceIntegrationResultOutput) Description() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupServiceIntegrationResult) string { return v.Description }).(pulumi.StringOutput)
+}
+
+// Integration destination endpoint ID. The field conflicts with `destinationServiceName`.
 func (o LookupServiceIntegrationResultOutput) DestinationEndpointId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupServiceIntegrationResult) string { return v.DestinationEndpointId }).(pulumi.StringOutput)
 }
 
-// Destination service for the integration.
+// Destination endpoint name.
+func (o LookupServiceIntegrationResultOutput) DestinationEndpointName() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupServiceIntegrationResult) string { return v.DestinationEndpointName }).(pulumi.StringOutput)
+}
+
+// Destination service name. Provide either `integrationId`, or all of `destinationServiceName`, `integrationType` and `sourceServiceName` together.
 func (o LookupServiceIntegrationResultOutput) DestinationServiceName() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupServiceIntegrationResult) string { return v.DestinationServiceName }).(pulumi.StringOutput)
 }
 
-// Destination service project name
+// Destination service project name. Defaults to `project`.
 func (o LookupServiceIntegrationResultOutput) DestinationServiceProject() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupServiceIntegrationResult) string { return v.DestinationServiceProject }).(pulumi.StringOutput)
+}
+
+// Service type code.
+func (o LookupServiceIntegrationResultOutput) DestinationServiceType() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupServiceIntegrationResult) string { return v.DestinationServiceType }).(pulumi.StringOutput)
 }
 
 // ExternalAwsCloudwatchLogs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
@@ -233,17 +336,17 @@ func (o LookupServiceIntegrationResultOutput) FlinkExternalPostgresqlUserConfigs
 	}).(GetServiceIntegrationFlinkExternalPostgresqlUserConfigArrayOutput)
 }
 
-// The provider-assigned unique ID for this managed resource.
+// Resource ID composed as: `project/integration_id`.
 func (o LookupServiceIntegrationResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupServiceIntegrationResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The ID of the Aiven service integration.
+// Integration ID. Provide either `integrationId`, or all of `destinationServiceName`, `integrationType` and `sourceServiceName` together.
 func (o LookupServiceIntegrationResultOutput) IntegrationId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupServiceIntegrationResult) string { return v.IntegrationId }).(pulumi.StringOutput)
 }
 
-// Type of the service integration. The possible values are `alertTriageKafka`, `alertmanager`, `autoscaler`, `caching`, `clickhouseCredentials`, `clickhouseKafka`, `clickhousePostgresql`, `dashboard`, `datadog`, `datahubMetadataIngestion`, `datasource`, `disasterRecovery`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalElasticsearchLogs`, `externalGoogleCloudLogging`, `externalOpensearchLogs`, `flink`, `flinkExternalBigquery`, `flinkExternalKafka`, `flinkExternalPostgresql`, `internalConnectivity`, `jolokia`, `kafkaConnect`, `kafkaConnectPostgresql`, `kafkaLogs`, `kafkaMirrormaker`, `logs`, `metrics`, `opensearchCrossClusterReplication`, `opensearchCrossClusterSearch`, `opentelemetry`, `pgForAnalyticsCredentials`, `postgresqlClickhouseCdc`, `prometheus`, `readReplica`, `rsyslog`, `schemaRegistryProxy`, `serviceComposition`, `stresstester`, `thanosDistributedQuery`, `thanosMigrate`, `thanosObjectStorage`, `thanoscompactor`, `thanosquery`, `thanosruler`, `thanosstore`, `vector` and `vmalert`.
+// Service integration type. The possible values are `alertTriageKafka`, `alertmanager`, `autoscaler`, `caching`, `clickhouseCredentials`, `clickhouseKafka`, `clickhousePostgresql`, `contextCatalogPostgresql`, `dashboard`, `datadog`, `datahubMetadataIngestion`, `datasource`, `disasterRecovery`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalElasticsearchLogs`, `externalGoogleCloudLogging`, `externalOpensearchLogs`, `flink`, `flinkExternalBigquery`, `flinkExternalKafka`, `flinkExternalPostgresql`, `internalConnectivity`, `jolokia`, `kafkaConnect`, `kafkaConnectPostgresql`, `kafkaLogs`, `kafkaMirrormaker`, `logs`, `metrics`, `opensearchCrossClusterReplication`, `opensearchCrossClusterSearch`, `opentelemetry`, `pgForAnalyticsCredentials`, `postgresqlClickhouseCdc`, `prometheus`, `readReplica`, `rsyslog`, `schemaRegistryProxy`, `serviceComposition`, `stresstester`, `thanosDistributedQuery`, `thanosMigrate`, `thanosObjectStorage`, `thanoscompactor`, `thanosquery`, `thanosruler`, `thanosstore`, `vector` and `vmalert`. Provide either `integrationId`, or all of `destinationServiceName`, `integrationType` and `sourceServiceName` together.
 func (o LookupServiceIntegrationResultOutput) IntegrationType() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupServiceIntegrationResult) string { return v.IntegrationType }).(pulumi.StringOutput)
 }
@@ -281,7 +384,7 @@ func (o LookupServiceIntegrationResultOutput) MetricsUserConfigs() GetServiceInt
 	}).(GetServiceIntegrationMetricsUserConfigArrayOutput)
 }
 
-// Project the integration belongs to.
+// Project name.
 func (o LookupServiceIntegrationResultOutput) Project() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupServiceIntegrationResult) string { return v.Project }).(pulumi.StringOutput)
 }
@@ -300,19 +403,33 @@ func (o LookupServiceIntegrationResultOutput) RsyslogUserConfigs() GetServiceInt
 	}).(GetServiceIntegrationRsyslogUserConfigArrayOutput)
 }
 
-// Source endpoint for the integration.
+// Integration source endpoint ID. The field conflicts with `sourceServiceName`.
 func (o LookupServiceIntegrationResultOutput) SourceEndpointId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupServiceIntegrationResult) string { return v.SourceEndpointId }).(pulumi.StringOutput)
 }
 
-// Source service for the integration (if any)
+// Source endpoint name.
+func (o LookupServiceIntegrationResultOutput) SourceEndpointName() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupServiceIntegrationResult) string { return v.SourceEndpointName }).(pulumi.StringOutput)
+}
+
+// Source service name. Provide either `integrationId`, or all of `destinationServiceName`, `integrationType` and `sourceServiceName` together.
 func (o LookupServiceIntegrationResultOutput) SourceServiceName() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupServiceIntegrationResult) string { return v.SourceServiceName }).(pulumi.StringOutput)
 }
 
-// Source service project name
+// Source service project name. Defaults to `project`.
 func (o LookupServiceIntegrationResultOutput) SourceServiceProject() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupServiceIntegrationResult) string { return v.SourceServiceProject }).(pulumi.StringOutput)
+}
+
+// Service type code.
+func (o LookupServiceIntegrationResultOutput) SourceServiceType() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupServiceIntegrationResult) string { return v.SourceServiceType }).(pulumi.StringOutput)
+}
+
+func (o LookupServiceIntegrationResultOutput) Timeouts() GetServiceIntegrationTimeoutsPtrOutput {
+	return o.ApplyT(func(v LookupServiceIntegrationResult) *GetServiceIntegrationTimeouts { return v.Timeouts }).(GetServiceIntegrationTimeoutsPtrOutput)
 }
 
 func init() {

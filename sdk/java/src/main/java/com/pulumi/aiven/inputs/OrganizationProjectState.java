@@ -35,14 +35,14 @@ public final class OrganizationProjectState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * Billing group ID to assign to the project. It&#39;s required when moving projects between organizations. Minimum length: `1`.
+     * Billing group ID to assign to the project. It&#39;s required when moving projects between organizations. Must be a valid UUID.
      * 
      */
     @Import(name="billingGroupId")
     private @Nullable Output<String> billingGroupId;
 
     /**
-     * @return Billing group ID to assign to the project. It&#39;s required when moving projects between organizations. Minimum length: `1`.
+     * @return Billing group ID to assign to the project. It&#39;s required when moving projects between organizations. Must be a valid UUID.
      * 
      */
     public Optional<Output<String>> billingGroupId() {
@@ -110,14 +110,14 @@ public final class OrganizationProjectState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * Tags are key-value pairs that allow you to categorize projects.
+     * Tags are key-value pairs that allow you to categorize projects
      * 
      */
     @Import(name="tags")
     private @Nullable Output<List<OrganizationProjectTagArgs>> tags;
 
     /**
-     * @return Tags are key-value pairs that allow you to categorize projects.
+     * @return Tags are key-value pairs that allow you to categorize projects
      * 
      */
     public Optional<Output<List<OrganizationProjectTagArgs>>> tags() {
@@ -200,7 +200,7 @@ public final class OrganizationProjectState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param billingGroupId Billing group ID to assign to the project. It&#39;s required when moving projects between organizations. Minimum length: `1`.
+         * @param billingGroupId Billing group ID to assign to the project. It&#39;s required when moving projects between organizations. Must be a valid UUID.
          * 
          * @return builder
          * 
@@ -211,7 +211,7 @@ public final class OrganizationProjectState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param billingGroupId Billing group ID to assign to the project. It&#39;s required when moving projects between organizations. Minimum length: `1`.
+         * @param billingGroupId Billing group ID to assign to the project. It&#39;s required when moving projects between organizations. Must be a valid UUID.
          * 
          * @return builder
          * 
@@ -305,7 +305,7 @@ public final class OrganizationProjectState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param tags Tags are key-value pairs that allow you to categorize projects.
+         * @param tags Tags are key-value pairs that allow you to categorize projects
          * 
          * @return builder
          * 
@@ -316,7 +316,7 @@ public final class OrganizationProjectState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param tags Tags are key-value pairs that allow you to categorize projects.
+         * @param tags Tags are key-value pairs that allow you to categorize projects
          * 
          * @return builder
          * 
@@ -326,7 +326,7 @@ public final class OrganizationProjectState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param tags Tags are key-value pairs that allow you to categorize projects.
+         * @param tags Tags are key-value pairs that allow you to categorize projects
          * 
          * @return builder
          * 

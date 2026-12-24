@@ -212,68 +212,6 @@
                 "current": "aiven:index/connectionPool:ConnectionPool",
                 "majorVersion": 6
             },
-            "aiven_dragonfly": {
-                "current": "aiven:index/dragonfly:Dragonfly",
-                "majorVersion": 6,
-                "fields": {
-                    "components": {
-                        "maxItemsOne": false
-                    },
-                    "dragonfly": {
-                        "maxItemsOne": true,
-                        "elem": {
-                            "fields": {
-                                "slave_uris": {
-                                    "maxItemsOne": false
-                                },
-                                "uris": {
-                                    "maxItemsOne": false
-                                }
-                            }
-                        }
-                    },
-                    "dragonfly_user_config": {
-                        "maxItemsOne": true,
-                        "elem": {
-                            "fields": {
-                                "ip_filter": {
-                                    "maxItemsOne": false
-                                },
-                                "ip_filter_object": {
-                                    "maxItemsOne": false
-                                },
-                                "ip_filter_string": {
-                                    "maxItemsOne": false
-                                },
-                                "migration": {
-                                    "maxItemsOne": true
-                                },
-                                "private_access": {
-                                    "maxItemsOne": true
-                                },
-                                "privatelink_access": {
-                                    "maxItemsOne": true
-                                },
-                                "public_access": {
-                                    "maxItemsOne": true
-                                }
-                            }
-                        }
-                    },
-                    "service_integrations": {
-                        "maxItemsOne": false
-                    },
-                    "static_ips": {
-                        "maxItemsOne": false
-                    },
-                    "tag": {
-                        "maxItemsOne": false
-                    },
-                    "tech_emails": {
-                        "maxItemsOne": false
-                    }
-                }
-            },
             "aiven_flink": {
                 "current": "aiven:index/flink:Flink",
                 "majorVersion": 6,
@@ -464,6 +402,9 @@
                                                 "maxItemsOne": false
                                             },
                                             "allowed_groups": {
+                                                "maxItemsOne": false
+                                            },
+                                            "org_mapping": {
                                                 "maxItemsOne": false
                                             }
                                         }
@@ -1361,6 +1302,9 @@
                                 "pg": {
                                     "maxItemsOne": true
                                 },
+                                "pg_cron": {
+                                    "maxItemsOne": true
+                                },
                                 "pg_qualstats": {
                                     "maxItemsOne": true
                                 },
@@ -1907,6 +1851,9 @@
                                 },
                                 "public_access": {
                                     "maxItemsOne": true
+                                },
+                                "valkey_modules_enabled": {
+                                    "maxItemsOne": false
                                 }
                             }
                         }
@@ -1924,6 +1871,9 @@
                         "maxItemsOne": false
                     },
                     "valkey_acl_commands": {
+                        "maxItemsOne": false
+                    },
+                    "valkey_acl_databases": {
                         "maxItemsOne": false
                     },
                     "valkey_acl_keys": {
@@ -2103,68 +2053,6 @@
                 "current": "aiven:index/getConnectionPool:getConnectionPool",
                 "majorVersion": 6
             },
-            "aiven_dragonfly": {
-                "current": "aiven:index/getDragonfly:getDragonfly",
-                "majorVersion": 6,
-                "fields": {
-                    "components": {
-                        "maxItemsOne": false
-                    },
-                    "dragonfly": {
-                        "maxItemsOne": false,
-                        "elem": {
-                            "fields": {
-                                "slave_uris": {
-                                    "maxItemsOne": false
-                                },
-                                "uris": {
-                                    "maxItemsOne": false
-                                }
-                            }
-                        }
-                    },
-                    "dragonfly_user_config": {
-                        "maxItemsOne": false,
-                        "elem": {
-                            "fields": {
-                                "ip_filter": {
-                                    "maxItemsOne": false
-                                },
-                                "ip_filter_object": {
-                                    "maxItemsOne": false
-                                },
-                                "ip_filter_string": {
-                                    "maxItemsOne": false
-                                },
-                                "migration": {
-                                    "maxItemsOne": true
-                                },
-                                "private_access": {
-                                    "maxItemsOne": true
-                                },
-                                "privatelink_access": {
-                                    "maxItemsOne": true
-                                },
-                                "public_access": {
-                                    "maxItemsOne": true
-                                }
-                            }
-                        }
-                    },
-                    "service_integrations": {
-                        "maxItemsOne": false
-                    },
-                    "static_ips": {
-                        "maxItemsOne": false
-                    },
-                    "tag": {
-                        "maxItemsOne": false
-                    },
-                    "tech_emails": {
-                        "maxItemsOne": false
-                    }
-                }
-            },
             "aiven_external_identity": {
                 "current": "aiven:index/getExternalIdentity:getExternalIdentity",
                 "majorVersion": 6
@@ -2291,6 +2179,9 @@
                                                 "maxItemsOne": false
                                             },
                                             "allowed_groups": {
+                                                "maxItemsOne": false
+                                            },
+                                            "org_mapping": {
                                                 "maxItemsOne": false
                                             }
                                         }
@@ -2692,12 +2583,7 @@
             },
             "aiven_kafka_schema_configuration": {
                 "current": "aiven:index/getKafkaSchemaConfiguration:getKafkaSchemaConfiguration",
-                "majorVersion": 6,
-                "fields": {
-                    "references": {
-                        "maxItemsOne": false
-                    }
-                }
+                "majorVersion": 6
             },
             "aiven_kafka_schema_registry_acl": {
                 "current": "aiven:index/getKafkaSchemaRegistryAcl:getKafkaSchemaRegistryAcl",
@@ -3226,6 +3112,9 @@
                                     "maxItemsOne": true
                                 },
                                 "pg": {
+                                    "maxItemsOne": true
+                                },
+                                "pg_cron": {
                                     "maxItemsOne": true
                                 },
                                 "pg_qualstats": {
@@ -3797,6 +3686,9 @@
                                 },
                                 "public_access": {
                                     "maxItemsOne": true
+                                },
+                                "valkey_modules_enabled": {
+                                    "maxItemsOne": false
                                 }
                             }
                         }
@@ -3814,6 +3706,9 @@
                         "maxItemsOne": false
                     },
                     "valkey_acl_commands": {
+                        "maxItemsOne": false
+                    },
+                    "valkey_acl_databases": {
                         "maxItemsOne": false
                     },
                     "valkey_acl_keys": {
@@ -3835,14 +3730,31 @@
                     "opensearch": false
                 }
             }
+        },
+        "datasources": {
+            "aiven_service_integration": {
+                "maxItemsOneOverrides": {
+                    "clickhouse_kafka_user_config.$.tables.$.materialized_view": true,
+                    "datadog_user_config.$.opensearch": true,
+                    "datadog_user_config.$.redis": true,
+                    "kafka_connect_user_config.$.kafka_connect": true,
+                    "kafka_mirrormaker_user_config.$.kafka_mirrormaker": true,
+                    "metrics_user_config.$.source_mysql": true,
+                    "metrics_user_config.$.source_mysql.$.telegraf": true,
+                    "prometheus_user_config.$.source_mysql": true,
+                    "prometheus_user_config.$.source_mysql.$.telegraf": true
+                }
+            }
         }
     },
     "default-resource-schema-fixups": {
         "resources": {
             "aiven_aws_org_vpc_peering_connection": {},
             "aiven_aws_privatelink": {},
+            "aiven_aws_vpc_peering_connection": {},
             "aiven_azure_org_vpc_peering_connection": {},
             "aiven_azure_privatelink": {},
+            "aiven_azure_vpc_peering_connection": {},
             "aiven_billing_group": {},
             "aiven_byoc_aws_entity": {},
             "aiven_byoc_aws_provision": {},
@@ -3858,10 +3770,15 @@
             "aiven_flink_jar_application_version": {},
             "aiven_gcp_org_vpc_peering_connection": {},
             "aiven_gcp_privatelink": {},
+            "aiven_gcp_privatelink_connection_approval": {},
+            "aiven_gcp_vpc_peering_connection": {},
             "aiven_governance_access": {},
             "aiven_kafka_acl": {},
             "aiven_kafka_connect_custom_plugin_file": {},
             "aiven_kafka_native_acl": {},
+            "aiven_kafka_quota": {},
+            "aiven_kafka_schema": {},
+            "aiven_kafka_schema_configuration": {},
             "aiven_kafka_schema_registry_acl": {},
             "aiven_kafka_topic": {},
             "aiven_kafka_user": {},
@@ -3885,6 +3802,8 @@
             "aiven_pg_database": {},
             "aiven_pg_user": {},
             "aiven_project_vpc": {},
+            "aiven_service_integration": {},
+            "aiven_service_integration_endpoint": {},
             "aiven_static_ip": {},
             "aiven_transit_gateway_vpc_attachment": {},
             "aiven_upgrade_step": {},
@@ -3900,11 +3819,11 @@
             "aiven:index/accountTeamProject:AccountTeamProject": 0,
             "aiven:index/awsOrgVpcPeeringConnection:AwsOrgVpcPeeringConnection": 1,
             "aiven:index/awsPrivatelink:AwsPrivatelink": 1,
-            "aiven:index/awsVpcPeeringConnection:AwsVpcPeeringConnection": 0,
+            "aiven:index/awsVpcPeeringConnection:AwsVpcPeeringConnection": 1,
             "aiven:index/azureOrgVpcPeeringConnection:AzureOrgVpcPeeringConnection": 1,
             "aiven:index/azurePrivatelink:AzurePrivatelink": 1,
             "aiven:index/azurePrivatelinkConnectionApproval:AzurePrivatelinkConnectionApproval": 0,
-            "aiven:index/azureVpcPeeringConnection:AzureVpcPeeringConnection": 0,
+            "aiven:index/azureVpcPeeringConnection:AzureVpcPeeringConnection": 1,
             "aiven:index/billingGroup:BillingGroup": 1,
             "aiven:index/byocAwsEntity:ByocAwsEntity": 1,
             "aiven:index/byocAwsProvision:ByocAwsProvision": 1,
@@ -3916,7 +3835,6 @@
             "aiven:index/clickhouseUser:ClickhouseUser": 1,
             "aiven:index/cmk:Cmk": 1,
             "aiven:index/connectionPool:ConnectionPool": 1,
-            "aiven:index/dragonfly:Dragonfly": 0,
             "aiven:index/flink:Flink": 0,
             "aiven:index/flinkApplication:FlinkApplication": 1,
             "aiven:index/flinkApplicationDeployment:FlinkApplicationDeployment": 1,
@@ -3926,8 +3844,8 @@
             "aiven:index/flinkJarApplicationVersion:FlinkJarApplicationVersion": 1,
             "aiven:index/gcpOrgVpcPeeringConnection:GcpOrgVpcPeeringConnection": 1,
             "aiven:index/gcpPrivatelink:GcpPrivatelink": 1,
-            "aiven:index/gcpPrivatelinkConnectionApproval:GcpPrivatelinkConnectionApproval": 0,
-            "aiven:index/gcpVpcPeeringConnection:GcpVpcPeeringConnection": 0,
+            "aiven:index/gcpPrivatelinkConnectionApproval:GcpPrivatelinkConnectionApproval": 1,
+            "aiven:index/gcpVpcPeeringConnection:GcpVpcPeeringConnection": 1,
             "aiven:index/governanceAccess:GovernanceAccess": 1,
             "aiven:index/grafana:Grafana": 0,
             "aiven:index/kafka:Kafka": 0,
@@ -3937,9 +3855,9 @@
             "aiven:index/kafkaConnector:KafkaConnector": 0,
             "aiven:index/kafkaMirrorMaker:KafkaMirrorMaker": 0,
             "aiven:index/kafkaNativeAcl:KafkaNativeAcl": 1,
-            "aiven:index/kafkaQuota:KafkaQuota": 0,
-            "aiven:index/kafkaSchema:KafkaSchema": 0,
-            "aiven:index/kafkaSchemaConfiguration:KafkaSchemaConfiguration": 0,
+            "aiven:index/kafkaQuota:KafkaQuota": 1,
+            "aiven:index/kafkaSchema:KafkaSchema": 1,
+            "aiven:index/kafkaSchemaConfiguration:KafkaSchemaConfiguration": 1,
             "aiven:index/kafkaSchemaRegistryAcl:KafkaSchemaRegistryAcl": 1,
             "aiven:index/kafkaTopic:KafkaTopic": 1,
             "aiven:index/kafkaUser:KafkaUser": 1,
@@ -3971,8 +3889,8 @@
             "aiven:index/project:Project": 0,
             "aiven:index/projectUser:ProjectUser": 0,
             "aiven:index/projectVpc:ProjectVpc": 1,
-            "aiven:index/serviceIntegration:ServiceIntegration": 0,
-            "aiven:index/serviceIntegrationEndpoint:ServiceIntegrationEndpoint": 0,
+            "aiven:index/serviceIntegration:ServiceIntegration": 1,
+            "aiven:index/serviceIntegrationEndpoint:ServiceIntegrationEndpoint": 1,
             "aiven:index/staticIp:StaticIp": 1,
             "aiven:index/thanos:Thanos": 0,
             "aiven:index/transitGatewayVpcAttachment:TransitGatewayVpcAttachment": 1,
@@ -3988,10 +3906,10 @@
             "aiven:index/getAccountTeamProject:getAccountTeamProject": 0,
             "aiven:index/getAwsOrgVpcPeeringConnection:getAwsOrgVpcPeeringConnection": 1,
             "aiven:index/getAwsPrivatelink:getAwsPrivatelink": 1,
-            "aiven:index/getAwsVpcPeeringConnection:getAwsVpcPeeringConnection": 0,
+            "aiven:index/getAwsVpcPeeringConnection:getAwsVpcPeeringConnection": 1,
             "aiven:index/getAzureOrgVpcPeeringConnection:getAzureOrgVpcPeeringConnection": 1,
             "aiven:index/getAzurePrivatelink:getAzurePrivatelink": 1,
-            "aiven:index/getAzureVpcPeeringConnection:getAzureVpcPeeringConnection": 0,
+            "aiven:index/getAzureVpcPeeringConnection:getAzureVpcPeeringConnection": 1,
             "aiven:index/getBillingGroup:getBillingGroup": 1,
             "aiven:index/getClickhouse:getClickhouse": 0,
             "aiven:index/getClickhouseDatabase:getClickhouseDatabase": 1,
@@ -4001,22 +3919,21 @@
             "aiven:index/getCmkAccessorGcp:getCmkAccessorGcp": 1,
             "aiven:index/getCmkAccessorOci:getCmkAccessorOci": 1,
             "aiven:index/getConnectionPool:getConnectionPool": 1,
-            "aiven:index/getDragonfly:getDragonfly": 0,
             "aiven:index/getExternalIdentity:getExternalIdentity": 1,
             "aiven:index/getFlink:getFlink": 0,
             "aiven:index/getFlinkApplication:getFlinkApplication": 1,
             "aiven:index/getFlinkApplicationVersion:getFlinkApplicationVersion": 0,
             "aiven:index/getGcpOrgVpcPeeringConnection:getGcpOrgVpcPeeringConnection": 1,
             "aiven:index/getGcpPrivatelink:getGcpPrivatelink": 1,
-            "aiven:index/getGcpVpcPeeringConnection:getGcpVpcPeeringConnection": 0,
+            "aiven:index/getGcpVpcPeeringConnection:getGcpVpcPeeringConnection": 1,
             "aiven:index/getGrafana:getGrafana": 0,
             "aiven:index/getKafka:getKafka": 0,
             "aiven:index/getKafkaAcl:getKafkaAcl": 1,
             "aiven:index/getKafkaConnect:getKafkaConnect": 0,
             "aiven:index/getKafkaConnector:getKafkaConnector": 0,
             "aiven:index/getKafkaMirrorMaker:getKafkaMirrorMaker": 0,
-            "aiven:index/getKafkaSchema:getKafkaSchema": 0,
-            "aiven:index/getKafkaSchemaConfiguration:getKafkaSchemaConfiguration": 0,
+            "aiven:index/getKafkaSchema:getKafkaSchema": 1,
+            "aiven:index/getKafkaSchemaConfiguration:getKafkaSchemaConfiguration": 1,
             "aiven:index/getKafkaSchemaRegistryAcl:getKafkaSchemaRegistryAcl": 1,
             "aiven:index/getKafkaTopic:getKafkaTopic": 1,
             "aiven:index/getKafkaTopicList:getKafkaTopicList": 1,
@@ -4051,8 +3968,8 @@
             "aiven:index/getProjectUser:getProjectUser": 0,
             "aiven:index/getProjectVpc:getProjectVpc": 1,
             "aiven:index/getServiceComponent:getServiceComponent": 0,
-            "aiven:index/getServiceIntegration:getServiceIntegration": 0,
-            "aiven:index/getServiceIntegrationEndpoint:getServiceIntegrationEndpoint": 0,
+            "aiven:index/getServiceIntegration:getServiceIntegration": 1,
+            "aiven:index/getServiceIntegrationEndpoint:getServiceIntegrationEndpoint": 1,
             "aiven:index/getServiceList:getServiceList": 1,
             "aiven:index/getServicePlan:getServicePlan": 1,
             "aiven:index/getServicePlanList:getServicePlanList": 1,

@@ -15,14 +15,14 @@ public final class ServiceIntegrationClickhouseCredentialsUserConfigGrantArgs ex
     public static final ServiceIntegrationClickhouseCredentialsUserConfigGrantArgs Empty = new ServiceIntegrationClickhouseCredentialsUserConfigGrantArgs();
 
     /**
-     * User or role to assign the grant to. Example: `alice`.
+     * User or role to assign the grant to. Length must be between `1` and `64`. Example: `alice`.
      * 
      */
     @Import(name="user", required=true)
     private Output<String> user;
 
     /**
-     * @return User or role to assign the grant to. Example: `alice`.
+     * @return User or role to assign the grant to. Length must be between `1` and `64`. Example: `alice`.
      * 
      */
     public Output<String> user() {
@@ -54,7 +54,7 @@ public final class ServiceIntegrationClickhouseCredentialsUserConfigGrantArgs ex
         }
 
         /**
-         * @param user User or role to assign the grant to. Example: `alice`.
+         * @param user User or role to assign the grant to. Length must be between `1` and `64`. Example: `alice`.
          * 
          * @return builder
          * 
@@ -65,7 +65,7 @@ public final class ServiceIntegrationClickhouseCredentialsUserConfigGrantArgs ex
         }
 
         /**
-         * @param user User or role to assign the grant to. Example: `alice`.
+         * @param user User or role to assign the grant to. Length must be between `1` and `64`. Example: `alice`.
          * 
          * @return builder
          * 

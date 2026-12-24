@@ -10,7 +10,7 @@ using Pulumi.Serialization;
 namespace Pulumi.Aiven
 {
     /// <summary>
-    /// Creates and manages an Aiven for Apache Kafka® or Aiven for Apache Kafka® Connect service user. If this resource is missing (for example, after a service power off), it's removed from the state and a new create plan is generated.
+    /// Creates and manages an Aiven for Apache Kafka® or Aiven for Apache Kafka® Connect service user. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
     /// 
     /// ## Example Usage
     /// 
@@ -46,6 +46,8 @@ namespace Pulumi.Aiven
     /// ```sh
     /// $ pulumi import aiven:index/kafkaUser:KafkaUser example PROJECT/SERVICE_NAME/USERNAME
     /// ```
+    /// 
+    /// With Terraform 1.12 or later, you can also import using resource identity:
     /// </summary>
     [AivenResourceType("aiven:index/kafkaUser:KafkaUser")]
     public partial class KafkaUser : global::Pulumi.CustomResource
@@ -69,7 +71,7 @@ namespace Pulumi.Aiven
         public Output<string> Password { get; private set; } = null!;
 
         /// <summary>
-        /// The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. 'unknown' is reported when the hash is missing or uses an unrecognised format. The possible values are `Md5`, `scram-sha-256` and `Unknown`.
+        /// The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. `Unknown` is reported when the hash is missing or uses an unrecognised format. The possible values are `Md5`, `scram-sha-256` and `Unknown`.
         /// </summary>
         [Output("passwordEncryptionType")]
         public Output<string> PasswordEncryptionType { get; private set; } = null!;
@@ -109,7 +111,7 @@ namespace Pulumi.Aiven
         public Output<string> Type { get; private set; } = null!;
 
         /// <summary>
-        /// Account username. Maximum length: `64`. Changing this property forces recreation of the resource.
+        /// Service username. Maximum length: `64`. Changing this property forces recreation of the resource.
         /// </summary>
         [Output("username")]
         public Output<string> Username { get; private set; } = null!;
@@ -222,7 +224,7 @@ namespace Pulumi.Aiven
         public Input<Inputs.KafkaUserTimeoutsArgs>? Timeouts { get; set; }
 
         /// <summary>
-        /// Account username. Maximum length: `64`. Changing this property forces recreation of the resource.
+        /// Service username. Maximum length: `64`. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("username", required: true)]
         public Input<string> Username { get; set; } = null!;
@@ -284,7 +286,7 @@ namespace Pulumi.Aiven
         }
 
         /// <summary>
-        /// The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. 'unknown' is reported when the hash is missing or uses an unrecognised format. The possible values are `Md5`, `scram-sha-256` and `Unknown`.
+        /// The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. `Unknown` is reported when the hash is missing or uses an unrecognised format. The possible values are `Md5`, `scram-sha-256` and `Unknown`.
         /// </summary>
         [Input("passwordEncryptionType")]
         public Input<string>? PasswordEncryptionType { get; set; }
@@ -334,7 +336,7 @@ namespace Pulumi.Aiven
         public Input<string>? Type { get; set; }
 
         /// <summary>
-        /// Account username. Maximum length: `64`. Changing this property forces recreation of the resource.
+        /// Service username. Maximum length: `64`. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("username")]
         public Input<string>? Username { get; set; }

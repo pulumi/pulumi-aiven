@@ -5,6 +5,7 @@ package com.pulumi.aiven.outputs;
 
 import com.pulumi.aiven.outputs.GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormaker;
 import com.pulumi.core.annotations.CustomType;
+import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
 import java.util.Objects;
 import java.util.Optional;
@@ -16,7 +17,7 @@ public final class GetServiceIntegrationKafkaMirrormakerUserConfig {
      * @return The alias under which the Kafka cluster is known to MirrorMaker. Can contain the following symbols: ASCII alphanumerics, `.`, `_`, and `-`. Example: `kafka-abc`.
      * 
      */
-    private @Nullable String clusterAlias;
+    private String clusterAlias;
     /**
      * @return Kafka MirrorMaker configuration values
      * 
@@ -28,8 +29,8 @@ public final class GetServiceIntegrationKafkaMirrormakerUserConfig {
      * @return The alias under which the Kafka cluster is known to MirrorMaker. Can contain the following symbols: ASCII alphanumerics, `.`, `_`, and `-`. Example: `kafka-abc`.
      * 
      */
-    public Optional<String> clusterAlias() {
-        return Optional.ofNullable(this.clusterAlias);
+    public String clusterAlias() {
+        return this.clusterAlias;
     }
     /**
      * @return Kafka MirrorMaker configuration values
@@ -48,7 +49,7 @@ public final class GetServiceIntegrationKafkaMirrormakerUserConfig {
     }
     @CustomType.Builder
     public static final class Builder {
-        private @Nullable String clusterAlias;
+        private String clusterAlias;
         private @Nullable GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormaker kafkaMirrormaker;
         public Builder() {}
         public Builder(GetServiceIntegrationKafkaMirrormakerUserConfig defaults) {
@@ -58,8 +59,10 @@ public final class GetServiceIntegrationKafkaMirrormakerUserConfig {
         }
 
         @CustomType.Setter
-        public Builder clusterAlias(@Nullable String clusterAlias) {
-
+        public Builder clusterAlias(String clusterAlias) {
+            if (clusterAlias == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationKafkaMirrormakerUserConfig", "clusterAlias");
+            }
             this.clusterAlias = clusterAlias;
             return this;
         }

@@ -7,7 +7,7 @@ import * as outputs from "./types/output";
 import * as utilities from "./utilities";
 
 /**
- * Creates and manages an Aiven for Apache Kafka® [topic](https://aiven.io/docs/products/kafka/concepts). If this resource is missing (for example, after a service power off), it's removed from the state and a new create plan is generated.
+ * Creates and manages an Aiven for Apache Kafka® [topic](https://aiven.io/docs/products/kafka/concepts). If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
  *
  * ## Example Usage
  *
@@ -20,9 +20,8 @@ import * as utilities from "./utilities";
  *     plan: "business-4",
  *     serviceName: "example-kafka",
  * });
- * const exampleOrganization = new aiven.Organization("example", {name: "Aiven Ltd"});
  * const exampleOrganizationUserGroup = new aiven.OrganizationUserGroup("example", {
- *     organizationId: exampleOrganization.id,
+ *     organizationId: "org1a23f456789",
  *     description: "The group of admins for the organization",
  *     name: "Admin Users",
  * });
@@ -78,6 +77,8 @@ import * as utilities from "./utilities";
  * ```sh
  * $ pulumi import aiven:index/kafkaTopic:KafkaTopic example PROJECT/SERVICE_NAME/TOPIC_NAME
  * ```
+ *
+ * With Terraform 1.12 or later, you can also import using resource identity:
  */
 export class KafkaTopic extends pulumi.CustomResource {
     /**
@@ -119,7 +120,7 @@ export class KafkaTopic extends pulumi.CustomResource {
     }
 
     /**
-     * [Advanced parameters](https://aiven.io/docs/products/kafka/reference/advanced-params) to configure topics. Removing the block won't reset the topic configuration to default values. Instead, the topic will retain its last known configuration.
+     * [Advanced parameters](https://aiven.io/docs/products/kafka/reference/advanced-params) to configure topics. Removing the block won't reset the topic configuration to default values. Instead, the topic will retain its last known configuration
      */
     declare public readonly config: pulumi.Output<outputs.KafkaTopicConfig | undefined>;
     /**
@@ -143,11 +144,11 @@ export class KafkaTopic extends pulumi.CustomResource {
      */
     declare public readonly serviceName: pulumi.Output<string>;
     /**
-     * Topic tags.
+     * Topic tags
      */
     declare public readonly tags: pulumi.Output<outputs.KafkaTopicTag[] | undefined>;
     /**
-     * Client-side deletion protection that prevents the resource from being deleted by Terraform. **Resource can still be deleted in the Aiven Console**. The default value is `false`. **Deprecated**: Instead, use `preventDestroy`
+     * Client-side deletion protection that prevents the resource from being deleted by Terraform. **Resource can still be deleted in the Aiven Console**. The default value is `false`. **Deprecated**: Instead, use `preventDestroy`.
      *
      * @deprecated Instead, use [`preventDestroy`](https://developer.hashicorp.com/terraform/tutorials/state/resource-lifecycle#prevent-resource-deletion)
      */
@@ -225,7 +226,7 @@ export class KafkaTopic extends pulumi.CustomResource {
  */
 export interface KafkaTopicState {
     /**
-     * [Advanced parameters](https://aiven.io/docs/products/kafka/reference/advanced-params) to configure topics. Removing the block won't reset the topic configuration to default values. Instead, the topic will retain its last known configuration.
+     * [Advanced parameters](https://aiven.io/docs/products/kafka/reference/advanced-params) to configure topics. Removing the block won't reset the topic configuration to default values. Instead, the topic will retain its last known configuration
      */
     config?: pulumi.Input<inputs.KafkaTopicConfig | undefined>;
     /**
@@ -249,11 +250,11 @@ export interface KafkaTopicState {
      */
     serviceName?: pulumi.Input<string | undefined>;
     /**
-     * Topic tags.
+     * Topic tags
      */
     tags?: pulumi.Input<pulumi.Input<inputs.KafkaTopicTag>[] | undefined>;
     /**
-     * Client-side deletion protection that prevents the resource from being deleted by Terraform. **Resource can still be deleted in the Aiven Console**. The default value is `false`. **Deprecated**: Instead, use `preventDestroy`
+     * Client-side deletion protection that prevents the resource from being deleted by Terraform. **Resource can still be deleted in the Aiven Console**. The default value is `false`. **Deprecated**: Instead, use `preventDestroy`.
      *
      * @deprecated Instead, use [`preventDestroy`](https://developer.hashicorp.com/terraform/tutorials/state/resource-lifecycle#prevent-resource-deletion)
      */
@@ -274,7 +275,7 @@ export interface KafkaTopicState {
  */
 export interface KafkaTopicArgs {
     /**
-     * [Advanced parameters](https://aiven.io/docs/products/kafka/reference/advanced-params) to configure topics. Removing the block won't reset the topic configuration to default values. Instead, the topic will retain its last known configuration.
+     * [Advanced parameters](https://aiven.io/docs/products/kafka/reference/advanced-params) to configure topics. Removing the block won't reset the topic configuration to default values. Instead, the topic will retain its last known configuration
      */
     config?: pulumi.Input<inputs.KafkaTopicConfig | undefined>;
     /**
@@ -298,11 +299,11 @@ export interface KafkaTopicArgs {
      */
     serviceName: pulumi.Input<string>;
     /**
-     * Topic tags.
+     * Topic tags
      */
     tags?: pulumi.Input<pulumi.Input<inputs.KafkaTopicTag>[] | undefined>;
     /**
-     * Client-side deletion protection that prevents the resource from being deleted by Terraform. **Resource can still be deleted in the Aiven Console**. The default value is `false`. **Deprecated**: Instead, use `preventDestroy`
+     * Client-side deletion protection that prevents the resource from being deleted by Terraform. **Resource can still be deleted in the Aiven Console**. The default value is `false`. **Deprecated**: Instead, use `preventDestroy`.
      *
      * @deprecated Instead, use [`preventDestroy`](https://developer.hashicorp.com/terraform/tutorials/state/resource-lifecycle#prevent-resource-deletion)
      */

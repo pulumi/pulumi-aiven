@@ -56,7 +56,7 @@ type GetKafkaTopicListArgs struct {
 	// Service name.
 	ServiceName string                     `pulumi:"serviceName"`
 	Timeouts    *GetKafkaTopicListTimeouts `pulumi:"timeouts"`
-	// List of Kafka topics.
+	// List of Kafka topics
 	Topics []GetKafkaTopicListTopic `pulumi:"topics"`
 }
 
@@ -69,7 +69,7 @@ type GetKafkaTopicListResult struct {
 	// Service name.
 	ServiceName string                     `pulumi:"serviceName"`
 	Timeouts    *GetKafkaTopicListTimeouts `pulumi:"timeouts"`
-	// List of Kafka topics.
+	// List of Kafka topics
 	Topics []GetKafkaTopicListTopic `pulumi:"topics"`
 }
 
@@ -85,7 +85,7 @@ type GetKafkaTopicListOutputArgs struct {
 	// Service name.
 	ServiceName pulumi.StringInput                `pulumi:"serviceName"`
 	Timeouts    GetKafkaTopicListTimeoutsPtrInput `pulumi:"timeouts"`
-	// List of Kafka topics.
+	// List of Kafka topics
 	Topics GetKafkaTopicListTopicArrayInput `pulumi:"topics"`
 }
 
@@ -127,7 +127,7 @@ func (o GetKafkaTopicListResultOutput) Timeouts() GetKafkaTopicListTimeoutsPtrOu
 	return o.ApplyT(func(v GetKafkaTopicListResult) *GetKafkaTopicListTimeouts { return v.Timeouts }).(GetKafkaTopicListTimeoutsPtrOutput)
 }
 
-// List of Kafka topics.
+// List of Kafka topics
 func (o GetKafkaTopicListResultOutput) Topics() GetKafkaTopicListTopicArrayOutput {
 	return o.ApplyT(func(v GetKafkaTopicListResult) []GetKafkaTopicListTopic { return v.Topics }).(GetKafkaTopicListTopicArrayOutput)
 }

@@ -31,7 +31,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := aiven.GetBillingGroup(ctx, &aiven.LookupBillingGroupArgs{
-//				BillingGroupId: "1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d",
+//				BillingGroupId: "1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d",
 //			}, nil)
 //			if err != nil {
 //				return err
@@ -84,7 +84,7 @@ type LookupBillingGroupResult struct {
 	Company string `pulumi:"company"`
 	// Billing group ID.
 	CopyFromBillingGroup string `pulumi:"copyFromBillingGroup"`
-	// Two letter country code for billing country.
+	// Two letter ISO country code.
 	CountryCode string `pulumi:"countryCode"`
 	// Resource ID, equal to `billingGroupId`.
 	Id string `pulumi:"id"`
@@ -189,7 +189,7 @@ func (o LookupBillingGroupResultOutput) CopyFromBillingGroup() pulumi.StringOutp
 	return o.ApplyT(func(v LookupBillingGroupResult) string { return v.CopyFromBillingGroup }).(pulumi.StringOutput)
 }
 
-// Two letter country code for billing country.
+// Two letter ISO country code.
 func (o LookupBillingGroupResultOutput) CountryCode() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupBillingGroupResult) string { return v.CountryCode }).(pulumi.StringOutput)
 }

@@ -9,7 +9,7 @@ import * as utilities from "./utilities";
 /**
  * Creates and manages Kafka-native [access control lists](https://aiven.io/docs/products/kafka/concepts/acl) (ACLs) for an Aiven for Apache Kafka® service. ACLs control access to Kafka topics, consumer groups, clusters, and Schema Registry.
  *
- * Kafka-native ACLs provide advanced resource-level access control with fine-grained permissions, including `ALLOW` and `DENY` rules. For simplified topic-level control you can use Aiven ACLs. If this resource is missing (for example, after a service power off), it's removed from the state and a new create plan is generated.
+ * Kafka-native ACLs provide advanced resource-level access control with fine-grained permissions, including `ALLOW` and `DENY` rules. For simplified topic-level control you can use Aiven ACLs. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
  *
  * ## Example Usage
  *
@@ -40,6 +40,8 @@ import * as utilities from "./utilities";
  * ```sh
  * $ pulumi import aiven:index/kafkaNativeAcl:KafkaNativeAcl example PROJECT/SERVICE_NAME/ACL_ID
  * ```
+ *
+ * With Terraform 1.12 or later, you can also import using resource identity:
  */
 export class KafkaNativeAcl extends pulumi.CustomResource {
     /**
@@ -85,7 +87,7 @@ export class KafkaNativeAcl extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly aclId: pulumi.Output<string>;
     /**
-     * the host or `*` for all hosts. Maximum length: `256`. The default value is `*`. Changing this property forces recreation of the resource.
+     * The host or `*` for all hosts. Maximum length: `256`. The default value is `*`. Changing this property forces recreation of the resource.
      */
     declare public readonly host: pulumi.Output<string>;
     /**
@@ -101,7 +103,7 @@ export class KafkaNativeAcl extends pulumi.CustomResource {
      */
     declare public readonly permissionType: pulumi.Output<string>;
     /**
-     * principal is in 'principalType:name' format. Maximum length: `256`. Changing this property forces recreation of the resource.
+     * Principal is in `principalType:name` format. Maximum length: `256`. Changing this property forces recreation of the resource.
      */
     declare public readonly principal: pulumi.Output<string>;
     /**
@@ -198,7 +200,7 @@ export interface KafkaNativeAclState {
      */
     aclId?: pulumi.Input<string | undefined>;
     /**
-     * the host or `*` for all hosts. Maximum length: `256`. The default value is `*`. Changing this property forces recreation of the resource.
+     * The host or `*` for all hosts. Maximum length: `256`. The default value is `*`. Changing this property forces recreation of the resource.
      */
     host?: pulumi.Input<string | undefined>;
     /**
@@ -214,7 +216,7 @@ export interface KafkaNativeAclState {
      */
     permissionType?: pulumi.Input<string | undefined>;
     /**
-     * principal is in 'principalType:name' format. Maximum length: `256`. Changing this property forces recreation of the resource.
+     * Principal is in `principalType:name` format. Maximum length: `256`. Changing this property forces recreation of the resource.
      */
     principal?: pulumi.Input<string | undefined>;
     /**
@@ -241,7 +243,7 @@ export interface KafkaNativeAclState {
  */
 export interface KafkaNativeAclArgs {
     /**
-     * the host or `*` for all hosts. Maximum length: `256`. The default value is `*`. Changing this property forces recreation of the resource.
+     * The host or `*` for all hosts. Maximum length: `256`. The default value is `*`. Changing this property forces recreation of the resource.
      */
     host?: pulumi.Input<string | undefined>;
     /**
@@ -257,7 +259,7 @@ export interface KafkaNativeAclArgs {
      */
     permissionType: pulumi.Input<string>;
     /**
-     * principal is in 'principalType:name' format. Maximum length: `256`. Changing this property forces recreation of the resource.
+     * Principal is in `principalType:name` format. Maximum length: `256`. Changing this property forces recreation of the resource.
      */
     principal: pulumi.Input<string>;
     /**

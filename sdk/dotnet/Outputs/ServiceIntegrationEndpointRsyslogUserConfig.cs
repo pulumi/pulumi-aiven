@@ -14,56 +14,60 @@ namespace Pulumi.Aiven.Outputs
     public sealed class ServiceIntegrationEndpointRsyslogUserConfig
     {
         /// <summary>
-        /// PEM encoded CA certificate. Example: `-----BEGIN CERTIFICATE-----
+        /// PEM encoded CA certificate. Maximum length: `16384`. Example: `-----BEGIN CERTIFICATE-----
         /// ...
         /// -----END CERTIFICATE-----
         /// `.
         /// </summary>
         public readonly string? Ca;
         /// <summary>
-        /// PEM encoded client certificate. Example: `-----BEGIN CERTIFICATE-----
+        /// PEM encoded client certificate. Maximum length: `16384`. Example: `-----BEGIN CERTIFICATE-----
         /// ...
         /// -----END CERTIFICATE-----
         /// `.
         /// </summary>
         public readonly string? Cert;
         /// <summary>
-        /// When true, embedded newlines in a log message are escaped so a multi-line record (e.g. a stack trace) is delivered as one complete log entry. Useful for newline-delimited cloud log intakes that drop continuation lines. Default: `False`.
+        /// Escape embedded newlines so a multi-line record (e.g. a stack trace) is delivered as one complete log entry. Enabled by default. Set to false if the receiving server expects raw newlines in messages. The default value is `True`.
         /// </summary>
         public readonly bool? EscapeNewlines;
         /// <summary>
-        /// Enum: `Custom`, `Rfc3164`, `Rfc5424`. Message format. Default: `Rfc5424`.
+        /// Message format. The possible values are `Custom`, `Rfc3164` and `Rfc5424`. The default value is `Rfc5424`.
         /// </summary>
         public readonly string Format;
         /// <summary>
-        /// PEM encoded client key. Example: `-----BEGIN PRIVATE KEY-----
+        /// PEM encoded client key. Maximum length: `16384`. Example: `-----BEGIN PRIVATE KEY-----
         /// ...
         /// -----END PRIVATE KEY-----
         /// `.
         /// </summary>
         public readonly string? Key;
         /// <summary>
-        /// Custom syslog message format. Example: `&lt;%pri%&gt;%timestamp:::date-rfc3339% %HOSTNAME% %app-name% %msg%`.
+        /// Custom syslog message format. Length must be between `1` and `512`. Must match pattern: `^[ -~\t]+$`. Example: `&lt;%pri%&gt;%timestamp:::date-rfc3339% %HOSTNAME% %app-name% %msg%`.
         /// </summary>
         public readonly string? Logline;
         /// <summary>
-        /// Rsyslog max message size. Default: `8192`.
+        /// Rsyslog max message size. Value must be between `2048` and `2147483647`. The default value is `8192`.
         /// </summary>
         public readonly int? MaxMessageSize;
         /// <summary>
-        /// Rsyslog server port. Default: `514`.
+        /// Frame each log message with its length prefix (RFC 6587 section `3.4.1`) so multi-line records arrive whole at receivers that support it. Only enable it if the receiver supports octet-counted framing (for example rsyslog or syslog-ng); other receivers cannot parse the length prefix. Disabled by default. When enabled, it takes precedence over `EscapeNewlines`. The default value is `False`.
+        /// </summary>
+        public readonly bool? OctetCountedFraming;
+        /// <summary>
+        /// Rsyslog server port. Value must be between `1` and `65535`. The default value is `514`.
         /// </summary>
         public readonly int Port;
         /// <summary>
-        /// Structured data block for log message. Example: `TOKEN tag="LiteralValue"`.
+        /// Structured data block for log message. Maximum length: `1024`. Example: `TOKEN tag="LiteralValue"`.
         /// </summary>
         public readonly string? Sd;
         /// <summary>
-        /// Rsyslog server IP address or hostname. Example: `logs.example.com`.
+        /// Rsyslog server IP address or hostname. Length must be between `4` and `255`. Example: `logs.example.com`.
         /// </summary>
         public readonly string Server;
         /// <summary>
-        /// Require TLS. Default: `True`.
+        /// Require TLS. The default value is `True`.
         /// </summary>
         public readonly bool Tls;
 
@@ -83,6 +87,8 @@ namespace Pulumi.Aiven.Outputs
 
             int? maxMessageSize,
 
+            bool? octetCountedFraming,
+
             int port,
 
             string? sd,
@@ -98,6 +104,7 @@ namespace Pulumi.Aiven.Outputs
             Key = key;
             Logline = logline;
             MaxMessageSize = maxMessageSize;
+            OctetCountedFraming = octetCountedFraming;
             Port = port;
             Sd = sd;
             Server = server;

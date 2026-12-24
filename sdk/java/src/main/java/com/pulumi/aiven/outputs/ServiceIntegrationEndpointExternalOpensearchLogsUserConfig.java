@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ServiceIntegrationEndpointExternalOpensearchLogsUserConfig {
     /**
-     * @return PEM encoded CA certificate. Example: `-----BEGIN CERTIFICATE-----
+     * @return PEM encoded CA certificate. Maximum length: `16384`. Example: `-----BEGIN CERTIFICATE-----
      * ...
      * -----END CERTIFICATE-----
      * `.
@@ -23,29 +23,29 @@ public final class ServiceIntegrationEndpointExternalOpensearchLogsUserConfig {
      */
     private @Nullable String ca;
     /**
-     * @return Maximum number of days of logs to keep. Default: `3`.
+     * @return Maximum number of days of logs to keep. Value must be between `1` and `10000`. The default value is `3`.
      * 
      */
     private @Nullable Integer indexDaysMax;
     /**
-     * @return OpenSearch index prefix. Default: `logs`.
+     * @return OpenSearch index prefix. Length must be between `1` and `1000`. Must match pattern: `^[a-z0-9][a-z0-9-_.]+$`. The default value is `logs`.
      * 
      */
     private String indexPrefix;
     /**
-     * @return OpenSearch request timeout limit. Default: `10`.
+     * @return OpenSearch request timeout limit. Value must be between `10` and `120`. The default value is `10`.
      * 
      */
     private @Nullable Double timeout;
     /**
-     * @return OpenSearch connection URL. Example: `https://user:passwd{@literal @}logs.example.com/`.
+     * @return OpenSearch connection URL. Length must be between `12` and `2048`. Example: `https://user:passwd{@literal @}logs.example.com/`.
      * 
      */
     private String url;
 
     private ServiceIntegrationEndpointExternalOpensearchLogsUserConfig() {}
     /**
-     * @return PEM encoded CA certificate. Example: `-----BEGIN CERTIFICATE-----
+     * @return PEM encoded CA certificate. Maximum length: `16384`. Example: `-----BEGIN CERTIFICATE-----
      * ...
      * -----END CERTIFICATE-----
      * `.
@@ -55,28 +55,28 @@ public final class ServiceIntegrationEndpointExternalOpensearchLogsUserConfig {
         return Optional.ofNullable(this.ca);
     }
     /**
-     * @return Maximum number of days of logs to keep. Default: `3`.
+     * @return Maximum number of days of logs to keep. Value must be between `1` and `10000`. The default value is `3`.
      * 
      */
     public Optional<Integer> indexDaysMax() {
         return Optional.ofNullable(this.indexDaysMax);
     }
     /**
-     * @return OpenSearch index prefix. Default: `logs`.
+     * @return OpenSearch index prefix. Length must be between `1` and `1000`. Must match pattern: `^[a-z0-9][a-z0-9-_.]+$`. The default value is `logs`.
      * 
      */
     public String indexPrefix() {
         return this.indexPrefix;
     }
     /**
-     * @return OpenSearch request timeout limit. Default: `10`.
+     * @return OpenSearch request timeout limit. Value must be between `10` and `120`. The default value is `10`.
      * 
      */
     public Optional<Double> timeout() {
         return Optional.ofNullable(this.timeout);
     }
     /**
-     * @return OpenSearch connection URL. Example: `https://user:passwd{@literal @}logs.example.com/`.
+     * @return OpenSearch connection URL. Length must be between `12` and `2048`. Example: `https://user:passwd{@literal @}logs.example.com/`.
      * 
      */
     public String url() {

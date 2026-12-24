@@ -13,7 +13,7 @@ namespace Pulumi.Aiven.Inputs
     public sealed class ServiceIntegrationKafkaLogsUserConfigGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Topic name. Example: `Mytopic`.
+        /// Topic name. Length must be between `1` and `249`. Example: `Mytopic`.
         /// </summary>
         [Input("kafkaTopic", required: true)]
         public Input<string> KafkaTopic { get; set; } = null!;
@@ -22,7 +22,7 @@ namespace Pulumi.Aiven.Inputs
         private InputList<string>? _selectedLogFields;
 
         /// <summary>
-        /// The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent.
+        /// The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent. The possible values are `HOSTNAME`, `PRIORITY`, `REALTIME_TIMESTAMP`, `SYSTEMD_UNIT` and `ServiceName`.
         /// </summary>
         public InputList<string> SelectedLogFields
         {

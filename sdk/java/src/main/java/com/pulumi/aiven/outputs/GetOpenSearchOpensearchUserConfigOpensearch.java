@@ -40,7 +40,7 @@ public final class GetOpenSearchOpensearchUserConfigOpensearch {
      */
     private @Nullable GetOpenSearchOpensearchUserConfigOpensearchAuthFailureListeners authFailureListeners;
     /**
-     * @return Defines a limit of how much total remote data can be referenced as a ratio of the size of the disk reserved for the file cache. This is designed to be a safeguard to prevent oversubscribing a cluster. Defaults to 0.
+     * @return Defines a limit of how much total remote data can be referenced as a ratio of the size of the disk reserved for the file cache. This is designed to be a safeguard to prevent oversubscribing a cluster. Must be at least 1. When unset, the OpenSearch default applies. Example: `5`.
      * 
      */
     private @Nullable Double clusterFilecacheRemoteDataRatio;
@@ -56,7 +56,7 @@ public final class GetOpenSearchOpensearchUserConfigOpensearch {
      */
     private @Nullable Boolean clusterRoutingAllocationBalancePreferPrimary;
     /**
-     * @return How many concurrent incoming/outgoing shard recoveries (normally replicas) are allowed to happen on a node. Defaults to node cpu count * 2.
+     * @return How many concurrent incoming/outgoing shard recoveries (normally replicas) are allowed to happen on a node. Defaults to node cpu count `*` 2.
      * 
      */
     private @Nullable Integer clusterRoutingAllocationNodeConcurrentRecoveries;
@@ -87,7 +87,7 @@ public final class GetOpenSearchOpensearchUserConfigOpensearch {
      */
     private @Nullable Boolean enableRemoteBackedStorage;
     /**
-     * @return Enable searchable snapshots.
+     * @return (DEPRECATED) Enable searchable snapshots.
      * 
      */
     private @Nullable Boolean enableSearchableSnapshots;
@@ -127,12 +127,12 @@ public final class GetOpenSearchOpensearchUserConfigOpensearch {
      */
     private @Nullable Integer indicesMemoryIndexBufferSize;
     /**
-     * @return Absolute value. Default is unbound. Doesn&#39;t work without indices.memory.index_buffer_size. Maximum amount of heap used for query cache, an absolute indices.memory.index_buffer_size maximum hard limit.
+     * @return Absolute value. Default is unbound. Doesn&#39;t work without `indices.memory.index_buffer_size`. Maximum amount of heap used for query cache, an absolute `indices.memory.index_buffer_size` maximum hard limit.
      * 
      */
     private @Nullable Integer indicesMemoryMaxIndexBufferSize;
     /**
-     * @return Absolute value. Default is 48mb. Doesn&#39;t work without indices.memory.index_buffer_size. Minimum amount of heap used for query cache, an absolute indices.memory.index_buffer_size minimal hard limit.
+     * @return Absolute value. Default is 48mb. Doesn&#39;t work without `indices.memory.index_buffer_size`. Minimum amount of heap used for query cache, an absolute `indices.memory.index_buffer_size` minimal hard limit.
      * 
      */
     private @Nullable Integer indicesMemoryMinIndexBufferSize;
@@ -212,7 +212,7 @@ public final class GetOpenSearchOpensearchUserConfigOpensearch {
      */
     private @Nullable Integer knnMemoryCircuitBreakerLimit;
     /**
-     * @return When set to true, the setting allows admins to control access and permissions to the connector API using backend_roles. Defaults to false.
+     * @return When set to true, the setting allows admins to control access and permissions to the connector API using `backendRoles`. Defaults to false.
      * 
      */
     private @Nullable Boolean mlCommonsConnectorAccessControlEnabled;
@@ -257,7 +257,7 @@ public final class GetOpenSearchOpensearchUserConfigOpensearch {
      */
     private @Nullable String nodeSearchCacheSize;
     /**
-     * @return Compatibility mode sets OpenSearch to report its version as 7.10 so clients continue to work. Default is false. Deprecated and ignored for service version 3.3 and higher.
+     * @return Compatibility mode sets OpenSearch to report its version as `7.10` so clients continue to work. Default is false. Deprecated and ignored for service version `3.3` and higher.
      * 
      */
     private @Nullable Boolean overrideMainResponseVersion;
@@ -282,6 +282,16 @@ public final class GetOpenSearchOpensearchUserConfigOpensearch {
      * 
      */
     private @Nullable GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressure searchBackpressure;
+    /**
+     * @return Hard limit for search requests. When it is reached, the search task is cancelled and the request fails. OpenSearch default value is used when this is not defined. Example: `5m`.
+     * 
+     */
+    private @Nullable String searchCancelAfterTimeInterval;
+    /**
+     * @return Soft timeout for search requests that don&#39;t set their own timeout. When it is reached, the search returns partial results with `timed_out: true`, and the search task keeps running unless it is cancelled. OpenSearch default value is used when this is not defined. Example: `30s`.
+     * 
+     */
+    private @Nullable String searchDefaultSearchTimeout;
     private @Nullable GetOpenSearchOpensearchUserConfigOpensearchSearchInsightsTopQueries searchInsightsTopQueries;
     /**
      * @return Maximum number of aggregation buckets allowed in a single response. OpenSearch default value is used when this is not defined. Example: `10000`.
@@ -377,7 +387,7 @@ public final class GetOpenSearchOpensearchUserConfigOpensearch {
         return Optional.ofNullable(this.authFailureListeners);
     }
     /**
-     * @return Defines a limit of how much total remote data can be referenced as a ratio of the size of the disk reserved for the file cache. This is designed to be a safeguard to prevent oversubscribing a cluster. Defaults to 0.
+     * @return Defines a limit of how much total remote data can be referenced as a ratio of the size of the disk reserved for the file cache. This is designed to be a safeguard to prevent oversubscribing a cluster. Must be at least 1. When unset, the OpenSearch default applies. Example: `5`.
      * 
      */
     public Optional<Double> clusterFilecacheRemoteDataRatio() {
@@ -401,7 +411,7 @@ public final class GetOpenSearchOpensearchUserConfigOpensearch {
         return Optional.ofNullable(this.clusterRoutingAllocationBalancePreferPrimary);
     }
     /**
-     * @return How many concurrent incoming/outgoing shard recoveries (normally replicas) are allowed to happen on a node. Defaults to node cpu count * 2.
+     * @return How many concurrent incoming/outgoing shard recoveries (normally replicas) are allowed to happen on a node. Defaults to node cpu count `*` 2.
      * 
      */
     public Optional<Integer> clusterRoutingAllocationNodeConcurrentRecoveries() {
@@ -446,7 +456,7 @@ public final class GetOpenSearchOpensearchUserConfigOpensearch {
         return Optional.ofNullable(this.enableRemoteBackedStorage);
     }
     /**
-     * @return Enable searchable snapshots.
+     * @return (DEPRECATED) Enable searchable snapshots.
      * 
      */
     public Optional<Boolean> enableSearchableSnapshots() {
@@ -502,14 +512,14 @@ public final class GetOpenSearchOpensearchUserConfigOpensearch {
         return Optional.ofNullable(this.indicesMemoryIndexBufferSize);
     }
     /**
-     * @return Absolute value. Default is unbound. Doesn&#39;t work without indices.memory.index_buffer_size. Maximum amount of heap used for query cache, an absolute indices.memory.index_buffer_size maximum hard limit.
+     * @return Absolute value. Default is unbound. Doesn&#39;t work without `indices.memory.index_buffer_size`. Maximum amount of heap used for query cache, an absolute `indices.memory.index_buffer_size` maximum hard limit.
      * 
      */
     public Optional<Integer> indicesMemoryMaxIndexBufferSize() {
         return Optional.ofNullable(this.indicesMemoryMaxIndexBufferSize);
     }
     /**
-     * @return Absolute value. Default is 48mb. Doesn&#39;t work without indices.memory.index_buffer_size. Minimum amount of heap used for query cache, an absolute indices.memory.index_buffer_size minimal hard limit.
+     * @return Absolute value. Default is 48mb. Doesn&#39;t work without `indices.memory.index_buffer_size`. Minimum amount of heap used for query cache, an absolute `indices.memory.index_buffer_size` minimal hard limit.
      * 
      */
     public Optional<Integer> indicesMemoryMinIndexBufferSize() {
@@ -621,7 +631,7 @@ public final class GetOpenSearchOpensearchUserConfigOpensearch {
         return Optional.ofNullable(this.knnMemoryCircuitBreakerLimit);
     }
     /**
-     * @return When set to true, the setting allows admins to control access and permissions to the connector API using backend_roles. Defaults to false.
+     * @return When set to true, the setting allows admins to control access and permissions to the connector API using `backendRoles`. Defaults to false.
      * 
      */
     public Optional<Boolean> mlCommonsConnectorAccessControlEnabled() {
@@ -684,7 +694,7 @@ public final class GetOpenSearchOpensearchUserConfigOpensearch {
         return Optional.ofNullable(this.nodeSearchCacheSize);
     }
     /**
-     * @return Compatibility mode sets OpenSearch to report its version as 7.10 so clients continue to work. Default is false. Deprecated and ignored for service version 3.3 and higher.
+     * @return Compatibility mode sets OpenSearch to report its version as `7.10` so clients continue to work. Default is false. Deprecated and ignored for service version `3.3` and higher.
      * 
      */
     public Optional<Boolean> overrideMainResponseVersion() {
@@ -720,6 +730,20 @@ public final class GetOpenSearchOpensearchUserConfigOpensearch {
      */
     public Optional<GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressure> searchBackpressure() {
         return Optional.ofNullable(this.searchBackpressure);
+    }
+    /**
+     * @return Hard limit for search requests. When it is reached, the search task is cancelled and the request fails. OpenSearch default value is used when this is not defined. Example: `5m`.
+     * 
+     */
+    public Optional<String> searchCancelAfterTimeInterval() {
+        return Optional.ofNullable(this.searchCancelAfterTimeInterval);
+    }
+    /**
+     * @return Soft timeout for search requests that don&#39;t set their own timeout. When it is reached, the search returns partial results with `timed_out: true`, and the search task keeps running unless it is cancelled. OpenSearch default value is used when this is not defined. Example: `30s`.
+     * 
+     */
+    public Optional<String> searchDefaultSearchTimeout() {
+        return Optional.ofNullable(this.searchDefaultSearchTimeout);
     }
     public Optional<GetOpenSearchOpensearchUserConfigOpensearchSearchInsightsTopQueries> searchInsightsTopQueries() {
         return Optional.ofNullable(this.searchInsightsTopQueries);
@@ -886,6 +910,8 @@ public final class GetOpenSearchOpensearchUserConfigOpensearch {
         private @Nullable GetOpenSearchOpensearchUserConfigOpensearchRemoteStore remoteStore;
         private @Nullable String scriptMaxCompilationsRate;
         private @Nullable GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressure searchBackpressure;
+        private @Nullable String searchCancelAfterTimeInterval;
+        private @Nullable String searchDefaultSearchTimeout;
         private @Nullable GetOpenSearchOpensearchUserConfigOpensearchSearchInsightsTopQueries searchInsightsTopQueries;
         private @Nullable Integer searchMaxBuckets;
         private @Nullable GetOpenSearchOpensearchUserConfigOpensearchSegrep segrep;
@@ -958,6 +984,8 @@ public final class GetOpenSearchOpensearchUserConfigOpensearch {
     	      this.remoteStore = defaults.remoteStore;
     	      this.scriptMaxCompilationsRate = defaults.scriptMaxCompilationsRate;
     	      this.searchBackpressure = defaults.searchBackpressure;
+    	      this.searchCancelAfterTimeInterval = defaults.searchCancelAfterTimeInterval;
+    	      this.searchDefaultSearchTimeout = defaults.searchDefaultSearchTimeout;
     	      this.searchInsightsTopQueries = defaults.searchInsightsTopQueries;
     	      this.searchMaxBuckets = defaults.searchMaxBuckets;
     	      this.segrep = defaults.segrep;
@@ -1306,6 +1334,18 @@ public final class GetOpenSearchOpensearchUserConfigOpensearch {
             return this;
         }
         @CustomType.Setter
+        public Builder searchCancelAfterTimeInterval(@Nullable String searchCancelAfterTimeInterval) {
+
+            this.searchCancelAfterTimeInterval = searchCancelAfterTimeInterval;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder searchDefaultSearchTimeout(@Nullable String searchDefaultSearchTimeout) {
+
+            this.searchDefaultSearchTimeout = searchDefaultSearchTimeout;
+            return this;
+        }
+        @CustomType.Setter
         public Builder searchInsightsTopQueries(@Nullable GetOpenSearchOpensearchUserConfigOpensearchSearchInsightsTopQueries searchInsightsTopQueries) {
 
             this.searchInsightsTopQueries = searchInsightsTopQueries;
@@ -1451,6 +1491,8 @@ public final class GetOpenSearchOpensearchUserConfigOpensearch {
             _resultValue.remoteStore = remoteStore;
             _resultValue.scriptMaxCompilationsRate = scriptMaxCompilationsRate;
             _resultValue.searchBackpressure = searchBackpressure;
+            _resultValue.searchCancelAfterTimeInterval = searchCancelAfterTimeInterval;
+            _resultValue.searchDefaultSearchTimeout = searchDefaultSearchTimeout;
             _resultValue.searchInsightsTopQueries = searchInsightsTopQueries;
             _resultValue.searchMaxBuckets = searchMaxBuckets;
             _resultValue.segrep = segrep;

@@ -10,7 +10,7 @@ using Pulumi.Serialization;
 namespace Pulumi.Aiven
 {
     /// <summary>
-    /// The aiven.StaticIp resource allows the creation and deletion of static ips. Please note that once a static ip is in the 'assigned' state it is bound to the node it is assigned to and cannot be deleted or disassociated until the node is recycled. Plans that would delete static ips that are in the assigned state will be blocked.
+    /// The `aiven.StaticIp` resource allows the creation and deletion of static ips. Please note that once a static ip is in the `Assigned` state it is bound to the node it is assigned to and cannot be deleted or disassociated until the node is recycled. Plans that would delete static ips that are in the assigned state will be blocked.
     /// 
     /// ## Example Usage
     /// 
@@ -22,62 +22,9 @@ namespace Pulumi.Aiven
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var exampleOrganization = new Aiven.Organization("example", new()
-    ///     {
-    ///         Name = "Aiven Ltd",
-    ///     });
-    /// 
-    ///     var exampleOrganizationAddress = new Aiven.OrganizationAddress("example", new()
-    ///     {
-    ///         OrganizationId = exampleOrganization.Id,
-    ///         AddressLines = new[]
-    ///         {
-    ///             "Street 1",
-    ///             "Street 2",
-    ///         },
-    ///         City = "Helsinki",
-    ///         CountryCode = "FI",
-    ///         Name = "Aiven Oy",
-    ///     });
-    /// 
-    ///     var exampleOrganizationBillingGroup = new Aiven.OrganizationBillingGroup("example", new()
-    ///     {
-    ///         PaymentMethod = new Aiven.Inputs.OrganizationBillingGroupPaymentMethodArgs
-    ///         {
-    ///             PaymentMethodId = "pm4b1ff1ceeaa",
-    ///             PaymentMethodType = "credit_card",
-    ///         },
-    ///         BillingContactEmails = new[]
-    ///         {
-    ///             new Aiven.Inputs.OrganizationBillingGroupBillingContactEmailArgs
-    ///             {
-    ///                 Email = "jane@example.com",
-    ///             },
-    ///         },
-    ///         BillingEmails = new[]
-    ///         {
-    ///             new Aiven.Inputs.OrganizationBillingGroupBillingEmailArgs
-    ///             {
-    ///                 Email = "jane@example.com",
-    ///             },
-    ///         },
-    ///         OrganizationId = exampleOrganization.Id,
-    ///         BillingAddressId = exampleOrganizationAddress.AddressId,
-    ///         ShippingAddressId = exampleOrganizationAddress.AddressId,
-    ///         BillingGroupName = "Default billing group for the organization",
-    ///     });
-    /// 
-    ///     var exampleOrganizationProject = new Aiven.OrganizationProject("example", new()
-    ///     {
-    ///         OrganizationId = exampleOrganization.Id,
-    ///         ProjectId = "project-1",
-    ///         BillingGroupId = exampleOrganizationBillingGroup.BillingGroupId,
-    ///         ParentId = exampleOrganization.Id,
-    ///     });
-    /// 
     ///     var example = new Aiven.StaticIp("example", new()
     ///     {
-    ///         Project = exampleOrganizationProject.ProjectId,
+    ///         Project = "my-project",
     ///         CloudName = "aws-eu-central-1",
     ///         TerminationProtection = false,
     ///     });
@@ -90,6 +37,8 @@ namespace Pulumi.Aiven
     /// ```sh
     /// $ pulumi import aiven:index/staticIp:StaticIp example PROJECT/STATIC_IP_ADDRESS_ID
     /// ```
+    /// 
+    /// With Terraform 1.12 or later, you can also import using resource identity:
     /// </summary>
     [AivenResourceType("aiven:index/staticIp:StaticIp")]
     public partial class StaticIp : global::Pulumi.CustomResource

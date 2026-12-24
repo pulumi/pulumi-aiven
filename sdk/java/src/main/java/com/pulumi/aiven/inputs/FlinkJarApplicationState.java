@@ -35,14 +35,14 @@ public final class FlinkJarApplicationState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * JarApplicationVersions.
+     * JarApplicationVersions
      * 
      */
     @Import(name="applicationVersions")
     private @Nullable Output<List<FlinkJarApplicationApplicationVersionArgs>> applicationVersions;
 
     /**
-     * @return JarApplicationVersions.
+     * @return JarApplicationVersions
      * 
      */
     public Optional<Output<List<FlinkJarApplicationApplicationVersionArgs>>> applicationVersions() {
@@ -80,14 +80,14 @@ public final class FlinkJarApplicationState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * Flink JarApplicationDeployment.
+     * Flink JarApplicationDeployment
      * 
      */
     @Import(name="currentDeployments")
     private @Nullable Output<List<FlinkJarApplicationCurrentDeploymentArgs>> currentDeployments;
 
     /**
-     * @return Flink JarApplicationDeployment.
+     * @return Flink JarApplicationDeployment
      * 
      */
     public Optional<Output<List<FlinkJarApplicationCurrentDeploymentArgs>>> currentDeployments() {
@@ -232,7 +232,7 @@ public final class FlinkJarApplicationState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param applicationVersions JarApplicationVersions.
+         * @param applicationVersions JarApplicationVersions
          * 
          * @return builder
          * 
@@ -243,7 +243,7 @@ public final class FlinkJarApplicationState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param applicationVersions JarApplicationVersions.
+         * @param applicationVersions JarApplicationVersions
          * 
          * @return builder
          * 
@@ -253,7 +253,7 @@ public final class FlinkJarApplicationState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param applicationVersions JarApplicationVersions.
+         * @param applicationVersions JarApplicationVersions
          * 
          * @return builder
          * 
@@ -305,7 +305,7 @@ public final class FlinkJarApplicationState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param currentDeployments Flink JarApplicationDeployment.
+         * @param currentDeployments Flink JarApplicationDeployment
          * 
          * @return builder
          * 
@@ -316,7 +316,7 @@ public final class FlinkJarApplicationState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param currentDeployments Flink JarApplicationDeployment.
+         * @param currentDeployments Flink JarApplicationDeployment
          * 
          * @return builder
          * 
@@ -326,7 +326,7 @@ public final class FlinkJarApplicationState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param currentDeployments Flink JarApplicationDeployment.
+         * @param currentDeployments Flink JarApplicationDeployment
          * 
          * @return builder
          * 

@@ -16,7 +16,7 @@ namespace Pulumi.Aiven.Outputs
         /// <summary>
         /// Blob path. Example: `path/to/blob/file.csv`.
         /// </summary>
-        public readonly string? BlobPath;
+        public readonly string BlobPath;
         /// <summary>
         /// Azure Blob Storage connection string. Example: `AccountName=IDENT;AccountKey=SECRET`.
         /// </summary>
@@ -28,7 +28,7 @@ namespace Pulumi.Aiven.Outputs
 
         [OutputConstructor]
         private GetServiceIntegrationEndpointExternalAzureBlobStorageUserConfigResult(
-            string? blobPath,
+            string blobPath,
 
             string connectionString,
 

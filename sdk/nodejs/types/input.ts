@@ -78,6 +78,31 @@ export interface AwsPrivatelinkTimeouts {
     update?: pulumi.Input<string | undefined>;
 }
 
+export interface AwsVpcPeeringConnectionTimeouts {
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+     */
+    create?: pulumi.Input<string | undefined>;
+    /**
+     * Timeout for all operations. Deprecated, use operation-specific timeouts instead.
+     *
+     * @deprecated Use operation-specific timeouts instead. This field will be removed in the next major version.
+     */
+    default?: pulumi.Input<string | undefined>;
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+     */
+    delete?: pulumi.Input<string | undefined>;
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+     */
+    read?: pulumi.Input<string | undefined>;
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+     */
+    update?: pulumi.Input<string | undefined>;
+}
+
 export interface AzureOrgVpcPeeringConnectionTimeouts {
     /**
      * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
@@ -104,6 +129,31 @@ export interface AzureOrgVpcPeeringConnectionTimeouts {
 }
 
 export interface AzurePrivatelinkTimeouts {
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+     */
+    create?: pulumi.Input<string | undefined>;
+    /**
+     * Timeout for all operations. Deprecated, use operation-specific timeouts instead.
+     *
+     * @deprecated Use operation-specific timeouts instead. This field will be removed in the next major version.
+     */
+    default?: pulumi.Input<string | undefined>;
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+     */
+    delete?: pulumi.Input<string | undefined>;
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+     */
+    read?: pulumi.Input<string | undefined>;
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+     */
+    update?: pulumi.Input<string | undefined>;
+}
+
+export interface AzureVpcPeeringConnectionTimeouts {
     /**
      * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
      */
@@ -310,7 +360,7 @@ export interface ClickhouseClickhouseUserConfig {
      */
     staticIps?: pulumi.Input<boolean | undefined>;
     /**
-     * The percentage of free disk space required on local storage before data is moved to object storage. A value of 0.2 means data is moved when local storage has less than 20% free space. Default: `0.2`.
+     * The percentage of free disk space required on local storage before data is moved to object storage. A value of `0.2` means data is moved when local storage has less than 20% free space. Default: `0.2`.
      */
     tieredStorageMoveFactor?: pulumi.Input<number | undefined>;
 }
@@ -332,15 +382,15 @@ export interface ClickhouseClickhouseUserConfigPrivateAccess {
      */
     clickhouse?: pulumi.Input<boolean | undefined>;
     /**
-     * Allow clients to connect to clickhouseArrowflight with a DNS name that always resolves to the service's private IP addresses. Only available in certain network locations.
+     * Allow clients to connect to `clickhouseArrowflight` with a DNS name that always resolves to the service's private IP addresses. Only available in certain network locations.
      */
     clickhouseArrowflight?: pulumi.Input<boolean | undefined>;
     /**
-     * Allow clients to connect to clickhouseHttps with a DNS name that always resolves to the service's private IP addresses. Only available in certain network locations.
+     * Allow clients to connect to `clickhouseHttps` with a DNS name that always resolves to the service's private IP addresses. Only available in certain network locations.
      */
     clickhouseHttps?: pulumi.Input<boolean | undefined>;
     /**
-     * Allow clients to connect to clickhouseMysql with a DNS name that always resolves to the service's private IP addresses. Only available in certain network locations.
+     * Allow clients to connect to `clickhouseMysql` with a DNS name that always resolves to the service's private IP addresses. Only available in certain network locations.
      */
     clickhouseMysql?: pulumi.Input<boolean | undefined>;
     /**
@@ -355,15 +405,15 @@ export interface ClickhouseClickhouseUserConfigPrivatelinkAccess {
      */
     clickhouse?: pulumi.Input<boolean | undefined>;
     /**
-     * Enable clickhouse_arrowflight.
+     * Enable `clickhouseArrowflight`.
      */
     clickhouseArrowflight?: pulumi.Input<boolean | undefined>;
     /**
-     * Enable clickhouse_https.
+     * Enable `clickhouseHttps`.
      */
     clickhouseHttps?: pulumi.Input<boolean | undefined>;
     /**
-     * Enable clickhouse_mysql.
+     * Enable `clickhouseMysql`.
      */
     clickhouseMysql?: pulumi.Input<boolean | undefined>;
     /**
@@ -378,15 +428,15 @@ export interface ClickhouseClickhouseUserConfigPublicAccess {
      */
     clickhouse?: pulumi.Input<boolean | undefined>;
     /**
-     * Allow clients to connect to clickhouseArrowflight from the public internet for service nodes that are in a project VPC or another type of private network.
+     * Allow clients to connect to `clickhouseArrowflight` from the public internet for service nodes that are in a project VPC or another type of private network.
      */
     clickhouseArrowflight?: pulumi.Input<boolean | undefined>;
     /**
-     * Allow clients to connect to clickhouseHttps from the public internet for service nodes that are in a project VPC or another type of private network.
+     * Allow clients to connect to `clickhouseHttps` from the public internet for service nodes that are in a project VPC or another type of private network.
      */
     clickhouseHttps?: pulumi.Input<boolean | undefined>;
     /**
-     * Allow clients to connect to clickhouseMysql from the public internet for service nodes that are in a project VPC or another type of private network.
+     * Allow clients to connect to `clickhouseMysql` from the public internet for service nodes that are in a project VPC or another type of private network.
      */
     clickhouseMysql?: pulumi.Input<boolean | undefined>;
     /**
@@ -397,7 +447,7 @@ export interface ClickhouseClickhouseUserConfigPublicAccess {
 
 export interface ClickhouseClickhouseUserConfigServerSettings {
     /**
-     * Fraction of total server memory allocated to the vector similarity index cache. 0 disables the cache. Default is 0.07 (7% of server memory). Only effective on ClickHouse 25.8+. Default: `0.07`.
+     * Fraction of total server memory allocated to the vector similarity index cache. 0 disables the cache. Default is `0.07` (7% of server memory). Only effective on ClickHouse 25.8+. Default: `0.07`.
      */
     vectorSimilarityIndexCacheSize?: pulumi.Input<number | undefined>;
 }
@@ -603,245 +653,6 @@ export interface ConnectionPoolTimeouts {
      * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
      */
     update?: pulumi.Input<string | undefined>;
-}
-
-export interface DragonflyComponent {
-    /**
-     * Service component name
-     */
-    component?: pulumi.Input<string | undefined>;
-    /**
-     * Connection info for connecting to the service component. This is a combination of host and port.
-     */
-    connectionUri?: pulumi.Input<string | undefined>;
-    /**
-     * Host name for connecting to the service component
-     */
-    host?: pulumi.Input<string | undefined>;
-    /**
-     * Kafka authentication method. This is a value specific to the 'kafka' service component
-     */
-    kafkaAuthenticationMethod?: pulumi.Input<string | undefined>;
-    /**
-     * Kafka certificate used. The possible values are `letsencrypt` and `projectCa`.
-     */
-    kafkaSslCa?: pulumi.Input<string | undefined>;
-    /**
-     * Port number for connecting to the service component
-     */
-    port?: pulumi.Input<number | undefined>;
-    /**
-     * Privatelink connection ID
-     */
-    privatelinkConnectionId?: pulumi.Input<string | undefined>;
-    /**
-     * Network access route
-     */
-    route?: pulumi.Input<string | undefined>;
-    /**
-     * Whether the endpoint is encrypted or accepts plaintext. By default endpoints are always encrypted and this property is only included for service components they may disable encryption
-     */
-    ssl?: pulumi.Input<boolean | undefined>;
-    /**
-     * DNS usage name
-     */
-    usage?: pulumi.Input<string | undefined>;
-}
-
-export interface DragonflyDragonfly {
-    /**
-     * Dragonfly password.
-     */
-    password?: pulumi.Input<string | undefined>;
-    /**
-     * Dragonfly replica server URI.
-     */
-    replicaUri?: pulumi.Input<string | undefined>;
-    /**
-     * Dragonfly slave server URIs.
-     */
-    slaveUris?: pulumi.Input<pulumi.Input<string>[] | undefined>;
-    /**
-     * Dragonfly server URIs.
-     */
-    uris?: pulumi.Input<pulumi.Input<string>[] | undefined>;
-}
-
-export interface DragonflyDragonflyUserConfig {
-    /**
-     * Evict entries when getting close to maxmemory limit. Default: `false`.
-     */
-    cacheMode?: pulumi.Input<boolean | undefined>;
-    /**
-     * Enum: `dfs`, `off`, `rdb`. When persistence is `rdb` or `dfs`, Dragonfly does RDB or DFS dumps every 10 minutes. Dumps are done according to the backup schedule for backup purposes. When persistence is `off`, no RDB/DFS dumps or backups are done, so data can be lost at any moment if the service is restarted for any reason, or if the service is powered off. Also, the service can't be forked.
-     */
-    dragonflyPersistence?: pulumi.Input<string | undefined>;
-    /**
-     * Require SSL to access Dragonfly. Default: `true`.
-     */
-    dragonflySsl?: pulumi.Input<boolean | undefined>;
-    /**
-     * Allow incoming connections from CIDR address block, e.g. `10.20.0.0/16`
-     */
-    ipFilterObjects?: pulumi.Input<pulumi.Input<inputs.DragonflyDragonflyUserConfigIpFilterObject>[] | undefined>;
-    /**
-     * Allow incoming connections from CIDR address block, e.g. `10.20.0.0/16`.
-     */
-    ipFilterStrings?: pulumi.Input<pulumi.Input<string>[] | undefined>;
-    /**
-     * Allow incoming connections from CIDR address block, e.g. `10.20.0.0/16`.
-     *
-     * @deprecated Deprecated. Use `ipFilterString` instead.
-     */
-    ipFilters?: pulumi.Input<pulumi.Input<string>[] | undefined>;
-    /**
-     * Migrate data from existing server
-     */
-    migration?: pulumi.Input<inputs.DragonflyDragonflyUserConfigMigration | undefined>;
-    /**
-     * Allow access to selected service ports from private networks
-     */
-    privateAccess?: pulumi.Input<inputs.DragonflyDragonflyUserConfigPrivateAccess | undefined>;
-    /**
-     * Allow access to selected service components through Privatelink
-     */
-    privatelinkAccess?: pulumi.Input<inputs.DragonflyDragonflyUserConfigPrivatelinkAccess | undefined>;
-    /**
-     * Name of another project to fork a service from. This has effect only when a new service is being created. Example: `anotherprojectname`.
-     */
-    projectToForkFrom?: pulumi.Input<string | undefined>;
-    /**
-     * Allow access to selected service ports from the public Internet
-     */
-    publicAccess?: pulumi.Input<inputs.DragonflyDragonflyUserConfigPublicAccess | undefined>;
-    /**
-     * Name of the basebackup to restore in forked service. Example: `backup-20191112t091354293891z`.
-     */
-    recoveryBasebackupName?: pulumi.Input<string | undefined>;
-    /**
-     * Store logs for the service so that they are available in the HTTP API and console.
-     */
-    serviceLog?: pulumi.Input<boolean | undefined>;
-    /**
-     * Name of another service to fork from. This has effect only when a new service is being created. Example: `anotherservicename`.
-     */
-    serviceToForkFrom?: pulumi.Input<string | undefined>;
-    /**
-     * Use static public IP addresses.
-     */
-    staticIps?: pulumi.Input<boolean | undefined>;
-}
-
-export interface DragonflyDragonflyUserConfigIpFilterObject {
-    /**
-     * Description for IP filter list entry. Example: `Production service IP range`.
-     */
-    description?: pulumi.Input<string | undefined>;
-    /**
-     * CIDR address block. Example: `10.20.0.0/16`.
-     */
-    network: pulumi.Input<string>;
-}
-
-export interface DragonflyDragonflyUserConfigMigration {
-    /**
-     * Database name for bootstrapping the initial connection. Example: `defaultdb`.
-     */
-    dbname?: pulumi.Input<string | undefined>;
-    /**
-     * Hostname or IP address of the server where to migrate data from. Example: `my.server.com`.
-     */
-    host: pulumi.Input<string>;
-    /**
-     * Comma-separated list of databases, which should be ignored during migration (supported by MySQL and PostgreSQL only at the moment). Example: `db1,db2`.
-     */
-    ignoreDbs?: pulumi.Input<string | undefined>;
-    /**
-     * Comma-separated list of database roles, which should be ignored during migration (supported by PostgreSQL only at the moment). Example: `role1,role2`.
-     */
-    ignoreRoles?: pulumi.Input<string | undefined>;
-    /**
-     * Enum: `dump`, `replication`. The migration method to be used (currently supported only by Redis, Dragonfly, MySQL and PostgreSQL service types).
-     */
-    method?: pulumi.Input<string | undefined>;
-    /**
-     * Password for authentication with the server where to migrate data from. Example: `jjKk45Nnd`.
-     */
-    password?: pulumi.Input<string | undefined>;
-    /**
-     * Port number of the server where to migrate data from. Example: `1234`.
-     */
-    port: pulumi.Input<number>;
-    /**
-     * The server where to migrate data from is secured with SSL. Default: `true`.
-     */
-    ssl?: pulumi.Input<boolean | undefined>;
-    /**
-     * User name for authentication with the server where to migrate data from. Example: `myname`.
-     */
-    username?: pulumi.Input<string | undefined>;
-}
-
-export interface DragonflyDragonflyUserConfigPrivateAccess {
-    /**
-     * Allow clients to connect to dragonfly with a DNS name that always resolves to the service's private IP addresses. Only available in certain network locations.
-     */
-    dragonfly?: pulumi.Input<boolean | undefined>;
-    /**
-     * Allow clients to connect to prometheus with a DNS name that always resolves to the service's private IP addresses. Only available in certain network locations.
-     */
-    prometheus?: pulumi.Input<boolean | undefined>;
-}
-
-export interface DragonflyDragonflyUserConfigPrivatelinkAccess {
-    /**
-     * Enable dragonfly.
-     */
-    dragonfly?: pulumi.Input<boolean | undefined>;
-    /**
-     * Enable prometheus.
-     */
-    prometheus?: pulumi.Input<boolean | undefined>;
-}
-
-export interface DragonflyDragonflyUserConfigPublicAccess {
-    /**
-     * Allow clients to connect to dragonfly from the public internet for service nodes that are in a project VPC or another type of private network.
-     */
-    dragonfly?: pulumi.Input<boolean | undefined>;
-    /**
-     * Allow clients to connect to prometheus from the public internet for service nodes that are in a project VPC or another type of private network.
-     */
-    prometheus?: pulumi.Input<boolean | undefined>;
-}
-
-export interface DragonflyServiceIntegration {
-    /**
-     * Type of the service integration
-     */
-    integrationType: pulumi.Input<string>;
-    /**
-     * Name of the source service
-     */
-    sourceServiceName: pulumi.Input<string>;
-}
-
-export interface DragonflyTag {
-    /**
-     * Service tag key
-     */
-    key: pulumi.Input<string>;
-    /**
-     * Service tag value
-     */
-    value: pulumi.Input<string>;
-}
-
-export interface DragonflyTechEmail {
-    /**
-     * An email address to contact for technical issues
-     */
-    email: pulumi.Input<string>;
 }
 
 export interface FlinkApplicationDeploymentTimeouts {
@@ -1064,7 +875,7 @@ export interface FlinkJarApplicationApplicationVersion {
      */
     createdBy?: pulumi.Input<string | undefined>;
     /**
-     * Flink JarApplicationVersion FileInfo.
+     * Flink JarApplicationVersion FileInfo
      */
     fileInfos?: pulumi.Input<pulumi.Input<inputs.FlinkJarApplicationApplicationVersionFileInfo>[] | undefined>;
     /**
@@ -1095,11 +906,11 @@ export interface FlinkJarApplicationApplicationVersionFileInfo {
      */
     url?: pulumi.Input<string | undefined>;
     /**
-     * In the case fileStatus is FAILED, the error code of the failure. The possible values are `1`, `2`, `3` and `4`.
+     * In the case `fileStatus` is FAILED, the error code of the failure. The possible values are `1`, `2`, `3` and `4`.
      */
     verifyErrorCode?: pulumi.Input<number | undefined>;
     /**
-     * In the case fileStatus is FAILED, may contain details about the failure.
+     * In the case `fileStatus` is FAILED, may contain details about the failure.
      */
     verifyErrorMessage?: pulumi.Input<string | undefined>;
 }
@@ -1134,7 +945,7 @@ export interface FlinkJarApplicationCurrentDeployment {
      */
     lastSavepoint?: pulumi.Input<string | undefined>;
     /**
-     * Reading of Flink parallel execution documentation is recommended before setting this value to other than 1. Please do not set this value higher than (total number of nodes x number*of*task_slots), or every new job created will fail.
+     * Reading of Flink parallel execution documentation is recommended before setting this value to other than 1. Please do not set this value higher than (total number of nodes x `numberOfTaskSlots`), or every new job created will fail.
      */
     parallelism?: pulumi.Input<number | undefined>;
     /**
@@ -1223,11 +1034,11 @@ export interface FlinkJarApplicationVersionFileInfo {
      */
     url?: pulumi.Input<string | undefined>;
     /**
-     * In the case fileStatus is FAILED, the error code of the failure. The possible values are `1`, `2`, `3` and `4`.
+     * In the case `fileStatus` is FAILED, the error code of the failure. The possible values are `1`, `2`, `3` and `4`.
      */
     verifyErrorCode?: pulumi.Input<number | undefined>;
     /**
-     * In the case fileStatus is FAILED, may contain details about the failure.
+     * In the case `fileStatus` is FAILED, may contain details about the failure.
      */
     verifyErrorMessage?: pulumi.Input<string | undefined>;
 }
@@ -1311,7 +1122,57 @@ export interface GcpOrgVpcPeeringConnectionTimeouts {
     update?: pulumi.Input<string | undefined>;
 }
 
+export interface GcpPrivatelinkConnectionApprovalTimeouts {
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+     */
+    create?: pulumi.Input<string | undefined>;
+    /**
+     * Timeout for all operations. Deprecated, use operation-specific timeouts instead.
+     *
+     * @deprecated Use operation-specific timeouts instead. This field will be removed in the next major version.
+     */
+    default?: pulumi.Input<string | undefined>;
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+     */
+    delete?: pulumi.Input<string | undefined>;
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+     */
+    read?: pulumi.Input<string | undefined>;
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+     */
+    update?: pulumi.Input<string | undefined>;
+}
+
 export interface GcpPrivatelinkTimeouts {
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+     */
+    create?: pulumi.Input<string | undefined>;
+    /**
+     * Timeout for all operations. Deprecated, use operation-specific timeouts instead.
+     *
+     * @deprecated Use operation-specific timeouts instead. This field will be removed in the next major version.
+     */
+    default?: pulumi.Input<string | undefined>;
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+     */
+    delete?: pulumi.Input<string | undefined>;
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+     */
+    read?: pulumi.Input<string | undefined>;
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+     */
+    update?: pulumi.Input<string | undefined>;
+}
+
+export interface GcpVpcPeeringConnectionTimeouts {
     /**
      * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
      */
@@ -1364,6 +1225,20 @@ export interface GetAwsPrivatelinkTimeoutsArgs {
     read?: pulumi.Input<string | undefined>;
 }
 
+export interface GetAwsVpcPeeringConnectionTimeouts {
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+     */
+    read?: string;
+}
+
+export interface GetAwsVpcPeeringConnectionTimeoutsArgs {
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+     */
+    read?: pulumi.Input<string | undefined>;
+}
+
 export interface GetAzureOrgVpcPeeringConnectionTimeouts {
     /**
      * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
@@ -1386,6 +1261,20 @@ export interface GetAzurePrivatelinkTimeouts {
 }
 
 export interface GetAzurePrivatelinkTimeoutsArgs {
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+     */
+    read?: pulumi.Input<string | undefined>;
+}
+
+export interface GetAzureVpcPeeringConnectionTimeouts {
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+     */
+    read?: string;
+}
+
+export interface GetAzureVpcPeeringConnectionTimeoutsArgs {
     /**
      * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
      */
@@ -1546,6 +1435,20 @@ export interface GetGcpPrivatelinkTimeoutsArgs {
     read?: pulumi.Input<string | undefined>;
 }
 
+export interface GetGcpVpcPeeringConnectionTimeouts {
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+     */
+    read?: string;
+}
+
+export interface GetGcpVpcPeeringConnectionTimeoutsArgs {
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+     */
+    read?: pulumi.Input<string | undefined>;
+}
+
 export interface GetKafkaAclTimeouts {
     /**
      * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
@@ -1558,6 +1461,50 @@ export interface GetKafkaAclTimeoutsArgs {
      * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
      */
     read?: pulumi.Input<string | undefined>;
+}
+
+export interface GetKafkaSchemaConfigurationTimeouts {
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+     */
+    read?: string;
+}
+
+export interface GetKafkaSchemaConfigurationTimeoutsArgs {
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+     */
+    read?: pulumi.Input<string | undefined>;
+}
+
+export interface GetKafkaSchemaReference {
+    /**
+     * The name used to reference the provided subject and version.
+     */
+    name?: string;
+    /**
+     * Subject.
+     */
+    subject?: string;
+    /**
+     * Version.
+     */
+    version?: number;
+}
+
+export interface GetKafkaSchemaReferenceArgs {
+    /**
+     * The name used to reference the provided subject and version.
+     */
+    name?: pulumi.Input<string | undefined>;
+    /**
+     * Subject.
+     */
+    subject?: pulumi.Input<string | undefined>;
+    /**
+     * Version.
+     */
+    version?: pulumi.Input<number | undefined>;
 }
 
 export interface GetKafkaSchemaRegistryAclTimeouts {
@@ -1574,13 +1521,27 @@ export interface GetKafkaSchemaRegistryAclTimeoutsArgs {
     read?: pulumi.Input<string | undefined>;
 }
 
+export interface GetKafkaSchemaTimeouts {
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+     */
+    read?: string;
+}
+
+export interface GetKafkaSchemaTimeoutsArgs {
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+     */
+    read?: pulumi.Input<string | undefined>;
+}
+
 export interface GetKafkaTopicConfig {
     /**
-     * The retention policy to use on old segments. Possible values include 'delete', 'compact', or a comma-separated list of them. The default policy ('delete') will discard old segments when their retention time or size limit has been reached. The 'compact' setting will enable log compaction on the topic. The possible values are `compact`, `compact,delete` and `delete`.
+     * The retention policy to use on old segments. Possible values include `delete`, `compact`, or a comma-separated list of them. The default policy (`delete`) will discard old segments when their retention time or size limit has been reached. The `compact` setting will enable log compaction on the topic. The possible values are `compact`, `compact,delete` and `delete`.
      */
     cleanupPolicy?: string;
     /**
-     * Specify the final compression type for a given topic. This configuration accepts the standard compression codecs ('gzip', 'snappy', 'lz4', 'zstd'). It additionally accepts 'uncompressed' which is equivalent to no compression; and 'producer' which means retain the original compression codec set by the producer. The possible values are `gzip`, `lz4`, `producer`, `snappy`, `uncompressed` and `zstd`.
+     * Specify the final compression type for a given topic. This configuration accepts the standard compression codecs (`gzip`, `snappy`, `lz4`, `zstd`). It additionally accepts `uncompressed` which is equivalent to no compression; and `producer` which means retain the original compression codec set by the producer. The possible values are `gzip`, `lz4`, `producer`, `snappy`, `uncompressed` and `zstd`.
      */
     compressionType?: string;
     /**
@@ -1608,11 +1569,11 @@ export interface GetKafkaTopicConfig {
      */
     indexIntervalBytes?: string;
     /**
-     * This configuration controls the maximum bytes tiered storage will retain segment files locally before it will discard old log segments to free up space. If set to -2, the limit is equal to overall retention time. If set to -1, no limit is applied but it's possible only if overall retention is also -1. The field is required with `retentionBytes`.
+     * This configuration controls the maximum bytes tiered storage will retain segment files locally before it will discard old log segments to free up space. If set to `-2`, the limit is equal to overall retention time. If set to `-1`, no limit is applied but it's possible only if overall retention is also `-1`. The field is required with `retentionBytes`.
      */
     localRetentionBytes?: string;
     /**
-     * This configuration controls the maximum time tiered storage will retain segment files locally before it will discard old log segments to free up space. If set to -2, the time limit is equal to overall retention time. If set to -1, no time limit is applied but it's possible only if overall retention is also -1. The field is required with `retentionMs`.
+     * This configuration controls the maximum time tiered storage will retain segment files locally before it will discard old log segments to free up space. If set to `-2`, the time limit is equal to overall retention time. If set to `-1`, no time limit is applied but it's possible only if overall retention is also `-1`. The field is required with `retentionMs`.
      */
     localRetentionMs?: string;
     /**
@@ -1620,27 +1581,27 @@ export interface GetKafkaTopicConfig {
      */
     maxCompactionLagMs?: string;
     /**
-     * The largest record batch size allowed by Kafka (after compression if compression is enabled). If this is increased and there are consumers older than 0.10.2, the consumers' fetch size must also be increased so that the they can fetch record batches this large. In the latest message format version, records are always grouped into batches for efficiency. In previous message format versions, uncompressed records are not grouped into batches and this limit only applies to a single record in that case.
+     * The largest record batch size allowed by Kafka (after compression if compression is enabled). If this is increased and there are consumers older than `0.10.2`, the consumers' fetch size must also be increased so that the they can fetch record batches this large. In the latest message format version, records are always grouped into batches for efficiency. In previous message format versions, uncompressed records are not grouped into batches and this limit only applies to a single record in that case.
      */
     maxMessageBytes?: string;
     /**
-     * This configuration controls whether down-conversion of message formats is enabled to satisfy consume requests. When set to false, broker will not perform down-conversion for consumers expecting an older message format. The broker responds with UNSUPPORTED_VERSION error for consume requests from such older clients. This configuration does not apply to any message format conversion that might be required for replication to followers.
+     * This configuration controls whether down-conversion of message formats is enabled to satisfy consume requests. When set to false, broker will not perform down-conversion for consumers expecting an older message format. The broker responds with `UNSUPPORTED_VERSION` error for consume requests from such older clients. This configuration does not apply to any message format conversion that might be required for replication to followers.
      */
     messageDownconversionEnable?: boolean;
     /**
-     * Specify the message format version the broker will use to append messages to the logs. The value should be a valid ApiVersion. Some examples are: 0.8.2, 0.9.0.0, 0.10.0, check ApiVersion for more details. By setting a particular message format version, the user is certifying that all the existing messages on disk are smaller or equal than the specified version. Setting this value incorrectly will cause consumers with older versions to break as they will receive messages with a format that they don't understand. Deprecated in Kafka 4.0+: this configuration is removed and any supplied value will be ignored; for services upgraded to 4.0+, the returned value may be 'None'. The possible values are `0.10.0`, `0.10.0-IV0`, `0.10.0-IV1`, `0.10.1`, `0.10.1-IV0`, `0.10.1-IV1`, `0.10.1-IV2`, `0.10.2`, `0.10.2-IV0`, `0.11.0`, `0.11.0-IV0`, `0.11.0-IV1`, `0.11.0-IV2`, `0.8.0`, `0.8.1`, `0.8.2`, `0.9.0`, `1.0`, `1.0-IV0`, `1.1`, `1.1-IV0`, `2.0`, `2.0-IV0`, `2.0-IV1`, `2.1`, `2.1-IV0`, `2.1-IV1`, `2.1-IV2`, `2.2`, `2.2-IV0`, `2.2-IV1`, `2.3`, `2.3-IV0`, `2.3-IV1`, `2.4`, `2.4-IV0`, `2.4-IV1`, `2.5`, `2.5-IV0`, `2.6`, `2.6-IV0`, `2.7`, `2.7-IV0`, `2.7-IV1`, `2.7-IV2`, `2.8`, `2.8-IV0`, `2.8-IV1`, `3.0`, `3.0-IV0`, `3.0-IV1`, `3.1`, `3.1-IV0`, `3.2`, `3.2-IV0`, `3.3`, `3.3-IV0`, `3.3-IV1`, `3.3-IV2`, `3.3-IV3`, `3.4`, `3.4-IV0`, `3.5`, `3.5-IV0`, `3.5-IV1`, `3.5-IV2`, `3.6`, `3.6-IV0`, `3.6-IV1`, `3.6-IV2`, `3.7`, `3.7-IV0`, `3.7-IV1`, `3.7-IV2`, `3.7-IV3`, `3.7-IV4`, `3.8`, `3.8-IV0`, `3.9`, `3.9-IV0`, `3.9-IV1`, `4.0`, `4.0-IV0`, `4.1`, `4.1-IV0`, `4.2`, `4.2-IV0`, `4.3` and `4.3-IV0`.
+     * Specify the message format version the broker will use to append messages to the logs. The value should be a valid ApiVersion. Some examples are: `0.8.2`, `0.9.0.0`, `0.10.0`, check ApiVersion for more details. By setting a particular message format version, the user is certifying that all the existing messages on disk are smaller or equal than the specified version. Setting this value incorrectly will cause consumers with older versions to break as they will receive messages with a format that they don't understand. Deprecated in Kafka 4.0+: this configuration is removed and any supplied value will be ignored; for services upgraded to 4.0+, the returned value may be `None`. The possible values are `0.10.0`, `0.10.0-IV0`, `0.10.0-IV1`, `0.10.1`, `0.10.1-IV0`, `0.10.1-IV1`, `0.10.1-IV2`, `0.10.2`, `0.10.2-IV0`, `0.11.0`, `0.11.0-IV0`, `0.11.0-IV1`, `0.11.0-IV2`, `0.8.0`, `0.8.1`, `0.8.2`, `0.9.0`, `1.0`, `1.0-IV0`, `1.1`, `1.1-IV0`, `2.0`, `2.0-IV0`, `2.0-IV1`, `2.1`, `2.1-IV0`, `2.1-IV1`, `2.1-IV2`, `2.2`, `2.2-IV0`, `2.2-IV1`, `2.3`, `2.3-IV0`, `2.3-IV1`, `2.4`, `2.4-IV0`, `2.4-IV1`, `2.5`, `2.5-IV0`, `2.6`, `2.6-IV0`, `2.7`, `2.7-IV0`, `2.7-IV1`, `2.7-IV2`, `2.8`, `2.8-IV0`, `2.8-IV1`, `3.0`, `3.0-IV0`, `3.0-IV1`, `3.1`, `3.1-IV0`, `3.2`, `3.2-IV0`, `3.3`, `3.3-IV0`, `3.3-IV1`, `3.3-IV2`, `3.3-IV3`, `3.4`, `3.4-IV0`, `3.5`, `3.5-IV0`, `3.5-IV1`, `3.5-IV2`, `3.6`, `3.6-IV0`, `3.6-IV1`, `3.6-IV2`, `3.7`, `3.7-IV0`, `3.7-IV1`, `3.7-IV2`, `3.7-IV3`, `3.7-IV4`, `3.8`, `3.8-IV0`, `3.9`, `3.9-IV0`, `3.9-IV1`, `4.0`, `4.0-IV0`, `4.1`, `4.1-IV0`, `4.2`, `4.2-IV0`, `4.3` and `4.3-IV0`.
      */
     messageFormatVersion?: string;
     /**
-     * The maximum difference allowed between the timestamp when a broker receives a message and the timestamp specified in the message. If message.timestamp.type=CreateTime, a message will be rejected if the difference in timestamp exceeds this threshold. Applies only for messages with timestamps later than the broker's timestamp.
+     * The maximum difference allowed between the timestamp when a broker receives a message and the timestamp specified in the message. If `message.timestamp.type=CreateTime`, a message will be rejected if the difference in timestamp exceeds this threshold. Applies only for messages with timestamps later than the broker's timestamp.
      */
     messageTimestampAfterMaxMs?: string;
     /**
-     * The maximum difference allowed between the timestamp when a broker receives a message and the timestamp specified in the message. If message.timestamp.type=CreateTime, a message will be rejected if the difference in timestamp exceeds this threshold. Applies only for messages with timestamps earlier than the broker's timestamp.
+     * The maximum difference allowed between the timestamp when a broker receives a message and the timestamp specified in the message. If `message.timestamp.type=CreateTime`, a message will be rejected if the difference in timestamp exceeds this threshold. Applies only for messages with timestamps earlier than the broker's timestamp.
      */
     messageTimestampBeforeMaxMs?: string;
     /**
-     * The maximum difference allowed between the timestamp when a broker receives a message and the timestamp specified in the message. If message.timestamp.type=CreateTime, a message will be rejected if the difference in timestamp exceeds this threshold. This configuration is ignored if message.timestamp.type=LogAppendTime.
+     * The maximum difference allowed between the timestamp when a broker receives a message and the timestamp specified in the message. If `message.timestamp.type=CreateTime`, a message will be rejected if the difference in timestamp exceeds this threshold. This configuration is ignored if `message.timestamp.type=LogAppendTime`.
      */
     messageTimestampDifferenceMaxMs?: string;
     /**
@@ -1648,7 +1609,7 @@ export interface GetKafkaTopicConfig {
      */
     messageTimestampType?: string;
     /**
-     * This configuration controls how frequently the log compactor will attempt to clean the log (assuming log compaction is enabled). By default we will avoid cleaning a log where more than 50% of the log has been compacted. This ratio bounds the maximum space wasted in the log by duplicates (at 50% at most 50% of the log could be duplicates). A higher ratio will mean fewer, more efficient cleanings but will mean more wasted space in the log. If the max.compaction.lag.ms or the min.compaction.lag.ms configurations are also specified, then the log compactor considers the log to be eligible for compaction as soon as either: (i) the dirty ratio threshold has been met and the log has had dirty (uncompacted) records for at least the min.compaction.lag.ms duration, or (ii) if the log has had dirty (uncompacted) records for at most the max.compaction.lag.ms period.
+     * This configuration controls how frequently the log compactor will attempt to clean the log (assuming log compaction is enabled). By default we will avoid cleaning a log where more than 50% of the log has been compacted. This ratio bounds the maximum space wasted in the log by duplicates (at 50% at most 50% of the log could be duplicates). A higher ratio will mean fewer, more efficient cleanings but will mean more wasted space in the log. If the `max.compaction.lag.ms` or the `min.compaction.lag.ms` configurations are also specified, then the log compactor considers the log to be eligible for compaction as soon as either: (i) the dirty ratio threshold has been met and the log has had dirty (uncompacted) records for at least the `min.compaction.lag.ms` duration, or (ii) if the log has had dirty (uncompacted) records for at most the `max.compaction.lag.ms` period.
      */
     minCleanableDirtyRatio?: number;
     /**
@@ -1656,7 +1617,7 @@ export interface GetKafkaTopicConfig {
      */
     minCompactionLagMs?: string;
     /**
-     * When a producer sets acks to 'all' (or '-1'), this configuration specifies the minimum number of replicas that must acknowledge a write for the write to be considered successful. If this minimum cannot be met, then the producer will raise an exception (either NotEnoughReplicas or NotEnoughReplicasAfterAppend). When used together, min.insync.replicas and acks allow you to enforce greater durability guarantees. A typical scenario would be to create a topic with a replication factor of 3, set min.insync.replicas to 2, and produce with acks of 'all'. This will ensure that the producer raises an exception if a majority of replicas do not receive a write.
+     * When a producer sets acks to `all` (or `-1`), this configuration specifies the minimum number of replicas that must acknowledge a write for the write to be considered successful. If this minimum cannot be met, then the producer will raise an exception (either NotEnoughReplicas or NotEnoughReplicasAfterAppend). When used together, `min.insync.replicas` and acks allow you to enforce greater durability guarantees. A typical scenario would be to create a topic with a replication factor of 3, set `min.insync.replicas` to 2, and produce with acks of `all`. This will ensure that the producer raises an exception if a majority of replicas do not receive a write.
      */
     minInsyncReplicas?: string;
     /**
@@ -1668,11 +1629,11 @@ export interface GetKafkaTopicConfig {
      */
     remoteStorageEnable?: boolean;
     /**
-     * This configuration controls the maximum size a partition (which consists of log segments) can grow to before we will discard old log segments to free up space if we are using the 'delete' retention policy. By default there is no size limit only a time limit. Since this limit is enforced at the partition level, multiply it by the number of partitions to compute the topic retention in bytes.
+     * This configuration controls the maximum size a partition (which consists of log segments) can grow to before we will discard old log segments to free up space if we are using the `delete` retention policy. By default there is no size limit only a time limit. Since this limit is enforced at the partition level, multiply it by the number of partitions to compute the topic retention in bytes.
      */
     retentionBytes?: string;
     /**
-     * This configuration controls the maximum time we will retain a log before we will discard old log segments to free up space if we are using the 'delete' retention policy. This represents an SLA on how soon consumers must read their data. If set to -1, no time limit is applied.
+     * This configuration controls the maximum time we will retain a log before we will discard old log segments to free up space if we are using the `delete` retention policy. This represents an SLA on how soon consumers must read their data. If set to `-1`, no time limit is applied.
      */
     retentionMs?: string;
     /**
@@ -1699,11 +1660,11 @@ export interface GetKafkaTopicConfig {
 
 export interface GetKafkaTopicConfigArgs {
     /**
-     * The retention policy to use on old segments. Possible values include 'delete', 'compact', or a comma-separated list of them. The default policy ('delete') will discard old segments when their retention time or size limit has been reached. The 'compact' setting will enable log compaction on the topic. The possible values are `compact`, `compact,delete` and `delete`.
+     * The retention policy to use on old segments. Possible values include `delete`, `compact`, or a comma-separated list of them. The default policy (`delete`) will discard old segments when their retention time or size limit has been reached. The `compact` setting will enable log compaction on the topic. The possible values are `compact`, `compact,delete` and `delete`.
      */
     cleanupPolicy?: pulumi.Input<string | undefined>;
     /**
-     * Specify the final compression type for a given topic. This configuration accepts the standard compression codecs ('gzip', 'snappy', 'lz4', 'zstd'). It additionally accepts 'uncompressed' which is equivalent to no compression; and 'producer' which means retain the original compression codec set by the producer. The possible values are `gzip`, `lz4`, `producer`, `snappy`, `uncompressed` and `zstd`.
+     * Specify the final compression type for a given topic. This configuration accepts the standard compression codecs (`gzip`, `snappy`, `lz4`, `zstd`). It additionally accepts `uncompressed` which is equivalent to no compression; and `producer` which means retain the original compression codec set by the producer. The possible values are `gzip`, `lz4`, `producer`, `snappy`, `uncompressed` and `zstd`.
      */
     compressionType?: pulumi.Input<string | undefined>;
     /**
@@ -1731,11 +1692,11 @@ export interface GetKafkaTopicConfigArgs {
      */
     indexIntervalBytes?: pulumi.Input<string | undefined>;
     /**
-     * This configuration controls the maximum bytes tiered storage will retain segment files locally before it will discard old log segments to free up space. If set to -2, the limit is equal to overall retention time. If set to -1, no limit is applied but it's possible only if overall retention is also -1. The field is required with `retentionBytes`.
+     * This configuration controls the maximum bytes tiered storage will retain segment files locally before it will discard old log segments to free up space. If set to `-2`, the limit is equal to overall retention time. If set to `-1`, no limit is applied but it's possible only if overall retention is also `-1`. The field is required with `retentionBytes`.
      */
     localRetentionBytes?: pulumi.Input<string | undefined>;
     /**
-     * This configuration controls the maximum time tiered storage will retain segment files locally before it will discard old log segments to free up space. If set to -2, the time limit is equal to overall retention time. If set to -1, no time limit is applied but it's possible only if overall retention is also -1. The field is required with `retentionMs`.
+     * This configuration controls the maximum time tiered storage will retain segment files locally before it will discard old log segments to free up space. If set to `-2`, the time limit is equal to overall retention time. If set to `-1`, no time limit is applied but it's possible only if overall retention is also `-1`. The field is required with `retentionMs`.
      */
     localRetentionMs?: pulumi.Input<string | undefined>;
     /**
@@ -1743,27 +1704,27 @@ export interface GetKafkaTopicConfigArgs {
      */
     maxCompactionLagMs?: pulumi.Input<string | undefined>;
     /**
-     * The largest record batch size allowed by Kafka (after compression if compression is enabled). If this is increased and there are consumers older than 0.10.2, the consumers' fetch size must also be increased so that the they can fetch record batches this large. In the latest message format version, records are always grouped into batches for efficiency. In previous message format versions, uncompressed records are not grouped into batches and this limit only applies to a single record in that case.
+     * The largest record batch size allowed by Kafka (after compression if compression is enabled). If this is increased and there are consumers older than `0.10.2`, the consumers' fetch size must also be increased so that the they can fetch record batches this large. In the latest message format version, records are always grouped into batches for efficiency. In previous message format versions, uncompressed records are not grouped into batches and this limit only applies to a single record in that case.
      */
     maxMessageBytes?: pulumi.Input<string | undefined>;
     /**
-     * This configuration controls whether down-conversion of message formats is enabled to satisfy consume requests. When set to false, broker will not perform down-conversion for consumers expecting an older message format. The broker responds with UNSUPPORTED_VERSION error for consume requests from such older clients. This configuration does not apply to any message format conversion that might be required for replication to followers.
+     * This configuration controls whether down-conversion of message formats is enabled to satisfy consume requests. When set to false, broker will not perform down-conversion for consumers expecting an older message format. The broker responds with `UNSUPPORTED_VERSION` error for consume requests from such older clients. This configuration does not apply to any message format conversion that might be required for replication to followers.
      */
     messageDownconversionEnable?: pulumi.Input<boolean | undefined>;
     /**
-     * Specify the message format version the broker will use to append messages to the logs. The value should be a valid ApiVersion. Some examples are: 0.8.2, 0.9.0.0, 0.10.0, check ApiVersion for more details. By setting a particular message format version, the user is certifying that all the existing messages on disk are smaller or equal than the specified version. Setting this value incorrectly will cause consumers with older versions to break as they will receive messages with a format that they don't understand. Deprecated in Kafka 4.0+: this configuration is removed and any supplied value will be ignored; for services upgraded to 4.0+, the returned value may be 'None'. The possible values are `0.10.0`, `0.10.0-IV0`, `0.10.0-IV1`, `0.10.1`, `0.10.1-IV0`, `0.10.1-IV1`, `0.10.1-IV2`, `0.10.2`, `0.10.2-IV0`, `0.11.0`, `0.11.0-IV0`, `0.11.0-IV1`, `0.11.0-IV2`, `0.8.0`, `0.8.1`, `0.8.2`, `0.9.0`, `1.0`, `1.0-IV0`, `1.1`, `1.1-IV0`, `2.0`, `2.0-IV0`, `2.0-IV1`, `2.1`, `2.1-IV0`, `2.1-IV1`, `2.1-IV2`, `2.2`, `2.2-IV0`, `2.2-IV1`, `2.3`, `2.3-IV0`, `2.3-IV1`, `2.4`, `2.4-IV0`, `2.4-IV1`, `2.5`, `2.5-IV0`, `2.6`, `2.6-IV0`, `2.7`, `2.7-IV0`, `2.7-IV1`, `2.7-IV2`, `2.8`, `2.8-IV0`, `2.8-IV1`, `3.0`, `3.0-IV0`, `3.0-IV1`, `3.1`, `3.1-IV0`, `3.2`, `3.2-IV0`, `3.3`, `3.3-IV0`, `3.3-IV1`, `3.3-IV2`, `3.3-IV3`, `3.4`, `3.4-IV0`, `3.5`, `3.5-IV0`, `3.5-IV1`, `3.5-IV2`, `3.6`, `3.6-IV0`, `3.6-IV1`, `3.6-IV2`, `3.7`, `3.7-IV0`, `3.7-IV1`, `3.7-IV2`, `3.7-IV3`, `3.7-IV4`, `3.8`, `3.8-IV0`, `3.9`, `3.9-IV0`, `3.9-IV1`, `4.0`, `4.0-IV0`, `4.1`, `4.1-IV0`, `4.2`, `4.2-IV0`, `4.3` and `4.3-IV0`.
+     * Specify the message format version the broker will use to append messages to the logs. The value should be a valid ApiVersion. Some examples are: `0.8.2`, `0.9.0.0`, `0.10.0`, check ApiVersion for more details. By setting a particular message format version, the user is certifying that all the existing messages on disk are smaller or equal than the specified version. Setting this value incorrectly will cause consumers with older versions to break as they will receive messages with a format that they don't understand. Deprecated in Kafka 4.0+: this configuration is removed and any supplied value will be ignored; for services upgraded to 4.0+, the returned value may be `None`. The possible values are `0.10.0`, `0.10.0-IV0`, `0.10.0-IV1`, `0.10.1`, `0.10.1-IV0`, `0.10.1-IV1`, `0.10.1-IV2`, `0.10.2`, `0.10.2-IV0`, `0.11.0`, `0.11.0-IV0`, `0.11.0-IV1`, `0.11.0-IV2`, `0.8.0`, `0.8.1`, `0.8.2`, `0.9.0`, `1.0`, `1.0-IV0`, `1.1`, `1.1-IV0`, `2.0`, `2.0-IV0`, `2.0-IV1`, `2.1`, `2.1-IV0`, `2.1-IV1`, `2.1-IV2`, `2.2`, `2.2-IV0`, `2.2-IV1`, `2.3`, `2.3-IV0`, `2.3-IV1`, `2.4`, `2.4-IV0`, `2.4-IV1`, `2.5`, `2.5-IV0`, `2.6`, `2.6-IV0`, `2.7`, `2.7-IV0`, `2.7-IV1`, `2.7-IV2`, `2.8`, `2.8-IV0`, `2.8-IV1`, `3.0`, `3.0-IV0`, `3.0-IV1`, `3.1`, `3.1-IV0`, `3.2`, `3.2-IV0`, `3.3`, `3.3-IV0`, `3.3-IV1`, `3.3-IV2`, `3.3-IV3`, `3.4`, `3.4-IV0`, `3.5`, `3.5-IV0`, `3.5-IV1`, `3.5-IV2`, `3.6`, `3.6-IV0`, `3.6-IV1`, `3.6-IV2`, `3.7`, `3.7-IV0`, `3.7-IV1`, `3.7-IV2`, `3.7-IV3`, `3.7-IV4`, `3.8`, `3.8-IV0`, `3.9`, `3.9-IV0`, `3.9-IV1`, `4.0`, `4.0-IV0`, `4.1`, `4.1-IV0`, `4.2`, `4.2-IV0`, `4.3` and `4.3-IV0`.
      */
     messageFormatVersion?: pulumi.Input<string | undefined>;
     /**
-     * The maximum difference allowed between the timestamp when a broker receives a message and the timestamp specified in the message. If message.timestamp.type=CreateTime, a message will be rejected if the difference in timestamp exceeds this threshold. Applies only for messages with timestamps later than the broker's timestamp.
+     * The maximum difference allowed between the timestamp when a broker receives a message and the timestamp specified in the message. If `message.timestamp.type=CreateTime`, a message will be rejected if the difference in timestamp exceeds this threshold. Applies only for messages with timestamps later than the broker's timestamp.
      */
     messageTimestampAfterMaxMs?: pulumi.Input<string | undefined>;
     /**
-     * The maximum difference allowed between the timestamp when a broker receives a message and the timestamp specified in the message. If message.timestamp.type=CreateTime, a message will be rejected if the difference in timestamp exceeds this threshold. Applies only for messages with timestamps earlier than the broker's timestamp.
+     * The maximum difference allowed between the timestamp when a broker receives a message and the timestamp specified in the message. If `message.timestamp.type=CreateTime`, a message will be rejected if the difference in timestamp exceeds this threshold. Applies only for messages with timestamps earlier than the broker's timestamp.
      */
     messageTimestampBeforeMaxMs?: pulumi.Input<string | undefined>;
     /**
-     * The maximum difference allowed between the timestamp when a broker receives a message and the timestamp specified in the message. If message.timestamp.type=CreateTime, a message will be rejected if the difference in timestamp exceeds this threshold. This configuration is ignored if message.timestamp.type=LogAppendTime.
+     * The maximum difference allowed between the timestamp when a broker receives a message and the timestamp specified in the message. If `message.timestamp.type=CreateTime`, a message will be rejected if the difference in timestamp exceeds this threshold. This configuration is ignored if `message.timestamp.type=LogAppendTime`.
      */
     messageTimestampDifferenceMaxMs?: pulumi.Input<string | undefined>;
     /**
@@ -1771,7 +1732,7 @@ export interface GetKafkaTopicConfigArgs {
      */
     messageTimestampType?: pulumi.Input<string | undefined>;
     /**
-     * This configuration controls how frequently the log compactor will attempt to clean the log (assuming log compaction is enabled). By default we will avoid cleaning a log where more than 50% of the log has been compacted. This ratio bounds the maximum space wasted in the log by duplicates (at 50% at most 50% of the log could be duplicates). A higher ratio will mean fewer, more efficient cleanings but will mean more wasted space in the log. If the max.compaction.lag.ms or the min.compaction.lag.ms configurations are also specified, then the log compactor considers the log to be eligible for compaction as soon as either: (i) the dirty ratio threshold has been met and the log has had dirty (uncompacted) records for at least the min.compaction.lag.ms duration, or (ii) if the log has had dirty (uncompacted) records for at most the max.compaction.lag.ms period.
+     * This configuration controls how frequently the log compactor will attempt to clean the log (assuming log compaction is enabled). By default we will avoid cleaning a log where more than 50% of the log has been compacted. This ratio bounds the maximum space wasted in the log by duplicates (at 50% at most 50% of the log could be duplicates). A higher ratio will mean fewer, more efficient cleanings but will mean more wasted space in the log. If the `max.compaction.lag.ms` or the `min.compaction.lag.ms` configurations are also specified, then the log compactor considers the log to be eligible for compaction as soon as either: (i) the dirty ratio threshold has been met and the log has had dirty (uncompacted) records for at least the `min.compaction.lag.ms` duration, or (ii) if the log has had dirty (uncompacted) records for at most the `max.compaction.lag.ms` period.
      */
     minCleanableDirtyRatio?: pulumi.Input<number | undefined>;
     /**
@@ -1779,7 +1740,7 @@ export interface GetKafkaTopicConfigArgs {
      */
     minCompactionLagMs?: pulumi.Input<string | undefined>;
     /**
-     * When a producer sets acks to 'all' (or '-1'), this configuration specifies the minimum number of replicas that must acknowledge a write for the write to be considered successful. If this minimum cannot be met, then the producer will raise an exception (either NotEnoughReplicas or NotEnoughReplicasAfterAppend). When used together, min.insync.replicas and acks allow you to enforce greater durability guarantees. A typical scenario would be to create a topic with a replication factor of 3, set min.insync.replicas to 2, and produce with acks of 'all'. This will ensure that the producer raises an exception if a majority of replicas do not receive a write.
+     * When a producer sets acks to `all` (or `-1`), this configuration specifies the minimum number of replicas that must acknowledge a write for the write to be considered successful. If this minimum cannot be met, then the producer will raise an exception (either NotEnoughReplicas or NotEnoughReplicasAfterAppend). When used together, `min.insync.replicas` and acks allow you to enforce greater durability guarantees. A typical scenario would be to create a topic with a replication factor of 3, set `min.insync.replicas` to 2, and produce with acks of `all`. This will ensure that the producer raises an exception if a majority of replicas do not receive a write.
      */
     minInsyncReplicas?: pulumi.Input<string | undefined>;
     /**
@@ -1791,11 +1752,11 @@ export interface GetKafkaTopicConfigArgs {
      */
     remoteStorageEnable?: pulumi.Input<boolean | undefined>;
     /**
-     * This configuration controls the maximum size a partition (which consists of log segments) can grow to before we will discard old log segments to free up space if we are using the 'delete' retention policy. By default there is no size limit only a time limit. Since this limit is enforced at the partition level, multiply it by the number of partitions to compute the topic retention in bytes.
+     * This configuration controls the maximum size a partition (which consists of log segments) can grow to before we will discard old log segments to free up space if we are using the `delete` retention policy. By default there is no size limit only a time limit. Since this limit is enforced at the partition level, multiply it by the number of partitions to compute the topic retention in bytes.
      */
     retentionBytes?: pulumi.Input<string | undefined>;
     /**
-     * This configuration controls the maximum time we will retain a log before we will discard old log segments to free up space if we are using the 'delete' retention policy. This represents an SLA on how soon consumers must read their data. If set to -1, no time limit is applied.
+     * This configuration controls the maximum time we will retain a log before we will discard old log segments to free up space if we are using the `delete` retention policy. This represents an SLA on how soon consumers must read their data. If set to `-1`, no time limit is applied.
      */
     retentionMs?: pulumi.Input<string | undefined>;
     /**
@@ -1836,7 +1797,7 @@ export interface GetKafkaTopicListTimeoutsArgs {
 
 export interface GetKafkaTopicListTopic {
     /**
-     * The retention policy to use on old segments. Possible values include 'delete', 'compact', or a comma-separated list of them. The default policy ('delete') will discard old segments when their retention time or size limit has been reached. The 'compact' setting will enable log compaction on the topic.
+     * The retention policy to use on old segments. Possible values include `delete`, `compact`, or a comma-separated list of them. The default policy (`delete`) will discard old segments when their retention time or size limit has been reached. The `compact` setting will enable log compaction on the topic.
      */
     cleanupPolicy?: string;
     /**
@@ -1844,7 +1805,7 @@ export interface GetKafkaTopicListTopic {
      */
     disklessEnable?: boolean;
     /**
-     * When a producer sets acks to 'all' (or '-1'), this configuration specifies the minimum number of replicas that must acknowledge a write for the write to be considered successful. If this minimum cannot be met, then the producer will raise an exception (either NotEnoughReplicas or NotEnoughReplicasAfterAppend). When used together, min.insync.replicas and acks allow you to enforce greater durability guarantees. A typical scenario would be to create a topic with a replication factor of 3, set min.insync.replicas to 2, and produce with acks of 'all'. This will ensure that the producer raises an exception if a majority of replicas do not receive a write.
+     * When a producer sets acks to `all` (or `-1`), this configuration specifies the minimum number of replicas that must acknowledge a write for the write to be considered successful. If this minimum cannot be met, then the producer will raise an exception (either NotEnoughReplicas or NotEnoughReplicasAfterAppend). When used together, `min.insync.replicas` and acks allow you to enforce greater durability guarantees. A typical scenario would be to create a topic with a replication factor of 3, set `min.insync.replicas` to 2, and produce with acks of `all`. This will ensure that the producer raises an exception if a majority of replicas do not receive a write.
      */
     minInsyncReplicas?: number;
     /**
@@ -1864,7 +1825,7 @@ export interface GetKafkaTopicListTopic {
      */
     replication?: number;
     /**
-     * This configuration controls the maximum size a partition (which consists of log segments) can grow to before we will discard old log segments to free up space if we are using the 'delete' retention policy. By default there is no size limit only a time limit. Since this limit is enforced at the partition level, multiply it by the number of partitions to compute the topic retention in bytes.
+     * This configuration controls the maximum size a partition (which consists of log segments) can grow to before we will discard old log segments to free up space if we are using the `delete` retention policy. By default there is no size limit only a time limit. Since this limit is enforced at the partition level, multiply it by the number of partitions to compute the topic retention in bytes.
      */
     retentionBytes?: number;
     /**
@@ -1876,7 +1837,7 @@ export interface GetKafkaTopicListTopic {
      */
     state?: string;
     /**
-     * Topic tags.
+     * Topic tags
      */
     tags?: inputs.GetKafkaTopicListTopicTag[];
     /**
@@ -1891,7 +1852,7 @@ export interface GetKafkaTopicListTopic {
 
 export interface GetKafkaTopicListTopicArgs {
     /**
-     * The retention policy to use on old segments. Possible values include 'delete', 'compact', or a comma-separated list of them. The default policy ('delete') will discard old segments when their retention time or size limit has been reached. The 'compact' setting will enable log compaction on the topic.
+     * The retention policy to use on old segments. Possible values include `delete`, `compact`, or a comma-separated list of them. The default policy (`delete`) will discard old segments when their retention time or size limit has been reached. The `compact` setting will enable log compaction on the topic.
      */
     cleanupPolicy?: pulumi.Input<string | undefined>;
     /**
@@ -1899,7 +1860,7 @@ export interface GetKafkaTopicListTopicArgs {
      */
     disklessEnable?: pulumi.Input<boolean | undefined>;
     /**
-     * When a producer sets acks to 'all' (or '-1'), this configuration specifies the minimum number of replicas that must acknowledge a write for the write to be considered successful. If this minimum cannot be met, then the producer will raise an exception (either NotEnoughReplicas or NotEnoughReplicasAfterAppend). When used together, min.insync.replicas and acks allow you to enforce greater durability guarantees. A typical scenario would be to create a topic with a replication factor of 3, set min.insync.replicas to 2, and produce with acks of 'all'. This will ensure that the producer raises an exception if a majority of replicas do not receive a write.
+     * When a producer sets acks to `all` (or `-1`), this configuration specifies the minimum number of replicas that must acknowledge a write for the write to be considered successful. If this minimum cannot be met, then the producer will raise an exception (either NotEnoughReplicas or NotEnoughReplicasAfterAppend). When used together, `min.insync.replicas` and acks allow you to enforce greater durability guarantees. A typical scenario would be to create a topic with a replication factor of 3, set `min.insync.replicas` to 2, and produce with acks of `all`. This will ensure that the producer raises an exception if a majority of replicas do not receive a write.
      */
     minInsyncReplicas?: pulumi.Input<number | undefined>;
     /**
@@ -1919,7 +1880,7 @@ export interface GetKafkaTopicListTopicArgs {
      */
     replication?: pulumi.Input<number | undefined>;
     /**
-     * This configuration controls the maximum size a partition (which consists of log segments) can grow to before we will discard old log segments to free up space if we are using the 'delete' retention policy. By default there is no size limit only a time limit. Since this limit is enforced at the partition level, multiply it by the number of partitions to compute the topic retention in bytes.
+     * This configuration controls the maximum size a partition (which consists of log segments) can grow to before we will discard old log segments to free up space if we are using the `delete` retention policy. By default there is no size limit only a time limit. Since this limit is enforced at the partition level, multiply it by the number of partitions to compute the topic retention in bytes.
      */
     retentionBytes?: pulumi.Input<number | undefined>;
     /**
@@ -1931,7 +1892,7 @@ export interface GetKafkaTopicListTopicArgs {
      */
     state?: pulumi.Input<string | undefined>;
     /**
-     * Topic tags.
+     * Topic tags
      */
     tags?: pulumi.Input<pulumi.Input<inputs.GetKafkaTopicListTopicTagArgs>[] | undefined>;
     /**
@@ -2148,11 +2109,11 @@ export interface GetOrganizationBillingGroupListBillingGroup {
      */
     billingAddressId?: string;
     /**
-     * List of billing contact emails.
+     * List of billing contact emails
      */
     billingContactEmails?: inputs.GetOrganizationBillingGroupListBillingGroupBillingContactEmail[];
     /**
-     * List of billing contact emails.
+     * List of billing contact emails
      */
     billingEmails?: inputs.GetOrganizationBillingGroupListBillingGroupBillingEmail[];
     /**
@@ -2176,7 +2137,7 @@ export interface GetOrganizationBillingGroupListBillingGroup {
      */
     organizationId?: string;
     /**
-     * Payment method.
+     * Payment method
      */
     paymentMethods?: inputs.GetOrganizationBillingGroupListBillingGroupPaymentMethod[];
     /**
@@ -2195,11 +2156,11 @@ export interface GetOrganizationBillingGroupListBillingGroupArgs {
      */
     billingAddressId?: pulumi.Input<string | undefined>;
     /**
-     * List of billing contact emails.
+     * List of billing contact emails
      */
     billingContactEmails?: pulumi.Input<pulumi.Input<inputs.GetOrganizationBillingGroupListBillingGroupBillingContactEmailArgs>[] | undefined>;
     /**
-     * List of billing contact emails.
+     * List of billing contact emails
      */
     billingEmails?: pulumi.Input<pulumi.Input<inputs.GetOrganizationBillingGroupListBillingGroupBillingEmailArgs>[] | undefined>;
     /**
@@ -2223,7 +2184,7 @@ export interface GetOrganizationBillingGroupListBillingGroupArgs {
      */
     organizationId?: pulumi.Input<string | undefined>;
     /**
-     * Payment method.
+     * Payment method
      */
     paymentMethods?: pulumi.Input<pulumi.Input<inputs.GetOrganizationBillingGroupListBillingGroupPaymentMethodArgs>[] | undefined>;
     /**
@@ -2508,7 +2469,7 @@ export interface GetOrganizationUserGroupMemberListMember {
      */
     userId?: string;
     /**
-     * OrganizationUserInfo.
+     * OrganizationUserInfo
      */
     userInfos?: inputs.GetOrganizationUserGroupMemberListMemberUserInfo[];
 }
@@ -2523,7 +2484,7 @@ export interface GetOrganizationUserGroupMemberListMemberArgs {
      */
     userId?: pulumi.Input<string | undefined>;
     /**
-     * OrganizationUserInfo.
+     * OrganizationUserInfo
      */
     userInfos?: pulumi.Input<pulumi.Input<inputs.GetOrganizationUserGroupMemberListMemberUserInfoArgs>[] | undefined>;
 }
@@ -2678,11 +2639,15 @@ export interface GetOrganizationUserListUser {
      */
     lastActivityTime?: string;
     /**
+     * An enumeration. The possible values are `active`, `deactivated` and `deleted`.
+     */
+    state?: string;
+    /**
      * User ID.
      */
     userId?: string;
     /**
-     * OrganizationUserInfo.
+     * OrganizationUserInfo
      */
     userInfos?: inputs.GetOrganizationUserListUserUserInfo[];
 }
@@ -2701,11 +2666,15 @@ export interface GetOrganizationUserListUserArgs {
      */
     lastActivityTime?: pulumi.Input<string | undefined>;
     /**
+     * An enumeration. The possible values are `active`, `deactivated` and `deleted`.
+     */
+    state?: pulumi.Input<string | undefined>;
+    /**
      * User ID.
      */
     userId?: pulumi.Input<string | undefined>;
     /**
-     * OrganizationUserInfo.
+     * OrganizationUserInfo
      */
     userInfos?: pulumi.Input<pulumi.Input<inputs.GetOrganizationUserListUserUserInfoArgs>[] | undefined>;
 }
@@ -2868,6 +2837,2510 @@ export interface GetProjectVpcTimeouts {
 }
 
 export interface GetProjectVpcTimeoutsArgs {
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+     */
+    read?: pulumi.Input<string | undefined>;
+}
+
+export interface GetServiceIntegrationClickhouseCredentialsUserConfig {
+    /**
+     * Grants to assign
+     */
+    grants?: inputs.GetServiceIntegrationClickhouseCredentialsUserConfigGrant[];
+}
+
+export interface GetServiceIntegrationClickhouseCredentialsUserConfigArgs {
+    /**
+     * Grants to assign
+     */
+    grants?: pulumi.Input<pulumi.Input<inputs.GetServiceIntegrationClickhouseCredentialsUserConfigGrantArgs>[] | undefined>;
+}
+
+export interface GetServiceIntegrationClickhouseCredentialsUserConfigGrant {
+    /**
+     * User or role to assign the grant to. Example: `alice`.
+     */
+    user?: string;
+}
+
+export interface GetServiceIntegrationClickhouseCredentialsUserConfigGrantArgs {
+    /**
+     * User or role to assign the grant to. Example: `alice`.
+     */
+    user?: pulumi.Input<string | undefined>;
+}
+
+export interface GetServiceIntegrationClickhouseKafkaUserConfig {
+    /**
+     * Array of table configurations that define how Kafka topics are mapped to ClickHouse tables. Each table configuration specifies the table structure, associated Kafka topics, and read/write settings
+     */
+    tables?: inputs.GetServiceIntegrationClickhouseKafkaUserConfigTable[];
+}
+
+export interface GetServiceIntegrationClickhouseKafkaUserConfigArgs {
+    /**
+     * Array of table configurations that define how Kafka topics are mapped to ClickHouse tables. Each table configuration specifies the table structure, associated Kafka topics, and read/write settings
+     */
+    tables?: pulumi.Input<pulumi.Input<inputs.GetServiceIntegrationClickhouseKafkaUserConfigTableArgs>[] | undefined>;
+}
+
+export interface GetServiceIntegrationClickhouseKafkaUserConfigTable {
+    /**
+     * Determines where to start reading from Kafka when no offset is stored or the stored offset is out of range. `earliest` starts from the beginning, `latest` starts from the end. The possible values are `beginning`, `earliest`, `end`, `largest`, `latest` and `smallest`. The default value is `earliest`.
+     */
+    autoOffsetReset?: string;
+    /**
+     * When set to a non-zero value and there are no committed offsets, the consumer starts from the offset corresponding to (now - `autoOffsetResetByDurationMs`). This overrides `autoOffsetReset` when set. Requires ClickHouse >= `25.8`. The default value is `0`.
+     */
+    autoOffsetResetByDurationMs?: number;
+    /**
+     * Array of column definitions that specify the structure of the ClickHouse table. Each column maps to a field in the Kafka messages
+     */
+    columns?: inputs.GetServiceIntegrationClickhouseKafkaUserConfigTableColumn[];
+    /**
+     * The format of the messages in the Kafka topics. Determines how ClickHouse parses and serializes the data (e.g., JSON, CSV, Avro). The possible values are `Avro`, `AvroConfluent`, `CSV`, `JSONAsString`, `JSONCompactEachRow`, `JSONCompactStringsEachRow`, `JSONEachRow`, `JSONStringsEachRow`, `MsgPack`, `Parquet`, `RawBLOB`, `TSKV`, `TSV` and `TabSeparated`. The default value is `JSONEachRow`.
+     */
+    dataFormat?: string;
+    /**
+     * Specifies how ClickHouse should parse DateTime values from text-based input formats. `basic` uses simple parsing, `bestEffort` attempts more flexible parsing. The possible values are `basic`, `bestEffort` and `bestEffortUs`. The default value is `basic`.
+     */
+    dateTimeInputFormat?: string;
+    /**
+     * The Kafka consumer group name. Multiple consumers with the same group name will share the workload and maintain offset positions. The default value is `clickhouse`.
+     */
+    groupName?: string;
+    /**
+     * Defines how ClickHouse should handle errors when processing Kafka messages. `default` stops on errors, `stream` continues processing and logs errors, `deadLetterQueue` saves error data to `system.dead_letter_queue` (requires ClickHouse 25.8+). The possible values are `deadLetterQueue`, `default` and `stream`. The default value is `default`.
+     */
+    handleErrorMode?: string;
+    /**
+     * Optional materialized view that persists data from the Kafka engine table into a MergeTree-family table. When specified, a ClickHouse materialized view is created that automatically reads from the Kafka table and inserts into a durable target table
+     */
+    materializedView?: inputs.GetServiceIntegrationClickhouseKafkaUserConfigTableMaterializedView;
+    /**
+     * Maximum number of rows to collect before flushing data between Kafka and ClickHouse. The default value is `0`.
+     */
+    maxBlockSize?: number;
+    /**
+     * Maximum number of rows that can be processed from a single Kafka message for row-based formats. Useful for controlling memory usage. The default value is `1`.
+     */
+    maxRowsPerMessage?: number;
+    /**
+     * The name of the ClickHouse table to be created. This table can consume data from and write data to the specified Kafka topics. Example: `events`.
+     */
+    name?: string;
+    /**
+     * Number of Kafka consumers to run per table per replica. Increasing this can improve throughput but may increase resource usage. The default value is `1`.
+     */
+    numConsumers?: number;
+    /**
+     * Maximum number of messages to fetch in a single Kafka poll operation for reading. The default value is `0`.
+     */
+    pollMaxBatchSize?: number;
+    /**
+     * Timeout in milliseconds for a single poll from Kafka. Takes the value of the `streamFlushIntervalMs` server setting by default (500ms). The default value is `0`.
+     */
+    pollMaxTimeoutMs?: number;
+    /**
+     * The maximum number of messages in a batch sent to Kafka. If the number of messages exceeds this value, the batch is sent. The default value is `10000`.
+     */
+    producerBatchNumMessages?: number;
+    /**
+     * The maximum size in bytes of a batch of messages sent to Kafka. If the batch size is exceeded, the batch is sent. The default value is `1000000`.
+     */
+    producerBatchSize?: number;
+    /**
+     * The compression codec to use when sending a batch of messages to Kafka. The possible values are `gzip`, `lz4`, `none`, `snappy` and `zstd`. The default value is `none`.
+     */
+    producerCompressionCodec?: string;
+    /**
+     * The compression level to use when sending a batch of messages to Kafka. Usable range is algorithm-dependent: [0-9] for gzip; [0-12] for lz4; only 0 for snappy; `-1` = codec-dependent default compression level. The default value is `-1`.
+     */
+    producerCompressionLevel?: number;
+    /**
+     * The time in milliseconds to wait for additional messages before sending a batch. If the time is exceeded, the batch is sent. The default value is `5`.
+     */
+    producerLingerMs?: number;
+    /**
+     * The maximum size of the buffer in kilobytes before sending. The default value is `1048576`.
+     */
+    producerQueueBufferingMaxKbytes?: number;
+    /**
+     * The maximum number of messages to buffer before sending. The default value is `100000`.
+     */
+    producerQueueBufferingMaxMessages?: number;
+    /**
+     * The number of acknowledgements the leader broker must receive from ISR brokers before responding to the request: 0=Broker does not send any response/ack to client, `-1` will block until message is committed by all in sync replicas (ISRs). The default value is `-1`.
+     */
+    producerRequestRequiredAcks?: number;
+    /**
+     * Number of broken messages to skip before stopping processing when reading from Kafka. Useful for handling corrupted data without failing the entire integration. The default value is `0`.
+     */
+    skipBrokenMessages?: number;
+    /**
+     * When enabled, each consumer runs in its own thread, providing better isolation and potentially better performance for high-throughput scenarios. The default value is `false`.
+     */
+    threadPerConsumer?: boolean;
+    /**
+     * Array of Kafka topics that this table will read data from or write data to. Messages from all specified topics will be inserted into this table, and data inserted into this table will be published to the topics
+     */
+    topics?: inputs.GetServiceIntegrationClickhouseKafkaUserConfigTableTopic[];
+}
+
+export interface GetServiceIntegrationClickhouseKafkaUserConfigTableArgs {
+    /**
+     * Determines where to start reading from Kafka when no offset is stored or the stored offset is out of range. `earliest` starts from the beginning, `latest` starts from the end. The possible values are `beginning`, `earliest`, `end`, `largest`, `latest` and `smallest`. The default value is `earliest`.
+     */
+    autoOffsetReset?: pulumi.Input<string | undefined>;
+    /**
+     * When set to a non-zero value and there are no committed offsets, the consumer starts from the offset corresponding to (now - `autoOffsetResetByDurationMs`). This overrides `autoOffsetReset` when set. Requires ClickHouse >= `25.8`. The default value is `0`.
+     */
+    autoOffsetResetByDurationMs?: pulumi.Input<number | undefined>;
+    /**
+     * Array of column definitions that specify the structure of the ClickHouse table. Each column maps to a field in the Kafka messages
+     */
+    columns?: pulumi.Input<pulumi.Input<inputs.GetServiceIntegrationClickhouseKafkaUserConfigTableColumnArgs>[] | undefined>;
+    /**
+     * The format of the messages in the Kafka topics. Determines how ClickHouse parses and serializes the data (e.g., JSON, CSV, Avro). The possible values are `Avro`, `AvroConfluent`, `CSV`, `JSONAsString`, `JSONCompactEachRow`, `JSONCompactStringsEachRow`, `JSONEachRow`, `JSONStringsEachRow`, `MsgPack`, `Parquet`, `RawBLOB`, `TSKV`, `TSV` and `TabSeparated`. The default value is `JSONEachRow`.
+     */
+    dataFormat?: pulumi.Input<string | undefined>;
+    /**
+     * Specifies how ClickHouse should parse DateTime values from text-based input formats. `basic` uses simple parsing, `bestEffort` attempts more flexible parsing. The possible values are `basic`, `bestEffort` and `bestEffortUs`. The default value is `basic`.
+     */
+    dateTimeInputFormat?: pulumi.Input<string | undefined>;
+    /**
+     * The Kafka consumer group name. Multiple consumers with the same group name will share the workload and maintain offset positions. The default value is `clickhouse`.
+     */
+    groupName?: pulumi.Input<string | undefined>;
+    /**
+     * Defines how ClickHouse should handle errors when processing Kafka messages. `default` stops on errors, `stream` continues processing and logs errors, `deadLetterQueue` saves error data to `system.dead_letter_queue` (requires ClickHouse 25.8+). The possible values are `deadLetterQueue`, `default` and `stream`. The default value is `default`.
+     */
+    handleErrorMode?: pulumi.Input<string | undefined>;
+    /**
+     * Optional materialized view that persists data from the Kafka engine table into a MergeTree-family table. When specified, a ClickHouse materialized view is created that automatically reads from the Kafka table and inserts into a durable target table
+     */
+    materializedView?: pulumi.Input<inputs.GetServiceIntegrationClickhouseKafkaUserConfigTableMaterializedViewArgs | undefined>;
+    /**
+     * Maximum number of rows to collect before flushing data between Kafka and ClickHouse. The default value is `0`.
+     */
+    maxBlockSize?: pulumi.Input<number | undefined>;
+    /**
+     * Maximum number of rows that can be processed from a single Kafka message for row-based formats. Useful for controlling memory usage. The default value is `1`.
+     */
+    maxRowsPerMessage?: pulumi.Input<number | undefined>;
+    /**
+     * The name of the ClickHouse table to be created. This table can consume data from and write data to the specified Kafka topics. Example: `events`.
+     */
+    name?: pulumi.Input<string | undefined>;
+    /**
+     * Number of Kafka consumers to run per table per replica. Increasing this can improve throughput but may increase resource usage. The default value is `1`.
+     */
+    numConsumers?: pulumi.Input<number | undefined>;
+    /**
+     * Maximum number of messages to fetch in a single Kafka poll operation for reading. The default value is `0`.
+     */
+    pollMaxBatchSize?: pulumi.Input<number | undefined>;
+    /**
+     * Timeout in milliseconds for a single poll from Kafka. Takes the value of the `streamFlushIntervalMs` server setting by default (500ms). The default value is `0`.
+     */
+    pollMaxTimeoutMs?: pulumi.Input<number | undefined>;
+    /**
+     * The maximum number of messages in a batch sent to Kafka. If the number of messages exceeds this value, the batch is sent. The default value is `10000`.
+     */
+    producerBatchNumMessages?: pulumi.Input<number | undefined>;
+    /**
+     * The maximum size in bytes of a batch of messages sent to Kafka. If the batch size is exceeded, the batch is sent. The default value is `1000000`.
+     */
+    producerBatchSize?: pulumi.Input<number | undefined>;
+    /**
+     * The compression codec to use when sending a batch of messages to Kafka. The possible values are `gzip`, `lz4`, `none`, `snappy` and `zstd`. The default value is `none`.
+     */
+    producerCompressionCodec?: pulumi.Input<string | undefined>;
+    /**
+     * The compression level to use when sending a batch of messages to Kafka. Usable range is algorithm-dependent: [0-9] for gzip; [0-12] for lz4; only 0 for snappy; `-1` = codec-dependent default compression level. The default value is `-1`.
+     */
+    producerCompressionLevel?: pulumi.Input<number | undefined>;
+    /**
+     * The time in milliseconds to wait for additional messages before sending a batch. If the time is exceeded, the batch is sent. The default value is `5`.
+     */
+    producerLingerMs?: pulumi.Input<number | undefined>;
+    /**
+     * The maximum size of the buffer in kilobytes before sending. The default value is `1048576`.
+     */
+    producerQueueBufferingMaxKbytes?: pulumi.Input<number | undefined>;
+    /**
+     * The maximum number of messages to buffer before sending. The default value is `100000`.
+     */
+    producerQueueBufferingMaxMessages?: pulumi.Input<number | undefined>;
+    /**
+     * The number of acknowledgements the leader broker must receive from ISR brokers before responding to the request: 0=Broker does not send any response/ack to client, `-1` will block until message is committed by all in sync replicas (ISRs). The default value is `-1`.
+     */
+    producerRequestRequiredAcks?: pulumi.Input<number | undefined>;
+    /**
+     * Number of broken messages to skip before stopping processing when reading from Kafka. Useful for handling corrupted data without failing the entire integration. The default value is `0`.
+     */
+    skipBrokenMessages?: pulumi.Input<number | undefined>;
+    /**
+     * When enabled, each consumer runs in its own thread, providing better isolation and potentially better performance for high-throughput scenarios. The default value is `false`.
+     */
+    threadPerConsumer?: pulumi.Input<boolean | undefined>;
+    /**
+     * Array of Kafka topics that this table will read data from or write data to. Messages from all specified topics will be inserted into this table, and data inserted into this table will be published to the topics
+     */
+    topics?: pulumi.Input<pulumi.Input<inputs.GetServiceIntegrationClickhouseKafkaUserConfigTableTopicArgs>[] | undefined>;
+}
+
+export interface GetServiceIntegrationClickhouseKafkaUserConfigTableColumn {
+    /**
+     * The name of the column in the ClickHouse table. This should match the field names in your Kafka message format. Example: `key`.
+     */
+    name?: string;
+    /**
+     * The ClickHouse data type for this column. Must be a valid ClickHouse data type that can handle the data format. Example: `UInt64`.
+     */
+    type?: string;
+}
+
+export interface GetServiceIntegrationClickhouseKafkaUserConfigTableColumnArgs {
+    /**
+     * The name of the column in the ClickHouse table. This should match the field names in your Kafka message format. Example: `key`.
+     */
+    name?: pulumi.Input<string | undefined>;
+    /**
+     * The ClickHouse data type for this column. Must be a valid ClickHouse data type that can handle the data format. Example: `UInt64`.
+     */
+    type?: pulumi.Input<string | undefined>;
+}
+
+export interface GetServiceIntegrationClickhouseKafkaUserConfigTableMaterializedView {
+    /**
+     * The database to create the materialized view in. Must not be the Kafka integration database as it is not replicated and may be dropped. The default value is `default`.
+     */
+    databaseName?: string;
+    /**
+     * The MergeTree-family engine for the materialized view's target table. The possible values are `AggregatingMergeTree`, `CollapsingMergeTree`, `MergeTree`, `ReplacingMergeTree`, `SummingMergeTree` and `VersionedCollapsingMergeTree`. The default value is `MergeTree`.
+     */
+    engine?: string;
+    /**
+     * Column names passed as engine arguments, e.g. the sign column for CollapsingMergeTree or the sign and version columns for VersionedCollapsingMergeTree.
+     */
+    engineParams?: string[];
+    /**
+     * Number of days after which data is moved from local disk to remote storage (tiered storage). Must be specified together with `ttlColumn`. Example: `7`.
+     */
+    localDiskTtlDays?: number;
+    /**
+     * Columns for the ORDER BY clause of the target table. Determines the sort order and primary index.
+     */
+    orderBies?: string[];
+    /**
+     * Date or DateTime column used for both row deletion TTL and local disk tiered storage TTL. Must be specified when `ttlDays` or `localDiskTtlDays` is set. Example: `createdAt`.
+     */
+    ttlColumn?: string;
+    /**
+     * Number of days after which rows are deleted, calculated from the TTL column value. Must be specified together with `ttlColumn`. Example: `30`.
+     */
+    ttlDays?: number;
+    /**
+     * The name of the materialized view to create. Example: `eventsMv`.
+     */
+    viewName?: string;
+}
+
+export interface GetServiceIntegrationClickhouseKafkaUserConfigTableMaterializedViewArgs {
+    /**
+     * The database to create the materialized view in. Must not be the Kafka integration database as it is not replicated and may be dropped. The default value is `default`.
+     */
+    databaseName?: pulumi.Input<string | undefined>;
+    /**
+     * The MergeTree-family engine for the materialized view's target table. The possible values are `AggregatingMergeTree`, `CollapsingMergeTree`, `MergeTree`, `ReplacingMergeTree`, `SummingMergeTree` and `VersionedCollapsingMergeTree`. The default value is `MergeTree`.
+     */
+    engine?: pulumi.Input<string | undefined>;
+    /**
+     * Column names passed as engine arguments, e.g. the sign column for CollapsingMergeTree or the sign and version columns for VersionedCollapsingMergeTree.
+     */
+    engineParams?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Number of days after which data is moved from local disk to remote storage (tiered storage). Must be specified together with `ttlColumn`. Example: `7`.
+     */
+    localDiskTtlDays?: pulumi.Input<number | undefined>;
+    /**
+     * Columns for the ORDER BY clause of the target table. Determines the sort order and primary index.
+     */
+    orderBies?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Date or DateTime column used for both row deletion TTL and local disk tiered storage TTL. Must be specified when `ttlDays` or `localDiskTtlDays` is set. Example: `createdAt`.
+     */
+    ttlColumn?: pulumi.Input<string | undefined>;
+    /**
+     * Number of days after which rows are deleted, calculated from the TTL column value. Must be specified together with `ttlColumn`. Example: `30`.
+     */
+    ttlDays?: pulumi.Input<number | undefined>;
+    /**
+     * The name of the materialized view to create. Example: `eventsMv`.
+     */
+    viewName?: pulumi.Input<string | undefined>;
+}
+
+export interface GetServiceIntegrationClickhouseKafkaUserConfigTableTopic {
+    /**
+     * The name of the Kafka topic to read messages from or write messages to. The topic must exist in the Kafka cluster. Example: `topicName`.
+     */
+    name?: string;
+}
+
+export interface GetServiceIntegrationClickhouseKafkaUserConfigTableTopicArgs {
+    /**
+     * The name of the Kafka topic to read messages from or write messages to. The topic must exist in the Kafka cluster. Example: `topicName`.
+     */
+    name?: pulumi.Input<string | undefined>;
+}
+
+export interface GetServiceIntegrationClickhousePostgresqlUserConfig {
+    /**
+     * Databases to expose. The default value is `[map[database:defaultdb schema:public]]`
+     */
+    databases?: inputs.GetServiceIntegrationClickhousePostgresqlUserConfigDatabase[];
+}
+
+export interface GetServiceIntegrationClickhousePostgresqlUserConfigArgs {
+    /**
+     * Databases to expose. The default value is `[map[database:defaultdb schema:public]]`
+     */
+    databases?: pulumi.Input<pulumi.Input<inputs.GetServiceIntegrationClickhousePostgresqlUserConfigDatabaseArgs>[] | undefined>;
+}
+
+export interface GetServiceIntegrationClickhousePostgresqlUserConfigDatabase {
+    /**
+     * PostgreSQL database to expose. The default value is `defaultdb`.
+     */
+    database?: string;
+    /**
+     * PostgreSQL schema to expose. The default value is `public`.
+     */
+    schema?: string;
+}
+
+export interface GetServiceIntegrationClickhousePostgresqlUserConfigDatabaseArgs {
+    /**
+     * PostgreSQL database to expose. The default value is `defaultdb`.
+     */
+    database?: pulumi.Input<string | undefined>;
+    /**
+     * PostgreSQL schema to expose. The default value is `public`.
+     */
+    schema?: pulumi.Input<string | undefined>;
+}
+
+export interface GetServiceIntegrationDatadogUserConfig {
+    /**
+     * Enable Datadog Database Monitoring.
+     */
+    datadogDbmEnabled?: boolean;
+    /**
+     * Enable collection of PL/pgSQL function metrics from `pgStatUserFunctions`. Requires `trackFunctions` to be set to `pl` or `all` in the service configuration.
+     */
+    datadogFunctionMetricsEnabled?: boolean;
+    /**
+     * Database the Datadog PostgreSQL check connects to. Relation metrics are collected only from this database. The main service database is used when unset. Database Monitoring collects query statistics from every database regardless of this option. Example: `defaultdb`.
+     */
+    datadogPgDbname?: string;
+    /**
+     * Relations to collect PostgreSQL relation metrics for, such as table size, index statistics, row counts, vacuum ages and locks. No relation metrics are collected when unset
+     */
+    datadogPgRelations?: inputs.GetServiceIntegrationDatadogUserConfigDatadogPgRelation[];
+    /**
+     * Enable Datadog PgBouncer Metric Tracking.
+     */
+    datadogPgbouncerEnabled?: boolean;
+    /**
+     * Custom tags provided by user
+     */
+    datadogTags?: inputs.GetServiceIntegrationDatadogUserConfigDatadogTag[];
+    /**
+     * List of custom metrics.
+     */
+    excludeConsumerGroups?: string[];
+    /**
+     * List of topics to exclude.
+     */
+    excludeTopics?: string[];
+    /**
+     * List of custom metrics.
+     */
+    includeConsumerGroups?: string[];
+    /**
+     * List of topics to include.
+     */
+    includeTopics?: string[];
+    /**
+     * List of custom metrics. The possible values are `kafka.log.log_end_offset`, `kafka.log.log_size` and `kafka.log.log_start_offset`.
+     */
+    kafkaCustomMetrics?: string[];
+    /**
+     * Maximum number of JMX metrics to send. Example: `2000`.
+     */
+    maxJmxMetrics?: number;
+    /**
+     * List of custom metrics. The possible value is `kafka_mirrormaker_summary.replication_lag`.
+     */
+    mirrormakerCustomMetrics?: string[];
+    /**
+     * Datadog Opensearch Options
+     */
+    opensearch?: inputs.GetServiceIntegrationDatadogUserConfigOpensearch;
+    /**
+     * Datadog Redis Options
+     */
+    redis?: inputs.GetServiceIntegrationDatadogUserConfigRedis;
+}
+
+export interface GetServiceIntegrationDatadogUserConfigArgs {
+    /**
+     * Enable Datadog Database Monitoring.
+     */
+    datadogDbmEnabled?: pulumi.Input<boolean | undefined>;
+    /**
+     * Enable collection of PL/pgSQL function metrics from `pgStatUserFunctions`. Requires `trackFunctions` to be set to `pl` or `all` in the service configuration.
+     */
+    datadogFunctionMetricsEnabled?: pulumi.Input<boolean | undefined>;
+    /**
+     * Database the Datadog PostgreSQL check connects to. Relation metrics are collected only from this database. The main service database is used when unset. Database Monitoring collects query statistics from every database regardless of this option. Example: `defaultdb`.
+     */
+    datadogPgDbname?: pulumi.Input<string | undefined>;
+    /**
+     * Relations to collect PostgreSQL relation metrics for, such as table size, index statistics, row counts, vacuum ages and locks. No relation metrics are collected when unset
+     */
+    datadogPgRelations?: pulumi.Input<pulumi.Input<inputs.GetServiceIntegrationDatadogUserConfigDatadogPgRelationArgs>[] | undefined>;
+    /**
+     * Enable Datadog PgBouncer Metric Tracking.
+     */
+    datadogPgbouncerEnabled?: pulumi.Input<boolean | undefined>;
+    /**
+     * Custom tags provided by user
+     */
+    datadogTags?: pulumi.Input<pulumi.Input<inputs.GetServiceIntegrationDatadogUserConfigDatadogTagArgs>[] | undefined>;
+    /**
+     * List of custom metrics.
+     */
+    excludeConsumerGroups?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * List of topics to exclude.
+     */
+    excludeTopics?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * List of custom metrics.
+     */
+    includeConsumerGroups?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * List of topics to include.
+     */
+    includeTopics?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * List of custom metrics. The possible values are `kafka.log.log_end_offset`, `kafka.log.log_size` and `kafka.log.log_start_offset`.
+     */
+    kafkaCustomMetrics?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Maximum number of JMX metrics to send. Example: `2000`.
+     */
+    maxJmxMetrics?: pulumi.Input<number | undefined>;
+    /**
+     * List of custom metrics. The possible value is `kafka_mirrormaker_summary.replication_lag`.
+     */
+    mirrormakerCustomMetrics?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Datadog Opensearch Options
+     */
+    opensearch?: pulumi.Input<inputs.GetServiceIntegrationDatadogUserConfigOpensearchArgs | undefined>;
+    /**
+     * Datadog Redis Options
+     */
+    redis?: pulumi.Input<inputs.GetServiceIntegrationDatadogUserConfigRedisArgs | undefined>;
+}
+
+export interface GetServiceIntegrationDatadogUserConfigDatadogPgRelation {
+    /**
+     * Name of a single relation to collect metrics for. Example: `orders`.
+     */
+    relationName?: string;
+    /**
+     * Regular expression matching the names of the relations to collect metrics for. Example: `^orders_.*`.
+     */
+    relationRegex?: string;
+    /**
+     * Only collect lock metrics for these relation kinds. Applies to ordinary tables when unset. Accepted values are the `relkind` values of `pgClass`: `r` (ordinary table), `i` (index), `S` (sequence), `t` (TOAST table), `m` (materialized view), `c` (composite type), `f` (foreign table), `p` (partitioned table). The possible values are `S`, `c`, `f`, `i`, `m`, `p`, `r` and `t`.
+     */
+    relkinds?: string[];
+    /**
+     * Only collect metrics for relations in these schemas. Applies to all schemas when unset.
+     */
+    schemas?: string[];
+}
+
+export interface GetServiceIntegrationDatadogUserConfigDatadogPgRelationArgs {
+    /**
+     * Name of a single relation to collect metrics for. Example: `orders`.
+     */
+    relationName?: pulumi.Input<string | undefined>;
+    /**
+     * Regular expression matching the names of the relations to collect metrics for. Example: `^orders_.*`.
+     */
+    relationRegex?: pulumi.Input<string | undefined>;
+    /**
+     * Only collect lock metrics for these relation kinds. Applies to ordinary tables when unset. Accepted values are the `relkind` values of `pgClass`: `r` (ordinary table), `i` (index), `S` (sequence), `t` (TOAST table), `m` (materialized view), `c` (composite type), `f` (foreign table), `p` (partitioned table). The possible values are `S`, `c`, `f`, `i`, `m`, `p`, `r` and `t`.
+     */
+    relkinds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Only collect metrics for relations in these schemas. Applies to all schemas when unset.
+     */
+    schemas?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+}
+
+export interface GetServiceIntegrationDatadogUserConfigDatadogTag {
+    /**
+     * Optional tag explanation. Example: `Used to tag primary replica metrics`.
+     */
+    comment?: string;
+    /**
+     * Tag format and usage are described here: https://docs.datadoghq.com/getting_started/tagging. Tags with prefix `aiven-` are reserved for Aiven. Example: `replica:primary`.
+     */
+    tag?: string;
+}
+
+export interface GetServiceIntegrationDatadogUserConfigDatadogTagArgs {
+    /**
+     * Optional tag explanation. Example: `Used to tag primary replica metrics`.
+     */
+    comment?: pulumi.Input<string | undefined>;
+    /**
+     * Tag format and usage are described here: https://docs.datadoghq.com/getting_started/tagging. Tags with prefix `aiven-` are reserved for Aiven. Example: `replica:primary`.
+     */
+    tag?: pulumi.Input<string | undefined>;
+}
+
+export interface GetServiceIntegrationDatadogUserConfigOpensearch {
+    /**
+     * Enable Datadog Opensearch Cluster Monitoring.
+     */
+    clusterStatsEnabled?: boolean;
+    /**
+     * Enable Datadog Opensearch Index Monitoring.
+     */
+    indexStatsEnabled?: boolean;
+    /**
+     * Enable Datadog Opensearch Pending Task Monitoring.
+     */
+    pendingTaskStatsEnabled?: boolean;
+    /**
+     * Enable Datadog Opensearch Primary Shard Monitoring.
+     */
+    pshardStatsEnabled?: boolean;
+}
+
+export interface GetServiceIntegrationDatadogUserConfigOpensearchArgs {
+    /**
+     * Enable Datadog Opensearch Cluster Monitoring.
+     */
+    clusterStatsEnabled?: pulumi.Input<boolean | undefined>;
+    /**
+     * Enable Datadog Opensearch Index Monitoring.
+     */
+    indexStatsEnabled?: pulumi.Input<boolean | undefined>;
+    /**
+     * Enable Datadog Opensearch Pending Task Monitoring.
+     */
+    pendingTaskStatsEnabled?: pulumi.Input<boolean | undefined>;
+    /**
+     * Enable Datadog Opensearch Primary Shard Monitoring.
+     */
+    pshardStatsEnabled?: pulumi.Input<boolean | undefined>;
+}
+
+export interface GetServiceIntegrationDatadogUserConfigRedis {
+    /**
+     * Enable `commandStats` option in the agent's configuration. The default value is `false`.
+     */
+    commandStatsEnabled?: boolean;
+}
+
+export interface GetServiceIntegrationDatadogUserConfigRedisArgs {
+    /**
+     * Enable `commandStats` option in the agent's configuration. The default value is `false`.
+     */
+    commandStatsEnabled?: pulumi.Input<boolean | undefined>;
+}
+
+export interface GetServiceIntegrationEndpointAutoscalerUserConfig {
+    /**
+     * Configure autoscaling thresholds for a service
+     */
+    autoscalings?: inputs.GetServiceIntegrationEndpointAutoscalerUserConfigAutoscaling[];
+}
+
+export interface GetServiceIntegrationEndpointAutoscalerUserConfigArgs {
+    /**
+     * Configure autoscaling thresholds for a service
+     */
+    autoscalings?: pulumi.Input<pulumi.Input<inputs.GetServiceIntegrationEndpointAutoscalerUserConfigAutoscalingArgs>[] | undefined>;
+}
+
+export interface GetServiceIntegrationEndpointAutoscalerUserConfigAutoscaling {
+    /**
+     * The maximum total disk size (in gb) to allow autoscaler to scale up to. Example: `300`.
+     */
+    capGb?: number;
+    /**
+     * Type of autoscale event. The possible values are `autoscaleCpuFraction` and `autoscaleDisk`.
+     */
+    type?: string;
+}
+
+export interface GetServiceIntegrationEndpointAutoscalerUserConfigAutoscalingArgs {
+    /**
+     * The maximum total disk size (in gb) to allow autoscaler to scale up to. Example: `300`.
+     */
+    capGb?: pulumi.Input<number | undefined>;
+    /**
+     * Type of autoscale event. The possible values are `autoscaleCpuFraction` and `autoscaleDisk`.
+     */
+    type?: pulumi.Input<string | undefined>;
+}
+
+export interface GetServiceIntegrationEndpointDatadogUserConfig {
+    /**
+     * Datadog API key. Example: `848f30907c15c55d601fe45487cce9b6`.
+     */
+    datadogApiKey?: string;
+    /**
+     * Custom tags provided by user
+     */
+    datadogTags?: inputs.GetServiceIntegrationEndpointDatadogUserConfigDatadogTag[];
+    /**
+     * Disable consumer group metrics.
+     */
+    disableConsumerStats?: boolean;
+    /**
+     * Extra tags prefix. Defaults to aiven.
+     */
+    extraTagsPrefix?: string;
+    /**
+     * Number of separate instances to fetch kafka consumer statistics with. Example: `8`.
+     */
+    kafkaConsumerCheckInstances?: number;
+    /**
+     * Number of seconds that datadog will wait to get consumer statistics from brokers. Example: `60`.
+     */
+    kafkaConsumerStatsTimeout?: number;
+    /**
+     * Maximum number of partition contexts to send. Example: `32000`.
+     */
+    maxPartitionContexts?: number;
+    /**
+     * Datadog intake site. Defaults to `datadoghq.com`. The possible values are `ap1.datadoghq.com`, `ap2.datadoghq.com`, `datadoghq.com`, `datadoghq.eu`, `ddog-gov.com`, `us2.ddog-gov.com`, `us3.datadoghq.com` and `us5.datadoghq.com`.
+     */
+    site?: string;
+}
+
+export interface GetServiceIntegrationEndpointDatadogUserConfigArgs {
+    /**
+     * Datadog API key. Example: `848f30907c15c55d601fe45487cce9b6`.
+     */
+    datadogApiKey?: pulumi.Input<string | undefined>;
+    /**
+     * Custom tags provided by user
+     */
+    datadogTags?: pulumi.Input<pulumi.Input<inputs.GetServiceIntegrationEndpointDatadogUserConfigDatadogTagArgs>[] | undefined>;
+    /**
+     * Disable consumer group metrics.
+     */
+    disableConsumerStats?: pulumi.Input<boolean | undefined>;
+    /**
+     * Extra tags prefix. Defaults to aiven.
+     */
+    extraTagsPrefix?: pulumi.Input<string | undefined>;
+    /**
+     * Number of separate instances to fetch kafka consumer statistics with. Example: `8`.
+     */
+    kafkaConsumerCheckInstances?: pulumi.Input<number | undefined>;
+    /**
+     * Number of seconds that datadog will wait to get consumer statistics from brokers. Example: `60`.
+     */
+    kafkaConsumerStatsTimeout?: pulumi.Input<number | undefined>;
+    /**
+     * Maximum number of partition contexts to send. Example: `32000`.
+     */
+    maxPartitionContexts?: pulumi.Input<number | undefined>;
+    /**
+     * Datadog intake site. Defaults to `datadoghq.com`. The possible values are `ap1.datadoghq.com`, `ap2.datadoghq.com`, `datadoghq.com`, `datadoghq.eu`, `ddog-gov.com`, `us2.ddog-gov.com`, `us3.datadoghq.com` and `us5.datadoghq.com`.
+     */
+    site?: pulumi.Input<string | undefined>;
+}
+
+export interface GetServiceIntegrationEndpointDatadogUserConfigDatadogTag {
+    /**
+     * Optional tag explanation. Example: `Used to tag primary replica metrics`.
+     */
+    comment?: string;
+    /**
+     * Tag format and usage are described here: https://docs.datadoghq.com/getting_started/tagging. Tags with prefix `aiven-` are reserved for Aiven. Example: `replica:primary`.
+     */
+    tag?: string;
+}
+
+export interface GetServiceIntegrationEndpointDatadogUserConfigDatadogTagArgs {
+    /**
+     * Optional tag explanation. Example: `Used to tag primary replica metrics`.
+     */
+    comment?: pulumi.Input<string | undefined>;
+    /**
+     * Tag format and usage are described here: https://docs.datadoghq.com/getting_started/tagging. Tags with prefix `aiven-` are reserved for Aiven. Example: `replica:primary`.
+     */
+    tag?: pulumi.Input<string | undefined>;
+}
+
+export interface GetServiceIntegrationEndpointExternalAwsCloudwatchLogsUserConfig {
+    /**
+     * AWS access key. Required permissions are logs:CreateLogGroup, logs:CreateLogStream, logs:PutLogEvents and logs:DescribeLogStreams. Example: `AAAAAAAAAAAAAAAAAAAA`.
+     */
+    accessKey?: string;
+    /**
+     * AWS CloudWatch log group name. Example: `my-log-group`.
+     */
+    logGroupName?: string;
+    /**
+     * AWS region. Example: `us-east-1`.
+     */
+    region?: string;
+    /**
+     * AWS secret key. Example: `AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA`.
+     */
+    secretKey?: string;
+}
+
+export interface GetServiceIntegrationEndpointExternalAwsCloudwatchLogsUserConfigArgs {
+    /**
+     * AWS access key. Required permissions are logs:CreateLogGroup, logs:CreateLogStream, logs:PutLogEvents and logs:DescribeLogStreams. Example: `AAAAAAAAAAAAAAAAAAAA`.
+     */
+    accessKey?: pulumi.Input<string | undefined>;
+    /**
+     * AWS CloudWatch log group name. Example: `my-log-group`.
+     */
+    logGroupName?: pulumi.Input<string | undefined>;
+    /**
+     * AWS region. Example: `us-east-1`.
+     */
+    region?: pulumi.Input<string | undefined>;
+    /**
+     * AWS secret key. Example: `AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA`.
+     */
+    secretKey?: pulumi.Input<string | undefined>;
+}
+
+export interface GetServiceIntegrationEndpointExternalAwsCloudwatchMetricsUserConfig {
+    /**
+     * AWS access key. Required permissions are cloudwatch:PutMetricData. Example: `AAAAAAAAAAAAAAAAAAAA`.
+     */
+    accessKey?: string;
+    /**
+     * AWS CloudWatch Metrics Namespace. Example: `my-metrics-namespace`.
+     */
+    namespace?: string;
+    /**
+     * AWS region. Example: `us-east-1`.
+     */
+    region?: string;
+    /**
+     * AWS secret key. Example: `AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA`.
+     */
+    secretKey?: string;
+}
+
+export interface GetServiceIntegrationEndpointExternalAwsCloudwatchMetricsUserConfigArgs {
+    /**
+     * AWS access key. Required permissions are cloudwatch:PutMetricData. Example: `AAAAAAAAAAAAAAAAAAAA`.
+     */
+    accessKey?: pulumi.Input<string | undefined>;
+    /**
+     * AWS CloudWatch Metrics Namespace. Example: `my-metrics-namespace`.
+     */
+    namespace?: pulumi.Input<string | undefined>;
+    /**
+     * AWS region. Example: `us-east-1`.
+     */
+    region?: pulumi.Input<string | undefined>;
+    /**
+     * AWS secret key. Example: `AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA`.
+     */
+    secretKey?: pulumi.Input<string | undefined>;
+}
+
+export interface GetServiceIntegrationEndpointExternalAwsS3UserConfig {
+    /**
+     * Access Key Id. Example: `AAAAAAAAAAAAAAAAAAA`.
+     */
+    accessKeyId?: string;
+    /**
+     * Secret Access Key. Example: `AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA`.
+     */
+    secretAccessKey?: string;
+    /**
+     * S3-compatible bucket URL. Example: `https://mybucket.s3-myregion.amazonaws.com/mydataset/`.
+     */
+    url?: string;
+}
+
+export interface GetServiceIntegrationEndpointExternalAwsS3UserConfigArgs {
+    /**
+     * Access Key Id. Example: `AAAAAAAAAAAAAAAAAAA`.
+     */
+    accessKeyId?: pulumi.Input<string | undefined>;
+    /**
+     * Secret Access Key. Example: `AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA`.
+     */
+    secretAccessKey?: pulumi.Input<string | undefined>;
+    /**
+     * S3-compatible bucket URL. Example: `https://mybucket.s3-myregion.amazonaws.com/mydataset/`.
+     */
+    url?: pulumi.Input<string | undefined>;
+}
+
+export interface GetServiceIntegrationEndpointExternalAzureBlobStorageUserConfig {
+    /**
+     * Blob path. Example: `path/to/blob/file.csv`.
+     */
+    blobPath?: string;
+    /**
+     * Azure Blob Storage connection string. Example: `AccountName=IDENT;AccountKey=SECRET`.
+     */
+    connectionString?: string;
+    /**
+     * Container. Example: `container-dev`.
+     */
+    container?: string;
+}
+
+export interface GetServiceIntegrationEndpointExternalAzureBlobStorageUserConfigArgs {
+    /**
+     * Blob path. Example: `path/to/blob/file.csv`.
+     */
+    blobPath?: pulumi.Input<string | undefined>;
+    /**
+     * Azure Blob Storage connection string. Example: `AccountName=IDENT;AccountKey=SECRET`.
+     */
+    connectionString?: pulumi.Input<string | undefined>;
+    /**
+     * Container. Example: `container-dev`.
+     */
+    container?: pulumi.Input<string | undefined>;
+}
+
+export interface GetServiceIntegrationEndpointExternalClickhouseUserConfig {
+    /**
+     * Hostname or IP address of the server. Example: `my.server.com`.
+     */
+    host?: string;
+    /**
+     * Password. Example: `jjKk45Nnd`.
+     */
+    password?: string;
+    /**
+     * Secure TCP server port. Example: `9440`.
+     */
+    port?: number;
+    /**
+     * User name. Example: `default`.
+     */
+    username?: string;
+}
+
+export interface GetServiceIntegrationEndpointExternalClickhouseUserConfigArgs {
+    /**
+     * Hostname or IP address of the server. Example: `my.server.com`.
+     */
+    host?: pulumi.Input<string | undefined>;
+    /**
+     * Password. Example: `jjKk45Nnd`.
+     */
+    password?: pulumi.Input<string | undefined>;
+    /**
+     * Secure TCP server port. Example: `9440`.
+     */
+    port?: pulumi.Input<number | undefined>;
+    /**
+     * User name. Example: `default`.
+     */
+    username?: pulumi.Input<string | undefined>;
+}
+
+export interface GetServiceIntegrationEndpointExternalElasticsearchLogsUserConfig {
+    /**
+     * PEM encoded CA certificate. Example: `-----BEGIN CERTIFICATE-----
+     * ...
+     * -----END CERTIFICATE-----
+     * `.
+     */
+    ca?: string;
+    /**
+     * Maximum number of days of logs to keep. The default value is `3`.
+     */
+    indexDaysMax?: number;
+    /**
+     * Elasticsearch index prefix. The default value is `logs`.
+     */
+    indexPrefix?: string;
+    /**
+     * Elasticsearch request timeout limit. The default value is `10`.
+     */
+    timeout?: number;
+    /**
+     * Elasticsearch connection URL. Example: `https://user:passwd@logs.example.com/`.
+     */
+    url?: string;
+}
+
+export interface GetServiceIntegrationEndpointExternalElasticsearchLogsUserConfigArgs {
+    /**
+     * PEM encoded CA certificate. Example: `-----BEGIN CERTIFICATE-----
+     * ...
+     * -----END CERTIFICATE-----
+     * `.
+     */
+    ca?: pulumi.Input<string | undefined>;
+    /**
+     * Maximum number of days of logs to keep. The default value is `3`.
+     */
+    indexDaysMax?: pulumi.Input<number | undefined>;
+    /**
+     * Elasticsearch index prefix. The default value is `logs`.
+     */
+    indexPrefix?: pulumi.Input<string | undefined>;
+    /**
+     * Elasticsearch request timeout limit. The default value is `10`.
+     */
+    timeout?: pulumi.Input<number | undefined>;
+    /**
+     * Elasticsearch connection URL. Example: `https://user:passwd@logs.example.com/`.
+     */
+    url?: pulumi.Input<string | undefined>;
+}
+
+export interface GetServiceIntegrationEndpointExternalGoogleCloudBigquery {
+    /**
+     * GCP project id. Example: `snappy-photon-12345`.
+     */
+    projectId?: string;
+    /**
+     * This is a JSON object with the fields documented in https://cloud.google.com/iam/docs/creating-managing-service-account-keys. Example: `{"type": "serviceAccount", ...`.
+     */
+    serviceAccountCredentials?: string;
+}
+
+export interface GetServiceIntegrationEndpointExternalGoogleCloudBigqueryArgs {
+    /**
+     * GCP project id. Example: `snappy-photon-12345`.
+     */
+    projectId?: pulumi.Input<string | undefined>;
+    /**
+     * This is a JSON object with the fields documented in https://cloud.google.com/iam/docs/creating-managing-service-account-keys. Example: `{"type": "serviceAccount", ...`.
+     */
+    serviceAccountCredentials?: pulumi.Input<string | undefined>;
+}
+
+export interface GetServiceIntegrationEndpointExternalGoogleCloudLoggingUserConfig {
+    /**
+     * Google Cloud Logging log id. Example: `syslog`.
+     */
+    logId?: string;
+    /**
+     * GCP project id. Example: `snappy-photon-12345`.
+     */
+    projectId?: string;
+    /**
+     * This is a JSON object with the fields documented in https://cloud.google.com/iam/docs/creating-managing-service-account-keys. Example: `{"type": "serviceAccount", ...`.
+     */
+    serviceAccountCredentials?: string;
+}
+
+export interface GetServiceIntegrationEndpointExternalGoogleCloudLoggingUserConfigArgs {
+    /**
+     * Google Cloud Logging log id. Example: `syslog`.
+     */
+    logId?: pulumi.Input<string | undefined>;
+    /**
+     * GCP project id. Example: `snappy-photon-12345`.
+     */
+    projectId?: pulumi.Input<string | undefined>;
+    /**
+     * This is a JSON object with the fields documented in https://cloud.google.com/iam/docs/creating-managing-service-account-keys. Example: `{"type": "serviceAccount", ...`.
+     */
+    serviceAccountCredentials?: pulumi.Input<string | undefined>;
+}
+
+export interface GetServiceIntegrationEndpointExternalKafkaUserConfig {
+    /**
+     * Bootstrap servers. Example: `10.0.0.1:9092,10.0.0.2:9092`.
+     */
+    bootstrapServers?: string;
+    /**
+     * SASL mechanism used for connections to the Kafka server. The possible values are `PLAIN`, `SCRAM-SHA-256` and `SCRAM-SHA-512`.
+     */
+    saslMechanism?: string;
+    /**
+     * Password for SASL PLAIN mechanism in the Kafka server. Example: `admin`.
+     */
+    saslPlainPassword?: string;
+    /**
+     * Username for SASL PLAIN mechanism in the Kafka server. Example: `admin`.
+     */
+    saslPlainUsername?: string;
+    /**
+     * Security protocol. The possible values are `PLAINTEXT`, `SASL_PLAINTEXT`, `SASL_SSL` and `SSL`.
+     */
+    securityProtocol?: string;
+    /**
+     * PEM-encoded CA certificate. Example: `-----BEGIN CERTIFICATE-----
+     * ...
+     * -----END CERTIFICATE-----
+     * `.
+     */
+    sslCaCert?: string;
+    /**
+     * PEM-encoded client certificate. Example: `-----BEGIN CERTIFICATE-----
+     * ...
+     * -----END CERTIFICATE-----
+     * `.
+     */
+    sslClientCert?: string;
+    /**
+     * PEM-encoded client key. Example: `-----BEGIN PRIVATE KEY-----
+     * ...
+     * -----END PRIVATE KEY-----
+     * `.
+     */
+    sslClientKey?: string;
+    /**
+     * The endpoint identification algorithm to validate server hostname using server certificate. The possible value is `https`.
+     */
+    sslEndpointIdentificationAlgorithm?: string;
+}
+
+export interface GetServiceIntegrationEndpointExternalKafkaUserConfigArgs {
+    /**
+     * Bootstrap servers. Example: `10.0.0.1:9092,10.0.0.2:9092`.
+     */
+    bootstrapServers?: pulumi.Input<string | undefined>;
+    /**
+     * SASL mechanism used for connections to the Kafka server. The possible values are `PLAIN`, `SCRAM-SHA-256` and `SCRAM-SHA-512`.
+     */
+    saslMechanism?: pulumi.Input<string | undefined>;
+    /**
+     * Password for SASL PLAIN mechanism in the Kafka server. Example: `admin`.
+     */
+    saslPlainPassword?: pulumi.Input<string | undefined>;
+    /**
+     * Username for SASL PLAIN mechanism in the Kafka server. Example: `admin`.
+     */
+    saslPlainUsername?: pulumi.Input<string | undefined>;
+    /**
+     * Security protocol. The possible values are `PLAINTEXT`, `SASL_PLAINTEXT`, `SASL_SSL` and `SSL`.
+     */
+    securityProtocol?: pulumi.Input<string | undefined>;
+    /**
+     * PEM-encoded CA certificate. Example: `-----BEGIN CERTIFICATE-----
+     * ...
+     * -----END CERTIFICATE-----
+     * `.
+     */
+    sslCaCert?: pulumi.Input<string | undefined>;
+    /**
+     * PEM-encoded client certificate. Example: `-----BEGIN CERTIFICATE-----
+     * ...
+     * -----END CERTIFICATE-----
+     * `.
+     */
+    sslClientCert?: pulumi.Input<string | undefined>;
+    /**
+     * PEM-encoded client key. Example: `-----BEGIN PRIVATE KEY-----
+     * ...
+     * -----END PRIVATE KEY-----
+     * `.
+     */
+    sslClientKey?: pulumi.Input<string | undefined>;
+    /**
+     * The endpoint identification algorithm to validate server hostname using server certificate. The possible value is `https`.
+     */
+    sslEndpointIdentificationAlgorithm?: pulumi.Input<string | undefined>;
+}
+
+export interface GetServiceIntegrationEndpointExternalMysqlUserConfig {
+    /**
+     * Hostname or IP address of the server. Example: `my.server.com`.
+     */
+    host?: string;
+    /**
+     * Password. Example: `jjKk45Nnd`.
+     */
+    password?: string;
+    /**
+     * Port number of the server. Example: `5432`.
+     */
+    port?: number;
+    /**
+     * SSL Mode. The possible value is `verify-full`. The default value is `verify-full`.
+     */
+    sslMode?: string;
+    /**
+     * SSL Root Cert. Example: `-----BEGIN CERTIFICATE-----
+     * ...
+     * -----END CERTIFICATE-----
+     * `.
+     */
+    sslRootCert?: string;
+    /**
+     * User name. Example: `myname`.
+     */
+    username?: string;
+}
+
+export interface GetServiceIntegrationEndpointExternalMysqlUserConfigArgs {
+    /**
+     * Hostname or IP address of the server. Example: `my.server.com`.
+     */
+    host?: pulumi.Input<string | undefined>;
+    /**
+     * Password. Example: `jjKk45Nnd`.
+     */
+    password?: pulumi.Input<string | undefined>;
+    /**
+     * Port number of the server. Example: `5432`.
+     */
+    port?: pulumi.Input<number | undefined>;
+    /**
+     * SSL Mode. The possible value is `verify-full`. The default value is `verify-full`.
+     */
+    sslMode?: pulumi.Input<string | undefined>;
+    /**
+     * SSL Root Cert. Example: `-----BEGIN CERTIFICATE-----
+     * ...
+     * -----END CERTIFICATE-----
+     * `.
+     */
+    sslRootCert?: pulumi.Input<string | undefined>;
+    /**
+     * User name. Example: `myname`.
+     */
+    username?: pulumi.Input<string | undefined>;
+}
+
+export interface GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfig {
+    /**
+     * Azure account secret key (Azure only). Example: `YWNjb3VudCBrZXkgZXhhbXBsZQ==`.
+     */
+    accountKey?: string;
+    /**
+     * Azure account name (Azure only). Example: `myazureaccount`.
+     */
+    accountName?: string;
+    /**
+     * AWS access key ID (S3 only). Example: `AKIAIOSFODNN7EXAMPLE`.
+     */
+    awsAccessKeyId?: string;
+    /**
+     * AWS secret access key (S3 only). Example: `wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY`.
+     */
+    awsSecretAccessKey?: string;
+    /**
+     * Bucket name. Example: `my-thanos-bucket`.
+     */
+    bucketName?: string;
+    /**
+     * Google service account credentials JSON (Google Cloud Storage only). Example: `{"type": "serviceAccount", ...`.
+     */
+    credentials?: string;
+    /**
+     * S3-compatible endpoint host (S3 only). Example: `s3.eu-west-1.amazonaws.com`.
+     */
+    host?: string;
+    /**
+     * S3-compatible endpoint port (S3 only). Example: `443`.
+     */
+    port?: number;
+    /**
+     * Object storage prefix / path. Example: `thanos-data/`.
+     */
+    prefix?: string;
+    /**
+     * GCP project ID (Google Cloud Storage only). Example: `my-gcp-project`.
+     */
+    projectId?: string;
+    /**
+     * AWS S3 region (S3 only). Example: `eu-west-1`.
+     */
+    region?: string;
+    /**
+     * Object storage type. The possible values are `azure`, `google` and `s3`.
+     */
+    storageType?: string;
+}
+
+export interface GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfigArgs {
+    /**
+     * Azure account secret key (Azure only). Example: `YWNjb3VudCBrZXkgZXhhbXBsZQ==`.
+     */
+    accountKey?: pulumi.Input<string | undefined>;
+    /**
+     * Azure account name (Azure only). Example: `myazureaccount`.
+     */
+    accountName?: pulumi.Input<string | undefined>;
+    /**
+     * AWS access key ID (S3 only). Example: `AKIAIOSFODNN7EXAMPLE`.
+     */
+    awsAccessKeyId?: pulumi.Input<string | undefined>;
+    /**
+     * AWS secret access key (S3 only). Example: `wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY`.
+     */
+    awsSecretAccessKey?: pulumi.Input<string | undefined>;
+    /**
+     * Bucket name. Example: `my-thanos-bucket`.
+     */
+    bucketName?: pulumi.Input<string | undefined>;
+    /**
+     * Google service account credentials JSON (Google Cloud Storage only). Example: `{"type": "serviceAccount", ...`.
+     */
+    credentials?: pulumi.Input<string | undefined>;
+    /**
+     * S3-compatible endpoint host (S3 only). Example: `s3.eu-west-1.amazonaws.com`.
+     */
+    host?: pulumi.Input<string | undefined>;
+    /**
+     * S3-compatible endpoint port (S3 only). Example: `443`.
+     */
+    port?: pulumi.Input<number | undefined>;
+    /**
+     * Object storage prefix / path. Example: `thanos-data/`.
+     */
+    prefix?: pulumi.Input<string | undefined>;
+    /**
+     * GCP project ID (Google Cloud Storage only). Example: `my-gcp-project`.
+     */
+    projectId?: pulumi.Input<string | undefined>;
+    /**
+     * AWS S3 region (S3 only). Example: `eu-west-1`.
+     */
+    region?: pulumi.Input<string | undefined>;
+    /**
+     * Object storage type. The possible values are `azure`, `google` and `s3`.
+     */
+    storageType?: pulumi.Input<string | undefined>;
+}
+
+export interface GetServiceIntegrationEndpointExternalOpensearchLogsUserConfig {
+    /**
+     * PEM encoded CA certificate. Example: `-----BEGIN CERTIFICATE-----
+     * ...
+     * -----END CERTIFICATE-----
+     * `.
+     */
+    ca?: string;
+    /**
+     * Maximum number of days of logs to keep. The default value is `3`.
+     */
+    indexDaysMax?: number;
+    /**
+     * OpenSearch index prefix. The default value is `logs`.
+     */
+    indexPrefix?: string;
+    /**
+     * OpenSearch request timeout limit. The default value is `10`.
+     */
+    timeout?: number;
+    /**
+     * OpenSearch connection URL. Example: `https://user:passwd@logs.example.com/`.
+     */
+    url?: string;
+}
+
+export interface GetServiceIntegrationEndpointExternalOpensearchLogsUserConfigArgs {
+    /**
+     * PEM encoded CA certificate. Example: `-----BEGIN CERTIFICATE-----
+     * ...
+     * -----END CERTIFICATE-----
+     * `.
+     */
+    ca?: pulumi.Input<string | undefined>;
+    /**
+     * Maximum number of days of logs to keep. The default value is `3`.
+     */
+    indexDaysMax?: pulumi.Input<number | undefined>;
+    /**
+     * OpenSearch index prefix. The default value is `logs`.
+     */
+    indexPrefix?: pulumi.Input<string | undefined>;
+    /**
+     * OpenSearch request timeout limit. The default value is `10`.
+     */
+    timeout?: pulumi.Input<number | undefined>;
+    /**
+     * OpenSearch connection URL. Example: `https://user:passwd@logs.example.com/`.
+     */
+    url?: pulumi.Input<string | undefined>;
+}
+
+export interface GetServiceIntegrationEndpointExternalPostgresql {
+    /**
+     * Default database. Example: `testdb`.
+     */
+    defaultDatabase?: string;
+    /**
+     * Hostname or IP address of the server. Example: `my.server.com`.
+     */
+    host?: string;
+    /**
+     * Password. Example: `jjKk45Nnd`.
+     */
+    password?: string;
+    /**
+     * Port number of the server. Example: `5432`.
+     */
+    port?: number;
+    /**
+     * Client certificate. Example: `-----BEGIN CERTIFICATE-----
+     * ...
+     * -----END CERTIFICATE-----
+     * `.
+     */
+    sslClientCertificate?: string;
+    /**
+     * Client key. Example: `-----BEGIN PRIVATE KEY-----
+     * ...
+     * -----END PRIVATE KEY-----`.
+     */
+    sslClientKey?: string;
+    /**
+     * SSL mode to use for the connection. Please note that Aiven requires TLS for all connections to external PostgreSQL services. The possible values are `require`, `verify-ca` and `verify-full`. The default value is `verify-full`.
+     */
+    sslMode?: string;
+    /**
+     * SSL Root Cert. Example: `-----BEGIN CERTIFICATE-----
+     * ...
+     * -----END CERTIFICATE-----
+     * `.
+     */
+    sslRootCert?: string;
+    /**
+     * User name. Example: `myname`.
+     */
+    username?: string;
+}
+
+export interface GetServiceIntegrationEndpointExternalPostgresqlArgs {
+    /**
+     * Default database. Example: `testdb`.
+     */
+    defaultDatabase?: pulumi.Input<string | undefined>;
+    /**
+     * Hostname or IP address of the server. Example: `my.server.com`.
+     */
+    host?: pulumi.Input<string | undefined>;
+    /**
+     * Password. Example: `jjKk45Nnd`.
+     */
+    password?: pulumi.Input<string | undefined>;
+    /**
+     * Port number of the server. Example: `5432`.
+     */
+    port?: pulumi.Input<number | undefined>;
+    /**
+     * Client certificate. Example: `-----BEGIN CERTIFICATE-----
+     * ...
+     * -----END CERTIFICATE-----
+     * `.
+     */
+    sslClientCertificate?: pulumi.Input<string | undefined>;
+    /**
+     * Client key. Example: `-----BEGIN PRIVATE KEY-----
+     * ...
+     * -----END PRIVATE KEY-----`.
+     */
+    sslClientKey?: pulumi.Input<string | undefined>;
+    /**
+     * SSL mode to use for the connection. Please note that Aiven requires TLS for all connections to external PostgreSQL services. The possible values are `require`, `verify-ca` and `verify-full`. The default value is `verify-full`.
+     */
+    sslMode?: pulumi.Input<string | undefined>;
+    /**
+     * SSL Root Cert. Example: `-----BEGIN CERTIFICATE-----
+     * ...
+     * -----END CERTIFICATE-----
+     * `.
+     */
+    sslRootCert?: pulumi.Input<string | undefined>;
+    /**
+     * User name. Example: `myname`.
+     */
+    username?: pulumi.Input<string | undefined>;
+}
+
+export interface GetServiceIntegrationEndpointExternalPrometheusUserConfig {
+    /**
+     * Prometheus basic authentication password. Example: `fhyFNBjj3R`.
+     */
+    basicAuthPassword?: string;
+    /**
+     * Prometheus basic authentication username. Example: `prom4851`.
+     */
+    basicAuthUsername?: string;
+    /**
+     * Prometheus enabled write endpoint. Example: `https://write.example.com/`.
+     */
+    serviceUri?: string;
+}
+
+export interface GetServiceIntegrationEndpointExternalPrometheusUserConfigArgs {
+    /**
+     * Prometheus basic authentication password. Example: `fhyFNBjj3R`.
+     */
+    basicAuthPassword?: pulumi.Input<string | undefined>;
+    /**
+     * Prometheus basic authentication username. Example: `prom4851`.
+     */
+    basicAuthUsername?: pulumi.Input<string | undefined>;
+    /**
+     * Prometheus enabled write endpoint. Example: `https://write.example.com/`.
+     */
+    serviceUri?: pulumi.Input<string | undefined>;
+}
+
+export interface GetServiceIntegrationEndpointExternalSchemaRegistryUserConfig {
+    /**
+     * Authentication method. The possible values are `basic` and `none`.
+     */
+    authentication?: string;
+    /**
+     * Basic authentication password. Example: `Zm9vYg==`.
+     */
+    basicAuthPassword?: string;
+    /**
+     * Basic authentication user name. Example: `avnadmin`.
+     */
+    basicAuthUsername?: string;
+    /**
+     * Schema Registry URL. Example: `https://schema-registry.kafka.company.com:28419`.
+     */
+    url?: string;
+}
+
+export interface GetServiceIntegrationEndpointExternalSchemaRegistryUserConfigArgs {
+    /**
+     * Authentication method. The possible values are `basic` and `none`.
+     */
+    authentication?: pulumi.Input<string | undefined>;
+    /**
+     * Basic authentication password. Example: `Zm9vYg==`.
+     */
+    basicAuthPassword?: pulumi.Input<string | undefined>;
+    /**
+     * Basic authentication user name. Example: `avnadmin`.
+     */
+    basicAuthUsername?: pulumi.Input<string | undefined>;
+    /**
+     * Schema Registry URL. Example: `https://schema-registry.kafka.company.com:28419`.
+     */
+    url?: pulumi.Input<string | undefined>;
+}
+
+export interface GetServiceIntegrationEndpointJolokiaUserConfig {
+    /**
+     * Jolokia basic authentication password. Example: `yhfBNFii4C`.
+     */
+    basicAuthPassword?: string;
+    /**
+     * Jolokia basic authentication username. Example: `jol48k51`.
+     */
+    basicAuthUsername?: string;
+}
+
+export interface GetServiceIntegrationEndpointJolokiaUserConfigArgs {
+    /**
+     * Jolokia basic authentication password. Example: `yhfBNFii4C`.
+     */
+    basicAuthPassword?: pulumi.Input<string | undefined>;
+    /**
+     * Jolokia basic authentication username. Example: `jol48k51`.
+     */
+    basicAuthUsername?: pulumi.Input<string | undefined>;
+}
+
+export interface GetServiceIntegrationEndpointOpentelemetryUserConfig {
+    /**
+     * Resource attributes to attach to every exported metric.
+     */
+    attributes?: {[key: string]: string};
+    /**
+     * Payload compression. The possible values are `gzip` and `none`.
+     */
+    compression?: string;
+    /**
+     * Encoding used for exported metrics. Leave unset to use telegraf's default. The possible values are `json` and `protobuf`.
+     */
+    encodingType?: string;
+    /**
+     * If set, only these measurements are sent to this endpoint; everything else is dropped for this destination only, leaving every other destination (other integrations, Prometheus, etc.) unaffected. Matched after bucketing and any `overrideMeasurements` rename, i.e. against the final measurement name as it will appear at the destination (e.g. `kafka`, or `do.databases.kafka` if renamed). Leave unset to export every measurement, same as today. Telegraf's underlying namepass filter treats an empty list the same as unset (both export everything), so an empty list isn't accepted here -- it wouldn't do what it looks like it does.
+     */
+    filterMeasurements?: string[];
+    /**
+     * Additional gRPC metadata headers sent with every export request.
+     */
+    headers?: {[key: string]: string};
+    /**
+     * Every metric belonging to a known service (mysql, postgresql, valkey -- which also covers redis, Valkey's predecessor -- opensearch, kafka) is exported here under a single bucket measurement per service -- e.g. every Kafka JMX metric, however deep its raw name, becomes measurement `kafka` (its specific identity moves into the field name instead). This map renames that bucket as a whole -- key on the bucket name (e.g. `kafka`, `postgresql`), not the metric's original raw name; it cannot target one specific metric within a bucket. Metrics outside these known services (e.g. cpu, mem, disk) are exported unchanged and can't be renamed here. The original metric name is left untouched for every other destination (other integrations, Prometheus, etc.) -- only the copy sent here is bucketed and, if listed, renamed.
+     */
+    overrideMeasurements?: {[key: string]: string};
+    /**
+     * Either a bare `host:port` (OTLP/gRPC, no URL scheme) or an `http://`/`https://` URL (OTLP/HTTP). Example: `otel-collector.example.avns.net:4317`.
+     */
+    serviceAddress?: string;
+    /**
+     * Connection timeout in seconds. Example: `10`.
+     */
+    timeout?: number;
+}
+
+export interface GetServiceIntegrationEndpointOpentelemetryUserConfigArgs {
+    /**
+     * Resource attributes to attach to every exported metric.
+     */
+    attributes?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+    /**
+     * Payload compression. The possible values are `gzip` and `none`.
+     */
+    compression?: pulumi.Input<string | undefined>;
+    /**
+     * Encoding used for exported metrics. Leave unset to use telegraf's default. The possible values are `json` and `protobuf`.
+     */
+    encodingType?: pulumi.Input<string | undefined>;
+    /**
+     * If set, only these measurements are sent to this endpoint; everything else is dropped for this destination only, leaving every other destination (other integrations, Prometheus, etc.) unaffected. Matched after bucketing and any `overrideMeasurements` rename, i.e. against the final measurement name as it will appear at the destination (e.g. `kafka`, or `do.databases.kafka` if renamed). Leave unset to export every measurement, same as today. Telegraf's underlying namepass filter treats an empty list the same as unset (both export everything), so an empty list isn't accepted here -- it wouldn't do what it looks like it does.
+     */
+    filterMeasurements?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Additional gRPC metadata headers sent with every export request.
+     */
+    headers?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+    /**
+     * Every metric belonging to a known service (mysql, postgresql, valkey -- which also covers redis, Valkey's predecessor -- opensearch, kafka) is exported here under a single bucket measurement per service -- e.g. every Kafka JMX metric, however deep its raw name, becomes measurement `kafka` (its specific identity moves into the field name instead). This map renames that bucket as a whole -- key on the bucket name (e.g. `kafka`, `postgresql`), not the metric's original raw name; it cannot target one specific metric within a bucket. Metrics outside these known services (e.g. cpu, mem, disk) are exported unchanged and can't be renamed here. The original metric name is left untouched for every other destination (other integrations, Prometheus, etc.) -- only the copy sent here is bucketed and, if listed, renamed.
+     */
+    overrideMeasurements?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+    /**
+     * Either a bare `host:port` (OTLP/gRPC, no URL scheme) or an `http://`/`https://` URL (OTLP/HTTP). Example: `otel-collector.example.avns.net:4317`.
+     */
+    serviceAddress?: pulumi.Input<string | undefined>;
+    /**
+     * Connection timeout in seconds. Example: `10`.
+     */
+    timeout?: pulumi.Input<number | undefined>;
+}
+
+export interface GetServiceIntegrationEndpointPrometheusUserConfig {
+    /**
+     * Prometheus basic authentication password. Example: `fhyFNBjj3R`.
+     */
+    basicAuthPassword?: string;
+    /**
+     * Prometheus basic authentication username. Example: `prom4851`.
+     */
+    basicAuthUsername?: string;
+}
+
+export interface GetServiceIntegrationEndpointPrometheusUserConfigArgs {
+    /**
+     * Prometheus basic authentication password. Example: `fhyFNBjj3R`.
+     */
+    basicAuthPassword?: pulumi.Input<string | undefined>;
+    /**
+     * Prometheus basic authentication username. Example: `prom4851`.
+     */
+    basicAuthUsername?: pulumi.Input<string | undefined>;
+}
+
+export interface GetServiceIntegrationEndpointRsyslogUserConfig {
+    /**
+     * PEM encoded CA certificate. Example: `-----BEGIN CERTIFICATE-----
+     * ...
+     * -----END CERTIFICATE-----
+     * `.
+     */
+    ca?: string;
+    /**
+     * PEM encoded client certificate. Example: `-----BEGIN CERTIFICATE-----
+     * ...
+     * -----END CERTIFICATE-----
+     * `.
+     */
+    cert?: string;
+    /**
+     * Escape embedded newlines so a multi-line record (e.g. a stack trace) is delivered as one complete log entry. Enabled by default. Set to false if the receiving server expects raw newlines in messages. The default value is `true`.
+     */
+    escapeNewlines?: boolean;
+    /**
+     * Message format. The possible values are `custom`, `rfc3164` and `rfc5424`. The default value is `rfc5424`.
+     */
+    format?: string;
+    /**
+     * PEM encoded client key. Example: `-----BEGIN PRIVATE KEY-----
+     * ...
+     * -----END PRIVATE KEY-----
+     * `.
+     */
+    key?: string;
+    /**
+     * Custom syslog message format. Example: `<%pri%>%timestamp:::date-rfc3339% %HOSTNAME% %app-name% %msg%`.
+     */
+    logline?: string;
+    /**
+     * Rsyslog max message size. The default value is `8192`.
+     */
+    maxMessageSize?: number;
+    /**
+     * Frame each log message with its length prefix (RFC 6587 section `3.4.1`) so multi-line records arrive whole at receivers that support it. Only enable it if the receiver supports octet-counted framing (for example rsyslog or syslog-ng); other receivers cannot parse the length prefix. Disabled by default. When enabled, it takes precedence over `escapeNewlines`. The default value is `false`.
+     */
+    octetCountedFraming?: boolean;
+    /**
+     * Rsyslog server port. The default value is `514`.
+     */
+    port?: number;
+    /**
+     * Structured data block for log message. Example: `TOKEN tag="LiteralValue"`.
+     */
+    sd?: string;
+    /**
+     * Rsyslog server IP address or hostname. Example: `logs.example.com`.
+     */
+    server?: string;
+    /**
+     * Require TLS. The default value is `true`.
+     */
+    tls?: boolean;
+}
+
+export interface GetServiceIntegrationEndpointRsyslogUserConfigArgs {
+    /**
+     * PEM encoded CA certificate. Example: `-----BEGIN CERTIFICATE-----
+     * ...
+     * -----END CERTIFICATE-----
+     * `.
+     */
+    ca?: pulumi.Input<string | undefined>;
+    /**
+     * PEM encoded client certificate. Example: `-----BEGIN CERTIFICATE-----
+     * ...
+     * -----END CERTIFICATE-----
+     * `.
+     */
+    cert?: pulumi.Input<string | undefined>;
+    /**
+     * Escape embedded newlines so a multi-line record (e.g. a stack trace) is delivered as one complete log entry. Enabled by default. Set to false if the receiving server expects raw newlines in messages. The default value is `true`.
+     */
+    escapeNewlines?: pulumi.Input<boolean | undefined>;
+    /**
+     * Message format. The possible values are `custom`, `rfc3164` and `rfc5424`. The default value is `rfc5424`.
+     */
+    format?: pulumi.Input<string | undefined>;
+    /**
+     * PEM encoded client key. Example: `-----BEGIN PRIVATE KEY-----
+     * ...
+     * -----END PRIVATE KEY-----
+     * `.
+     */
+    key?: pulumi.Input<string | undefined>;
+    /**
+     * Custom syslog message format. Example: `<%pri%>%timestamp:::date-rfc3339% %HOSTNAME% %app-name% %msg%`.
+     */
+    logline?: pulumi.Input<string | undefined>;
+    /**
+     * Rsyslog max message size. The default value is `8192`.
+     */
+    maxMessageSize?: pulumi.Input<number | undefined>;
+    /**
+     * Frame each log message with its length prefix (RFC 6587 section `3.4.1`) so multi-line records arrive whole at receivers that support it. Only enable it if the receiver supports octet-counted framing (for example rsyslog or syslog-ng); other receivers cannot parse the length prefix. Disabled by default. When enabled, it takes precedence over `escapeNewlines`. The default value is `false`.
+     */
+    octetCountedFraming?: pulumi.Input<boolean | undefined>;
+    /**
+     * Rsyslog server port. The default value is `514`.
+     */
+    port?: pulumi.Input<number | undefined>;
+    /**
+     * Structured data block for log message. Example: `TOKEN tag="LiteralValue"`.
+     */
+    sd?: pulumi.Input<string | undefined>;
+    /**
+     * Rsyslog server IP address or hostname. Example: `logs.example.com`.
+     */
+    server?: pulumi.Input<string | undefined>;
+    /**
+     * Require TLS. The default value is `true`.
+     */
+    tls?: pulumi.Input<boolean | undefined>;
+}
+
+export interface GetServiceIntegrationEndpointTimeouts {
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+     */
+    read?: string;
+}
+
+export interface GetServiceIntegrationEndpointTimeoutsArgs {
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+     */
+    read?: pulumi.Input<string | undefined>;
+}
+
+export interface GetServiceIntegrationExternalAwsCloudwatchLogsUserConfig {
+    /**
+     * The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent. The possible values are `HOSTNAME`, `PRIORITY`, `REALTIME_TIMESTAMP`, `SYSTEMD_UNIT` and `serviceName`.
+     */
+    selectedLogFields?: string[];
+}
+
+export interface GetServiceIntegrationExternalAwsCloudwatchLogsUserConfigArgs {
+    /**
+     * The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent. The possible values are `HOSTNAME`, `PRIORITY`, `REALTIME_TIMESTAMP`, `SYSTEMD_UNIT` and `serviceName`.
+     */
+    selectedLogFields?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+}
+
+export interface GetServiceIntegrationExternalAwsCloudwatchMetricsUserConfig {
+    /**
+     * Metrics to not send to AWS CloudWatch (takes precedence over `extraMetrics`)
+     */
+    droppedMetrics?: inputs.GetServiceIntegrationExternalAwsCloudwatchMetricsUserConfigDroppedMetric[];
+    /**
+     * Metrics to allow through to AWS CloudWatch (in addition to default metrics)
+     */
+    extraMetrics?: inputs.GetServiceIntegrationExternalAwsCloudwatchMetricsUserConfigExtraMetric[];
+}
+
+export interface GetServiceIntegrationExternalAwsCloudwatchMetricsUserConfigArgs {
+    /**
+     * Metrics to not send to AWS CloudWatch (takes precedence over `extraMetrics`)
+     */
+    droppedMetrics?: pulumi.Input<pulumi.Input<inputs.GetServiceIntegrationExternalAwsCloudwatchMetricsUserConfigDroppedMetricArgs>[] | undefined>;
+    /**
+     * Metrics to allow through to AWS CloudWatch (in addition to default metrics)
+     */
+    extraMetrics?: pulumi.Input<pulumi.Input<inputs.GetServiceIntegrationExternalAwsCloudwatchMetricsUserConfigExtraMetricArgs>[] | undefined>;
+}
+
+export interface GetServiceIntegrationExternalAwsCloudwatchMetricsUserConfigDroppedMetric {
+    /**
+     * Identifier of a value in the metric. Example: `used`.
+     */
+    field?: string;
+    /**
+     * Identifier of the metric. Example: `java.lang:Memory`.
+     */
+    metric?: string;
+}
+
+export interface GetServiceIntegrationExternalAwsCloudwatchMetricsUserConfigDroppedMetricArgs {
+    /**
+     * Identifier of a value in the metric. Example: `used`.
+     */
+    field?: pulumi.Input<string | undefined>;
+    /**
+     * Identifier of the metric. Example: `java.lang:Memory`.
+     */
+    metric?: pulumi.Input<string | undefined>;
+}
+
+export interface GetServiceIntegrationExternalAwsCloudwatchMetricsUserConfigExtraMetric {
+    /**
+     * Identifier of a value in the metric. Example: `used`.
+     */
+    field?: string;
+    /**
+     * Identifier of the metric. Example: `java.lang:Memory`.
+     */
+    metric?: string;
+}
+
+export interface GetServiceIntegrationExternalAwsCloudwatchMetricsUserConfigExtraMetricArgs {
+    /**
+     * Identifier of a value in the metric. Example: `used`.
+     */
+    field?: pulumi.Input<string | undefined>;
+    /**
+     * Identifier of the metric. Example: `java.lang:Memory`.
+     */
+    metric?: pulumi.Input<string | undefined>;
+}
+
+export interface GetServiceIntegrationExternalElasticsearchLogsUserConfig {
+    /**
+     * The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent. The possible values are `HOSTNAME`, `PRIORITY`, `REALTIME_TIMESTAMP`, `SYSTEMD_UNIT` and `serviceName`.
+     */
+    selectedLogFields?: string[];
+}
+
+export interface GetServiceIntegrationExternalElasticsearchLogsUserConfigArgs {
+    /**
+     * The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent. The possible values are `HOSTNAME`, `PRIORITY`, `REALTIME_TIMESTAMP`, `SYSTEMD_UNIT` and `serviceName`.
+     */
+    selectedLogFields?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+}
+
+export interface GetServiceIntegrationExternalOpensearchLogsUserConfig {
+    /**
+     * The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent. The possible values are `HOSTNAME`, `PRIORITY`, `REALTIME_TIMESTAMP`, `SYSTEMD_UNIT` and `serviceName`.
+     */
+    selectedLogFields?: string[];
+}
+
+export interface GetServiceIntegrationExternalOpensearchLogsUserConfigArgs {
+    /**
+     * The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent. The possible values are `HOSTNAME`, `PRIORITY`, `REALTIME_TIMESTAMP`, `SYSTEMD_UNIT` and `serviceName`.
+     */
+    selectedLogFields?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+}
+
+export interface GetServiceIntegrationFlinkExternalPostgresqlUserConfig {
+    /**
+     * If stringtype is set to unspecified, parameters will be sent to the server as untyped values. The possible value is `unspecified`.
+     */
+    stringtype?: string;
+}
+
+export interface GetServiceIntegrationFlinkExternalPostgresqlUserConfigArgs {
+    /**
+     * If stringtype is set to unspecified, parameters will be sent to the server as untyped values. The possible value is `unspecified`.
+     */
+    stringtype?: pulumi.Input<string | undefined>;
+}
+
+export interface GetServiceIntegrationKafkaConnectUserConfig {
+    /**
+     * Kafka Connect service configuration values
+     */
+    kafkaConnect?: inputs.GetServiceIntegrationKafkaConnectUserConfigKafkaConnect;
+}
+
+export interface GetServiceIntegrationKafkaConnectUserConfigArgs {
+    /**
+     * Kafka Connect service configuration values
+     */
+    kafkaConnect?: pulumi.Input<inputs.GetServiceIntegrationKafkaConnectUserConfigKafkaConnectArgs | undefined>;
+}
+
+export interface GetServiceIntegrationKafkaConnectUserConfigKafkaConnect {
+    /**
+     * The name of the topic where connector and task configuration data are stored.This must be the same for all workers with the same `groupId`. Example: `__connect_configs`.
+     */
+    configStorageTopic?: string;
+    /**
+     * A unique string that identifies the Connect cluster group this worker belongs to. Example: `connect`.
+     */
+    groupId?: string;
+    /**
+     * The name of the topic where connector and task configuration offsets are stored.This must be the same for all workers with the same `groupId`. Example: `__connect_offsets`.
+     */
+    offsetStorageTopic?: string;
+    /**
+     * The name of the topic where connector and task configuration status updates are stored.This must be the same for all workers with the same `groupId`. Example: `__connect_status`.
+     */
+    statusStorageTopic?: string;
+}
+
+export interface GetServiceIntegrationKafkaConnectUserConfigKafkaConnectArgs {
+    /**
+     * The name of the topic where connector and task configuration data are stored.This must be the same for all workers with the same `groupId`. Example: `__connect_configs`.
+     */
+    configStorageTopic?: pulumi.Input<string | undefined>;
+    /**
+     * A unique string that identifies the Connect cluster group this worker belongs to. Example: `connect`.
+     */
+    groupId?: pulumi.Input<string | undefined>;
+    /**
+     * The name of the topic where connector and task configuration offsets are stored.This must be the same for all workers with the same `groupId`. Example: `__connect_offsets`.
+     */
+    offsetStorageTopic?: pulumi.Input<string | undefined>;
+    /**
+     * The name of the topic where connector and task configuration status updates are stored.This must be the same for all workers with the same `groupId`. Example: `__connect_status`.
+     */
+    statusStorageTopic?: pulumi.Input<string | undefined>;
+}
+
+export interface GetServiceIntegrationKafkaLogsUserConfig {
+    /**
+     * Topic name. Example: `mytopic`.
+     */
+    kafkaTopic?: string;
+    /**
+     * The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent. The possible values are `HOSTNAME`, `PRIORITY`, `REALTIME_TIMESTAMP`, `SYSTEMD_UNIT` and `serviceName`.
+     */
+    selectedLogFields?: string[];
+}
+
+export interface GetServiceIntegrationKafkaLogsUserConfigArgs {
+    /**
+     * Topic name. Example: `mytopic`.
+     */
+    kafkaTopic?: pulumi.Input<string | undefined>;
+    /**
+     * The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent. The possible values are `HOSTNAME`, `PRIORITY`, `REALTIME_TIMESTAMP`, `SYSTEMD_UNIT` and `serviceName`.
+     */
+    selectedLogFields?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+}
+
+export interface GetServiceIntegrationKafkaMirrormakerUserConfig {
+    /**
+     * The alias under which the Kafka cluster is known to MirrorMaker. Can contain the following symbols: ASCII alphanumerics, `.`, `_`, and `-`. Example: `kafka-abc`.
+     */
+    clusterAlias?: string;
+    /**
+     * Kafka MirrorMaker configuration values
+     */
+    kafkaMirrormaker?: inputs.GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormaker;
+}
+
+export interface GetServiceIntegrationKafkaMirrormakerUserConfigArgs {
+    /**
+     * The alias under which the Kafka cluster is known to MirrorMaker. Can contain the following symbols: ASCII alphanumerics, `.`, `_`, and `-`. Example: `kafka-abc`.
+     */
+    clusterAlias?: pulumi.Input<string | undefined>;
+    /**
+     * Kafka MirrorMaker configuration values
+     */
+    kafkaMirrormaker?: pulumi.Input<inputs.GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerArgs | undefined>;
+}
+
+export interface GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormaker {
+    /**
+     * Set where consumer starts to consume data. Value `earliest`: Start replication from the earliest offset. Value `latest`: Start replication from the latest offset. Default is `earliest`. The possible values are `earliest` and `latest`.
+     */
+    consumerAutoOffsetReset?: string;
+    /**
+     * The maximum amount of data the server should return for a fetch request. Default is `52428800` (50MiB).
+     */
+    consumerFetchMaxBytes?: number;
+    /**
+     * The maximum amount of time the server will block before answering the fetch request if there isn't sufficient data to immediately satisfy `consumerFetchMinBytes`. Default is `500`.
+     */
+    consumerFetchMaxWaitMs?: number;
+    /**
+     * The minimum amount of data the server should return for a fetch request. Default is `1`. Example: `1024`.
+     */
+    consumerFetchMinBytes?: number;
+    /**
+     * The maximum amount of data per partition the server will return. Default is `1048576` (1MiB).
+     */
+    consumerMaxPartitionFetchBytes?: number;
+    /**
+     * Set consumer `max.poll.records`. Default is `500`.
+     */
+    consumerMaxPollRecords?: number;
+    /**
+     * The size of the TCP receive buffer (`SO_RCVBUF`) to use when reading data. Default is `65536` (64KiB). `-1` uses the OS default.
+     */
+    consumerReceiveBufferBytes?: number;
+    /**
+     * The maximum time the client will wait for a response to a request. Default is `30000` (30s).
+     */
+    consumerRequestTimeoutMs?: number;
+    /**
+     * The batch size in bytes producer will attempt to collect before publishing to broker. Default is `16384` (16KiB).
+     */
+    producerBatchSize?: number;
+    /**
+     * The amount of bytes producer can use for buffering data before publishing to broker. Default is `33554432` (32MiB).
+     */
+    producerBufferMemory?: number;
+    /**
+     * Specify the default compression type for producers. This configuration accepts the standard compression codecs (`gzip`, `snappy`, `lz4`, `zstd`). It additionally accepts `none` which is the default and equivalent to no compression. The possible values are `gzip`, `lz4`, `none`, `snappy` and `zstd`.
+     */
+    producerCompressionType?: string;
+    /**
+     * The linger time (ms) for waiting new data to arrive for publishing. Default is `0`. Example: `100`.
+     */
+    producerLingerMs?: number;
+    /**
+     * The maximum request size in bytes. Default is `1048576` (1MiB).
+     */
+    producerMaxRequestSize?: number;
+    /**
+     * The maximum time the client will wait for a response to a request. Default is `30000` (30s).
+     */
+    producerRequestTimeoutMs?: number;
+    /**
+     * The size of the TCP send buffer (`SO_SNDBUF`) to use when sending data. Default is `131072` (128KiB). `-1` uses the OS default.
+     */
+    producerSendBufferBytes?: number;
+}
+
+export interface GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerArgs {
+    /**
+     * Set where consumer starts to consume data. Value `earliest`: Start replication from the earliest offset. Value `latest`: Start replication from the latest offset. Default is `earliest`. The possible values are `earliest` and `latest`.
+     */
+    consumerAutoOffsetReset?: pulumi.Input<string | undefined>;
+    /**
+     * The maximum amount of data the server should return for a fetch request. Default is `52428800` (50MiB).
+     */
+    consumerFetchMaxBytes?: pulumi.Input<number | undefined>;
+    /**
+     * The maximum amount of time the server will block before answering the fetch request if there isn't sufficient data to immediately satisfy `consumerFetchMinBytes`. Default is `500`.
+     */
+    consumerFetchMaxWaitMs?: pulumi.Input<number | undefined>;
+    /**
+     * The minimum amount of data the server should return for a fetch request. Default is `1`. Example: `1024`.
+     */
+    consumerFetchMinBytes?: pulumi.Input<number | undefined>;
+    /**
+     * The maximum amount of data per partition the server will return. Default is `1048576` (1MiB).
+     */
+    consumerMaxPartitionFetchBytes?: pulumi.Input<number | undefined>;
+    /**
+     * Set consumer `max.poll.records`. Default is `500`.
+     */
+    consumerMaxPollRecords?: pulumi.Input<number | undefined>;
+    /**
+     * The size of the TCP receive buffer (`SO_RCVBUF`) to use when reading data. Default is `65536` (64KiB). `-1` uses the OS default.
+     */
+    consumerReceiveBufferBytes?: pulumi.Input<number | undefined>;
+    /**
+     * The maximum time the client will wait for a response to a request. Default is `30000` (30s).
+     */
+    consumerRequestTimeoutMs?: pulumi.Input<number | undefined>;
+    /**
+     * The batch size in bytes producer will attempt to collect before publishing to broker. Default is `16384` (16KiB).
+     */
+    producerBatchSize?: pulumi.Input<number | undefined>;
+    /**
+     * The amount of bytes producer can use for buffering data before publishing to broker. Default is `33554432` (32MiB).
+     */
+    producerBufferMemory?: pulumi.Input<number | undefined>;
+    /**
+     * Specify the default compression type for producers. This configuration accepts the standard compression codecs (`gzip`, `snappy`, `lz4`, `zstd`). It additionally accepts `none` which is the default and equivalent to no compression. The possible values are `gzip`, `lz4`, `none`, `snappy` and `zstd`.
+     */
+    producerCompressionType?: pulumi.Input<string | undefined>;
+    /**
+     * The linger time (ms) for waiting new data to arrive for publishing. Default is `0`. Example: `100`.
+     */
+    producerLingerMs?: pulumi.Input<number | undefined>;
+    /**
+     * The maximum request size in bytes. Default is `1048576` (1MiB).
+     */
+    producerMaxRequestSize?: pulumi.Input<number | undefined>;
+    /**
+     * The maximum time the client will wait for a response to a request. Default is `30000` (30s).
+     */
+    producerRequestTimeoutMs?: pulumi.Input<number | undefined>;
+    /**
+     * The size of the TCP send buffer (`SO_SNDBUF`) to use when sending data. Default is `131072` (128KiB). `-1` uses the OS default.
+     */
+    producerSendBufferBytes?: pulumi.Input<number | undefined>;
+}
+
+export interface GetServiceIntegrationLogsUserConfig {
+    /**
+     * Elasticsearch index retention limit. The default value is `3`.
+     */
+    elasticsearchIndexDaysMax?: number;
+    /**
+     * Elasticsearch index prefix. The default value is `logs`.
+     */
+    elasticsearchIndexPrefix?: string;
+    /**
+     * The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent. The possible values are `HOSTNAME`, `PRIORITY`, `REALTIME_TIMESTAMP`, `SYSTEMD_UNIT` and `serviceName`.
+     */
+    selectedLogFields?: string[];
+}
+
+export interface GetServiceIntegrationLogsUserConfigArgs {
+    /**
+     * Elasticsearch index retention limit. The default value is `3`.
+     */
+    elasticsearchIndexDaysMax?: pulumi.Input<number | undefined>;
+    /**
+     * Elasticsearch index prefix. The default value is `logs`.
+     */
+    elasticsearchIndexPrefix?: pulumi.Input<string | undefined>;
+    /**
+     * The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent. The possible values are `HOSTNAME`, `PRIORITY`, `REALTIME_TIMESTAMP`, `SYSTEMD_UNIT` and `serviceName`.
+     */
+    selectedLogFields?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+}
+
+export interface GetServiceIntegrationMetricsUserConfig {
+    /**
+     * Name of the database where to store metric datapoints. Only affects PostgreSQL destinations. Defaults to `metrics`. Note that this must be the same for all metrics integrations that write data to the same PostgreSQL service.
+     */
+    database?: string;
+    /**
+     * Number of days to keep old metrics. Only affects PostgreSQL destinations. Set to 0 for no automatic cleanup. Defaults to 30 days.
+     */
+    retentionDays?: number;
+    /**
+     * Name of a user that can be used to read metrics. This will be used for Grafana integration (if enabled) to prevent Grafana users from making undesired changes. Only affects PostgreSQL destinations. Defaults to `metricsReader`. Note that this must be the same for all metrics integrations that write data to the same PostgreSQL service.
+     */
+    roUsername?: string;
+    /**
+     * Configuration options for metrics where source service is MySQL
+     */
+    sourceMysql?: inputs.GetServiceIntegrationMetricsUserConfigSourceMysql;
+    /**
+     * Name of the user used to write metrics. Only affects PostgreSQL destinations. Defaults to `metricsWriter`. Note that this must be the same for all metrics integrations that write data to the same PostgreSQL service.
+     */
+    username?: string;
+}
+
+export interface GetServiceIntegrationMetricsUserConfigArgs {
+    /**
+     * Name of the database where to store metric datapoints. Only affects PostgreSQL destinations. Defaults to `metrics`. Note that this must be the same for all metrics integrations that write data to the same PostgreSQL service.
+     */
+    database?: pulumi.Input<string | undefined>;
+    /**
+     * Number of days to keep old metrics. Only affects PostgreSQL destinations. Set to 0 for no automatic cleanup. Defaults to 30 days.
+     */
+    retentionDays?: pulumi.Input<number | undefined>;
+    /**
+     * Name of a user that can be used to read metrics. This will be used for Grafana integration (if enabled) to prevent Grafana users from making undesired changes. Only affects PostgreSQL destinations. Defaults to `metricsReader`. Note that this must be the same for all metrics integrations that write data to the same PostgreSQL service.
+     */
+    roUsername?: pulumi.Input<string | undefined>;
+    /**
+     * Configuration options for metrics where source service is MySQL
+     */
+    sourceMysql?: pulumi.Input<inputs.GetServiceIntegrationMetricsUserConfigSourceMysqlArgs | undefined>;
+    /**
+     * Name of the user used to write metrics. Only affects PostgreSQL destinations. Defaults to `metricsWriter`. Note that this must be the same for all metrics integrations that write data to the same PostgreSQL service.
+     */
+    username?: pulumi.Input<string | undefined>;
+}
+
+export interface GetServiceIntegrationMetricsUserConfigSourceMysql {
+    /**
+     * Configuration options for Telegraf MySQL input plugin
+     */
+    telegraf?: inputs.GetServiceIntegrationMetricsUserConfigSourceMysqlTelegraf;
+}
+
+export interface GetServiceIntegrationMetricsUserConfigSourceMysqlArgs {
+    /**
+     * Configuration options for Telegraf MySQL input plugin
+     */
+    telegraf?: pulumi.Input<inputs.GetServiceIntegrationMetricsUserConfigSourceMysqlTelegrafArgs | undefined>;
+}
+
+export interface GetServiceIntegrationMetricsUserConfigSourceMysqlTelegraf {
+    /**
+     * Gather metrics from `PERFORMANCE_SCHEMA.EVENT_WAITS`.
+     */
+    gatherEventWaits?: boolean;
+    /**
+     * Gather metrics from `PERFORMANCE_SCHEMA.FILE_SUMMARY_BY_EVENT_NAME`.
+     */
+    gatherFileEventsStats?: boolean;
+    /**
+     * Gather metrics from `PERFORMANCE_SCHEMA.TABLE_IO_WAITS_SUMMARY_BY_INDEX_USAGE`.
+     */
+    gatherIndexIoWaits?: boolean;
+    /**
+     * Gather `autoIncrement` columns and max values from information schema.
+     */
+    gatherInfoSchemaAutoInc?: boolean;
+    /**
+     * Gather metrics from `INFORMATION_SCHEMA.INNODB_METRICS`.
+     */
+    gatherInnodbMetrics?: boolean;
+    /**
+     * Gather metrics from `PERFORMANCE_SCHEMA.EVENTS_STATEMENTS_SUMMARY_BY_DIGEST`.
+     */
+    gatherPerfEventsStatements?: boolean;
+    /**
+     * Gather thread state counts from `INFORMATION_SCHEMA.PROCESSLIST`.
+     */
+    gatherProcessList?: boolean;
+    /**
+     * Gather metrics from SHOW REPLICA STATUS command output.
+     */
+    gatherReplicaStatus?: boolean;
+    /**
+     * Gather metrics from SHOW SLAVE STATUS command output.
+     */
+    gatherSlaveStatus?: boolean;
+    /**
+     * Gather metrics from `PERFORMANCE_SCHEMA.TABLE_IO_WAITS_SUMMARY_BY_TABLE`.
+     */
+    gatherTableIoWaits?: boolean;
+    /**
+     * Gather metrics from `PERFORMANCE_SCHEMA.TABLE_LOCK_WAITS`.
+     */
+    gatherTableLockWaits?: boolean;
+    /**
+     * Gather metrics from `INFORMATION_SCHEMA.TABLES`.
+     */
+    gatherTableSchema?: boolean;
+    /**
+     * Truncates digest text from `perfEventsStatements` into this many characters. Example: `120`.
+     */
+    perfEventsStatementsDigestTextLimit?: number;
+    /**
+     * Limits metrics from `perfEventsStatements`. Example: `250`.
+     */
+    perfEventsStatementsLimit?: number;
+    /**
+     * Only include `perfEventsStatements` whose last seen is less than this many seconds. Example: `86400`.
+     */
+    perfEventsStatementsTimeLimit?: number;
+}
+
+export interface GetServiceIntegrationMetricsUserConfigSourceMysqlTelegrafArgs {
+    /**
+     * Gather metrics from `PERFORMANCE_SCHEMA.EVENT_WAITS`.
+     */
+    gatherEventWaits?: pulumi.Input<boolean | undefined>;
+    /**
+     * Gather metrics from `PERFORMANCE_SCHEMA.FILE_SUMMARY_BY_EVENT_NAME`.
+     */
+    gatherFileEventsStats?: pulumi.Input<boolean | undefined>;
+    /**
+     * Gather metrics from `PERFORMANCE_SCHEMA.TABLE_IO_WAITS_SUMMARY_BY_INDEX_USAGE`.
+     */
+    gatherIndexIoWaits?: pulumi.Input<boolean | undefined>;
+    /**
+     * Gather `autoIncrement` columns and max values from information schema.
+     */
+    gatherInfoSchemaAutoInc?: pulumi.Input<boolean | undefined>;
+    /**
+     * Gather metrics from `INFORMATION_SCHEMA.INNODB_METRICS`.
+     */
+    gatherInnodbMetrics?: pulumi.Input<boolean | undefined>;
+    /**
+     * Gather metrics from `PERFORMANCE_SCHEMA.EVENTS_STATEMENTS_SUMMARY_BY_DIGEST`.
+     */
+    gatherPerfEventsStatements?: pulumi.Input<boolean | undefined>;
+    /**
+     * Gather thread state counts from `INFORMATION_SCHEMA.PROCESSLIST`.
+     */
+    gatherProcessList?: pulumi.Input<boolean | undefined>;
+    /**
+     * Gather metrics from SHOW REPLICA STATUS command output.
+     */
+    gatherReplicaStatus?: pulumi.Input<boolean | undefined>;
+    /**
+     * Gather metrics from SHOW SLAVE STATUS command output.
+     */
+    gatherSlaveStatus?: pulumi.Input<boolean | undefined>;
+    /**
+     * Gather metrics from `PERFORMANCE_SCHEMA.TABLE_IO_WAITS_SUMMARY_BY_TABLE`.
+     */
+    gatherTableIoWaits?: pulumi.Input<boolean | undefined>;
+    /**
+     * Gather metrics from `PERFORMANCE_SCHEMA.TABLE_LOCK_WAITS`.
+     */
+    gatherTableLockWaits?: pulumi.Input<boolean | undefined>;
+    /**
+     * Gather metrics from `INFORMATION_SCHEMA.TABLES`.
+     */
+    gatherTableSchema?: pulumi.Input<boolean | undefined>;
+    /**
+     * Truncates digest text from `perfEventsStatements` into this many characters. Example: `120`.
+     */
+    perfEventsStatementsDigestTextLimit?: pulumi.Input<number | undefined>;
+    /**
+     * Limits metrics from `perfEventsStatements`. Example: `250`.
+     */
+    perfEventsStatementsLimit?: pulumi.Input<number | undefined>;
+    /**
+     * Only include `perfEventsStatements` whose last seen is less than this many seconds. Example: `86400`.
+     */
+    perfEventsStatementsTimeLimit?: pulumi.Input<number | undefined>;
+}
+
+export interface GetServiceIntegrationPrometheusUserConfig {
+    /**
+     * Configuration options for metrics where source service is MySQL
+     */
+    sourceMysql?: inputs.GetServiceIntegrationPrometheusUserConfigSourceMysql;
+}
+
+export interface GetServiceIntegrationPrometheusUserConfigArgs {
+    /**
+     * Configuration options for metrics where source service is MySQL
+     */
+    sourceMysql?: pulumi.Input<inputs.GetServiceIntegrationPrometheusUserConfigSourceMysqlArgs | undefined>;
+}
+
+export interface GetServiceIntegrationPrometheusUserConfigSourceMysql {
+    /**
+     * Configuration options for Telegraf MySQL input plugin
+     */
+    telegraf?: inputs.GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegraf;
+}
+
+export interface GetServiceIntegrationPrometheusUserConfigSourceMysqlArgs {
+    /**
+     * Configuration options for Telegraf MySQL input plugin
+     */
+    telegraf?: pulumi.Input<inputs.GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegrafArgs | undefined>;
+}
+
+export interface GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegraf {
+    /**
+     * Gather metrics from `PERFORMANCE_SCHEMA.EVENT_WAITS`.
+     */
+    gatherEventWaits?: boolean;
+    /**
+     * Gather metrics from `PERFORMANCE_SCHEMA.FILE_SUMMARY_BY_EVENT_NAME`.
+     */
+    gatherFileEventsStats?: boolean;
+    /**
+     * Gather metrics from `PERFORMANCE_SCHEMA.TABLE_IO_WAITS_SUMMARY_BY_INDEX_USAGE`.
+     */
+    gatherIndexIoWaits?: boolean;
+    /**
+     * Gather `autoIncrement` columns and max values from information schema.
+     */
+    gatherInfoSchemaAutoInc?: boolean;
+    /**
+     * Gather metrics from `INFORMATION_SCHEMA.INNODB_METRICS`.
+     */
+    gatherInnodbMetrics?: boolean;
+    /**
+     * Gather metrics from `PERFORMANCE_SCHEMA.EVENTS_STATEMENTS_SUMMARY_BY_DIGEST`.
+     */
+    gatherPerfEventsStatements?: boolean;
+    /**
+     * Gather thread state counts from `INFORMATION_SCHEMA.PROCESSLIST`.
+     */
+    gatherProcessList?: boolean;
+    /**
+     * Gather metrics from SHOW REPLICA STATUS command output.
+     */
+    gatherReplicaStatus?: boolean;
+    /**
+     * Gather metrics from SHOW SLAVE STATUS command output.
+     */
+    gatherSlaveStatus?: boolean;
+    /**
+     * Gather metrics from `PERFORMANCE_SCHEMA.TABLE_IO_WAITS_SUMMARY_BY_TABLE`.
+     */
+    gatherTableIoWaits?: boolean;
+    /**
+     * Gather metrics from `PERFORMANCE_SCHEMA.TABLE_LOCK_WAITS`.
+     */
+    gatherTableLockWaits?: boolean;
+    /**
+     * Gather metrics from `INFORMATION_SCHEMA.TABLES`.
+     */
+    gatherTableSchema?: boolean;
+    /**
+     * Truncates digest text from `perfEventsStatements` into this many characters. Example: `120`.
+     */
+    perfEventsStatementsDigestTextLimit?: number;
+    /**
+     * Limits metrics from `perfEventsStatements`. Example: `250`.
+     */
+    perfEventsStatementsLimit?: number;
+    /**
+     * Only include `perfEventsStatements` whose last seen is less than this many seconds. Example: `86400`.
+     */
+    perfEventsStatementsTimeLimit?: number;
+}
+
+export interface GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegrafArgs {
+    /**
+     * Gather metrics from `PERFORMANCE_SCHEMA.EVENT_WAITS`.
+     */
+    gatherEventWaits?: pulumi.Input<boolean | undefined>;
+    /**
+     * Gather metrics from `PERFORMANCE_SCHEMA.FILE_SUMMARY_BY_EVENT_NAME`.
+     */
+    gatherFileEventsStats?: pulumi.Input<boolean | undefined>;
+    /**
+     * Gather metrics from `PERFORMANCE_SCHEMA.TABLE_IO_WAITS_SUMMARY_BY_INDEX_USAGE`.
+     */
+    gatherIndexIoWaits?: pulumi.Input<boolean | undefined>;
+    /**
+     * Gather `autoIncrement` columns and max values from information schema.
+     */
+    gatherInfoSchemaAutoInc?: pulumi.Input<boolean | undefined>;
+    /**
+     * Gather metrics from `INFORMATION_SCHEMA.INNODB_METRICS`.
+     */
+    gatherInnodbMetrics?: pulumi.Input<boolean | undefined>;
+    /**
+     * Gather metrics from `PERFORMANCE_SCHEMA.EVENTS_STATEMENTS_SUMMARY_BY_DIGEST`.
+     */
+    gatherPerfEventsStatements?: pulumi.Input<boolean | undefined>;
+    /**
+     * Gather thread state counts from `INFORMATION_SCHEMA.PROCESSLIST`.
+     */
+    gatherProcessList?: pulumi.Input<boolean | undefined>;
+    /**
+     * Gather metrics from SHOW REPLICA STATUS command output.
+     */
+    gatherReplicaStatus?: pulumi.Input<boolean | undefined>;
+    /**
+     * Gather metrics from SHOW SLAVE STATUS command output.
+     */
+    gatherSlaveStatus?: pulumi.Input<boolean | undefined>;
+    /**
+     * Gather metrics from `PERFORMANCE_SCHEMA.TABLE_IO_WAITS_SUMMARY_BY_TABLE`.
+     */
+    gatherTableIoWaits?: pulumi.Input<boolean | undefined>;
+    /**
+     * Gather metrics from `PERFORMANCE_SCHEMA.TABLE_LOCK_WAITS`.
+     */
+    gatherTableLockWaits?: pulumi.Input<boolean | undefined>;
+    /**
+     * Gather metrics from `INFORMATION_SCHEMA.TABLES`.
+     */
+    gatherTableSchema?: pulumi.Input<boolean | undefined>;
+    /**
+     * Truncates digest text from `perfEventsStatements` into this many characters. Example: `120`.
+     */
+    perfEventsStatementsDigestTextLimit?: pulumi.Input<number | undefined>;
+    /**
+     * Limits metrics from `perfEventsStatements`. Example: `250`.
+     */
+    perfEventsStatementsLimit?: pulumi.Input<number | undefined>;
+    /**
+     * Only include `perfEventsStatements` whose last seen is less than this many seconds. Example: `86400`.
+     */
+    perfEventsStatementsTimeLimit?: pulumi.Input<number | undefined>;
+}
+
+export interface GetServiceIntegrationRsyslogUserConfig {
+    /**
+     * Per-service override for escaping embedded newlines in log messages. When set, it overrides the rsyslog endpoint setting for this service. When unset, the endpoint setting applies.
+     */
+    escapeNewlines?: boolean;
+    /**
+     * Per-service override for octet-counted framing (RFC 6587 section `3.4.1`). When set, it overrides the rsyslog endpoint setting for this service. When unset, the endpoint setting applies.
+     */
+    octetCountedFraming?: boolean;
+}
+
+export interface GetServiceIntegrationRsyslogUserConfigArgs {
+    /**
+     * Per-service override for escaping embedded newlines in log messages. When set, it overrides the rsyslog endpoint setting for this service. When unset, the endpoint setting applies.
+     */
+    escapeNewlines?: pulumi.Input<boolean | undefined>;
+    /**
+     * Per-service override for octet-counted framing (RFC 6587 section `3.4.1`). When set, it overrides the rsyslog endpoint setting for this service. When unset, the endpoint setting applies.
+     */
+    octetCountedFraming?: pulumi.Input<boolean | undefined>;
+}
+
+export interface GetServiceIntegrationTimeouts {
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+     */
+    read?: string;
+}
+
+export interface GetServiceIntegrationTimeoutsArgs {
     /**
      * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
      */
@@ -3072,7 +5545,7 @@ export interface GetServicePlanBackupConfig {
      */
     maxCount?: number;
     /**
-     * Mechanism how backups can be restored. 'basic' means a backup is restored as is so that the system is restored to the state it was when the backup was generated. 'pitr' means point-in-time-recovery, which allows restoring the system to any state since the first available full snapshot. The possible values are `basic` and `pitr`.
+     * Mechanism how backups can be restored. `basic` means a backup is restored as is so that the system is restored to the state it was when the backup was generated. `pitr` means point-in-time-recovery, which allows restoring the system to any state since the first available full snapshot. The possible values are `basic` and `pitr`.
      */
     recoveryMode?: string;
 }
@@ -3103,7 +5576,7 @@ export interface GetServicePlanBackupConfigArgs {
      */
     maxCount?: pulumi.Input<number | undefined>;
     /**
-     * Mechanism how backups can be restored. 'basic' means a backup is restored as is so that the system is restored to the state it was when the backup was generated. 'pitr' means point-in-time-recovery, which allows restoring the system to any state since the first available full snapshot. The possible values are `basic` and `pitr`.
+     * Mechanism how backups can be restored. `basic` means a backup is restored as is so that the system is restored to the state it was when the backup was generated. `pitr` means point-in-time-recovery, which allows restoring the system to any state since the first available full snapshot. The possible values are `basic` and `pitr`.
      */
     recoveryMode?: pulumi.Input<string | undefined>;
 }
@@ -3130,7 +5603,7 @@ export interface GetServicePlanListServicePlan {
      */
     primaryCount?: number;
     /**
-     * Service plan hourly price per cloud region.
+     * Service plan hourly price per cloud region
      */
     regions?: {[key: string]: inputs.GetServicePlanListServicePlanRegions};
     /**
@@ -3169,7 +5642,7 @@ export interface GetServicePlanListServicePlanArgs {
      */
     primaryCount?: pulumi.Input<number | undefined>;
     /**
-     * Service plan hourly price per cloud region.
+     * Service plan hourly price per cloud region
      */
     regions?: pulumi.Input<{[key: string]: pulumi.Input<inputs.GetServicePlanListServicePlanRegionsArgs>} | undefined>;
     /**
@@ -3314,7 +5787,7 @@ export interface GetValkeyUserTimeoutsArgs {
 
 export interface GovernanceAccessAccessData {
     /**
-     * Acls. Changing this property forces recreation of the resource.
+     * Acls. Changing this property forces recreation of the resource
      */
     acls: pulumi.Input<pulumi.Input<inputs.GovernanceAccessAccessDataAcl>[]>;
     /**
@@ -3441,7 +5914,7 @@ export interface GrafanaGrafanaUserConfig {
      */
     additionalBackupRegions?: pulumi.Input<string | undefined>;
     /**
-     * Setting has no effect with Grafana 11 and onward. Enable or disable Grafana legacy alerting functionality. This should not be enabled with unified*alerting*enabled.
+     * Setting has no effect with Grafana 11 and onward. Enable or disable Grafana legacy alerting functionality. This should not be enabled with `unifiedAlertingEnabled`.
      */
     alertingEnabled?: pulumi.Input<boolean | undefined>;
     /**
@@ -3489,15 +5962,15 @@ export interface GrafanaGrafanaUserConfig {
      */
     cookieSamesite?: pulumi.Input<string | undefined>;
     /**
-     * Serve the web frontend using a custom CNAME pointing to the Aiven DNS name. When you set a custom domain for a service deployed in a VPC, the service certificate is only created for the public-* hostname and the custom domain. Example: `grafana.example.org`.
+     * Serve the web frontend using a custom CNAME pointing to the Aiven DNS name. When you set a custom domain for a service deployed in a VPC, the service certificate is only created for the `public-*` hostname and the custom domain. Example: `grafana.example.org`.
      */
     customDomain?: pulumi.Input<string | undefined>;
     /**
-     * Enable browsing of dashboards in grid (pictures) mode. This feature is new in Grafana 9 and is quite resource intensive. It may cause low-end plans to work more slowly while the dashboard previews are rendering.
+     * Setting has no effect. Dashboard previews were removed from Grafana upstream, and Aiven for Grafana no longer ships the image renderer plugin that this setting used to enable.
      */
     dashboardPreviewsEnabled?: pulumi.Input<boolean | undefined>;
     /**
-     * Enable use of the Grafana Scenes Library as the dashboard engine. i.e. the `dashboardScene` feature flag. Upstream blog post at https://grafana.com/blog/2024/10/31/grafana-dashboards-are-now-powered-by-scenes-big-changes-same-ui/.
+     * Setting has no effect with Grafana 11 and onward. Grafana renders dashboards with the Scenes Library by default.
      */
     dashboardScenesEnabled?: pulumi.Input<boolean | undefined>;
     /**
@@ -3537,7 +6010,7 @@ export interface GrafanaGrafanaUserConfig {
      */
     googleAnalyticsUaId?: pulumi.Input<string | undefined>;
     /**
-     * Enum: `11`, and newer. Grafana major version.
+     * Enum: `11`, `12`, `13`, and newer. Grafana major version.
      */
     grafanaVersion?: pulumi.Input<string | undefined>;
     /**
@@ -3554,6 +6027,10 @@ export interface GrafanaGrafanaUserConfig {
      * @deprecated Deprecated. Use `ipFilterString` instead.
      */
     ipFilters?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Do not collect the `grafana_stat_total_*` and `grafana_stat_totals_*` metrics, which require periodic database queries. Defaults to true, unless `metricsEnabled` is set.
+     */
+    metricsDisableTotalStats?: pulumi.Input<boolean | undefined>;
     /**
      * Enable Grafana's /metrics endpoint.
      */
@@ -3599,7 +6076,7 @@ export interface GrafanaGrafanaUserConfig {
      */
     staticIps?: pulumi.Input<boolean | undefined>;
     /**
-     * Enable or disable Grafana unified alerting functionality. By default this is enabled and any legacy alerts will be migrated on upgrade to Grafana 9+. To stay on legacy alerting, set unified*alerting*enabled to false and alertingEnabled to true. See https://grafana.com/docs/grafana/latest/alerting/ for more details.
+     * Enable or disable Grafana unified alerting functionality. By default this is enabled and any legacy alerts will be migrated on upgrade to Grafana 9+. To stay on legacy alerting, set `unifiedAlertingEnabled` to false and `alertingEnabled` to true. See https://grafana.com/docs/grafana/latest/alerting/ for more details.
      */
     unifiedAlertingEnabled?: pulumi.Input<boolean | undefined>;
     /**
@@ -3645,6 +6122,14 @@ export interface GrafanaGrafanaUserConfigAuthAzuread {
      * Client secret from provider. Example: `bfa6gea4f129076761dcba8ce5e1e406bd83af7b`.
      */
     clientSecret: pulumi.Input<string>;
+    /**
+     * Map Azure AD groups to Grafana organizations and roles. Each entry is `<group object ID>:<organization ID>:<role>`. Use `*` as the group to match all users, or as the organization to match all organizations. The role defaults to Viewer. Users matching at least one entry are removed from organizations they are not mapped to.
+     */
+    orgMappings?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Stop automatically syncing user organizations and roles at sign-in.
+     */
+    skipOrgRoleSync?: pulumi.Input<boolean | undefined>;
     /**
      * Token URL. Example: `https://login.microsoftonline.com/<AZURE_TENANT_ID>/oauth2/v2.0/token`.
      */
@@ -4066,11 +6551,11 @@ export interface KafkaConnectCustomPluginFilePluginClass {
      */
     docUrl?: pulumi.Input<string | undefined>;
     /**
-     * Fully qualified connector class name. Immutable after creation.
+     * Fully qualified plugin class name. Immutable after creation.
      */
     pluginClass?: pulumi.Input<string | undefined>;
     /**
-     * Type of plugin class: source, sink, transformation. The possible values are `sink`, `source` and `transformation`.
+     * Type of plugin class: source, sink, transformation, predicate, converter, `headerConverter`. The possible values are `converter`, `headerConverter`, `predicate`, `sink`, `source` and `transformation`.
      */
     pluginClassType?: pulumi.Input<string | undefined>;
     /**
@@ -4124,7 +6609,7 @@ export interface KafkaConnectKafkaConnectUserConfig {
      */
     customPlugins?: pulumi.Input<pulumi.Input<inputs.KafkaConnectKafkaConnectUserConfigCustomPlugin>[] | undefined>;
     /**
-     * Allow-list of HTTPS URLs used to validate GCP credentialSource requests for Kafka Connect.
+     * Allow-list of HTTPS URLs used to validate GCP `credentialSource` requests for Kafka Connect.
      */
     gcpAuthAllowedUrls?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -4146,11 +6631,15 @@ export interface KafkaConnectKafkaConnectUserConfig {
      */
     kafkaConnect?: pulumi.Input<inputs.KafkaConnectKafkaConnectUserConfigKafkaConnect | undefined>;
     /**
+     * Enum: `3.9`, `4.2`, `4.3`, and newer. Kafka Connect major version.
+     */
+    kafkaConnectVersion?: pulumi.Input<string | undefined>;
+    /**
      * The plugin selected by the user
      */
     pluginVersions?: pulumi.Input<pulumi.Input<inputs.KafkaConnectKafkaConnectUserConfigPluginVersion>[] | undefined>;
     /**
-     * List of preferred zone IDs for service node placement. Nodes will be placed in these zones when available. If a specified zone is unavailable (e.g., due to capacity constraints), nodes will be placed in other available zones to maintain the configured number of zones for availability. Invalid zone IDs are rejected at configuration time. Zone IDs are cloud-specific: AWS uses zone IDs like `euc1-az1`, GCP uses zone names like `europe-west1-a`, and Azure uses `location/zone` format like `germanywestcentral/1`. If single*zone is enabled with an availability*zone, that setting takes precedence over preferred_zones. Changes take effect on next node recreation (e.g., maintenance or plan change). For eligible plans, nodes outside preferred zones are automatically rebalanced once per day.
+     * List of preferred zone IDs for service node placement. Nodes will be placed in these zones when available. If a specified zone is unavailable (e.g., due to capacity constraints), nodes will be placed in other available zones to maintain the configured number of zones for availability. Invalid zone IDs are rejected at configuration time. Zone IDs are cloud-specific: AWS uses zone IDs like `euc1-az1`, GCP uses zone names like `europe-west1-a`, and Azure uses `location/zone` format like `germanywestcentral/1`. If `singleZone` is enabled with an `availabilityZone`, that setting takes precedence over `preferredZones`. Changes take effect on next node recreation (e.g., maintenance or plan change). For eligible plans, nodes outside preferred zones are automatically rebalanced once per day.
      */
     preferredZones?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -4170,7 +6659,7 @@ export interface KafkaConnectKafkaConnectUserConfig {
      */
     saslOauthbearerAllowedUrls?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Configure external secret providers in order to reference external secrets in connector configuration. Currently Hashicorp Vault (provider: vault, auth*method: token) and AWS Secrets Manager (provider: aws, auth*method: credentials) are supported. Secrets can be referenced in connector config with ${\n\n:\n\n:\n\n}
+     * Configure external secret providers in order to reference external secrets in connector configuration. Currently Hashicorp Vault (provider: vault, `authMethod`: token) and AWS Secrets Manager (provider: aws, `authMethod`: credentials) are supported. Secrets can be referenced in connector config with `${<provider_name>:<secret_path>:<key_name>}`
      */
     secretProviders?: pulumi.Input<pulumi.Input<inputs.KafkaConnectKafkaConnectUserConfigSecretProvider>[] | undefined>;
     /**
@@ -4219,7 +6708,7 @@ export interface KafkaConnectKafkaConnectUserConfigKafkaConnect {
      */
     consumerFetchMaxBytes?: pulumi.Input<number | undefined>;
     /**
-     * Enum: `readCommitted`, `readUncommitted`. Transaction read isolation level. read*uncommitted is the default, but read*committed can be used if consume-exactly-once behavior is desired.
+     * Enum: `readCommitted`, `readUncommitted`. Transaction read isolation level. `readUncommitted` is the default, but `readCommitted` can be used if consume-exactly-once behavior is desired.
      */
     consumerIsolationLevel?: pulumi.Input<string | undefined>;
     /**
@@ -4247,7 +6736,7 @@ export interface KafkaConnectKafkaConnectUserConfigKafkaConnect {
      */
     preferIpv6AddressEnable?: pulumi.Input<boolean | undefined>;
     /**
-     * This setting gives the upper bound of the batch size to be sent. If there are fewer than this many bytes accumulated for this partition, the producer will `linger` for the linger.ms time waiting for more records to show up. A batch size of zero will disable batching entirely (defaults to 16384).
+     * This setting gives the upper bound of the batch size to be sent. If there are fewer than this many bytes accumulated for this partition, the producer will `linger` for the `linger.ms` time waiting for more records to show up. A batch size of zero will disable batching entirely (defaults to 16384).
      */
     producerBatchSize?: pulumi.Input<number | undefined>;
     /**
@@ -4259,7 +6748,7 @@ export interface KafkaConnectKafkaConnectUserConfigKafkaConnect {
      */
     producerCompressionType?: pulumi.Input<string | undefined>;
     /**
-     * This setting gives the upper bound on the delay for batching: once there is batch.size worth of records for a partition it will be sent immediately regardless of this setting, however if there are fewer than this many bytes accumulated for this partition the producer will `linger` for the specified time waiting for more records to show up. Defaults to 0.
+     * This setting gives the upper bound on the delay for batching: once there is `batch.size` worth of records for a partition it will be sent immediately regardless of this setting, however if there are fewer than this many bytes accumulated for this partition the producer will `linger` for the specified time waiting for more records to show up. Defaults to 0.
      */
     producerLingerMs?: pulumi.Input<number | undefined>;
     /**
@@ -4289,7 +6778,7 @@ export interface KafkaConnectKafkaConnectUserConfigPluginVersion {
 
 export interface KafkaConnectKafkaConnectUserConfigPrivateAccess {
     /**
-     * Allow clients to connect to kafkaConnect with a DNS name that always resolves to the service's private IP addresses. Only available in certain network locations.
+     * Allow clients to connect to `kafkaConnect` with a DNS name that always resolves to the service's private IP addresses. Only available in certain network locations.
      */
     kafkaConnect?: pulumi.Input<boolean | undefined>;
     /**
@@ -4304,7 +6793,7 @@ export interface KafkaConnectKafkaConnectUserConfigPrivatelinkAccess {
      */
     jolokia?: pulumi.Input<boolean | undefined>;
     /**
-     * Enable kafka_connect.
+     * Enable `kafkaConnect`.
      */
     kafkaConnect?: pulumi.Input<boolean | undefined>;
     /**
@@ -4315,7 +6804,7 @@ export interface KafkaConnectKafkaConnectUserConfigPrivatelinkAccess {
 
 export interface KafkaConnectKafkaConnectUserConfigPublicAccess {
     /**
-     * Allow clients to connect to kafkaConnect from the public internet for service nodes that are in a project VPC or another type of private network.
+     * Allow clients to connect to `kafkaConnect` from the public internet for service nodes that are in a project VPC or another type of private network.
      */
     kafkaConnect?: pulumi.Input<boolean | undefined>;
     /**
@@ -4506,7 +6995,7 @@ export interface KafkaKafkaUserConfig {
      */
     backupRetentionDays?: pulumi.Input<number | undefined>;
     /**
-     * Serve the web frontend using a custom CNAME pointing to the Aiven DNS name. When you set a custom domain for a service deployed in a VPC, the service certificate is only created for the public-* hostname and the custom domain. Example: `grafana.example.org`.
+     * Serve the web frontend using a custom CNAME pointing to the Aiven DNS name. When you set a custom domain for a service deployed in a VPC, the service certificate is only created for the `public-*` hostname and the custom domain. Example: `grafana.example.org`.
      */
     customDomain?: pulumi.Input<string | undefined>;
     /**
@@ -4518,7 +7007,7 @@ export interface KafkaKafkaUserConfig {
      */
     followerFetching?: pulumi.Input<inputs.KafkaKafkaUserConfigFollowerFetching | undefined>;
     /**
-     * Allow-list of HTTPS URLs used to validate GCP credentialSource requests for Kafka Connect.
+     * Allow-list of HTTPS URLs used to validate GCP `credentialSource` requests for Kafka Connect.
      */
     gcpAuthAllowedUrls?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -4560,11 +7049,11 @@ export interface KafkaKafkaUserConfig {
      */
     kafkaConnectPluginVersions?: pulumi.Input<pulumi.Input<inputs.KafkaKafkaUserConfigKafkaConnectPluginVersion>[] | undefined>;
     /**
-     * Configure external secret providers in order to reference external secrets in connector configuration. Currently Hashicorp Vault (provider: vault, auth*method: token) and AWS Secrets Manager (provider: aws, auth*method: credentials) are supported. Secrets can be referenced in connector config with ${\n\n:\n\n:\n\n}
+     * Configure external secret providers in order to reference external secrets in connector configuration. Currently Hashicorp Vault (provider: vault, `authMethod`: token) and AWS Secrets Manager (provider: aws, `authMethod`: credentials) are supported. Secrets can be referenced in connector config with `${<provider_name>:<secret_path>:<key_name>}`
      */
     kafkaConnectSecretProviders?: pulumi.Input<pulumi.Input<inputs.KafkaKafkaUserConfigKafkaConnectSecretProvider>[] | undefined>;
     /**
-     * Kafka Diskless configuration values
+     * When omitted on a new Inkless service, Diskless is enabled by default if the plan, project, cloud, Kafka version and node quota allow it. Set `enabled` explicitly to override
      */
     kafkaDiskless?: pulumi.Input<inputs.KafkaKafkaUserConfigKafkaDiskless | undefined>;
     /**
@@ -4600,7 +7089,7 @@ export interface KafkaKafkaUserConfig {
      */
     letsencryptSaslPrivatelink?: pulumi.Input<boolean | undefined>;
     /**
-     * List of preferred zone IDs for service node placement. Nodes will be placed in these zones when available. If a specified zone is unavailable (e.g., due to capacity constraints), nodes will be placed in other available zones to maintain the configured number of zones for availability. Invalid zone IDs are rejected at configuration time. Zone IDs are cloud-specific: AWS uses zone IDs like `euc1-az1`, GCP uses zone names like `europe-west1-a`, and Azure uses `location/zone` format like `germanywestcentral/1`. If single*zone is enabled with an availability*zone, that setting takes precedence over preferred_zones. Changes take effect on next node recreation (e.g., maintenance or plan change). For eligible plans, nodes outside preferred zones are automatically rebalanced once per day.
+     * List of preferred zone IDs for service node placement. Nodes will be placed in these zones when available. If a specified zone is unavailable (e.g., due to capacity constraints), nodes will be placed in other available zones to maintain the configured number of zones for availability. Invalid zone IDs are rejected at configuration time. Zone IDs are cloud-specific: AWS uses zone IDs like `euc1-az1`, GCP uses zone names like `europe-west1-a`, and Azure uses `location/zone` format like `germanywestcentral/1`. If `singleZone` is enabled with an `availabilityZone`, that setting takes precedence over `preferredZones`. Changes take effect on next node recreation (e.g., maintenance or plan change). For eligible plans, nodes outside preferred zones are automatically rebalanced once per day.
      */
     preferredZones?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -4692,27 +7181,27 @@ export interface KafkaKafkaUserConfigKafka {
      */
     defaultReplicationFactor?: pulumi.Input<number | undefined>;
     /**
-     * The heartbeat interval given to the members of a consumer group using the consumer rebalance protocol. Must be between group.consumer.min.heartbeat.interval.ms and group.consumer.max.heartbeat.interval.ms, and lower than group.consumer.session.timeout.ms. (Default: 5000 ms (5 seconds)) Requires Kafka 4.0 or later. Example: `5000`.
+     * The heartbeat interval given to the members of a consumer group using the consumer rebalance protocol. Must be between `group.consumer.min.heartbeat.interval.ms` and `group.consumer.max.heartbeat.interval.ms`, and lower than `group.consumer.session.timeout.ms`. (Default: 5000 ms (5 seconds)) Requires Kafka `4.0` or later. Example: `5000`.
      */
     groupConsumerHeartbeatIntervalMs?: pulumi.Input<number | undefined>;
     /**
-     * The maximum heartbeat interval allowed for consumer group members using the consumer rebalance protocol. Must not be less than group.consumer.min.heartbeat.interval.ms. (Default: 15000 ms (15 seconds)) Requires Kafka 4.0 or later. Example: `15000`.
+     * The maximum heartbeat interval allowed for consumer group members using the consumer rebalance protocol. Must not be less than `group.consumer.min.heartbeat.interval.ms`. (Default: 15000 ms (15 seconds)) Requires Kafka `4.0` or later. Example: `15000`.
      */
     groupConsumerMaxHeartbeatIntervalMs?: pulumi.Input<number | undefined>;
     /**
-     * The maximum session timeout allowed for consumer group members using the consumer rebalance protocol. Must not be less than group.consumer.min.session.timeout.ms. (Default: 60000 ms (60 seconds)) Requires Kafka 4.0 or later. Example: `60000`.
+     * The maximum session timeout allowed for consumer group members using the consumer rebalance protocol. Must not be less than `group.consumer.min.session.timeout.ms`. (Default: 60000 ms (60 seconds)) Requires Kafka `4.0` or later. Example: `60000`.
      */
     groupConsumerMaxSessionTimeoutMs?: pulumi.Input<number | undefined>;
     /**
-     * The minimum heartbeat interval allowed for consumer group members using the consumer rebalance protocol. Must not be greater than group.consumer.max.heartbeat.interval.ms. (Default: 5000 ms (5 seconds)) Requires Kafka 4.0 or later. Example: `5000`.
+     * The minimum heartbeat interval allowed for consumer group members using the consumer rebalance protocol. Must not be greater than `group.consumer.max.heartbeat.interval.ms`. (Default: 5000 ms (5 seconds)) Requires Kafka `4.0` or later. Example: `5000`.
      */
     groupConsumerMinHeartbeatIntervalMs?: pulumi.Input<number | undefined>;
     /**
-     * The minimum session timeout allowed for consumer group members using the consumer rebalance protocol. Must not be greater than group.consumer.max.session.timeout.ms. (Default: 45000 ms (45 seconds)) Requires Kafka 4.0 or later. Example: `45000`.
+     * The minimum session timeout allowed for consumer group members using the consumer rebalance protocol. Must not be greater than `group.consumer.max.session.timeout.ms`. (Default: 45000 ms (45 seconds)) Requires Kafka `4.0` or later. Example: `45000`.
      */
     groupConsumerMinSessionTimeoutMs?: pulumi.Input<number | undefined>;
     /**
-     * The timeout used to detect consumer group member failures when using the consumer rebalance protocol. Must be between group.consumer.min.session.timeout.ms and group.consumer.max.session.timeout.ms. (Default: 45000 ms (45 seconds)) Requires Kafka 4.0 or later. Example: `45000`.
+     * The timeout used to detect consumer group member failures when using the consumer rebalance protocol. Must be between `group.consumer.min.session.timeout.ms` and `group.consumer.max.session.timeout.ms`. (Default: 45000 ms (45 seconds)) Requires Kafka `4.0` or later. Example: `45000`.
      */
     groupConsumerSessionTimeoutMs?: pulumi.Input<number | undefined>;
     /**
@@ -4792,7 +7281,7 @@ export interface KafkaKafkaUserConfigKafka {
      */
     logCleanerMaxCompactionLagMs?: pulumi.Input<number | undefined>;
     /**
-     * Controls log compactor frequency. Larger value means more frequent compactions but also more space wasted for logs. Consider setting log.cleaner.max.compaction.lag.ms to enforce compactions sooner, instead of setting a very high value for this option. (Default: 0.5). Example: `0.5`.
+     * Controls log compactor frequency. Larger value means more frequent compactions but also more space wasted for logs. Consider setting `log.cleaner.max.compaction.lag.ms` to enforce compactions sooner, instead of setting a very high value for this option. (Default: `0.5`). Example: `0.5`.
      */
     logCleanerMinCleanableRatio?: pulumi.Input<number | undefined>;
     /**
@@ -4808,7 +7297,7 @@ export interface KafkaKafkaUserConfigKafka {
      */
     logFlushIntervalMessages?: pulumi.Input<number | undefined>;
     /**
-     * The maximum time in ms that a message in any topic is kept in memory (page-cache) before flushed to disk. If not set, the value in log.flush.scheduler.interval.ms is used (Default: null).
+     * The maximum time in ms that a message in any topic is kept in memory (page-cache) before flushed to disk. If not set, the value in `log.flush.scheduler.interval.ms` is used (Default: null).
      */
     logFlushIntervalMs?: pulumi.Input<number | undefined>;
     /**
@@ -4820,11 +7309,11 @@ export interface KafkaKafkaUserConfigKafka {
      */
     logIndexSizeMaxBytes?: pulumi.Input<number | undefined>;
     /**
-     * The maximum size of local log segments that can grow for a partition before it gets eligible for deletion. If set to -2, the value of log.retention.bytes is used. The effective value should always be less than or equal to log.retention.bytes value. (Default: -2).
+     * The maximum size of local log segments that can grow for a partition before it gets eligible for deletion. If set to `-2`, the value of `log.retention.bytes` is used. The effective value should always be less than or equal to `log.retention.bytes` value. (Default: `-2`).
      */
     logLocalRetentionBytes?: pulumi.Input<number | undefined>;
     /**
-     * The number of milliseconds to keep the local log segments before it gets eligible for deletion. If set to -2, the value of log.retention.ms is used. The effective value should always be less than or equal to log.retention.ms value. (Default: -2).
+     * The number of milliseconds to keep the local log segments before it gets eligible for deletion. If set to `-2`, the value of `log.retention.ms` is used. The effective value should always be less than or equal to `log.retention.ms` value. (Default: `-2`).
      */
     logLocalRetentionMs?: pulumi.Input<number | undefined>;
     /**
@@ -4832,11 +7321,11 @@ export interface KafkaKafkaUserConfigKafka {
      */
     logMessageDownconversionEnable?: pulumi.Input<boolean | undefined>;
     /**
-     * The maximum difference allowed between the timestamp when a broker receives a message and the timestamp specified in the message. If message.timestamp.type=CreateTime, a message will be rejected if the difference in timestamp exceeds this threshold. Applies only for messages with timestamps later than the broker's timestamp. (Default: 9223372036854775807 (Long.MAX_VALUE)).
+     * The maximum difference allowed between the timestamp when a broker receives a message and the timestamp specified in the message. If `message.timestamp.type=CreateTime`, a message will be rejected if the difference in timestamp exceeds this threshold. Applies only for messages with timestamps later than the broker's timestamp. (Default: 9223372036854775807 (Long.MAX_VALUE)).
      */
     logMessageTimestampAfterMaxMs?: pulumi.Input<number | undefined>;
     /**
-     * The maximum difference allowed between the timestamp when a broker receives a message and the timestamp specified in the message. If message.timestamp.type=CreateTime, a message will be rejected if the difference in timestamp exceeds this threshold. Applies only for messages with timestamps earlier than the broker's timestamp. (Default: 9223372036854775807 (Long.MAX_VALUE)).
+     * The maximum difference allowed between the timestamp when a broker receives a message and the timestamp specified in the message. If `message.timestamp.type=CreateTime`, a message will be rejected if the difference in timestamp exceeds this threshold. Applies only for messages with timestamps earlier than the broker's timestamp. (Default: 9223372036854775807 (Long.MAX_VALUE)).
      */
     logMessageTimestampBeforeMaxMs?: pulumi.Input<number | undefined>;
     /**
@@ -4852,23 +7341,23 @@ export interface KafkaKafkaUserConfigKafka {
      */
     logPreallocate?: pulumi.Input<boolean | undefined>;
     /**
-     * The maximum size of the log before deleting messages (Default: -1).
+     * The maximum size of the log before deleting messages (Default: `-1`).
      */
     logRetentionBytes?: pulumi.Input<number | undefined>;
     /**
-     * The number of hours to keep a log file before deleting it. Use -1 for unlimited retention or 1 or higher. Setting 0 is invalid and prevents Kafka from starting. (Default: 168 hours, or 1 week).
+     * The number of hours to keep a log file before deleting it. Use `-1` for unlimited retention or 1 or higher. Setting 0 is invalid and prevents Kafka from starting. (Default: 168 hours, or 1 week).
      */
     logRetentionHours?: pulumi.Input<number | undefined>;
     /**
-     * The number of milliseconds to keep a log file before deleting it (in milliseconds), If not set, the value in log.retention.minutes is used. If set to -1, no time limit is applied. (Default: null, log.retention.hours applies).
+     * The number of milliseconds to keep a log file before deleting it (in milliseconds), If not set, the value in `log.retention.minutes` is used. If set to `-1`, no time limit is applied. (Default: null, `log.retention.hours` applies).
      */
     logRetentionMs?: pulumi.Input<number | undefined>;
     /**
-     * The maximum jitter to subtract from logRollTimeMillis (in milliseconds). If not set, the value in log.roll.jitter.hours is used (Default: null).
+     * The maximum jitter to subtract from logRollTimeMillis (in milliseconds). If not set, the value in `log.roll.jitter.hours` is used (Default: null).
      */
     logRollJitterMs?: pulumi.Input<number | undefined>;
     /**
-     * The maximum time before a new log segment is rolled out (in milliseconds). (Default: null, log.roll.hours applies (Default: 168, 7 days)).
+     * The maximum time before a new log segment is rolled out (in milliseconds). (Default: null, `log.roll.hours` applies (Default: 168, 7 days)).
      */
     logRollMs?: pulumi.Input<number | undefined>;
     /**
@@ -4892,7 +7381,7 @@ export interface KafkaKafkaUserConfigKafka {
      */
     messageMaxBytes?: pulumi.Input<number | undefined>;
     /**
-     * When a producer sets acks to `all` (or `-1`), min.insync.replicas specifies the minimum number of replicas that must acknowledge a write for the write to be considered successful. (Default: 1). Example: `1`.
+     * When a producer sets acks to `all` (or `-1`), `min.insync.replicas` specifies the minimum number of replicas that must acknowledge a write for the write to be considered successful. (Default: 1). Example: `1`.
      */
     minInsyncReplicas?: pulumi.Input<number | undefined>;
     /**
@@ -4916,11 +7405,19 @@ export interface KafkaKafkaUserConfigKafka {
      */
     replicaFetchResponseMaxBytes?: pulumi.Input<number | undefined>;
     /**
-     * The (optional) comma-delimited setting for the broker to use to verify that the JWT was issued for one of the expected audiences. (Default: null).
+     * Accept tokens whatever their audience when `saslOauthbearerExpectedAudience` is not set. Either this or `saslOauthbearerExpectedAudience` is required when `saslOauthbearerJwksEndpointUrl` is set. Apache Kafka only has this option from version `4.4`: before that, the audience is not verified unless `saslOauthbearerExpectedAudience` is set (Default: false).
+     */
+    saslOauthbearerAllowUnverifiedAudience?: pulumi.Input<boolean | undefined>;
+    /**
+     * Accept tokens whatever their issuer when `saslOauthbearerExpectedIssuer` is not set. Either this or `saslOauthbearerExpectedIssuer` is required when `saslOauthbearerJwksEndpointUrl` is set. Apache Kafka only has this option from version `4.4`: before that, the issuer is not verified unless `saslOauthbearerExpectedIssuer` is set (Default: false).
+     */
+    saslOauthbearerAllowUnverifiedIssuer?: pulumi.Input<boolean | undefined>;
+    /**
+     * The comma-delimited setting for the broker to use to verify that the JWT was issued for one of the expected audiences.
      */
     saslOauthbearerExpectedAudience?: pulumi.Input<string | undefined>;
     /**
-     * Optional setting for the broker to use to verify that the JWT was created by the expected issuer.(Default: null).
+     * The broker uses this setting to verify that the JWT was created by the expected issuer.
      */
     saslOauthbearerExpectedIssuer?: pulumi.Input<string | undefined>;
     /**
@@ -4940,7 +7437,7 @@ export interface KafkaKafkaUserConfigKafka {
      */
     transactionPartitionVerificationEnable?: pulumi.Input<boolean | undefined>;
     /**
-     * The interval at which to remove transactions that have expired due to transactional.id.expiration.ms passing (Default: 3600000 ms (1 hour)).
+     * The interval at which to remove transactions that have expired due to `transactional.id.expiration.ms` passing (Default: 3600000 ms (1 hour)).
      */
     transactionRemoveExpiredTransactionCleanupIntervalMs?: pulumi.Input<number | undefined>;
     /**
@@ -4955,7 +7452,7 @@ export interface KafkaKafkaUserConfigKafkaAuditLog {
      */
     aggregationPeriodSec?: pulumi.Input<number | undefined>;
     /**
-     * Enum: `user`, `userAndIp`. Group audit log entries by user or by user and IP address. Only valid when record*type is user*operations. Default: `userAndIp`.
+     * Enum: `user`, `userAndIp`. Group audit log entries by user or by user and IP address. Only valid when `recordType` is `userOperations`. Default: `userAndIp`.
      */
     groupBy?: pulumi.Input<string | undefined>;
     /**
@@ -4963,7 +7460,7 @@ export interface KafkaKafkaUserConfigKafkaAuditLog {
      */
     includeDenials?: pulumi.Input<boolean | undefined>;
     /**
-     * Enum: `userActivity`, `userOperations`. user*operations records individual Kafka API calls (produce, fetch, etc.). user*activity records higher-level user actions. Default: `userOperations`.
+     * Enum: `userActivity`, `userOperations`. `userOperations` records individual Kafka API calls (produce, fetch, etc.). `userActivity` records higher-level user actions. Default: `userOperations`.
      */
     recordType?: pulumi.Input<string | undefined>;
 }
@@ -4993,7 +7490,7 @@ export interface KafkaKafkaUserConfigKafkaConnectConfig {
      */
     consumerFetchMaxBytes?: pulumi.Input<number | undefined>;
     /**
-     * Enum: `readCommitted`, `readUncommitted`. Transaction read isolation level. read*uncommitted is the default, but read*committed can be used if consume-exactly-once behavior is desired.
+     * Enum: `readCommitted`, `readUncommitted`. Transaction read isolation level. `readUncommitted` is the default, but `readCommitted` can be used if consume-exactly-once behavior is desired.
      */
     consumerIsolationLevel?: pulumi.Input<string | undefined>;
     /**
@@ -5021,7 +7518,7 @@ export interface KafkaKafkaUserConfigKafkaConnectConfig {
      */
     preferIpv6AddressEnable?: pulumi.Input<boolean | undefined>;
     /**
-     * This setting gives the upper bound of the batch size to be sent. If there are fewer than this many bytes accumulated for this partition, the producer will `linger` for the linger.ms time waiting for more records to show up. A batch size of zero will disable batching entirely (defaults to 16384).
+     * This setting gives the upper bound of the batch size to be sent. If there are fewer than this many bytes accumulated for this partition, the producer will `linger` for the `linger.ms` time waiting for more records to show up. A batch size of zero will disable batching entirely (defaults to 16384).
      */
     producerBatchSize?: pulumi.Input<number | undefined>;
     /**
@@ -5033,7 +7530,7 @@ export interface KafkaKafkaUserConfigKafkaConnectConfig {
      */
     producerCompressionType?: pulumi.Input<string | undefined>;
     /**
-     * This setting gives the upper bound on the delay for batching: once there is batch.size worth of records for a partition it will be sent immediately regardless of this setting, however if there are fewer than this many bytes accumulated for this partition the producer will `linger` for the specified time waiting for more records to show up. Defaults to 0.
+     * This setting gives the upper bound on the delay for batching: once there is `batch.size` worth of records for a partition it will be sent immediately regardless of this setting, however if there are fewer than this many bytes accumulated for this partition the producer will `linger` for the specified time waiting for more records to show up. Defaults to 0.
      */
     producerLingerMs?: pulumi.Input<number | undefined>;
     /**
@@ -5235,11 +7732,11 @@ export interface KafkaKafkaUserConfigPrivateAccess {
      */
     kafka?: pulumi.Input<boolean | undefined>;
     /**
-     * Allow clients to connect to kafkaConnect with a DNS name that always resolves to the service's private IP addresses. Only available in certain network locations.
+     * Allow clients to connect to `kafkaConnect` with a DNS name that always resolves to the service's private IP addresses. Only available in certain network locations.
      */
     kafkaConnect?: pulumi.Input<boolean | undefined>;
     /**
-     * Allow clients to connect to kafkaRest with a DNS name that always resolves to the service's private IP addresses. Only available in certain network locations.
+     * Allow clients to connect to `kafkaRest` with a DNS name that always resolves to the service's private IP addresses. Only available in certain network locations.
      */
     kafkaRest?: pulumi.Input<boolean | undefined>;
     /**
@@ -5247,7 +7744,7 @@ export interface KafkaKafkaUserConfigPrivateAccess {
      */
     prometheus?: pulumi.Input<boolean | undefined>;
     /**
-     * Allow clients to connect to schemaRegistry with a DNS name that always resolves to the service's private IP addresses. Only available in certain network locations.
+     * Allow clients to connect to `schemaRegistry` with a DNS name that always resolves to the service's private IP addresses. Only available in certain network locations.
      */
     schemaRegistry?: pulumi.Input<boolean | undefined>;
 }
@@ -5262,11 +7759,11 @@ export interface KafkaKafkaUserConfigPrivatelinkAccess {
      */
     kafka?: pulumi.Input<boolean | undefined>;
     /**
-     * Enable kafka_connect.
+     * Enable `kafkaConnect`.
      */
     kafkaConnect?: pulumi.Input<boolean | undefined>;
     /**
-     * Enable kafka_rest.
+     * Enable `kafkaRest`.
      */
     kafkaRest?: pulumi.Input<boolean | undefined>;
     /**
@@ -5274,7 +7771,7 @@ export interface KafkaKafkaUserConfigPrivatelinkAccess {
      */
     prometheus?: pulumi.Input<boolean | undefined>;
     /**
-     * Enable schema_registry.
+     * Enable `schemaRegistry`.
      */
     schemaRegistry?: pulumi.Input<boolean | undefined>;
 }
@@ -5285,11 +7782,11 @@ export interface KafkaKafkaUserConfigPublicAccess {
      */
     kafka?: pulumi.Input<boolean | undefined>;
     /**
-     * Allow clients to connect to kafkaConnect from the public internet for service nodes that are in a project VPC or another type of private network.
+     * Allow clients to connect to `kafkaConnect` from the public internet for service nodes that are in a project VPC or another type of private network.
      */
     kafkaConnect?: pulumi.Input<boolean | undefined>;
     /**
-     * Allow clients to connect to kafkaRest from the public internet for service nodes that are in a project VPC or another type of private network.
+     * Allow clients to connect to `kafkaRest` from the public internet for service nodes that are in a project VPC or another type of private network.
      */
     kafkaRest?: pulumi.Input<boolean | undefined>;
     /**
@@ -5297,7 +7794,7 @@ export interface KafkaKafkaUserConfigPublicAccess {
      */
     prometheus?: pulumi.Input<boolean | undefined>;
     /**
-     * Allow clients to connect to schemaRegistry from the public internet for service nodes that are in a project VPC or another type of private network.
+     * Allow clients to connect to `schemaRegistry` from the public internet for service nodes that are in a project VPC or another type of private network.
      */
     schemaRegistry?: pulumi.Input<boolean | undefined>;
 }
@@ -5439,7 +7936,11 @@ export interface KafkaMirrorMakerKafkaMirrormakerUserConfig {
      */
     kafkaMirrormaker?: pulumi.Input<inputs.KafkaMirrorMakerKafkaMirrormakerUserConfigKafkaMirrormaker | undefined>;
     /**
-     * List of preferred zone IDs for service node placement. Nodes will be placed in these zones when available. If a specified zone is unavailable (e.g., due to capacity constraints), nodes will be placed in other available zones to maintain the configured number of zones for availability. Invalid zone IDs are rejected at configuration time. Zone IDs are cloud-specific: AWS uses zone IDs like `euc1-az1`, GCP uses zone names like `europe-west1-a`, and Azure uses `location/zone` format like `germanywestcentral/1`. If single*zone is enabled with an availability*zone, that setting takes precedence over preferred_zones. Changes take effect on next node recreation (e.g., maintenance or plan change). For eligible plans, nodes outside preferred zones are automatically rebalanced once per day.
+     * Enum: `3.9`, `4.2`, `4.3`, and newer. Kafka MirrorMaker major version.
+     */
+    kafkaMirrormakerVersion?: pulumi.Input<string | undefined>;
+    /**
+     * List of preferred zone IDs for service node placement. Nodes will be placed in these zones when available. If a specified zone is unavailable (e.g., due to capacity constraints), nodes will be placed in other available zones to maintain the configured number of zones for availability. Invalid zone IDs are rejected at configuration time. Zone IDs are cloud-specific: AWS uses zone IDs like `euc1-az1`, GCP uses zone names like `europe-west1-a`, and Azure uses `location/zone` format like `germanywestcentral/1`. If `singleZone` is enabled with an `availabilityZone`, that setting takes precedence over `preferredZones`. Changes take effect on next node recreation (e.g., maintenance or plan change). For eligible plans, nodes outside preferred zones are automatically rebalanced once per day.
      */
     preferredZones?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -5580,13 +8081,63 @@ export interface KafkaNativeAclTimeouts {
     update?: pulumi.Input<string | undefined>;
 }
 
+export interface KafkaQuotaTimeouts {
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+     */
+    create?: pulumi.Input<string | undefined>;
+    /**
+     * Timeout for all operations. Deprecated, use operation-specific timeouts instead.
+     *
+     * @deprecated Use operation-specific timeouts instead. This field will be removed in the next major version.
+     */
+    default?: pulumi.Input<string | undefined>;
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+     */
+    delete?: pulumi.Input<string | undefined>;
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+     */
+    read?: pulumi.Input<string | undefined>;
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+     */
+    update?: pulumi.Input<string | undefined>;
+}
+
+export interface KafkaSchemaConfigurationTimeouts {
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+     */
+    create?: pulumi.Input<string | undefined>;
+    /**
+     * Timeout for all operations. Deprecated, use operation-specific timeouts instead.
+     *
+     * @deprecated Use operation-specific timeouts instead. This field will be removed in the next major version.
+     */
+    default?: pulumi.Input<string | undefined>;
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+     */
+    delete?: pulumi.Input<string | undefined>;
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+     */
+    read?: pulumi.Input<string | undefined>;
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+     */
+    update?: pulumi.Input<string | undefined>;
+}
+
 export interface KafkaSchemaReference {
     /**
-     * The name used to reference the provided subject and version. Maximum length: `1024`.
+     * The name used to reference the provided subject and version. Length must be between `1` and `1024`.
      */
     name: pulumi.Input<string>;
     /**
-     * Subject. Maximum length: `1024`.
+     * Subject. Length must be between `1` and `1024`.
      */
     subject: pulumi.Input<string>;
     /**
@@ -5596,6 +8147,31 @@ export interface KafkaSchemaReference {
 }
 
 export interface KafkaSchemaRegistryAclTimeouts {
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+     */
+    create?: pulumi.Input<string | undefined>;
+    /**
+     * Timeout for all operations. Deprecated, use operation-specific timeouts instead.
+     *
+     * @deprecated Use operation-specific timeouts instead. This field will be removed in the next major version.
+     */
+    default?: pulumi.Input<string | undefined>;
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+     */
+    delete?: pulumi.Input<string | undefined>;
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+     */
+    read?: pulumi.Input<string | undefined>;
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+     */
+    update?: pulumi.Input<string | undefined>;
+}
+
+export interface KafkaSchemaTimeouts {
     /**
      * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
      */
@@ -5651,11 +8227,11 @@ export interface KafkaTechEmail {
 
 export interface KafkaTopicConfig {
     /**
-     * The retention policy to use on old segments. Possible values include 'delete', 'compact', or a comma-separated list of them. The default policy ('delete') will discard old segments when their retention time or size limit has been reached. The 'compact' setting will enable log compaction on the topic. The possible values are `compact`, `compact,delete` and `delete`.
+     * The retention policy to use on old segments. Possible values include `delete`, `compact`, or a comma-separated list of them. The default policy (`delete`) will discard old segments when their retention time or size limit has been reached. The `compact` setting will enable log compaction on the topic. The possible values are `compact`, `compact,delete` and `delete`.
      */
     cleanupPolicy?: pulumi.Input<string | undefined>;
     /**
-     * Specify the final compression type for a given topic. This configuration accepts the standard compression codecs ('gzip', 'snappy', 'lz4', 'zstd'). It additionally accepts 'uncompressed' which is equivalent to no compression; and 'producer' which means retain the original compression codec set by the producer. The possible values are `gzip`, `lz4`, `producer`, `snappy`, `uncompressed` and `zstd`.
+     * Specify the final compression type for a given topic. This configuration accepts the standard compression codecs (`gzip`, `snappy`, `lz4`, `zstd`). It additionally accepts `uncompressed` which is equivalent to no compression; and `producer` which means retain the original compression codec set by the producer. The possible values are `gzip`, `lz4`, `producer`, `snappy`, `uncompressed` and `zstd`.
      */
     compressionType?: pulumi.Input<string | undefined>;
     /**
@@ -5683,11 +8259,11 @@ export interface KafkaTopicConfig {
      */
     indexIntervalBytes?: pulumi.Input<string | undefined>;
     /**
-     * This configuration controls the maximum bytes tiered storage will retain segment files locally before it will discard old log segments to free up space. If set to -2, the limit is equal to overall retention time. If set to -1, no limit is applied but it's possible only if overall retention is also -1. The field is required with `retentionBytes`.
+     * This configuration controls the maximum bytes tiered storage will retain segment files locally before it will discard old log segments to free up space. If set to `-2`, the limit is equal to overall retention time. If set to `-1`, no limit is applied but it's possible only if overall retention is also `-1`. The field is required with `retentionBytes`.
      */
     localRetentionBytes?: pulumi.Input<string | undefined>;
     /**
-     * This configuration controls the maximum time tiered storage will retain segment files locally before it will discard old log segments to free up space. If set to -2, the time limit is equal to overall retention time. If set to -1, no time limit is applied but it's possible only if overall retention is also -1. The field is required with `retentionMs`.
+     * This configuration controls the maximum time tiered storage will retain segment files locally before it will discard old log segments to free up space. If set to `-2`, the time limit is equal to overall retention time. If set to `-1`, no time limit is applied but it's possible only if overall retention is also `-1`. The field is required with `retentionMs`.
      */
     localRetentionMs?: pulumi.Input<string | undefined>;
     /**
@@ -5695,27 +8271,27 @@ export interface KafkaTopicConfig {
      */
     maxCompactionLagMs?: pulumi.Input<string | undefined>;
     /**
-     * The largest record batch size allowed by Kafka (after compression if compression is enabled). If this is increased and there are consumers older than 0.10.2, the consumers' fetch size must also be increased so that the they can fetch record batches this large. In the latest message format version, records are always grouped into batches for efficiency. In previous message format versions, uncompressed records are not grouped into batches and this limit only applies to a single record in that case.
+     * The largest record batch size allowed by Kafka (after compression if compression is enabled). If this is increased and there are consumers older than `0.10.2`, the consumers' fetch size must also be increased so that the they can fetch record batches this large. In the latest message format version, records are always grouped into batches for efficiency. In previous message format versions, uncompressed records are not grouped into batches and this limit only applies to a single record in that case.
      */
     maxMessageBytes?: pulumi.Input<string | undefined>;
     /**
-     * This configuration controls whether down-conversion of message formats is enabled to satisfy consume requests. When set to false, broker will not perform down-conversion for consumers expecting an older message format. The broker responds with UNSUPPORTED_VERSION error for consume requests from such older clients. This configuration does not apply to any message format conversion that might be required for replication to followers.
+     * This configuration controls whether down-conversion of message formats is enabled to satisfy consume requests. When set to false, broker will not perform down-conversion for consumers expecting an older message format. The broker responds with `UNSUPPORTED_VERSION` error for consume requests from such older clients. This configuration does not apply to any message format conversion that might be required for replication to followers.
      */
     messageDownconversionEnable?: pulumi.Input<boolean | undefined>;
     /**
-     * Specify the message format version the broker will use to append messages to the logs. The value should be a valid ApiVersion. Some examples are: 0.8.2, 0.9.0.0, 0.10.0, check ApiVersion for more details. By setting a particular message format version, the user is certifying that all the existing messages on disk are smaller or equal than the specified version. Setting this value incorrectly will cause consumers with older versions to break as they will receive messages with a format that they don't understand. Deprecated in Kafka 4.0+: this configuration is removed and any supplied value will be ignored; for services upgraded to 4.0+, the returned value may be 'None'. The possible values are `0.10.0`, `0.10.0-IV0`, `0.10.0-IV1`, `0.10.1`, `0.10.1-IV0`, `0.10.1-IV1`, `0.10.1-IV2`, `0.10.2`, `0.10.2-IV0`, `0.11.0`, `0.11.0-IV0`, `0.11.0-IV1`, `0.11.0-IV2`, `0.8.0`, `0.8.1`, `0.8.2`, `0.9.0`, `1.0`, `1.0-IV0`, `1.1`, `1.1-IV0`, `2.0`, `2.0-IV0`, `2.0-IV1`, `2.1`, `2.1-IV0`, `2.1-IV1`, `2.1-IV2`, `2.2`, `2.2-IV0`, `2.2-IV1`, `2.3`, `2.3-IV0`, `2.3-IV1`, `2.4`, `2.4-IV0`, `2.4-IV1`, `2.5`, `2.5-IV0`, `2.6`, `2.6-IV0`, `2.7`, `2.7-IV0`, `2.7-IV1`, `2.7-IV2`, `2.8`, `2.8-IV0`, `2.8-IV1`, `3.0`, `3.0-IV0`, `3.0-IV1`, `3.1`, `3.1-IV0`, `3.2`, `3.2-IV0`, `3.3`, `3.3-IV0`, `3.3-IV1`, `3.3-IV2`, `3.3-IV3`, `3.4`, `3.4-IV0`, `3.5`, `3.5-IV0`, `3.5-IV1`, `3.5-IV2`, `3.6`, `3.6-IV0`, `3.6-IV1`, `3.6-IV2`, `3.7`, `3.7-IV0`, `3.7-IV1`, `3.7-IV2`, `3.7-IV3`, `3.7-IV4`, `3.8`, `3.8-IV0`, `3.9`, `3.9-IV0`, `3.9-IV1`, `4.0`, `4.0-IV0`, `4.1`, `4.1-IV0`, `4.2`, `4.2-IV0`, `4.3` and `4.3-IV0`.
+     * Specify the message format version the broker will use to append messages to the logs. The value should be a valid ApiVersion. Some examples are: `0.8.2`, `0.9.0.0`, `0.10.0`, check ApiVersion for more details. By setting a particular message format version, the user is certifying that all the existing messages on disk are smaller or equal than the specified version. Setting this value incorrectly will cause consumers with older versions to break as they will receive messages with a format that they don't understand. Deprecated in Kafka 4.0+: this configuration is removed and any supplied value will be ignored; for services upgraded to 4.0+, the returned value may be `None`. The possible values are `0.10.0`, `0.10.0-IV0`, `0.10.0-IV1`, `0.10.1`, `0.10.1-IV0`, `0.10.1-IV1`, `0.10.1-IV2`, `0.10.2`, `0.10.2-IV0`, `0.11.0`, `0.11.0-IV0`, `0.11.0-IV1`, `0.11.0-IV2`, `0.8.0`, `0.8.1`, `0.8.2`, `0.9.0`, `1.0`, `1.0-IV0`, `1.1`, `1.1-IV0`, `2.0`, `2.0-IV0`, `2.0-IV1`, `2.1`, `2.1-IV0`, `2.1-IV1`, `2.1-IV2`, `2.2`, `2.2-IV0`, `2.2-IV1`, `2.3`, `2.3-IV0`, `2.3-IV1`, `2.4`, `2.4-IV0`, `2.4-IV1`, `2.5`, `2.5-IV0`, `2.6`, `2.6-IV0`, `2.7`, `2.7-IV0`, `2.7-IV1`, `2.7-IV2`, `2.8`, `2.8-IV0`, `2.8-IV1`, `3.0`, `3.0-IV0`, `3.0-IV1`, `3.1`, `3.1-IV0`, `3.2`, `3.2-IV0`, `3.3`, `3.3-IV0`, `3.3-IV1`, `3.3-IV2`, `3.3-IV3`, `3.4`, `3.4-IV0`, `3.5`, `3.5-IV0`, `3.5-IV1`, `3.5-IV2`, `3.6`, `3.6-IV0`, `3.6-IV1`, `3.6-IV2`, `3.7`, `3.7-IV0`, `3.7-IV1`, `3.7-IV2`, `3.7-IV3`, `3.7-IV4`, `3.8`, `3.8-IV0`, `3.9`, `3.9-IV0`, `3.9-IV1`, `4.0`, `4.0-IV0`, `4.1`, `4.1-IV0`, `4.2`, `4.2-IV0`, `4.3` and `4.3-IV0`.
      */
     messageFormatVersion?: pulumi.Input<string | undefined>;
     /**
-     * The maximum difference allowed between the timestamp when a broker receives a message and the timestamp specified in the message. If message.timestamp.type=CreateTime, a message will be rejected if the difference in timestamp exceeds this threshold. Applies only for messages with timestamps later than the broker's timestamp.
+     * The maximum difference allowed between the timestamp when a broker receives a message and the timestamp specified in the message. If `message.timestamp.type=CreateTime`, a message will be rejected if the difference in timestamp exceeds this threshold. Applies only for messages with timestamps later than the broker's timestamp.
      */
     messageTimestampAfterMaxMs?: pulumi.Input<string | undefined>;
     /**
-     * The maximum difference allowed between the timestamp when a broker receives a message and the timestamp specified in the message. If message.timestamp.type=CreateTime, a message will be rejected if the difference in timestamp exceeds this threshold. Applies only for messages with timestamps earlier than the broker's timestamp.
+     * The maximum difference allowed between the timestamp when a broker receives a message and the timestamp specified in the message. If `message.timestamp.type=CreateTime`, a message will be rejected if the difference in timestamp exceeds this threshold. Applies only for messages with timestamps earlier than the broker's timestamp.
      */
     messageTimestampBeforeMaxMs?: pulumi.Input<string | undefined>;
     /**
-     * The maximum difference allowed between the timestamp when a broker receives a message and the timestamp specified in the message. If message.timestamp.type=CreateTime, a message will be rejected if the difference in timestamp exceeds this threshold. This configuration is ignored if message.timestamp.type=LogAppendTime.
+     * The maximum difference allowed between the timestamp when a broker receives a message and the timestamp specified in the message. If `message.timestamp.type=CreateTime`, a message will be rejected if the difference in timestamp exceeds this threshold. This configuration is ignored if `message.timestamp.type=LogAppendTime`.
      */
     messageTimestampDifferenceMaxMs?: pulumi.Input<string | undefined>;
     /**
@@ -5723,7 +8299,7 @@ export interface KafkaTopicConfig {
      */
     messageTimestampType?: pulumi.Input<string | undefined>;
     /**
-     * This configuration controls how frequently the log compactor will attempt to clean the log (assuming log compaction is enabled). By default we will avoid cleaning a log where more than 50% of the log has been compacted. This ratio bounds the maximum space wasted in the log by duplicates (at 50% at most 50% of the log could be duplicates). A higher ratio will mean fewer, more efficient cleanings but will mean more wasted space in the log. If the max.compaction.lag.ms or the min.compaction.lag.ms configurations are also specified, then the log compactor considers the log to be eligible for compaction as soon as either: (i) the dirty ratio threshold has been met and the log has had dirty (uncompacted) records for at least the min.compaction.lag.ms duration, or (ii) if the log has had dirty (uncompacted) records for at most the max.compaction.lag.ms period. Maximum value: `1`.
+     * This configuration controls how frequently the log compactor will attempt to clean the log (assuming log compaction is enabled). By default we will avoid cleaning a log where more than 50% of the log has been compacted. This ratio bounds the maximum space wasted in the log by duplicates (at 50% at most 50% of the log could be duplicates). A higher ratio will mean fewer, more efficient cleanings but will mean more wasted space in the log. If the `max.compaction.lag.ms` or the `min.compaction.lag.ms` configurations are also specified, then the log compactor considers the log to be eligible for compaction as soon as either: (i) the dirty ratio threshold has been met and the log has had dirty (uncompacted) records for at least the `min.compaction.lag.ms` duration, or (ii) if the log has had dirty (uncompacted) records for at most the `max.compaction.lag.ms` period. Maximum value: `1`.
      */
     minCleanableDirtyRatio?: pulumi.Input<number | undefined>;
     /**
@@ -5731,7 +8307,7 @@ export interface KafkaTopicConfig {
      */
     minCompactionLagMs?: pulumi.Input<string | undefined>;
     /**
-     * When a producer sets acks to 'all' (or '-1'), this configuration specifies the minimum number of replicas that must acknowledge a write for the write to be considered successful. If this minimum cannot be met, then the producer will raise an exception (either NotEnoughReplicas or NotEnoughReplicasAfterAppend). When used together, min.insync.replicas and acks allow you to enforce greater durability guarantees. A typical scenario would be to create a topic with a replication factor of 3, set min.insync.replicas to 2, and produce with acks of 'all'. This will ensure that the producer raises an exception if a majority of replicas do not receive a write. Minimum value: `1`.
+     * When a producer sets acks to `all` (or `-1`), this configuration specifies the minimum number of replicas that must acknowledge a write for the write to be considered successful. If this minimum cannot be met, then the producer will raise an exception (either NotEnoughReplicas or NotEnoughReplicasAfterAppend). When used together, `min.insync.replicas` and acks allow you to enforce greater durability guarantees. A typical scenario would be to create a topic with a replication factor of 3, set `min.insync.replicas` to 2, and produce with acks of `all`. This will ensure that the producer raises an exception if a majority of replicas do not receive a write. Minimum value: `1`.
      */
     minInsyncReplicas?: pulumi.Input<string | undefined>;
     /**
@@ -5743,11 +8319,11 @@ export interface KafkaTopicConfig {
      */
     remoteStorageEnable?: pulumi.Input<boolean | undefined>;
     /**
-     * This configuration controls the maximum size a partition (which consists of log segments) can grow to before we will discard old log segments to free up space if we are using the 'delete' retention policy. By default there is no size limit only a time limit. Since this limit is enforced at the partition level, multiply it by the number of partitions to compute the topic retention in bytes.
+     * This configuration controls the maximum size a partition (which consists of log segments) can grow to before we will discard old log segments to free up space if we are using the `delete` retention policy. By default there is no size limit only a time limit. Since this limit is enforced at the partition level, multiply it by the number of partitions to compute the topic retention in bytes.
      */
     retentionBytes?: pulumi.Input<string | undefined>;
     /**
-     * This configuration controls the maximum time we will retain a log before we will discard old log segments to free up space if we are using the 'delete' retention policy. This represents an SLA on how soon consumers must read their data. If set to -1, no time limit is applied.
+     * This configuration controls the maximum time we will retain a log before we will discard old log segments to free up space if we are using the `delete` retention policy. This represents an SLA on how soon consumers must read their data. If set to `-1`, no time limit is applied.
      */
     retentionMs?: pulumi.Input<string | undefined>;
     /**
@@ -5973,7 +8549,7 @@ export interface MySqlMysqlUserConfig {
      */
     backupMinute?: pulumi.Input<number | undefined>;
     /**
-     * Warning: reducing this value can make a large batch of binary logs eligible for purge at once. Depending on the volume, this can sometimes stall the MySQL commit path and block writes until the purge completes. To stay on the safe side, prefer lowering the value gradually in small decrements during a low-traffic window rather than dropping it drastically in one step. Example: `600`.
+     * By default, the longest retention you can set is 86400 seconds (24 hours). To keep binary logs for longer, up to 1814400 seconds (21 days), contact Aiven support. If the service has enough disk space for the additional binary logs, Aiven raises the limit for the whole project. Warning: reducing this value can make a large batch of binary logs eligible for purge at once. Depending on the volume, this can sometimes stall the MySQL commit path and block writes until the purge completes. To stay on the safe side, prefer lowering the value gradually in small decrements during a low-traffic window rather than dropping it drastically in one step. Example: `600`.
      */
     binlogRetentionPeriod?: pulumi.Input<number | undefined>;
     /**
@@ -5995,7 +8571,7 @@ export interface MySqlMysqlUserConfig {
      */
     migration?: pulumi.Input<inputs.MySqlMysqlUserConfigMigration | undefined>;
     /**
-     * mysql.conf configuration values
+     * `mysql.conf` configuration values
      */
     mysql?: pulumi.Input<inputs.MySqlMysqlUserConfigMysql | undefined>;
     /**
@@ -6073,7 +8649,7 @@ export interface MySqlMysqlUserConfigMigration {
      */
     ignoreRoles?: pulumi.Input<string | undefined>;
     /**
-     * Enum: `dump`, `replication`. The migration method to be used (currently supported only by Redis, Dragonfly, MySQL and PostgreSQL service types).
+     * Enum: `dump`, `replication`. The migration method to be used (currently supported only by Redis, MySQL and PostgreSQL service types).
      */
     method?: pulumi.Input<string | undefined>;
     /**
@@ -6104,6 +8680,10 @@ export interface MySqlMysqlUserConfigMysql {
      */
     automaticSpPrivileges?: pulumi.Input<boolean | undefined>;
     /**
+     * Enum: `utf8mb40900AiCi`, `utf8mb40900AsCi`, `utf8mb40900AsCs`, `utf8mb40900Bin`, `utf8mb4Bg0900AiCi`, `utf8mb4Bg0900AsCs`, `utf8mb4Bin`, `utf8mb4Bs0900AiCi`, `utf8mb4Bs0900AsCs`, `utf8mb4CroatianCi`, `utf8mb4Cs0900AiCi`, `utf8mb4Cs0900AsCs`, `utf8mb4CzechCi`, `utf8mb4Da0900AiCi`, `utf8mb4Da0900AsCs`, `utf8mb4DanishCi`, `utf8mb4DePb0900AiCi`, `utf8mb4DePb0900AsCs`, `utf8mb4Eo0900AiCi`, `utf8mb4Eo0900AsCs`, `utf8mb4Es0900AiCi`, `utf8mb4Es0900AsCs`, `utf8mb4EsTrad0900AiCi`, `utf8mb4EsTrad0900AsCs`, `utf8mb4EsperantoCi`, `utf8mb4EstonianCi`, `utf8mb4Et0900AiCi`, `utf8mb4Et0900AsCs`, `utf8mb4GeneralCi`, `utf8mb4German2Ci`, `utf8mb4Gl0900AiCi`, `utf8mb4Gl0900AsCs`, `utf8mb4Hr0900AiCi`, `utf8mb4Hr0900AsCs`, `utf8mb4Hu0900AiCi`, `utf8mb4Hu0900AsCs`, `utf8mb4HungarianCi`, `utf8mb4IcelandicCi`, `utf8mb4Is0900AiCi`, `utf8mb4Is0900AsCs`, `utf8mb4Ja0900AsCs`, `utf8mb4Ja0900AsCsKs`, `utf8mb4La0900AiCi`, `utf8mb4La0900AsCs`, `utf8mb4LatvianCi`, `utf8mb4LithuanianCi`, `utf8mb4Lt0900AiCi`, `utf8mb4Lt0900AsCs`, `utf8mb4Lv0900AiCi`, `utf8mb4Lv0900AsCs`, `utf8mb4MnCyrl0900AiCi`, `utf8mb4MnCyrl0900AsCs`, `utf8mb4Nb0900AiCi`, `utf8mb4Nb0900AsCs`, `utf8mb4Nn0900AiCi`, `utf8mb4Nn0900AsCs`, `utf8mb4PersianCi`, `utf8mb4Pl0900AiCi`, `utf8mb4Pl0900AsCs`, `utf8mb4PolishCi`, `utf8mb4Ro0900AiCi`, `utf8mb4Ro0900AsCs`, `utf8mb4RomanCi`, `utf8mb4RomanianCi`, `utf8mb4Ru0900AiCi`, `utf8mb4Ru0900AsCs`, `utf8mb4SinhalaCi`, `utf8mb4Sk0900AiCi`, `utf8mb4Sk0900AsCs`, `utf8mb4Sl0900AiCi`, `utf8mb4Sl0900AsCs`, `utf8mb4SlovakCi`, `utf8mb4SlovenianCi`, `utf8mb4Spanish2Ci`, `utf8mb4SpanishCi`, `utf8mb4SrLatn0900AiCi`, `utf8mb4SrLatn0900AsCs`, `utf8mb4Sv0900AiCi`, `utf8mb4Sv0900AsCs`, `utf8mb4SwedishCi`, `utf8mb4Tr0900AiCi`, `utf8mb4Tr0900AsCs`, `utf8mb4TurkishCi`, `utf8mb4Unicode520Ci`, `utf8mb4UnicodeCi`, `utf8mb4Vi0900AiCi`, `utf8mb4Vi0900AsCs`, `utf8mb4VietnameseCi`, `utf8mb4Zh0900AsCs`. The default collation for databases created without one, which their new tables then inherit. Only collations of the utf8mb4 character set are accepted. Databases Aiven creates, defaultdb and those added through the API or Console, keep `utf8mb40900AiCi`. Changing it leaves existing databases as they are. A change applies to new connections at once. After the next server restart, for example at maintenance, an upgrade, a plan change or a node replacement, sessions reset with `COM_RESET_CONNECTION` also compare strings with this collation, which a change without a restart does not do. Every 0900 collation except `utf8mb40900AiCi` has an id above 255, so after that restart MySQL announces a wrong character set to connecting clients. Clients that take their character set from the server, such as PHP mysqli and PDO without a charset option and MySQL Connector/NET (MySql.Data) without CharSet, must then set utf8mb4 themselves. Default is `utf8mb40900AiCi`.
+     */
+    collationServer?: pulumi.Input<string | undefined>;
+    /**
      * The number of seconds that the mysqld server waits for a connect packet before responding with Bad handshake. Example: `10`.
      */
     connectTimeout?: pulumi.Input<number | undefined>;
@@ -6124,7 +8704,11 @@ export interface MySqlMysqlUserConfigMysql {
      */
     eqRangeIndexDiveLimit?: pulumi.Input<number | undefined>;
     /**
-     * The maximum permitted result length in bytes for the GROUP_CONCAT() function. Example: `1024`.
+     * Enum: `OFF`, `ON`. Whether the event scheduler runs the events created with CREATE EVENT. Set OFF to stop every event on the service without dropping it, and ON to start them again. A change applies at once, without a restart. Events take effect only on the primary node. After a failover, they are re-enabled on the new primary. Default is ON.
+     */
+    eventScheduler?: pulumi.Input<string | undefined>;
+    /**
+     * The maximum permitted result length in bytes for the `GROUP_CONCAT()` function. Example: `1024`.
      */
     groupConcatMaxLen?: pulumi.Input<number | undefined>;
     /**
@@ -6140,9 +8724,17 @@ export interface MySqlMysqlUserConfigMysql {
      */
     innodbChangeBufferMaxSize?: pulumi.Input<number | undefined>;
     /**
+     * Enum: `all`, `changes`, `deletes`, `inserts`, `none`, `purges`. Which changes to secondary indexes InnoDB buffers and applies later: none, inserts, deletes, changes, purges or all. Buffering speeds up bulk loads and write-heavy workloads on tables whose secondary indexes are larger than the buffer pool. Default is all on MySQL `8.0` and none on MySQL `8.4`.
+     */
+    innodbChangeBuffering?: pulumi.Input<string | undefined>;
+    /**
      * Specifies whether flushing a page from the InnoDB buffer pool also flushes other dirty pages in the same extent (default is 1): 0 - dirty pages in the same extent are not flushed, 1 - flush contiguous dirty pages in the same extent, 2 - flush dirty pages in the same extent. Example: `0`.
      */
     innodbFlushNeighbors?: pulumi.Input<number | undefined>;
+    /**
+     * The size in bytes of the InnoDB FULLTEXT index cache for each table. Pending index updates are flushed to disk when the cache reaches this limit. `innodbFtTotalCacheSize` controls the combined cache limit for all tables. Default is 8000000. Changing this parameter will lead to a restart of the MySQL service.
+     */
+    innodbFtCacheSize?: pulumi.Input<number | undefined>;
     /**
      * Whether stopword processing is applied when creating or rebuilding an InnoDB FULLTEXT index. Enabled by default.
      */
@@ -6168,15 +8760,23 @@ export interface MySqlMysqlUserConfigMysql {
      */
     innodbFtServerStopwordTable?: pulumi.Input<string | undefined>;
     /**
+     * The number of parallel threads used to tokenize and index text when building an InnoDB FULLTEXT index. Default is 2. Changing this parameter will lead to a restart of the MySQL service. Example: `2`.
+     */
+    innodbFtSortPllDegree?: pulumi.Input<number | undefined>;
+    /**
+     * The combined memory limit in bytes for InnoDB FULLTEXT index caches across all tables. When an index operation reaches this limit, InnoDB forces cached index updates to disk to reduce memory usage. Values above 5% of plan RAM are rejected. Changing this parameter will lead to a restart of the MySQL service.
+     */
+    innodbFtTotalCacheSize?: pulumi.Input<number | undefined>;
+    /**
      * This option is used to specify your own InnoDB FULLTEXT index stopword list for specific InnoDB tables. Example: `db_name/table_name`.
      */
     innodbFtUserStopwordTable?: pulumi.Input<string | undefined>;
     /**
-     * The number of I/O operations per second (IOPS) available to InnoDB background tasks, such as flushing pages from the buffer pool and merging data from the change buffer. Set this to a value appropriate for the underlying storage; it must not exceed innodb*io*capacity_max. Example: `2000`.
+     * The number of I/O operations per second (IOPS) available to InnoDB background tasks, such as flushing pages from the buffer pool and merging data from the change buffer. Set this to a value appropriate for the underlying storage; it must not exceed `innodbIoCapacityMax`. Example: `2000`.
      */
     innodbIoCapacity?: pulumi.Input<number | undefined>;
     /**
-     * The maximum number of I/O operations per second (IOPS) that InnoDB background tasks may perform when flushing falls behind. Defaults to twice innodb*io*capacity (minimum 2000). This must be greater than or equal to innodb*io*capacity.
+     * The maximum number of I/O operations per second (IOPS) that InnoDB background tasks may perform when flushing falls behind. Defaults to twice `innodbIoCapacity` (minimum 2000). This must be greater than or equal to `innodbIoCapacity`.
      */
     innodbIoCapacityMax?: pulumi.Input<number | undefined>;
     /**
@@ -6188,19 +8788,19 @@ export interface MySqlMysqlUserConfigMysql {
      */
     innodbLogBufferSize?: pulumi.Input<number | undefined>;
     /**
-     * Percentage of dirty pages in the InnoDB buffer pool at which InnoDB starts flushing aggressively. Lowering it spreads write I/O more evenly and shortens crash recovery, at the cost of flushing pages that might have been modified again. Must stay at or above innodb*max*dirty*pages*pct_lwm. Default is 90. Example: `75`.
+     * Percentage of dirty pages in the InnoDB buffer pool at which InnoDB starts flushing aggressively. Lowering it spreads write I/O more evenly and shortens crash recovery, at the cost of flushing pages that might have been modified again. Must stay at or above `innodbMaxDirtyPagesPctLwm`. Default is 90. Example: `75`.
      */
     innodbMaxDirtyPagesPct?: pulumi.Input<number | undefined>;
     /**
-     * Percentage of dirty pages in the InnoDB buffer pool at which InnoDB starts pre-flushing, to keep the dirty page ratio from reaching innodb*max*dirty*pages*pct. 0 turns pre-flushing off. Cannot be set above innodb*max*dirty*pages*pct. Default is 10. Example: `10`.
+     * Percentage of dirty pages in the InnoDB buffer pool at which InnoDB starts pre-flushing, to keep the dirty page ratio from reaching `innodbMaxDirtyPagesPct`. 0 turns pre-flushing off. Cannot be set above `innodbMaxDirtyPagesPct`. Default is 10. Example: `10`.
      */
     innodbMaxDirtyPagesPctLwm?: pulumi.Input<number | undefined>;
     /**
-     * Number of outstanding transactions the InnoDB purge operation may fall behind by before INSERT, UPDATE and DELETE are delayed to let it catch up. The delay applies per row and grows with the lag, and it is capped by innodb*max*purge*lag*delay, which has to be set as well for this option to have any effect. Default is 0, which never delays anything.
+     * Number of outstanding transactions the InnoDB purge operation may fall behind by before INSERT, UPDATE and DELETE are delayed to let it catch up. The delay applies per row and grows with the lag, and it is capped by `innodbMaxPurgeLagDelay`, which has to be set as well for this option to have any effect. Default is 0, which never delays anything.
      */
     innodbMaxPurgeLag?: pulumi.Input<number | undefined>;
     /**
-     * Cap in microseconds on the per-row delay innodb*max*purge*lag applies to INSERT, UPDATE and DELETE. MySQL clamps the delay to this value unconditionally, so while this is 0 no delay is ever applied and innodb*max*purge*lag on its own does nothing. Both options must be non-zero for either to take effect. Default is 0. Example: `10000`.
+     * Cap in microseconds on the per-row delay `innodbMaxPurgeLag` applies to INSERT, UPDATE and DELETE. MySQL clamps the delay to this value unconditionally, so while this is 0 no delay is ever applied and `innodbMaxPurgeLag` on its own does nothing. Both options must be non-zero for either to take effect. Default is 0. Example: `10000`.
      */
     innodbMaxPurgeLagDelay?: pulumi.Input<number | undefined>;
     /**
@@ -6224,6 +8824,10 @@ export interface MySqlMysqlUserConfigMysql {
      */
     innodbRollbackOnTimeout?: pulumi.Input<boolean | undefined>;
     /**
+     * The size in bytes of the sort buffer used when creating InnoDB indexes. Also controls the read and write buffer sizes for the temporary log used during online DDL operations. Default is 1048576 (1 MiB). Changing this parameter will lead to a restart of the MySQL service.
+     */
+    innodbSortBufferSize?: pulumi.Input<number | undefined>;
+    /**
      * Defines the maximum number of threads permitted inside of InnoDB. Default is 0 (infinite concurrency - no limit). Example: `10`.
      */
     innodbThreadConcurrency?: pulumi.Input<number | undefined>;
@@ -6240,11 +8844,11 @@ export interface MySqlMysqlUserConfigMysql {
      */
     internalTmpMemStorageEngine?: pulumi.Input<string | undefined>;
     /**
-     * Enum: `INSIGHTS`, `INSIGHTS,TABLE`, `NONE`, `TABLE`. The slow log output destination when slow*query*log is ON. To enable MySQL AI Insights, choose INSIGHTS. To use MySQL AI Insights and the mysql.slow*log table at the same time, choose INSIGHTS,TABLE. To only use the mysql.slow*log table, choose TABLE. To silence slow logs, choose NONE.
+     * Enum: `INSIGHTS`, `INSIGHTS,TABLE`, `NONE`, `TABLE`. The slow log output destination when `slowQueryLog` is ON. To enable MySQL AI Insights, choose INSIGHTS. To use MySQL AI Insights and the `mysql.slow_log` table at the same time, choose INSIGHTS,TABLE. To only use the `mysql.slow_log` table, choose TABLE. To silence slow logs, choose NONE.
      */
     logOutput?: pulumi.Input<string | undefined>;
     /**
-     * The slow*query*logs work as SQL statements that take more than long*query*time seconds to execute. Example: `10`.
+     * The `slowQueryLogs` work as SQL statements that take more than `longQueryTime` seconds to execute. Requests to set this below `0.05` seconds are rejected. Lower values log almost every statement, which can fill the disk, and AI Insights ignores queries under 50 ms. Example: `10`.
      */
     longQueryTime?: pulumi.Input<number | undefined>;
     /**
@@ -6264,7 +8868,7 @@ export interface MySqlMysqlUserConfigMysql {
      */
     maxExecutionTime?: pulumi.Input<number | undefined>;
     /**
-     * Limits the size of internal in-memory tables. Also set tmp*table*size. Default is 16777216 (16M).
+     * Limits the size of internal in-memory tables. Also set `tmpTableSize`. Default is 16777216 (16M).
      */
     maxHeapTableSize?: pulumi.Input<number | undefined>;
     /**
@@ -6272,7 +8876,7 @@ export interface MySqlMysqlUserConfigMysql {
      */
     maxSeeksForKey?: pulumi.Input<number | undefined>;
     /**
-     * The maximum number of simultaneous connections permitted to any single user account. 0, the default, means no per-account limit. Any other value must be at least 10 below max_connections, so that monitoring and your own admin sessions can still connect when an application saturates its own limit. Aiven's replication and management connections are unaffected however low you set this. Example: `50`.
+     * The maximum number of simultaneous connections permitted to any single user account. 0, the default, means no per-account limit. Any other value must be at least 10 below `maxConnections`, so that monitoring and your own admin sessions can still connect when an application saturates its own limit. Aiven's replication and management connections are unaffected however low you set this. Example: `50`.
      */
     maxUserConnections?: pulumi.Input<number | undefined>;
     /**
@@ -6300,7 +8904,7 @@ export interface MySqlMysqlUserConfigMysql {
      */
     optimizerSwitch?: pulumi.Input<string | undefined>;
     /**
-     * The number of rows per thread in the events*statements*history table. Changing this parameter will lead to a restart of the MySQL service.
+     * The number of rows per thread in the `eventsStatementsHistory` table. Changing this parameter will lead to a restart of the MySQL service.
      */
     performanceSchemaEventsStatementsHistorySize?: pulumi.Input<number | undefined>;
     /**
@@ -6308,7 +8912,11 @@ export interface MySqlMysqlUserConfigMysql {
      */
     relayLogSpaceLimit?: pulumi.Input<number | undefined>;
     /**
-     * Slow query log enables capturing of slow queries. Setting slow*query*log to false also truncates the mysql.slow_log table.
+     * The number of schema definition objects the data dictionary object cache can hold. Raise it above the number of schemas on the service to keep their definitions in memory. Each cached definition uses a small amount of memory, and the cache never holds more than the service's own schemas, so a high value costs nothing extra on a service with few schemas. Default is 256. Example: `4000`.
+     */
+    schemaDefinitionCache?: pulumi.Input<number | undefined>;
+    /**
+     * Slow query log enables capturing of slow queries. Setting `slowQueryLog` to false also truncates the `mysql.slow_log` table.
      */
     slowQueryLog?: pulumi.Input<boolean | undefined>;
     /**
@@ -6324,7 +8932,11 @@ export interface MySqlMysqlUserConfigMysql {
      */
     sqlRequirePrimaryKey?: pulumi.Input<boolean | undefined>;
     /**
-     * Limits the size of internal in-memory tables. Also set max*heap*table_size. Default is 16777216 (16M).
+     * The number of tablespace definition objects the data dictionary object cache can hold. Each InnoDB table stored in its own file is a separate tablespace, so raise it above the number of tables on the service to keep their tablespace definitions in memory. Each cached definition uses a small amount of memory, and the cache never holds more than the service's own tables, so a high value costs nothing extra on a service with few tables. Default is 256. Example: `10000`.
+     */
+    tablespaceDefinitionCache?: pulumi.Input<number | undefined>;
+    /**
+     * Limits the size of internal in-memory tables. Also set `maxHeapTableSize`. Default is 16777216 (16M).
      */
     tmpTableSize?: pulumi.Input<number | undefined>;
     /**
@@ -6339,7 +8951,7 @@ export interface MySqlMysqlUserConfigMysql {
 
 export interface MySqlMysqlUserConfigMysqlIncrementalBackup {
     /**
-     * Enable periodic incremental backups. When enabled, full*backup*week_schedule must be set. Incremental backups only store changes since the last backup, making them faster and more storage-efficient than full backups. This is particularly useful for large databases where daily full backups would be too time-consuming or expensive.
+     * Enable periodic incremental backups. When enabled, `fullBackupWeekSchedule` must be set. Incremental backups only store changes since the last backup, making them faster and more storage-efficient than full backups. This is particularly useful for large databases where daily full backups would be too time-consuming or expensive.
      */
     enabled: pulumi.Input<boolean>;
     /**
@@ -6550,7 +9162,7 @@ export interface OpenSearchOpensearchUserConfig {
      */
     azureMigration?: pulumi.Input<inputs.OpenSearchOpensearchUserConfigAzureMigration | undefined>;
     /**
-     * Serve the web frontend using a custom CNAME pointing to the Aiven DNS name. When you set a custom domain for a service deployed in a VPC, the service certificate is only created for the public-* hostname and the custom domain. Example: `grafana.example.org`.
+     * Serve the web frontend using a custom CNAME pointing to the Aiven DNS name. When you set a custom domain for a service deployed in a VPC, the service certificate is only created for the `public-*` hostname and the custom domain. Example: `grafana.example.org`.
      */
     customDomain?: pulumi.Input<string | undefined>;
     /**
@@ -6592,11 +9204,11 @@ export interface OpenSearchOpensearchUserConfig {
      */
     jwt?: pulumi.Input<inputs.OpenSearchOpensearchUserConfigJwt | undefined>;
     /**
-     * Aiven automation resets index.refresh_interval to default value for every index to be sure that indices are always visible to search. If it doesn't fit your case, you can disable this by setting up this flag to true.
+     * Aiven automation resets `index.refresh_interval` to default value for every index to be sure that indices are always visible to search. If it doesn't fit your case, you can disable this by setting up this flag to true.
      */
     keepIndexRefreshInterval?: pulumi.Input<boolean | undefined>;
     /**
-     * Use indexPatterns instead. Default: `0`.
+     * Use `indexPatterns` instead. Default: `0`.
      */
     maxIndexCount?: pulumi.Input<number | undefined>;
     /**
@@ -6691,7 +9303,7 @@ export interface OpenSearchOpensearchUserConfigAzureMigration {
      */
     indices: pulumi.Input<string>;
     /**
-     * Azure account secret key. One of key or sasToken should be specified.
+     * Azure account secret key. One of key or `sasToken` should be specified.
      */
     key?: pulumi.Input<string | undefined>;
     /**
@@ -6711,7 +9323,7 @@ export interface OpenSearchOpensearchUserConfigAzureMigration {
      */
     restoreGlobalState?: pulumi.Input<boolean | undefined>;
     /**
-     * A shared access signatures (SAS) token. One of key or sasToken should be specified.
+     * A shared access signatures (SAS) token. One of key or `sasToken` should be specified.
      */
     sasToken?: pulumi.Input<string | undefined>;
     /**
@@ -6898,7 +9510,7 @@ export interface OpenSearchOpensearchUserConfigOpenid {
      */
     header?: pulumi.Input<string | undefined>;
     /**
-     * The HTTP header that stores the token. Typically the Authorization header with the Bearer schema: Authorization: Bearer \n\n. Optional. Default is Authorization. Example: `preferredUsername`.
+     * The HTTP header that stores the token. Typically the Authorization header with the Bearer schema: Authorization: Bearer `<token>`. Optional. Default is Authorization. Example: `preferredUsername`.
      */
     jwtHeader?: pulumi.Input<string | undefined>;
     /**
@@ -6922,7 +9534,7 @@ export interface OpenSearchOpensearchUserConfigOpenid {
      */
     scope?: pulumi.Input<string | undefined>;
     /**
-     * The key in the JSON payload that stores the user’s name. If not defined, the subject registered claim is used. Most IdP providers use the preferredUsername claim. Optional. Example: `preferredUsername`.
+     * The key in the JSON payload that stores the user’s name. If not defined, the subject registered claim is used. Most IdP providers use the `preferredUsername` claim. Optional. Example: `preferredUsername`.
      */
     subjectKey?: pulumi.Input<string | undefined>;
 }
@@ -6941,7 +9553,7 @@ export interface OpenSearchOpensearchUserConfigOpensearch {
      */
     authFailureListeners?: pulumi.Input<inputs.OpenSearchOpensearchUserConfigOpensearchAuthFailureListeners | undefined>;
     /**
-     * Defines a limit of how much total remote data can be referenced as a ratio of the size of the disk reserved for the file cache. This is designed to be a safeguard to prevent oversubscribing a cluster. Defaults to 0.
+     * Defines a limit of how much total remote data can be referenced as a ratio of the size of the disk reserved for the file cache. This is designed to be a safeguard to prevent oversubscribing a cluster. Must be at least 1. When unset, the OpenSearch default applies. Example: `5`.
      */
     clusterFilecacheRemoteDataRatio?: pulumi.Input<number | undefined>;
     /**
@@ -6954,7 +9566,7 @@ export interface OpenSearchOpensearchUserConfigOpensearch {
      */
     clusterRoutingAllocationBalancePreferPrimary?: pulumi.Input<boolean | undefined>;
     /**
-     * How many concurrent incoming/outgoing shard recoveries (normally replicas) are allowed to happen on a node. Defaults to node cpu count * 2.
+     * How many concurrent incoming/outgoing shard recoveries (normally replicas) are allowed to happen on a node. Defaults to node cpu count `*` 2.
      */
     clusterRoutingAllocationNodeConcurrentRecoveries?: pulumi.Input<number | undefined>;
     clusterSearchRequestSlowlog?: pulumi.Input<inputs.OpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlog | undefined>;
@@ -6979,7 +9591,7 @@ export interface OpenSearchOpensearchUserConfigOpensearch {
      */
     enableRemoteBackedStorage?: pulumi.Input<boolean | undefined>;
     /**
-     * Enable searchable snapshots.
+     * (DEPRECATED) Enable searchable snapshots.
      */
     enableSearchableSnapshots?: pulumi.Input<boolean | undefined>;
     /**
@@ -7011,11 +9623,11 @@ export interface OpenSearchOpensearchUserConfigOpensearch {
      */
     indicesMemoryIndexBufferSize?: pulumi.Input<number | undefined>;
     /**
-     * Absolute value. Default is unbound. Doesn't work without indices.memory.index*buffer*size. Maximum amount of heap used for query cache, an absolute indices.memory.index*buffer*size maximum hard limit.
+     * Absolute value. Default is unbound. Doesn't work without `indices.memory.index_buffer_size`. Maximum amount of heap used for query cache, an absolute `indices.memory.index_buffer_size` maximum hard limit.
      */
     indicesMemoryMaxIndexBufferSize?: pulumi.Input<number | undefined>;
     /**
-     * Absolute value. Default is 48mb. Doesn't work without indices.memory.index*buffer*size. Minimum amount of heap used for query cache, an absolute indices.memory.index*buffer*size minimal hard limit.
+     * Absolute value. Default is 48mb. Doesn't work without `indices.memory.index_buffer_size`. Minimum amount of heap used for query cache, an absolute `indices.memory.index_buffer_size` minimal hard limit.
      */
     indicesMemoryMinIndexBufferSize?: pulumi.Input<number | undefined>;
     /**
@@ -7079,7 +9691,7 @@ export interface OpenSearchOpensearchUserConfigOpensearch {
      */
     knnMemoryCircuitBreakerLimit?: pulumi.Input<number | undefined>;
     /**
-     * When set to true, the setting allows admins to control access and permissions to the connector API using backend_roles. Defaults to false.
+     * When set to true, the setting allows admins to control access and permissions to the connector API using `backendRoles`. Defaults to false.
      */
     mlCommonsConnectorAccessControlEnabled?: pulumi.Input<boolean | undefined>;
     /**
@@ -7115,7 +9727,7 @@ export interface OpenSearchOpensearchUserConfigOpensearch {
      */
     nodeSearchCacheSize?: pulumi.Input<string | undefined>;
     /**
-     * Compatibility mode sets OpenSearch to report its version as 7.10 so clients continue to work. Default is false. Deprecated and ignored for service version 3.3 and higher.
+     * Compatibility mode sets OpenSearch to report its version as `7.10` so clients continue to work. Default is false. Deprecated and ignored for service version `3.3` and higher.
      */
     overrideMainResponseVersion?: pulumi.Input<boolean | undefined>;
     /**
@@ -7135,6 +9747,14 @@ export interface OpenSearchOpensearchUserConfigOpensearch {
      * Search Backpressure Settings
      */
     searchBackpressure?: pulumi.Input<inputs.OpenSearchOpensearchUserConfigOpensearchSearchBackpressure | undefined>;
+    /**
+     * Hard limit for search requests. When it is reached, the search task is cancelled and the request fails. OpenSearch default value is used when this is not defined. Example: `5m`.
+     */
+    searchCancelAfterTimeInterval?: pulumi.Input<string | undefined>;
+    /**
+     * Soft timeout for search requests that don't set their own timeout. When it is reached, the search returns partial results with `timed_out: true`, and the search task keeps running unless it is cancelled. OpenSearch default value is used when this is not defined. Example: `30s`.
+     */
+    searchDefaultSearchTimeout?: pulumi.Input<string | undefined>;
     searchInsightsTopQueries?: pulumi.Input<inputs.OpenSearchOpensearchUserConfigOpensearchSearchInsightsTopQueries | undefined>;
     /**
      * Maximum number of aggregation buckets allowed in a single response. OpenSearch default value is used when this is not defined. Example: `10000`.
@@ -7210,7 +9830,7 @@ export interface OpenSearchOpensearchUserConfigOpensearchAuthFailureListenersInt
      */
     allowedTries?: pulumi.Input<number | undefined>;
     /**
-     * Enum: `internal`. internal*authentication*backend*limiting.authentication*backend.
+     * Enum: `internal`. `internal_authentication_backend_limiting.authentication_backend`.
      */
     authenticationBackend?: pulumi.Input<string | undefined>;
     /**
@@ -7218,7 +9838,7 @@ export interface OpenSearchOpensearchUserConfigOpensearchAuthFailureListenersInt
      */
     blockExpirySeconds?: pulumi.Input<number | undefined>;
     /**
-     * internal*authentication*backend*limiting.max*blocked_clients. Example: `100000`.
+     * `internal_authentication_backend_limiting.max_blocked_clients`. Example: `100000`.
      */
     maxBlockedClients?: pulumi.Input<number | undefined>;
     /**
@@ -7230,7 +9850,7 @@ export interface OpenSearchOpensearchUserConfigOpensearchAuthFailureListenersInt
      */
     timeWindowSeconds?: pulumi.Input<number | undefined>;
     /**
-     * Enum: `username`. internal*authentication*backend_limiting.type.
+     * Enum: `username`. `internal_authentication_backend_limiting.type`.
      */
     type?: pulumi.Input<string | undefined>;
 }
@@ -7291,19 +9911,19 @@ export interface OpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlo
 
 export interface OpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThreshold {
     /**
-     * Debug threshold for total request took time. The value should be in the form count and unit, where unit one of (s,m,h,d,nanos,ms,micros) or -1. Default is -1.
+     * Debug threshold for total request took time. The value should be in the form count and unit, where unit one of (s,m,h,d,nanos,ms,micros) or `-1`. Default is `-1`.
      */
     debug?: pulumi.Input<string | undefined>;
     /**
-     * Info threshold for total request took time. The value should be in the form count and unit, where unit one of (s,m,h,d,nanos,ms,micros) or -1. Default is -1.
+     * Info threshold for total request took time. The value should be in the form count and unit, where unit one of (s,m,h,d,nanos,ms,micros) or `-1`. Default is `-1`.
      */
     info?: pulumi.Input<string | undefined>;
     /**
-     * Trace threshold for total request took time. The value should be in the form count and unit, where unit one of (s,m,h,d,nanos,ms,micros) or -1. Default is -1.
+     * Trace threshold for total request took time. The value should be in the form count and unit, where unit one of (s,m,h,d,nanos,ms,micros) or `-1`. Default is `-1`.
      */
     trace?: pulumi.Input<string | undefined>;
     /**
-     * Warning threshold for total request took time. The value should be in the form count and unit, where unit one of (s,m,h,d,nanos,ms,micros) or -1. Default is -1.
+     * Warning threshold for total request took time. The value should be in the form count and unit, where unit one of (s,m,h,d,nanos,ms,micros) or `-1`. Default is `-1`.
      */
     warn?: pulumi.Input<string | undefined>;
 }
@@ -7314,7 +9934,7 @@ export interface OpenSearchOpensearchUserConfigOpensearchDashboards {
      */
     enabled?: pulumi.Input<boolean | undefined>;
     /**
-     * Limits the maximum amount of memory (in MiB) the OpenSearch Dashboards process can use. This sets the max*old*space_size option of the nodejs running the OpenSearch Dashboards. Note: the memory reserved by OpenSearch Dashboards is not available for OpenSearch. Default: `128`.
+     * Limits the maximum amount of memory (in MiB) the OpenSearch Dashboards process can use. This sets the `maxOldSpaceSize` option of the nodejs running the OpenSearch Dashboards. Note: the memory reserved by OpenSearch Dashboards is not available for OpenSearch. Default: `128`.
      */
     maxOldSpaceSize?: pulumi.Input<number | undefined>;
     /**
@@ -7371,7 +9991,7 @@ export interface OpenSearchOpensearchUserConfigOpensearchRemoteStore {
 
 export interface OpenSearchOpensearchUserConfigOpensearchSearchBackpressure {
     /**
-     * Enum: `disabled`, `enforced`, `monitorOnly`. The search backpressure mode. Valid values are monitor*only, enforced, or disabled. Default is monitor*only.
+     * Enum: `disabled`, `enforced`, `monitorOnly`. The search backpressure mode. Valid values are `monitorOnly`, enforced, or disabled. Default is `monitorOnly`.
      */
     mode?: pulumi.Input<string | undefined>;
     /**
@@ -7390,11 +10010,11 @@ export interface OpenSearchOpensearchUserConfigOpensearchSearchBackpressure {
 
 export interface OpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuress {
     /**
-     * The CPU usage threshold (as a percentage) required for a node to be considered to be under duress. Default is 0.9.
+     * The CPU usage threshold (as a percentage) required for a node to be considered to be under duress. Default is `0.9`.
      */
     cpuThreshold?: pulumi.Input<number | undefined>;
     /**
-     * The heap usage threshold (as a percentage) required for a node to be considered to be under duress. Default is 0.7.
+     * The heap usage threshold (as a percentage) required for a node to be considered to be under duress. Default is `0.7`.
      */
     heapThreshold?: pulumi.Input<number | undefined>;
     /**
@@ -7405,15 +10025,15 @@ export interface OpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeD
 
 export interface OpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTask {
     /**
-     * The maximum number of search tasks to cancel in a single iteration of the observer thread. Default is 10.0.
+     * The maximum number of search tasks to cancel in a single iteration of the observer thread. Default is `10.0`.
      */
     cancellationBurst?: pulumi.Input<number | undefined>;
     /**
-     * The maximum number of tasks to cancel per millisecond of elapsed time. Default is 0.003.
+     * The maximum number of tasks to cancel per millisecond of elapsed time. Default is `0.003`.
      */
     cancellationRate?: pulumi.Input<number | undefined>;
     /**
-     * The maximum number of tasks to cancel, as a percentage of successful task completions. Default is 0.1.
+     * The maximum number of tasks to cancel, as a percentage of successful task completions. Default is `0.1`.
      */
     cancellationRatio?: pulumi.Input<number | undefined>;
     /**
@@ -7429,30 +10049,30 @@ export interface OpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearc
      */
     heapMovingAverageWindowSize?: pulumi.Input<number | undefined>;
     /**
-     * The heap usage threshold (as a percentage) required for a single search shard task before it is considered for cancellation. Default is 0.5.
+     * The heap usage threshold (as a percentage) required for a single search shard task before it is considered for cancellation. Default is `0.5`.
      */
     heapPercentThreshold?: pulumi.Input<number | undefined>;
     /**
-     * The minimum variance required for a single search shard task’s heap usage compared to the rolling average of previously completed tasks before it is considered for cancellation. Default is 2.0.
+     * The minimum variance required for a single search shard task’s heap usage compared to the rolling average of previously completed tasks before it is considered for cancellation. Default is `2.0`.
      */
     heapVariance?: pulumi.Input<number | undefined>;
     /**
-     * The heap usage threshold (as a percentage) required for the sum of heap usages of all search shard tasks before cancellation is applied. Default is 0.5.
+     * The heap usage threshold (as a percentage) required for the sum of heap usages of all search shard tasks before cancellation is applied. Default is `0.5`.
      */
     totalHeapPercentThreshold?: pulumi.Input<number | undefined>;
 }
 
 export interface OpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTask {
     /**
-     * The maximum number of search tasks to cancel in a single iteration of the observer thread. Default is 5.0.
+     * The maximum number of search tasks to cancel in a single iteration of the observer thread. Default is `5.0`.
      */
     cancellationBurst?: pulumi.Input<number | undefined>;
     /**
-     * The maximum number of search tasks to cancel per millisecond of elapsed time. Default is 0.003.
+     * The maximum number of search tasks to cancel per millisecond of elapsed time. Default is `0.003`.
      */
     cancellationRate?: pulumi.Input<number | undefined>;
     /**
-     * The maximum number of search tasks to cancel, as a percentage of successful search task completions. Default is 0.1.
+     * The maximum number of search tasks to cancel, as a percentage of successful search task completions. Default is `0.1`.
      */
     cancellationRatio?: pulumi.Input<number | undefined>;
     /**
@@ -7468,15 +10088,15 @@ export interface OpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearc
      */
     heapMovingAverageWindowSize?: pulumi.Input<number | undefined>;
     /**
-     * The heap usage threshold (as a percentage) required for an individual parent task before it is considered for cancellation. Default is 0.2.
+     * The heap usage threshold (as a percentage) required for an individual parent task before it is considered for cancellation. Default is `0.2`.
      */
     heapPercentThreshold?: pulumi.Input<number | undefined>;
     /**
-     * The heap usage variance required for an individual parent task before it is considered for cancellation. A task is considered for cancellation when taskHeapUsage is greater than or equal to heapUsageMovingAverage * variance. Default is 2.0.
+     * The heap usage variance required for an individual parent task before it is considered for cancellation. A task is considered for cancellation when taskHeapUsage is greater than or equal to heapUsageMovingAverage `*` variance. Default is `2.0`.
      */
     heapVariance?: pulumi.Input<number | undefined>;
     /**
-     * The heap usage threshold (as a percentage) required for the sum of heap usages of all search tasks before cancellation is applied. Default is 0.5.
+     * The heap usage threshold (as a percentage) required for the sum of heap usages of all search tasks before cancellation is applied. Default is `0.5`.
      */
     totalHeapPercentThreshold?: pulumi.Input<number | undefined>;
 }
@@ -7555,7 +10175,7 @@ export interface OpenSearchOpensearchUserConfigOpensearchSegrep {
      */
     pressureReplicaStaleLimit?: pulumi.Input<number | undefined>;
     /**
-     * The maximum amount of time that a replica shard can take to copy from the primary shard. Once segrep.pressure.time.limit is breached along with segrep.pressure.checkpoint.limit, the segment replication backpressure mechanism is initiated. Default is 5 minutes. Default: `5m`.
+     * The maximum amount of time that a replica shard can take to copy from the primary shard. Once `segrep.pressure.time.limit` is breached along with `segrep.pressure.checkpoint.limit`, the segment replication backpressure mechanism is initiated. Default is 5 minutes. Default: `5m`.
      */
     pressureTimeLimit?: pulumi.Input<string | undefined>;
 }
@@ -7581,15 +10201,15 @@ export interface OpenSearchOpensearchUserConfigOpensearchShardIndexingPressure {
 
 export interface OpenSearchOpensearchUserConfigOpensearchShardIndexingPressureOperatingFactor {
     /**
-     * Specify the lower occupancy limit of the allocated quota of memory for the shard. If the total memory usage of a shard is below this limit, shard indexing backpressure decreases the current allocated memory for that shard. Default is 0.75.
+     * Specify the lower occupancy limit of the allocated quota of memory for the shard. If the total memory usage of a shard is below this limit, shard indexing backpressure decreases the current allocated memory for that shard. Default is `0.75`.
      */
     lower?: pulumi.Input<number | undefined>;
     /**
-     * Specify the optimal occupancy of the allocated quota of memory for the shard. If the total memory usage of a shard is at this level, shard indexing backpressure doesn’t change the current allocated memory for that shard. Default is 0.85.
+     * Specify the optimal occupancy of the allocated quota of memory for the shard. If the total memory usage of a shard is at this level, shard indexing backpressure doesn’t change the current allocated memory for that shard. Default is `0.85`.
      */
     optimal?: pulumi.Input<number | undefined>;
     /**
-     * Specify the upper occupancy limit of the allocated quota of memory for the shard. If the total memory usage of a shard is above this limit, shard indexing backpressure increases the current allocated memory for that shard. Default is 0.95.
+     * Specify the upper occupancy limit of the allocated quota of memory for the shard. If the total memory usage of a shard is above this limit, shard indexing backpressure increases the current allocated memory for that shard. Default is `0.95`.
      */
     upper?: pulumi.Input<number | undefined>;
 }
@@ -7601,14 +10221,14 @@ export interface OpenSearchOpensearchUserConfigOpensearchShardIndexingPressurePr
 
 export interface OpenSearchOpensearchUserConfigOpensearchShardIndexingPressurePrimaryParameterNode {
     /**
-     * Define the percentage of the node-level memory threshold that acts as a soft indicator for strain on a node. Default is 0.7.
+     * Define the percentage of the node-level memory threshold that acts as a soft indicator for strain on a node. Default is `0.7`.
      */
     softLimit?: pulumi.Input<number | undefined>;
 }
 
 export interface OpenSearchOpensearchUserConfigOpensearchShardIndexingPressurePrimaryParameterShard {
     /**
-     * Specify the minimum assigned quota for a new shard in any role (coordinator, primary, or replica). Shard indexing backpressure increases or decreases this allocated quota based on the inflow of traffic for the shard. Default is 0.001.
+     * Specify the minimum assigned quota for a new shard in any role (coordinator, primary, or replica). Shard indexing backpressure increases or decreases this allocated quota based on the inflow of traffic for the shard. Default is `0.001`.
      */
     minLimit?: pulumi.Input<number | undefined>;
 }
@@ -7619,7 +10239,7 @@ export interface OpenSearchOpensearchUserConfigPrivateAccess {
      */
     opensearch?: pulumi.Input<boolean | undefined>;
     /**
-     * Allow clients to connect to opensearchDashboards with a DNS name that always resolves to the service's private IP addresses. Only available in certain network locations.
+     * Allow clients to connect to `opensearchDashboards` with a DNS name that always resolves to the service's private IP addresses. Only available in certain network locations.
      */
     opensearchDashboards?: pulumi.Input<boolean | undefined>;
     /**
@@ -7634,7 +10254,7 @@ export interface OpenSearchOpensearchUserConfigPrivatelinkAccess {
      */
     opensearch?: pulumi.Input<boolean | undefined>;
     /**
-     * Enable opensearch_dashboards.
+     * Enable `opensearchDashboards`.
      */
     opensearchDashboards?: pulumi.Input<boolean | undefined>;
     /**
@@ -7649,7 +10269,7 @@ export interface OpenSearchOpensearchUserConfigPublicAccess {
      */
     opensearch?: pulumi.Input<boolean | undefined>;
     /**
-     * Allow clients to connect to opensearchDashboards from the public internet for service nodes that are in a project VPC or another type of private network.
+     * Allow clients to connect to `opensearchDashboards` from the public internet for service nodes that are in a project VPC or another type of private network.
      */
     opensearchDashboards?: pulumi.Input<boolean | undefined>;
     /**
@@ -8359,33 +10979,37 @@ export interface PgPgUserConfig {
      */
     nodeCount?: pulumi.Input<number | undefined>;
     /**
-     * postgresql.conf configuration values
+     * `postgresql.conf` configuration values
      */
     pg?: pulumi.Input<inputs.PgPgUserConfigPg | undefined>;
     /**
-     * System-wide settings for the pg*qualstats extension
+     * System-wide settings for the `pgCron` extension
+     */
+    pgCron?: pulumi.Input<inputs.PgPgUserConfigPgCron | undefined>;
+    /**
+     * System-wide settings for the `pgQualstats` extension
      *
      * @deprecated This property is deprecated.
      */
     pgQualstats?: pulumi.Input<inputs.PgPgUserConfigPgQualstats | undefined>;
     /**
-     * Should the service which is being forked be a read replica (deprecated, use readReplica service integration instead).
+     * Should the service which is being forked be a read replica (deprecated, use `readReplica` service integration instead).
      */
     pgReadReplica?: pulumi.Input<boolean | undefined>;
     /**
-     * Name of the PG Service from which to fork (deprecated, use service*to*fork_from). This has effect only when a new service is being created. Example: `anotherservicename`.
+     * Name of the PG Service from which to fork (deprecated, use `serviceToForkFrom`). This has effect only when a new service is being created. Example: `anotherservicename`.
      */
     pgServiceToForkFrom?: pulumi.Input<string | undefined>;
     /**
-     * Enable the pg*stat*monitor extension. Changing this parameter causes a service restart. When this extension is enabled, pg*stat*statements results for utility commands are unreliable. Default: `false`.
+     * Enable the `pgStatMonitor` extension. Changing this parameter causes a service restart. When this extension is enabled, `pgStatStatements` results for utility commands are unreliable. Default: `false`.
      */
     pgStatMonitorEnable?: pulumi.Input<boolean | undefined>;
     /**
-     * Enable the pg*stat*plans extension. Changing this parameter causes a service restart. Tracks execution plans for SQL queries. Default: `false`.
+     * Enable the `pgStatPlans` extension. Changing this parameter causes a service restart. Tracks execution plans for SQL queries. Default: `false`.
      */
     pgStatPlansEnable?: pulumi.Input<boolean | undefined>;
     /**
-     * Enum: `10`, `11`, `12`, `13`, `14`, `15`, `16`, `17`, `18`, and newer. PostgreSQL major version.
+     * Enum: `10`, `11`, `12`, `13`, `14`, `15`, `16`, `17`, `18`, `19`, and newer. PostgreSQL major version.
      */
     pgVersion?: pulumi.Input<string | undefined>;
     /**
@@ -8429,7 +11053,7 @@ export interface PgPgUserConfig {
      */
     serviceToForkFrom?: pulumi.Input<string | undefined>;
     /**
-     * Percentage of total RAM that the database server uses for shared memory buffers. Valid range is 20-60 (float), which corresponds to 20% - 60%. This setting adjusts the sharedBuffers configuration value. Changing this parameter causes a service restart. Example: `41.5`.
+     * Percentage of total RAM that the database server uses for shared memory buffers. Valid range is 20-60 (float), which corresponds to 20% - 60%. This setting adjusts the `sharedBuffers` configuration value. Changing this parameter causes a service restart. Example: `41.5`.
      */
     sharedBuffersPercentage?: pulumi.Input<number | undefined>;
     /**
@@ -8438,7 +11062,7 @@ export interface PgPgUserConfig {
     staticIps?: pulumi.Input<boolean | undefined>;
     switchoverWindows?: pulumi.Input<pulumi.Input<inputs.PgPgUserConfigSwitchoverWindow>[] | undefined>;
     /**
-     * Enum: `off`, `quorum`. Use synchronous*commit instead. Any change to this setting will automatically update synchronous*commit. Setting the value to quorum changes synchronous*commit to remote*write, while setting it to off changes synchronousCommit to off.
+     * Enum: `off`, `quorum`. Use `synchronousCommit` instead. Any change to this setting will automatically update `synchronousCommit`. Setting the value to quorum changes `synchronousCommit` to `remoteWrite`, while setting it to off changes `synchronousCommit` to off.
      */
     synchronousReplication?: pulumi.Input<string | undefined>;
     /**
@@ -8484,7 +11108,7 @@ export interface PgPgUserConfigMigration {
      */
     ignoreRoles?: pulumi.Input<string | undefined>;
     /**
-     * Enum: `dump`, `replication`. The migration method to be used (currently supported only by Redis, Dragonfly, MySQL and PostgreSQL service types).
+     * Enum: `dump`, `replication`. The migration method to be used (currently supported only by Redis, MySQL and PostgreSQL service types).
      */
     method?: pulumi.Input<string | undefined>;
     /**
@@ -8507,7 +11131,7 @@ export interface PgPgUserConfigMigration {
 
 export interface PgPgUserConfigPg {
     /**
-     * Specifies a fraction of the table size to add to autovacuum*analyze*threshold when deciding whether to trigger an ANALYZE (e.g. `0.2` for 20% of the table size). The default is `0.2`.
+     * Specifies a fraction of the table size to add to `autovacuumAnalyzeThreshold` when deciding whether to trigger an ANALYZE (e.g. `0.2` for 20% of the table size). The default is `0.2`.
      */
     autovacuumAnalyzeScaleFactor?: pulumi.Input<number | undefined>;
     /**
@@ -8515,7 +11139,7 @@ export interface PgPgUserConfigPg {
      */
     autovacuumAnalyzeThreshold?: pulumi.Input<number | undefined>;
     /**
-     * Specifies the maximum age (in transactions) that a table's pg_class.relfrozenxid field can attain before a VACUUM operation is forced to prevent transaction ID wraparound within the table. The system launches autovacuum processes to prevent wraparound even when autovacuum is otherwise disabled. Changing this parameter causes a service restart.
+     * Specifies the maximum age (in transactions) that a table's `pg_class.relfrozenxid` field can attain before a VACUUM operation is forced to prevent transaction ID wraparound within the table. The system launches autovacuum processes to prevent wraparound even when autovacuum is otherwise disabled. Changing this parameter causes a service restart.
      */
     autovacuumFreezeMaxAge?: pulumi.Input<number | undefined>;
     /**
@@ -8527,15 +11151,15 @@ export interface PgPgUserConfigPg {
      */
     autovacuumNaptime?: pulumi.Input<number | undefined>;
     /**
-     * Specifies the cost delay value that will be used in automatic VACUUM operations. If `-1` is specified, the regular vacuum*cost*delay value will be used. The default is `2` (upstream default).
+     * Specifies the cost delay value that will be used in automatic VACUUM operations. If `-1` is specified, the regular `vacuumCostDelay` value will be used. The default is `2` (upstream default).
      */
     autovacuumVacuumCostDelay?: pulumi.Input<number | undefined>;
     /**
-     * Specifies the cost limit value that will be used in automatic VACUUM operations. If `-1` is specified, the regular vacuum*cost*limit value will be used. The default is `-1` (upstream default).
+     * Specifies the cost limit value that will be used in automatic VACUUM operations. If `-1` is specified, the regular `vacuumCostLimit` value will be used. The default is `-1` (upstream default).
      */
     autovacuumVacuumCostLimit?: pulumi.Input<number | undefined>;
     /**
-     * Specifies a fraction of the table size to add to autovacuum*vacuum*threshold when deciding whether to trigger a VACUUM (e.g. `0.2` for 20% of the table size). The default is `0.2`.
+     * Specifies a fraction of the table size to add to `autovacuumVacuumThreshold` when deciding whether to trigger a VACUUM (e.g. `0.2` for 20% of the table size). The default is `0.2`.
      */
     autovacuumVacuumScaleFactor?: pulumi.Input<number | undefined>;
     /**
@@ -8547,7 +11171,7 @@ export interface PgPgUserConfigPg {
      */
     bgwriterDelay?: pulumi.Input<number | undefined>;
     /**
-     * Whenever more than bgwriter*flush*after bytes have been written by the background writer, attempt to force the OS to issue these writes to the underlying storage. Specified in kilobytes. Setting of 0 disables forced writeback. The default is `512`. Example: `512`.
+     * Whenever more than `bgwriterFlushAfter` bytes have been written by the background writer, attempt to force the OS to issue these writes to the underlying storage. Specified in kilobytes. Setting of 0 disables forced writeback. The default is `512`. Example: `512`.
      */
     bgwriterFlushAfter?: pulumi.Input<number | undefined>;
     /**
@@ -8555,7 +11179,7 @@ export interface PgPgUserConfigPg {
      */
     bgwriterLruMaxpages?: pulumi.Input<number | undefined>;
     /**
-     * The average recent need for new buffers is multiplied by bgwriter*lru*multiplier to arrive at an estimate of the number that will be needed during the next round, (up to bgwriter*lru*maxpages). 1.0 represents a “just in time” policy of writing exactly the number of buffers predicted to be needed. Larger values provide some cushion against spikes in demand, while smaller values intentionally leave writes to be done by server processes. The default is `2.0`. Example: `2`.
+     * The average recent need for new buffers is multiplied by `bgwriterLruMultiplier` to arrive at an estimate of the number that will be needed during the next round, (up to `bgwriterLruMaxpages`). `1.0` represents a “just in time” policy of writing exactly the number of buffers predicted to be needed. Larger values provide some cushion against spikes in demand, while smaller values intentionally leave writes to be done by server processes. The default is `2.0`. Example: `2`.
      */
     bgwriterLruMultiplier?: pulumi.Input<number | undefined>;
     /**
@@ -8575,7 +11199,7 @@ export interface PgPgUserConfigPg {
      */
     ioCombineLimit?: pulumi.Input<number | undefined>;
     /**
-     * EXPERIMENTAL: Controls the largest I/O size in operations that combine I/O in 8kB units, and silently limits the user-settable parameter io*combine*limit. Version 18 and up only. Changing this parameter causes a service restart. Default: `16`.
+     * EXPERIMENTAL: Controls the largest I/O size in operations that combine I/O in 8kB units, and silently limits the user-settable parameter `ioCombineLimit`. Version 18 and up only. Changing this parameter causes a service restart. Default: `16`.
      */
     ioMaxCombineLimit?: pulumi.Input<number | undefined>;
     /**
@@ -8587,7 +11211,7 @@ export interface PgPgUserConfigPg {
      */
     ioMethod?: pulumi.Input<string | undefined>;
     /**
-     * EXPERIMENTAL: Number of IO worker processes, for io_method=worker. Version 18 and up only.
+     * EXPERIMENTAL: Number of IO worker processes, for `io_method=worker`. Version 18 and up only.
      */
     ioWorkers?: pulumi.Input<number | undefined>;
     /**
@@ -8607,11 +11231,11 @@ export interface PgPgUserConfigPg {
      */
     logLinePrefix?: pulumi.Input<string | undefined>;
     /**
-     * Log statements that take more than this number of milliseconds to run, -1 disables.
+     * Log statements that take more than this number of milliseconds to run, `-1` disables.
      */
     logMinDurationStatement?: pulumi.Input<number | undefined>;
     /**
-     * Log statements for each temporary file created larger than this number of kilobytes, -1 disables.
+     * Log statements for each temporary file created larger than this number of kilobytes, `-1` disables.
      */
     logTempFiles?: pulumi.Input<number | undefined>;
     /**
@@ -8627,7 +11251,7 @@ export interface PgPgUserConfigPg {
      */
     maxLocksPerTransaction?: pulumi.Input<number | undefined>;
     /**
-     * PostgreSQL maximum logical replication workers (taken from the pool defined by max*worker*processes). The default is `4` (upstream default). Changing this parameter causes a service restart.
+     * PostgreSQL maximum logical replication workers (taken from the pool defined by `maxWorkerProcesses`). The default is `4` (upstream default). Changing this parameter causes a service restart.
      */
     maxLogicalReplicationWorkers?: pulumi.Input<number | undefined>;
     /**
@@ -8651,7 +11275,7 @@ export interface PgPgUserConfigPg {
      */
     maxReplicationSlots?: pulumi.Input<number | undefined>;
     /**
-     * PostgreSQL maximum WAL size (MB) reserved for replication slots. If `-1` is specified, replication slots may retain an unlimited amount of WAL files. The default is `-1` (upstream default). wal*keep*size minimum WAL size setting takes precedence over this.
+     * PostgreSQL maximum WAL size (MB) reserved for replication slots. If `-1` is specified, replication slots may retain an unlimited amount of WAL files. The default is `-1` (upstream default). `walKeepSize` minimum WAL size setting takes precedence over this.
      */
     maxSlotWalKeepSize?: pulumi.Input<number | undefined>;
     /**
@@ -8683,11 +11307,11 @@ export interface PgPgUserConfigPg {
      */
     passwordEncryption?: pulumi.Input<string | undefined>;
     /**
-     * Sets the time interval in seconds to run pg_partman's scheduled tasks. The default is `3600`. Example: `3600`.
+     * Sets the time interval in seconds to run `pgPartman`'s scheduled tasks. The default is `3600`. Example: `3600`.
      */
     pgPartmanBgwDotInterval?: pulumi.Input<number | undefined>;
     /**
-     * Controls which role to use for pg_partman's scheduled background tasks. Example: `myrolename`.
+     * Controls which role to use for `pgPartman`'s scheduled background tasks. Example: `myrolename`.
      */
     pgPartmanBgwDotRole?: pulumi.Input<string | undefined>;
     /**
@@ -8711,7 +11335,7 @@ export interface PgPgUserConfigPg {
      */
     synchronousCommit?: pulumi.Input<string | undefined>;
     /**
-     * PostgreSQL temporary file limit in KiB, -1 for unlimited.
+     * PostgreSQL temporary file limit in KiB, `-1` for unlimited.
      */
     tempFileLimit?: pulumi.Input<number | undefined>;
     /**
@@ -8744,9 +11368,16 @@ export interface PgPgUserConfigPg {
     walWriterDelay?: pulumi.Input<number | undefined>;
 }
 
+export interface PgPgUserConfigPgCron {
+    /**
+     * Maximum number of `pgCron` jobs that can run concurrently. Only applied to services with the granite service architecture; legacy services accept the value but do not apply it. When omitted, PostgreSQL applies the `pgCron` default for the active scheduler mode. Must not exceed `maxWorkerProcesses` minus one. Changing this parameter causes a service restart. Example: `10`.
+     */
+    maxRunningJobs?: pulumi.Input<number | undefined>;
+}
+
 export interface PgPgUserConfigPgQualstats {
     /**
-     * Enable / Disable pg_qualstats. Default: `false`.
+     * Enable / Disable `pgQualstats`. Default: `false`.
      *
      * @deprecated This property is deprecated.
      */
@@ -8764,7 +11395,7 @@ export interface PgPgUserConfigPgQualstats {
      */
     minErrEstimateRatio?: pulumi.Input<number | undefined>;
     /**
-     * Enable / Disable pgQualstats constants tracking. Default: `true`.
+     * Enable / Disable `pgQualstats` constants tracking. Default: `true`.
      *
      * @deprecated This property is deprecated.
      */
@@ -8783,7 +11414,7 @@ export interface PgPgUserConfigPgaudit {
      */
     featureEnabled?: pulumi.Input<boolean | undefined>;
     /**
-     * Specifies that session logging should be enabled in the case where all relations in a statement are in pg_catalog. Default: `true`.
+     * Specifies that session logging should be enabled in the case where all relations in a statement are in `pgCatalog`. Default: `true`.
      */
     logCatalog?: pulumi.Input<boolean | undefined>;
     /**
@@ -8795,7 +11426,7 @@ export interface PgPgUserConfigPgaudit {
      */
     logLevel?: pulumi.Input<string | undefined>;
     /**
-     * Crop parameters representation and whole statements if they exceed this threshold. A (default) value of -1 disable the truncation. Default: `-1`.
+     * Crop parameters representation and whole statements if they exceed this threshold. A (default) value of `-1` disable the truncation. Default: `-1`.
      */
     logMaxStringLength?: pulumi.Input<number | undefined>;
     /**
@@ -8807,7 +11438,7 @@ export interface PgPgUserConfigPgaudit {
      */
     logParameter?: pulumi.Input<boolean | undefined>;
     /**
-     * Specifies that parameter values longer than this setting (in bytes) should not be logged, but replaced with \n\n. Default: `0`.
+     * Specifies that parameter values longer than this setting (in bytes) should not be logged, but replaced with `<long param suppressed>`. Default: `0`.
      */
     logParameterMaxSize?: pulumi.Input<number | undefined>;
     /**
@@ -8858,7 +11489,7 @@ export interface PgPgUserConfigPgbouncer {
      */
     ignoreStartupParameters?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * PgBouncer tracks protocol-level named prepared statements related commands sent by the client in transaction and statement pooling modes when max*prepared*statements is set to a non-zero value. Setting it to 0 disables prepared statements. max*prepared*statements defaults to 100, and its maximum is 3000. Default: `100`.
+     * PgBouncer tracks protocol-level named prepared statements related commands sent by the client in transaction and statement pooling modes when `maxPreparedStatements` is set to a non-zero value. Setting it to 0 disables prepared statements. `maxPreparedStatements` defaults to 100, and its maximum is 3000. Default: `100`.
      */
     maxPreparedStatements?: pulumi.Input<number | undefined>;
     /**
@@ -8882,7 +11513,7 @@ export interface PgPgUserConfigPgbouncer {
      */
     serverLoginRetry?: pulumi.Input<number | undefined>;
     /**
-     * Run server*reset*query (DISCARD ALL) in all pooling modes. Default: `false`.
+     * Run `serverResetQuery` (DISCARD ALL) in all pooling modes. Default: `false`.
      */
     serverResetQueryAlways?: pulumi.Input<boolean | undefined>;
 }
@@ -9060,7 +11691,7 @@ export interface ServiceIntegrationClickhouseCredentialsUserConfig {
 
 export interface ServiceIntegrationClickhouseCredentialsUserConfigGrant {
     /**
-     * User or role to assign the grant to. Example: `alice`.
+     * User or role to assign the grant to. Length must be between `1` and `64`. Example: `alice`.
      */
     user: pulumi.Input<string>;
 }
@@ -9074,11 +11705,11 @@ export interface ServiceIntegrationClickhouseKafkaUserConfig {
 
 export interface ServiceIntegrationClickhouseKafkaUserConfigTable {
     /**
-     * Enum: `beginning`, `earliest`, `end`, `largest`, `latest`, `smallest`. Determines where to start reading from Kafka when no offset is stored or the stored offset is out of range. `earliest` starts from the beginning, `latest` starts from the end. Default: `earliest`.
+     * Determines where to start reading from Kafka when no offset is stored or the stored offset is out of range. `earliest` starts from the beginning, `latest` starts from the end. The possible values are `beginning`, `earliest`, `end`, `largest`, `latest` and `smallest`. The default value is `earliest`.
      */
     autoOffsetReset?: pulumi.Input<string | undefined>;
     /**
-     * When set to a non-zero value and there are no committed offsets, the consumer starts from the offset corresponding to (now - auto*offset*reset*by*duration*ms). This overrides auto*offset_reset when set. Requires ClickHouse >= 25.8. Default: `0`.
+     * When set to a non-zero value and there are no committed offsets, the consumer starts from the offset corresponding to (now - `autoOffsetResetByDurationMs`). This overrides `autoOffsetReset` when set. Requires ClickHouse >= `25.8`. Maximum value: `2147483647`. The default value is `0`.
      */
     autoOffsetResetByDurationMs?: pulumi.Input<number | undefined>;
     /**
@@ -9086,19 +11717,19 @@ export interface ServiceIntegrationClickhouseKafkaUserConfigTable {
      */
     columns: pulumi.Input<pulumi.Input<inputs.ServiceIntegrationClickhouseKafkaUserConfigTableColumn>[]>;
     /**
-     * Enum: `Avro`, `AvroConfluent`, `CSV`, `JSONAsString`, `JSONCompactEachRow`, `JSONCompactStringsEachRow`, `JSONEachRow`, `JSONStringsEachRow`, `MsgPack`, `Parquet`, `RawBLOB`, `TSKV`, `TSV`, `TabSeparated`. The format of the messages in the Kafka topics. Determines how ClickHouse parses and serializes the data (e.g., JSON, CSV, Avro). Default: `JSONEachRow`.
+     * The format of the messages in the Kafka topics. Determines how ClickHouse parses and serializes the data (e.g., JSON, CSV, Avro). The possible values are `Avro`, `AvroConfluent`, `CSV`, `JSONAsString`, `JSONCompactEachRow`, `JSONCompactStringsEachRow`, `JSONEachRow`, `JSONStringsEachRow`, `MsgPack`, `Parquet`, `RawBLOB`, `TSKV`, `TSV` and `TabSeparated`. The default value is `JSONEachRow`.
      */
     dataFormat: pulumi.Input<string>;
     /**
-     * Enum: `basic`, `bestEffort`, `bestEffortUs`. Specifies how ClickHouse should parse DateTime values from text-based input formats. `basic` uses simple parsing, `bestEffort` attempts more flexible parsing. Default: `basic`.
+     * Specifies how ClickHouse should parse DateTime values from text-based input formats. `basic` uses simple parsing, `bestEffort` attempts more flexible parsing. The possible values are `basic`, `bestEffort` and `bestEffortUs`. The default value is `basic`.
      */
     dateTimeInputFormat?: pulumi.Input<string | undefined>;
     /**
-     * The Kafka consumer group name. Multiple consumers with the same group name will share the workload and maintain offset positions. Default: `clickhouse`.
+     * The Kafka consumer group name. Multiple consumers with the same group name will share the workload and maintain offset positions. Length must be between `1` and `249`. The default value is `clickhouse`.
      */
     groupName: pulumi.Input<string>;
     /**
-     * Enum: `deadLetterQueue`, `default`, `stream`. Defines how ClickHouse should handle errors when processing Kafka messages. `default` stops on errors, `stream` continues processing and logs errors, `deadLetterQueue` saves error data to system.dead*letter*queue (requires ClickHouse 25.8+). Default: `default`.
+     * Defines how ClickHouse should handle errors when processing Kafka messages. `default` stops on errors, `stream` continues processing and logs errors, `deadLetterQueue` saves error data to `system.dead_letter_queue` (requires ClickHouse 25.8+). The possible values are `deadLetterQueue`, `default` and `stream`. The default value is `default`.
      */
     handleErrorMode?: pulumi.Input<string | undefined>;
     /**
@@ -9106,67 +11737,67 @@ export interface ServiceIntegrationClickhouseKafkaUserConfigTable {
      */
     materializedView?: pulumi.Input<inputs.ServiceIntegrationClickhouseKafkaUserConfigTableMaterializedView | undefined>;
     /**
-     * Maximum number of rows to collect before flushing data between Kafka and ClickHouse. Default: `0`.
+     * Maximum number of rows to collect before flushing data between Kafka and ClickHouse. Maximum value: `1000000000`. The default value is `0`.
      */
     maxBlockSize?: pulumi.Input<number | undefined>;
     /**
-     * Maximum number of rows that can be processed from a single Kafka message for row-based formats. Useful for controlling memory usage. Default: `1`.
+     * Maximum number of rows that can be processed from a single Kafka message for row-based formats. Useful for controlling memory usage. Value must be between `1` and `1000000000`. The default value is `1`.
      */
     maxRowsPerMessage?: pulumi.Input<number | undefined>;
     /**
-     * The name of the ClickHouse table to be created. This table can consume data from and write data to the specified Kafka topics. Example: `events`.
+     * The name of the ClickHouse table to be created. This table can consume data from and write data to the specified Kafka topics. Length must be between `1` and `40`. Example: `events`.
      */
     name: pulumi.Input<string>;
     /**
-     * Number of Kafka consumers to run per table per replica. Increasing this can improve throughput but may increase resource usage. Default: `1`.
+     * Number of Kafka consumers to run per table per replica. Increasing this can improve throughput but may increase resource usage. Value must be between `1` and `10`. The default value is `1`.
      */
     numConsumers?: pulumi.Input<number | undefined>;
     /**
-     * Maximum number of messages to fetch in a single Kafka poll operation for reading. Default: `0`.
+     * Maximum number of messages to fetch in a single Kafka poll operation for reading. Maximum value: `1000000000`. The default value is `0`.
      */
     pollMaxBatchSize?: pulumi.Input<number | undefined>;
     /**
-     * Timeout in milliseconds for a single poll from Kafka. Takes the value of the stream*flush*interval_ms server setting by default (500ms). Default: `0`.
+     * Timeout in milliseconds for a single poll from Kafka. Takes the value of the `streamFlushIntervalMs` server setting by default (500ms). Maximum value: `30000`. The default value is `0`.
      */
     pollMaxTimeoutMs?: pulumi.Input<number | undefined>;
     /**
-     * The maximum number of messages in a batch sent to Kafka. If the number of messages exceeds this value, the batch is sent. Default: `10000`.
+     * The maximum number of messages in a batch sent to Kafka. If the number of messages exceeds this value, the batch is sent. Value must be between `1` and `1000000`. The default value is `10000`.
      */
     producerBatchNumMessages?: pulumi.Input<number | undefined>;
     /**
-     * The maximum size in bytes of a batch of messages sent to Kafka. If the batch size is exceeded, the batch is sent.
+     * The maximum size in bytes of a batch of messages sent to Kafka. If the batch size is exceeded, the batch is sent. Maximum value: `2147483647`. The default value is `1000000`.
      */
     producerBatchSize?: pulumi.Input<number | undefined>;
     /**
-     * Enum: `gzip`, `lz4`, `none`, `snappy`, `zstd`. The compression codec to use when sending a batch of messages to Kafka. Default: `none`.
+     * The compression codec to use when sending a batch of messages to Kafka. The possible values are `gzip`, `lz4`, `none`, `snappy` and `zstd`. The default value is `none`.
      */
     producerCompressionCodec?: pulumi.Input<string | undefined>;
     /**
-     * The compression level to use when sending a batch of messages to Kafka. Usable range is algorithm-dependent: [0-9] for gzip; [0-12] for lz4; only 0 for snappy; -1 = codec-dependent default compression level. Default: `-1`.
+     * The compression level to use when sending a batch of messages to Kafka. Usable range is algorithm-dependent: [0-9] for gzip; [0-12] for lz4; only 0 for snappy; `-1` = codec-dependent default compression level. Maximum value: `12`. The default value is `-1`.
      */
     producerCompressionLevel?: pulumi.Input<number | undefined>;
     /**
-     * The time in milliseconds to wait for additional messages before sending a batch. If the time is exceeded, the batch is sent. Default: `5`.
+     * The time in milliseconds to wait for additional messages before sending a batch. If the time is exceeded, the batch is sent. Maximum value: `900000`. The default value is `5`.
      */
     producerLingerMs?: pulumi.Input<number | undefined>;
     /**
-     * The maximum size of the buffer in kilobytes before sending.
+     * The maximum size of the buffer in kilobytes before sending. Maximum value: `2147483647`. The default value is `1048576`.
      */
     producerQueueBufferingMaxKbytes?: pulumi.Input<number | undefined>;
     /**
-     * The maximum number of messages to buffer before sending. Default: `100000`.
+     * The maximum number of messages to buffer before sending. Maximum value: `2147483647`. The default value is `100000`.
      */
     producerQueueBufferingMaxMessages?: pulumi.Input<number | undefined>;
     /**
-     * The number of acknowledgements the leader broker must receive from ISR brokers before responding to the request: 0=Broker does not send any response/ack to client, -1 will block until message is committed by all in sync replicas (ISRs). Default: `-1`.
+     * The number of acknowledgements the leader broker must receive from ISR brokers before responding to the request: 0=Broker does not send any response/ack to client, `-1` will block until message is committed by all in sync replicas (ISRs). Maximum value: `1000`. The default value is `-1`.
      */
     producerRequestRequiredAcks?: pulumi.Input<number | undefined>;
     /**
-     * Number of broken messages to skip before stopping processing when reading from Kafka. Useful for handling corrupted data without failing the entire integration. Default: `0`.
+     * Number of broken messages to skip before stopping processing when reading from Kafka. Useful for handling corrupted data without failing the entire integration. Maximum value: `1000000000`. The default value is `0`.
      */
     skipBrokenMessages?: pulumi.Input<number | undefined>;
     /**
-     * When enabled, each consumer runs in its own thread, providing better isolation and potentially better performance for high-throughput scenarios. Default: `false`.
+     * When enabled, each consumer runs in its own thread, providing better isolation and potentially better performance for high-throughput scenarios. The default value is `false`.
      */
     threadPerConsumer?: pulumi.Input<boolean | undefined>;
     /**
@@ -9177,22 +11808,22 @@ export interface ServiceIntegrationClickhouseKafkaUserConfigTable {
 
 export interface ServiceIntegrationClickhouseKafkaUserConfigTableColumn {
     /**
-     * The name of the column in the ClickHouse table. This should match the field names in your Kafka message format. Example: `key`.
+     * The name of the column in the ClickHouse table. This should match the field names in your Kafka message format. Length must be between `1` and `40`. Example: `key`.
      */
     name: pulumi.Input<string>;
     /**
-     * The ClickHouse data type for this column. Must be a valid ClickHouse data type that can handle the data format. Example: `UInt64`.
+     * The ClickHouse data type for this column. Must be a valid ClickHouse data type that can handle the data format. Length must be between `1` and `1000`. Example: `UInt64`.
      */
     type: pulumi.Input<string>;
 }
 
 export interface ServiceIntegrationClickhouseKafkaUserConfigTableMaterializedView {
     /**
-     * The database to create the materialized view in. Must not be the Kafka integration database as it is not replicated and may be dropped. Default: `default`.
+     * The database to create the materialized view in. Must not be the Kafka integration database as it is not replicated and may be dropped. Length must be between `1` and `40`. The default value is `default`.
      */
     databaseName?: pulumi.Input<string | undefined>;
     /**
-     * Enum: `AggregatingMergeTree`, `CollapsingMergeTree`, `MergeTree`, `ReplacingMergeTree`, `SummingMergeTree`, `VersionedCollapsingMergeTree`. The MergeTree-family engine for the materialized view's target table. Default: `MergeTree`.
+     * The MergeTree-family engine for the materialized view's target table. The possible values are `AggregatingMergeTree`, `CollapsingMergeTree`, `MergeTree`, `ReplacingMergeTree`, `SummingMergeTree` and `VersionedCollapsingMergeTree`. The default value is `MergeTree`.
      */
     engine?: pulumi.Input<string | undefined>;
     /**
@@ -9200,7 +11831,7 @@ export interface ServiceIntegrationClickhouseKafkaUserConfigTableMaterializedVie
      */
     engineParams?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Number of days after which data is moved from local disk to remote storage (tiered storage). Must be specified together with ttl_column. Example: `7`.
+     * Number of days after which data is moved from local disk to remote storage (tiered storage). Must be specified together with `ttlColumn`. Value must be between `1` and `36500`. Example: `7`.
      */
     localDiskTtlDays?: pulumi.Input<number | undefined>;
     /**
@@ -9208,40 +11839,40 @@ export interface ServiceIntegrationClickhouseKafkaUserConfigTableMaterializedVie
      */
     orderBies: pulumi.Input<pulumi.Input<string>[]>;
     /**
-     * Date or DateTime column used for both row deletion TTL and local disk tiered storage TTL. Must be specified when ttl*days or local*disk*ttl*days is set. Example: `createdAt`.
+     * Date or DateTime column used for both row deletion TTL and local disk tiered storage TTL. Must be specified when `ttlDays` or `localDiskTtlDays` is set. Length must be between `1` and `40`. Example: `createdAt`.
      */
     ttlColumn?: pulumi.Input<string | undefined>;
     /**
-     * Number of days after which rows are deleted, calculated from the TTL column value. Must be specified together with ttl_column. Example: `30`.
+     * Number of days after which rows are deleted, calculated from the TTL column value. Must be specified together with `ttlColumn`. Value must be between `1` and `36500`. Example: `30`.
      */
     ttlDays?: pulumi.Input<number | undefined>;
     /**
-     * The name of the materialized view to create. Example: `eventsMv`.
+     * The name of the materialized view to create. Length must be between `1` and `40`. Example: `eventsMv`.
      */
     viewName: pulumi.Input<string>;
 }
 
 export interface ServiceIntegrationClickhouseKafkaUserConfigTableTopic {
     /**
-     * The name of the Kafka topic to read messages from or write messages to. The topic must exist in the Kafka cluster. Example: `topicName`.
+     * The name of the Kafka topic to read messages from or write messages to. The topic must exist in the Kafka cluster. Length must be between `1` and `249`. Example: `topicName`.
      */
     name: pulumi.Input<string>;
 }
 
 export interface ServiceIntegrationClickhousePostgresqlUserConfig {
     /**
-     * Databases to expose
+     * Databases to expose. The default value is `[map[database:defaultdb schema:public]]`
      */
     databases?: pulumi.Input<pulumi.Input<inputs.ServiceIntegrationClickhousePostgresqlUserConfigDatabase>[] | undefined>;
 }
 
 export interface ServiceIntegrationClickhousePostgresqlUserConfigDatabase {
     /**
-     * PostgreSQL database to expose. Default: `defaultdb`.
+     * PostgreSQL database to expose. Length must be between `1` and `63`. The default value is `defaultdb`.
      */
     database?: pulumi.Input<string | undefined>;
     /**
-     * PostgreSQL schema to expose. Default: `public`.
+     * PostgreSQL schema to expose. Length must be between `1` and `63`. The default value is `public`.
      */
     schema?: pulumi.Input<string | undefined>;
 }
@@ -9252,11 +11883,11 @@ export interface ServiceIntegrationDatadogUserConfig {
      */
     datadogDbmEnabled?: pulumi.Input<boolean | undefined>;
     /**
-     * Enable collection of PL/pgSQL function metrics from pg*stat*user_functions. Requires `trackFunctions` to be set to `pl` or `all` in the service configuration.
+     * Enable collection of PL/pgSQL function metrics from `pgStatUserFunctions`. Requires `trackFunctions` to be set to `pl` or `all` in the service configuration.
      */
     datadogFunctionMetricsEnabled?: pulumi.Input<boolean | undefined>;
     /**
-     * Database the Datadog PostgreSQL check connects to. Relation metrics are collected only from this database. The main service database is used when unset. Database Monitoring collects query statistics from every database regardless of this option. Example: `defaultdb`.
+     * Database the Datadog PostgreSQL check connects to. Relation metrics are collected only from this database. The main service database is used when unset. Database Monitoring collects query statistics from every database regardless of this option. Maximum length: `63`. Must match pattern: `^[_A-Za-z0-9][-_A-Za-z0-9]{0,62}$`. Example: `defaultdb`.
      */
     datadogPgDbname?: pulumi.Input<string | undefined>;
     /**
@@ -9288,15 +11919,15 @@ export interface ServiceIntegrationDatadogUserConfig {
      */
     includeTopics?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * List of custom metrics.
+     * List of custom metrics. The possible values are `kafka.log.log_end_offset`, `kafka.log.log_size` and `kafka.log.log_start_offset`.
      */
     kafkaCustomMetrics?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Maximum number of JMX metrics to send. Example: `2000`.
+     * Maximum number of JMX metrics to send. Value must be between `10` and `100000`. Example: `2000`.
      */
     maxJmxMetrics?: pulumi.Input<number | undefined>;
     /**
-     * List of custom metrics.
+     * List of custom metrics. The possible value is `kafka_mirrormaker_summary.replication_lag`.
      */
     mirrormakerCustomMetrics?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -9311,15 +11942,15 @@ export interface ServiceIntegrationDatadogUserConfig {
 
 export interface ServiceIntegrationDatadogUserConfigDatadogPgRelation {
     /**
-     * Name of a single relation to collect metrics for. Example: `orders`.
+     * Name of a single relation to collect metrics for. Length must be between `1` and `63`. Must match pattern: `^[0-9A-Za-z_][0-9A-Za-z_$]*$`. Example: `orders`.
      */
     relationName?: pulumi.Input<string | undefined>;
     /**
-     * Regular expression matching the names of the relations to collect metrics for. Example: `^orders_.*`.
+     * Regular expression matching the names of the relations to collect metrics for. Length must be between `1` and `128`. Example: `^orders_.*`.
      */
     relationRegex?: pulumi.Input<string | undefined>;
     /**
-     * Only collect lock metrics for these relation kinds. Applies to ordinary tables when unset. Accepted values are the `relkind` values of `pgClass`: `r` (ordinary table), `i` (index), `S` (sequence), `t` (TOAST table), `m` (materialized view), `c` (composite type), `f` (foreign table), `p` (partitioned table).
+     * Only collect lock metrics for these relation kinds. Applies to ordinary tables when unset. Accepted values are the `relkind` values of `pgClass`: `r` (ordinary table), `i` (index), `S` (sequence), `t` (TOAST table), `m` (materialized view), `c` (composite type), `f` (foreign table), `p` (partitioned table). The possible values are `S`, `c`, `f`, `i`, `m`, `p`, `r` and `t`.
      */
     relkinds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -9330,11 +11961,11 @@ export interface ServiceIntegrationDatadogUserConfigDatadogPgRelation {
 
 export interface ServiceIntegrationDatadogUserConfigDatadogTag {
     /**
-     * Optional tag explanation. Example: `Used to tag primary replica metrics`.
+     * Optional tag explanation. Maximum length: `1024`. Example: `Used to tag primary replica metrics`.
      */
     comment?: pulumi.Input<string | undefined>;
     /**
-     * Tag format and usage are described here: https://docs.datadoghq.com/getting_started/tagging. Tags with prefix `aiven-` are reserved for Aiven. Example: `replica:primary`.
+     * Tag format and usage are described here: https://docs.datadoghq.com/getting_started/tagging. Tags with prefix `aiven-` are reserved for Aiven. Length must be between `1` and `200`. Example: `replica:primary`.
      */
     tag: pulumi.Input<string>;
 }
@@ -9360,7 +11991,7 @@ export interface ServiceIntegrationDatadogUserConfigOpensearch {
 
 export interface ServiceIntegrationDatadogUserConfigRedis {
     /**
-     * Enable commandStats option in the agent's configuration. Default: `false`.
+     * Enable `commandStats` option in the agent's configuration. The default value is `false`.
      */
     commandStatsEnabled?: pulumi.Input<boolean | undefined>;
 }
@@ -9374,18 +12005,18 @@ export interface ServiceIntegrationEndpointAutoscalerUserConfig {
 
 export interface ServiceIntegrationEndpointAutoscalerUserConfigAutoscaling {
     /**
-     * The maximum total disk size (in gb) to allow autoscaler to scale up to. Example: `300`.
+     * The maximum total disk size (in gb) to allow autoscaler to scale up to. Value must be between `50` and `9007199254740991`. Example: `300`.
      */
     capGb: pulumi.Input<number>;
     /**
-     * Enum: `autoscaleDisk`. Type of autoscale event.
+     * Type of autoscale event. The possible values are `autoscaleCpuFraction` and `autoscaleDisk`.
      */
     type: pulumi.Input<string>;
 }
 
 export interface ServiceIntegrationEndpointDatadogUserConfig {
     /**
-     * Datadog API key. Example: `848f30907c15c55d601fe45487cce9b6`.
+     * Datadog API key. Length must be between `1` and `256`. Must match pattern: `^[A-Za-z0-9]{1,256}$`. Example: `848f30907c15c55d601fe45487cce9b6`.
      */
     datadogApiKey: pulumi.Input<string>;
     /**
@@ -9397,420 +12028,420 @@ export interface ServiceIntegrationEndpointDatadogUserConfig {
      */
     disableConsumerStats?: pulumi.Input<boolean | undefined>;
     /**
-     * Extra tags prefix. Defaults to aiven.
+     * Extra tags prefix. Defaults to aiven. Maximum length: `64`. Must match pattern: `^[A-Za-z0-9-]{0,64}$`.
      */
     extraTagsPrefix?: pulumi.Input<string | undefined>;
     /**
-     * Number of separate instances to fetch kafka consumer statistics with. Example: `8`.
+     * Number of separate instances to fetch kafka consumer statistics with. Value must be between `1` and `100`. Example: `8`.
      */
     kafkaConsumerCheckInstances?: pulumi.Input<number | undefined>;
     /**
-     * Number of seconds that datadog will wait to get consumer statistics from brokers. Example: `60`.
+     * Number of seconds that datadog will wait to get consumer statistics from brokers. Value must be between `2` and `298`. Example: `60`.
      */
     kafkaConsumerStatsTimeout?: pulumi.Input<number | undefined>;
     /**
-     * Maximum number of partition contexts to send. Example: `32000`.
+     * Maximum number of partition contexts to send. Value must be between `200` and `200000`. Example: `32000`.
      */
     maxPartitionContexts?: pulumi.Input<number | undefined>;
     /**
-     * Enum: `ap1.datadoghq.com`, `ap2.datadoghq.com`, `datadoghq.com`, `datadoghq.eu`, `ddog-gov.com`, `us2.ddog-gov.com`, `us3.datadoghq.com`, `us5.datadoghq.com`. Datadog intake site. Defaults to datadoghq.com.
+     * Datadog intake site. Defaults to `datadoghq.com`. The possible values are `ap1.datadoghq.com`, `ap2.datadoghq.com`, `datadoghq.com`, `datadoghq.eu`, `ddog-gov.com`, `us2.ddog-gov.com`, `us3.datadoghq.com` and `us5.datadoghq.com`.
      */
     site?: pulumi.Input<string | undefined>;
 }
 
 export interface ServiceIntegrationEndpointDatadogUserConfigDatadogTag {
     /**
-     * Optional tag explanation. Example: `Used to tag primary replica metrics`.
+     * Optional tag explanation. Maximum length: `1024`. Example: `Used to tag primary replica metrics`.
      */
     comment?: pulumi.Input<string | undefined>;
     /**
-     * Tag format and usage are described here: https://docs.datadoghq.com/getting_started/tagging. Tags with prefix `aiven-` are reserved for Aiven. Example: `replica:primary`.
+     * Tag format and usage are described here: https://docs.datadoghq.com/getting_started/tagging. Tags with prefix `aiven-` are reserved for Aiven. Length must be between `1` and `200`. Example: `replica:primary`.
      */
     tag: pulumi.Input<string>;
 }
 
 export interface ServiceIntegrationEndpointExternalAwsCloudwatchLogsUserConfig {
     /**
-     * AWS access key. Required permissions are logs:CreateLogGroup, logs:CreateLogStream, logs:PutLogEvents and logs:DescribeLogStreams. Example: `AAAAAAAAAAAAAAAAAAAA`.
+     * AWS access key. Required permissions are logs:CreateLogGroup, logs:CreateLogStream, logs:PutLogEvents and logs:DescribeLogStreams. Maximum length: `4096`. Example: `AAAAAAAAAAAAAAAAAAAA`.
      */
     accessKey: pulumi.Input<string>;
     /**
-     * AWS CloudWatch log group name. Example: `my-log-group`.
+     * AWS CloudWatch log group name. Length must be between `1` and `512`. Must match pattern: `^[\.-_/#A-Za-z0-9]+$`. Example: `my-log-group`.
      */
     logGroupName?: pulumi.Input<string | undefined>;
     /**
-     * AWS region. Example: `us-east-1`.
+     * AWS region. Maximum length: `32`. Example: `us-east-1`.
      */
     region: pulumi.Input<string>;
     /**
-     * AWS secret key. Example: `AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA`.
+     * AWS secret key. Maximum length: `4096`. Example: `AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA`.
      */
     secretKey: pulumi.Input<string>;
 }
 
 export interface ServiceIntegrationEndpointExternalAwsCloudwatchMetricsUserConfig {
     /**
-     * AWS access key. Required permissions are cloudwatch:PutMetricData. Example: `AAAAAAAAAAAAAAAAAAAA`.
+     * AWS access key. Required permissions are cloudwatch:PutMetricData. Maximum length: `4096`. Example: `AAAAAAAAAAAAAAAAAAAA`.
      */
     accessKey: pulumi.Input<string>;
     /**
-     * AWS CloudWatch Metrics Namespace. Example: `my-metrics-namespace`.
+     * AWS CloudWatch Metrics Namespace. Length must be between `1` and `255`. Example: `my-metrics-namespace`.
      */
     namespace: pulumi.Input<string>;
     /**
-     * AWS region. Example: `us-east-1`.
+     * AWS region. Maximum length: `32`. Example: `us-east-1`.
      */
     region: pulumi.Input<string>;
     /**
-     * AWS secret key. Example: `AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA`.
+     * AWS secret key. Maximum length: `4096`. Example: `AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA`.
      */
     secretKey: pulumi.Input<string>;
 }
 
 export interface ServiceIntegrationEndpointExternalAwsS3UserConfig {
     /**
-     * Access Key Id. Example: `AAAAAAAAAAAAAAAAAAA`.
+     * Access Key Id. Maximum length: `128`. Must match pattern: `^[A-Z0-9]+$`. Example: `AAAAAAAAAAAAAAAAAAA`.
      */
     accessKeyId: pulumi.Input<string>;
     /**
-     * Secret Access Key. Example: `AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA`.
+     * Secret Access Key. Maximum length: `128`. Must match pattern: `^[A-Za-z0-9/+=]+$`. Example: `AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA`.
      */
     secretAccessKey: pulumi.Input<string>;
     /**
-     * S3-compatible bucket URL. Example: `https://mybucket.s3-myregion.amazonaws.com/mydataset/`.
+     * S3-compatible bucket URL. Maximum length: `2048`. Example: `https://mybucket.s3-myregion.amazonaws.com/mydataset/`.
      */
     url: pulumi.Input<string>;
 }
 
 export interface ServiceIntegrationEndpointExternalAzureBlobStorageUserConfig {
     /**
-     * Blob path. Example: `path/to/blob/file.csv`.
+     * Blob path. Maximum length: `1024`. Example: `path/to/blob/file.csv`.
      */
     blobPath?: pulumi.Input<string | undefined>;
     /**
-     * Azure Blob Storage connection string. Example: `AccountName=IDENT;AccountKey=SECRET`.
+     * Azure Blob Storage connection string. Maximum length: `4096`. Must match pattern: `^([a-zA-Z0-9]+)=([^;]+)(?:;([a-zA-Z0-9]+)=([^;]+))*(;)?$`. Example: `AccountName=IDENT;AccountKey=SECRET`.
      */
     connectionString: pulumi.Input<string>;
     /**
-     * Container. Example: `container-dev`.
+     * Container. Maximum length: `256`. Example: `container-dev`.
      */
     container: pulumi.Input<string>;
 }
 
 export interface ServiceIntegrationEndpointExternalClickhouseUserConfig {
     /**
-     * Hostname or IP address of the server. Example: `my.server.com`.
+     * Hostname or IP address of the server. Maximum length: `255`. Example: `my.server.com`.
      */
     host: pulumi.Input<string>;
     /**
-     * Password. Example: `jjKk45Nnd`.
+     * Password. Maximum length: `256`. Example: `jjKk45Nnd`.
      */
     password: pulumi.Input<string>;
     /**
-     * Secure TCP server port. Example: `9440`.
+     * Secure TCP server port. Value must be between `1` and `65535`. Example: `9440`.
      */
     port: pulumi.Input<number>;
     /**
-     * User name. Example: `default`.
+     * User name. Maximum length: `64`. Example: `default`.
      */
     username: pulumi.Input<string>;
 }
 
 export interface ServiceIntegrationEndpointExternalElasticsearchLogsUserConfig {
     /**
-     * PEM encoded CA certificate. Example: `-----BEGIN CERTIFICATE-----
+     * PEM encoded CA certificate. Maximum length: `16384`. Example: `-----BEGIN CERTIFICATE-----
      * ...
      * -----END CERTIFICATE-----
      * `.
      */
     ca?: pulumi.Input<string | undefined>;
     /**
-     * Maximum number of days of logs to keep. Default: `3`.
+     * Maximum number of days of logs to keep. Value must be between `1` and `10000`. The default value is `3`.
      */
     indexDaysMax?: pulumi.Input<number | undefined>;
     /**
-     * Elasticsearch index prefix. Default: `logs`.
+     * Elasticsearch index prefix. Length must be between `1` and `1000`. Must match pattern: `^[a-z0-9][a-z0-9-_.]+$`. The default value is `logs`.
      */
     indexPrefix: pulumi.Input<string>;
     /**
-     * Elasticsearch request timeout limit. Default: `10`.
+     * Elasticsearch request timeout limit. Value must be between `10` and `120`. The default value is `10`.
      */
     timeout?: pulumi.Input<number | undefined>;
     /**
-     * Elasticsearch connection URL. Example: `https://user:passwd@logs.example.com/`.
+     * Elasticsearch connection URL. Length must be between `12` and `2048`. Example: `https://user:passwd@logs.example.com/`.
      */
     url: pulumi.Input<string>;
 }
 
 export interface ServiceIntegrationEndpointExternalGoogleCloudBigquery {
     /**
-     * GCP project id. Example: `snappy-photon-12345`.
+     * GCP project id. Length must be between `6` and `30`. Example: `snappy-photon-12345`.
      */
     projectId: pulumi.Input<string>;
     /**
-     * This is a JSON object with the fields documented in https://cloud.google.com/iam/docs/creating-managing-service-account-keys. Example: `{"type": "serviceAccount", ...`.
+     * This is a JSON object with the fields documented in https://cloud.google.com/iam/docs/creating-managing-service-account-keys. Maximum length: `4096`. Example: `{"type": "serviceAccount", ...`.
      */
     serviceAccountCredentials: pulumi.Input<string>;
 }
 
 export interface ServiceIntegrationEndpointExternalGoogleCloudLoggingUserConfig {
     /**
-     * Google Cloud Logging log id. Example: `syslog`.
+     * Google Cloud Logging log id. Maximum length: `512`. Example: `syslog`.
      */
     logId: pulumi.Input<string>;
     /**
-     * GCP project id. Example: `snappy-photon-12345`.
+     * GCP project id. Length must be between `6` and `30`. Example: `snappy-photon-12345`.
      */
     projectId: pulumi.Input<string>;
     /**
-     * This is a JSON object with the fields documented in https://cloud.google.com/iam/docs/creating-managing-service-account-keys. Example: `{"type": "serviceAccount", ...`.
+     * This is a JSON object with the fields documented in https://cloud.google.com/iam/docs/creating-managing-service-account-keys. Maximum length: `4096`. Example: `{"type": "serviceAccount", ...`.
      */
     serviceAccountCredentials: pulumi.Input<string>;
 }
 
 export interface ServiceIntegrationEndpointExternalKafkaUserConfig {
     /**
-     * Bootstrap servers. Example: `10.0.0.1:9092,10.0.0.2:9092`.
+     * Bootstrap servers. Length must be between `3` and `256`. Example: `10.0.0.1:9092,10.0.0.2:9092`.
      */
     bootstrapServers: pulumi.Input<string>;
     /**
-     * Enum: `PLAIN`, `SCRAM-SHA-256`, `SCRAM-SHA-512`. SASL mechanism used for connections to the Kafka server.
+     * SASL mechanism used for connections to the Kafka server. The possible values are `PLAIN`, `SCRAM-SHA-256` and `SCRAM-SHA-512`.
      */
     saslMechanism?: pulumi.Input<string | undefined>;
     /**
-     * Password for SASL PLAIN mechanism in the Kafka server. Example: `admin`.
+     * Password for SASL PLAIN mechanism in the Kafka server. Length must be between `1` and `256`. Example: `admin`.
      */
     saslPlainPassword?: pulumi.Input<string | undefined>;
     /**
-     * Username for SASL PLAIN mechanism in the Kafka server. Example: `admin`.
+     * Username for SASL PLAIN mechanism in the Kafka server. Length must be between `1` and `256`. Example: `admin`.
      */
     saslPlainUsername?: pulumi.Input<string | undefined>;
     /**
-     * Enum: `PLAINTEXT`, `SASL_PLAINTEXT`, `SASL_SSL`, `SSL`. Security protocol.
+     * Security protocol. The possible values are `PLAINTEXT`, `SASL_PLAINTEXT`, `SASL_SSL` and `SSL`.
      */
     securityProtocol: pulumi.Input<string>;
     /**
-     * PEM-encoded CA certificate. Example: `-----BEGIN CERTIFICATE-----
+     * PEM-encoded CA certificate. Maximum length: `16384`. Example: `-----BEGIN CERTIFICATE-----
      * ...
      * -----END CERTIFICATE-----
      * `.
      */
     sslCaCert?: pulumi.Input<string | undefined>;
     /**
-     * PEM-encoded client certificate. Example: `-----BEGIN CERTIFICATE-----
+     * PEM-encoded client certificate. Maximum length: `16384`. Example: `-----BEGIN CERTIFICATE-----
      * ...
      * -----END CERTIFICATE-----
      * `.
      */
     sslClientCert?: pulumi.Input<string | undefined>;
     /**
-     * PEM-encoded client key. Example: `-----BEGIN PRIVATE KEY-----
+     * PEM-encoded client key. Maximum length: `16384`. Example: `-----BEGIN PRIVATE KEY-----
      * ...
      * -----END PRIVATE KEY-----
      * `.
      */
     sslClientKey?: pulumi.Input<string | undefined>;
     /**
-     * Enum: `https`. The endpoint identification algorithm to validate server hostname using server certificate.
+     * The endpoint identification algorithm to validate server hostname using server certificate. The possible value is `https`.
      */
     sslEndpointIdentificationAlgorithm?: pulumi.Input<string | undefined>;
 }
 
 export interface ServiceIntegrationEndpointExternalMysqlUserConfig {
     /**
-     * Hostname or IP address of the server. Example: `my.server.com`.
+     * Hostname or IP address of the server. Maximum length: `255`. Example: `my.server.com`.
      */
     host: pulumi.Input<string>;
     /**
-     * Password. Example: `jjKk45Nnd`.
+     * Password. Maximum length: `256`. Example: `jjKk45Nnd`.
      */
     password: pulumi.Input<string>;
     /**
-     * Port number of the server. Example: `5432`.
+     * Port number of the server. Value must be between `1` and `65535`. Example: `5432`.
      */
     port: pulumi.Input<number>;
     /**
-     * Enum: `verify-full`. SSL Mode. Default: `verify-full`.
+     * SSL Mode. The possible value is `verify-full`. The default value is `verify-full`.
      */
     sslMode?: pulumi.Input<string | undefined>;
     /**
-     * SSL Root Cert. Example: `-----BEGIN CERTIFICATE-----
+     * SSL Root Cert. Maximum length: `16384`. Example: `-----BEGIN CERTIFICATE-----
      * ...
      * -----END CERTIFICATE-----
      * `.
      */
     sslRootCert?: pulumi.Input<string | undefined>;
     /**
-     * User name. Example: `myname`.
+     * User name. Maximum length: `256`. Example: `myname`.
      */
     username: pulumi.Input<string>;
 }
 
 export interface ServiceIntegrationEndpointExternalObjectStorageConfigUserConfig {
     /**
-     * Azure account secret key (Azure only). Example: `YWNjb3VudCBrZXkgZXhhbXBsZQ==`.
+     * Azure account secret key (Azure only). Maximum length: `256`. Example: `YWNjb3VudCBrZXkgZXhhbXBsZQ==`.
      */
     accountKey?: pulumi.Input<string | undefined>;
     /**
-     * Azure account name (Azure only). Example: `myazureaccount`.
+     * Azure account name (Azure only). Maximum length: `256`. Example: `myazureaccount`.
      */
     accountName?: pulumi.Input<string | undefined>;
     /**
-     * AWS access key ID (S3 only). Example: `AKIAIOSFODNN7EXAMPLE`.
+     * AWS access key ID (S3 only). Maximum length: `128`. Example: `AKIAIOSFODNN7EXAMPLE`.
      */
     awsAccessKeyId?: pulumi.Input<string | undefined>;
     /**
-     * AWS secret access key (S3 only). Example: `wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY`.
+     * AWS secret access key (S3 only). Maximum length: `128`. Example: `wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY`.
      */
     awsSecretAccessKey?: pulumi.Input<string | undefined>;
     /**
-     * Bucket name. Example: `my-thanos-bucket`.
+     * Bucket name. Maximum length: `256`. Example: `my-thanos-bucket`.
      */
     bucketName?: pulumi.Input<string | undefined>;
     /**
-     * Google service account credentials JSON (Google Cloud Storage only). Example: `{"type": "serviceAccount", ...`.
+     * Google service account credentials JSON (Google Cloud Storage only). Maximum length: `4096`. Example: `{"type": "serviceAccount", ...`.
      */
     credentials?: pulumi.Input<string | undefined>;
     /**
-     * S3-compatible endpoint host (S3 only). Example: `s3.eu-west-1.amazonaws.com`.
+     * S3-compatible endpoint host (S3 only). Maximum length: `2048`. Example: `s3.eu-west-1.amazonaws.com`.
      */
     host?: pulumi.Input<string | undefined>;
     /**
-     * S3-compatible endpoint port (S3 only). Example: `443`.
+     * S3-compatible endpoint port (S3 only). Value must be between `1` and `65535`. Example: `443`.
      */
     port?: pulumi.Input<number | undefined>;
     /**
-     * Object storage prefix / path. Example: `thanos-data/`.
+     * Object storage prefix / path. Maximum length: `256`. Example: `thanos-data/`.
      */
     prefix?: pulumi.Input<string | undefined>;
     /**
-     * GCP project ID (Google Cloud Storage only). Example: `my-gcp-project`.
+     * GCP project ID (Google Cloud Storage only). Maximum length: `256`. Example: `my-gcp-project`.
      */
     projectId?: pulumi.Input<string | undefined>;
     /**
-     * AWS S3 region (S3 only). Example: `eu-west-1`.
+     * AWS S3 region (S3 only). Maximum length: `256`. Example: `eu-west-1`.
      */
     region?: pulumi.Input<string | undefined>;
     /**
-     * Enum: `azure`, `google`, `s3`. Object storage type.
+     * Object storage type. The possible values are `azure`, `google` and `s3`.
      */
     storageType: pulumi.Input<string>;
 }
 
 export interface ServiceIntegrationEndpointExternalOpensearchLogsUserConfig {
     /**
-     * PEM encoded CA certificate. Example: `-----BEGIN CERTIFICATE-----
+     * PEM encoded CA certificate. Maximum length: `16384`. Example: `-----BEGIN CERTIFICATE-----
      * ...
      * -----END CERTIFICATE-----
      * `.
      */
     ca?: pulumi.Input<string | undefined>;
     /**
-     * Maximum number of days of logs to keep. Default: `3`.
+     * Maximum number of days of logs to keep. Value must be between `1` and `10000`. The default value is `3`.
      */
     indexDaysMax?: pulumi.Input<number | undefined>;
     /**
-     * OpenSearch index prefix. Default: `logs`.
+     * OpenSearch index prefix. Length must be between `1` and `1000`. Must match pattern: `^[a-z0-9][a-z0-9-_.]+$`. The default value is `logs`.
      */
     indexPrefix: pulumi.Input<string>;
     /**
-     * OpenSearch request timeout limit. Default: `10`.
+     * OpenSearch request timeout limit. Value must be between `10` and `120`. The default value is `10`.
      */
     timeout?: pulumi.Input<number | undefined>;
     /**
-     * OpenSearch connection URL. Example: `https://user:passwd@logs.example.com/`.
+     * OpenSearch connection URL. Length must be between `12` and `2048`. Example: `https://user:passwd@logs.example.com/`.
      */
     url: pulumi.Input<string>;
 }
 
 export interface ServiceIntegrationEndpointExternalPostgresql {
     /**
-     * Default database. Example: `testdb`.
+     * Default database. Maximum length: `63`. Must match pattern: `^[_A-Za-z0-9][-_A-Za-z0-9]{0,62}$`. Example: `testdb`.
      */
     defaultDatabase?: pulumi.Input<string | undefined>;
     /**
-     * Hostname or IP address of the server. Example: `my.server.com`.
+     * Hostname or IP address of the server. Maximum length: `255`. Example: `my.server.com`.
      */
     host: pulumi.Input<string>;
     /**
-     * Password. Example: `jjKk45Nnd`.
+     * Password. Maximum length: `256`. Example: `jjKk45Nnd`.
      */
     password?: pulumi.Input<string | undefined>;
     /**
-     * Port number of the server. Example: `5432`.
+     * Port number of the server. Value must be between `1` and `65535`. Example: `5432`.
      */
     port: pulumi.Input<number>;
     /**
-     * Client certificate. Example: `-----BEGIN CERTIFICATE-----
+     * Client certificate. Maximum length: `16384`. Example: `-----BEGIN CERTIFICATE-----
      * ...
      * -----END CERTIFICATE-----
      * `.
      */
     sslClientCertificate?: pulumi.Input<string | undefined>;
     /**
-     * Client key. Example: `-----BEGIN PRIVATE KEY-----
+     * Client key. Maximum length: `16384`. Example: `-----BEGIN PRIVATE KEY-----
      * ...
      * -----END PRIVATE KEY-----`.
      */
     sslClientKey?: pulumi.Input<string | undefined>;
     /**
-     * Enum: `allow`, `disable`, `prefer`, `require`, `verify-ca`, `verify-full`. SSL mode to use for the connection. Please note that Aiven requires TLS for all connections to external PostgreSQL services. Default: `verify-full`.
+     * SSL mode to use for the connection. Please note that Aiven requires TLS for all connections to external PostgreSQL services. The possible values are `require`, `verify-ca` and `verify-full`. The default value is `verify-full`.
      */
     sslMode?: pulumi.Input<string | undefined>;
     /**
-     * SSL Root Cert. Example: `-----BEGIN CERTIFICATE-----
+     * SSL Root Cert. Maximum length: `16384`. Example: `-----BEGIN CERTIFICATE-----
      * ...
      * -----END CERTIFICATE-----
      * `.
      */
     sslRootCert?: pulumi.Input<string | undefined>;
     /**
-     * User name. Example: `myname`.
+     * User name. Maximum length: `256`. Example: `myname`.
      */
     username: pulumi.Input<string>;
 }
 
 export interface ServiceIntegrationEndpointExternalPrometheusUserConfig {
     /**
-     * Prometheus basic authentication password. Example: `fhyFNBjj3R`.
+     * Prometheus basic authentication password. Length must be between `8` and `256`. Example: `fhyFNBjj3R`.
      */
     basicAuthPassword?: pulumi.Input<string | undefined>;
     /**
-     * Prometheus basic authentication username. Example: `prom4851`.
+     * Prometheus basic authentication username. Length must be between `5` and `32`. Must match pattern: `^[a-z0-9-@_]{5,32}$`. Example: `prom4851`.
      */
     basicAuthUsername?: pulumi.Input<string | undefined>;
     /**
-     * Prometheus enabled write endpoint. Example: `https://write.example.com/`.
+     * Prometheus enabled write endpoint. Maximum length: `2048`. Example: `https://write.example.com/`.
      */
     serviceUri?: pulumi.Input<string | undefined>;
 }
 
 export interface ServiceIntegrationEndpointExternalSchemaRegistryUserConfig {
     /**
-     * Enum: `basic`, `none`. Authentication method.
+     * Authentication method. The possible values are `basic` and `none`.
      */
     authentication: pulumi.Input<string>;
     /**
-     * Basic authentication password. Example: `Zm9vYg==`.
+     * Basic authentication password. Maximum length: `256`. Example: `Zm9vYg==`.
      */
     basicAuthPassword?: pulumi.Input<string | undefined>;
     /**
-     * Basic authentication user name. Example: `avnadmin`.
+     * Basic authentication user name. Maximum length: `256`. Example: `avnadmin`.
      */
     basicAuthUsername?: pulumi.Input<string | undefined>;
     /**
-     * Schema Registry URL. Example: `https://schema-registry.kafka.company.com:28419`.
+     * Schema Registry URL. Maximum length: `2048`. Example: `https://schema-registry.kafka.company.com:28419`.
      */
     url: pulumi.Input<string>;
 }
 
 export interface ServiceIntegrationEndpointJolokiaUserConfig {
     /**
-     * Jolokia basic authentication password. Example: `yhfBNFii4C`.
+     * Jolokia basic authentication password. Length must be between `8` and `64`. Example: `yhfBNFii4C`.
      */
     basicAuthPassword?: pulumi.Input<string | undefined>;
     /**
-     * Jolokia basic authentication username. Example: `jol48k51`.
+     * Jolokia basic authentication username. Length must be between `5` and `32`. Must match pattern: `^[a-z0-9-@_]{5,32}$`. Example: `jol48k51`.
      */
     basicAuthUsername?: pulumi.Input<string | undefined>;
 }
@@ -9821,15 +12452,15 @@ export interface ServiceIntegrationEndpointOpentelemetryUserConfig {
      */
     attributes?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * Enum: `gzip`, `none`. Payload compression.
+     * Payload compression. The possible values are `gzip` and `none`.
      */
     compression: pulumi.Input<string>;
     /**
-     * Enum: `json`, `protobuf`. Encoding used for exported metrics. Leave unset to use telegraf's default.
+     * Encoding used for exported metrics. Leave unset to use telegraf's default. The possible values are `json` and `protobuf`.
      */
     encodingType?: pulumi.Input<string | undefined>;
     /**
-     * If set, only these measurements are sent to this endpoint; everything else is dropped for this destination only, leaving every other destination (other integrations, Prometheus, etc.) unaffected. Matched after bucketing and any overrideMeasurements rename, i.e. against the final measurement name as it will appear at the destination (e.g. `kafka`, or `do.databases.kafka` if renamed). Leave unset to export every measurement, same as today. Telegraf's underlying namepass filter treats an empty list the same as unset (both export everything), so an empty list isn't accepted here -- it wouldn't do what it looks like it does.
+     * If set, only these measurements are sent to this endpoint; everything else is dropped for this destination only, leaving every other destination (other integrations, Prometheus, etc.) unaffected. Matched after bucketing and any `overrideMeasurements` rename, i.e. against the final measurement name as it will appear at the destination (e.g. `kafka`, or `do.databases.kafka` if renamed). Leave unset to export every measurement, same as today. Telegraf's underlying namepass filter treats an empty list the same as unset (both export everything), so an empty list isn't accepted here -- it wouldn't do what it looks like it does.
      */
     filterMeasurements?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -9841,92 +12472,121 @@ export interface ServiceIntegrationEndpointOpentelemetryUserConfig {
      */
     overrideMeasurements?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * Either a bare `host:port` (OTLP/gRPC, no URL scheme) or an `http://`/`https://` URL (OTLP/HTTP). Example: `otel-collector.example.avns.net:4317`.
+     * Either a bare `host:port` (OTLP/gRPC, no URL scheme) or an `http://`/`https://` URL (OTLP/HTTP). Maximum length: `2048`. Example: `otel-collector.example.avns.net:4317`.
      */
     serviceAddress: pulumi.Input<string>;
     /**
-     * Connection timeout in seconds. Example: `10`.
+     * Connection timeout in seconds. Value must be between `1` and `30`. Example: `10`.
      */
     timeout: pulumi.Input<number>;
 }
 
 export interface ServiceIntegrationEndpointPrometheusUserConfig {
     /**
-     * Prometheus basic authentication password. Example: `fhyFNBjj3R`.
+     * Prometheus basic authentication password. Length must be between `8` and `256`. Example: `fhyFNBjj3R`.
      */
     basicAuthPassword?: pulumi.Input<string | undefined>;
     /**
-     * Prometheus basic authentication username. Example: `prom4851`.
+     * Prometheus basic authentication username. Length must be between `5` and `32`. Must match pattern: `^[a-z0-9-@_]{5,32}$`. Example: `prom4851`.
      */
     basicAuthUsername?: pulumi.Input<string | undefined>;
 }
 
 export interface ServiceIntegrationEndpointRsyslogUserConfig {
     /**
-     * PEM encoded CA certificate. Example: `-----BEGIN CERTIFICATE-----
+     * PEM encoded CA certificate. Maximum length: `16384`. Example: `-----BEGIN CERTIFICATE-----
      * ...
      * -----END CERTIFICATE-----
      * `.
      */
     ca?: pulumi.Input<string | undefined>;
     /**
-     * PEM encoded client certificate. Example: `-----BEGIN CERTIFICATE-----
+     * PEM encoded client certificate. Maximum length: `16384`. Example: `-----BEGIN CERTIFICATE-----
      * ...
      * -----END CERTIFICATE-----
      * `.
      */
     cert?: pulumi.Input<string | undefined>;
     /**
-     * When true, embedded newlines in a log message are escaped so a multi-line record (e.g. a stack trace) is delivered as one complete log entry. Useful for newline-delimited cloud log intakes that drop continuation lines. Default: `false`.
+     * Escape embedded newlines so a multi-line record (e.g. a stack trace) is delivered as one complete log entry. Enabled by default. Set to false if the receiving server expects raw newlines in messages. The default value is `true`.
      */
     escapeNewlines?: pulumi.Input<boolean | undefined>;
     /**
-     * Enum: `custom`, `rfc3164`, `rfc5424`. Message format. Default: `rfc5424`.
+     * Message format. The possible values are `custom`, `rfc3164` and `rfc5424`. The default value is `rfc5424`.
      */
     format: pulumi.Input<string>;
     /**
-     * PEM encoded client key. Example: `-----BEGIN PRIVATE KEY-----
+     * PEM encoded client key. Maximum length: `16384`. Example: `-----BEGIN PRIVATE KEY-----
      * ...
      * -----END PRIVATE KEY-----
      * `.
      */
     key?: pulumi.Input<string | undefined>;
     /**
-     * Custom syslog message format. Example: `<%pri%>%timestamp:::date-rfc3339% %HOSTNAME% %app-name% %msg%`.
+     * Custom syslog message format. Length must be between `1` and `512`. Must match pattern: `^[ -~\t]+$`. Example: `<%pri%>%timestamp:::date-rfc3339% %HOSTNAME% %app-name% %msg%`.
      */
     logline?: pulumi.Input<string | undefined>;
     /**
-     * Rsyslog max message size. Default: `8192`.
+     * Rsyslog max message size. Value must be between `2048` and `2147483647`. The default value is `8192`.
      */
     maxMessageSize?: pulumi.Input<number | undefined>;
     /**
-     * Rsyslog server port. Default: `514`.
+     * Frame each log message with its length prefix (RFC 6587 section `3.4.1`) so multi-line records arrive whole at receivers that support it. Only enable it if the receiver supports octet-counted framing (for example rsyslog or syslog-ng); other receivers cannot parse the length prefix. Disabled by default. When enabled, it takes precedence over `escapeNewlines`. The default value is `false`.
+     */
+    octetCountedFraming?: pulumi.Input<boolean | undefined>;
+    /**
+     * Rsyslog server port. Value must be between `1` and `65535`. The default value is `514`.
      */
     port: pulumi.Input<number>;
     /**
-     * Structured data block for log message. Example: `TOKEN tag="LiteralValue"`.
+     * Structured data block for log message. Maximum length: `1024`. Example: `TOKEN tag="LiteralValue"`.
      */
     sd?: pulumi.Input<string | undefined>;
     /**
-     * Rsyslog server IP address or hostname. Example: `logs.example.com`.
+     * Rsyslog server IP address or hostname. Length must be between `4` and `255`. Example: `logs.example.com`.
      */
     server: pulumi.Input<string>;
     /**
-     * Require TLS. Default: `true`.
+     * Require TLS. The default value is `true`.
      */
     tls: pulumi.Input<boolean>;
 }
 
+export interface ServiceIntegrationEndpointTimeouts {
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+     */
+    create?: pulumi.Input<string | undefined>;
+    /**
+     * Timeout for all operations. Deprecated, use operation-specific timeouts instead.
+     *
+     * @deprecated Use operation-specific timeouts instead. This field will be removed in the next major version.
+     */
+    default?: pulumi.Input<string | undefined>;
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+     */
+    delete?: pulumi.Input<string | undefined>;
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+     */
+    read?: pulumi.Input<string | undefined>;
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+     */
+    update?: pulumi.Input<string | undefined>;
+}
+
 export interface ServiceIntegrationExternalAwsCloudwatchLogsUserConfig {
     /**
-     * The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent.
+     * The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent. The possible values are `HOSTNAME`, `PRIORITY`, `REALTIME_TIMESTAMP`, `SYSTEMD_UNIT` and `serviceName`.
      */
     selectedLogFields?: pulumi.Input<pulumi.Input<string>[] | undefined>;
 }
 
 export interface ServiceIntegrationExternalAwsCloudwatchMetricsUserConfig {
     /**
-     * Metrics to not send to AWS CloudWatch (takes precedence over extra*metrics)
+     * Metrics to not send to AWS CloudWatch (takes precedence over `extraMetrics`)
      */
     droppedMetrics?: pulumi.Input<pulumi.Input<inputs.ServiceIntegrationExternalAwsCloudwatchMetricsUserConfigDroppedMetric>[] | undefined>;
     /**
@@ -9937,43 +12597,43 @@ export interface ServiceIntegrationExternalAwsCloudwatchMetricsUserConfig {
 
 export interface ServiceIntegrationExternalAwsCloudwatchMetricsUserConfigDroppedMetric {
     /**
-     * Identifier of a value in the metric. Example: `used`.
+     * Identifier of a value in the metric. Maximum length: `1000`. Example: `used`.
      */
     field: pulumi.Input<string>;
     /**
-     * Identifier of the metric. Example: `java.lang:Memory`.
+     * Identifier of the metric. Maximum length: `1000`. Example: `java.lang:Memory`.
      */
     metric: pulumi.Input<string>;
 }
 
 export interface ServiceIntegrationExternalAwsCloudwatchMetricsUserConfigExtraMetric {
     /**
-     * Identifier of a value in the metric. Example: `used`.
+     * Identifier of a value in the metric. Maximum length: `1000`. Example: `used`.
      */
     field: pulumi.Input<string>;
     /**
-     * Identifier of the metric. Example: `java.lang:Memory`.
+     * Identifier of the metric. Maximum length: `1000`. Example: `java.lang:Memory`.
      */
     metric: pulumi.Input<string>;
 }
 
 export interface ServiceIntegrationExternalElasticsearchLogsUserConfig {
     /**
-     * The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent.
+     * The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent. The possible values are `HOSTNAME`, `PRIORITY`, `REALTIME_TIMESTAMP`, `SYSTEMD_UNIT` and `serviceName`.
      */
     selectedLogFields?: pulumi.Input<pulumi.Input<string>[] | undefined>;
 }
 
 export interface ServiceIntegrationExternalOpensearchLogsUserConfig {
     /**
-     * The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent.
+     * The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent. The possible values are `HOSTNAME`, `PRIORITY`, `REALTIME_TIMESTAMP`, `SYSTEMD_UNIT` and `serviceName`.
      */
     selectedLogFields?: pulumi.Input<pulumi.Input<string>[] | undefined>;
 }
 
 export interface ServiceIntegrationFlinkExternalPostgresqlUserConfig {
     /**
-     * Enum: `unspecified`. If stringtype is set to unspecified, parameters will be sent to the server as untyped values.
+     * If stringtype is set to unspecified, parameters will be sent to the server as untyped values. The possible value is `unspecified`.
      */
     stringtype?: pulumi.Input<string | undefined>;
 }
@@ -9987,37 +12647,37 @@ export interface ServiceIntegrationKafkaConnectUserConfig {
 
 export interface ServiceIntegrationKafkaConnectUserConfigKafkaConnect {
     /**
-     * The name of the topic where connector and task configuration data are stored.This must be the same for all workers with the same group_id. Example: `__connect_configs`.
+     * The name of the topic where connector and task configuration data are stored.This must be the same for all workers with the same `groupId`. Maximum length: `249`. Example: `__connect_configs`.
      */
     configStorageTopic?: pulumi.Input<string | undefined>;
     /**
-     * A unique string that identifies the Connect cluster group this worker belongs to. Example: `connect`.
+     * A unique string that identifies the Connect cluster group this worker belongs to. Maximum length: `249`. Example: `connect`.
      */
     groupId?: pulumi.Input<string | undefined>;
     /**
-     * The name of the topic where connector and task configuration offsets are stored.This must be the same for all workers with the same group_id. Example: `__connect_offsets`.
+     * The name of the topic where connector and task configuration offsets are stored.This must be the same for all workers with the same `groupId`. Maximum length: `249`. Example: `__connect_offsets`.
      */
     offsetStorageTopic?: pulumi.Input<string | undefined>;
     /**
-     * The name of the topic where connector and task configuration status updates are stored.This must be the same for all workers with the same group_id. Example: `__connect_status`.
+     * The name of the topic where connector and task configuration status updates are stored.This must be the same for all workers with the same `groupId`. Maximum length: `249`. Example: `__connect_status`.
      */
     statusStorageTopic?: pulumi.Input<string | undefined>;
 }
 
 export interface ServiceIntegrationKafkaLogsUserConfig {
     /**
-     * Topic name. Example: `mytopic`.
+     * Topic name. Length must be between `1` and `249`. Example: `mytopic`.
      */
     kafkaTopic: pulumi.Input<string>;
     /**
-     * The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent.
+     * The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent. The possible values are `HOSTNAME`, `PRIORITY`, `REALTIME_TIMESTAMP`, `SYSTEMD_UNIT` and `serviceName`.
      */
     selectedLogFields?: pulumi.Input<pulumi.Input<string>[] | undefined>;
 }
 
 export interface ServiceIntegrationKafkaMirrormakerUserConfig {
     /**
-     * The alias under which the Kafka cluster is known to MirrorMaker. Can contain the following symbols: ASCII alphanumerics, `.`, `_`, and `-`. Example: `kafka-abc`.
+     * The alias under which the Kafka cluster is known to MirrorMaker. Can contain the following symbols: ASCII alphanumerics, `.`, `_`, and `-`. Maximum length: `128`. Must match pattern: `^[a-zA-Z0-9_.-]+$`. Example: `kafka-abc`.
      */
     clusterAlias?: pulumi.Input<string | undefined>;
     /**
@@ -10028,93 +12688,93 @@ export interface ServiceIntegrationKafkaMirrormakerUserConfig {
 
 export interface ServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormaker {
     /**
-     * Enum: `earliest`, `latest`. Set where consumer starts to consume data. Value `earliest`: Start replication from the earliest offset. Value `latest`: Start replication from the latest offset. Default is `earliest`.
+     * Set where consumer starts to consume data. Value `earliest`: Start replication from the earliest offset. Value `latest`: Start replication from the latest offset. Default is `earliest`. The possible values are `earliest` and `latest`.
      */
     consumerAutoOffsetReset?: pulumi.Input<string | undefined>;
     /**
-     * The maximum amount of data the server should return for a fetch request. Default is `52428800` (50MiB).
+     * The maximum amount of data the server should return for a fetch request. Default is `52428800` (50MiB). Maximum value: `104857600`.
      */
     consumerFetchMaxBytes?: pulumi.Input<number | undefined>;
     /**
-     * The maximum amount of time the server will block before answering the fetch request if there isn't sufficient data to immediately satisfy `consumerFetchMinBytes`. Default is `500`.
+     * The maximum amount of time the server will block before answering the fetch request if there isn't sufficient data to immediately satisfy `consumerFetchMinBytes`. Default is `500`. Maximum value: `600000`.
      */
     consumerFetchMaxWaitMs?: pulumi.Input<number | undefined>;
     /**
-     * The minimum amount of data the server should return for a fetch request. Default is `1`. Example: `1024`.
+     * The minimum amount of data the server should return for a fetch request. Default is `1`. Value must be between `1` and `5242880`. Example: `1024`.
      */
     consumerFetchMinBytes?: pulumi.Input<number | undefined>;
     /**
-     * The maximum amount of data per partition the server will return. Default is `1048576` (1MiB).
+     * The maximum amount of data per partition the server will return. Default is `1048576` (1MiB). Maximum value: `104857600`.
      */
     consumerMaxPartitionFetchBytes?: pulumi.Input<number | undefined>;
     /**
-     * Set consumer max.poll.records. Default is `500`.
+     * Set consumer `max.poll.records`. Default is `500`. Value must be between `100` and `20000`.
      */
     consumerMaxPollRecords?: pulumi.Input<number | undefined>;
     /**
-     * The size of the TCP receive buffer (SO_RCVBUF) to use when reading data. Default is `65536` (64KiB). `-1` uses the OS default.
+     * The size of the TCP receive buffer (`SO_RCVBUF`) to use when reading data. Default is `65536` (64KiB). `-1` uses the OS default. Maximum value: `104857600`.
      */
     consumerReceiveBufferBytes?: pulumi.Input<number | undefined>;
     /**
-     * The maximum time the client will wait for a response to a request. Default is `30000` (30s).
+     * The maximum time the client will wait for a response to a request. Default is `30000` (30s). Maximum value: `600000`.
      */
     consumerRequestTimeoutMs?: pulumi.Input<number | undefined>;
     /**
-     * The batch size in bytes producer will attempt to collect before publishing to broker. Default is `16384` (16KiB).
+     * The batch size in bytes producer will attempt to collect before publishing to broker. Default is `16384` (16KiB). Maximum value: `5242880`.
      */
     producerBatchSize?: pulumi.Input<number | undefined>;
     /**
-     * The amount of bytes producer can use for buffering data before publishing to broker. Default is `33554432` (32MiB).
+     * The amount of bytes producer can use for buffering data before publishing to broker. Default is `33554432` (32MiB). Value must be between `5242880` and `134217728`.
      */
     producerBufferMemory?: pulumi.Input<number | undefined>;
     /**
-     * Enum: `gzip`, `lz4`, `none`, `snappy`, `zstd`. Specify the default compression type for producers. This configuration accepts the standard compression codecs (`gzip`, `snappy`, `lz4`, `zstd`). It additionally accepts `none` which is the default and equivalent to no compression.
+     * Specify the default compression type for producers. This configuration accepts the standard compression codecs (`gzip`, `snappy`, `lz4`, `zstd`). It additionally accepts `none` which is the default and equivalent to no compression. The possible values are `gzip`, `lz4`, `none`, `snappy` and `zstd`.
      */
     producerCompressionType?: pulumi.Input<string | undefined>;
     /**
-     * The linger time (ms) for waiting new data to arrive for publishing. Default is `0`. Example: `100`.
+     * The linger time (ms) for waiting new data to arrive for publishing. Default is `0`. Maximum value: `5000`. Example: `100`.
      */
     producerLingerMs?: pulumi.Input<number | undefined>;
     /**
-     * The maximum request size in bytes. Default is `1048576` (1MiB).
+     * The maximum request size in bytes. Default is `1048576` (1MiB). Maximum value: `268435456`.
      */
     producerMaxRequestSize?: pulumi.Input<number | undefined>;
     /**
-     * The maximum time the client will wait for a response to a request. Default is `30000` (30s).
+     * The maximum time the client will wait for a response to a request. Default is `30000` (30s). Maximum value: `600000`.
      */
     producerRequestTimeoutMs?: pulumi.Input<number | undefined>;
     /**
-     * The size of the TCP send buffer (SO_SNDBUF) to use when sending data. Default is `131072` (128KiB). `-1` uses the OS default.
+     * The size of the TCP send buffer (`SO_SNDBUF`) to use when sending data. Default is `131072` (128KiB). `-1` uses the OS default. Maximum value: `104857600`.
      */
     producerSendBufferBytes?: pulumi.Input<number | undefined>;
 }
 
 export interface ServiceIntegrationLogsUserConfig {
     /**
-     * Elasticsearch index retention limit. Default: `3`.
+     * Elasticsearch index retention limit. Value must be between `1` and `10000`. The default value is `3`.
      */
     elasticsearchIndexDaysMax?: pulumi.Input<number | undefined>;
     /**
-     * Elasticsearch index prefix. Default: `logs`.
+     * Elasticsearch index prefix. Length must be between `1` and `1024`. Must match pattern: `^[a-z0-9][a-z0-9-_.]+$`. The default value is `logs`.
      */
     elasticsearchIndexPrefix?: pulumi.Input<string | undefined>;
     /**
-     * The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent.
+     * The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent. The possible values are `HOSTNAME`, `PRIORITY`, `REALTIME_TIMESTAMP`, `SYSTEMD_UNIT` and `serviceName`.
      */
     selectedLogFields?: pulumi.Input<pulumi.Input<string>[] | undefined>;
 }
 
 export interface ServiceIntegrationMetricsUserConfig {
     /**
-     * Name of the database where to store metric datapoints. Only affects PostgreSQL destinations. Defaults to `metrics`. Note that this must be the same for all metrics integrations that write data to the same PostgreSQL service.
+     * Name of the database where to store metric datapoints. Only affects PostgreSQL destinations. Defaults to `metrics`. Note that this must be the same for all metrics integrations that write data to the same PostgreSQL service. Maximum length: `40`. Must match pattern: `^[_A-Za-z0-9][-_A-Za-z0-9]{0,39}$`.
      */
     database?: pulumi.Input<string | undefined>;
     /**
-     * Number of days to keep old metrics. Only affects PostgreSQL destinations. Set to 0 for no automatic cleanup. Defaults to 30 days.
+     * Number of days to keep old metrics. Only affects PostgreSQL destinations. Set to 0 for no automatic cleanup. Defaults to 30 days. Maximum value: `10000`.
      */
     retentionDays?: pulumi.Input<number | undefined>;
     /**
-     * Name of a user that can be used to read metrics. This will be used for Grafana integration (if enabled) to prevent Grafana users from making undesired changes. Only affects PostgreSQL destinations. Defaults to `metricsReader`. Note that this must be the same for all metrics integrations that write data to the same PostgreSQL service.
+     * Name of a user that can be used to read metrics. This will be used for Grafana integration (if enabled) to prevent Grafana users from making undesired changes. Only affects PostgreSQL destinations. Defaults to `metricsReader`. Note that this must be the same for all metrics integrations that write data to the same PostgreSQL service. Maximum length: `40`. Must match pattern: `^[_A-Za-z0-9][-._A-Za-z0-9]{0,39}$`.
      */
     roUsername?: pulumi.Input<string | undefined>;
     /**
@@ -10122,7 +12782,7 @@ export interface ServiceIntegrationMetricsUserConfig {
      */
     sourceMysql?: pulumi.Input<inputs.ServiceIntegrationMetricsUserConfigSourceMysql | undefined>;
     /**
-     * Name of the user used to write metrics. Only affects PostgreSQL destinations. Defaults to `metricsWriter`. Note that this must be the same for all metrics integrations that write data to the same PostgreSQL service.
+     * Name of the user used to write metrics. Only affects PostgreSQL destinations. Defaults to `metricsWriter`. Note that this must be the same for all metrics integrations that write data to the same PostgreSQL service. Maximum length: `40`. Must match pattern: `^[_A-Za-z0-9][-._A-Za-z0-9]{0,39}$`.
      */
     username?: pulumi.Input<string | undefined>;
 }
@@ -10136,31 +12796,31 @@ export interface ServiceIntegrationMetricsUserConfigSourceMysql {
 
 export interface ServiceIntegrationMetricsUserConfigSourceMysqlTelegraf {
     /**
-     * Gather metrics from PERFORMANCE*SCHEMA.EVENT*WAITS.
+     * Gather metrics from `PERFORMANCE_SCHEMA.EVENT_WAITS`.
      */
     gatherEventWaits?: pulumi.Input<boolean | undefined>;
     /**
-     * Gather metrics from PERFORMANCE*SCHEMA.FILE*SUMMARY*BY*EVENT_NAME.
+     * Gather metrics from `PERFORMANCE_SCHEMA.FILE_SUMMARY_BY_EVENT_NAME`.
      */
     gatherFileEventsStats?: pulumi.Input<boolean | undefined>;
     /**
-     * Gather metrics from PERFORMANCE*SCHEMA.TABLE*IO*WAITS*SUMMARY*BY*INDEX_USAGE.
+     * Gather metrics from `PERFORMANCE_SCHEMA.TABLE_IO_WAITS_SUMMARY_BY_INDEX_USAGE`.
      */
     gatherIndexIoWaits?: pulumi.Input<boolean | undefined>;
     /**
-     * Gather autoIncrement columns and max values from information schema.
+     * Gather `autoIncrement` columns and max values from information schema.
      */
     gatherInfoSchemaAutoInc?: pulumi.Input<boolean | undefined>;
     /**
-     * Gather metrics from INFORMATION*SCHEMA.INNODB*METRICS.
+     * Gather metrics from `INFORMATION_SCHEMA.INNODB_METRICS`.
      */
     gatherInnodbMetrics?: pulumi.Input<boolean | undefined>;
     /**
-     * Gather metrics from PERFORMANCE*SCHEMA.EVENTS*STATEMENTS*SUMMARY*BY_DIGEST.
+     * Gather metrics from `PERFORMANCE_SCHEMA.EVENTS_STATEMENTS_SUMMARY_BY_DIGEST`.
      */
     gatherPerfEventsStatements?: pulumi.Input<boolean | undefined>;
     /**
-     * Gather thread state counts from INFORMATION_SCHEMA.PROCESSLIST.
+     * Gather thread state counts from `INFORMATION_SCHEMA.PROCESSLIST`.
      */
     gatherProcessList?: pulumi.Input<boolean | undefined>;
     /**
@@ -10172,27 +12832,27 @@ export interface ServiceIntegrationMetricsUserConfigSourceMysqlTelegraf {
      */
     gatherSlaveStatus?: pulumi.Input<boolean | undefined>;
     /**
-     * Gather metrics from PERFORMANCE*SCHEMA.TABLE*IO*WAITS*SUMMARY*BY*TABLE.
+     * Gather metrics from `PERFORMANCE_SCHEMA.TABLE_IO_WAITS_SUMMARY_BY_TABLE`.
      */
     gatherTableIoWaits?: pulumi.Input<boolean | undefined>;
     /**
-     * Gather metrics from PERFORMANCE*SCHEMA.TABLE*LOCK_WAITS.
+     * Gather metrics from `PERFORMANCE_SCHEMA.TABLE_LOCK_WAITS`.
      */
     gatherTableLockWaits?: pulumi.Input<boolean | undefined>;
     /**
-     * Gather metrics from INFORMATION_SCHEMA.TABLES.
+     * Gather metrics from `INFORMATION_SCHEMA.TABLES`.
      */
     gatherTableSchema?: pulumi.Input<boolean | undefined>;
     /**
-     * Truncates digest text from perf*events*statements into this many characters. Example: `120`.
+     * Truncates digest text from `perfEventsStatements` into this many characters. Value must be between `1` and `2048`. Example: `120`.
      */
     perfEventsStatementsDigestTextLimit?: pulumi.Input<number | undefined>;
     /**
-     * Limits metrics from perf*events*statements. Example: `250`.
+     * Limits metrics from `perfEventsStatements`. Value must be between `1` and `4000`. Example: `250`.
      */
     perfEventsStatementsLimit?: pulumi.Input<number | undefined>;
     /**
-     * Only include perf*events*statements whose last seen is less than this many seconds. Example: `86400`.
+     * Only include `perfEventsStatements` whose last seen is less than this many seconds. Value must be between `1` and `2592000`. Example: `86400`.
      */
     perfEventsStatementsTimeLimit?: pulumi.Input<number | undefined>;
 }
@@ -10213,31 +12873,31 @@ export interface ServiceIntegrationPrometheusUserConfigSourceMysql {
 
 export interface ServiceIntegrationPrometheusUserConfigSourceMysqlTelegraf {
     /**
-     * Gather metrics from PERFORMANCE*SCHEMA.EVENT*WAITS.
+     * Gather metrics from `PERFORMANCE_SCHEMA.EVENT_WAITS`.
      */
     gatherEventWaits?: pulumi.Input<boolean | undefined>;
     /**
-     * Gather metrics from PERFORMANCE*SCHEMA.FILE*SUMMARY*BY*EVENT_NAME.
+     * Gather metrics from `PERFORMANCE_SCHEMA.FILE_SUMMARY_BY_EVENT_NAME`.
      */
     gatherFileEventsStats?: pulumi.Input<boolean | undefined>;
     /**
-     * Gather metrics from PERFORMANCE*SCHEMA.TABLE*IO*WAITS*SUMMARY*BY*INDEX_USAGE.
+     * Gather metrics from `PERFORMANCE_SCHEMA.TABLE_IO_WAITS_SUMMARY_BY_INDEX_USAGE`.
      */
     gatherIndexIoWaits?: pulumi.Input<boolean | undefined>;
     /**
-     * Gather autoIncrement columns and max values from information schema.
+     * Gather `autoIncrement` columns and max values from information schema.
      */
     gatherInfoSchemaAutoInc?: pulumi.Input<boolean | undefined>;
     /**
-     * Gather metrics from INFORMATION*SCHEMA.INNODB*METRICS.
+     * Gather metrics from `INFORMATION_SCHEMA.INNODB_METRICS`.
      */
     gatherInnodbMetrics?: pulumi.Input<boolean | undefined>;
     /**
-     * Gather metrics from PERFORMANCE*SCHEMA.EVENTS*STATEMENTS*SUMMARY*BY_DIGEST.
+     * Gather metrics from `PERFORMANCE_SCHEMA.EVENTS_STATEMENTS_SUMMARY_BY_DIGEST`.
      */
     gatherPerfEventsStatements?: pulumi.Input<boolean | undefined>;
     /**
-     * Gather thread state counts from INFORMATION_SCHEMA.PROCESSLIST.
+     * Gather thread state counts from `INFORMATION_SCHEMA.PROCESSLIST`.
      */
     gatherProcessList?: pulumi.Input<boolean | undefined>;
     /**
@@ -10249,27 +12909,27 @@ export interface ServiceIntegrationPrometheusUserConfigSourceMysqlTelegraf {
      */
     gatherSlaveStatus?: pulumi.Input<boolean | undefined>;
     /**
-     * Gather metrics from PERFORMANCE*SCHEMA.TABLE*IO*WAITS*SUMMARY*BY*TABLE.
+     * Gather metrics from `PERFORMANCE_SCHEMA.TABLE_IO_WAITS_SUMMARY_BY_TABLE`.
      */
     gatherTableIoWaits?: pulumi.Input<boolean | undefined>;
     /**
-     * Gather metrics from PERFORMANCE*SCHEMA.TABLE*LOCK_WAITS.
+     * Gather metrics from `PERFORMANCE_SCHEMA.TABLE_LOCK_WAITS`.
      */
     gatherTableLockWaits?: pulumi.Input<boolean | undefined>;
     /**
-     * Gather metrics from INFORMATION_SCHEMA.TABLES.
+     * Gather metrics from `INFORMATION_SCHEMA.TABLES`.
      */
     gatherTableSchema?: pulumi.Input<boolean | undefined>;
     /**
-     * Truncates digest text from perf*events*statements into this many characters. Example: `120`.
+     * Truncates digest text from `perfEventsStatements` into this many characters. Value must be between `1` and `2048`. Example: `120`.
      */
     perfEventsStatementsDigestTextLimit?: pulumi.Input<number | undefined>;
     /**
-     * Limits metrics from perf*events*statements. Example: `250`.
+     * Limits metrics from `perfEventsStatements`. Value must be between `1` and `4000`. Example: `250`.
      */
     perfEventsStatementsLimit?: pulumi.Input<number | undefined>;
     /**
-     * Only include perf*events*statements whose last seen is less than this many seconds. Example: `86400`.
+     * Only include `perfEventsStatements` whose last seen is less than this many seconds. Value must be between `1` and `2592000`. Example: `86400`.
      */
     perfEventsStatementsTimeLimit?: pulumi.Input<number | undefined>;
 }
@@ -10279,6 +12939,35 @@ export interface ServiceIntegrationRsyslogUserConfig {
      * Per-service override for escaping embedded newlines in log messages. When set, it overrides the rsyslog endpoint setting for this service. When unset, the endpoint setting applies.
      */
     escapeNewlines?: pulumi.Input<boolean | undefined>;
+    /**
+     * Per-service override for octet-counted framing (RFC 6587 section `3.4.1`). When set, it overrides the rsyslog endpoint setting for this service. When unset, the endpoint setting applies.
+     */
+    octetCountedFraming?: pulumi.Input<boolean | undefined>;
+}
+
+export interface ServiceIntegrationTimeouts {
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+     */
+    create?: pulumi.Input<string | undefined>;
+    /**
+     * Timeout for all operations. Deprecated, use operation-specific timeouts instead.
+     *
+     * @deprecated Use operation-specific timeouts instead. This field will be removed in the next major version.
+     */
+    default?: pulumi.Input<string | undefined>;
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+     */
+    delete?: pulumi.Input<string | undefined>;
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+     */
+    read?: pulumi.Input<string | undefined>;
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+     */
+    update?: pulumi.Input<string | undefined>;
 }
 
 export interface StaticIpTimeouts {
@@ -10492,22 +13181,22 @@ export interface ThanosThanosUserConfigIpFilterObject {
 
 export interface ThanosThanosUserConfigPrivateAccess {
     /**
-     * Allow clients to connect to queryFrontend with a DNS name that always resolves to the service's private IP addresses. Only available in certain network locations.
+     * Allow clients to connect to `queryFrontend` with a DNS name that always resolves to the service's private IP addresses. Only available in certain network locations.
      */
     queryFrontend?: pulumi.Input<boolean | undefined>;
     /**
-     * Allow clients to connect to receiverRouting with a DNS name that always resolves to the service's private IP addresses. Only available in certain network locations.
+     * Allow clients to connect to `receiverRouting` with a DNS name that always resolves to the service's private IP addresses. Only available in certain network locations.
      */
     receiverRouting?: pulumi.Input<boolean | undefined>;
 }
 
 export interface ThanosThanosUserConfigPrivatelinkAccess {
     /**
-     * Enable query_frontend.
+     * Enable `queryFrontend`.
      */
     queryFrontend?: pulumi.Input<boolean | undefined>;
     /**
-     * Enable receiver_routing.
+     * Enable `receiverRouting`.
      */
     receiverRouting?: pulumi.Input<boolean | undefined>;
 }
@@ -10522,15 +13211,15 @@ export interface ThanosThanosUserConfigPublicAccess {
      */
     query?: pulumi.Input<boolean | undefined>;
     /**
-     * Allow clients to connect to queryFrontend from the public internet for service nodes that are in a project VPC or another type of private network.
+     * Allow clients to connect to `queryFrontend` from the public internet for service nodes that are in a project VPC or another type of private network.
      */
     queryFrontend?: pulumi.Input<boolean | undefined>;
     /**
-     * Allow clients to connect to receiverIngesting from the public internet for service nodes that are in a project VPC or another type of private network.
+     * Allow clients to connect to `receiverIngesting` from the public internet for service nodes that are in a project VPC or another type of private network.
      */
     receiverIngesting?: pulumi.Input<boolean | undefined>;
     /**
-     * Allow clients to connect to receiverRouting from the public internet for service nodes that are in a project VPC or another type of private network.
+     * Allow clients to connect to `receiverRouting` from the public internet for service nodes that are in a project VPC or another type of private network.
      */
     receiverRouting?: pulumi.Input<boolean | undefined>;
     /**
@@ -10561,11 +13250,11 @@ export interface ThanosThanosUserConfigQuery {
      */
     queryTimeout?: pulumi.Input<string | undefined>;
     /**
-     * The maximum samples allowed for a single Series request. The Series call fails if this limit is exceeded. Set to 0 for no limit. NOTE: For efficiency, the limit is internally implemented as 'chunks limit' considering each chunk contains a maximum of 120 samples. The default value is 100 * store.limits.request-series. Default: `0`.
+     * The maximum samples allowed for a single Series request. The Series call fails if this limit is exceeded. Set to 0 for no limit. NOTE: For efficiency, the limit is internally implemented as 'chunks limit' considering each chunk contains a maximum of 120 samples. The default value is 100 `*` store.limits.request-series. Default: `0`.
      */
     storeLimitsRequestSamples?: pulumi.Input<number | undefined>;
     /**
-     * The maximum series allowed for a single Series request. The Series call fails if this limit is exceeded. Set to 0 for no limit. The default value is 1000 * cpu_count. Default: `0`.
+     * The maximum series allowed for a single Series request. The Series call fails if this limit is exceeded. Set to 0 for no limit. The default value is 1000 `*` `cpuCount`. Default: `0`.
      */
     storeLimitsRequestSeries?: pulumi.Input<number | undefined>;
 }
@@ -10817,7 +13506,7 @@ export interface ValkeyValkeyUserConfig {
      */
     staticIps?: pulumi.Input<boolean | undefined>;
     /**
-     * Enum: `allchannels`, `resetchannels`. Determines default pub/sub channels' ACL for new users if ACL is not supplied. When this option is not defined, allChannels is assumed to keep backward compatibility. This option doesn't affect Valkey configuration acl-pubsub-default.
+     * Enum: `allchannels`, `resetchannels`. Determines default pub/sub channels' ACL for new users if ACL is not supplied. When this option is not defined, `allChannels` is assumed to keep backward compatibility. This option doesn't affect Valkey configuration acl-pubsub-default.
      */
     valkeyAclChannelsDefault?: pulumi.Input<string | undefined>;
     /**
@@ -10837,7 +13526,19 @@ export interface ValkeyValkeyUserConfig {
      */
     valkeyActivedefrag?: pulumi.Input<boolean | undefined>;
     /**
-     * Set Valkey IO thread count. Changing this will cause a restart of the Valkey service. Example: `1`.
+     * Percentage of key accesses sampled for hot key detection. Lower values reduce overhead at the cost of accuracy. Only takes effect when `valkeyHotkeysTopK` is above 0. Defaults to 1. Requires Valkey `9.2` or later.
+     */
+    valkeyHotkeysSamplingPercentage?: pulumi.Input<number | undefined>;
+    /**
+     * Number of hottest keys to track and report with the HOTKEYS GET command. 0 disables hot key detection. Requires Valkey `9.2` or later.
+     */
+    valkeyHotkeysTopK?: pulumi.Input<number | undefined>;
+    /**
+     * Length of the hot key reporting window in seconds. HOTKEYS GET reports the last completed window. Only takes effect when `valkeyHotkeysTopK` is above 0. Defaults to 1. Requires Valkey `9.2` or later.
+     */
+    valkeyHotkeysWindowSeconds?: pulumi.Input<number | undefined>;
+    /**
+     * Set Valkey IO thread count. On Valkey `9.0` and later, changes are applied without a restart. On Valkey `8.1`, changing this replaces the service nodes. Example: `1`.
      */
     valkeyIoThreads?: pulumi.Input<number | undefined>;
     /**
@@ -10852,6 +13553,10 @@ export interface ValkeyValkeyUserConfig {
      * Enum: `allkeys-lfu`, `allkeys-lru`, `allkeys-random`, `noeviction`, `volatile-lfu`, `volatile-lru`, `volatile-random`, `volatile-ttl`. Valkey maxmemory-policy. Default: `noeviction`.
      */
     valkeyMaxmemoryPolicy?: pulumi.Input<string | undefined>;
+    /**
+     * Modules loaded by the service. `json` is available on all versions, `bloom` and `search` require Valkey 9 or later. Removing a module that still holds data is rejected. Changing the list replaces the service nodes.
+     */
+    valkeyModulesEnableds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Set notify-keyspace-events option.
      */
@@ -10877,7 +13582,7 @@ export interface ValkeyValkeyUserConfig {
      */
     valkeyTimeout?: pulumi.Input<number | undefined>;
     /**
-     * Enum: `8.1`, `9.0`, `9.1`, and newer. Valkey major version.
+     * Enum: `8.1`, `9.0`, `9.1`, `9.2`, and newer. Valkey major version.
      */
     valkeyVersion?: pulumi.Input<string | undefined>;
 }
@@ -10911,7 +13616,7 @@ export interface ValkeyValkeyUserConfigMigration {
      */
     ignoreRoles?: pulumi.Input<string | undefined>;
     /**
-     * Enum: `dump`, `replication`. The migration method to be used (currently supported only by Redis, Dragonfly, MySQL and PostgreSQL service types).
+     * Enum: `dump`, `replication`. The migration method to be used (currently supported only by Redis, MySQL and PostgreSQL service types).
      */
     method?: pulumi.Input<string | undefined>;
     /**

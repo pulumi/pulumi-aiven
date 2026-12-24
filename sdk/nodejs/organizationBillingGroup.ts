@@ -15,9 +15,11 @@ import * as utilities from "./utilities";
  * import * as pulumi from "@pulumi/pulumi";
  * import * as aiven from "@pulumi/aiven";
  *
- * const exampleOrganization = new aiven.Organization("example", {name: "Aiven Ltd"});
+ * const example = aiven.getOrganization({
+ *     name: "Aiven Ltd",
+ * });
  * const exampleOrganizationAddress = new aiven.OrganizationAddress("example", {
- *     organizationId: exampleOrganization.id,
+ *     organizationId: example.then(example => example.id),
  *     addressLines: [
  *         "Street 1",
  *         "Street 2",
@@ -26,7 +28,7 @@ import * as utilities from "./utilities";
  *     countryCode: "FI",
  *     name: "Aiven Oy",
  * });
- * const example = new aiven.OrganizationBillingGroup("example", {
+ * const exampleOrganizationBillingGroup = new aiven.OrganizationBillingGroup("example", {
  *     paymentMethod: {
  *         paymentMethodId: "pm4b1ff1ceeaa",
  *         paymentMethodType: "credit_card",
@@ -37,7 +39,7 @@ import * as utilities from "./utilities";
  *     billingEmails: [{
  *         email: "jane@example.com",
  *     }],
- *     organizationId: exampleOrganization.id,
+ *     organizationId: example.then(example => example.id),
  *     billingAddressId: exampleOrganizationAddress.addressId,
  *     shippingAddressId: exampleOrganizationAddress.addressId,
  *     billingGroupName: "Default billing group for the organization",
@@ -51,6 +53,8 @@ import * as utilities from "./utilities";
  * ```sh
  * $ pulumi import aiven:index/organizationBillingGroup:OrganizationBillingGroup example ORGANIZATION_ID/BILLING_GROUP_ID
  * ```
+ *
+ * With Terraform 1.12 or later, you can also import using resource identity:
  */
 export class OrganizationBillingGroup extends pulumi.CustomResource {
     /**
@@ -96,11 +100,11 @@ export class OrganizationBillingGroup extends pulumi.CustomResource {
      */
     declare public readonly billingAddressId: pulumi.Output<string>;
     /**
-     * List of billing contact emails.
+     * List of billing contact emails
      */
     declare public readonly billingContactEmails: pulumi.Output<outputs.OrganizationBillingGroupBillingContactEmail[]>;
     /**
-     * List of billing contact emails.
+     * List of billing contact emails
      */
     declare public readonly billingEmails: pulumi.Output<outputs.OrganizationBillingGroupBillingEmail[]>;
     /**
@@ -124,7 +128,7 @@ export class OrganizationBillingGroup extends pulumi.CustomResource {
      */
     declare public readonly organizationId: pulumi.Output<string>;
     /**
-     * Payment method.
+     * Payment method
      */
     declare public readonly paymentMethod: pulumi.Output<outputs.OrganizationBillingGroupPaymentMethod>;
     /**
@@ -212,11 +216,11 @@ export interface OrganizationBillingGroupState {
      */
     billingAddressId?: pulumi.Input<string | undefined>;
     /**
-     * List of billing contact emails.
+     * List of billing contact emails
      */
     billingContactEmails?: pulumi.Input<pulumi.Input<inputs.OrganizationBillingGroupBillingContactEmail>[] | undefined>;
     /**
-     * List of billing contact emails.
+     * List of billing contact emails
      */
     billingEmails?: pulumi.Input<pulumi.Input<inputs.OrganizationBillingGroupBillingEmail>[] | undefined>;
     /**
@@ -240,7 +244,7 @@ export interface OrganizationBillingGroupState {
      */
     organizationId?: pulumi.Input<string | undefined>;
     /**
-     * Payment method.
+     * Payment method
      */
     paymentMethod?: pulumi.Input<inputs.OrganizationBillingGroupPaymentMethod | undefined>;
     /**
@@ -263,11 +267,11 @@ export interface OrganizationBillingGroupArgs {
      */
     billingAddressId: pulumi.Input<string>;
     /**
-     * List of billing contact emails.
+     * List of billing contact emails
      */
     billingContactEmails: pulumi.Input<pulumi.Input<inputs.OrganizationBillingGroupBillingContactEmail>[]>;
     /**
-     * List of billing contact emails.
+     * List of billing contact emails
      */
     billingEmails: pulumi.Input<pulumi.Input<inputs.OrganizationBillingGroupBillingEmail>[]>;
     /**
@@ -283,7 +287,7 @@ export interface OrganizationBillingGroupArgs {
      */
     organizationId: pulumi.Input<string>;
     /**
-     * Payment method.
+     * Payment method
      */
     paymentMethod: pulumi.Input<inputs.OrganizationBillingGroupPaymentMethod>;
     /**

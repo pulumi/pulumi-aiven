@@ -28,14 +28,14 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			exampleOrganization, err := aiven.NewOrganization(ctx, "example", &aiven.OrganizationArgs{
-//				Name: pulumi.String("Aiven Ltd"),
-//			})
+//			example, err := aiven.GetOrganization(ctx, &aiven.LookupOrganizationArgs{
+//				Name: pulumi.StringRef("Aiven Ltd"),
+//			}, nil)
 //			if err != nil {
 //				return err
 //			}
 //			exampleOrganizationAddress, err := aiven.NewOrganizationAddress(ctx, "example", &aiven.OrganizationAddressArgs{
-//				OrganizationId: exampleOrganization.ID(),
+//				OrganizationId: pulumi.String(example.Id),
 //				AddressLines: pulumi.StringArray{
 //					pulumi.String("Street 1"),
 //					pulumi.String("Street 2"),
@@ -62,7 +62,7 @@ import (
 //						Email: pulumi.String("jane@example.com"),
 //					},
 //				},
-//				OrganizationId:    exampleOrganization.ID(),
+//				OrganizationId:    pulumi.String(example.Id),
 //				BillingAddressId:  exampleOrganizationAddress.AddressId,
 //				ShippingAddressId: exampleOrganizationAddress.AddressId,
 //				BillingGroupName:  pulumi.String("Default billing group for the organization"),
@@ -83,14 +83,16 @@ import (
 // ```sh
 // $ pulumi import aiven:index/organizationBillingGroup:OrganizationBillingGroup example ORGANIZATION_ID/BILLING_GROUP_ID
 // ```
+//
+// With Terraform 1.12 or later, you can also import using resource identity:
 type OrganizationBillingGroup struct {
 	pulumi.CustomResourceState
 
 	// Billing address ID. Maximum length: `36`.
 	BillingAddressId pulumi.StringOutput `pulumi:"billingAddressId"`
-	// List of billing contact emails.
+	// List of billing contact emails
 	BillingContactEmails OrganizationBillingGroupBillingContactEmailArrayOutput `pulumi:"billingContactEmails"`
-	// List of billing contact emails.
+	// List of billing contact emails
 	BillingEmails OrganizationBillingGroupBillingEmailArrayOutput `pulumi:"billingEmails"`
 	// Billing group ID.
 	BillingGroupId pulumi.StringOutput `pulumi:"billingGroupId"`
@@ -102,7 +104,7 @@ type OrganizationBillingGroup struct {
 	CustomInvoiceText pulumi.StringPtrOutput `pulumi:"customInvoiceText"`
 	// ID of an organization. Maximum length: `36`. Changing this property forces recreation of the resource.
 	OrganizationId pulumi.StringOutput `pulumi:"organizationId"`
-	// Payment method.
+	// Payment method
 	PaymentMethod OrganizationBillingGroupPaymentMethodOutput `pulumi:"paymentMethod"`
 	// Shipping address ID. Maximum length: `36`.
 	ShippingAddressId pulumi.StringOutput                       `pulumi:"shippingAddressId"`
@@ -164,9 +166,9 @@ func GetOrganizationBillingGroup(ctx *pulumi.Context,
 type organizationBillingGroupState struct {
 	// Billing address ID. Maximum length: `36`.
 	BillingAddressId *string `pulumi:"billingAddressId"`
-	// List of billing contact emails.
+	// List of billing contact emails
 	BillingContactEmails []OrganizationBillingGroupBillingContactEmail `pulumi:"billingContactEmails"`
-	// List of billing contact emails.
+	// List of billing contact emails
 	BillingEmails []OrganizationBillingGroupBillingEmail `pulumi:"billingEmails"`
 	// Billing group ID.
 	BillingGroupId *string `pulumi:"billingGroupId"`
@@ -178,7 +180,7 @@ type organizationBillingGroupState struct {
 	CustomInvoiceText *string `pulumi:"customInvoiceText"`
 	// ID of an organization. Maximum length: `36`. Changing this property forces recreation of the resource.
 	OrganizationId *string `pulumi:"organizationId"`
-	// Payment method.
+	// Payment method
 	PaymentMethod *OrganizationBillingGroupPaymentMethod `pulumi:"paymentMethod"`
 	// Shipping address ID. Maximum length: `36`.
 	ShippingAddressId *string                           `pulumi:"shippingAddressId"`
@@ -190,9 +192,9 @@ type organizationBillingGroupState struct {
 type OrganizationBillingGroupState struct {
 	// Billing address ID. Maximum length: `36`.
 	BillingAddressId pulumi.StringPtrInput
-	// List of billing contact emails.
+	// List of billing contact emails
 	BillingContactEmails OrganizationBillingGroupBillingContactEmailArrayInput
-	// List of billing contact emails.
+	// List of billing contact emails
 	BillingEmails OrganizationBillingGroupBillingEmailArrayInput
 	// Billing group ID.
 	BillingGroupId pulumi.StringPtrInput
@@ -204,7 +206,7 @@ type OrganizationBillingGroupState struct {
 	CustomInvoiceText pulumi.StringPtrInput
 	// ID of an organization. Maximum length: `36`. Changing this property forces recreation of the resource.
 	OrganizationId pulumi.StringPtrInput
-	// Payment method.
+	// Payment method
 	PaymentMethod OrganizationBillingGroupPaymentMethodPtrInput
 	// Shipping address ID. Maximum length: `36`.
 	ShippingAddressId pulumi.StringPtrInput
@@ -226,9 +228,9 @@ func OrganizationBillingGroupExists(ctx *pulumi.Context,
 type organizationBillingGroupArgs struct {
 	// Billing address ID. Maximum length: `36`.
 	BillingAddressId string `pulumi:"billingAddressId"`
-	// List of billing contact emails.
+	// List of billing contact emails
 	BillingContactEmails []OrganizationBillingGroupBillingContactEmail `pulumi:"billingContactEmails"`
-	// List of billing contact emails.
+	// List of billing contact emails
 	BillingEmails []OrganizationBillingGroupBillingEmail `pulumi:"billingEmails"`
 	// Billing Group Name. Length must be between `1` and `128`.
 	BillingGroupName string `pulumi:"billingGroupName"`
@@ -236,7 +238,7 @@ type organizationBillingGroupArgs struct {
 	CustomInvoiceText *string `pulumi:"customInvoiceText"`
 	// ID of an organization. Maximum length: `36`. Changing this property forces recreation of the resource.
 	OrganizationId string `pulumi:"organizationId"`
-	// Payment method.
+	// Payment method
 	PaymentMethod OrganizationBillingGroupPaymentMethod `pulumi:"paymentMethod"`
 	// Shipping address ID. Maximum length: `36`.
 	ShippingAddressId string                            `pulumi:"shippingAddressId"`
@@ -249,9 +251,9 @@ type organizationBillingGroupArgs struct {
 type OrganizationBillingGroupArgs struct {
 	// Billing address ID. Maximum length: `36`.
 	BillingAddressId pulumi.StringInput
-	// List of billing contact emails.
+	// List of billing contact emails
 	BillingContactEmails OrganizationBillingGroupBillingContactEmailArrayInput
-	// List of billing contact emails.
+	// List of billing contact emails
 	BillingEmails OrganizationBillingGroupBillingEmailArrayInput
 	// Billing Group Name. Length must be between `1` and `128`.
 	BillingGroupName pulumi.StringInput
@@ -259,7 +261,7 @@ type OrganizationBillingGroupArgs struct {
 	CustomInvoiceText pulumi.StringPtrInput
 	// ID of an organization. Maximum length: `36`. Changing this property forces recreation of the resource.
 	OrganizationId pulumi.StringInput
-	// Payment method.
+	// Payment method
 	PaymentMethod OrganizationBillingGroupPaymentMethodInput
 	// Shipping address ID. Maximum length: `36`.
 	ShippingAddressId pulumi.StringInput
@@ -360,14 +362,14 @@ func (o OrganizationBillingGroupOutput) BillingAddressId() pulumi.StringOutput {
 	return o.ApplyT(func(v *OrganizationBillingGroup) pulumi.StringOutput { return v.BillingAddressId }).(pulumi.StringOutput)
 }
 
-// List of billing contact emails.
+// List of billing contact emails
 func (o OrganizationBillingGroupOutput) BillingContactEmails() OrganizationBillingGroupBillingContactEmailArrayOutput {
 	return o.ApplyT(func(v *OrganizationBillingGroup) OrganizationBillingGroupBillingContactEmailArrayOutput {
 		return v.BillingContactEmails
 	}).(OrganizationBillingGroupBillingContactEmailArrayOutput)
 }
 
-// List of billing contact emails.
+// List of billing contact emails
 func (o OrganizationBillingGroupOutput) BillingEmails() OrganizationBillingGroupBillingEmailArrayOutput {
 	return o.ApplyT(func(v *OrganizationBillingGroup) OrganizationBillingGroupBillingEmailArrayOutput {
 		return v.BillingEmails
@@ -399,7 +401,7 @@ func (o OrganizationBillingGroupOutput) OrganizationId() pulumi.StringOutput {
 	return o.ApplyT(func(v *OrganizationBillingGroup) pulumi.StringOutput { return v.OrganizationId }).(pulumi.StringOutput)
 }
 
-// Payment method.
+// Payment method
 func (o OrganizationBillingGroupOutput) PaymentMethod() OrganizationBillingGroupPaymentMethodOutput {
 	return o.ApplyT(func(v *OrganizationBillingGroup) OrganizationBillingGroupPaymentMethodOutput { return v.PaymentMethod }).(OrganizationBillingGroupPaymentMethodOutput)
 }

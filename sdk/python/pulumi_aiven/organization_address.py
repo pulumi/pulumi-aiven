@@ -352,9 +352,9 @@ class OrganizationAddress(pulumi.CustomResource):
         import pulumi
         import pulumi_aiven as aiven
 
-        example_organization = aiven.Organization("example", name="Aiven Ltd")
-        example = aiven.OrganizationAddress("example",
-            organization_id=example_organization.id,
+        example = aiven.get_organization(name="Aiven Ltd")
+        example_organization_address = aiven.OrganizationAddress("example",
+            organization_id=example.id,
             address_lines=[
                 "Street 1",
                 "Street 2",
@@ -371,6 +371,8 @@ class OrganizationAddress(pulumi.CustomResource):
         ```sh
         $ pulumi import aiven:index/organizationAddress:OrganizationAddress example ORGANIZATION_ID/ADDRESS_ID
         ```
+
+        With Terraform 1.12 or later, you can also import using resource identity:
 
 
         :param str resource_name: The name of the resource.
@@ -398,9 +400,9 @@ class OrganizationAddress(pulumi.CustomResource):
         import pulumi
         import pulumi_aiven as aiven
 
-        example_organization = aiven.Organization("example", name="Aiven Ltd")
-        example = aiven.OrganizationAddress("example",
-            organization_id=example_organization.id,
+        example = aiven.get_organization(name="Aiven Ltd")
+        example_organization_address = aiven.OrganizationAddress("example",
+            organization_id=example.id,
             address_lines=[
                 "Street 1",
                 "Street 2",
@@ -417,6 +419,8 @@ class OrganizationAddress(pulumi.CustomResource):
         ```sh
         $ pulumi import aiven:index/organizationAddress:OrganizationAddress example ORGANIZATION_ID/ADDRESS_ID
         ```
+
+        With Terraform 1.12 or later, you can also import using resource identity:
 
 
         :param str resource_name: The name of the resource.

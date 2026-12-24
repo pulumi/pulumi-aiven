@@ -14,38 +14,38 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ServiceIntegrationLogsUserConfig {
     /**
-     * @return Elasticsearch index retention limit. Default: `3`.
+     * @return Elasticsearch index retention limit. Value must be between `1` and `10000`. The default value is `3`.
      * 
      */
     private @Nullable Integer elasticsearchIndexDaysMax;
     /**
-     * @return Elasticsearch index prefix. Default: `logs`.
+     * @return Elasticsearch index prefix. Length must be between `1` and `1024`. Must match pattern: `^[a-z0-9][a-z0-9-_.]+$`. The default value is `logs`.
      * 
      */
     private @Nullable String elasticsearchIndexPrefix;
     /**
-     * @return The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent.
+     * @return The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent. The possible values are `HOSTNAME`, `PRIORITY`, `REALTIME_TIMESTAMP`, `SYSTEMD_UNIT` and `serviceName`.
      * 
      */
     private @Nullable List<String> selectedLogFields;
 
     private ServiceIntegrationLogsUserConfig() {}
     /**
-     * @return Elasticsearch index retention limit. Default: `3`.
+     * @return Elasticsearch index retention limit. Value must be between `1` and `10000`. The default value is `3`.
      * 
      */
     public Optional<Integer> elasticsearchIndexDaysMax() {
         return Optional.ofNullable(this.elasticsearchIndexDaysMax);
     }
     /**
-     * @return Elasticsearch index prefix. Default: `logs`.
+     * @return Elasticsearch index prefix. Length must be between `1` and `1024`. Must match pattern: `^[a-z0-9][a-z0-9-_.]+$`. The default value is `logs`.
      * 
      */
     public Optional<String> elasticsearchIndexPrefix() {
         return Optional.ofNullable(this.elasticsearchIndexPrefix);
     }
     /**
-     * @return The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent.
+     * @return The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent. The possible values are `HOSTNAME`, `PRIORITY`, `REALTIME_TIMESTAMP`, `SYSTEMD_UNIT` and `serviceName`.
      * 
      */
     public List<String> selectedLogFields() {

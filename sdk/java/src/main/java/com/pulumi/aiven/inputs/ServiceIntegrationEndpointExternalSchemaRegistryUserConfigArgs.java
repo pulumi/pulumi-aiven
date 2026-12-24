@@ -17,14 +17,14 @@ public final class ServiceIntegrationEndpointExternalSchemaRegistryUserConfigArg
     public static final ServiceIntegrationEndpointExternalSchemaRegistryUserConfigArgs Empty = new ServiceIntegrationEndpointExternalSchemaRegistryUserConfigArgs();
 
     /**
-     * Enum: `basic`, `none`. Authentication method.
+     * Authentication method. The possible values are `basic` and `none`.
      * 
      */
     @Import(name="authentication", required=true)
     private Output<String> authentication;
 
     /**
-     * @return Enum: `basic`, `none`. Authentication method.
+     * @return Authentication method. The possible values are `basic` and `none`.
      * 
      */
     public Output<String> authentication() {
@@ -32,14 +32,14 @@ public final class ServiceIntegrationEndpointExternalSchemaRegistryUserConfigArg
     }
 
     /**
-     * Basic authentication password. Example: `Zm9vYg==`.
+     * Basic authentication password. Maximum length: `256`. Example: `Zm9vYg==`.
      * 
      */
     @Import(name="basicAuthPassword")
     private @Nullable Output<String> basicAuthPassword;
 
     /**
-     * @return Basic authentication password. Example: `Zm9vYg==`.
+     * @return Basic authentication password. Maximum length: `256`. Example: `Zm9vYg==`.
      * 
      */
     public Optional<Output<String>> basicAuthPassword() {
@@ -47,14 +47,14 @@ public final class ServiceIntegrationEndpointExternalSchemaRegistryUserConfigArg
     }
 
     /**
-     * Basic authentication user name. Example: `avnadmin`.
+     * Basic authentication user name. Maximum length: `256`. Example: `avnadmin`.
      * 
      */
     @Import(name="basicAuthUsername")
     private @Nullable Output<String> basicAuthUsername;
 
     /**
-     * @return Basic authentication user name. Example: `avnadmin`.
+     * @return Basic authentication user name. Maximum length: `256`. Example: `avnadmin`.
      * 
      */
     public Optional<Output<String>> basicAuthUsername() {
@@ -62,14 +62,14 @@ public final class ServiceIntegrationEndpointExternalSchemaRegistryUserConfigArg
     }
 
     /**
-     * Schema Registry URL. Example: `https://schema-registry.kafka.company.com:28419`.
+     * Schema Registry URL. Maximum length: `2048`. Example: `https://schema-registry.kafka.company.com:28419`.
      * 
      */
     @Import(name="url", required=true)
     private Output<String> url;
 
     /**
-     * @return Schema Registry URL. Example: `https://schema-registry.kafka.company.com:28419`.
+     * @return Schema Registry URL. Maximum length: `2048`. Example: `https://schema-registry.kafka.company.com:28419`.
      * 
      */
     public Output<String> url() {
@@ -104,7 +104,7 @@ public final class ServiceIntegrationEndpointExternalSchemaRegistryUserConfigArg
         }
 
         /**
-         * @param authentication Enum: `basic`, `none`. Authentication method.
+         * @param authentication Authentication method. The possible values are `basic` and `none`.
          * 
          * @return builder
          * 
@@ -115,7 +115,7 @@ public final class ServiceIntegrationEndpointExternalSchemaRegistryUserConfigArg
         }
 
         /**
-         * @param authentication Enum: `basic`, `none`. Authentication method.
+         * @param authentication Authentication method. The possible values are `basic` and `none`.
          * 
          * @return builder
          * 
@@ -125,7 +125,7 @@ public final class ServiceIntegrationEndpointExternalSchemaRegistryUserConfigArg
         }
 
         /**
-         * @param basicAuthPassword Basic authentication password. Example: `Zm9vYg==`.
+         * @param basicAuthPassword Basic authentication password. Maximum length: `256`. Example: `Zm9vYg==`.
          * 
          * @return builder
          * 
@@ -136,7 +136,7 @@ public final class ServiceIntegrationEndpointExternalSchemaRegistryUserConfigArg
         }
 
         /**
-         * @param basicAuthPassword Basic authentication password. Example: `Zm9vYg==`.
+         * @param basicAuthPassword Basic authentication password. Maximum length: `256`. Example: `Zm9vYg==`.
          * 
          * @return builder
          * 
@@ -146,7 +146,7 @@ public final class ServiceIntegrationEndpointExternalSchemaRegistryUserConfigArg
         }
 
         /**
-         * @param basicAuthUsername Basic authentication user name. Example: `avnadmin`.
+         * @param basicAuthUsername Basic authentication user name. Maximum length: `256`. Example: `avnadmin`.
          * 
          * @return builder
          * 
@@ -157,7 +157,7 @@ public final class ServiceIntegrationEndpointExternalSchemaRegistryUserConfigArg
         }
 
         /**
-         * @param basicAuthUsername Basic authentication user name. Example: `avnadmin`.
+         * @param basicAuthUsername Basic authentication user name. Maximum length: `256`. Example: `avnadmin`.
          * 
          * @return builder
          * 
@@ -167,7 +167,7 @@ public final class ServiceIntegrationEndpointExternalSchemaRegistryUserConfigArg
         }
 
         /**
-         * @param url Schema Registry URL. Example: `https://schema-registry.kafka.company.com:28419`.
+         * @param url Schema Registry URL. Maximum length: `2048`. Example: `https://schema-registry.kafka.company.com:28419`.
          * 
          * @return builder
          * 
@@ -178,7 +178,7 @@ public final class ServiceIntegrationEndpointExternalSchemaRegistryUserConfigArg
         }
 
         /**
-         * @param url Schema Registry URL. Example: `https://schema-registry.kafka.company.com:28419`.
+         * @param url Schema Registry URL. Maximum length: `2048`. Example: `https://schema-registry.kafka.company.com:28419`.
          * 
          * @return builder
          * 

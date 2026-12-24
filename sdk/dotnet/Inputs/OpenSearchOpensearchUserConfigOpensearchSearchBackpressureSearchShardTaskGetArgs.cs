@@ -13,19 +13,19 @@ namespace Pulumi.Aiven.Inputs
     public sealed class OpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The maximum number of search tasks to cancel in a single iteration of the observer thread. Default is 10.0.
+        /// The maximum number of search tasks to cancel in a single iteration of the observer thread. Default is `10.0`.
         /// </summary>
         [Input("cancellationBurst")]
         public Input<double>? CancellationBurst { get; set; }
 
         /// <summary>
-        /// The maximum number of tasks to cancel per millisecond of elapsed time. Default is 0.003.
+        /// The maximum number of tasks to cancel per millisecond of elapsed time. Default is `0.003`.
         /// </summary>
         [Input("cancellationRate")]
         public Input<double>? CancellationRate { get; set; }
 
         /// <summary>
-        /// The maximum number of tasks to cancel, as a percentage of successful task completions. Default is 0.1.
+        /// The maximum number of tasks to cancel, as a percentage of successful task completions. Default is `0.1`.
         /// </summary>
         [Input("cancellationRatio")]
         public Input<double>? CancellationRatio { get; set; }
@@ -49,19 +49,19 @@ namespace Pulumi.Aiven.Inputs
         public Input<int>? HeapMovingAverageWindowSize { get; set; }
 
         /// <summary>
-        /// The heap usage threshold (as a percentage) required for a single search shard task before it is considered for cancellation. Default is 0.5.
+        /// The heap usage threshold (as a percentage) required for a single search shard task before it is considered for cancellation. Default is `0.5`.
         /// </summary>
         [Input("heapPercentThreshold")]
         public Input<double>? HeapPercentThreshold { get; set; }
 
         /// <summary>
-        /// The minimum variance required for a single search shard task’s heap usage compared to the rolling average of previously completed tasks before it is considered for cancellation. Default is 2.0.
+        /// The minimum variance required for a single search shard task’s heap usage compared to the rolling average of previously completed tasks before it is considered for cancellation. Default is `2.0`.
         /// </summary>
         [Input("heapVariance")]
         public Input<double>? HeapVariance { get; set; }
 
         /// <summary>
-        /// The heap usage threshold (as a percentage) required for the sum of heap usages of all search shard tasks before cancellation is applied. Default is 0.5.
+        /// The heap usage threshold (as a percentage) required for the sum of heap usages of all search shard tasks before cancellation is applied. Default is `0.5`.
         /// </summary>
         [Input("totalHeapPercentThreshold")]
         public Input<double>? TotalHeapPercentThreshold { get; set; }

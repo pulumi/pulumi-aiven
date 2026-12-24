@@ -13,6 +13,8 @@ if sys.version_info >= (3, 11):
 else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
 from . import _utilities
+from . import outputs
+from ._inputs import *
 
 __all__ = ['KafkaSchemaConfigurationArgs', 'KafkaSchemaConfiguration']
 
@@ -21,24 +23,27 @@ class KafkaSchemaConfigurationArgs:
     def __init__(__self__, *,
                  project: pulumi.Input[_builtins.str],
                  service_name: pulumi.Input[_builtins.str],
-                 compatibility_level: pulumi.Input[Optional[_builtins.str]] = None):
+                 compatibility_level: pulumi.Input[Optional[_builtins.str]] = None,
+                 timeouts: pulumi.Input[Optional['KafkaSchemaConfigurationTimeoutsArgs']] = None):
         """
         The set of arguments for constructing a KafkaSchemaConfiguration resource.
 
-        :param pulumi.Input[_builtins.str] project: The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
-        :param pulumi.Input[_builtins.str] service_name: The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
-        :param pulumi.Input[_builtins.str] compatibility_level: Kafka Schemas compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
+        :param pulumi.Input[_builtins.str] project: Project name. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] service_name: Service name. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] compatibility_level: Compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
         """
         pulumi.set(__self__, "project", project)
         pulumi.set(__self__, "service_name", service_name)
         if compatibility_level is not None:
             pulumi.set(__self__, "compatibility_level", compatibility_level)
+        if timeouts is not None:
+            pulumi.set(__self__, "timeouts", timeouts)
 
     @_builtins.property
     @pulumi.getter
     def project(self) -> pulumi.Input[_builtins.str]:
         """
-        The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+        Project name. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "project")
 
@@ -50,7 +55,7 @@ class KafkaSchemaConfigurationArgs:
     @pulumi.getter(name="serviceName")
     def service_name(self) -> pulumi.Input[_builtins.str]:
         """
-        The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+        Service name. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "service_name")
 
@@ -62,7 +67,7 @@ class KafkaSchemaConfigurationArgs:
     @pulumi.getter(name="compatibilityLevel")
     def compatibility_level(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Kafka Schemas compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
+        Compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
         """
         return pulumi.get(self, "compatibility_level")
 
@@ -70,19 +75,29 @@ class KafkaSchemaConfigurationArgs:
     def compatibility_level(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "compatibility_level", value)
 
+    @_builtins.property
+    @pulumi.getter
+    def timeouts(self) -> pulumi.Input[Optional['KafkaSchemaConfigurationTimeoutsArgs']]:
+        return pulumi.get(self, "timeouts")
+
+    @timeouts.setter
+    def timeouts(self, value: pulumi.Input[Optional['KafkaSchemaConfigurationTimeoutsArgs']]):
+        pulumi.set(self, "timeouts", value)
+
 
 @pulumi.input_type
 class _KafkaSchemaConfigurationState:
     def __init__(__self__, *,
                  compatibility_level: pulumi.Input[Optional[_builtins.str]] = None,
                  project: pulumi.Input[Optional[_builtins.str]] = None,
-                 service_name: pulumi.Input[Optional[_builtins.str]] = None):
+                 service_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 timeouts: pulumi.Input[Optional['KafkaSchemaConfigurationTimeoutsArgs']] = None):
         """
         Input properties used for looking up and filtering KafkaSchemaConfiguration resources.
 
-        :param pulumi.Input[_builtins.str] compatibility_level: Kafka Schemas compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
-        :param pulumi.Input[_builtins.str] project: The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
-        :param pulumi.Input[_builtins.str] service_name: The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] compatibility_level: Compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
+        :param pulumi.Input[_builtins.str] project: Project name. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] service_name: Service name. Changing this property forces recreation of the resource.
         """
         if compatibility_level is not None:
             pulumi.set(__self__, "compatibility_level", compatibility_level)
@@ -90,12 +105,14 @@ class _KafkaSchemaConfigurationState:
             pulumi.set(__self__, "project", project)
         if service_name is not None:
             pulumi.set(__self__, "service_name", service_name)
+        if timeouts is not None:
+            pulumi.set(__self__, "timeouts", timeouts)
 
     @_builtins.property
     @pulumi.getter(name="compatibilityLevel")
     def compatibility_level(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Kafka Schemas compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
+        Compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
         """
         return pulumi.get(self, "compatibility_level")
 
@@ -107,7 +124,7 @@ class _KafkaSchemaConfigurationState:
     @pulumi.getter
     def project(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+        Project name. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "project")
 
@@ -119,13 +136,22 @@ class _KafkaSchemaConfigurationState:
     @pulumi.getter(name="serviceName")
     def service_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+        Service name. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "service_name")
 
     @service_name.setter
     def service_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "service_name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def timeouts(self) -> pulumi.Input[Optional['KafkaSchemaConfigurationTimeoutsArgs']]:
+        return pulumi.get(self, "timeouts")
+
+    @timeouts.setter
+    def timeouts(self, value: pulumi.Input[Optional['KafkaSchemaConfigurationTimeoutsArgs']]):
+        pulumi.set(self, "timeouts", value)
 
 
 @pulumi.type_token("aiven:index/kafkaSchemaConfiguration:KafkaSchemaConfiguration")
@@ -137,9 +163,10 @@ class KafkaSchemaConfiguration(pulumi.CustomResource):
                  compatibility_level: pulumi.Input[Optional[_builtins.str]] = None,
                  project: pulumi.Input[Optional[_builtins.str]] = None,
                  service_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 timeouts: pulumi.Input[Optional[Union['KafkaSchemaConfigurationTimeoutsArgs', 'KafkaSchemaConfigurationTimeoutsArgsDict', 'outputs.KafkaSchemaConfigurationTimeouts']]] = None,
                  __props__=None):
         """
-        The Kafka Schema Configuration resource allows the creation and management of Aiven Kafka Schema Configurations.
+        The Kafka Schema Configuration resource allows the creation and management of Aiven Kafka Schema Configurations. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
 
         ## Example Usage
 
@@ -147,24 +174,33 @@ class KafkaSchemaConfiguration(pulumi.CustomResource):
         import pulumi
         import pulumi_aiven as aiven
 
-        config = aiven.KafkaSchemaConfiguration("config",
-            project=kafka_schemas_project1["project"],
-            service_name=kafka_service1["serviceName"],
-            compatibility_level="BACKWARD")
+        example_kafka = aiven.Kafka("example_kafka",
+            kafka_user_config={
+                "schema_registry": True,
+            },
+            project="my-project",
+            plan="business-4",
+            service_name="example-kafka")
+        example = aiven.KafkaSchemaConfiguration("example",
+            project=example_kafka.project,
+            service_name=example_kafka.service_name,
+            compatibility_level="FULL")
         ```
 
         ## Import
 
         ```sh
-        $ pulumi import aiven:index/kafkaSchemaConfiguration:KafkaSchemaConfiguration config PROJECT/SERVICE_NAME
+        $ pulumi import aiven:index/kafkaSchemaConfiguration:KafkaSchemaConfiguration example PROJECT/SERVICE_NAME
         ```
+
+        With Terraform 1.12 or later, you can also import using resource identity:
 
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] compatibility_level: Kafka Schemas compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
-        :param pulumi.Input[_builtins.str] project: The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
-        :param pulumi.Input[_builtins.str] service_name: The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] compatibility_level: Compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
+        :param pulumi.Input[_builtins.str] project: Project name. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] service_name: Service name. Changing this property forces recreation of the resource.
         """
         ...
     @overload
@@ -173,7 +209,7 @@ class KafkaSchemaConfiguration(pulumi.CustomResource):
                  args: KafkaSchemaConfigurationArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        The Kafka Schema Configuration resource allows the creation and management of Aiven Kafka Schema Configurations.
+        The Kafka Schema Configuration resource allows the creation and management of Aiven Kafka Schema Configurations. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
 
         ## Example Usage
 
@@ -181,17 +217,26 @@ class KafkaSchemaConfiguration(pulumi.CustomResource):
         import pulumi
         import pulumi_aiven as aiven
 
-        config = aiven.KafkaSchemaConfiguration("config",
-            project=kafka_schemas_project1["project"],
-            service_name=kafka_service1["serviceName"],
-            compatibility_level="BACKWARD")
+        example_kafka = aiven.Kafka("example_kafka",
+            kafka_user_config={
+                "schema_registry": True,
+            },
+            project="my-project",
+            plan="business-4",
+            service_name="example-kafka")
+        example = aiven.KafkaSchemaConfiguration("example",
+            project=example_kafka.project,
+            service_name=example_kafka.service_name,
+            compatibility_level="FULL")
         ```
 
         ## Import
 
         ```sh
-        $ pulumi import aiven:index/kafkaSchemaConfiguration:KafkaSchemaConfiguration config PROJECT/SERVICE_NAME
+        $ pulumi import aiven:index/kafkaSchemaConfiguration:KafkaSchemaConfiguration example PROJECT/SERVICE_NAME
         ```
+
+        With Terraform 1.12 or later, you can also import using resource identity:
 
 
         :param str resource_name: The name of the resource.
@@ -212,6 +257,7 @@ class KafkaSchemaConfiguration(pulumi.CustomResource):
                  compatibility_level: pulumi.Input[Optional[_builtins.str]] = None,
                  project: pulumi.Input[Optional[_builtins.str]] = None,
                  service_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 timeouts: pulumi.Input[Optional[Union['KafkaSchemaConfigurationTimeoutsArgs', 'KafkaSchemaConfigurationTimeoutsArgsDict', 'outputs.KafkaSchemaConfigurationTimeouts']]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -228,6 +274,7 @@ class KafkaSchemaConfiguration(pulumi.CustomResource):
             if service_name is None and not opts.urn:
                 raise TypeError("Missing required property 'service_name'")
             __props__.__dict__["service_name"] = service_name
+            __props__.__dict__["timeouts"] = timeouts
         super(KafkaSchemaConfiguration, __self__).__init__(
             'aiven:index/kafkaSchemaConfiguration:KafkaSchemaConfiguration',
             resource_name,
@@ -240,7 +287,8 @@ class KafkaSchemaConfiguration(pulumi.CustomResource):
             opts: Optional[pulumi.ResourceOptions] = None,
             compatibility_level: pulumi.Input[Optional[_builtins.str]] = None,
             project: pulumi.Input[Optional[_builtins.str]] = None,
-            service_name: pulumi.Input[Optional[_builtins.str]] = None) -> 'KafkaSchemaConfiguration':
+            service_name: pulumi.Input[Optional[_builtins.str]] = None,
+            timeouts: pulumi.Input[Optional[Union['KafkaSchemaConfigurationTimeoutsArgs', 'KafkaSchemaConfigurationTimeoutsArgsDict', 'outputs.KafkaSchemaConfigurationTimeouts']]] = None) -> 'KafkaSchemaConfiguration':
         """
         Get an existing KafkaSchemaConfiguration resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -248,9 +296,9 @@ class KafkaSchemaConfiguration(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] compatibility_level: Kafka Schemas compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
-        :param pulumi.Input[_builtins.str] project: The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
-        :param pulumi.Input[_builtins.str] service_name: The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] compatibility_level: Compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
+        :param pulumi.Input[_builtins.str] project: Project name. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] service_name: Service name. Changing this property forces recreation of the resource.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -259,6 +307,7 @@ class KafkaSchemaConfiguration(pulumi.CustomResource):
         __props__.__dict__["compatibility_level"] = compatibility_level
         __props__.__dict__["project"] = project
         __props__.__dict__["service_name"] = service_name
+        __props__.__dict__["timeouts"] = timeouts
         return KafkaSchemaConfiguration(resource_name, opts=opts, __props__=__props__)
 
     @staticmethod
@@ -266,18 +315,20 @@ class KafkaSchemaConfiguration(pulumi.CustomResource):
             opts: Optional[pulumi.ResourceOptions] = None,
             compatibility_level: pulumi.Input[Optional[_builtins.str]] = None,
             project: pulumi.Input[Optional[_builtins.str]] = None,
-            service_name: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+            service_name: pulumi.Input[Optional[_builtins.str]] = None,
+            timeouts: pulumi.Input[Optional[Union['KafkaSchemaConfigurationTimeoutsArgs', 'KafkaSchemaConfigurationTimeoutsArgsDict', 'outputs.KafkaSchemaConfigurationTimeouts']]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["compatibilityLevel"] = compatibility_level
         __props__["project"] = project
         __props__["serviceName"] = service_name
+        __props__["timeouts"] = timeouts
         return pulumi.runtime.exists_resource(None, 'aiven:index/kafkaSchemaConfiguration:KafkaSchemaConfiguration', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter(name="compatibilityLevel")
-    def compatibility_level(self) -> pulumi.Output[Optional[_builtins.str]]:
+    def compatibility_level(self) -> pulumi.Output[_builtins.str]:
         """
-        Kafka Schemas compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
+        Compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
         """
         return pulumi.get(self, "compatibility_level")
 
@@ -285,7 +336,7 @@ class KafkaSchemaConfiguration(pulumi.CustomResource):
     @pulumi.getter
     def project(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+        Project name. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "project")
 
@@ -293,7 +344,12 @@ class KafkaSchemaConfiguration(pulumi.CustomResource):
     @pulumi.getter(name="serviceName")
     def service_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+        Service name. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "service_name")
+
+    @_builtins.property
+    @pulumi.getter
+    def timeouts(self) -> pulumi.Output[Optional['outputs.KafkaSchemaConfigurationTimeouts']]:
+        return pulumi.get(self, "timeouts")
 

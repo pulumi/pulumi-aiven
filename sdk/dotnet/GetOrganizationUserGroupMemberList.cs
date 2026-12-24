@@ -94,7 +94,7 @@ namespace Pulumi.Aiven
         private List<Inputs.GetOrganizationUserGroupMemberListMemberArgs>? _members;
 
         /// <summary>
-        /// User group members.
+        /// User group members
         /// </summary>
         public List<Inputs.GetOrganizationUserGroupMemberListMemberArgs> Members
         {
@@ -129,7 +129,7 @@ namespace Pulumi.Aiven
         private InputList<Inputs.GetOrganizationUserGroupMemberListMemberInputArgs>? _members;
 
         /// <summary>
-        /// User group members.
+        /// User group members
         /// </summary>
         public InputList<Inputs.GetOrganizationUserGroupMemberListMemberInputArgs> Members
         {
@@ -167,7 +167,7 @@ namespace Pulumi.Aiven
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// User group members.
+        /// User group members
         /// </summary>
         public readonly ImmutableArray<Outputs.GetOrganizationUserGroupMemberListMemberResult> Members;
         /// <summary>

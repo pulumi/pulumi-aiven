@@ -45,7 +45,7 @@ export interface GetOrganizationUserListArgs {
     name?: string;
     timeouts?: inputs.GetOrganizationUserListTimeouts;
     /**
-     * List of users of the organization.
+     * List of users of the organization
      */
     users?: inputs.GetOrganizationUserListUser[];
 }
@@ -64,7 +64,7 @@ export interface GetOrganizationUserListResult {
     readonly name: string;
     readonly timeouts?: outputs.GetOrganizationUserListTimeouts;
     /**
-     * List of users of the organization.
+     * List of users of the organization
      */
     readonly users?: outputs.GetOrganizationUserListUser[];
 }
@@ -107,7 +107,7 @@ export interface GetOrganizationUserListOutputArgs {
     name?: pulumi.Input<string | undefined>;
     timeouts?: pulumi.Input<inputs.GetOrganizationUserListTimeoutsArgs | undefined>;
     /**
-     * List of users of the organization.
+     * List of users of the organization
      */
     users?: pulumi.Input<pulumi.Input<inputs.GetOrganizationUserListUserArgs>[] | undefined>;
 }

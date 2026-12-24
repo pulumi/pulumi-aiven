@@ -13,13 +13,13 @@ namespace Pulumi.Aiven.Inputs
     public sealed class ServiceIntegrationEndpointAutoscalerUserConfigAutoscalingGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The maximum total disk size (in gb) to allow autoscaler to scale up to. Example: `300`.
+        /// The maximum total disk size (in gb) to allow autoscaler to scale up to. Value must be between `50` and `9007199254740991`. Example: `300`.
         /// </summary>
         [Input("capGb", required: true)]
         public Input<int> CapGb { get; set; } = null!;
 
         /// <summary>
-        /// Enum: `AutoscaleDisk`. Type of autoscale event.
+        /// Type of autoscale event. The possible values are `AutoscaleCpuFraction` and `AutoscaleDisk`.
         /// </summary>
         [Input("type", required: true)]
         public Input<string> Type { get; set; } = null!;

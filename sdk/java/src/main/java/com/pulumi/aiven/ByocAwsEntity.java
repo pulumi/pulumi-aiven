@@ -34,8 +34,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
- * import com.pulumi.aiven.Organization;
- * import com.pulumi.aiven.OrganizationArgs;
+ * import com.pulumi.aiven.AivenFunctions;
+ * import com.pulumi.aiven.inputs.GetOrganizationArgs;
  * import com.pulumi.aiven.ByocAwsEntity;
  * import com.pulumi.aiven.ByocAwsEntityArgs;
  * import com.pulumi.aiven.inputs.ByocAwsEntityContactEmailArgs;
@@ -52,17 +52,17 @@ import javax.annotation.Nullable;
  *     }}{@code
  * 
  *     public static void stack(Context ctx) }{{@code
- *         var exampleOrganization = new Organization("exampleOrganization", OrganizationArgs.builder()
+ *         final var example = AivenFunctions.getOrganization(GetOrganizationArgs.builder()
  *             .name("Aiven Ltd")
  *             .build());
  * 
- *         var example = new ByocAwsEntity("example", ByocAwsEntityArgs.builder()
+ *         var exampleByocAwsEntity = new ByocAwsEntity("exampleByocAwsEntity", ByocAwsEntityArgs.builder()
  *             .contactEmails(ByocAwsEntityContactEmailArgs.builder()
  *                 .email("jane}{@literal @}{@code example.com")
  *                 .realName("Jane Smith")
  *                 .role("admin")
  *                 .build())
- *             .organizationId(exampleOrganization.id())
+ *             .organizationId(example.id())
  *             .cloudProvider("aws")
  *             .cloudRegion("eu-west-1")
  *             .deploymentModel("standard")
@@ -81,6 +81,8 @@ import javax.annotation.Nullable;
  * ```sh
  * $ pulumi import aiven:index/byocAwsEntity:ByocAwsEntity example ORGANIZATION_ID/CUSTOM_CLOUD_ENVIRONMENT_ID
  * ```
+ * 
+ * With Terraform 1.12 or later, you can also import using resource identity:
  * 
  */
 @ResourceType(type="aiven:index/byocAwsEntity:ByocAwsEntity")
@@ -268,14 +270,14 @@ public class ByocAwsEntity extends com.pulumi.resources.CustomResource {
         return this.cloudRegion;
     }
     /**
-     * Email addresses for notifications and alerts for this BYOC cloud.
+     * Email addresses for notifications and alerts for this BYOC cloud
      * 
      */
     @Export(name="contactEmails", refs={List.class,ByocAwsEntityContactEmail.class}, tree="[0,1]")
     private Output</* @Nullable */ List<ByocAwsEntityContactEmail>> contactEmails;
 
     /**
-     * @return Email addresses for notifications and alerts for this BYOC cloud.
+     * @return Email addresses for notifications and alerts for this BYOC cloud
      * 
      */
     public Output<Optional<List<ByocAwsEntityContactEmail>>> contactEmails() {
@@ -338,14 +340,14 @@ public class ByocAwsEntity extends com.pulumi.resources.CustomResource {
         return this.organizationId;
     }
     /**
-     * CIDR range reserved for Aiven provisioned networks in the BYOC cloud. Maximum length: `18`. Changing this property forces recreation of the resource.
+     * CIDR range reserved for Aiven provisioned networks in the BYOC cloud. Must be a valid IPv4 CIDR block, for example `10.0.0.0/24`. Changing this property forces recreation of the resource.
      * 
      */
     @Export(name="reservedCidr", refs={String.class}, tree="[0]")
     private Output<String> reservedCidr;
 
     /**
-     * @return CIDR range reserved for Aiven provisioned networks in the BYOC cloud. Maximum length: `18`. Changing this property forces recreation of the resource.
+     * @return CIDR range reserved for Aiven provisioned networks in the BYOC cloud. Must be a valid IPv4 CIDR block, for example `10.0.0.0/24`. Changing this property forces recreation of the resource.
      * 
      */
     public Output<String> reservedCidr() {

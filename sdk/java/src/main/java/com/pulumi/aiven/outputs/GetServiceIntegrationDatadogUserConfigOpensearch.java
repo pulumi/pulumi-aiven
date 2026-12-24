@@ -4,10 +4,9 @@
 package com.pulumi.aiven.outputs;
 
 import com.pulumi.core.annotations.CustomType;
+import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Boolean;
 import java.util.Objects;
-import java.util.Optional;
-import javax.annotation.Nullable;
 
 @CustomType
 public final class GetServiceIntegrationDatadogUserConfigOpensearch {
@@ -15,51 +14,51 @@ public final class GetServiceIntegrationDatadogUserConfigOpensearch {
      * @return Enable Datadog Opensearch Cluster Monitoring.
      * 
      */
-    private @Nullable Boolean clusterStatsEnabled;
+    private Boolean clusterStatsEnabled;
     /**
      * @return Enable Datadog Opensearch Index Monitoring.
      * 
      */
-    private @Nullable Boolean indexStatsEnabled;
+    private Boolean indexStatsEnabled;
     /**
      * @return Enable Datadog Opensearch Pending Task Monitoring.
      * 
      */
-    private @Nullable Boolean pendingTaskStatsEnabled;
+    private Boolean pendingTaskStatsEnabled;
     /**
      * @return Enable Datadog Opensearch Primary Shard Monitoring.
      * 
      */
-    private @Nullable Boolean pshardStatsEnabled;
+    private Boolean pshardStatsEnabled;
 
     private GetServiceIntegrationDatadogUserConfigOpensearch() {}
     /**
      * @return Enable Datadog Opensearch Cluster Monitoring.
      * 
      */
-    public Optional<Boolean> clusterStatsEnabled() {
-        return Optional.ofNullable(this.clusterStatsEnabled);
+    public Boolean clusterStatsEnabled() {
+        return this.clusterStatsEnabled;
     }
     /**
      * @return Enable Datadog Opensearch Index Monitoring.
      * 
      */
-    public Optional<Boolean> indexStatsEnabled() {
-        return Optional.ofNullable(this.indexStatsEnabled);
+    public Boolean indexStatsEnabled() {
+        return this.indexStatsEnabled;
     }
     /**
      * @return Enable Datadog Opensearch Pending Task Monitoring.
      * 
      */
-    public Optional<Boolean> pendingTaskStatsEnabled() {
-        return Optional.ofNullable(this.pendingTaskStatsEnabled);
+    public Boolean pendingTaskStatsEnabled() {
+        return this.pendingTaskStatsEnabled;
     }
     /**
      * @return Enable Datadog Opensearch Primary Shard Monitoring.
      * 
      */
-    public Optional<Boolean> pshardStatsEnabled() {
-        return Optional.ofNullable(this.pshardStatsEnabled);
+    public Boolean pshardStatsEnabled() {
+        return this.pshardStatsEnabled;
     }
 
     public static Builder builder() {
@@ -71,10 +70,10 @@ public final class GetServiceIntegrationDatadogUserConfigOpensearch {
     }
     @CustomType.Builder
     public static final class Builder {
-        private @Nullable Boolean clusterStatsEnabled;
-        private @Nullable Boolean indexStatsEnabled;
-        private @Nullable Boolean pendingTaskStatsEnabled;
-        private @Nullable Boolean pshardStatsEnabled;
+        private Boolean clusterStatsEnabled;
+        private Boolean indexStatsEnabled;
+        private Boolean pendingTaskStatsEnabled;
+        private Boolean pshardStatsEnabled;
         public Builder() {}
         public Builder(GetServiceIntegrationDatadogUserConfigOpensearch defaults) {
     	      Objects.requireNonNull(defaults);
@@ -85,26 +84,34 @@ public final class GetServiceIntegrationDatadogUserConfigOpensearch {
         }
 
         @CustomType.Setter
-        public Builder clusterStatsEnabled(@Nullable Boolean clusterStatsEnabled) {
-
+        public Builder clusterStatsEnabled(Boolean clusterStatsEnabled) {
+            if (clusterStatsEnabled == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationDatadogUserConfigOpensearch", "clusterStatsEnabled");
+            }
             this.clusterStatsEnabled = clusterStatsEnabled;
             return this;
         }
         @CustomType.Setter
-        public Builder indexStatsEnabled(@Nullable Boolean indexStatsEnabled) {
-
+        public Builder indexStatsEnabled(Boolean indexStatsEnabled) {
+            if (indexStatsEnabled == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationDatadogUserConfigOpensearch", "indexStatsEnabled");
+            }
             this.indexStatsEnabled = indexStatsEnabled;
             return this;
         }
         @CustomType.Setter
-        public Builder pendingTaskStatsEnabled(@Nullable Boolean pendingTaskStatsEnabled) {
-
+        public Builder pendingTaskStatsEnabled(Boolean pendingTaskStatsEnabled) {
+            if (pendingTaskStatsEnabled == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationDatadogUserConfigOpensearch", "pendingTaskStatsEnabled");
+            }
             this.pendingTaskStatsEnabled = pendingTaskStatsEnabled;
             return this;
         }
         @CustomType.Setter
-        public Builder pshardStatsEnabled(@Nullable Boolean pshardStatsEnabled) {
-
+        public Builder pshardStatsEnabled(Boolean pshardStatsEnabled) {
+            if (pshardStatsEnabled == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationDatadogUserConfigOpensearch", "pshardStatsEnabled");
+            }
             this.pshardStatsEnabled = pshardStatsEnabled;
             return this;
         }

@@ -20,14 +20,14 @@ public final class FlinkJarApplicationVersionState extends com.pulumi.resources.
     public static final FlinkJarApplicationVersionState Empty = new FlinkJarApplicationVersionState();
 
     /**
-     * Application Id. Changing this property forces recreation of the resource.
+     * Application Id. Must be a valid UUID. Changing this property forces recreation of the resource.
      * 
      */
     @Import(name="applicationId")
     private @Nullable Output<String> applicationId;
 
     /**
-     * @return Application Id. Changing this property forces recreation of the resource.
+     * @return Application Id. Must be a valid UUID. Changing this property forces recreation of the resource.
      * 
      */
     public Optional<Output<String>> applicationId() {
@@ -80,14 +80,14 @@ public final class FlinkJarApplicationVersionState extends com.pulumi.resources.
     }
 
     /**
-     * Flink JarApplicationVersion FileInfo.
+     * Flink JarApplicationVersion FileInfo
      * 
      */
     @Import(name="fileInfos")
     private @Nullable Output<List<FlinkJarApplicationVersionFileInfoArgs>> fileInfos;
 
     /**
-     * @return Flink JarApplicationVersion FileInfo.
+     * @return Flink JarApplicationVersion FileInfo
      * 
      */
     public Optional<Output<List<FlinkJarApplicationVersionFileInfoArgs>>> fileInfos() {
@@ -211,7 +211,7 @@ public final class FlinkJarApplicationVersionState extends com.pulumi.resources.
         }
 
         /**
-         * @param applicationId Application Id. Changing this property forces recreation of the resource.
+         * @param applicationId Application Id. Must be a valid UUID. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -222,7 +222,7 @@ public final class FlinkJarApplicationVersionState extends com.pulumi.resources.
         }
 
         /**
-         * @param applicationId Application Id. Changing this property forces recreation of the resource.
+         * @param applicationId Application Id. Must be a valid UUID. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -295,7 +295,7 @@ public final class FlinkJarApplicationVersionState extends com.pulumi.resources.
         }
 
         /**
-         * @param fileInfos Flink JarApplicationVersion FileInfo.
+         * @param fileInfos Flink JarApplicationVersion FileInfo
          * 
          * @return builder
          * 
@@ -306,7 +306,7 @@ public final class FlinkJarApplicationVersionState extends com.pulumi.resources.
         }
 
         /**
-         * @param fileInfos Flink JarApplicationVersion FileInfo.
+         * @param fileInfos Flink JarApplicationVersion FileInfo
          * 
          * @return builder
          * 
@@ -316,7 +316,7 @@ public final class FlinkJarApplicationVersionState extends com.pulumi.resources.
         }
 
         /**
-         * @param fileInfos Flink JarApplicationVersion FileInfo.
+         * @param fileInfos Flink JarApplicationVersion FileInfo
          * 
          * @return builder
          * 

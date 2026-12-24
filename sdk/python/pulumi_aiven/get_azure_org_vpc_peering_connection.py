@@ -99,7 +99,7 @@ class GetAzureOrgVpcPeeringConnectionResult:
     @pulumi.getter(name="peerAzureAppId")
     def peer_azure_app_id(self) -> _builtins.str:
         """
-        The ID of the Azure app that is allowed to create a peering to the Azure Virtual Network (VNet) in UUID4 format.
+        Azure app registration id in UUID4 form that is allowed to create a peering to the peer vnet.
         """
         return pulumi.get(self, "peer_azure_app_id")
 
@@ -107,7 +107,7 @@ class GetAzureOrgVpcPeeringConnectionResult:
     @pulumi.getter(name="peerAzureTenantId")
     def peer_azure_tenant_id(self) -> _builtins.str:
         """
-        The Azure tenant ID in UUID4 format.
+        Azure tenant id in UUID4 form.
         """
         return pulumi.get(self, "peer_azure_tenant_id")
 
@@ -185,8 +185,8 @@ def get_azure_org_vpc_peering_connection(azure_subscription_id: Optional[_builti
     import pulumi_aiven as aiven
 
     example = aiven.get_azure_org_vpc_peering_connection(organization_id="org1a23f456789",
-        organization_vpc_id="1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d",
-        azure_subscription_id="12345678-1234-1234-1234-123456789012",
+        organization_vpc_id="1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d",
+        azure_subscription_id="1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d",
         vnet_name="my-vnet",
         peer_resource_group="my-resource-group")
     ```
@@ -237,8 +237,8 @@ def get_azure_org_vpc_peering_connection_output(azure_subscription_id: pulumi.In
     import pulumi_aiven as aiven
 
     example = aiven.get_azure_org_vpc_peering_connection(organization_id="org1a23f456789",
-        organization_vpc_id="1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d",
-        azure_subscription_id="12345678-1234-1234-1234-123456789012",
+        organization_vpc_id="1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d",
+        azure_subscription_id="1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d",
         vnet_name="my-vnet",
         peer_resource_group="my-resource-group")
     ```

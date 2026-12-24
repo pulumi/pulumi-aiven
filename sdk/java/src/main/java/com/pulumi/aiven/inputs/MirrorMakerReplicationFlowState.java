@@ -35,14 +35,14 @@ public final class MirrorMakerReplicationFlowState extends com.pulumi.resources.
     }
 
     /**
-     * Adds a diskless_az= hint to the replication flow&#39;s Kafka client.id so that diskless Kafka clusters serve the flow from brokers in the same availability zone.
+     * Adds a `diskless_az=` hint to the replication flow&#39;s Kafka `client.id` so that diskless Kafka clusters serve the flow from brokers in the same availability zone.
      * 
      */
     @Import(name="disklessAzEnabled")
     private @Nullable Output<Boolean> disklessAzEnabled;
 
     /**
-     * @return Adds a diskless_az= hint to the replication flow&#39;s Kafka client.id so that diskless Kafka clusters serve the flow from brokers in the same availability zone.
+     * @return Adds a `diskless_az=` hint to the replication flow&#39;s Kafka `client.id` so that diskless Kafka clusters serve the flow from brokers in the same availability zone.
      * 
      */
     public Optional<Output<Boolean>> disklessAzEnabled() {
@@ -386,7 +386,7 @@ public final class MirrorMakerReplicationFlowState extends com.pulumi.resources.
         }
 
         /**
-         * @param disklessAzEnabled Adds a diskless_az= hint to the replication flow&#39;s Kafka client.id so that diskless Kafka clusters serve the flow from brokers in the same availability zone.
+         * @param disklessAzEnabled Adds a `diskless_az=` hint to the replication flow&#39;s Kafka `client.id` so that diskless Kafka clusters serve the flow from brokers in the same availability zone.
          * 
          * @return builder
          * 
@@ -397,7 +397,7 @@ public final class MirrorMakerReplicationFlowState extends com.pulumi.resources.
         }
 
         /**
-         * @param disklessAzEnabled Adds a diskless_az= hint to the replication flow&#39;s Kafka client.id so that diskless Kafka clusters serve the flow from brokers in the same availability zone.
+         * @param disklessAzEnabled Adds a `diskless_az=` hint to the replication flow&#39;s Kafka `client.id` so that diskless Kafka clusters serve the flow from brokers in the same availability zone.
          * 
          * @return builder
          * 

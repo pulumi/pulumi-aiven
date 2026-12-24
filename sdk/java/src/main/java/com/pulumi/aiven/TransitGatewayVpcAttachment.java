@@ -18,7 +18,9 @@ import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
- * Creates and manages an AWS Transit Gateway VPC attachment for an Aiven project VPC. If this resource is missing (for example, after a service power off), it&#39;s removed from the state and a new create plan is generated.
+ * Creates and manages an AWS Transit Gateway VPC attachment for an Aiven project VPC. Configure either `vpcId` or both `project` and `projectVpcId` to select the Aiven VPC.
+ * 
+ * Legacy configurations using an AWS VPC ID (`vpc-*`) as `peerVpc` create ordinary AWS VPC peerings. When `peerRegion` is omitted, the initial lookup requires a single matching connection across all regions. The provider saves its region for subsequent refresh and deletion, including replacement cleanup. Use `aiven.AwsVpcPeeringConnection` for new AWS VPC peerings. If a refresh can&#39;t find this resource, it&#39;s removed from the state and a new create plan is generated.
  * 
  * ## Example Usage
  * 
@@ -29,17 +31,6 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
- * import com.pulumi.aiven.Organization;
- * import com.pulumi.aiven.OrganizationArgs;
- * import com.pulumi.aiven.OrganizationAddress;
- * import com.pulumi.aiven.OrganizationAddressArgs;
- * import com.pulumi.aiven.OrganizationBillingGroup;
- * import com.pulumi.aiven.OrganizationBillingGroupArgs;
- * import com.pulumi.aiven.inputs.OrganizationBillingGroupPaymentMethodArgs;
- * import com.pulumi.aiven.inputs.OrganizationBillingGroupBillingContactEmailArgs;
- * import com.pulumi.aiven.inputs.OrganizationBillingGroupBillingEmailArgs;
- * import com.pulumi.aiven.OrganizationProject;
- * import com.pulumi.aiven.OrganizationProjectArgs;
  * import com.pulumi.aiven.ProjectVpc;
  * import com.pulumi.aiven.ProjectVpcArgs;
  * import com.pulumi.aiven.TransitGatewayVpcAttachment;
@@ -51,77 +42,39 @@ import javax.annotation.Nullable;
  * import java.nio.file.Files;
  * import java.nio.file.Paths;
  * 
- * public class App }{{@code
- *     public static void main(String[] args) }{{@code
+ * public class App {
+ *     public static void main(String[] args) {
  *         Pulumi.run(App::stack);
- *     }}{@code
+ *     }
  * 
- *     public static void stack(Context ctx) }{{@code
- *         var exampleOrganization = new Organization("exampleOrganization", OrganizationArgs.builder()
- *             .name("Aiven Ltd")
- *             .build());
- * 
- *         var exampleOrganizationAddress = new OrganizationAddress("exampleOrganizationAddress", OrganizationAddressArgs.builder()
- *             .organizationId(exampleOrganization.id())
- *             .addressLines(            
- *                 "Street 1",
- *                 "Street 2")
- *             .city("Helsinki")
- *             .countryCode("FI")
- *             .name("Aiven Oy")
- *             .build());
- * 
- *         var exampleOrganizationBillingGroup = new OrganizationBillingGroup("exampleOrganizationBillingGroup", OrganizationBillingGroupArgs.builder()
- *             .paymentMethod(OrganizationBillingGroupPaymentMethodArgs.builder()
- *                 .paymentMethodId("pm4b1ff1ceeaa")
- *                 .paymentMethodType("credit_card")
- *                 .build())
- *             .billingContactEmails(OrganizationBillingGroupBillingContactEmailArgs.builder()
- *                 .email("jane}{@literal @}{@code example.com")
- *                 .build())
- *             .billingEmails(OrganizationBillingGroupBillingEmailArgs.builder()
- *                 .email("jane}{@literal @}{@code example.com")
- *                 .build())
- *             .organizationId(exampleOrganization.id())
- *             .billingAddressId(exampleOrganizationAddress.addressId())
- *             .shippingAddressId(exampleOrganizationAddress.addressId())
- *             .billingGroupName("Default billing group for the organization")
- *             .build());
- * 
- *         var exampleOrganizationProject = new OrganizationProject("exampleOrganizationProject", OrganizationProjectArgs.builder()
- *             .organizationId(exampleOrganization.id())
- *             .projectId("project-1")
- *             .billingGroupId(exampleOrganizationBillingGroup.billingGroupId())
- *             .parentId(exampleOrganization.id())
- *             .build());
- * 
+ *     public static void stack(Context ctx) {
  *         var exampleProjectVpc = new ProjectVpc("exampleProjectVpc", ProjectVpcArgs.builder()
- *             .project(exampleOrganizationProject.projectId())
+ *             .project("my-project")
  *             .cloudName("aws-eu-central-1")
  *             .networkCidr("192.168.6.0/24")
  *             .build());
  * 
  *         var example = new TransitGatewayVpcAttachment("example", TransitGatewayVpcAttachmentArgs.builder()
- *             .vpcId(exampleProjectVpc.id())
+ *             .project(exampleProjectVpc.project())
+ *             .projectVpcId(exampleProjectVpc.projectVpcId())
  *             .peerCloudAccount("123456789012")
  *             .peerVpc("tgw-0123456789abcdef0")
  *             .peerRegion("us-east-1")
  *             .userPeerNetworkCidrs("192.168.6.0/24")
  *             .build());
  * 
- *     }}{@code
- * }}{@code
+ *     }
+ * }
  * }
  * </pre>
  * 
  * ## Import
  * 
- * Import is supported using one of the following formats:
- * 
  * ```sh
- * $ pulumi import aiven:index/transitGatewayVpcAttachment:TransitGatewayVpcAttachment example PROJECT/VPC_ID/PEER_CLOUD_ACCOUNT/PEER_VPC
- * $ pulumi import aiven:index/transitGatewayVpcAttachment:TransitGatewayVpcAttachment example PROJECT/VPC_ID/PEER_CLOUD_ACCOUNT/PEER_VPC/PEER_REGION
+ * $ pulumi import aiven:index/transitGatewayVpcAttachment:TransitGatewayVpcAttachment example PROJECT/PROJECT_VPC_ID/PEER_CLOUD_ACCOUNT/PEER_VPC/PEER_REGION
  * ```
+ * 
+ * With Terraform 1.12 or later, you can also import using resource identity:
  * 
  */
 @ResourceType(type="aiven:index/transitGatewayVpcAttachment:TransitGatewayVpcAttachment")
@@ -183,6 +136,34 @@ public class TransitGatewayVpcAttachment extends com.pulumi.resources.CustomReso
         return this.peeringConnectionId;
     }
     /**
+     * The name of the project the Aiven VPC belongs to. Changing the Aiven VPC forces recreation of the resource. The field is required with `projectVpcId`.
+     * 
+     */
+    @Export(name="project", refs={String.class}, tree="[0]")
+    private Output<String> project;
+
+    /**
+     * @return The name of the project the Aiven VPC belongs to. Changing the Aiven VPC forces recreation of the resource. The field is required with `projectVpcId`.
+     * 
+     */
+    public Output<String> project() {
+        return this.project;
+    }
+    /**
+     * The ID of the Aiven VPC. Changing the Aiven VPC forces recreation of the resource. The field is required with `project`. The field conflicts with `vpcId`. Must be a valid UUID. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
+     * 
+     */
+    @Export(name="projectVpcId", refs={String.class}, tree="[0]")
+    private Output<String> projectVpcId;
+
+    /**
+     * @return The ID of the Aiven VPC. Changing the Aiven VPC forces recreation of the resource. The field is required with `project`. The field conflicts with `vpcId`. Must be a valid UUID. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
+     * 
+     */
+    public Output<String> projectVpcId() {
+        return this.projectVpcId;
+    }
+    /**
      * Project VPC peering connection state. The possible values are `ACTIVE`, `APPROVED`, `APPROVED_PEER_REQUESTED`, `DELETED`, `DELETED_BY_PEER`, `DELETING`, `ERROR`, `INVALID_SPECIFICATION`, `PENDING_PEER` and `REJECTED_BY_PEER`.
      * 
      */
@@ -231,14 +212,14 @@ public class TransitGatewayVpcAttachment extends com.pulumi.resources.CustomReso
         return this.userPeerNetworkCidrs;
     }
     /**
-     * Aiven project VPC ID in the `PROJECT/VPC_ID` format. Changing this property forces recreation of the resource.
+     * Aiven project VPC ID in the `PROJECT/PROJECT_VPC_ID` format. Changing the Aiven VPC forces recreation of the resource; switching to `project` and `projectVpcId` doesn&#39;t. Exactly one of the fields must be specified: `project` or `vpcId`. Must match pattern: `^[^/]*&#47;[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
      * 
      */
     @Export(name="vpcId", refs={String.class}, tree="[0]")
     private Output<String> vpcId;
 
     /**
-     * @return Aiven project VPC ID in the `PROJECT/VPC_ID` format. Changing this property forces recreation of the resource.
+     * @return Aiven project VPC ID in the `PROJECT/PROJECT_VPC_ID` format. Changing the Aiven VPC forces recreation of the resource; switching to `project` and `projectVpcId` doesn&#39;t. Exactly one of the fields must be specified: `project` or `vpcId`. Must match pattern: `^[^/]*&#47;[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
      * 
      */
     public Output<String> vpcId() {

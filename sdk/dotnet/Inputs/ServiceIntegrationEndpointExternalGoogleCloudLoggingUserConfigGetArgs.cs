@@ -13,13 +13,13 @@ namespace Pulumi.Aiven.Inputs
     public sealed class ServiceIntegrationEndpointExternalGoogleCloudLoggingUserConfigGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Google Cloud Logging log id. Example: `Syslog`.
+        /// Google Cloud Logging log id. Maximum length: `512`. Example: `Syslog`.
         /// </summary>
         [Input("logId", required: true)]
         public Input<string> LogId { get; set; } = null!;
 
         /// <summary>
-        /// GCP project id. Example: `snappy-photon-12345`.
+        /// GCP project id. Length must be between `6` and `30`. Example: `snappy-photon-12345`.
         /// </summary>
         [Input("projectId", required: true)]
         public Input<string> ProjectId { get; set; } = null!;
@@ -28,7 +28,7 @@ namespace Pulumi.Aiven.Inputs
         private Input<string>? _serviceAccountCredentials;
 
         /// <summary>
-        /// This is a JSON object with the fields documented in https://cloud.google.com/iam/docs/creating-managing-service-account-keys. Example: `{"type": "ServiceAccount", ...`.
+        /// This is a JSON object with the fields documented in https://cloud.google.com/iam/docs/creating-managing-service-account-keys. Maximum length: `4096`. Example: `{"type": "ServiceAccount", ...`.
         /// </summary>
         public Input<string>? ServiceAccountCredentials
         {

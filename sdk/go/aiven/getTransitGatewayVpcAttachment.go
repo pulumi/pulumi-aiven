@@ -28,7 +28,8 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := aiven.GetTransitGatewayVpcAttachment(ctx, &aiven.LookupTransitGatewayVpcAttachmentArgs{
-//				VpcId:            "example-project/example-vpc",
+//				Project:          pulumi.StringRef("my-project"),
+//				ProjectVpcId:     pulumi.StringRef("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d"),
 //				PeerCloudAccount: "123456789012",
 //				PeerVpc:          "tgw-0123456789abcdef0",
 //				PeerRegion:       pulumi.StringRef("us-east-1"),
@@ -58,15 +59,19 @@ type LookupTransitGatewayVpcAttachmentArgs struct {
 	// AWS region of the Transit Gateway. When omitted, the data source searches all regions and requires a single matching attachment.
 	PeerRegion *string `pulumi:"peerRegion"`
 	// AWS Transit Gateway ID.
-	PeerVpc  string                                  `pulumi:"peerVpc"`
-	Timeouts *GetTransitGatewayVpcAttachmentTimeouts `pulumi:"timeouts"`
-	// Aiven project VPC ID in the `PROJECT/VPC_ID` format.
-	VpcId string `pulumi:"vpcId"`
+	PeerVpc string `pulumi:"peerVpc"`
+	// The name of the project the Aiven VPC belongs to. The field is required with `projectVpcId`.
+	Project *string `pulumi:"project"`
+	// The ID of the Aiven VPC. The field is required with `project`. The field conflicts with `vpcId`.
+	ProjectVpcId *string                                 `pulumi:"projectVpcId"`
+	Timeouts     *GetTransitGatewayVpcAttachmentTimeouts `pulumi:"timeouts"`
+	// Aiven project VPC ID in the `PROJECT/PROJECT_VPC_ID` format. Exactly one of the fields must be specified: `project` or `vpcId`.
+	VpcId *string `pulumi:"vpcId"`
 }
 
 // A collection of values returned by getTransitGatewayVpcAttachment.
 type LookupTransitGatewayVpcAttachmentResult struct {
-	// Terraform identifier for the VPC peering connection.
+	// Resource ID composed as: `project/project_vpc_id/peer_cloud_account/peer_vpc/peer_region`.
 	Id string `pulumi:"id"`
 	// AWS account ID that owns the Transit Gateway.
 	PeerCloudAccount string `pulumi:"peerCloudAccount"`
@@ -76,6 +81,10 @@ type LookupTransitGatewayVpcAttachmentResult struct {
 	PeerVpc string `pulumi:"peerVpc"`
 	// Legacy AWS VPC peering connection ID (`pcx-*`) for ordinary AWS VPC peering connections, if available. This is not the AWS Transit Gateway attachment ID; TGW attachment details are exposed in `stateInfo`.
 	PeeringConnectionId string `pulumi:"peeringConnectionId"`
+	// The name of the project the Aiven VPC belongs to. The field is required with `projectVpcId`.
+	Project string `pulumi:"project"`
+	// The ID of the Aiven VPC. The field is required with `project`. The field conflicts with `vpcId`.
+	ProjectVpcId string `pulumi:"projectVpcId"`
 	// Project VPC peering connection state. The possible values are `ACTIVE`, `APPROVED`, `APPROVED_PEER_REQUESTED`, `DELETED`, `DELETED_BY_PEER`, `DELETING`, `ERROR`, `INVALID_SPECIFICATION`, `PENDING_PEER` and `REJECTED_BY_PEER`.
 	State string `pulumi:"state"`
 	// State-specific help or error information.
@@ -83,7 +92,7 @@ type LookupTransitGatewayVpcAttachmentResult struct {
 	Timeouts  *GetTransitGatewayVpcAttachmentTimeouts `pulumi:"timeouts"`
 	// List of private IPv4 ranges to route through the peering connection.
 	UserPeerNetworkCidrs []string `pulumi:"userPeerNetworkCidrs"`
-	// Aiven project VPC ID in the `PROJECT/VPC_ID` format.
+	// Aiven project VPC ID in the `PROJECT/PROJECT_VPC_ID` format. Exactly one of the fields must be specified: `project` or `vpcId`.
 	VpcId string `pulumi:"vpcId"`
 }
 
@@ -99,10 +108,14 @@ type LookupTransitGatewayVpcAttachmentOutputArgs struct {
 	// AWS region of the Transit Gateway. When omitted, the data source searches all regions and requires a single matching attachment.
 	PeerRegion pulumi.StringPtrInput `pulumi:"peerRegion"`
 	// AWS Transit Gateway ID.
-	PeerVpc  pulumi.StringInput                             `pulumi:"peerVpc"`
-	Timeouts GetTransitGatewayVpcAttachmentTimeoutsPtrInput `pulumi:"timeouts"`
-	// Aiven project VPC ID in the `PROJECT/VPC_ID` format.
-	VpcId pulumi.StringInput `pulumi:"vpcId"`
+	PeerVpc pulumi.StringInput `pulumi:"peerVpc"`
+	// The name of the project the Aiven VPC belongs to. The field is required with `projectVpcId`.
+	Project pulumi.StringPtrInput `pulumi:"project"`
+	// The ID of the Aiven VPC. The field is required with `project`. The field conflicts with `vpcId`.
+	ProjectVpcId pulumi.StringPtrInput                          `pulumi:"projectVpcId"`
+	Timeouts     GetTransitGatewayVpcAttachmentTimeoutsPtrInput `pulumi:"timeouts"`
+	// Aiven project VPC ID in the `PROJECT/PROJECT_VPC_ID` format. Exactly one of the fields must be specified: `project` or `vpcId`.
+	VpcId pulumi.StringPtrInput `pulumi:"vpcId"`
 }
 
 func (LookupTransitGatewayVpcAttachmentOutputArgs) ElementType() reflect.Type {
@@ -124,7 +137,7 @@ func (o LookupTransitGatewayVpcAttachmentResultOutput) ToLookupTransitGatewayVpc
 	return o
 }
 
-// Terraform identifier for the VPC peering connection.
+// Resource ID composed as: `project/project_vpc_id/peer_cloud_account/peer_vpc/peer_region`.
 func (o LookupTransitGatewayVpcAttachmentResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupTransitGatewayVpcAttachmentResult) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -149,6 +162,16 @@ func (o LookupTransitGatewayVpcAttachmentResultOutput) PeeringConnectionId() pul
 	return o.ApplyT(func(v LookupTransitGatewayVpcAttachmentResult) string { return v.PeeringConnectionId }).(pulumi.StringOutput)
 }
 
+// The name of the project the Aiven VPC belongs to. The field is required with `projectVpcId`.
+func (o LookupTransitGatewayVpcAttachmentResultOutput) Project() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupTransitGatewayVpcAttachmentResult) string { return v.Project }).(pulumi.StringOutput)
+}
+
+// The ID of the Aiven VPC. The field is required with `project`. The field conflicts with `vpcId`.
+func (o LookupTransitGatewayVpcAttachmentResultOutput) ProjectVpcId() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupTransitGatewayVpcAttachmentResult) string { return v.ProjectVpcId }).(pulumi.StringOutput)
+}
+
 // Project VPC peering connection state. The possible values are `ACTIVE`, `APPROVED`, `APPROVED_PEER_REQUESTED`, `DELETED`, `DELETED_BY_PEER`, `DELETING`, `ERROR`, `INVALID_SPECIFICATION`, `PENDING_PEER` and `REJECTED_BY_PEER`.
 func (o LookupTransitGatewayVpcAttachmentResultOutput) State() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupTransitGatewayVpcAttachmentResult) string { return v.State }).(pulumi.StringOutput)
@@ -170,7 +193,7 @@ func (o LookupTransitGatewayVpcAttachmentResultOutput) UserPeerNetworkCidrs() pu
 	return o.ApplyT(func(v LookupTransitGatewayVpcAttachmentResult) []string { return v.UserPeerNetworkCidrs }).(pulumi.StringArrayOutput)
 }
 
-// Aiven project VPC ID in the `PROJECT/VPC_ID` format.
+// Aiven project VPC ID in the `PROJECT/PROJECT_VPC_ID` format. Exactly one of the fields must be specified: `project` or `vpcId`.
 func (o LookupTransitGatewayVpcAttachmentResultOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupTransitGatewayVpcAttachmentResult) string { return v.VpcId }).(pulumi.StringOutput)
 }

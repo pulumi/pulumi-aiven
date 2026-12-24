@@ -13,7 +13,7 @@ namespace Pulumi.Aiven.Inputs
     public sealed class MySqlMysqlUserConfigMysqlIncrementalBackupGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Enable periodic incremental backups. When enabled, full*backup*week_schedule must be set. Incremental backups only store changes since the last backup, making them faster and more storage-efficient than full backups. This is particularly useful for large databases where daily full backups would be too time-consuming or expensive.
+        /// Enable periodic incremental backups. When enabled, `FullBackupWeekSchedule` must be set. Incremental backups only store changes since the last backup, making them faster and more storage-efficient than full backups. This is particularly useful for large databases where daily full backups would be too time-consuming or expensive.
         /// </summary>
         [Input("enabled", required: true)]
         public Input<bool> Enabled { get; set; } = null!;

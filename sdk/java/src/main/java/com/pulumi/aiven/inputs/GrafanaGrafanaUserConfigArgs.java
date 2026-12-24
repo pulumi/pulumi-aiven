@@ -46,14 +46,14 @@ public final class GrafanaGrafanaUserConfigArgs extends com.pulumi.resources.Res
     }
 
     /**
-     * Setting has no effect with Grafana 11 and onward. Enable or disable Grafana legacy alerting functionality. This should not be enabled with unified*alerting*enabled.
+     * Setting has no effect with Grafana 11 and onward. Enable or disable Grafana legacy alerting functionality. This should not be enabled with `unifiedAlertingEnabled`.
      * 
      */
     @Import(name="alertingEnabled")
     private @Nullable Output<Boolean> alertingEnabled;
 
     /**
-     * @return Setting has no effect with Grafana 11 and onward. Enable or disable Grafana legacy alerting functionality. This should not be enabled with unified*alerting*enabled.
+     * @return Setting has no effect with Grafana 11 and onward. Enable or disable Grafana legacy alerting functionality. This should not be enabled with `unifiedAlertingEnabled`.
      * 
      */
     public Optional<Output<Boolean>> alertingEnabled() {
@@ -226,14 +226,14 @@ public final class GrafanaGrafanaUserConfigArgs extends com.pulumi.resources.Res
     }
 
     /**
-     * Serve the web frontend using a custom CNAME pointing to the Aiven DNS name. When you set a custom domain for a service deployed in a VPC, the service certificate is only created for the public-* hostname and the custom domain. Example: `grafana.example.org`.
+     * Serve the web frontend using a custom CNAME pointing to the Aiven DNS name. When you set a custom domain for a service deployed in a VPC, the service certificate is only created for the `public-*` hostname and the custom domain. Example: `grafana.example.org`.
      * 
      */
     @Import(name="customDomain")
     private @Nullable Output<String> customDomain;
 
     /**
-     * @return Serve the web frontend using a custom CNAME pointing to the Aiven DNS name. When you set a custom domain for a service deployed in a VPC, the service certificate is only created for the public-* hostname and the custom domain. Example: `grafana.example.org`.
+     * @return Serve the web frontend using a custom CNAME pointing to the Aiven DNS name. When you set a custom domain for a service deployed in a VPC, the service certificate is only created for the `public-*` hostname and the custom domain. Example: `grafana.example.org`.
      * 
      */
     public Optional<Output<String>> customDomain() {
@@ -241,14 +241,14 @@ public final class GrafanaGrafanaUserConfigArgs extends com.pulumi.resources.Res
     }
 
     /**
-     * Enable browsing of dashboards in grid (pictures) mode. This feature is new in Grafana 9 and is quite resource intensive. It may cause low-end plans to work more slowly while the dashboard previews are rendering.
+     * Setting has no effect. Dashboard previews were removed from Grafana upstream, and Aiven for Grafana no longer ships the image renderer plugin that this setting used to enable.
      * 
      */
     @Import(name="dashboardPreviewsEnabled")
     private @Nullable Output<Boolean> dashboardPreviewsEnabled;
 
     /**
-     * @return Enable browsing of dashboards in grid (pictures) mode. This feature is new in Grafana 9 and is quite resource intensive. It may cause low-end plans to work more slowly while the dashboard previews are rendering.
+     * @return Setting has no effect. Dashboard previews were removed from Grafana upstream, and Aiven for Grafana no longer ships the image renderer plugin that this setting used to enable.
      * 
      */
     public Optional<Output<Boolean>> dashboardPreviewsEnabled() {
@@ -256,14 +256,14 @@ public final class GrafanaGrafanaUserConfigArgs extends com.pulumi.resources.Res
     }
 
     /**
-     * Enable use of the Grafana Scenes Library as the dashboard engine. i.e. the `dashboardScene` feature flag. Upstream blog post at https://grafana.com/blog/2024/10/31/grafana-dashboards-are-now-powered-by-scenes-big-changes-same-ui/.
+     * Setting has no effect with Grafana 11 and onward. Grafana renders dashboards with the Scenes Library by default.
      * 
      */
     @Import(name="dashboardScenesEnabled")
     private @Nullable Output<Boolean> dashboardScenesEnabled;
 
     /**
-     * @return Enable use of the Grafana Scenes Library as the dashboard engine. i.e. the `dashboardScene` feature flag. Upstream blog post at https://grafana.com/blog/2024/10/31/grafana-dashboards-are-now-powered-by-scenes-big-changes-same-ui/.
+     * @return Setting has no effect with Grafana 11 and onward. Grafana renders dashboards with the Scenes Library by default.
      * 
      */
     public Optional<Output<Boolean>> dashboardScenesEnabled() {
@@ -406,14 +406,14 @@ public final class GrafanaGrafanaUserConfigArgs extends com.pulumi.resources.Res
     }
 
     /**
-     * Enum: `11`, and newer. Grafana major version.
+     * Enum: `11`, `12`, `13`, and newer. Grafana major version.
      * 
      */
     @Import(name="grafanaVersion")
     private @Nullable Output<String> grafanaVersion;
 
     /**
-     * @return Enum: `11`, and newer. Grafana major version.
+     * @return Enum: `11`, `12`, `13`, and newer. Grafana major version.
      * 
      */
     public Optional<Output<String>> grafanaVersion() {
@@ -469,6 +469,21 @@ public final class GrafanaGrafanaUserConfigArgs extends com.pulumi.resources.Res
     @Deprecated
     public Optional<Output<List<String>>> ipFilters() {
         return Optional.ofNullable(this.ipFilters);
+    }
+
+    /**
+     * Do not collect the `grafana_stat_total_*` and `grafana_stat_totals_*` metrics, which require periodic database queries. Defaults to true, unless `metricsEnabled` is set.
+     * 
+     */
+    @Import(name="metricsDisableTotalStats")
+    private @Nullable Output<Boolean> metricsDisableTotalStats;
+
+    /**
+     * @return Do not collect the `grafana_stat_total_*` and `grafana_stat_totals_*` metrics, which require periodic database queries. Defaults to true, unless `metricsEnabled` is set.
+     * 
+     */
+    public Optional<Output<Boolean>> metricsDisableTotalStats() {
+        return Optional.ofNullable(this.metricsDisableTotalStats);
     }
 
     /**
@@ -637,14 +652,14 @@ public final class GrafanaGrafanaUserConfigArgs extends com.pulumi.resources.Res
     }
 
     /**
-     * Enable or disable Grafana unified alerting functionality. By default this is enabled and any legacy alerts will be migrated on upgrade to Grafana 9+. To stay on legacy alerting, set unified*alerting*enabled to false and alertingEnabled to true. See https://grafana.com/docs/grafana/latest/alerting/ for more details.
+     * Enable or disable Grafana unified alerting functionality. By default this is enabled and any legacy alerts will be migrated on upgrade to Grafana 9+. To stay on legacy alerting, set `unifiedAlertingEnabled` to false and `alertingEnabled` to true. See https://grafana.com/docs/grafana/latest/alerting/ for more details.
      * 
      */
     @Import(name="unifiedAlertingEnabled")
     private @Nullable Output<Boolean> unifiedAlertingEnabled;
 
     /**
-     * @return Enable or disable Grafana unified alerting functionality. By default this is enabled and any legacy alerts will be migrated on upgrade to Grafana 9+. To stay on legacy alerting, set unified*alerting*enabled to false and alertingEnabled to true. See https://grafana.com/docs/grafana/latest/alerting/ for more details.
+     * @return Enable or disable Grafana unified alerting functionality. By default this is enabled and any legacy alerts will be migrated on upgrade to Grafana 9+. To stay on legacy alerting, set `unifiedAlertingEnabled` to false and `alertingEnabled` to true. See https://grafana.com/docs/grafana/latest/alerting/ for more details.
      * 
      */
     public Optional<Output<Boolean>> unifiedAlertingEnabled() {
@@ -743,6 +758,7 @@ public final class GrafanaGrafanaUserConfigArgs extends com.pulumi.resources.Res
         this.ipFilterObjects = $.ipFilterObjects;
         this.ipFilterStrings = $.ipFilterStrings;
         this.ipFilters = $.ipFilters;
+        this.metricsDisableTotalStats = $.metricsDisableTotalStats;
         this.metricsEnabled = $.metricsEnabled;
         this.oauthAllowInsecureEmailLookup = $.oauthAllowInsecureEmailLookup;
         this.privateAccess = $.privateAccess;
@@ -801,7 +817,7 @@ public final class GrafanaGrafanaUserConfigArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param alertingEnabled Setting has no effect with Grafana 11 and onward. Enable or disable Grafana legacy alerting functionality. This should not be enabled with unified*alerting*enabled.
+         * @param alertingEnabled Setting has no effect with Grafana 11 and onward. Enable or disable Grafana legacy alerting functionality. This should not be enabled with `unifiedAlertingEnabled`.
          * 
          * @return builder
          * 
@@ -812,7 +828,7 @@ public final class GrafanaGrafanaUserConfigArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param alertingEnabled Setting has no effect with Grafana 11 and onward. Enable or disable Grafana legacy alerting functionality. This should not be enabled with unified*alerting*enabled.
+         * @param alertingEnabled Setting has no effect with Grafana 11 and onward. Enable or disable Grafana legacy alerting functionality. This should not be enabled with `unifiedAlertingEnabled`.
          * 
          * @return builder
          * 
@@ -1053,7 +1069,7 @@ public final class GrafanaGrafanaUserConfigArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param customDomain Serve the web frontend using a custom CNAME pointing to the Aiven DNS name. When you set a custom domain for a service deployed in a VPC, the service certificate is only created for the public-* hostname and the custom domain. Example: `grafana.example.org`.
+         * @param customDomain Serve the web frontend using a custom CNAME pointing to the Aiven DNS name. When you set a custom domain for a service deployed in a VPC, the service certificate is only created for the `public-*` hostname and the custom domain. Example: `grafana.example.org`.
          * 
          * @return builder
          * 
@@ -1064,7 +1080,7 @@ public final class GrafanaGrafanaUserConfigArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param customDomain Serve the web frontend using a custom CNAME pointing to the Aiven DNS name. When you set a custom domain for a service deployed in a VPC, the service certificate is only created for the public-* hostname and the custom domain. Example: `grafana.example.org`.
+         * @param customDomain Serve the web frontend using a custom CNAME pointing to the Aiven DNS name. When you set a custom domain for a service deployed in a VPC, the service certificate is only created for the `public-*` hostname and the custom domain. Example: `grafana.example.org`.
          * 
          * @return builder
          * 
@@ -1074,7 +1090,7 @@ public final class GrafanaGrafanaUserConfigArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param dashboardPreviewsEnabled Enable browsing of dashboards in grid (pictures) mode. This feature is new in Grafana 9 and is quite resource intensive. It may cause low-end plans to work more slowly while the dashboard previews are rendering.
+         * @param dashboardPreviewsEnabled Setting has no effect. Dashboard previews were removed from Grafana upstream, and Aiven for Grafana no longer ships the image renderer plugin that this setting used to enable.
          * 
          * @return builder
          * 
@@ -1085,7 +1101,7 @@ public final class GrafanaGrafanaUserConfigArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param dashboardPreviewsEnabled Enable browsing of dashboards in grid (pictures) mode. This feature is new in Grafana 9 and is quite resource intensive. It may cause low-end plans to work more slowly while the dashboard previews are rendering.
+         * @param dashboardPreviewsEnabled Setting has no effect. Dashboard previews were removed from Grafana upstream, and Aiven for Grafana no longer ships the image renderer plugin that this setting used to enable.
          * 
          * @return builder
          * 
@@ -1095,7 +1111,7 @@ public final class GrafanaGrafanaUserConfigArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param dashboardScenesEnabled Enable use of the Grafana Scenes Library as the dashboard engine. i.e. the `dashboardScene` feature flag. Upstream blog post at https://grafana.com/blog/2024/10/31/grafana-dashboards-are-now-powered-by-scenes-big-changes-same-ui/.
+         * @param dashboardScenesEnabled Setting has no effect with Grafana 11 and onward. Grafana renders dashboards with the Scenes Library by default.
          * 
          * @return builder
          * 
@@ -1106,7 +1122,7 @@ public final class GrafanaGrafanaUserConfigArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param dashboardScenesEnabled Enable use of the Grafana Scenes Library as the dashboard engine. i.e. the `dashboardScene` feature flag. Upstream blog post at https://grafana.com/blog/2024/10/31/grafana-dashboards-are-now-powered-by-scenes-big-changes-same-ui/.
+         * @param dashboardScenesEnabled Setting has no effect with Grafana 11 and onward. Grafana renders dashboards with the Scenes Library by default.
          * 
          * @return builder
          * 
@@ -1305,7 +1321,7 @@ public final class GrafanaGrafanaUserConfigArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param grafanaVersion Enum: `11`, and newer. Grafana major version.
+         * @param grafanaVersion Enum: `11`, `12`, `13`, and newer. Grafana major version.
          * 
          * @return builder
          * 
@@ -1316,7 +1332,7 @@ public final class GrafanaGrafanaUserConfigArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param grafanaVersion Enum: `11`, and newer. Grafana major version.
+         * @param grafanaVersion Enum: `11`, `12`, `13`, and newer. Grafana major version.
          * 
          * @return builder
          * 
@@ -1425,6 +1441,27 @@ public final class GrafanaGrafanaUserConfigArgs extends com.pulumi.resources.Res
         @Deprecated
         public Builder ipFilters(String... ipFilters) {
             return ipFilters(List.of(ipFilters));
+        }
+
+        /**
+         * @param metricsDisableTotalStats Do not collect the `grafana_stat_total_*` and `grafana_stat_totals_*` metrics, which require periodic database queries. Defaults to true, unless `metricsEnabled` is set.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder metricsDisableTotalStats(@Nullable Output<Boolean> metricsDisableTotalStats) {
+            $.metricsDisableTotalStats = metricsDisableTotalStats;
+            return this;
+        }
+
+        /**
+         * @param metricsDisableTotalStats Do not collect the `grafana_stat_total_*` and `grafana_stat_totals_*` metrics, which require periodic database queries. Defaults to true, unless `metricsEnabled` is set.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder metricsDisableTotalStats(Boolean metricsDisableTotalStats) {
+            return metricsDisableTotalStats(Output.of(metricsDisableTotalStats));
         }
 
         /**
@@ -1659,7 +1696,7 @@ public final class GrafanaGrafanaUserConfigArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param unifiedAlertingEnabled Enable or disable Grafana unified alerting functionality. By default this is enabled and any legacy alerts will be migrated on upgrade to Grafana 9+. To stay on legacy alerting, set unified*alerting*enabled to false and alertingEnabled to true. See https://grafana.com/docs/grafana/latest/alerting/ for more details.
+         * @param unifiedAlertingEnabled Enable or disable Grafana unified alerting functionality. By default this is enabled and any legacy alerts will be migrated on upgrade to Grafana 9+. To stay on legacy alerting, set `unifiedAlertingEnabled` to false and `alertingEnabled` to true. See https://grafana.com/docs/grafana/latest/alerting/ for more details.
          * 
          * @return builder
          * 
@@ -1670,7 +1707,7 @@ public final class GrafanaGrafanaUserConfigArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param unifiedAlertingEnabled Enable or disable Grafana unified alerting functionality. By default this is enabled and any legacy alerts will be migrated on upgrade to Grafana 9+. To stay on legacy alerting, set unified*alerting*enabled to false and alertingEnabled to true. See https://grafana.com/docs/grafana/latest/alerting/ for more details.
+         * @param unifiedAlertingEnabled Enable or disable Grafana unified alerting functionality. By default this is enabled and any legacy alerts will be migrated on upgrade to Grafana 9+. To stay on legacy alerting, set `unifiedAlertingEnabled` to false and `alertingEnabled` to true. See https://grafana.com/docs/grafana/latest/alerting/ for more details.
          * 
          * @return builder
          * 

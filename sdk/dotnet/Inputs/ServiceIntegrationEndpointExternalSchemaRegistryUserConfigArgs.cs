@@ -13,7 +13,7 @@ namespace Pulumi.Aiven.Inputs
     public sealed class ServiceIntegrationEndpointExternalSchemaRegistryUserConfigArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Enum: `Basic`, `None`. Authentication method.
+        /// Authentication method. The possible values are `Basic` and `None`.
         /// </summary>
         [Input("authentication", required: true)]
         public Input<string> Authentication { get; set; } = null!;
@@ -22,7 +22,7 @@ namespace Pulumi.Aiven.Inputs
         private Input<string>? _basicAuthPassword;
 
         /// <summary>
-        /// Basic authentication password. Example: `Zm9vYg==`.
+        /// Basic authentication password. Maximum length: `256`. Example: `Zm9vYg==`.
         /// </summary>
         public Input<string>? BasicAuthPassword
         {
@@ -35,13 +35,13 @@ namespace Pulumi.Aiven.Inputs
         }
 
         /// <summary>
-        /// Basic authentication user name. Example: `Avnadmin`.
+        /// Basic authentication user name. Maximum length: `256`. Example: `Avnadmin`.
         /// </summary>
         [Input("basicAuthUsername")]
         public Input<string>? BasicAuthUsername { get; set; }
 
         /// <summary>
-        /// Schema Registry URL. Example: `https://schema-registry.kafka.company.com:28419`.
+        /// Schema Registry URL. Maximum length: `2048`. Example: `https://schema-registry.kafka.company.com:28419`.
         /// </summary>
         [Input("url", required: true)]
         public Input<string> Url { get; set; } = null!;

@@ -18,7 +18,7 @@ namespace Pulumi.Aiven.Outputs
         /// </summary>
         public readonly int? AggregationPeriodSec;
         /// <summary>
-        /// Enum: `User`, `UserAndIp`. Group audit log entries by user or by user and IP address. Only valid when record*type is user*operations. Default: `UserAndIp`.
+        /// Enum: `User`, `UserAndIp`. Group audit log entries by user or by user and IP address. Only valid when `RecordType` is `UserOperations`. Default: `UserAndIp`.
         /// </summary>
         public readonly string? GroupBy;
         /// <summary>
@@ -26,7 +26,7 @@ namespace Pulumi.Aiven.Outputs
         /// </summary>
         public readonly bool? IncludeDenials;
         /// <summary>
-        /// Enum: `UserActivity`, `UserOperations`. user*operations records individual Kafka API calls (produce, fetch, etc.). user*activity records higher-level user actions. Default: `UserOperations`.
+        /// Enum: `UserActivity`, `UserOperations`. `UserOperations` records individual Kafka API calls (produce, fetch, etc.). `UserActivity` records higher-level user actions. Default: `UserOperations`.
         /// </summary>
         public readonly string? RecordType;
 

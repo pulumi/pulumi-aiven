@@ -28,7 +28,7 @@ export interface GetServicePlanListArgs {
      */
     project: string;
     /**
-     * List of plans available for this type of service.
+     * List of plans available for this type of service
      */
     servicePlans?: inputs.GetServicePlanListServicePlan[];
     /**
@@ -51,7 +51,7 @@ export interface GetServicePlanListResult {
      */
     readonly project: string;
     /**
-     * List of plans available for this type of service.
+     * List of plans available for this type of service
      */
     readonly servicePlans?: outputs.GetServicePlanListServicePlan[];
     /**
@@ -82,7 +82,7 @@ export interface GetServicePlanListOutputArgs {
      */
     project: pulumi.Input<string>;
     /**
-     * List of plans available for this type of service.
+     * List of plans available for this type of service
      */
     servicePlans?: pulumi.Input<pulumi.Input<inputs.GetServicePlanListServicePlanArgs>[] | undefined>;
     /**

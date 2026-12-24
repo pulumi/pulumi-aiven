@@ -25,14 +25,14 @@ namespace Pulumi.Aiven
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var exampleOrganization = new Aiven.Organization("example", new()
+    ///     var example = Aiven.GetOrganization.Invoke(new()
     ///     {
     ///         Name = "Aiven Ltd",
     ///     });
     /// 
-    ///     var example = new Aiven.UpgradeStep("example", new()
+    ///     var exampleUpgradeStep = new Aiven.UpgradeStep("example", new()
     ///     {
-    ///         OrganizationId = exampleOrganization.Id,
+    ///         OrganizationId = example.Apply(getOrganizationResult =&gt; getOrganizationResult.Id),
     ///         DestinationProjectName = "prod-project",
     ///         DestinationServiceName = "pg-prod",
     ///         SourceProjectName = "dev-project",
@@ -48,6 +48,8 @@ namespace Pulumi.Aiven
     /// ```sh
     /// $ pulumi import aiven:index/upgradeStep:UpgradeStep example ORGANIZATION_ID/STEP_ID
     /// ```
+    /// 
+    /// With Terraform 1.12 or later, you can also import using resource identity:
     /// </summary>
     [AivenResourceType("aiven:index/upgradeStep:UpgradeStep")]
     public partial class UpgradeStep : global::Pulumi.CustomResource
@@ -89,7 +91,7 @@ namespace Pulumi.Aiven
         public Output<string> SourceServiceName { get; private set; } = null!;
 
         /// <summary>
-        /// Upgrade step ID. The possible value is `550e8400-e29b-41d4-a716-446655440000`.
+        /// Upgrade step ID (UUIDv4, e.g. 550e8400-e29b-41d4-a716-446655440000).
         /// </summary>
         [Output("stepId")]
         public Output<string> StepId { get; private set; } = null!;
@@ -227,7 +229,7 @@ namespace Pulumi.Aiven
         public Input<string>? SourceServiceName { get; set; }
 
         /// <summary>
-        /// Upgrade step ID. The possible value is `550e8400-e29b-41d4-a716-446655440000`.
+        /// Upgrade step ID (UUIDv4, e.g. 550e8400-e29b-41d4-a716-446655440000).
         /// </summary>
         [Input("stepId")]
         public Input<string>? StepId { get; set; }

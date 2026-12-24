@@ -17,14 +17,14 @@ public final class ServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerA
     public static final ServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerArgs Empty = new ServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerArgs();
 
     /**
-     * Enum: `earliest`, `latest`. Set where consumer starts to consume data. Value `earliest`: Start replication from the earliest offset. Value `latest`: Start replication from the latest offset. Default is `earliest`.
+     * Set where consumer starts to consume data. Value `earliest`: Start replication from the earliest offset. Value `latest`: Start replication from the latest offset. Default is `earliest`. The possible values are `earliest` and `latest`.
      * 
      */
     @Import(name="consumerAutoOffsetReset")
     private @Nullable Output<String> consumerAutoOffsetReset;
 
     /**
-     * @return Enum: `earliest`, `latest`. Set where consumer starts to consume data. Value `earliest`: Start replication from the earliest offset. Value `latest`: Start replication from the latest offset. Default is `earliest`.
+     * @return Set where consumer starts to consume data. Value `earliest`: Start replication from the earliest offset. Value `latest`: Start replication from the latest offset. Default is `earliest`. The possible values are `earliest` and `latest`.
      * 
      */
     public Optional<Output<String>> consumerAutoOffsetReset() {
@@ -32,14 +32,14 @@ public final class ServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerA
     }
 
     /**
-     * The maximum amount of data the server should return for a fetch request. Default is `52428800` (50MiB).
+     * The maximum amount of data the server should return for a fetch request. Default is `52428800` (50MiB). Maximum value: `104857600`.
      * 
      */
     @Import(name="consumerFetchMaxBytes")
     private @Nullable Output<Integer> consumerFetchMaxBytes;
 
     /**
-     * @return The maximum amount of data the server should return for a fetch request. Default is `52428800` (50MiB).
+     * @return The maximum amount of data the server should return for a fetch request. Default is `52428800` (50MiB). Maximum value: `104857600`.
      * 
      */
     public Optional<Output<Integer>> consumerFetchMaxBytes() {
@@ -47,14 +47,14 @@ public final class ServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerA
     }
 
     /**
-     * The maximum amount of time the server will block before answering the fetch request if there isn&#39;t sufficient data to immediately satisfy `consumerFetchMinBytes`. Default is `500`.
+     * The maximum amount of time the server will block before answering the fetch request if there isn&#39;t sufficient data to immediately satisfy `consumerFetchMinBytes`. Default is `500`. Maximum value: `600000`.
      * 
      */
     @Import(name="consumerFetchMaxWaitMs")
     private @Nullable Output<Integer> consumerFetchMaxWaitMs;
 
     /**
-     * @return The maximum amount of time the server will block before answering the fetch request if there isn&#39;t sufficient data to immediately satisfy `consumerFetchMinBytes`. Default is `500`.
+     * @return The maximum amount of time the server will block before answering the fetch request if there isn&#39;t sufficient data to immediately satisfy `consumerFetchMinBytes`. Default is `500`. Maximum value: `600000`.
      * 
      */
     public Optional<Output<Integer>> consumerFetchMaxWaitMs() {
@@ -62,14 +62,14 @@ public final class ServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerA
     }
 
     /**
-     * The minimum amount of data the server should return for a fetch request. Default is `1`. Example: `1024`.
+     * The minimum amount of data the server should return for a fetch request. Default is `1`. Value must be between `1` and `5242880`. Example: `1024`.
      * 
      */
     @Import(name="consumerFetchMinBytes")
     private @Nullable Output<Integer> consumerFetchMinBytes;
 
     /**
-     * @return The minimum amount of data the server should return for a fetch request. Default is `1`. Example: `1024`.
+     * @return The minimum amount of data the server should return for a fetch request. Default is `1`. Value must be between `1` and `5242880`. Example: `1024`.
      * 
      */
     public Optional<Output<Integer>> consumerFetchMinBytes() {
@@ -77,14 +77,14 @@ public final class ServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerA
     }
 
     /**
-     * The maximum amount of data per partition the server will return. Default is `1048576` (1MiB).
+     * The maximum amount of data per partition the server will return. Default is `1048576` (1MiB). Maximum value: `104857600`.
      * 
      */
     @Import(name="consumerMaxPartitionFetchBytes")
     private @Nullable Output<Integer> consumerMaxPartitionFetchBytes;
 
     /**
-     * @return The maximum amount of data per partition the server will return. Default is `1048576` (1MiB).
+     * @return The maximum amount of data per partition the server will return. Default is `1048576` (1MiB). Maximum value: `104857600`.
      * 
      */
     public Optional<Output<Integer>> consumerMaxPartitionFetchBytes() {
@@ -92,14 +92,14 @@ public final class ServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerA
     }
 
     /**
-     * Set consumer max.poll.records. Default is `500`.
+     * Set consumer `max.poll.records`. Default is `500`. Value must be between `100` and `20000`.
      * 
      */
     @Import(name="consumerMaxPollRecords")
     private @Nullable Output<Integer> consumerMaxPollRecords;
 
     /**
-     * @return Set consumer max.poll.records. Default is `500`.
+     * @return Set consumer `max.poll.records`. Default is `500`. Value must be between `100` and `20000`.
      * 
      */
     public Optional<Output<Integer>> consumerMaxPollRecords() {
@@ -107,14 +107,14 @@ public final class ServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerA
     }
 
     /**
-     * The size of the TCP receive buffer (SO_RCVBUF) to use when reading data. Default is `65536` (64KiB). `-1` uses the OS default.
+     * The size of the TCP receive buffer (`SO_RCVBUF`) to use when reading data. Default is `65536` (64KiB). `-1` uses the OS default. Maximum value: `104857600`.
      * 
      */
     @Import(name="consumerReceiveBufferBytes")
     private @Nullable Output<Integer> consumerReceiveBufferBytes;
 
     /**
-     * @return The size of the TCP receive buffer (SO_RCVBUF) to use when reading data. Default is `65536` (64KiB). `-1` uses the OS default.
+     * @return The size of the TCP receive buffer (`SO_RCVBUF`) to use when reading data. Default is `65536` (64KiB). `-1` uses the OS default. Maximum value: `104857600`.
      * 
      */
     public Optional<Output<Integer>> consumerReceiveBufferBytes() {
@@ -122,14 +122,14 @@ public final class ServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerA
     }
 
     /**
-     * The maximum time the client will wait for a response to a request. Default is `30000` (30s).
+     * The maximum time the client will wait for a response to a request. Default is `30000` (30s). Maximum value: `600000`.
      * 
      */
     @Import(name="consumerRequestTimeoutMs")
     private @Nullable Output<Integer> consumerRequestTimeoutMs;
 
     /**
-     * @return The maximum time the client will wait for a response to a request. Default is `30000` (30s).
+     * @return The maximum time the client will wait for a response to a request. Default is `30000` (30s). Maximum value: `600000`.
      * 
      */
     public Optional<Output<Integer>> consumerRequestTimeoutMs() {
@@ -137,14 +137,14 @@ public final class ServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerA
     }
 
     /**
-     * The batch size in bytes producer will attempt to collect before publishing to broker. Default is `16384` (16KiB).
+     * The batch size in bytes producer will attempt to collect before publishing to broker. Default is `16384` (16KiB). Maximum value: `5242880`.
      * 
      */
     @Import(name="producerBatchSize")
     private @Nullable Output<Integer> producerBatchSize;
 
     /**
-     * @return The batch size in bytes producer will attempt to collect before publishing to broker. Default is `16384` (16KiB).
+     * @return The batch size in bytes producer will attempt to collect before publishing to broker. Default is `16384` (16KiB). Maximum value: `5242880`.
      * 
      */
     public Optional<Output<Integer>> producerBatchSize() {
@@ -152,14 +152,14 @@ public final class ServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerA
     }
 
     /**
-     * The amount of bytes producer can use for buffering data before publishing to broker. Default is `33554432` (32MiB).
+     * The amount of bytes producer can use for buffering data before publishing to broker. Default is `33554432` (32MiB). Value must be between `5242880` and `134217728`.
      * 
      */
     @Import(name="producerBufferMemory")
     private @Nullable Output<Integer> producerBufferMemory;
 
     /**
-     * @return The amount of bytes producer can use for buffering data before publishing to broker. Default is `33554432` (32MiB).
+     * @return The amount of bytes producer can use for buffering data before publishing to broker. Default is `33554432` (32MiB). Value must be between `5242880` and `134217728`.
      * 
      */
     public Optional<Output<Integer>> producerBufferMemory() {
@@ -167,14 +167,14 @@ public final class ServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerA
     }
 
     /**
-     * Enum: `gzip`, `lz4`, `none`, `snappy`, `zstd`. Specify the default compression type for producers. This configuration accepts the standard compression codecs (`gzip`, `snappy`, `lz4`, `zstd`). It additionally accepts `none` which is the default and equivalent to no compression.
+     * Specify the default compression type for producers. This configuration accepts the standard compression codecs (`gzip`, `snappy`, `lz4`, `zstd`). It additionally accepts `none` which is the default and equivalent to no compression. The possible values are `gzip`, `lz4`, `none`, `snappy` and `zstd`.
      * 
      */
     @Import(name="producerCompressionType")
     private @Nullable Output<String> producerCompressionType;
 
     /**
-     * @return Enum: `gzip`, `lz4`, `none`, `snappy`, `zstd`. Specify the default compression type for producers. This configuration accepts the standard compression codecs (`gzip`, `snappy`, `lz4`, `zstd`). It additionally accepts `none` which is the default and equivalent to no compression.
+     * @return Specify the default compression type for producers. This configuration accepts the standard compression codecs (`gzip`, `snappy`, `lz4`, `zstd`). It additionally accepts `none` which is the default and equivalent to no compression. The possible values are `gzip`, `lz4`, `none`, `snappy` and `zstd`.
      * 
      */
     public Optional<Output<String>> producerCompressionType() {
@@ -182,14 +182,14 @@ public final class ServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerA
     }
 
     /**
-     * The linger time (ms) for waiting new data to arrive for publishing. Default is `0`. Example: `100`.
+     * The linger time (ms) for waiting new data to arrive for publishing. Default is `0`. Maximum value: `5000`. Example: `100`.
      * 
      */
     @Import(name="producerLingerMs")
     private @Nullable Output<Integer> producerLingerMs;
 
     /**
-     * @return The linger time (ms) for waiting new data to arrive for publishing. Default is `0`. Example: `100`.
+     * @return The linger time (ms) for waiting new data to arrive for publishing. Default is `0`. Maximum value: `5000`. Example: `100`.
      * 
      */
     public Optional<Output<Integer>> producerLingerMs() {
@@ -197,14 +197,14 @@ public final class ServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerA
     }
 
     /**
-     * The maximum request size in bytes. Default is `1048576` (1MiB).
+     * The maximum request size in bytes. Default is `1048576` (1MiB). Maximum value: `268435456`.
      * 
      */
     @Import(name="producerMaxRequestSize")
     private @Nullable Output<Integer> producerMaxRequestSize;
 
     /**
-     * @return The maximum request size in bytes. Default is `1048576` (1MiB).
+     * @return The maximum request size in bytes. Default is `1048576` (1MiB). Maximum value: `268435456`.
      * 
      */
     public Optional<Output<Integer>> producerMaxRequestSize() {
@@ -212,14 +212,14 @@ public final class ServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerA
     }
 
     /**
-     * The maximum time the client will wait for a response to a request. Default is `30000` (30s).
+     * The maximum time the client will wait for a response to a request. Default is `30000` (30s). Maximum value: `600000`.
      * 
      */
     @Import(name="producerRequestTimeoutMs")
     private @Nullable Output<Integer> producerRequestTimeoutMs;
 
     /**
-     * @return The maximum time the client will wait for a response to a request. Default is `30000` (30s).
+     * @return The maximum time the client will wait for a response to a request. Default is `30000` (30s). Maximum value: `600000`.
      * 
      */
     public Optional<Output<Integer>> producerRequestTimeoutMs() {
@@ -227,14 +227,14 @@ public final class ServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerA
     }
 
     /**
-     * The size of the TCP send buffer (SO_SNDBUF) to use when sending data. Default is `131072` (128KiB). `-1` uses the OS default.
+     * The size of the TCP send buffer (`SO_SNDBUF`) to use when sending data. Default is `131072` (128KiB). `-1` uses the OS default. Maximum value: `104857600`.
      * 
      */
     @Import(name="producerSendBufferBytes")
     private @Nullable Output<Integer> producerSendBufferBytes;
 
     /**
-     * @return The size of the TCP send buffer (SO_SNDBUF) to use when sending data. Default is `131072` (128KiB). `-1` uses the OS default.
+     * @return The size of the TCP send buffer (`SO_SNDBUF`) to use when sending data. Default is `131072` (128KiB). `-1` uses the OS default. Maximum value: `104857600`.
      * 
      */
     public Optional<Output<Integer>> producerSendBufferBytes() {
@@ -280,7 +280,7 @@ public final class ServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerA
         }
 
         /**
-         * @param consumerAutoOffsetReset Enum: `earliest`, `latest`. Set where consumer starts to consume data. Value `earliest`: Start replication from the earliest offset. Value `latest`: Start replication from the latest offset. Default is `earliest`.
+         * @param consumerAutoOffsetReset Set where consumer starts to consume data. Value `earliest`: Start replication from the earliest offset. Value `latest`: Start replication from the latest offset. Default is `earliest`. The possible values are `earliest` and `latest`.
          * 
          * @return builder
          * 
@@ -291,7 +291,7 @@ public final class ServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerA
         }
 
         /**
-         * @param consumerAutoOffsetReset Enum: `earliest`, `latest`. Set where consumer starts to consume data. Value `earliest`: Start replication from the earliest offset. Value `latest`: Start replication from the latest offset. Default is `earliest`.
+         * @param consumerAutoOffsetReset Set where consumer starts to consume data. Value `earliest`: Start replication from the earliest offset. Value `latest`: Start replication from the latest offset. Default is `earliest`. The possible values are `earliest` and `latest`.
          * 
          * @return builder
          * 
@@ -301,7 +301,7 @@ public final class ServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerA
         }
 
         /**
-         * @param consumerFetchMaxBytes The maximum amount of data the server should return for a fetch request. Default is `52428800` (50MiB).
+         * @param consumerFetchMaxBytes The maximum amount of data the server should return for a fetch request. Default is `52428800` (50MiB). Maximum value: `104857600`.
          * 
          * @return builder
          * 
@@ -312,7 +312,7 @@ public final class ServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerA
         }
 
         /**
-         * @param consumerFetchMaxBytes The maximum amount of data the server should return for a fetch request. Default is `52428800` (50MiB).
+         * @param consumerFetchMaxBytes The maximum amount of data the server should return for a fetch request. Default is `52428800` (50MiB). Maximum value: `104857600`.
          * 
          * @return builder
          * 
@@ -322,7 +322,7 @@ public final class ServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerA
         }
 
         /**
-         * @param consumerFetchMaxWaitMs The maximum amount of time the server will block before answering the fetch request if there isn&#39;t sufficient data to immediately satisfy `consumerFetchMinBytes`. Default is `500`.
+         * @param consumerFetchMaxWaitMs The maximum amount of time the server will block before answering the fetch request if there isn&#39;t sufficient data to immediately satisfy `consumerFetchMinBytes`. Default is `500`. Maximum value: `600000`.
          * 
          * @return builder
          * 
@@ -333,7 +333,7 @@ public final class ServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerA
         }
 
         /**
-         * @param consumerFetchMaxWaitMs The maximum amount of time the server will block before answering the fetch request if there isn&#39;t sufficient data to immediately satisfy `consumerFetchMinBytes`. Default is `500`.
+         * @param consumerFetchMaxWaitMs The maximum amount of time the server will block before answering the fetch request if there isn&#39;t sufficient data to immediately satisfy `consumerFetchMinBytes`. Default is `500`. Maximum value: `600000`.
          * 
          * @return builder
          * 
@@ -343,7 +343,7 @@ public final class ServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerA
         }
 
         /**
-         * @param consumerFetchMinBytes The minimum amount of data the server should return for a fetch request. Default is `1`. Example: `1024`.
+         * @param consumerFetchMinBytes The minimum amount of data the server should return for a fetch request. Default is `1`. Value must be between `1` and `5242880`. Example: `1024`.
          * 
          * @return builder
          * 
@@ -354,7 +354,7 @@ public final class ServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerA
         }
 
         /**
-         * @param consumerFetchMinBytes The minimum amount of data the server should return for a fetch request. Default is `1`. Example: `1024`.
+         * @param consumerFetchMinBytes The minimum amount of data the server should return for a fetch request. Default is `1`. Value must be between `1` and `5242880`. Example: `1024`.
          * 
          * @return builder
          * 
@@ -364,7 +364,7 @@ public final class ServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerA
         }
 
         /**
-         * @param consumerMaxPartitionFetchBytes The maximum amount of data per partition the server will return. Default is `1048576` (1MiB).
+         * @param consumerMaxPartitionFetchBytes The maximum amount of data per partition the server will return. Default is `1048576` (1MiB). Maximum value: `104857600`.
          * 
          * @return builder
          * 
@@ -375,7 +375,7 @@ public final class ServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerA
         }
 
         /**
-         * @param consumerMaxPartitionFetchBytes The maximum amount of data per partition the server will return. Default is `1048576` (1MiB).
+         * @param consumerMaxPartitionFetchBytes The maximum amount of data per partition the server will return. Default is `1048576` (1MiB). Maximum value: `104857600`.
          * 
          * @return builder
          * 
@@ -385,7 +385,7 @@ public final class ServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerA
         }
 
         /**
-         * @param consumerMaxPollRecords Set consumer max.poll.records. Default is `500`.
+         * @param consumerMaxPollRecords Set consumer `max.poll.records`. Default is `500`. Value must be between `100` and `20000`.
          * 
          * @return builder
          * 
@@ -396,7 +396,7 @@ public final class ServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerA
         }
 
         /**
-         * @param consumerMaxPollRecords Set consumer max.poll.records. Default is `500`.
+         * @param consumerMaxPollRecords Set consumer `max.poll.records`. Default is `500`. Value must be between `100` and `20000`.
          * 
          * @return builder
          * 
@@ -406,7 +406,7 @@ public final class ServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerA
         }
 
         /**
-         * @param consumerReceiveBufferBytes The size of the TCP receive buffer (SO_RCVBUF) to use when reading data. Default is `65536` (64KiB). `-1` uses the OS default.
+         * @param consumerReceiveBufferBytes The size of the TCP receive buffer (`SO_RCVBUF`) to use when reading data. Default is `65536` (64KiB). `-1` uses the OS default. Maximum value: `104857600`.
          * 
          * @return builder
          * 
@@ -417,7 +417,7 @@ public final class ServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerA
         }
 
         /**
-         * @param consumerReceiveBufferBytes The size of the TCP receive buffer (SO_RCVBUF) to use when reading data. Default is `65536` (64KiB). `-1` uses the OS default.
+         * @param consumerReceiveBufferBytes The size of the TCP receive buffer (`SO_RCVBUF`) to use when reading data. Default is `65536` (64KiB). `-1` uses the OS default. Maximum value: `104857600`.
          * 
          * @return builder
          * 
@@ -427,7 +427,7 @@ public final class ServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerA
         }
 
         /**
-         * @param consumerRequestTimeoutMs The maximum time the client will wait for a response to a request. Default is `30000` (30s).
+         * @param consumerRequestTimeoutMs The maximum time the client will wait for a response to a request. Default is `30000` (30s). Maximum value: `600000`.
          * 
          * @return builder
          * 
@@ -438,7 +438,7 @@ public final class ServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerA
         }
 
         /**
-         * @param consumerRequestTimeoutMs The maximum time the client will wait for a response to a request. Default is `30000` (30s).
+         * @param consumerRequestTimeoutMs The maximum time the client will wait for a response to a request. Default is `30000` (30s). Maximum value: `600000`.
          * 
          * @return builder
          * 
@@ -448,7 +448,7 @@ public final class ServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerA
         }
 
         /**
-         * @param producerBatchSize The batch size in bytes producer will attempt to collect before publishing to broker. Default is `16384` (16KiB).
+         * @param producerBatchSize The batch size in bytes producer will attempt to collect before publishing to broker. Default is `16384` (16KiB). Maximum value: `5242880`.
          * 
          * @return builder
          * 
@@ -459,7 +459,7 @@ public final class ServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerA
         }
 
         /**
-         * @param producerBatchSize The batch size in bytes producer will attempt to collect before publishing to broker. Default is `16384` (16KiB).
+         * @param producerBatchSize The batch size in bytes producer will attempt to collect before publishing to broker. Default is `16384` (16KiB). Maximum value: `5242880`.
          * 
          * @return builder
          * 
@@ -469,7 +469,7 @@ public final class ServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerA
         }
 
         /**
-         * @param producerBufferMemory The amount of bytes producer can use for buffering data before publishing to broker. Default is `33554432` (32MiB).
+         * @param producerBufferMemory The amount of bytes producer can use for buffering data before publishing to broker. Default is `33554432` (32MiB). Value must be between `5242880` and `134217728`.
          * 
          * @return builder
          * 
@@ -480,7 +480,7 @@ public final class ServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerA
         }
 
         /**
-         * @param producerBufferMemory The amount of bytes producer can use for buffering data before publishing to broker. Default is `33554432` (32MiB).
+         * @param producerBufferMemory The amount of bytes producer can use for buffering data before publishing to broker. Default is `33554432` (32MiB). Value must be between `5242880` and `134217728`.
          * 
          * @return builder
          * 
@@ -490,7 +490,7 @@ public final class ServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerA
         }
 
         /**
-         * @param producerCompressionType Enum: `gzip`, `lz4`, `none`, `snappy`, `zstd`. Specify the default compression type for producers. This configuration accepts the standard compression codecs (`gzip`, `snappy`, `lz4`, `zstd`). It additionally accepts `none` which is the default and equivalent to no compression.
+         * @param producerCompressionType Specify the default compression type for producers. This configuration accepts the standard compression codecs (`gzip`, `snappy`, `lz4`, `zstd`). It additionally accepts `none` which is the default and equivalent to no compression. The possible values are `gzip`, `lz4`, `none`, `snappy` and `zstd`.
          * 
          * @return builder
          * 
@@ -501,7 +501,7 @@ public final class ServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerA
         }
 
         /**
-         * @param producerCompressionType Enum: `gzip`, `lz4`, `none`, `snappy`, `zstd`. Specify the default compression type for producers. This configuration accepts the standard compression codecs (`gzip`, `snappy`, `lz4`, `zstd`). It additionally accepts `none` which is the default and equivalent to no compression.
+         * @param producerCompressionType Specify the default compression type for producers. This configuration accepts the standard compression codecs (`gzip`, `snappy`, `lz4`, `zstd`). It additionally accepts `none` which is the default and equivalent to no compression. The possible values are `gzip`, `lz4`, `none`, `snappy` and `zstd`.
          * 
          * @return builder
          * 
@@ -511,7 +511,7 @@ public final class ServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerA
         }
 
         /**
-         * @param producerLingerMs The linger time (ms) for waiting new data to arrive for publishing. Default is `0`. Example: `100`.
+         * @param producerLingerMs The linger time (ms) for waiting new data to arrive for publishing. Default is `0`. Maximum value: `5000`. Example: `100`.
          * 
          * @return builder
          * 
@@ -522,7 +522,7 @@ public final class ServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerA
         }
 
         /**
-         * @param producerLingerMs The linger time (ms) for waiting new data to arrive for publishing. Default is `0`. Example: `100`.
+         * @param producerLingerMs The linger time (ms) for waiting new data to arrive for publishing. Default is `0`. Maximum value: `5000`. Example: `100`.
          * 
          * @return builder
          * 
@@ -532,7 +532,7 @@ public final class ServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerA
         }
 
         /**
-         * @param producerMaxRequestSize The maximum request size in bytes. Default is `1048576` (1MiB).
+         * @param producerMaxRequestSize The maximum request size in bytes. Default is `1048576` (1MiB). Maximum value: `268435456`.
          * 
          * @return builder
          * 
@@ -543,7 +543,7 @@ public final class ServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerA
         }
 
         /**
-         * @param producerMaxRequestSize The maximum request size in bytes. Default is `1048576` (1MiB).
+         * @param producerMaxRequestSize The maximum request size in bytes. Default is `1048576` (1MiB). Maximum value: `268435456`.
          * 
          * @return builder
          * 
@@ -553,7 +553,7 @@ public final class ServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerA
         }
 
         /**
-         * @param producerRequestTimeoutMs The maximum time the client will wait for a response to a request. Default is `30000` (30s).
+         * @param producerRequestTimeoutMs The maximum time the client will wait for a response to a request. Default is `30000` (30s). Maximum value: `600000`.
          * 
          * @return builder
          * 
@@ -564,7 +564,7 @@ public final class ServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerA
         }
 
         /**
-         * @param producerRequestTimeoutMs The maximum time the client will wait for a response to a request. Default is `30000` (30s).
+         * @param producerRequestTimeoutMs The maximum time the client will wait for a response to a request. Default is `30000` (30s). Maximum value: `600000`.
          * 
          * @return builder
          * 
@@ -574,7 +574,7 @@ public final class ServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerA
         }
 
         /**
-         * @param producerSendBufferBytes The size of the TCP send buffer (SO_SNDBUF) to use when sending data. Default is `131072` (128KiB). `-1` uses the OS default.
+         * @param producerSendBufferBytes The size of the TCP send buffer (`SO_SNDBUF`) to use when sending data. Default is `131072` (128KiB). `-1` uses the OS default. Maximum value: `104857600`.
          * 
          * @return builder
          * 
@@ -585,7 +585,7 @@ public final class ServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerA
         }
 
         /**
-         * @param producerSendBufferBytes The size of the TCP send buffer (SO_SNDBUF) to use when sending data. Default is `131072` (128KiB). `-1` uses the OS default.
+         * @param producerSendBufferBytes The size of the TCP send buffer (`SO_SNDBUF`) to use when sending data. Default is `131072` (128KiB). `-1` uses the OS default. Maximum value: `104857600`.
          * 
          * @return builder
          * 

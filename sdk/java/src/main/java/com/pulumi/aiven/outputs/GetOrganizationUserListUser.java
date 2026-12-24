@@ -30,12 +30,17 @@ public final class GetOrganizationUserListUser {
      */
     private String lastActivityTime;
     /**
+     * @return An enumeration. The possible values are `active`, `deactivated` and `deleted`.
+     * 
+     */
+    private String state;
+    /**
      * @return User ID.
      * 
      */
     private String userId;
     /**
-     * @return OrganizationUserInfo.
+     * @return OrganizationUserInfo
      * 
      */
     private @Nullable List<GetOrganizationUserListUserUserInfo> userInfos;
@@ -63,6 +68,13 @@ public final class GetOrganizationUserListUser {
         return this.lastActivityTime;
     }
     /**
+     * @return An enumeration. The possible values are `active`, `deactivated` and `deleted`.
+     * 
+     */
+    public String state() {
+        return this.state;
+    }
+    /**
      * @return User ID.
      * 
      */
@@ -70,7 +82,7 @@ public final class GetOrganizationUserListUser {
         return this.userId;
     }
     /**
-     * @return OrganizationUserInfo.
+     * @return OrganizationUserInfo
      * 
      */
     public List<GetOrganizationUserListUserUserInfo> userInfos() {
@@ -89,6 +101,7 @@ public final class GetOrganizationUserListUser {
         private Boolean isSuperAdmin;
         private String joinTime;
         private String lastActivityTime;
+        private String state;
         private String userId;
         private @Nullable List<GetOrganizationUserListUserUserInfo> userInfos;
         public Builder() {}
@@ -97,6 +110,7 @@ public final class GetOrganizationUserListUser {
     	      this.isSuperAdmin = defaults.isSuperAdmin;
     	      this.joinTime = defaults.joinTime;
     	      this.lastActivityTime = defaults.lastActivityTime;
+    	      this.state = defaults.state;
     	      this.userId = defaults.userId;
     	      this.userInfos = defaults.userInfos;
         }
@@ -126,6 +140,14 @@ public final class GetOrganizationUserListUser {
             return this;
         }
         @CustomType.Setter
+        public Builder state(String state) {
+            if (state == null) {
+              throw new MissingRequiredPropertyException("GetOrganizationUserListUser", "state");
+            }
+            this.state = state;
+            return this;
+        }
+        @CustomType.Setter
         public Builder userId(String userId) {
             if (userId == null) {
               throw new MissingRequiredPropertyException("GetOrganizationUserListUser", "userId");
@@ -147,6 +169,7 @@ public final class GetOrganizationUserListUser {
             _resultValue.isSuperAdmin = isSuperAdmin;
             _resultValue.joinTime = joinTime;
             _resultValue.lastActivityTime = lastActivityTime;
+            _resultValue.state = state;
             _resultValue.userId = userId;
             _resultValue.userInfos = userInfos;
             return _resultValue;
