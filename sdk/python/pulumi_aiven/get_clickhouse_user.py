@@ -178,9 +178,9 @@ def get_clickhouse_user(project: Optional[_builtins.str] = None,
         uuid=pulumi.get(__ret__, 'uuid'))
 def get_clickhouse_user_output(project: pulumi.Input[Optional[_builtins.str]] = None,
                                service_name: pulumi.Input[Optional[_builtins.str]] = None,
-                               timeouts: pulumi.Input[Optional[Optional[Union['GetClickhouseUserTimeoutsArgs', 'GetClickhouseUserTimeoutsArgsDict', 'outputs.GetClickhouseUserTimeoutsResult']]]] = None,
-                               username: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                               uuid: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                               timeouts: pulumi.Input[Optional[Union['GetClickhouseUserTimeoutsArgs', 'GetClickhouseUserTimeoutsArgsDict', 'outputs.GetClickhouseUserTimeoutsResult']]] = None,
+                               username: pulumi.Input[Optional[_builtins.str]] = None,
+                               uuid: pulumi.Input[Optional[_builtins.str]] = None,
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetClickhouseUserResult]:
     """
     Gets information about an Aiven for ClickHouse user.

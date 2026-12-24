@@ -117,8 +117,8 @@ def get_organization_payment_method_list(organization_id: Optional[_builtins.str
         payment_methods=pulumi.get(__ret__, 'payment_methods'),
         timeouts=pulumi.get(__ret__, 'timeouts'))
 def get_organization_payment_method_list_output(organization_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                payment_methods: pulumi.Input[Optional[Optional[Sequence[Union['GetOrganizationPaymentMethodListPaymentMethodArgs', 'GetOrganizationPaymentMethodListPaymentMethodArgsDict', 'outputs.GetOrganizationPaymentMethodListPaymentMethodResult']]]]] = None,
-                                                timeouts: pulumi.Input[Optional[Optional[Union['GetOrganizationPaymentMethodListTimeoutsArgs', 'GetOrganizationPaymentMethodListTimeoutsArgsDict', 'outputs.GetOrganizationPaymentMethodListTimeoutsResult']]]] = None,
+                                                payment_methods: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetOrganizationPaymentMethodListPaymentMethodArgs', 'GetOrganizationPaymentMethodListPaymentMethodArgsDict', 'outputs.GetOrganizationPaymentMethodListPaymentMethodResult']]]]] = None,
+                                                timeouts: pulumi.Input[Optional[Union['GetOrganizationPaymentMethodListTimeoutsArgs', 'GetOrganizationPaymentMethodListTimeoutsArgsDict', 'outputs.GetOrganizationPaymentMethodListTimeoutsResult']]] = None,
                                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetOrganizationPaymentMethodListResult]:
     """
     Lists payment methods for an organization.

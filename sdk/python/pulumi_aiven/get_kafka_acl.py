@@ -182,13 +182,13 @@ def get_kafka_acl(acl_id: Optional[_builtins.str] = None,
         timeouts=pulumi.get(__ret__, 'timeouts'),
         topic=pulumi.get(__ret__, 'topic'),
         username=pulumi.get(__ret__, 'username'))
-def get_kafka_acl_output(acl_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                         permission: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_kafka_acl_output(acl_id: pulumi.Input[Optional[_builtins.str]] = None,
+                         permission: pulumi.Input[Optional[_builtins.str]] = None,
                          project: pulumi.Input[Optional[_builtins.str]] = None,
                          service_name: pulumi.Input[Optional[_builtins.str]] = None,
-                         timeouts: pulumi.Input[Optional[Optional[Union['GetKafkaAclTimeoutsArgs', 'GetKafkaAclTimeoutsArgsDict', 'outputs.GetKafkaAclTimeoutsResult']]]] = None,
-                         topic: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                         username: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                         timeouts: pulumi.Input[Optional[Union['GetKafkaAclTimeoutsArgs', 'GetKafkaAclTimeoutsArgsDict', 'outputs.GetKafkaAclTimeoutsResult']]] = None,
+                         topic: pulumi.Input[Optional[_builtins.str]] = None,
+                         username: pulumi.Input[Optional[_builtins.str]] = None,
                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetKafkaAclResult]:
     """
     Gets information about an ACL entry for an Aiven for Apache Kafka® service.

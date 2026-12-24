@@ -143,9 +143,9 @@ def get_organization(id: Optional[_builtins.str] = None,
         tenant_id=pulumi.get(__ret__, 'tenant_id'),
         timeouts=pulumi.get(__ret__, 'timeouts'),
         update_time=pulumi.get(__ret__, 'update_time'))
-def get_organization_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            timeouts: pulumi.Input[Optional[Optional[Union['GetOrganizationTimeoutsArgs', 'GetOrganizationTimeoutsArgsDict', 'outputs.GetOrganizationTimeoutsResult']]]] = None,
+def get_organization_output(id: pulumi.Input[Optional[_builtins.str]] = None,
+                            name: pulumi.Input[Optional[_builtins.str]] = None,
+                            timeouts: pulumi.Input[Optional[Union['GetOrganizationTimeoutsArgs', 'GetOrganizationTimeoutsArgsDict', 'outputs.GetOrganizationTimeoutsResult']]] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetOrganizationResult]:
     """
     Gets information about an organization.

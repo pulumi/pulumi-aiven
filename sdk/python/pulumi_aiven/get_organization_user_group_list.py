@@ -117,8 +117,8 @@ def get_organization_user_group_list(organization_id: Optional[_builtins.str] = 
         timeouts=pulumi.get(__ret__, 'timeouts'),
         user_groups=pulumi.get(__ret__, 'user_groups'))
 def get_organization_user_group_list_output(organization_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                            timeouts: pulumi.Input[Optional[Optional[Union['GetOrganizationUserGroupListTimeoutsArgs', 'GetOrganizationUserGroupListTimeoutsArgsDict', 'outputs.GetOrganizationUserGroupListTimeoutsResult']]]] = None,
-                                            user_groups: pulumi.Input[Optional[Optional[Sequence[Union['GetOrganizationUserGroupListUserGroupArgs', 'GetOrganizationUserGroupListUserGroupArgsDict', 'outputs.GetOrganizationUserGroupListUserGroupResult']]]]] = None,
+                                            timeouts: pulumi.Input[Optional[Union['GetOrganizationUserGroupListTimeoutsArgs', 'GetOrganizationUserGroupListTimeoutsArgsDict', 'outputs.GetOrganizationUserGroupListTimeoutsResult']]] = None,
+                                            user_groups: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetOrganizationUserGroupListUserGroupArgs', 'GetOrganizationUserGroupListUserGroupArgsDict', 'outputs.GetOrganizationUserGroupListUserGroupResult']]]]] = None,
                                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetOrganizationUserGroupListResult]:
     """
     List all user groups within an organization.

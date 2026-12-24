@@ -204,9 +204,9 @@ def get_transit_gateway_vpc_attachment(peer_cloud_account: Optional[_builtins.st
         user_peer_network_cidrs=pulumi.get(__ret__, 'user_peer_network_cidrs'),
         vpc_id=pulumi.get(__ret__, 'vpc_id'))
 def get_transit_gateway_vpc_attachment_output(peer_cloud_account: pulumi.Input[Optional[_builtins.str]] = None,
-                                              peer_region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                              peer_region: pulumi.Input[Optional[_builtins.str]] = None,
                                               peer_vpc: pulumi.Input[Optional[_builtins.str]] = None,
-                                              timeouts: pulumi.Input[Optional[Optional[Union['GetTransitGatewayVpcAttachmentTimeoutsArgs', 'GetTransitGatewayVpcAttachmentTimeoutsArgsDict', 'outputs.GetTransitGatewayVpcAttachmentTimeoutsResult']]]] = None,
+                                              timeouts: pulumi.Input[Optional[Union['GetTransitGatewayVpcAttachmentTimeoutsArgs', 'GetTransitGatewayVpcAttachmentTimeoutsArgsDict', 'outputs.GetTransitGatewayVpcAttachmentTimeoutsResult']]] = None,
                                               vpc_id: pulumi.Input[Optional[_builtins.str]] = None,
                                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetTransitGatewayVpcAttachmentResult]:
     """

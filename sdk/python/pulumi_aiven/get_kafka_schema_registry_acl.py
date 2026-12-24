@@ -182,13 +182,13 @@ def get_kafka_schema_registry_acl(acl_id: Optional[_builtins.str] = None,
         service_name=pulumi.get(__ret__, 'service_name'),
         timeouts=pulumi.get(__ret__, 'timeouts'),
         username=pulumi.get(__ret__, 'username'))
-def get_kafka_schema_registry_acl_output(acl_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                         permission: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_kafka_schema_registry_acl_output(acl_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                         permission: pulumi.Input[Optional[_builtins.str]] = None,
                                          project: pulumi.Input[Optional[_builtins.str]] = None,
-                                         resource: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                         resource: pulumi.Input[Optional[_builtins.str]] = None,
                                          service_name: pulumi.Input[Optional[_builtins.str]] = None,
-                                         timeouts: pulumi.Input[Optional[Optional[Union['GetKafkaSchemaRegistryAclTimeoutsArgs', 'GetKafkaSchemaRegistryAclTimeoutsArgsDict', 'outputs.GetKafkaSchemaRegistryAclTimeoutsResult']]]] = None,
-                                         username: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                         timeouts: pulumi.Input[Optional[Union['GetKafkaSchemaRegistryAclTimeoutsArgs', 'GetKafkaSchemaRegistryAclTimeoutsArgsDict', 'outputs.GetKafkaSchemaRegistryAclTimeoutsResult']]] = None,
+                                         username: pulumi.Input[Optional[_builtins.str]] = None,
                                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetKafkaSchemaRegistryAclResult]:
     """
     Gets information about an Aiven for Apache Kafka® Schema Registry ACL entry.

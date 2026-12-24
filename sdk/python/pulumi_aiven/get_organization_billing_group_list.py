@@ -116,9 +116,9 @@ def get_organization_billing_group_list(billing_groups: Optional[Sequence[Union[
         id=pulumi.get(__ret__, 'id'),
         organization_id=pulumi.get(__ret__, 'organization_id'),
         timeouts=pulumi.get(__ret__, 'timeouts'))
-def get_organization_billing_group_list_output(billing_groups: pulumi.Input[Optional[Optional[Sequence[Union['GetOrganizationBillingGroupListBillingGroupArgs', 'GetOrganizationBillingGroupListBillingGroupArgsDict', 'outputs.GetOrganizationBillingGroupListBillingGroupResult']]]]] = None,
+def get_organization_billing_group_list_output(billing_groups: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetOrganizationBillingGroupListBillingGroupArgs', 'GetOrganizationBillingGroupListBillingGroupArgsDict', 'outputs.GetOrganizationBillingGroupListBillingGroupResult']]]]] = None,
                                                organization_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                               timeouts: pulumi.Input[Optional[Optional[Union['GetOrganizationBillingGroupListTimeoutsArgs', 'GetOrganizationBillingGroupListTimeoutsArgsDict', 'outputs.GetOrganizationBillingGroupListTimeoutsResult']]]] = None,
+                                               timeouts: pulumi.Input[Optional[Union['GetOrganizationBillingGroupListTimeoutsArgs', 'GetOrganizationBillingGroupListTimeoutsArgsDict', 'outputs.GetOrganizationBillingGroupListTimeoutsResult']]] = None,
                                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetOrganizationBillingGroupListResult]:
     """
     Lists billing groups for an organization.

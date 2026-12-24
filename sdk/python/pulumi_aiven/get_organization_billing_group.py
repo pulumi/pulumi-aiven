@@ -243,12 +243,12 @@ def get_organization_billing_group(billing_contact_emails: Optional[Sequence[Uni
         shipping_address_id=pulumi.get(__ret__, 'shipping_address_id'),
         timeouts=pulumi.get(__ret__, 'timeouts'),
         vat_id=pulumi.get(__ret__, 'vat_id'))
-def get_organization_billing_group_output(billing_contact_emails: pulumi.Input[Optional[Optional[Sequence[Union['GetOrganizationBillingGroupBillingContactEmailArgs', 'GetOrganizationBillingGroupBillingContactEmailArgsDict', 'outputs.GetOrganizationBillingGroupBillingContactEmailResult']]]]] = None,
-                                          billing_emails: pulumi.Input[Optional[Optional[Sequence[Union['GetOrganizationBillingGroupBillingEmailArgs', 'GetOrganizationBillingGroupBillingEmailArgsDict', 'outputs.GetOrganizationBillingGroupBillingEmailResult']]]]] = None,
+def get_organization_billing_group_output(billing_contact_emails: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetOrganizationBillingGroupBillingContactEmailArgs', 'GetOrganizationBillingGroupBillingContactEmailArgsDict', 'outputs.GetOrganizationBillingGroupBillingContactEmailResult']]]]] = None,
+                                          billing_emails: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetOrganizationBillingGroupBillingEmailArgs', 'GetOrganizationBillingGroupBillingEmailArgsDict', 'outputs.GetOrganizationBillingGroupBillingEmailResult']]]]] = None,
                                           billing_group_id: pulumi.Input[Optional[_builtins.str]] = None,
                                           organization_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                          payment_methods: pulumi.Input[Optional[Optional[Sequence[Union['GetOrganizationBillingGroupPaymentMethodArgs', 'GetOrganizationBillingGroupPaymentMethodArgsDict', 'outputs.GetOrganizationBillingGroupPaymentMethodResult']]]]] = None,
-                                          timeouts: pulumi.Input[Optional[Optional[Union['GetOrganizationBillingGroupTimeoutsArgs', 'GetOrganizationBillingGroupTimeoutsArgsDict', 'outputs.GetOrganizationBillingGroupTimeoutsResult']]]] = None,
+                                          payment_methods: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetOrganizationBillingGroupPaymentMethodArgs', 'GetOrganizationBillingGroupPaymentMethodArgsDict', 'outputs.GetOrganizationBillingGroupPaymentMethodResult']]]]] = None,
+                                          timeouts: pulumi.Input[Optional[Union['GetOrganizationBillingGroupTimeoutsArgs', 'GetOrganizationBillingGroupTimeoutsArgsDict', 'outputs.GetOrganizationBillingGroupTimeoutsResult']]] = None,
                                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetOrganizationBillingGroupResult]:
     """
     Gets information about a billing group.

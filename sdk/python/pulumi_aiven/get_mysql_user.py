@@ -227,7 +227,7 @@ def get_mysql_user(project: Optional[_builtins.str] = None,
         username=pulumi.get(__ret__, 'username'))
 def get_mysql_user_output(project: pulumi.Input[Optional[_builtins.str]] = None,
                           service_name: pulumi.Input[Optional[_builtins.str]] = None,
-                          timeouts: pulumi.Input[Optional[Optional[Union['GetMysqlUserTimeoutsArgs', 'GetMysqlUserTimeoutsArgsDict', 'outputs.GetMysqlUserTimeoutsResult']]]] = None,
+                          timeouts: pulumi.Input[Optional[Union['GetMysqlUserTimeoutsArgs', 'GetMysqlUserTimeoutsArgsDict', 'outputs.GetMysqlUserTimeoutsResult']]] = None,
                           username: pulumi.Input[Optional[_builtins.str]] = None,
                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetMysqlUserResult]:
     """
