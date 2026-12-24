@@ -13,13 +13,13 @@ namespace Pulumi.Aiven.Inputs
     public sealed class OpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The CPU usage threshold (as a percentage) required for a node to be considered to be under duress. Default is 0.9.
+        /// The CPU usage threshold (as a percentage) required for a node to be considered to be under duress. Default is `0.9`.
         /// </summary>
         [Input("cpuThreshold")]
         public Input<double>? CpuThreshold { get; set; }
 
         /// <summary>
-        /// The heap usage threshold (as a percentage) required for a node to be considered to be under duress. Default is 0.7.
+        /// The heap usage threshold (as a percentage) required for a node to be considered to be under duress. Default is `0.7`.
         /// </summary>
         [Input("heapThreshold")]
         public Input<double>? HeapThreshold { get; set; }

@@ -16,7 +16,7 @@ namespace Pulumi.Aiven.Inputs
         private Input<string>? _accountKey;
 
         /// <summary>
-        /// Azure account secret key (Azure only). Example: `YWNjb3VudCBrZXkgZXhhbXBsZQ==`.
+        /// Azure account secret key (Azure only). Maximum length: `256`. Example: `YWNjb3VudCBrZXkgZXhhbXBsZQ==`.
         /// </summary>
         public Input<string>? AccountKey
         {
@@ -29,13 +29,13 @@ namespace Pulumi.Aiven.Inputs
         }
 
         /// <summary>
-        /// Azure account name (Azure only). Example: `Myazureaccount`.
+        /// Azure account name (Azure only). Maximum length: `256`. Example: `Myazureaccount`.
         /// </summary>
         [Input("accountName")]
         public Input<string>? AccountName { get; set; }
 
         /// <summary>
-        /// AWS access key ID (S3 only). Example: `AKIAIOSFODNN7EXAMPLE`.
+        /// AWS access key ID (S3 only). Maximum length: `128`. Example: `AKIAIOSFODNN7EXAMPLE`.
         /// </summary>
         [Input("awsAccessKeyId")]
         public Input<string>? AwsAccessKeyId { get; set; }
@@ -44,7 +44,7 @@ namespace Pulumi.Aiven.Inputs
         private Input<string>? _awsSecretAccessKey;
 
         /// <summary>
-        /// AWS secret access key (S3 only). Example: `wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY`.
+        /// AWS secret access key (S3 only). Maximum length: `128`. Example: `wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY`.
         /// </summary>
         public Input<string>? AwsSecretAccessKey
         {
@@ -57,7 +57,7 @@ namespace Pulumi.Aiven.Inputs
         }
 
         /// <summary>
-        /// Bucket name. Example: `my-thanos-bucket`.
+        /// Bucket name. Maximum length: `256`. Example: `my-thanos-bucket`.
         /// </summary>
         [Input("bucketName")]
         public Input<string>? BucketName { get; set; }
@@ -66,7 +66,7 @@ namespace Pulumi.Aiven.Inputs
         private Input<string>? _credentials;
 
         /// <summary>
-        /// Google service account credentials JSON (Google Cloud Storage only). Example: `{"type": "ServiceAccount", ...`.
+        /// Google service account credentials JSON (Google Cloud Storage only). Maximum length: `4096`. Example: `{"type": "ServiceAccount", ...`.
         /// </summary>
         public Input<string>? Credentials
         {
@@ -79,37 +79,37 @@ namespace Pulumi.Aiven.Inputs
         }
 
         /// <summary>
-        /// S3-compatible endpoint host (S3 only). Example: `s3.eu-west-1.amazonaws.com`.
+        /// S3-compatible endpoint host (S3 only). Maximum length: `2048`. Example: `s3.eu-west-1.amazonaws.com`.
         /// </summary>
         [Input("host")]
         public Input<string>? Host { get; set; }
 
         /// <summary>
-        /// S3-compatible endpoint port (S3 only). Example: `443`.
+        /// S3-compatible endpoint port (S3 only). Value must be between `1` and `65535`. Example: `443`.
         /// </summary>
         [Input("port")]
         public Input<int>? Port { get; set; }
 
         /// <summary>
-        /// Object storage prefix / path. Example: `thanos-data/`.
+        /// Object storage prefix / path. Maximum length: `256`. Example: `thanos-data/`.
         /// </summary>
         [Input("prefix")]
         public Input<string>? Prefix { get; set; }
 
         /// <summary>
-        /// GCP project ID (Google Cloud Storage only). Example: `my-gcp-project`.
+        /// GCP project ID (Google Cloud Storage only). Maximum length: `256`. Example: `my-gcp-project`.
         /// </summary>
         [Input("projectId")]
         public Input<string>? ProjectId { get; set; }
 
         /// <summary>
-        /// AWS S3 region (S3 only). Example: `eu-west-1`.
+        /// AWS S3 region (S3 only). Maximum length: `256`. Example: `eu-west-1`.
         /// </summary>
         [Input("region")]
         public Input<string>? Region { get; set; }
 
         /// <summary>
-        /// Enum: `Azure`, `Google`, `S3`. Object storage type.
+        /// Object storage type. The possible values are `Azure`, `Google` and `S3`.
         /// </summary>
         [Input("storageType", required: true)]
         public Input<string> StorageType { get; set; } = null!;

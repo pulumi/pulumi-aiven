@@ -12,7 +12,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// Creates and manages an [Aiven for Apache Kafka® MirrorMaker 2](https://aiven.io/docs/products/kafka/kafka-mirrormaker) replication flow. If this resource is missing (for example, after a service power off), it's removed from the state and a new create plan is generated.
+// Creates and manages an [Aiven for Apache Kafka® MirrorMaker 2](https://aiven.io/docs/products/kafka/kafka-mirrormaker) replication flow. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
 //
 // ## Example Usage
 //
@@ -84,12 +84,14 @@ import (
 // ```sh
 // $ pulumi import aiven:index/mirrorMakerReplicationFlow:MirrorMakerReplicationFlow example PROJECT/SERVICE_NAME/SOURCE_CLUSTER/TARGET_CLUSTER
 // ```
+//
+// With Terraform 1.12 or later, you can also import using resource identity:
 type MirrorMakerReplicationFlow struct {
 	pulumi.CustomResourceState
 
 	// List of topic configuration properties and/or regexes that should not be replicated. If omitted, MirrorMaker will use default list of exclusions. For stability reasons, we always include the `unclean.leader.election.enable` field in the excluded parameters. If you have specific requirements for this configuration, please reach out to our support team for assistance.
 	ConfigPropertiesExcludes pulumi.StringArrayOutput `pulumi:"configPropertiesExcludes"`
-	// Adds a diskless_az= hint to the replication flow's Kafka client.id so that diskless Kafka clusters serve the flow from brokers in the same availability zone.
+	// Adds a `diskless_az=` hint to the replication flow's Kafka `client.id` so that diskless Kafka clusters serve the flow from brokers in the same availability zone.
 	DisklessAzEnabled pulumi.BoolOutput `pulumi:"disklessAzEnabled"`
 	// Whether to emit heartbeats to the direction opposite to the flow, i.e. to the source cluster. The default value is `false`.
 	EmitBackwardHeartbeatsEnabled pulumi.BoolOutput `pulumi:"emitBackwardHeartbeatsEnabled"`
@@ -175,7 +177,7 @@ func GetMirrorMakerReplicationFlow(ctx *pulumi.Context,
 type mirrorMakerReplicationFlowState struct {
 	// List of topic configuration properties and/or regexes that should not be replicated. If omitted, MirrorMaker will use default list of exclusions. For stability reasons, we always include the `unclean.leader.election.enable` field in the excluded parameters. If you have specific requirements for this configuration, please reach out to our support team for assistance.
 	ConfigPropertiesExcludes []string `pulumi:"configPropertiesExcludes"`
-	// Adds a diskless_az= hint to the replication flow's Kafka client.id so that diskless Kafka clusters serve the flow from brokers in the same availability zone.
+	// Adds a `diskless_az=` hint to the replication flow's Kafka `client.id` so that diskless Kafka clusters serve the flow from brokers in the same availability zone.
 	DisklessAzEnabled *bool `pulumi:"disklessAzEnabled"`
 	// Whether to emit heartbeats to the direction opposite to the flow, i.e. to the source cluster. The default value is `false`.
 	EmitBackwardHeartbeatsEnabled *bool `pulumi:"emitBackwardHeartbeatsEnabled"`
@@ -217,7 +219,7 @@ type mirrorMakerReplicationFlowState struct {
 type MirrorMakerReplicationFlowState struct {
 	// List of topic configuration properties and/or regexes that should not be replicated. If omitted, MirrorMaker will use default list of exclusions. For stability reasons, we always include the `unclean.leader.election.enable` field in the excluded parameters. If you have specific requirements for this configuration, please reach out to our support team for assistance.
 	ConfigPropertiesExcludes pulumi.StringArrayInput
-	// Adds a diskless_az= hint to the replication flow's Kafka client.id so that diskless Kafka clusters serve the flow from brokers in the same availability zone.
+	// Adds a `diskless_az=` hint to the replication flow's Kafka `client.id` so that diskless Kafka clusters serve the flow from brokers in the same availability zone.
 	DisklessAzEnabled pulumi.BoolPtrInput
 	// Whether to emit heartbeats to the direction opposite to the flow, i.e. to the source cluster. The default value is `false`.
 	EmitBackwardHeartbeatsEnabled pulumi.BoolPtrInput
@@ -269,7 +271,7 @@ func MirrorMakerReplicationFlowExists(ctx *pulumi.Context,
 type mirrorMakerReplicationFlowArgs struct {
 	// List of topic configuration properties and/or regexes that should not be replicated. If omitted, MirrorMaker will use default list of exclusions. For stability reasons, we always include the `unclean.leader.election.enable` field in the excluded parameters. If you have specific requirements for this configuration, please reach out to our support team for assistance.
 	ConfigPropertiesExcludes []string `pulumi:"configPropertiesExcludes"`
-	// Adds a diskless_az= hint to the replication flow's Kafka client.id so that diskless Kafka clusters serve the flow from brokers in the same availability zone.
+	// Adds a `diskless_az=` hint to the replication flow's Kafka `client.id` so that diskless Kafka clusters serve the flow from brokers in the same availability zone.
 	DisklessAzEnabled *bool `pulumi:"disklessAzEnabled"`
 	// Whether to emit heartbeats to the direction opposite to the flow, i.e. to the source cluster. The default value is `false`.
 	EmitBackwardHeartbeatsEnabled *bool `pulumi:"emitBackwardHeartbeatsEnabled"`
@@ -312,7 +314,7 @@ type mirrorMakerReplicationFlowArgs struct {
 type MirrorMakerReplicationFlowArgs struct {
 	// List of topic configuration properties and/or regexes that should not be replicated. If omitted, MirrorMaker will use default list of exclusions. For stability reasons, we always include the `unclean.leader.election.enable` field in the excluded parameters. If you have specific requirements for this configuration, please reach out to our support team for assistance.
 	ConfigPropertiesExcludes pulumi.StringArrayInput
-	// Adds a diskless_az= hint to the replication flow's Kafka client.id so that diskless Kafka clusters serve the flow from brokers in the same availability zone.
+	// Adds a `diskless_az=` hint to the replication flow's Kafka `client.id` so that diskless Kafka clusters serve the flow from brokers in the same availability zone.
 	DisklessAzEnabled pulumi.BoolPtrInput
 	// Whether to emit heartbeats to the direction opposite to the flow, i.e. to the source cluster. The default value is `false`.
 	EmitBackwardHeartbeatsEnabled pulumi.BoolPtrInput
@@ -443,7 +445,7 @@ func (o MirrorMakerReplicationFlowOutput) ConfigPropertiesExcludes() pulumi.Stri
 	return o.ApplyT(func(v *MirrorMakerReplicationFlow) pulumi.StringArrayOutput { return v.ConfigPropertiesExcludes }).(pulumi.StringArrayOutput)
 }
 
-// Adds a diskless_az= hint to the replication flow's Kafka client.id so that diskless Kafka clusters serve the flow from brokers in the same availability zone.
+// Adds a `diskless_az=` hint to the replication flow's Kafka `client.id` so that diskless Kafka clusters serve the flow from brokers in the same availability zone.
 func (o MirrorMakerReplicationFlowOutput) DisklessAzEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v *MirrorMakerReplicationFlow) pulumi.BoolOutput { return v.DisklessAzEnabled }).(pulumi.BoolOutput)
 }

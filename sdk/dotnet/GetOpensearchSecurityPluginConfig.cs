@@ -139,7 +139,7 @@ namespace Pulumi.Aiven
     public sealed class GetOpensearchSecurityPluginConfigResult
     {
         /// <summary>
-        /// security plugin admin defined.
+        /// Security plugin admin defined.
         /// </summary>
         public readonly bool AdminEnabled;
         /// <summary>

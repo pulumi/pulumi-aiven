@@ -13,43 +13,43 @@ namespace Pulumi.Aiven.Inputs
     public sealed class ServiceIntegrationMetricsUserConfigSourceMysqlTelegrafArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Gather metrics from PERFORMANCE*SCHEMA.EVENT*WAITS.
+        /// Gather metrics from `PERFORMANCE_SCHEMA.EVENT_WAITS`.
         /// </summary>
         [Input("gatherEventWaits")]
         public Input<bool>? GatherEventWaits { get; set; }
 
         /// <summary>
-        /// Gather metrics from PERFORMANCE*SCHEMA.FILE*SUMMARY*BY*EVENT_NAME.
+        /// Gather metrics from `PERFORMANCE_SCHEMA.FILE_SUMMARY_BY_EVENT_NAME`.
         /// </summary>
         [Input("gatherFileEventsStats")]
         public Input<bool>? GatherFileEventsStats { get; set; }
 
         /// <summary>
-        /// Gather metrics from PERFORMANCE*SCHEMA.TABLE*IO*WAITS*SUMMARY*BY*INDEX_USAGE.
+        /// Gather metrics from `PERFORMANCE_SCHEMA.TABLE_IO_WAITS_SUMMARY_BY_INDEX_USAGE`.
         /// </summary>
         [Input("gatherIndexIoWaits")]
         public Input<bool>? GatherIndexIoWaits { get; set; }
 
         /// <summary>
-        /// Gather AutoIncrement columns and max values from information schema.
+        /// Gather `AutoIncrement` columns and max values from information schema.
         /// </summary>
         [Input("gatherInfoSchemaAutoInc")]
         public Input<bool>? GatherInfoSchemaAutoInc { get; set; }
 
         /// <summary>
-        /// Gather metrics from INFORMATION*SCHEMA.INNODB*METRICS.
+        /// Gather metrics from `INFORMATION_SCHEMA.INNODB_METRICS`.
         /// </summary>
         [Input("gatherInnodbMetrics")]
         public Input<bool>? GatherInnodbMetrics { get; set; }
 
         /// <summary>
-        /// Gather metrics from PERFORMANCE*SCHEMA.EVENTS*STATEMENTS*SUMMARY*BY_DIGEST.
+        /// Gather metrics from `PERFORMANCE_SCHEMA.EVENTS_STATEMENTS_SUMMARY_BY_DIGEST`.
         /// </summary>
         [Input("gatherPerfEventsStatements")]
         public Input<bool>? GatherPerfEventsStatements { get; set; }
 
         /// <summary>
-        /// Gather thread state counts from INFORMATION_SCHEMA.PROCESSLIST.
+        /// Gather thread state counts from `INFORMATION_SCHEMA.PROCESSLIST`.
         /// </summary>
         [Input("gatherProcessList")]
         public Input<bool>? GatherProcessList { get; set; }
@@ -67,37 +67,37 @@ namespace Pulumi.Aiven.Inputs
         public Input<bool>? GatherSlaveStatus { get; set; }
 
         /// <summary>
-        /// Gather metrics from PERFORMANCE*SCHEMA.TABLE*IO*WAITS*SUMMARY*BY*TABLE.
+        /// Gather metrics from `PERFORMANCE_SCHEMA.TABLE_IO_WAITS_SUMMARY_BY_TABLE`.
         /// </summary>
         [Input("gatherTableIoWaits")]
         public Input<bool>? GatherTableIoWaits { get; set; }
 
         /// <summary>
-        /// Gather metrics from PERFORMANCE*SCHEMA.TABLE*LOCK_WAITS.
+        /// Gather metrics from `PERFORMANCE_SCHEMA.TABLE_LOCK_WAITS`.
         /// </summary>
         [Input("gatherTableLockWaits")]
         public Input<bool>? GatherTableLockWaits { get; set; }
 
         /// <summary>
-        /// Gather metrics from INFORMATION_SCHEMA.TABLES.
+        /// Gather metrics from `INFORMATION_SCHEMA.TABLES`.
         /// </summary>
         [Input("gatherTableSchema")]
         public Input<bool>? GatherTableSchema { get; set; }
 
         /// <summary>
-        /// Truncates digest text from perf*events*statements into this many characters. Example: `120`.
+        /// Truncates digest text from `PerfEventsStatements` into this many characters. Value must be between `1` and `2048`. Example: `120`.
         /// </summary>
         [Input("perfEventsStatementsDigestTextLimit")]
         public Input<int>? PerfEventsStatementsDigestTextLimit { get; set; }
 
         /// <summary>
-        /// Limits metrics from perf*events*statements. Example: `250`.
+        /// Limits metrics from `PerfEventsStatements`. Value must be between `1` and `4000`. Example: `250`.
         /// </summary>
         [Input("perfEventsStatementsLimit")]
         public Input<int>? PerfEventsStatementsLimit { get; set; }
 
         /// <summary>
-        /// Only include perf*events*statements whose last seen is less than this many seconds. Example: `86400`.
+        /// Only include `PerfEventsStatements` whose last seen is less than this many seconds. Value must be between `1` and `2592000`. Example: `86400`.
         /// </summary>
         [Input("perfEventsStatementsTimeLimit")]
         public Input<int>? PerfEventsStatementsTimeLimit { get; set; }

@@ -16,16 +16,14 @@ import (
 //
 // > Services integrations are not supported for services running on hobbyist plans.
 //
-// You can set up an integration between two Aiven services or an Aiven service and an external
-// service. For example, you can send metrics from an Aiven service to a Grafana service to show dashboards, or create an observability pipeline by shipping logs
-// into Aiven for OpenSearch or Aiven for Clickhouse. For external integrations, you also need an
-// integration endpoint.
+// You can set up an integration between two Aiven services or an Aiven service and an external service. For example, you can send metrics from an Aiven service to a Grafana service to show dashboards, or create an observability pipeline by shipping logs into Aiven for OpenSearch or Aiven for Clickhouse. For external integrations, you also need an integration endpoint.
 //
 // You can also use service integrations to enable and use the disk autoscaler.
 //
-// > **Warning**
-// For services managed by Terraform, removing an autoscaler integration on services with `additionalDiskSpace` resets the service disk space to the service plan's disk size.
+// > **Warning:** For services managed by Terraform, removing an autoscaler integration on services with `additionalDiskSpace` resets the service disk space to the service plan's disk size.
 // See [Remove the autoscaler](https://www.terraform.io/providers/aiven/aiven/latest/docs/guides/disk-autoscaler#remove-the-autoscaler) for more.
+//
+// If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
 //
 // ## Example Usage
 //
@@ -86,11 +84,15 @@ import (
 // ## Import
 //
 // ```sh
-// $ pulumi import aiven:index/serviceIntegration:ServiceIntegration example_integration PROJECT/INTEGRATION_ID
+// $ pulumi import aiven:index/serviceIntegration:ServiceIntegration example PROJECT/INTEGRATION_ID
 // ```
+//
+// With Terraform 1.12 or later, you can also import using resource identity:
 type ServiceIntegration struct {
 	pulumi.CustomResourceState
 
+	// True when integration is active.
+	Active pulumi.BoolOutput `pulumi:"active"`
 	// ClickhouseCredentials user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
 	ClickhouseCredentialsUserConfig ServiceIntegrationClickhouseCredentialsUserConfigPtrOutput `pulumi:"clickhouseCredentialsUserConfig"`
 	// ClickhouseKafka user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
@@ -99,12 +101,18 @@ type ServiceIntegration struct {
 	ClickhousePostgresqlUserConfig ServiceIntegrationClickhousePostgresqlUserConfigPtrOutput `pulumi:"clickhousePostgresqlUserConfig"`
 	// Datadog user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
 	DatadogUserConfig ServiceIntegrationDatadogUserConfigPtrOutput `pulumi:"datadogUserConfig"`
-	// Destination endpoint for the integration.
+	// Description of the integration.
+	Description pulumi.StringOutput `pulumi:"description"`
+	// Integration destination endpoint ID. The field conflicts with `destinationServiceName`. Maximum length: `100`. Must match pattern: `^[a-zA-Z0-9_-]*/[a-zA-Z0-9_-]*$`. Changing this property forces recreation of the resource.
 	DestinationEndpointId pulumi.StringPtrOutput `pulumi:"destinationEndpointId"`
-	// Destination service for the integration.
+	// Destination endpoint name.
+	DestinationEndpointName pulumi.StringOutput `pulumi:"destinationEndpointName"`
+	// Destination service name. Maximum length: `64`. Changing this property forces recreation of the resource.
 	DestinationServiceName pulumi.StringPtrOutput `pulumi:"destinationServiceName"`
-	// Destination service project name
+	// Destination service project name. Defaults to `project`. Maximum length: `63`. Changing this property forces recreation of the resource.
 	DestinationServiceProject pulumi.StringOutput `pulumi:"destinationServiceProject"`
+	// Service type code.
+	DestinationServiceType pulumi.StringOutput `pulumi:"destinationServiceType"`
 	// ExternalAwsCloudwatchLogs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
 	ExternalAwsCloudwatchLogsUserConfig ServiceIntegrationExternalAwsCloudwatchLogsUserConfigPtrOutput `pulumi:"externalAwsCloudwatchLogsUserConfig"`
 	// ExternalAwsCloudwatchMetrics user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
@@ -115,9 +123,9 @@ type ServiceIntegration struct {
 	ExternalOpensearchLogsUserConfig ServiceIntegrationExternalOpensearchLogsUserConfigPtrOutput `pulumi:"externalOpensearchLogsUserConfig"`
 	// FlinkExternalPostgresql user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
 	FlinkExternalPostgresqlUserConfig ServiceIntegrationFlinkExternalPostgresqlUserConfigPtrOutput `pulumi:"flinkExternalPostgresqlUserConfig"`
-	// The ID of the Aiven service integration.
+	// Integration ID.
 	IntegrationId pulumi.StringOutput `pulumi:"integrationId"`
-	// Type of the service integration. The possible values are `alertTriageKafka`, `alertmanager`, `autoscaler`, `caching`, `clickhouseCredentials`, `clickhouseKafka`, `clickhousePostgresql`, `dashboard`, `datadog`, `datahubMetadataIngestion`, `datasource`, `disasterRecovery`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalElasticsearchLogs`, `externalGoogleCloudLogging`, `externalOpensearchLogs`, `flink`, `flinkExternalBigquery`, `flinkExternalKafka`, `flinkExternalPostgresql`, `internalConnectivity`, `jolokia`, `kafkaConnect`, `kafkaConnectPostgresql`, `kafkaLogs`, `kafkaMirrormaker`, `logs`, `metrics`, `opensearchCrossClusterReplication`, `opensearchCrossClusterSearch`, `opentelemetry`, `pgForAnalyticsCredentials`, `postgresqlClickhouseCdc`, `prometheus`, `readReplica`, `rsyslog`, `schemaRegistryProxy`, `serviceComposition`, `stresstester`, `thanosDistributedQuery`, `thanosMigrate`, `thanosObjectStorage`, `thanoscompactor`, `thanosquery`, `thanosruler`, `thanosstore`, `vector` and `vmalert`.
+	// Service integration type. The possible values are `alertTriageKafka`, `alertmanager`, `autoscaler`, `caching`, `clickhouseCredentials`, `clickhouseKafka`, `clickhousePostgresql`, `contextCatalogPostgresql`, `dashboard`, `datadog`, `datahubMetadataIngestion`, `datasource`, `disasterRecovery`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalElasticsearchLogs`, `externalGoogleCloudLogging`, `externalOpensearchLogs`, `flink`, `flinkExternalBigquery`, `flinkExternalKafka`, `flinkExternalPostgresql`, `internalConnectivity`, `jolokia`, `kafkaConnect`, `kafkaConnectPostgresql`, `kafkaLogs`, `kafkaMirrormaker`, `logs`, `metrics`, `opensearchCrossClusterReplication`, `opensearchCrossClusterSearch`, `opentelemetry`, `pgForAnalyticsCredentials`, `postgresqlClickhouseCdc`, `prometheus`, `readReplica`, `rsyslog`, `schemaRegistryProxy`, `serviceComposition`, `stresstester`, `thanosDistributedQuery`, `thanosMigrate`, `thanosObjectStorage`, `thanoscompactor`, `thanosquery`, `thanosruler`, `thanosstore`, `vector` and `vmalert`. Changing this property forces recreation of the resource.
 	IntegrationType pulumi.StringOutput `pulumi:"integrationType"`
 	// KafkaConnect user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
 	KafkaConnectUserConfig ServiceIntegrationKafkaConnectUserConfigPtrOutput `pulumi:"kafkaConnectUserConfig"`
@@ -129,18 +137,23 @@ type ServiceIntegration struct {
 	LogsUserConfig ServiceIntegrationLogsUserConfigPtrOutput `pulumi:"logsUserConfig"`
 	// Metrics user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
 	MetricsUserConfig ServiceIntegrationMetricsUserConfigPtrOutput `pulumi:"metricsUserConfig"`
-	// Project the integration belongs to.
+	// Project name. Changing this property forces recreation of the resource.
 	Project pulumi.StringOutput `pulumi:"project"`
 	// Prometheus user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
 	PrometheusUserConfig ServiceIntegrationPrometheusUserConfigPtrOutput `pulumi:"prometheusUserConfig"`
 	// Rsyslog user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
 	RsyslogUserConfig ServiceIntegrationRsyslogUserConfigPtrOutput `pulumi:"rsyslogUserConfig"`
-	// Source endpoint for the integration.
+	// Integration source endpoint ID. The field conflicts with `sourceServiceName`. Maximum length: `100`. Must match pattern: `^[a-zA-Z0-9_-]*/[a-zA-Z0-9_-]*$`. Changing this property forces recreation of the resource.
 	SourceEndpointId pulumi.StringPtrOutput `pulumi:"sourceEndpointId"`
-	// Source service for the integration (if any)
+	// Source endpoint name.
+	SourceEndpointName pulumi.StringOutput `pulumi:"sourceEndpointName"`
+	// Source service name. Maximum length: `64`. Changing this property forces recreation of the resource.
 	SourceServiceName pulumi.StringOutput `pulumi:"sourceServiceName"`
-	// Source service project name
+	// Source service project name. Defaults to `project`. Maximum length: `63`. Changing this property forces recreation of the resource.
 	SourceServiceProject pulumi.StringOutput `pulumi:"sourceServiceProject"`
+	// Service type code.
+	SourceServiceType pulumi.StringOutput                 `pulumi:"sourceServiceType"`
+	Timeouts          ServiceIntegrationTimeoutsPtrOutput `pulumi:"timeouts"`
 }
 
 // NewServiceIntegration registers a new resource with the given unique name, arguments, and options.
@@ -179,6 +192,8 @@ func GetServiceIntegration(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering ServiceIntegration resources.
 type serviceIntegrationState struct {
+	// True when integration is active.
+	Active *bool `pulumi:"active"`
 	// ClickhouseCredentials user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
 	ClickhouseCredentialsUserConfig *ServiceIntegrationClickhouseCredentialsUserConfig `pulumi:"clickhouseCredentialsUserConfig"`
 	// ClickhouseKafka user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
@@ -187,12 +202,18 @@ type serviceIntegrationState struct {
 	ClickhousePostgresqlUserConfig *ServiceIntegrationClickhousePostgresqlUserConfig `pulumi:"clickhousePostgresqlUserConfig"`
 	// Datadog user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
 	DatadogUserConfig *ServiceIntegrationDatadogUserConfig `pulumi:"datadogUserConfig"`
-	// Destination endpoint for the integration.
+	// Description of the integration.
+	Description *string `pulumi:"description"`
+	// Integration destination endpoint ID. The field conflicts with `destinationServiceName`. Maximum length: `100`. Must match pattern: `^[a-zA-Z0-9_-]*/[a-zA-Z0-9_-]*$`. Changing this property forces recreation of the resource.
 	DestinationEndpointId *string `pulumi:"destinationEndpointId"`
-	// Destination service for the integration.
+	// Destination endpoint name.
+	DestinationEndpointName *string `pulumi:"destinationEndpointName"`
+	// Destination service name. Maximum length: `64`. Changing this property forces recreation of the resource.
 	DestinationServiceName *string `pulumi:"destinationServiceName"`
-	// Destination service project name
+	// Destination service project name. Defaults to `project`. Maximum length: `63`. Changing this property forces recreation of the resource.
 	DestinationServiceProject *string `pulumi:"destinationServiceProject"`
+	// Service type code.
+	DestinationServiceType *string `pulumi:"destinationServiceType"`
 	// ExternalAwsCloudwatchLogs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
 	ExternalAwsCloudwatchLogsUserConfig *ServiceIntegrationExternalAwsCloudwatchLogsUserConfig `pulumi:"externalAwsCloudwatchLogsUserConfig"`
 	// ExternalAwsCloudwatchMetrics user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
@@ -203,9 +224,9 @@ type serviceIntegrationState struct {
 	ExternalOpensearchLogsUserConfig *ServiceIntegrationExternalOpensearchLogsUserConfig `pulumi:"externalOpensearchLogsUserConfig"`
 	// FlinkExternalPostgresql user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
 	FlinkExternalPostgresqlUserConfig *ServiceIntegrationFlinkExternalPostgresqlUserConfig `pulumi:"flinkExternalPostgresqlUserConfig"`
-	// The ID of the Aiven service integration.
+	// Integration ID.
 	IntegrationId *string `pulumi:"integrationId"`
-	// Type of the service integration. The possible values are `alertTriageKafka`, `alertmanager`, `autoscaler`, `caching`, `clickhouseCredentials`, `clickhouseKafka`, `clickhousePostgresql`, `dashboard`, `datadog`, `datahubMetadataIngestion`, `datasource`, `disasterRecovery`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalElasticsearchLogs`, `externalGoogleCloudLogging`, `externalOpensearchLogs`, `flink`, `flinkExternalBigquery`, `flinkExternalKafka`, `flinkExternalPostgresql`, `internalConnectivity`, `jolokia`, `kafkaConnect`, `kafkaConnectPostgresql`, `kafkaLogs`, `kafkaMirrormaker`, `logs`, `metrics`, `opensearchCrossClusterReplication`, `opensearchCrossClusterSearch`, `opentelemetry`, `pgForAnalyticsCredentials`, `postgresqlClickhouseCdc`, `prometheus`, `readReplica`, `rsyslog`, `schemaRegistryProxy`, `serviceComposition`, `stresstester`, `thanosDistributedQuery`, `thanosMigrate`, `thanosObjectStorage`, `thanoscompactor`, `thanosquery`, `thanosruler`, `thanosstore`, `vector` and `vmalert`.
+	// Service integration type. The possible values are `alertTriageKafka`, `alertmanager`, `autoscaler`, `caching`, `clickhouseCredentials`, `clickhouseKafka`, `clickhousePostgresql`, `contextCatalogPostgresql`, `dashboard`, `datadog`, `datahubMetadataIngestion`, `datasource`, `disasterRecovery`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalElasticsearchLogs`, `externalGoogleCloudLogging`, `externalOpensearchLogs`, `flink`, `flinkExternalBigquery`, `flinkExternalKafka`, `flinkExternalPostgresql`, `internalConnectivity`, `jolokia`, `kafkaConnect`, `kafkaConnectPostgresql`, `kafkaLogs`, `kafkaMirrormaker`, `logs`, `metrics`, `opensearchCrossClusterReplication`, `opensearchCrossClusterSearch`, `opentelemetry`, `pgForAnalyticsCredentials`, `postgresqlClickhouseCdc`, `prometheus`, `readReplica`, `rsyslog`, `schemaRegistryProxy`, `serviceComposition`, `stresstester`, `thanosDistributedQuery`, `thanosMigrate`, `thanosObjectStorage`, `thanoscompactor`, `thanosquery`, `thanosruler`, `thanosstore`, `vector` and `vmalert`. Changing this property forces recreation of the resource.
 	IntegrationType *string `pulumi:"integrationType"`
 	// KafkaConnect user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
 	KafkaConnectUserConfig *ServiceIntegrationKafkaConnectUserConfig `pulumi:"kafkaConnectUserConfig"`
@@ -217,21 +238,28 @@ type serviceIntegrationState struct {
 	LogsUserConfig *ServiceIntegrationLogsUserConfig `pulumi:"logsUserConfig"`
 	// Metrics user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
 	MetricsUserConfig *ServiceIntegrationMetricsUserConfig `pulumi:"metricsUserConfig"`
-	// Project the integration belongs to.
+	// Project name. Changing this property forces recreation of the resource.
 	Project *string `pulumi:"project"`
 	// Prometheus user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
 	PrometheusUserConfig *ServiceIntegrationPrometheusUserConfig `pulumi:"prometheusUserConfig"`
 	// Rsyslog user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
 	RsyslogUserConfig *ServiceIntegrationRsyslogUserConfig `pulumi:"rsyslogUserConfig"`
-	// Source endpoint for the integration.
+	// Integration source endpoint ID. The field conflicts with `sourceServiceName`. Maximum length: `100`. Must match pattern: `^[a-zA-Z0-9_-]*/[a-zA-Z0-9_-]*$`. Changing this property forces recreation of the resource.
 	SourceEndpointId *string `pulumi:"sourceEndpointId"`
-	// Source service for the integration (if any)
+	// Source endpoint name.
+	SourceEndpointName *string `pulumi:"sourceEndpointName"`
+	// Source service name. Maximum length: `64`. Changing this property forces recreation of the resource.
 	SourceServiceName *string `pulumi:"sourceServiceName"`
-	// Source service project name
+	// Source service project name. Defaults to `project`. Maximum length: `63`. Changing this property forces recreation of the resource.
 	SourceServiceProject *string `pulumi:"sourceServiceProject"`
+	// Service type code.
+	SourceServiceType *string                     `pulumi:"sourceServiceType"`
+	Timeouts          *ServiceIntegrationTimeouts `pulumi:"timeouts"`
 }
 
 type ServiceIntegrationState struct {
+	// True when integration is active.
+	Active pulumi.BoolPtrInput
 	// ClickhouseCredentials user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
 	ClickhouseCredentialsUserConfig ServiceIntegrationClickhouseCredentialsUserConfigPtrInput
 	// ClickhouseKafka user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
@@ -240,12 +268,18 @@ type ServiceIntegrationState struct {
 	ClickhousePostgresqlUserConfig ServiceIntegrationClickhousePostgresqlUserConfigPtrInput
 	// Datadog user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
 	DatadogUserConfig ServiceIntegrationDatadogUserConfigPtrInput
-	// Destination endpoint for the integration.
+	// Description of the integration.
+	Description pulumi.StringPtrInput
+	// Integration destination endpoint ID. The field conflicts with `destinationServiceName`. Maximum length: `100`. Must match pattern: `^[a-zA-Z0-9_-]*/[a-zA-Z0-9_-]*$`. Changing this property forces recreation of the resource.
 	DestinationEndpointId pulumi.StringPtrInput
-	// Destination service for the integration.
+	// Destination endpoint name.
+	DestinationEndpointName pulumi.StringPtrInput
+	// Destination service name. Maximum length: `64`. Changing this property forces recreation of the resource.
 	DestinationServiceName pulumi.StringPtrInput
-	// Destination service project name
+	// Destination service project name. Defaults to `project`. Maximum length: `63`. Changing this property forces recreation of the resource.
 	DestinationServiceProject pulumi.StringPtrInput
+	// Service type code.
+	DestinationServiceType pulumi.StringPtrInput
 	// ExternalAwsCloudwatchLogs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
 	ExternalAwsCloudwatchLogsUserConfig ServiceIntegrationExternalAwsCloudwatchLogsUserConfigPtrInput
 	// ExternalAwsCloudwatchMetrics user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
@@ -256,9 +290,9 @@ type ServiceIntegrationState struct {
 	ExternalOpensearchLogsUserConfig ServiceIntegrationExternalOpensearchLogsUserConfigPtrInput
 	// FlinkExternalPostgresql user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
 	FlinkExternalPostgresqlUserConfig ServiceIntegrationFlinkExternalPostgresqlUserConfigPtrInput
-	// The ID of the Aiven service integration.
+	// Integration ID.
 	IntegrationId pulumi.StringPtrInput
-	// Type of the service integration. The possible values are `alertTriageKafka`, `alertmanager`, `autoscaler`, `caching`, `clickhouseCredentials`, `clickhouseKafka`, `clickhousePostgresql`, `dashboard`, `datadog`, `datahubMetadataIngestion`, `datasource`, `disasterRecovery`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalElasticsearchLogs`, `externalGoogleCloudLogging`, `externalOpensearchLogs`, `flink`, `flinkExternalBigquery`, `flinkExternalKafka`, `flinkExternalPostgresql`, `internalConnectivity`, `jolokia`, `kafkaConnect`, `kafkaConnectPostgresql`, `kafkaLogs`, `kafkaMirrormaker`, `logs`, `metrics`, `opensearchCrossClusterReplication`, `opensearchCrossClusterSearch`, `opentelemetry`, `pgForAnalyticsCredentials`, `postgresqlClickhouseCdc`, `prometheus`, `readReplica`, `rsyslog`, `schemaRegistryProxy`, `serviceComposition`, `stresstester`, `thanosDistributedQuery`, `thanosMigrate`, `thanosObjectStorage`, `thanoscompactor`, `thanosquery`, `thanosruler`, `thanosstore`, `vector` and `vmalert`.
+	// Service integration type. The possible values are `alertTriageKafka`, `alertmanager`, `autoscaler`, `caching`, `clickhouseCredentials`, `clickhouseKafka`, `clickhousePostgresql`, `contextCatalogPostgresql`, `dashboard`, `datadog`, `datahubMetadataIngestion`, `datasource`, `disasterRecovery`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalElasticsearchLogs`, `externalGoogleCloudLogging`, `externalOpensearchLogs`, `flink`, `flinkExternalBigquery`, `flinkExternalKafka`, `flinkExternalPostgresql`, `internalConnectivity`, `jolokia`, `kafkaConnect`, `kafkaConnectPostgresql`, `kafkaLogs`, `kafkaMirrormaker`, `logs`, `metrics`, `opensearchCrossClusterReplication`, `opensearchCrossClusterSearch`, `opentelemetry`, `pgForAnalyticsCredentials`, `postgresqlClickhouseCdc`, `prometheus`, `readReplica`, `rsyslog`, `schemaRegistryProxy`, `serviceComposition`, `stresstester`, `thanosDistributedQuery`, `thanosMigrate`, `thanosObjectStorage`, `thanoscompactor`, `thanosquery`, `thanosruler`, `thanosstore`, `vector` and `vmalert`. Changing this property forces recreation of the resource.
 	IntegrationType pulumi.StringPtrInput
 	// KafkaConnect user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
 	KafkaConnectUserConfig ServiceIntegrationKafkaConnectUserConfigPtrInput
@@ -270,18 +304,23 @@ type ServiceIntegrationState struct {
 	LogsUserConfig ServiceIntegrationLogsUserConfigPtrInput
 	// Metrics user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
 	MetricsUserConfig ServiceIntegrationMetricsUserConfigPtrInput
-	// Project the integration belongs to.
+	// Project name. Changing this property forces recreation of the resource.
 	Project pulumi.StringPtrInput
 	// Prometheus user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
 	PrometheusUserConfig ServiceIntegrationPrometheusUserConfigPtrInput
 	// Rsyslog user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
 	RsyslogUserConfig ServiceIntegrationRsyslogUserConfigPtrInput
-	// Source endpoint for the integration.
+	// Integration source endpoint ID. The field conflicts with `sourceServiceName`. Maximum length: `100`. Must match pattern: `^[a-zA-Z0-9_-]*/[a-zA-Z0-9_-]*$`. Changing this property forces recreation of the resource.
 	SourceEndpointId pulumi.StringPtrInput
-	// Source service for the integration (if any)
+	// Source endpoint name.
+	SourceEndpointName pulumi.StringPtrInput
+	// Source service name. Maximum length: `64`. Changing this property forces recreation of the resource.
 	SourceServiceName pulumi.StringPtrInput
-	// Source service project name
+	// Source service project name. Defaults to `project`. Maximum length: `63`. Changing this property forces recreation of the resource.
 	SourceServiceProject pulumi.StringPtrInput
+	// Service type code.
+	SourceServiceType pulumi.StringPtrInput
+	Timeouts          ServiceIntegrationTimeoutsPtrInput
 }
 
 func (ServiceIntegrationState) ElementType() reflect.Type {
@@ -303,11 +342,11 @@ type serviceIntegrationArgs struct {
 	ClickhousePostgresqlUserConfig *ServiceIntegrationClickhousePostgresqlUserConfig `pulumi:"clickhousePostgresqlUserConfig"`
 	// Datadog user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
 	DatadogUserConfig *ServiceIntegrationDatadogUserConfig `pulumi:"datadogUserConfig"`
-	// Destination endpoint for the integration.
+	// Integration destination endpoint ID. The field conflicts with `destinationServiceName`. Maximum length: `100`. Must match pattern: `^[a-zA-Z0-9_-]*/[a-zA-Z0-9_-]*$`. Changing this property forces recreation of the resource.
 	DestinationEndpointId *string `pulumi:"destinationEndpointId"`
-	// Destination service for the integration.
+	// Destination service name. Maximum length: `64`. Changing this property forces recreation of the resource.
 	DestinationServiceName *string `pulumi:"destinationServiceName"`
-	// Destination service project name
+	// Destination service project name. Defaults to `project`. Maximum length: `63`. Changing this property forces recreation of the resource.
 	DestinationServiceProject *string `pulumi:"destinationServiceProject"`
 	// ExternalAwsCloudwatchLogs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
 	ExternalAwsCloudwatchLogsUserConfig *ServiceIntegrationExternalAwsCloudwatchLogsUserConfig `pulumi:"externalAwsCloudwatchLogsUserConfig"`
@@ -319,7 +358,7 @@ type serviceIntegrationArgs struct {
 	ExternalOpensearchLogsUserConfig *ServiceIntegrationExternalOpensearchLogsUserConfig `pulumi:"externalOpensearchLogsUserConfig"`
 	// FlinkExternalPostgresql user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
 	FlinkExternalPostgresqlUserConfig *ServiceIntegrationFlinkExternalPostgresqlUserConfig `pulumi:"flinkExternalPostgresqlUserConfig"`
-	// Type of the service integration. The possible values are `alertTriageKafka`, `alertmanager`, `autoscaler`, `caching`, `clickhouseCredentials`, `clickhouseKafka`, `clickhousePostgresql`, `dashboard`, `datadog`, `datahubMetadataIngestion`, `datasource`, `disasterRecovery`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalElasticsearchLogs`, `externalGoogleCloudLogging`, `externalOpensearchLogs`, `flink`, `flinkExternalBigquery`, `flinkExternalKafka`, `flinkExternalPostgresql`, `internalConnectivity`, `jolokia`, `kafkaConnect`, `kafkaConnectPostgresql`, `kafkaLogs`, `kafkaMirrormaker`, `logs`, `metrics`, `opensearchCrossClusterReplication`, `opensearchCrossClusterSearch`, `opentelemetry`, `pgForAnalyticsCredentials`, `postgresqlClickhouseCdc`, `prometheus`, `readReplica`, `rsyslog`, `schemaRegistryProxy`, `serviceComposition`, `stresstester`, `thanosDistributedQuery`, `thanosMigrate`, `thanosObjectStorage`, `thanoscompactor`, `thanosquery`, `thanosruler`, `thanosstore`, `vector` and `vmalert`.
+	// Service integration type. The possible values are `alertTriageKafka`, `alertmanager`, `autoscaler`, `caching`, `clickhouseCredentials`, `clickhouseKafka`, `clickhousePostgresql`, `contextCatalogPostgresql`, `dashboard`, `datadog`, `datahubMetadataIngestion`, `datasource`, `disasterRecovery`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalElasticsearchLogs`, `externalGoogleCloudLogging`, `externalOpensearchLogs`, `flink`, `flinkExternalBigquery`, `flinkExternalKafka`, `flinkExternalPostgresql`, `internalConnectivity`, `jolokia`, `kafkaConnect`, `kafkaConnectPostgresql`, `kafkaLogs`, `kafkaMirrormaker`, `logs`, `metrics`, `opensearchCrossClusterReplication`, `opensearchCrossClusterSearch`, `opentelemetry`, `pgForAnalyticsCredentials`, `postgresqlClickhouseCdc`, `prometheus`, `readReplica`, `rsyslog`, `schemaRegistryProxy`, `serviceComposition`, `stresstester`, `thanosDistributedQuery`, `thanosMigrate`, `thanosObjectStorage`, `thanoscompactor`, `thanosquery`, `thanosruler`, `thanosstore`, `vector` and `vmalert`. Changing this property forces recreation of the resource.
 	IntegrationType string `pulumi:"integrationType"`
 	// KafkaConnect user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
 	KafkaConnectUserConfig *ServiceIntegrationKafkaConnectUserConfig `pulumi:"kafkaConnectUserConfig"`
@@ -331,18 +370,19 @@ type serviceIntegrationArgs struct {
 	LogsUserConfig *ServiceIntegrationLogsUserConfig `pulumi:"logsUserConfig"`
 	// Metrics user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
 	MetricsUserConfig *ServiceIntegrationMetricsUserConfig `pulumi:"metricsUserConfig"`
-	// Project the integration belongs to.
+	// Project name. Changing this property forces recreation of the resource.
 	Project string `pulumi:"project"`
 	// Prometheus user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
 	PrometheusUserConfig *ServiceIntegrationPrometheusUserConfig `pulumi:"prometheusUserConfig"`
 	// Rsyslog user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
 	RsyslogUserConfig *ServiceIntegrationRsyslogUserConfig `pulumi:"rsyslogUserConfig"`
-	// Source endpoint for the integration.
+	// Integration source endpoint ID. The field conflicts with `sourceServiceName`. Maximum length: `100`. Must match pattern: `^[a-zA-Z0-9_-]*/[a-zA-Z0-9_-]*$`. Changing this property forces recreation of the resource.
 	SourceEndpointId *string `pulumi:"sourceEndpointId"`
-	// Source service for the integration (if any)
+	// Source service name. Maximum length: `64`. Changing this property forces recreation of the resource.
 	SourceServiceName *string `pulumi:"sourceServiceName"`
-	// Source service project name
-	SourceServiceProject *string `pulumi:"sourceServiceProject"`
+	// Source service project name. Defaults to `project`. Maximum length: `63`. Changing this property forces recreation of the resource.
+	SourceServiceProject *string                     `pulumi:"sourceServiceProject"`
+	Timeouts             *ServiceIntegrationTimeouts `pulumi:"timeouts"`
 }
 
 // The set of arguments for constructing a ServiceIntegration resource.
@@ -355,11 +395,11 @@ type ServiceIntegrationArgs struct {
 	ClickhousePostgresqlUserConfig ServiceIntegrationClickhousePostgresqlUserConfigPtrInput
 	// Datadog user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
 	DatadogUserConfig ServiceIntegrationDatadogUserConfigPtrInput
-	// Destination endpoint for the integration.
+	// Integration destination endpoint ID. The field conflicts with `destinationServiceName`. Maximum length: `100`. Must match pattern: `^[a-zA-Z0-9_-]*/[a-zA-Z0-9_-]*$`. Changing this property forces recreation of the resource.
 	DestinationEndpointId pulumi.StringPtrInput
-	// Destination service for the integration.
+	// Destination service name. Maximum length: `64`. Changing this property forces recreation of the resource.
 	DestinationServiceName pulumi.StringPtrInput
-	// Destination service project name
+	// Destination service project name. Defaults to `project`. Maximum length: `63`. Changing this property forces recreation of the resource.
 	DestinationServiceProject pulumi.StringPtrInput
 	// ExternalAwsCloudwatchLogs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
 	ExternalAwsCloudwatchLogsUserConfig ServiceIntegrationExternalAwsCloudwatchLogsUserConfigPtrInput
@@ -371,7 +411,7 @@ type ServiceIntegrationArgs struct {
 	ExternalOpensearchLogsUserConfig ServiceIntegrationExternalOpensearchLogsUserConfigPtrInput
 	// FlinkExternalPostgresql user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
 	FlinkExternalPostgresqlUserConfig ServiceIntegrationFlinkExternalPostgresqlUserConfigPtrInput
-	// Type of the service integration. The possible values are `alertTriageKafka`, `alertmanager`, `autoscaler`, `caching`, `clickhouseCredentials`, `clickhouseKafka`, `clickhousePostgresql`, `dashboard`, `datadog`, `datahubMetadataIngestion`, `datasource`, `disasterRecovery`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalElasticsearchLogs`, `externalGoogleCloudLogging`, `externalOpensearchLogs`, `flink`, `flinkExternalBigquery`, `flinkExternalKafka`, `flinkExternalPostgresql`, `internalConnectivity`, `jolokia`, `kafkaConnect`, `kafkaConnectPostgresql`, `kafkaLogs`, `kafkaMirrormaker`, `logs`, `metrics`, `opensearchCrossClusterReplication`, `opensearchCrossClusterSearch`, `opentelemetry`, `pgForAnalyticsCredentials`, `postgresqlClickhouseCdc`, `prometheus`, `readReplica`, `rsyslog`, `schemaRegistryProxy`, `serviceComposition`, `stresstester`, `thanosDistributedQuery`, `thanosMigrate`, `thanosObjectStorage`, `thanoscompactor`, `thanosquery`, `thanosruler`, `thanosstore`, `vector` and `vmalert`.
+	// Service integration type. The possible values are `alertTriageKafka`, `alertmanager`, `autoscaler`, `caching`, `clickhouseCredentials`, `clickhouseKafka`, `clickhousePostgresql`, `contextCatalogPostgresql`, `dashboard`, `datadog`, `datahubMetadataIngestion`, `datasource`, `disasterRecovery`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalElasticsearchLogs`, `externalGoogleCloudLogging`, `externalOpensearchLogs`, `flink`, `flinkExternalBigquery`, `flinkExternalKafka`, `flinkExternalPostgresql`, `internalConnectivity`, `jolokia`, `kafkaConnect`, `kafkaConnectPostgresql`, `kafkaLogs`, `kafkaMirrormaker`, `logs`, `metrics`, `opensearchCrossClusterReplication`, `opensearchCrossClusterSearch`, `opentelemetry`, `pgForAnalyticsCredentials`, `postgresqlClickhouseCdc`, `prometheus`, `readReplica`, `rsyslog`, `schemaRegistryProxy`, `serviceComposition`, `stresstester`, `thanosDistributedQuery`, `thanosMigrate`, `thanosObjectStorage`, `thanoscompactor`, `thanosquery`, `thanosruler`, `thanosstore`, `vector` and `vmalert`. Changing this property forces recreation of the resource.
 	IntegrationType pulumi.StringInput
 	// KafkaConnect user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
 	KafkaConnectUserConfig ServiceIntegrationKafkaConnectUserConfigPtrInput
@@ -383,18 +423,19 @@ type ServiceIntegrationArgs struct {
 	LogsUserConfig ServiceIntegrationLogsUserConfigPtrInput
 	// Metrics user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
 	MetricsUserConfig ServiceIntegrationMetricsUserConfigPtrInput
-	// Project the integration belongs to.
+	// Project name. Changing this property forces recreation of the resource.
 	Project pulumi.StringInput
 	// Prometheus user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
 	PrometheusUserConfig ServiceIntegrationPrometheusUserConfigPtrInput
 	// Rsyslog user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
 	RsyslogUserConfig ServiceIntegrationRsyslogUserConfigPtrInput
-	// Source endpoint for the integration.
+	// Integration source endpoint ID. The field conflicts with `sourceServiceName`. Maximum length: `100`. Must match pattern: `^[a-zA-Z0-9_-]*/[a-zA-Z0-9_-]*$`. Changing this property forces recreation of the resource.
 	SourceEndpointId pulumi.StringPtrInput
-	// Source service for the integration (if any)
+	// Source service name. Maximum length: `64`. Changing this property forces recreation of the resource.
 	SourceServiceName pulumi.StringPtrInput
-	// Source service project name
+	// Source service project name. Defaults to `project`. Maximum length: `63`. Changing this property forces recreation of the resource.
 	SourceServiceProject pulumi.StringPtrInput
+	Timeouts             ServiceIntegrationTimeoutsPtrInput
 }
 
 func (ServiceIntegrationArgs) ElementType() reflect.Type {
@@ -484,6 +525,11 @@ func (o ServiceIntegrationOutput) ToServiceIntegrationOutputWithContext(ctx cont
 	return o
 }
 
+// True when integration is active.
+func (o ServiceIntegrationOutput) Active() pulumi.BoolOutput {
+	return o.ApplyT(func(v *ServiceIntegration) pulumi.BoolOutput { return v.Active }).(pulumi.BoolOutput)
+}
+
 // ClickhouseCredentials user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
 func (o ServiceIntegrationOutput) ClickhouseCredentialsUserConfig() ServiceIntegrationClickhouseCredentialsUserConfigPtrOutput {
 	return o.ApplyT(func(v *ServiceIntegration) ServiceIntegrationClickhouseCredentialsUserConfigPtrOutput {
@@ -510,19 +556,34 @@ func (o ServiceIntegrationOutput) DatadogUserConfig() ServiceIntegrationDatadogU
 	return o.ApplyT(func(v *ServiceIntegration) ServiceIntegrationDatadogUserConfigPtrOutput { return v.DatadogUserConfig }).(ServiceIntegrationDatadogUserConfigPtrOutput)
 }
 
-// Destination endpoint for the integration.
+// Description of the integration.
+func (o ServiceIntegrationOutput) Description() pulumi.StringOutput {
+	return o.ApplyT(func(v *ServiceIntegration) pulumi.StringOutput { return v.Description }).(pulumi.StringOutput)
+}
+
+// Integration destination endpoint ID. The field conflicts with `destinationServiceName`. Maximum length: `100`. Must match pattern: `^[a-zA-Z0-9_-]*/[a-zA-Z0-9_-]*$`. Changing this property forces recreation of the resource.
 func (o ServiceIntegrationOutput) DestinationEndpointId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ServiceIntegration) pulumi.StringPtrOutput { return v.DestinationEndpointId }).(pulumi.StringPtrOutput)
 }
 
-// Destination service for the integration.
+// Destination endpoint name.
+func (o ServiceIntegrationOutput) DestinationEndpointName() pulumi.StringOutput {
+	return o.ApplyT(func(v *ServiceIntegration) pulumi.StringOutput { return v.DestinationEndpointName }).(pulumi.StringOutput)
+}
+
+// Destination service name. Maximum length: `64`. Changing this property forces recreation of the resource.
 func (o ServiceIntegrationOutput) DestinationServiceName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ServiceIntegration) pulumi.StringPtrOutput { return v.DestinationServiceName }).(pulumi.StringPtrOutput)
 }
 
-// Destination service project name
+// Destination service project name. Defaults to `project`. Maximum length: `63`. Changing this property forces recreation of the resource.
 func (o ServiceIntegrationOutput) DestinationServiceProject() pulumi.StringOutput {
 	return o.ApplyT(func(v *ServiceIntegration) pulumi.StringOutput { return v.DestinationServiceProject }).(pulumi.StringOutput)
+}
+
+// Service type code.
+func (o ServiceIntegrationOutput) DestinationServiceType() pulumi.StringOutput {
+	return o.ApplyT(func(v *ServiceIntegration) pulumi.StringOutput { return v.DestinationServiceType }).(pulumi.StringOutput)
 }
 
 // ExternalAwsCloudwatchLogs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
@@ -560,12 +621,12 @@ func (o ServiceIntegrationOutput) FlinkExternalPostgresqlUserConfig() ServiceInt
 	}).(ServiceIntegrationFlinkExternalPostgresqlUserConfigPtrOutput)
 }
 
-// The ID of the Aiven service integration.
+// Integration ID.
 func (o ServiceIntegrationOutput) IntegrationId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ServiceIntegration) pulumi.StringOutput { return v.IntegrationId }).(pulumi.StringOutput)
 }
 
-// Type of the service integration. The possible values are `alertTriageKafka`, `alertmanager`, `autoscaler`, `caching`, `clickhouseCredentials`, `clickhouseKafka`, `clickhousePostgresql`, `dashboard`, `datadog`, `datahubMetadataIngestion`, `datasource`, `disasterRecovery`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalElasticsearchLogs`, `externalGoogleCloudLogging`, `externalOpensearchLogs`, `flink`, `flinkExternalBigquery`, `flinkExternalKafka`, `flinkExternalPostgresql`, `internalConnectivity`, `jolokia`, `kafkaConnect`, `kafkaConnectPostgresql`, `kafkaLogs`, `kafkaMirrormaker`, `logs`, `metrics`, `opensearchCrossClusterReplication`, `opensearchCrossClusterSearch`, `opentelemetry`, `pgForAnalyticsCredentials`, `postgresqlClickhouseCdc`, `prometheus`, `readReplica`, `rsyslog`, `schemaRegistryProxy`, `serviceComposition`, `stresstester`, `thanosDistributedQuery`, `thanosMigrate`, `thanosObjectStorage`, `thanoscompactor`, `thanosquery`, `thanosruler`, `thanosstore`, `vector` and `vmalert`.
+// Service integration type. The possible values are `alertTriageKafka`, `alertmanager`, `autoscaler`, `caching`, `clickhouseCredentials`, `clickhouseKafka`, `clickhousePostgresql`, `contextCatalogPostgresql`, `dashboard`, `datadog`, `datahubMetadataIngestion`, `datasource`, `disasterRecovery`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalElasticsearchLogs`, `externalGoogleCloudLogging`, `externalOpensearchLogs`, `flink`, `flinkExternalBigquery`, `flinkExternalKafka`, `flinkExternalPostgresql`, `internalConnectivity`, `jolokia`, `kafkaConnect`, `kafkaConnectPostgresql`, `kafkaLogs`, `kafkaMirrormaker`, `logs`, `metrics`, `opensearchCrossClusterReplication`, `opensearchCrossClusterSearch`, `opentelemetry`, `pgForAnalyticsCredentials`, `postgresqlClickhouseCdc`, `prometheus`, `readReplica`, `rsyslog`, `schemaRegistryProxy`, `serviceComposition`, `stresstester`, `thanosDistributedQuery`, `thanosMigrate`, `thanosObjectStorage`, `thanoscompactor`, `thanosquery`, `thanosruler`, `thanosstore`, `vector` and `vmalert`. Changing this property forces recreation of the resource.
 func (o ServiceIntegrationOutput) IntegrationType() pulumi.StringOutput {
 	return o.ApplyT(func(v *ServiceIntegration) pulumi.StringOutput { return v.IntegrationType }).(pulumi.StringOutput)
 }
@@ -601,7 +662,7 @@ func (o ServiceIntegrationOutput) MetricsUserConfig() ServiceIntegrationMetricsU
 	return o.ApplyT(func(v *ServiceIntegration) ServiceIntegrationMetricsUserConfigPtrOutput { return v.MetricsUserConfig }).(ServiceIntegrationMetricsUserConfigPtrOutput)
 }
 
-// Project the integration belongs to.
+// Project name. Changing this property forces recreation of the resource.
 func (o ServiceIntegrationOutput) Project() pulumi.StringOutput {
 	return o.ApplyT(func(v *ServiceIntegration) pulumi.StringOutput { return v.Project }).(pulumi.StringOutput)
 }
@@ -618,19 +679,33 @@ func (o ServiceIntegrationOutput) RsyslogUserConfig() ServiceIntegrationRsyslogU
 	return o.ApplyT(func(v *ServiceIntegration) ServiceIntegrationRsyslogUserConfigPtrOutput { return v.RsyslogUserConfig }).(ServiceIntegrationRsyslogUserConfigPtrOutput)
 }
 
-// Source endpoint for the integration.
+// Integration source endpoint ID. The field conflicts with `sourceServiceName`. Maximum length: `100`. Must match pattern: `^[a-zA-Z0-9_-]*/[a-zA-Z0-9_-]*$`. Changing this property forces recreation of the resource.
 func (o ServiceIntegrationOutput) SourceEndpointId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ServiceIntegration) pulumi.StringPtrOutput { return v.SourceEndpointId }).(pulumi.StringPtrOutput)
 }
 
-// Source service for the integration (if any)
+// Source endpoint name.
+func (o ServiceIntegrationOutput) SourceEndpointName() pulumi.StringOutput {
+	return o.ApplyT(func(v *ServiceIntegration) pulumi.StringOutput { return v.SourceEndpointName }).(pulumi.StringOutput)
+}
+
+// Source service name. Maximum length: `64`. Changing this property forces recreation of the resource.
 func (o ServiceIntegrationOutput) SourceServiceName() pulumi.StringOutput {
 	return o.ApplyT(func(v *ServiceIntegration) pulumi.StringOutput { return v.SourceServiceName }).(pulumi.StringOutput)
 }
 
-// Source service project name
+// Source service project name. Defaults to `project`. Maximum length: `63`. Changing this property forces recreation of the resource.
 func (o ServiceIntegrationOutput) SourceServiceProject() pulumi.StringOutput {
 	return o.ApplyT(func(v *ServiceIntegration) pulumi.StringOutput { return v.SourceServiceProject }).(pulumi.StringOutput)
+}
+
+// Service type code.
+func (o ServiceIntegrationOutput) SourceServiceType() pulumi.StringOutput {
+	return o.ApplyT(func(v *ServiceIntegration) pulumi.StringOutput { return v.SourceServiceType }).(pulumi.StringOutput)
+}
+
+func (o ServiceIntegrationOutput) Timeouts() ServiceIntegrationTimeoutsPtrOutput {
+	return o.ApplyT(func(v *ServiceIntegration) ServiceIntegrationTimeoutsPtrOutput { return v.Timeouts }).(ServiceIntegrationTimeoutsPtrOutput)
 }
 
 type ServiceIntegrationArrayOutput struct{ *pulumi.OutputState }

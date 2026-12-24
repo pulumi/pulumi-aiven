@@ -14,97 +14,97 @@ namespace Pulumi.Aiven.Outputs
     public sealed class GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerResult
     {
         /// <summary>
-        /// Enum: `Earliest`, `Latest`. Set where consumer starts to consume data. Value `Earliest`: Start replication from the earliest offset. Value `Latest`: Start replication from the latest offset. Default is `Earliest`.
+        /// Set where consumer starts to consume data. Value `Earliest`: Start replication from the earliest offset. Value `Latest`: Start replication from the latest offset. Default is `Earliest`. The possible values are `Earliest` and `Latest`.
         /// </summary>
-        public readonly string? ConsumerAutoOffsetReset;
+        public readonly string ConsumerAutoOffsetReset;
         /// <summary>
         /// The maximum amount of data the server should return for a fetch request. Default is `52428800` (50MiB).
         /// </summary>
-        public readonly int? ConsumerFetchMaxBytes;
+        public readonly int ConsumerFetchMaxBytes;
         /// <summary>
         /// The maximum amount of time the server will block before answering the fetch request if there isn't sufficient data to immediately satisfy `ConsumerFetchMinBytes`. Default is `500`.
         /// </summary>
-        public readonly int? ConsumerFetchMaxWaitMs;
+        public readonly int ConsumerFetchMaxWaitMs;
         /// <summary>
         /// The minimum amount of data the server should return for a fetch request. Default is `1`. Example: `1024`.
         /// </summary>
-        public readonly int? ConsumerFetchMinBytes;
+        public readonly int ConsumerFetchMinBytes;
         /// <summary>
         /// The maximum amount of data per partition the server will return. Default is `1048576` (1MiB).
         /// </summary>
-        public readonly int? ConsumerMaxPartitionFetchBytes;
+        public readonly int ConsumerMaxPartitionFetchBytes;
         /// <summary>
-        /// Set consumer max.poll.records. Default is `500`.
+        /// Set consumer `max.poll.records`. Default is `500`.
         /// </summary>
-        public readonly int? ConsumerMaxPollRecords;
+        public readonly int ConsumerMaxPollRecords;
         /// <summary>
-        /// The size of the TCP receive buffer (SO_RCVBUF) to use when reading data. Default is `65536` (64KiB). `-1` uses the OS default.
+        /// The size of the TCP receive buffer (`SO_RCVBUF`) to use when reading data. Default is `65536` (64KiB). `-1` uses the OS default.
         /// </summary>
-        public readonly int? ConsumerReceiveBufferBytes;
+        public readonly int ConsumerReceiveBufferBytes;
         /// <summary>
         /// The maximum time the client will wait for a response to a request. Default is `30000` (30s).
         /// </summary>
-        public readonly int? ConsumerRequestTimeoutMs;
+        public readonly int ConsumerRequestTimeoutMs;
         /// <summary>
         /// The batch size in bytes producer will attempt to collect before publishing to broker. Default is `16384` (16KiB).
         /// </summary>
-        public readonly int? ProducerBatchSize;
+        public readonly int ProducerBatchSize;
         /// <summary>
         /// The amount of bytes producer can use for buffering data before publishing to broker. Default is `33554432` (32MiB).
         /// </summary>
-        public readonly int? ProducerBufferMemory;
+        public readonly int ProducerBufferMemory;
         /// <summary>
-        /// Enum: `Gzip`, `Lz4`, `None`, `Snappy`, `Zstd`. Specify the default compression type for producers. This configuration accepts the standard compression codecs (`Gzip`, `Snappy`, `Lz4`, `Zstd`). It additionally accepts `None` which is the default and equivalent to no compression.
+        /// Specify the default compression type for producers. This configuration accepts the standard compression codecs (`Gzip`, `Snappy`, `Lz4`, `Zstd`). It additionally accepts `None` which is the default and equivalent to no compression. The possible values are `Gzip`, `Lz4`, `None`, `Snappy` and `Zstd`.
         /// </summary>
-        public readonly string? ProducerCompressionType;
+        public readonly string ProducerCompressionType;
         /// <summary>
         /// The linger time (ms) for waiting new data to arrive for publishing. Default is `0`. Example: `100`.
         /// </summary>
-        public readonly int? ProducerLingerMs;
+        public readonly int ProducerLingerMs;
         /// <summary>
         /// The maximum request size in bytes. Default is `1048576` (1MiB).
         /// </summary>
-        public readonly int? ProducerMaxRequestSize;
+        public readonly int ProducerMaxRequestSize;
         /// <summary>
         /// The maximum time the client will wait for a response to a request. Default is `30000` (30s).
         /// </summary>
-        public readonly int? ProducerRequestTimeoutMs;
+        public readonly int ProducerRequestTimeoutMs;
         /// <summary>
-        /// The size of the TCP send buffer (SO_SNDBUF) to use when sending data. Default is `131072` (128KiB). `-1` uses the OS default.
+        /// The size of the TCP send buffer (`SO_SNDBUF`) to use when sending data. Default is `131072` (128KiB). `-1` uses the OS default.
         /// </summary>
-        public readonly int? ProducerSendBufferBytes;
+        public readonly int ProducerSendBufferBytes;
 
         [OutputConstructor]
         private GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerResult(
-            string? consumerAutoOffsetReset,
+            string consumerAutoOffsetReset,
 
-            int? consumerFetchMaxBytes,
+            int consumerFetchMaxBytes,
 
-            int? consumerFetchMaxWaitMs,
+            int consumerFetchMaxWaitMs,
 
-            int? consumerFetchMinBytes,
+            int consumerFetchMinBytes,
 
-            int? consumerMaxPartitionFetchBytes,
+            int consumerMaxPartitionFetchBytes,
 
-            int? consumerMaxPollRecords,
+            int consumerMaxPollRecords,
 
-            int? consumerReceiveBufferBytes,
+            int consumerReceiveBufferBytes,
 
-            int? consumerRequestTimeoutMs,
+            int consumerRequestTimeoutMs,
 
-            int? producerBatchSize,
+            int producerBatchSize,
 
-            int? producerBufferMemory,
+            int producerBufferMemory,
 
-            string? producerCompressionType,
+            string producerCompressionType,
 
-            int? producerLingerMs,
+            int producerLingerMs,
 
-            int? producerMaxRequestSize,
+            int producerMaxRequestSize,
 
-            int? producerRequestTimeoutMs,
+            int producerRequestTimeoutMs,
 
-            int? producerSendBufferBytes)
+            int producerSendBufferBytes)
         {
             ConsumerAutoOffsetReset = consumerAutoOffsetReset;
             ConsumerFetchMaxBytes = consumerFetchMaxBytes;

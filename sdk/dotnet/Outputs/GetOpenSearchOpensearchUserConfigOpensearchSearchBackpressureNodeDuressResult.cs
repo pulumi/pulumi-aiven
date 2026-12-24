@@ -14,11 +14,11 @@ namespace Pulumi.Aiven.Outputs
     public sealed class GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressResult
     {
         /// <summary>
-        /// The CPU usage threshold (as a percentage) required for a node to be considered to be under duress. Default is 0.9.
+        /// The CPU usage threshold (as a percentage) required for a node to be considered to be under duress. Default is `0.9`.
         /// </summary>
         public readonly double? CpuThreshold;
         /// <summary>
-        /// The heap usage threshold (as a percentage) required for a node to be considered to be under duress. Default is 0.7.
+        /// The heap usage threshold (as a percentage) required for a node to be considered to be under duress. Default is `0.7`.
         /// </summary>
         public readonly double? HeapThreshold;
         /// <summary>

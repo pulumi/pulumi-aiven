@@ -22,12 +22,12 @@ public final class KafkaKafkaUserConfigPrivatelinkAccess {
      */
     private @Nullable Boolean kafka;
     /**
-     * @return Enable kafka_connect.
+     * @return Enable `kafkaConnect`.
      * 
      */
     private @Nullable Boolean kafkaConnect;
     /**
-     * @return Enable kafka_rest.
+     * @return Enable `kafkaRest`.
      * 
      */
     private @Nullable Boolean kafkaRest;
@@ -37,7 +37,7 @@ public final class KafkaKafkaUserConfigPrivatelinkAccess {
      */
     private @Nullable Boolean prometheus;
     /**
-     * @return Enable schema_registry.
+     * @return Enable `schemaRegistry`.
      * 
      */
     private @Nullable Boolean schemaRegistry;
@@ -58,14 +58,14 @@ public final class KafkaKafkaUserConfigPrivatelinkAccess {
         return Optional.ofNullable(this.kafka);
     }
     /**
-     * @return Enable kafka_connect.
+     * @return Enable `kafkaConnect`.
      * 
      */
     public Optional<Boolean> kafkaConnect() {
         return Optional.ofNullable(this.kafkaConnect);
     }
     /**
-     * @return Enable kafka_rest.
+     * @return Enable `kafkaRest`.
      * 
      */
     public Optional<Boolean> kafkaRest() {
@@ -79,7 +79,7 @@ public final class KafkaKafkaUserConfigPrivatelinkAccess {
         return Optional.ofNullable(this.prometheus);
     }
     /**
-     * @return Enable schema_registry.
+     * @return Enable `schemaRegistry`.
      * 
      */
     public Optional<Boolean> schemaRegistry() {

@@ -16,17 +16,17 @@ namespace Pulumi.Aiven.Outputs
         /// <summary>
         /// Jolokia basic authentication password. Example: `yhfBNFii4C`.
         /// </summary>
-        public readonly string? BasicAuthPassword;
+        public readonly string BasicAuthPassword;
         /// <summary>
         /// Jolokia basic authentication username. Example: `Jol48k51`.
         /// </summary>
-        public readonly string? BasicAuthUsername;
+        public readonly string BasicAuthUsername;
 
         [OutputConstructor]
         private GetServiceIntegrationEndpointJolokiaUserConfigResult(
-            string? basicAuthPassword,
+            string basicAuthPassword,
 
-            string? basicAuthUsername)
+            string basicAuthUsername)
         {
             BasicAuthPassword = basicAuthPassword;
             BasicAuthUsername = basicAuthUsername;

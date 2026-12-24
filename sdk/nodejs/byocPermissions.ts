@@ -11,7 +11,7 @@ import * as utilities from "./utilities";
  *
  * Note! The `accounts` and `projects` lists are authoritative. This differs from the `avn byoc cloud permissions add`, which merges into the existing set.
  *
- * Create this resource after `aiven.ByocAwsEntity` and `aiven.ByocAwsProvision` so the custom cloud environment is active before permissions are granted. If this resource is missing (for example, after a service power off), it's removed from the state and a new create plan is generated.
+ * Create this resource after `aiven.ByocAwsEntity` and `aiven.ByocAwsProvision` so the custom cloud environment is active before permissions are granted. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
  *
  * > **Beta resource**
  * This resource is in the beta stage and may change without notice. Set the `PROVIDER_AIVEN_ENABLE_BETA` environment variable to use the resource.
@@ -22,9 +22,11 @@ import * as utilities from "./utilities";
  * import * as pulumi from "@pulumi/pulumi";
  * import * as aiven from "@pulumi/aiven";
  *
- * const exampleOrganization = new aiven.Organization("example", {name: "Aiven Ltd"});
+ * const example = aiven.getOrganization({
+ *     name: "Aiven Ltd",
+ * });
  * const exampleByocAwsEntity = new aiven.ByocAwsEntity("example", {
- *     organizationId: exampleOrganization.id,
+ *     organizationId: example.then(example => example.id),
  *     cloudProvider: "aws",
  *     cloudRegion: "eu-west-1",
  *     deploymentModel: "standard",
@@ -32,12 +34,12 @@ import * as utilities from "./utilities";
  *     reservedCidr: "192.168.6.0/24",
  * });
  * const exampleByocAwsProvision = new aiven.ByocAwsProvision("example", {
- *     organizationId: exampleOrganization.id,
+ *     organizationId: example.then(example => example.id),
  *     customCloudEnvironmentId: exampleByocAwsEntity.customCloudEnvironmentId,
  *     awsIamRoleArn: "arn:aws:iam::012345678901:root",
  * });
- * const example = new aiven.ByocPermissions("example", {
- *     organizationId: exampleOrganization.id,
+ * const exampleByocPermissions = new aiven.ByocPermissions("example", {
+ *     organizationId: example.then(example => example.id),
  *     customCloudEnvironmentId: exampleByocAwsProvision.customCloudEnvironmentId,
  *     accounts: [
  *         "a22ba494e096",
@@ -55,6 +57,8 @@ import * as utilities from "./utilities";
  * ```sh
  * $ pulumi import aiven:index/byocPermissions:ByocPermissions example ORGANIZATION_ID/CUSTOM_CLOUD_ENVIRONMENT_ID
  * ```
+ *
+ * With Terraform 1.12 or later, you can also import using resource identity:
  */
 export class ByocPermissions extends pulumi.CustomResource {
     /**
@@ -100,7 +104,7 @@ export class ByocPermissions extends pulumi.CustomResource {
      */
     declare public readonly accounts: pulumi.Output<string[]>;
     /**
-     * ID of a custom cloud environment. Changing this property forces recreation of the resource.
+     * ID of a custom cloud environment. Must be a valid UUID. Changing this property forces recreation of the resource.
      */
     declare public readonly customCloudEnvironmentId: pulumi.Output<string>;
     /**
@@ -165,7 +169,7 @@ export interface ByocPermissionsState {
      */
     accounts?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * ID of a custom cloud environment. Changing this property forces recreation of the resource.
+     * ID of a custom cloud environment. Must be a valid UUID. Changing this property forces recreation of the resource.
      */
     customCloudEnvironmentId?: pulumi.Input<string | undefined>;
     /**
@@ -188,7 +192,7 @@ export interface ByocPermissionsArgs {
      */
     accounts: pulumi.Input<pulumi.Input<string>[]>;
     /**
-     * ID of a custom cloud environment. Changing this property forces recreation of the resource.
+     * ID of a custom cloud environment. Must be a valid UUID. Changing this property forces recreation of the resource.
      */
     customCloudEnvironmentId: pulumi.Input<string>;
     /**

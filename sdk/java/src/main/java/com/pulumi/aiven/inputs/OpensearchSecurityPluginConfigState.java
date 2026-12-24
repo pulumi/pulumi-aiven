@@ -18,14 +18,14 @@ public final class OpensearchSecurityPluginConfigState extends com.pulumi.resour
     public static final OpensearchSecurityPluginConfigState Empty = new OpensearchSecurityPluginConfigState();
 
     /**
-     * security plugin admin defined.
+     * Security plugin admin defined.
      * 
      */
     @Import(name="adminEnabled")
     private @Nullable Output<Boolean> adminEnabled;
 
     /**
-     * @return security plugin admin defined.
+     * @return Security plugin admin defined.
      * 
      */
     public Optional<Output<Boolean>> adminEnabled() {
@@ -145,7 +145,7 @@ public final class OpensearchSecurityPluginConfigState extends com.pulumi.resour
         }
 
         /**
-         * @param adminEnabled security plugin admin defined.
+         * @param adminEnabled Security plugin admin defined.
          * 
          * @return builder
          * 
@@ -156,7 +156,7 @@ public final class OpensearchSecurityPluginConfigState extends com.pulumi.resour
         }
 
         /**
-         * @param adminEnabled security plugin admin defined.
+         * @param adminEnabled Security plugin admin defined.
          * 
          * @return builder
          * 

@@ -12,7 +12,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// Creates and manages an Aiven for PostgreSQL® service user. The built-in admin user belongs to the service itself. Write-only password management is not supported. If this resource is missing (for example, after a service power off), it's removed from the state and a new create plan is generated.
+// Creates and manages an Aiven for PostgreSQL® service user. The built-in admin user belongs to the service itself. Write-only password management is not supported. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
 //
 // ## Example Usage
 //
@@ -58,6 +58,8 @@ import (
 // ```sh
 // $ pulumi import aiven:index/pgUser:PgUser example PROJECT/SERVICE_NAME/USERNAME
 // ```
+//
+// With Terraform 1.12 or later, you can also import using resource identity:
 type PgUser struct {
 	pulumi.CustomResourceState
 
@@ -67,7 +69,7 @@ type PgUser struct {
 	AccessKey pulumi.StringOutput `pulumi:"accessKey"`
 	// The password of the service user (auto-generated if not provided). The field conflicts with `passwordWo`. Length must be between `8` and `256`.
 	Password pulumi.StringOutput `pulumi:"password"`
-	// The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. 'unknown' is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
+	// The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. `unknown` is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
 	PasswordEncryptionType pulumi.StringOutput `pulumi:"passwordEncryptionType"`
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// The password of the service user (write-only, not stored in state). The field is required with `passwordWoVersion`. The field conflicts with `password`. Length must be between `8` and `256`.
@@ -145,7 +147,7 @@ type pgUserState struct {
 	AccessKey *string `pulumi:"accessKey"`
 	// The password of the service user (auto-generated if not provided). The field conflicts with `passwordWo`. Length must be between `8` and `256`.
 	Password *string `pulumi:"password"`
-	// The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. 'unknown' is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
+	// The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. `unknown` is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
 	PasswordEncryptionType *string `pulumi:"passwordEncryptionType"`
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// The password of the service user (write-only, not stored in state). The field is required with `passwordWoVersion`. The field conflicts with `password`. Length must be between `8` and `256`.
@@ -172,7 +174,7 @@ type PgUserState struct {
 	AccessKey pulumi.StringPtrInput
 	// The password of the service user (auto-generated if not provided). The field conflicts with `passwordWo`. Length must be between `8` and `256`.
 	Password pulumi.StringPtrInput
-	// The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. 'unknown' is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
+	// The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. `unknown` is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
 	PasswordEncryptionType pulumi.StringPtrInput
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// The password of the service user (write-only, not stored in state). The field is required with `passwordWoVersion`. The field conflicts with `password`. Length must be between `8` and `256`.
@@ -343,7 +345,7 @@ func (o PgUserOutput) Password() pulumi.StringOutput {
 	return o.ApplyT(func(v *PgUser) pulumi.StringOutput { return v.Password }).(pulumi.StringOutput)
 }
 
-// The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. 'unknown' is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
+// The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. `unknown` is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
 func (o PgUserOutput) PasswordEncryptionType() pulumi.StringOutput {
 	return o.ApplyT(func(v *PgUser) pulumi.StringOutput { return v.PasswordEncryptionType }).(pulumi.StringOutput)
 }

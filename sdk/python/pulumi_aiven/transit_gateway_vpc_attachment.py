@@ -23,28 +23,37 @@ class TransitGatewayVpcAttachmentArgs:
     def __init__(__self__, *,
                  peer_cloud_account: pulumi.Input[_builtins.str],
                  peer_vpc: pulumi.Input[_builtins.str],
-                 vpc_id: pulumi.Input[_builtins.str],
                  peer_region: pulumi.Input[Optional[_builtins.str]] = None,
+                 project: pulumi.Input[Optional[_builtins.str]] = None,
+                 project_vpc_id: pulumi.Input[Optional[_builtins.str]] = None,
                  timeouts: pulumi.Input[Optional['TransitGatewayVpcAttachmentTimeoutsArgs']] = None,
-                 user_peer_network_cidrs: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
+                 user_peer_network_cidrs: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 vpc_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a TransitGatewayVpcAttachment resource.
 
         :param pulumi.Input[_builtins.str] peer_cloud_account: AWS account ID that owns the Transit Gateway. Maximum length: `1024`. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] peer_vpc: AWS Transit Gateway ID. Maximum length: `1024`. Changing this property forces recreation of the resource.
-        :param pulumi.Input[_builtins.str] vpc_id: Aiven project VPC ID in the `PROJECT/VPC_ID` format. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] peer_region: AWS region of the Transit Gateway. When omitted, the Aiven project VPC region is used. Maximum length: `1024`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] project: The name of the project the Aiven VPC belongs to. Changing the Aiven VPC forces recreation of the resource. The field is required with `project_vpc_id`.
+        :param pulumi.Input[_builtins.str] project_vpc_id: The ID of the Aiven VPC. Changing the Aiven VPC forces recreation of the resource. The field is required with `project`. The field conflicts with `vpc_id`. Must be a valid UUID. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] user_peer_network_cidrs: List of private IPv4 ranges to route through the peering connection.
+        :param pulumi.Input[_builtins.str] vpc_id: Aiven project VPC ID in the `PROJECT/PROJECT_VPC_ID` format. Changing the Aiven VPC forces recreation of the resource; switching to `project` and `project_vpc_id` doesn't. Exactly one of the fields must be specified: `project` or `vpc_id`. Must match pattern: `^[^/]*/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
         """
         pulumi.set(__self__, "peer_cloud_account", peer_cloud_account)
         pulumi.set(__self__, "peer_vpc", peer_vpc)
-        pulumi.set(__self__, "vpc_id", vpc_id)
         if peer_region is not None:
             pulumi.set(__self__, "peer_region", peer_region)
+        if project is not None:
+            pulumi.set(__self__, "project", project)
+        if project_vpc_id is not None:
+            pulumi.set(__self__, "project_vpc_id", project_vpc_id)
         if timeouts is not None:
             pulumi.set(__self__, "timeouts", timeouts)
         if user_peer_network_cidrs is not None:
             pulumi.set(__self__, "user_peer_network_cidrs", user_peer_network_cidrs)
+        if vpc_id is not None:
+            pulumi.set(__self__, "vpc_id", vpc_id)
 
     @_builtins.property
     @pulumi.getter(name="peerCloudAccount")
@@ -71,18 +80,6 @@ class TransitGatewayVpcAttachmentArgs:
         pulumi.set(self, "peer_vpc", value)
 
     @_builtins.property
-    @pulumi.getter(name="vpcId")
-    def vpc_id(self) -> pulumi.Input[_builtins.str]:
-        """
-        Aiven project VPC ID in the `PROJECT/VPC_ID` format. Changing this property forces recreation of the resource.
-        """
-        return pulumi.get(self, "vpc_id")
-
-    @vpc_id.setter
-    def vpc_id(self, value: pulumi.Input[_builtins.str]):
-        pulumi.set(self, "vpc_id", value)
-
-    @_builtins.property
     @pulumi.getter(name="peerRegion")
     def peer_region(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -93,6 +90,30 @@ class TransitGatewayVpcAttachmentArgs:
     @peer_region.setter
     def peer_region(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "peer_region", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def project(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The name of the project the Aiven VPC belongs to. Changing the Aiven VPC forces recreation of the resource. The field is required with `project_vpc_id`.
+        """
+        return pulumi.get(self, "project")
+
+    @project.setter
+    def project(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "project", value)
+
+    @_builtins.property
+    @pulumi.getter(name="projectVpcId")
+    def project_vpc_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The ID of the Aiven VPC. Changing the Aiven VPC forces recreation of the resource. The field is required with `project`. The field conflicts with `vpc_id`. Must be a valid UUID. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
+        """
+        return pulumi.get(self, "project_vpc_id")
+
+    @project_vpc_id.setter
+    def project_vpc_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "project_vpc_id", value)
 
     @_builtins.property
     @pulumi.getter
@@ -115,6 +136,18 @@ class TransitGatewayVpcAttachmentArgs:
     def user_peer_network_cidrs(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "user_peer_network_cidrs", value)
 
+    @_builtins.property
+    @pulumi.getter(name="vpcId")
+    def vpc_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Aiven project VPC ID in the `PROJECT/PROJECT_VPC_ID` format. Changing the Aiven VPC forces recreation of the resource; switching to `project` and `project_vpc_id` doesn't. Exactly one of the fields must be specified: `project` or `vpc_id`. Must match pattern: `^[^/]*/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
+        """
+        return pulumi.get(self, "vpc_id")
+
+    @vpc_id.setter
+    def vpc_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "vpc_id", value)
+
 
 @pulumi.input_type
 class _TransitGatewayVpcAttachmentState:
@@ -123,6 +156,8 @@ class _TransitGatewayVpcAttachmentState:
                  peer_region: pulumi.Input[Optional[_builtins.str]] = None,
                  peer_vpc: pulumi.Input[Optional[_builtins.str]] = None,
                  peering_connection_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 project: pulumi.Input[Optional[_builtins.str]] = None,
+                 project_vpc_id: pulumi.Input[Optional[_builtins.str]] = None,
                  state: pulumi.Input[Optional[_builtins.str]] = None,
                  state_info: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  timeouts: pulumi.Input[Optional['TransitGatewayVpcAttachmentTimeoutsArgs']] = None,
@@ -135,10 +170,12 @@ class _TransitGatewayVpcAttachmentState:
         :param pulumi.Input[_builtins.str] peer_region: AWS region of the Transit Gateway. When omitted, the Aiven project VPC region is used. Maximum length: `1024`. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] peer_vpc: AWS Transit Gateway ID. Maximum length: `1024`. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] peering_connection_id: Legacy AWS VPC peering connection ID (`pcx-*`) for ordinary AWS VPC peering connections, if available. This is not the AWS Transit Gateway attachment ID; TGW attachment details are exposed in `state_info`.
+        :param pulumi.Input[_builtins.str] project: The name of the project the Aiven VPC belongs to. Changing the Aiven VPC forces recreation of the resource. The field is required with `project_vpc_id`.
+        :param pulumi.Input[_builtins.str] project_vpc_id: The ID of the Aiven VPC. Changing the Aiven VPC forces recreation of the resource. The field is required with `project`. The field conflicts with `vpc_id`. Must be a valid UUID. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
         :param pulumi.Input[_builtins.str] state: Project VPC peering connection state. The possible values are `ACTIVE`, `APPROVED`, `APPROVED_PEER_REQUESTED`, `DELETED`, `DELETED_BY_PEER`, `DELETING`, `ERROR`, `INVALID_SPECIFICATION`, `PENDING_PEER` and `REJECTED_BY_PEER`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] state_info: State-specific help or error information.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] user_peer_network_cidrs: List of private IPv4 ranges to route through the peering connection.
-        :param pulumi.Input[_builtins.str] vpc_id: Aiven project VPC ID in the `PROJECT/VPC_ID` format. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] vpc_id: Aiven project VPC ID in the `PROJECT/PROJECT_VPC_ID` format. Changing the Aiven VPC forces recreation of the resource; switching to `project` and `project_vpc_id` doesn't. Exactly one of the fields must be specified: `project` or `vpc_id`. Must match pattern: `^[^/]*/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
         """
         if peer_cloud_account is not None:
             pulumi.set(__self__, "peer_cloud_account", peer_cloud_account)
@@ -148,6 +185,10 @@ class _TransitGatewayVpcAttachmentState:
             pulumi.set(__self__, "peer_vpc", peer_vpc)
         if peering_connection_id is not None:
             pulumi.set(__self__, "peering_connection_id", peering_connection_id)
+        if project is not None:
+            pulumi.set(__self__, "project", project)
+        if project_vpc_id is not None:
+            pulumi.set(__self__, "project_vpc_id", project_vpc_id)
         if state is not None:
             pulumi.set(__self__, "state", state)
         if state_info is not None:
@@ -209,6 +250,30 @@ class _TransitGatewayVpcAttachmentState:
 
     @_builtins.property
     @pulumi.getter
+    def project(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The name of the project the Aiven VPC belongs to. Changing the Aiven VPC forces recreation of the resource. The field is required with `project_vpc_id`.
+        """
+        return pulumi.get(self, "project")
+
+    @project.setter
+    def project(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "project", value)
+
+    @_builtins.property
+    @pulumi.getter(name="projectVpcId")
+    def project_vpc_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The ID of the Aiven VPC. Changing the Aiven VPC forces recreation of the resource. The field is required with `project`. The field conflicts with `vpc_id`. Must be a valid UUID. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
+        """
+        return pulumi.get(self, "project_vpc_id")
+
+    @project_vpc_id.setter
+    def project_vpc_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "project_vpc_id", value)
+
+    @_builtins.property
+    @pulumi.getter
     def state(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Project VPC peering connection state. The possible values are `ACTIVE`, `APPROVED`, `APPROVED_PEER_REQUESTED`, `DELETED`, `DELETED_BY_PEER`, `DELETING`, `ERROR`, `INVALID_SPECIFICATION`, `PENDING_PEER` and `REJECTED_BY_PEER`.
@@ -256,7 +321,7 @@ class _TransitGatewayVpcAttachmentState:
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Aiven project VPC ID in the `PROJECT/VPC_ID` format. Changing this property forces recreation of the resource.
+        Aiven project VPC ID in the `PROJECT/PROJECT_VPC_ID` format. Changing the Aiven VPC forces recreation of the resource; switching to `project` and `project_vpc_id` doesn't. Exactly one of the fields must be specified: `project` or `vpc_id`. Must match pattern: `^[^/]*/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -274,12 +339,16 @@ class TransitGatewayVpcAttachment(pulumi.CustomResource):
                  peer_cloud_account: pulumi.Input[Optional[_builtins.str]] = None,
                  peer_region: pulumi.Input[Optional[_builtins.str]] = None,
                  peer_vpc: pulumi.Input[Optional[_builtins.str]] = None,
+                 project: pulumi.Input[Optional[_builtins.str]] = None,
+                 project_vpc_id: pulumi.Input[Optional[_builtins.str]] = None,
                  timeouts: pulumi.Input[Optional[Union['TransitGatewayVpcAttachmentTimeoutsArgs', 'TransitGatewayVpcAttachmentTimeoutsArgsDict', 'outputs.TransitGatewayVpcAttachmentTimeouts']]] = None,
                  user_peer_network_cidrs: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  vpc_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Creates and manages an AWS Transit Gateway VPC attachment for an Aiven project VPC. If this resource is missing (for example, after a service power off), it's removed from the state and a new create plan is generated.
+        Creates and manages an AWS Transit Gateway VPC attachment for an Aiven project VPC. Configure either `vpc_id` or both `project` and `project_vpc_id` to select the Aiven VPC.
+
+        Legacy configurations using an AWS VPC ID (`vpc-*`) as `peer_vpc` create ordinary AWS VPC peerings. When `peer_region` is omitted, the initial lookup requires a single matching connection across all regions. The provider saves its region for subsequent refresh and deletion, including replacement cleanup. Use `AwsVpcPeeringConnection` for new AWS VPC peerings. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
 
         ## Example Usage
 
@@ -287,42 +356,13 @@ class TransitGatewayVpcAttachment(pulumi.CustomResource):
         import pulumi
         import pulumi_aiven as aiven
 
-        example_organization = aiven.Organization("example", name="Aiven Ltd")
-        example_organization_address = aiven.OrganizationAddress("example",
-            organization_id=example_organization.id,
-            address_lines=[
-                "Street 1",
-                "Street 2",
-            ],
-            city="Helsinki",
-            country_code="FI",
-            name="Aiven Oy")
-        example_organization_billing_group = aiven.OrganizationBillingGroup("example",
-            payment_method={
-                "payment_method_id": "pm4b1ff1ceeaa",
-                "payment_method_type": "credit_card",
-            },
-            billing_contact_emails=[{
-                "email": "jane@example.com",
-            }],
-            billing_emails=[{
-                "email": "jane@example.com",
-            }],
-            organization_id=example_organization.id,
-            billing_address_id=example_organization_address.address_id,
-            shipping_address_id=example_organization_address.address_id,
-            billing_group_name="Default billing group for the organization")
-        example_organization_project = aiven.OrganizationProject("example",
-            organization_id=example_organization.id,
-            project_id="project-1",
-            billing_group_id=example_organization_billing_group.billing_group_id,
-            parent_id=example_organization.id)
         example_project_vpc = aiven.ProjectVpc("example",
-            project=example_organization_project.project_id,
+            project="my-project",
             cloud_name="aws-eu-central-1",
             network_cidr="192.168.6.0/24")
         example = aiven.TransitGatewayVpcAttachment("example",
-            vpc_id=example_project_vpc.id,
+            project=example_project_vpc.project,
+            project_vpc_id=example_project_vpc.project_vpc_id,
             peer_cloud_account="123456789012",
             peer_vpc="tgw-0123456789abcdef0",
             peer_region="us-east-1",
@@ -331,12 +371,11 @@ class TransitGatewayVpcAttachment(pulumi.CustomResource):
 
         ## Import
 
-        Import is supported using one of the following formats:
-
         ```sh
-        $ pulumi import aiven:index/transitGatewayVpcAttachment:TransitGatewayVpcAttachment example PROJECT/VPC_ID/PEER_CLOUD_ACCOUNT/PEER_VPC
-        $ pulumi import aiven:index/transitGatewayVpcAttachment:TransitGatewayVpcAttachment example PROJECT/VPC_ID/PEER_CLOUD_ACCOUNT/PEER_VPC/PEER_REGION
+        $ pulumi import aiven:index/transitGatewayVpcAttachment:TransitGatewayVpcAttachment example PROJECT/PROJECT_VPC_ID/PEER_CLOUD_ACCOUNT/PEER_VPC/PEER_REGION
         ```
+
+        With Terraform 1.12 or later, you can also import using resource identity:
 
 
         :param str resource_name: The name of the resource.
@@ -344,8 +383,10 @@ class TransitGatewayVpcAttachment(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] peer_cloud_account: AWS account ID that owns the Transit Gateway. Maximum length: `1024`. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] peer_region: AWS region of the Transit Gateway. When omitted, the Aiven project VPC region is used. Maximum length: `1024`. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] peer_vpc: AWS Transit Gateway ID. Maximum length: `1024`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] project: The name of the project the Aiven VPC belongs to. Changing the Aiven VPC forces recreation of the resource. The field is required with `project_vpc_id`.
+        :param pulumi.Input[_builtins.str] project_vpc_id: The ID of the Aiven VPC. Changing the Aiven VPC forces recreation of the resource. The field is required with `project`. The field conflicts with `vpc_id`. Must be a valid UUID. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] user_peer_network_cidrs: List of private IPv4 ranges to route through the peering connection.
-        :param pulumi.Input[_builtins.str] vpc_id: Aiven project VPC ID in the `PROJECT/VPC_ID` format. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] vpc_id: Aiven project VPC ID in the `PROJECT/PROJECT_VPC_ID` format. Changing the Aiven VPC forces recreation of the resource; switching to `project` and `project_vpc_id` doesn't. Exactly one of the fields must be specified: `project` or `vpc_id`. Must match pattern: `^[^/]*/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
         """
         ...
     @overload
@@ -354,7 +395,9 @@ class TransitGatewayVpcAttachment(pulumi.CustomResource):
                  args: TransitGatewayVpcAttachmentArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Creates and manages an AWS Transit Gateway VPC attachment for an Aiven project VPC. If this resource is missing (for example, after a service power off), it's removed from the state and a new create plan is generated.
+        Creates and manages an AWS Transit Gateway VPC attachment for an Aiven project VPC. Configure either `vpc_id` or both `project` and `project_vpc_id` to select the Aiven VPC.
+
+        Legacy configurations using an AWS VPC ID (`vpc-*`) as `peer_vpc` create ordinary AWS VPC peerings. When `peer_region` is omitted, the initial lookup requires a single matching connection across all regions. The provider saves its region for subsequent refresh and deletion, including replacement cleanup. Use `AwsVpcPeeringConnection` for new AWS VPC peerings. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
 
         ## Example Usage
 
@@ -362,42 +405,13 @@ class TransitGatewayVpcAttachment(pulumi.CustomResource):
         import pulumi
         import pulumi_aiven as aiven
 
-        example_organization = aiven.Organization("example", name="Aiven Ltd")
-        example_organization_address = aiven.OrganizationAddress("example",
-            organization_id=example_organization.id,
-            address_lines=[
-                "Street 1",
-                "Street 2",
-            ],
-            city="Helsinki",
-            country_code="FI",
-            name="Aiven Oy")
-        example_organization_billing_group = aiven.OrganizationBillingGroup("example",
-            payment_method={
-                "payment_method_id": "pm4b1ff1ceeaa",
-                "payment_method_type": "credit_card",
-            },
-            billing_contact_emails=[{
-                "email": "jane@example.com",
-            }],
-            billing_emails=[{
-                "email": "jane@example.com",
-            }],
-            organization_id=example_organization.id,
-            billing_address_id=example_organization_address.address_id,
-            shipping_address_id=example_organization_address.address_id,
-            billing_group_name="Default billing group for the organization")
-        example_organization_project = aiven.OrganizationProject("example",
-            organization_id=example_organization.id,
-            project_id="project-1",
-            billing_group_id=example_organization_billing_group.billing_group_id,
-            parent_id=example_organization.id)
         example_project_vpc = aiven.ProjectVpc("example",
-            project=example_organization_project.project_id,
+            project="my-project",
             cloud_name="aws-eu-central-1",
             network_cidr="192.168.6.0/24")
         example = aiven.TransitGatewayVpcAttachment("example",
-            vpc_id=example_project_vpc.id,
+            project=example_project_vpc.project,
+            project_vpc_id=example_project_vpc.project_vpc_id,
             peer_cloud_account="123456789012",
             peer_vpc="tgw-0123456789abcdef0",
             peer_region="us-east-1",
@@ -406,12 +420,11 @@ class TransitGatewayVpcAttachment(pulumi.CustomResource):
 
         ## Import
 
-        Import is supported using one of the following formats:
-
         ```sh
-        $ pulumi import aiven:index/transitGatewayVpcAttachment:TransitGatewayVpcAttachment example PROJECT/VPC_ID/PEER_CLOUD_ACCOUNT/PEER_VPC
-        $ pulumi import aiven:index/transitGatewayVpcAttachment:TransitGatewayVpcAttachment example PROJECT/VPC_ID/PEER_CLOUD_ACCOUNT/PEER_VPC/PEER_REGION
+        $ pulumi import aiven:index/transitGatewayVpcAttachment:TransitGatewayVpcAttachment example PROJECT/PROJECT_VPC_ID/PEER_CLOUD_ACCOUNT/PEER_VPC/PEER_REGION
         ```
+
+        With Terraform 1.12 or later, you can also import using resource identity:
 
 
         :param str resource_name: The name of the resource.
@@ -432,6 +445,8 @@ class TransitGatewayVpcAttachment(pulumi.CustomResource):
                  peer_cloud_account: pulumi.Input[Optional[_builtins.str]] = None,
                  peer_region: pulumi.Input[Optional[_builtins.str]] = None,
                  peer_vpc: pulumi.Input[Optional[_builtins.str]] = None,
+                 project: pulumi.Input[Optional[_builtins.str]] = None,
+                 project_vpc_id: pulumi.Input[Optional[_builtins.str]] = None,
                  timeouts: pulumi.Input[Optional[Union['TransitGatewayVpcAttachmentTimeoutsArgs', 'TransitGatewayVpcAttachmentTimeoutsArgsDict', 'outputs.TransitGatewayVpcAttachmentTimeouts']]] = None,
                  user_peer_network_cidrs: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  vpc_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -451,10 +466,10 @@ class TransitGatewayVpcAttachment(pulumi.CustomResource):
             if peer_vpc is None and not opts.urn:
                 raise TypeError("Missing required property 'peer_vpc'")
             __props__.__dict__["peer_vpc"] = peer_vpc
+            __props__.__dict__["project"] = project
+            __props__.__dict__["project_vpc_id"] = project_vpc_id
             __props__.__dict__["timeouts"] = timeouts
             __props__.__dict__["user_peer_network_cidrs"] = user_peer_network_cidrs
-            if vpc_id is None and not opts.urn:
-                raise TypeError("Missing required property 'vpc_id'")
             __props__.__dict__["vpc_id"] = vpc_id
             __props__.__dict__["peering_connection_id"] = None
             __props__.__dict__["state"] = None
@@ -473,6 +488,8 @@ class TransitGatewayVpcAttachment(pulumi.CustomResource):
             peer_region: pulumi.Input[Optional[_builtins.str]] = None,
             peer_vpc: pulumi.Input[Optional[_builtins.str]] = None,
             peering_connection_id: pulumi.Input[Optional[_builtins.str]] = None,
+            project: pulumi.Input[Optional[_builtins.str]] = None,
+            project_vpc_id: pulumi.Input[Optional[_builtins.str]] = None,
             state: pulumi.Input[Optional[_builtins.str]] = None,
             state_info: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             timeouts: pulumi.Input[Optional[Union['TransitGatewayVpcAttachmentTimeoutsArgs', 'TransitGatewayVpcAttachmentTimeoutsArgsDict', 'outputs.TransitGatewayVpcAttachmentTimeouts']]] = None,
@@ -489,10 +506,12 @@ class TransitGatewayVpcAttachment(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] peer_region: AWS region of the Transit Gateway. When omitted, the Aiven project VPC region is used. Maximum length: `1024`. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] peer_vpc: AWS Transit Gateway ID. Maximum length: `1024`. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] peering_connection_id: Legacy AWS VPC peering connection ID (`pcx-*`) for ordinary AWS VPC peering connections, if available. This is not the AWS Transit Gateway attachment ID; TGW attachment details are exposed in `state_info`.
+        :param pulumi.Input[_builtins.str] project: The name of the project the Aiven VPC belongs to. Changing the Aiven VPC forces recreation of the resource. The field is required with `project_vpc_id`.
+        :param pulumi.Input[_builtins.str] project_vpc_id: The ID of the Aiven VPC. Changing the Aiven VPC forces recreation of the resource. The field is required with `project`. The field conflicts with `vpc_id`. Must be a valid UUID. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
         :param pulumi.Input[_builtins.str] state: Project VPC peering connection state. The possible values are `ACTIVE`, `APPROVED`, `APPROVED_PEER_REQUESTED`, `DELETED`, `DELETED_BY_PEER`, `DELETING`, `ERROR`, `INVALID_SPECIFICATION`, `PENDING_PEER` and `REJECTED_BY_PEER`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] state_info: State-specific help or error information.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] user_peer_network_cidrs: List of private IPv4 ranges to route through the peering connection.
-        :param pulumi.Input[_builtins.str] vpc_id: Aiven project VPC ID in the `PROJECT/VPC_ID` format. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] vpc_id: Aiven project VPC ID in the `PROJECT/PROJECT_VPC_ID` format. Changing the Aiven VPC forces recreation of the resource; switching to `project` and `project_vpc_id` doesn't. Exactly one of the fields must be specified: `project` or `vpc_id`. Must match pattern: `^[^/]*/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -502,6 +521,8 @@ class TransitGatewayVpcAttachment(pulumi.CustomResource):
         __props__.__dict__["peer_region"] = peer_region
         __props__.__dict__["peer_vpc"] = peer_vpc
         __props__.__dict__["peering_connection_id"] = peering_connection_id
+        __props__.__dict__["project"] = project
+        __props__.__dict__["project_vpc_id"] = project_vpc_id
         __props__.__dict__["state"] = state
         __props__.__dict__["state_info"] = state_info
         __props__.__dict__["timeouts"] = timeouts
@@ -516,6 +537,8 @@ class TransitGatewayVpcAttachment(pulumi.CustomResource):
             peer_region: pulumi.Input[Optional[_builtins.str]] = None,
             peer_vpc: pulumi.Input[Optional[_builtins.str]] = None,
             peering_connection_id: pulumi.Input[Optional[_builtins.str]] = None,
+            project: pulumi.Input[Optional[_builtins.str]] = None,
+            project_vpc_id: pulumi.Input[Optional[_builtins.str]] = None,
             state: pulumi.Input[Optional[_builtins.str]] = None,
             state_info: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             timeouts: pulumi.Input[Optional[Union['TransitGatewayVpcAttachmentTimeoutsArgs', 'TransitGatewayVpcAttachmentTimeoutsArgsDict', 'outputs.TransitGatewayVpcAttachmentTimeouts']]] = None,
@@ -526,6 +549,8 @@ class TransitGatewayVpcAttachment(pulumi.CustomResource):
         __props__["peerRegion"] = peer_region
         __props__["peerVpc"] = peer_vpc
         __props__["peeringConnectionId"] = peering_connection_id
+        __props__["project"] = project
+        __props__["projectVpcId"] = project_vpc_id
         __props__["state"] = state
         __props__["stateInfo"] = state_info
         __props__["timeouts"] = timeouts
@@ -567,6 +592,22 @@ class TransitGatewayVpcAttachment(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter
+    def project(self) -> pulumi.Output[_builtins.str]:
+        """
+        The name of the project the Aiven VPC belongs to. Changing the Aiven VPC forces recreation of the resource. The field is required with `project_vpc_id`.
+        """
+        return pulumi.get(self, "project")
+
+    @_builtins.property
+    @pulumi.getter(name="projectVpcId")
+    def project_vpc_id(self) -> pulumi.Output[_builtins.str]:
+        """
+        The ID of the Aiven VPC. Changing the Aiven VPC forces recreation of the resource. The field is required with `project`. The field conflicts with `vpc_id`. Must be a valid UUID. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
+        """
+        return pulumi.get(self, "project_vpc_id")
+
+    @_builtins.property
+    @pulumi.getter
     def state(self) -> pulumi.Output[_builtins.str]:
         """
         Project VPC peering connection state. The possible values are `ACTIVE`, `APPROVED`, `APPROVED_PEER_REQUESTED`, `DELETED`, `DELETED_BY_PEER`, `DELETING`, `ERROR`, `INVALID_SPECIFICATION`, `PENDING_PEER` and `REJECTED_BY_PEER`.
@@ -598,7 +639,7 @@ class TransitGatewayVpcAttachment(pulumi.CustomResource):
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> pulumi.Output[_builtins.str]:
         """
-        Aiven project VPC ID in the `PROJECT/VPC_ID` format. Changing this property forces recreation of the resource.
+        Aiven project VPC ID in the `PROJECT/PROJECT_VPC_ID` format. Changing the Aiven VPC forces recreation of the resource; switching to `project` and `project_vpc_id` doesn't. Exactly one of the fields must be specified: `project` or `vpc_id`. Must match pattern: `^[^/]*/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
         """
         return pulumi.get(self, "vpc_id")
 

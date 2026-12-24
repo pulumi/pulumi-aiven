@@ -13,7 +13,7 @@ namespace Pulumi.Aiven.Inputs
     public sealed class ServiceIntegrationClickhouseKafkaUserConfigTableTopicGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The name of the Kafka topic to read messages from or write messages to. The topic must exist in the Kafka cluster. Example: `TopicName`.
+        /// The name of the Kafka topic to read messages from or write messages to. The topic must exist in the Kafka cluster. Length must be between `1` and `249`. Example: `TopicName`.
         /// </summary>
         [Input("name", required: true)]
         public Input<string> Name { get; set; } = null!;

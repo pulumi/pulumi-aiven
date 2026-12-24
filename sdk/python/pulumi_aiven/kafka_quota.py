@@ -13,6 +13,8 @@ if sys.version_info >= (3, 11):
 else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
 from . import _utilities
+from . import outputs
+from ._inputs import *
 
 __all__ = ['KafkaQuotaArgs', 'KafkaQuota']
 
@@ -25,31 +27,18 @@ class KafkaQuotaArgs:
                  consumer_byte_rate: pulumi.Input[Optional[_builtins.int]] = None,
                  producer_byte_rate: pulumi.Input[Optional[_builtins.int]] = None,
                  request_percentage: pulumi.Input[Optional[_builtins.float]] = None,
+                 timeouts: pulumi.Input[Optional['KafkaQuotaTimeoutsArgs']] = None,
                  user: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a KafkaQuota resource.
 
-        :param pulumi.Input[_builtins.str] project: The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
-        :param pulumi.Input[_builtins.str] service_name: The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
-        :param pulumi.Input[_builtins.str] client_id: Represents a logical group of clients, assigned a unique name by the client application.
-               Quotas can be applied based on user, client-id, or both.
-               The most relevant quota is chosen for each connection.
-               All connections within a quota group share the same quota.
-               It is possible to set default quotas for each (user, client-id), user or client-id group by specifying 'default'
-        :param pulumi.Input[_builtins.int] consumer_byte_rate: Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota.
-               Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis.
-               Exceeding this limit results in client throttling.
-        :param pulumi.Input[_builtins.int] producer_byte_rate: Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota.
-               Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis.
-               Exceeding this limit results in client throttling.
-        :param pulumi.Input[_builtins.float] request_percentage: Sets the maximum percentage of CPU time that a client group can use on request handler I/O and network threads per broker within a quota window.
-               Exceeding this limit triggers throttling.
-               The quota, expressed as a percentage, also indicates the total allowable CPU usage for the client groups sharing the quota.
-        :param pulumi.Input[_builtins.str] user: Represents a logical group of clients, assigned a unique name by the client application.
-               Quotas can be applied based on user, client-id, or both.
-               The most relevant quota is chosen for each connection.
-               All connections within a quota group share the same quota.
-               It is possible to set default quotas for each (user, client-id), user or client-id group by specifying 'default'
+        :param pulumi.Input[_builtins.str] project: Project name. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] service_name: Service name. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] client_id: Represents a logical group of clients, assigned a unique name by the client application. Quotas can be applied based on user, client-id, or both. The most relevant quota is chosen for each connection. All connections within a quota group share the same quota. At least one of the fields must be specified: `client_id` or `user`. Maximum length: `255`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.int] consumer_byte_rate: Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota. Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis. Exceeding this limit results in client throttling. At least one of the fields must be specified: `consumer_byte_rate`, `producer_byte_rate` or `request_percentage`. Maximum value: `1073741824`.
+        :param pulumi.Input[_builtins.int] producer_byte_rate: Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota. Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis. Exceeding this limit results in client throttling. At least one of the fields must be specified: `consumer_byte_rate`, `producer_byte_rate` or `request_percentage`. Maximum value: `1073741824`.
+        :param pulumi.Input[_builtins.float] request_percentage: Sets the maximum percentage of CPU time that a client group can use on request handler I/O and network threads per broker within a quota window. Exceeding this limit triggers throttling. The quota, expressed as a percentage, also indicates the total allowable CPU usage for the client groups sharing the quota. At least one of the fields must be specified: `consumer_byte_rate`, `producer_byte_rate` or `request_percentage`. Maximum value: `100`.
+        :param pulumi.Input[_builtins.str] user: Represents a logical group of clients, assigned a unique name by the client application. Quotas can be applied based on user, client-id, or both. The most relevant quota is chosen for each connection. All connections within a quota group share the same quota. At least one of the fields must be specified: `client_id` or `user`. Maximum length: `64`. Must match pattern: `^(\\*$|[a-zA-Z0-9_?][a-zA-Z0-9-_?*.].{0,62})$`. Changing this property forces recreation of the resource.
         """
         pulumi.set(__self__, "project", project)
         pulumi.set(__self__, "service_name", service_name)
@@ -61,6 +50,8 @@ class KafkaQuotaArgs:
             pulumi.set(__self__, "producer_byte_rate", producer_byte_rate)
         if request_percentage is not None:
             pulumi.set(__self__, "request_percentage", request_percentage)
+        if timeouts is not None:
+            pulumi.set(__self__, "timeouts", timeouts)
         if user is not None:
             pulumi.set(__self__, "user", user)
 
@@ -68,7 +59,7 @@ class KafkaQuotaArgs:
     @pulumi.getter
     def project(self) -> pulumi.Input[_builtins.str]:
         """
-        The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+        Project name. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "project")
 
@@ -80,7 +71,7 @@ class KafkaQuotaArgs:
     @pulumi.getter(name="serviceName")
     def service_name(self) -> pulumi.Input[_builtins.str]:
         """
-        The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+        Service name. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "service_name")
 
@@ -92,11 +83,7 @@ class KafkaQuotaArgs:
     @pulumi.getter(name="clientId")
     def client_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Represents a logical group of clients, assigned a unique name by the client application.
-        Quotas can be applied based on user, client-id, or both.
-        The most relevant quota is chosen for each connection.
-        All connections within a quota group share the same quota.
-        It is possible to set default quotas for each (user, client-id), user or client-id group by specifying 'default'
+        Represents a logical group of clients, assigned a unique name by the client application. Quotas can be applied based on user, client-id, or both. The most relevant quota is chosen for each connection. All connections within a quota group share the same quota. At least one of the fields must be specified: `client_id` or `user`. Maximum length: `255`. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "client_id")
 
@@ -108,9 +95,7 @@ class KafkaQuotaArgs:
     @pulumi.getter(name="consumerByteRate")
     def consumer_byte_rate(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota.
-        Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis.
-        Exceeding this limit results in client throttling.
+        Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota. Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis. Exceeding this limit results in client throttling. At least one of the fields must be specified: `consumer_byte_rate`, `producer_byte_rate` or `request_percentage`. Maximum value: `1073741824`.
         """
         return pulumi.get(self, "consumer_byte_rate")
 
@@ -122,9 +107,7 @@ class KafkaQuotaArgs:
     @pulumi.getter(name="producerByteRate")
     def producer_byte_rate(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota.
-        Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis.
-        Exceeding this limit results in client throttling.
+        Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota. Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis. Exceeding this limit results in client throttling. At least one of the fields must be specified: `consumer_byte_rate`, `producer_byte_rate` or `request_percentage`. Maximum value: `1073741824`.
         """
         return pulumi.get(self, "producer_byte_rate")
 
@@ -136,9 +119,7 @@ class KafkaQuotaArgs:
     @pulumi.getter(name="requestPercentage")
     def request_percentage(self) -> pulumi.Input[Optional[_builtins.float]]:
         """
-        Sets the maximum percentage of CPU time that a client group can use on request handler I/O and network threads per broker within a quota window.
-        Exceeding this limit triggers throttling.
-        The quota, expressed as a percentage, also indicates the total allowable CPU usage for the client groups sharing the quota.
+        Sets the maximum percentage of CPU time that a client group can use on request handler I/O and network threads per broker within a quota window. Exceeding this limit triggers throttling. The quota, expressed as a percentage, also indicates the total allowable CPU usage for the client groups sharing the quota. At least one of the fields must be specified: `consumer_byte_rate`, `producer_byte_rate` or `request_percentage`. Maximum value: `100`.
         """
         return pulumi.get(self, "request_percentage")
 
@@ -148,13 +129,18 @@ class KafkaQuotaArgs:
 
     @_builtins.property
     @pulumi.getter
+    def timeouts(self) -> pulumi.Input[Optional['KafkaQuotaTimeoutsArgs']]:
+        return pulumi.get(self, "timeouts")
+
+    @timeouts.setter
+    def timeouts(self, value: pulumi.Input[Optional['KafkaQuotaTimeoutsArgs']]):
+        pulumi.set(self, "timeouts", value)
+
+    @_builtins.property
+    @pulumi.getter
     def user(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Represents a logical group of clients, assigned a unique name by the client application.
-        Quotas can be applied based on user, client-id, or both.
-        The most relevant quota is chosen for each connection.
-        All connections within a quota group share the same quota.
-        It is possible to set default quotas for each (user, client-id), user or client-id group by specifying 'default'
+        Represents a logical group of clients, assigned a unique name by the client application. Quotas can be applied based on user, client-id, or both. The most relevant quota is chosen for each connection. All connections within a quota group share the same quota. At least one of the fields must be specified: `client_id` or `user`. Maximum length: `64`. Must match pattern: `^(\\*$|[a-zA-Z0-9_?][a-zA-Z0-9-_?*.].{0,62})$`. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "user")
 
@@ -172,31 +158,18 @@ class _KafkaQuotaState:
                  project: pulumi.Input[Optional[_builtins.str]] = None,
                  request_percentage: pulumi.Input[Optional[_builtins.float]] = None,
                  service_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 timeouts: pulumi.Input[Optional['KafkaQuotaTimeoutsArgs']] = None,
                  user: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering KafkaQuota resources.
 
-        :param pulumi.Input[_builtins.str] client_id: Represents a logical group of clients, assigned a unique name by the client application.
-               Quotas can be applied based on user, client-id, or both.
-               The most relevant quota is chosen for each connection.
-               All connections within a quota group share the same quota.
-               It is possible to set default quotas for each (user, client-id), user or client-id group by specifying 'default'
-        :param pulumi.Input[_builtins.int] consumer_byte_rate: Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota.
-               Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis.
-               Exceeding this limit results in client throttling.
-        :param pulumi.Input[_builtins.int] producer_byte_rate: Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota.
-               Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis.
-               Exceeding this limit results in client throttling.
-        :param pulumi.Input[_builtins.str] project: The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
-        :param pulumi.Input[_builtins.float] request_percentage: Sets the maximum percentage of CPU time that a client group can use on request handler I/O and network threads per broker within a quota window.
-               Exceeding this limit triggers throttling.
-               The quota, expressed as a percentage, also indicates the total allowable CPU usage for the client groups sharing the quota.
-        :param pulumi.Input[_builtins.str] service_name: The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
-        :param pulumi.Input[_builtins.str] user: Represents a logical group of clients, assigned a unique name by the client application.
-               Quotas can be applied based on user, client-id, or both.
-               The most relevant quota is chosen for each connection.
-               All connections within a quota group share the same quota.
-               It is possible to set default quotas for each (user, client-id), user or client-id group by specifying 'default'
+        :param pulumi.Input[_builtins.str] client_id: Represents a logical group of clients, assigned a unique name by the client application. Quotas can be applied based on user, client-id, or both. The most relevant quota is chosen for each connection. All connections within a quota group share the same quota. At least one of the fields must be specified: `client_id` or `user`. Maximum length: `255`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.int] consumer_byte_rate: Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota. Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis. Exceeding this limit results in client throttling. At least one of the fields must be specified: `consumer_byte_rate`, `producer_byte_rate` or `request_percentage`. Maximum value: `1073741824`.
+        :param pulumi.Input[_builtins.int] producer_byte_rate: Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota. Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis. Exceeding this limit results in client throttling. At least one of the fields must be specified: `consumer_byte_rate`, `producer_byte_rate` or `request_percentage`. Maximum value: `1073741824`.
+        :param pulumi.Input[_builtins.str] project: Project name. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.float] request_percentage: Sets the maximum percentage of CPU time that a client group can use on request handler I/O and network threads per broker within a quota window. Exceeding this limit triggers throttling. The quota, expressed as a percentage, also indicates the total allowable CPU usage for the client groups sharing the quota. At least one of the fields must be specified: `consumer_byte_rate`, `producer_byte_rate` or `request_percentage`. Maximum value: `100`.
+        :param pulumi.Input[_builtins.str] service_name: Service name. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] user: Represents a logical group of clients, assigned a unique name by the client application. Quotas can be applied based on user, client-id, or both. The most relevant quota is chosen for each connection. All connections within a quota group share the same quota. At least one of the fields must be specified: `client_id` or `user`. Maximum length: `64`. Must match pattern: `^(\\*$|[a-zA-Z0-9_?][a-zA-Z0-9-_?*.].{0,62})$`. Changing this property forces recreation of the resource.
         """
         if client_id is not None:
             pulumi.set(__self__, "client_id", client_id)
@@ -210,6 +183,8 @@ class _KafkaQuotaState:
             pulumi.set(__self__, "request_percentage", request_percentage)
         if service_name is not None:
             pulumi.set(__self__, "service_name", service_name)
+        if timeouts is not None:
+            pulumi.set(__self__, "timeouts", timeouts)
         if user is not None:
             pulumi.set(__self__, "user", user)
 
@@ -217,11 +192,7 @@ class _KafkaQuotaState:
     @pulumi.getter(name="clientId")
     def client_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Represents a logical group of clients, assigned a unique name by the client application.
-        Quotas can be applied based on user, client-id, or both.
-        The most relevant quota is chosen for each connection.
-        All connections within a quota group share the same quota.
-        It is possible to set default quotas for each (user, client-id), user or client-id group by specifying 'default'
+        Represents a logical group of clients, assigned a unique name by the client application. Quotas can be applied based on user, client-id, or both. The most relevant quota is chosen for each connection. All connections within a quota group share the same quota. At least one of the fields must be specified: `client_id` or `user`. Maximum length: `255`. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "client_id")
 
@@ -233,9 +204,7 @@ class _KafkaQuotaState:
     @pulumi.getter(name="consumerByteRate")
     def consumer_byte_rate(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota.
-        Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis.
-        Exceeding this limit results in client throttling.
+        Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota. Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis. Exceeding this limit results in client throttling. At least one of the fields must be specified: `consumer_byte_rate`, `producer_byte_rate` or `request_percentage`. Maximum value: `1073741824`.
         """
         return pulumi.get(self, "consumer_byte_rate")
 
@@ -247,9 +216,7 @@ class _KafkaQuotaState:
     @pulumi.getter(name="producerByteRate")
     def producer_byte_rate(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota.
-        Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis.
-        Exceeding this limit results in client throttling.
+        Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota. Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis. Exceeding this limit results in client throttling. At least one of the fields must be specified: `consumer_byte_rate`, `producer_byte_rate` or `request_percentage`. Maximum value: `1073741824`.
         """
         return pulumi.get(self, "producer_byte_rate")
 
@@ -261,7 +228,7 @@ class _KafkaQuotaState:
     @pulumi.getter
     def project(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+        Project name. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "project")
 
@@ -273,9 +240,7 @@ class _KafkaQuotaState:
     @pulumi.getter(name="requestPercentage")
     def request_percentage(self) -> pulumi.Input[Optional[_builtins.float]]:
         """
-        Sets the maximum percentage of CPU time that a client group can use on request handler I/O and network threads per broker within a quota window.
-        Exceeding this limit triggers throttling.
-        The quota, expressed as a percentage, also indicates the total allowable CPU usage for the client groups sharing the quota.
+        Sets the maximum percentage of CPU time that a client group can use on request handler I/O and network threads per broker within a quota window. Exceeding this limit triggers throttling. The quota, expressed as a percentage, also indicates the total allowable CPU usage for the client groups sharing the quota. At least one of the fields must be specified: `consumer_byte_rate`, `producer_byte_rate` or `request_percentage`. Maximum value: `100`.
         """
         return pulumi.get(self, "request_percentage")
 
@@ -287,7 +252,7 @@ class _KafkaQuotaState:
     @pulumi.getter(name="serviceName")
     def service_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+        Service name. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "service_name")
 
@@ -297,13 +262,18 @@ class _KafkaQuotaState:
 
     @_builtins.property
     @pulumi.getter
+    def timeouts(self) -> pulumi.Input[Optional['KafkaQuotaTimeoutsArgs']]:
+        return pulumi.get(self, "timeouts")
+
+    @timeouts.setter
+    def timeouts(self, value: pulumi.Input[Optional['KafkaQuotaTimeoutsArgs']]):
+        pulumi.set(self, "timeouts", value)
+
+    @_builtins.property
+    @pulumi.getter
     def user(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Represents a logical group of clients, assigned a unique name by the client application.
-        Quotas can be applied based on user, client-id, or both.
-        The most relevant quota is chosen for each connection.
-        All connections within a quota group share the same quota.
-        It is possible to set default quotas for each (user, client-id), user or client-id group by specifying 'default'
+        Represents a logical group of clients, assigned a unique name by the client application. Quotas can be applied based on user, client-id, or both. The most relevant quota is chosen for each connection. All connections within a quota group share the same quota. At least one of the fields must be specified: `client_id` or `user`. Maximum length: `64`. Must match pattern: `^(\\*$|[a-zA-Z0-9_?][a-zA-Z0-9-_?*.].{0,62})$`. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "user")
 
@@ -324,10 +294,11 @@ class KafkaQuota(pulumi.CustomResource):
                  project: pulumi.Input[Optional[_builtins.str]] = None,
                  request_percentage: pulumi.Input[Optional[_builtins.float]] = None,
                  service_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 timeouts: pulumi.Input[Optional[Union['KafkaQuotaTimeoutsArgs', 'KafkaQuotaTimeoutsArgsDict', 'outputs.KafkaQuotaTimeouts']]] = None,
                  user: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Creates and manages quotas for an Aiven for Apache Kafka® service user.
+        Creates and manages quotas for an Aiven for Apache Kafka® service user. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
 
         ## Example Usage
 
@@ -335,60 +306,38 @@ class KafkaQuota(pulumi.CustomResource):
         import pulumi
         import pulumi_aiven as aiven
 
-        example_quota = aiven.KafkaQuota("example_quota",
-            project=foo["project"],
-            service_name=example_kafka["serviceName"],
-            user="example-kafka-user",
-            client_id="example_client",
-            consumer_byte_rate=1000,
-            producer_byte_rate=1000,
-            request_percentage=float(50))
+        example_kafka = aiven.Kafka("example_kafka",
+            project="my-project",
+            plan="business-4",
+            service_name="example-kafka")
+        example = aiven.KafkaQuota("example",
+            project=example_kafka.project,
+            service_name=example_kafka.service_name,
+            client_id="abc123",
+            user="alice",
+            consumer_byte_rate=1073741824,
+            producer_byte_rate=1073741824,
+            request_percentage=float(100))
         ```
 
         ## Import
 
-        When both USER and CLIENT_ID are specified
-
         ```sh
-        $ pulumi import aiven:index/kafkaQuota:KafkaQuota example_quota PROJECT/SERVICE_NAME/CLIENT_ID/USER
+        $ pulumi import aiven:index/kafkaQuota:KafkaQuota example PROJECT/SERVICE_NAME/CLIENT_ID/USER
         ```
 
-        When only USER is specified
-
-        ```sh
-        $ pulumi import aiven:index/kafkaQuota:KafkaQuota example_quota PROJECT/SERVICE_NAME//USER
-        ```
-
-        When only CLIENT_ID is specified
-
-        ```sh
-        $ pulumi import aiven:index/kafkaQuota:KafkaQuota example_quota PROJECT/SERVICE_NAME/CLIENT_ID/
-        ```
+        With Terraform 1.12 or later, you can also import using resource identity:
 
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] client_id: Represents a logical group of clients, assigned a unique name by the client application.
-               Quotas can be applied based on user, client-id, or both.
-               The most relevant quota is chosen for each connection.
-               All connections within a quota group share the same quota.
-               It is possible to set default quotas for each (user, client-id), user or client-id group by specifying 'default'
-        :param pulumi.Input[_builtins.int] consumer_byte_rate: Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota.
-               Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis.
-               Exceeding this limit results in client throttling.
-        :param pulumi.Input[_builtins.int] producer_byte_rate: Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota.
-               Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis.
-               Exceeding this limit results in client throttling.
-        :param pulumi.Input[_builtins.str] project: The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
-        :param pulumi.Input[_builtins.float] request_percentage: Sets the maximum percentage of CPU time that a client group can use on request handler I/O and network threads per broker within a quota window.
-               Exceeding this limit triggers throttling.
-               The quota, expressed as a percentage, also indicates the total allowable CPU usage for the client groups sharing the quota.
-        :param pulumi.Input[_builtins.str] service_name: The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
-        :param pulumi.Input[_builtins.str] user: Represents a logical group of clients, assigned a unique name by the client application.
-               Quotas can be applied based on user, client-id, or both.
-               The most relevant quota is chosen for each connection.
-               All connections within a quota group share the same quota.
-               It is possible to set default quotas for each (user, client-id), user or client-id group by specifying 'default'
+        :param pulumi.Input[_builtins.str] client_id: Represents a logical group of clients, assigned a unique name by the client application. Quotas can be applied based on user, client-id, or both. The most relevant quota is chosen for each connection. All connections within a quota group share the same quota. At least one of the fields must be specified: `client_id` or `user`. Maximum length: `255`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.int] consumer_byte_rate: Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota. Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis. Exceeding this limit results in client throttling. At least one of the fields must be specified: `consumer_byte_rate`, `producer_byte_rate` or `request_percentage`. Maximum value: `1073741824`.
+        :param pulumi.Input[_builtins.int] producer_byte_rate: Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota. Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis. Exceeding this limit results in client throttling. At least one of the fields must be specified: `consumer_byte_rate`, `producer_byte_rate` or `request_percentage`. Maximum value: `1073741824`.
+        :param pulumi.Input[_builtins.str] project: Project name. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.float] request_percentage: Sets the maximum percentage of CPU time that a client group can use on request handler I/O and network threads per broker within a quota window. Exceeding this limit triggers throttling. The quota, expressed as a percentage, also indicates the total allowable CPU usage for the client groups sharing the quota. At least one of the fields must be specified: `consumer_byte_rate`, `producer_byte_rate` or `request_percentage`. Maximum value: `100`.
+        :param pulumi.Input[_builtins.str] service_name: Service name. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] user: Represents a logical group of clients, assigned a unique name by the client application. Quotas can be applied based on user, client-id, or both. The most relevant quota is chosen for each connection. All connections within a quota group share the same quota. At least one of the fields must be specified: `client_id` or `user`. Maximum length: `64`. Must match pattern: `^(\\*$|[a-zA-Z0-9_?][a-zA-Z0-9-_?*.].{0,62})$`. Changing this property forces recreation of the resource.
         """
         ...
     @overload
@@ -397,7 +346,7 @@ class KafkaQuota(pulumi.CustomResource):
                  args: KafkaQuotaArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Creates and manages quotas for an Aiven for Apache Kafka® service user.
+        Creates and manages quotas for an Aiven for Apache Kafka® service user. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
 
         ## Example Usage
 
@@ -405,35 +354,27 @@ class KafkaQuota(pulumi.CustomResource):
         import pulumi
         import pulumi_aiven as aiven
 
-        example_quota = aiven.KafkaQuota("example_quota",
-            project=foo["project"],
-            service_name=example_kafka["serviceName"],
-            user="example-kafka-user",
-            client_id="example_client",
-            consumer_byte_rate=1000,
-            producer_byte_rate=1000,
-            request_percentage=float(50))
+        example_kafka = aiven.Kafka("example_kafka",
+            project="my-project",
+            plan="business-4",
+            service_name="example-kafka")
+        example = aiven.KafkaQuota("example",
+            project=example_kafka.project,
+            service_name=example_kafka.service_name,
+            client_id="abc123",
+            user="alice",
+            consumer_byte_rate=1073741824,
+            producer_byte_rate=1073741824,
+            request_percentage=float(100))
         ```
 
         ## Import
 
-        When both USER and CLIENT_ID are specified
-
         ```sh
-        $ pulumi import aiven:index/kafkaQuota:KafkaQuota example_quota PROJECT/SERVICE_NAME/CLIENT_ID/USER
+        $ pulumi import aiven:index/kafkaQuota:KafkaQuota example PROJECT/SERVICE_NAME/CLIENT_ID/USER
         ```
 
-        When only USER is specified
-
-        ```sh
-        $ pulumi import aiven:index/kafkaQuota:KafkaQuota example_quota PROJECT/SERVICE_NAME//USER
-        ```
-
-        When only CLIENT_ID is specified
-
-        ```sh
-        $ pulumi import aiven:index/kafkaQuota:KafkaQuota example_quota PROJECT/SERVICE_NAME/CLIENT_ID/
-        ```
+        With Terraform 1.12 or later, you can also import using resource identity:
 
 
         :param str resource_name: The name of the resource.
@@ -457,6 +398,7 @@ class KafkaQuota(pulumi.CustomResource):
                  project: pulumi.Input[Optional[_builtins.str]] = None,
                  request_percentage: pulumi.Input[Optional[_builtins.float]] = None,
                  service_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 timeouts: pulumi.Input[Optional[Union['KafkaQuotaTimeoutsArgs', 'KafkaQuotaTimeoutsArgsDict', 'outputs.KafkaQuotaTimeouts']]] = None,
                  user: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
@@ -477,6 +419,7 @@ class KafkaQuota(pulumi.CustomResource):
             if service_name is None and not opts.urn:
                 raise TypeError("Missing required property 'service_name'")
             __props__.__dict__["service_name"] = service_name
+            __props__.__dict__["timeouts"] = timeouts
             __props__.__dict__["user"] = user
         super(KafkaQuota, __self__).__init__(
             'aiven:index/kafkaQuota:KafkaQuota',
@@ -494,6 +437,7 @@ class KafkaQuota(pulumi.CustomResource):
             project: pulumi.Input[Optional[_builtins.str]] = None,
             request_percentage: pulumi.Input[Optional[_builtins.float]] = None,
             service_name: pulumi.Input[Optional[_builtins.str]] = None,
+            timeouts: pulumi.Input[Optional[Union['KafkaQuotaTimeoutsArgs', 'KafkaQuotaTimeoutsArgsDict', 'outputs.KafkaQuotaTimeouts']]] = None,
             user: pulumi.Input[Optional[_builtins.str]] = None) -> 'KafkaQuota':
         """
         Get an existing KafkaQuota resource's state with the given name, id, and optional extra
@@ -502,27 +446,13 @@ class KafkaQuota(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] client_id: Represents a logical group of clients, assigned a unique name by the client application.
-               Quotas can be applied based on user, client-id, or both.
-               The most relevant quota is chosen for each connection.
-               All connections within a quota group share the same quota.
-               It is possible to set default quotas for each (user, client-id), user or client-id group by specifying 'default'
-        :param pulumi.Input[_builtins.int] consumer_byte_rate: Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota.
-               Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis.
-               Exceeding this limit results in client throttling.
-        :param pulumi.Input[_builtins.int] producer_byte_rate: Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota.
-               Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis.
-               Exceeding this limit results in client throttling.
-        :param pulumi.Input[_builtins.str] project: The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
-        :param pulumi.Input[_builtins.float] request_percentage: Sets the maximum percentage of CPU time that a client group can use on request handler I/O and network threads per broker within a quota window.
-               Exceeding this limit triggers throttling.
-               The quota, expressed as a percentage, also indicates the total allowable CPU usage for the client groups sharing the quota.
-        :param pulumi.Input[_builtins.str] service_name: The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
-        :param pulumi.Input[_builtins.str] user: Represents a logical group of clients, assigned a unique name by the client application.
-               Quotas can be applied based on user, client-id, or both.
-               The most relevant quota is chosen for each connection.
-               All connections within a quota group share the same quota.
-               It is possible to set default quotas for each (user, client-id), user or client-id group by specifying 'default'
+        :param pulumi.Input[_builtins.str] client_id: Represents a logical group of clients, assigned a unique name by the client application. Quotas can be applied based on user, client-id, or both. The most relevant quota is chosen for each connection. All connections within a quota group share the same quota. At least one of the fields must be specified: `client_id` or `user`. Maximum length: `255`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.int] consumer_byte_rate: Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota. Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis. Exceeding this limit results in client throttling. At least one of the fields must be specified: `consumer_byte_rate`, `producer_byte_rate` or `request_percentage`. Maximum value: `1073741824`.
+        :param pulumi.Input[_builtins.int] producer_byte_rate: Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota. Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis. Exceeding this limit results in client throttling. At least one of the fields must be specified: `consumer_byte_rate`, `producer_byte_rate` or `request_percentage`. Maximum value: `1073741824`.
+        :param pulumi.Input[_builtins.str] project: Project name. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.float] request_percentage: Sets the maximum percentage of CPU time that a client group can use on request handler I/O and network threads per broker within a quota window. Exceeding this limit triggers throttling. The quota, expressed as a percentage, also indicates the total allowable CPU usage for the client groups sharing the quota. At least one of the fields must be specified: `consumer_byte_rate`, `producer_byte_rate` or `request_percentage`. Maximum value: `100`.
+        :param pulumi.Input[_builtins.str] service_name: Service name. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] user: Represents a logical group of clients, assigned a unique name by the client application. Quotas can be applied based on user, client-id, or both. The most relevant quota is chosen for each connection. All connections within a quota group share the same quota. At least one of the fields must be specified: `client_id` or `user`. Maximum length: `64`. Must match pattern: `^(\\*$|[a-zA-Z0-9_?][a-zA-Z0-9-_?*.].{0,62})$`. Changing this property forces recreation of the resource.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -534,6 +464,7 @@ class KafkaQuota(pulumi.CustomResource):
         __props__.__dict__["project"] = project
         __props__.__dict__["request_percentage"] = request_percentage
         __props__.__dict__["service_name"] = service_name
+        __props__.__dict__["timeouts"] = timeouts
         __props__.__dict__["user"] = user
         return KafkaQuota(resource_name, opts=opts, __props__=__props__)
 
@@ -546,6 +477,7 @@ class KafkaQuota(pulumi.CustomResource):
             project: pulumi.Input[Optional[_builtins.str]] = None,
             request_percentage: pulumi.Input[Optional[_builtins.float]] = None,
             service_name: pulumi.Input[Optional[_builtins.str]] = None,
+            timeouts: pulumi.Input[Optional[Union['KafkaQuotaTimeoutsArgs', 'KafkaQuotaTimeoutsArgsDict', 'outputs.KafkaQuotaTimeouts']]] = None,
             user: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["clientId"] = client_id
@@ -554,6 +486,7 @@ class KafkaQuota(pulumi.CustomResource):
         __props__["project"] = project
         __props__["requestPercentage"] = request_percentage
         __props__["serviceName"] = service_name
+        __props__["timeouts"] = timeouts
         __props__["user"] = user
         return pulumi.runtime.exists_resource(None, 'aiven:index/kafkaQuota:KafkaQuota', id, __props__, opts or pulumi.ResourceOptions())
 
@@ -561,11 +494,7 @@ class KafkaQuota(pulumi.CustomResource):
     @pulumi.getter(name="clientId")
     def client_id(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Represents a logical group of clients, assigned a unique name by the client application.
-        Quotas can be applied based on user, client-id, or both.
-        The most relevant quota is chosen for each connection.
-        All connections within a quota group share the same quota.
-        It is possible to set default quotas for each (user, client-id), user or client-id group by specifying 'default'
+        Represents a logical group of clients, assigned a unique name by the client application. Quotas can be applied based on user, client-id, or both. The most relevant quota is chosen for each connection. All connections within a quota group share the same quota. At least one of the fields must be specified: `client_id` or `user`. Maximum length: `255`. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "client_id")
 
@@ -573,9 +502,7 @@ class KafkaQuota(pulumi.CustomResource):
     @pulumi.getter(name="consumerByteRate")
     def consumer_byte_rate(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota.
-        Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis.
-        Exceeding this limit results in client throttling.
+        Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota. Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis. Exceeding this limit results in client throttling. At least one of the fields must be specified: `consumer_byte_rate`, `producer_byte_rate` or `request_percentage`. Maximum value: `1073741824`.
         """
         return pulumi.get(self, "consumer_byte_rate")
 
@@ -583,9 +510,7 @@ class KafkaQuota(pulumi.CustomResource):
     @pulumi.getter(name="producerByteRate")
     def producer_byte_rate(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota.
-        Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis.
-        Exceeding this limit results in client throttling.
+        Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota. Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis. Exceeding this limit results in client throttling. At least one of the fields must be specified: `consumer_byte_rate`, `producer_byte_rate` or `request_percentage`. Maximum value: `1073741824`.
         """
         return pulumi.get(self, "producer_byte_rate")
 
@@ -593,7 +518,7 @@ class KafkaQuota(pulumi.CustomResource):
     @pulumi.getter
     def project(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+        Project name. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "project")
 
@@ -601,9 +526,7 @@ class KafkaQuota(pulumi.CustomResource):
     @pulumi.getter(name="requestPercentage")
     def request_percentage(self) -> pulumi.Output[Optional[_builtins.float]]:
         """
-        Sets the maximum percentage of CPU time that a client group can use on request handler I/O and network threads per broker within a quota window.
-        Exceeding this limit triggers throttling.
-        The quota, expressed as a percentage, also indicates the total allowable CPU usage for the client groups sharing the quota.
+        Sets the maximum percentage of CPU time that a client group can use on request handler I/O and network threads per broker within a quota window. Exceeding this limit triggers throttling. The quota, expressed as a percentage, also indicates the total allowable CPU usage for the client groups sharing the quota. At least one of the fields must be specified: `consumer_byte_rate`, `producer_byte_rate` or `request_percentage`. Maximum value: `100`.
         """
         return pulumi.get(self, "request_percentage")
 
@@ -611,19 +534,20 @@ class KafkaQuota(pulumi.CustomResource):
     @pulumi.getter(name="serviceName")
     def service_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+        Service name. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "service_name")
 
     @_builtins.property
     @pulumi.getter
+    def timeouts(self) -> pulumi.Output[Optional['outputs.KafkaQuotaTimeouts']]:
+        return pulumi.get(self, "timeouts")
+
+    @_builtins.property
+    @pulumi.getter
     def user(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Represents a logical group of clients, assigned a unique name by the client application.
-        Quotas can be applied based on user, client-id, or both.
-        The most relevant quota is chosen for each connection.
-        All connections within a quota group share the same quota.
-        It is possible to set default quotas for each (user, client-id), user or client-id group by specifying 'default'
+        Represents a logical group of clients, assigned a unique name by the client application. Quotas can be applied based on user, client-id, or both. The most relevant quota is chosen for each connection. All connections within a quota group share the same quota. At least one of the fields must be specified: `client_id` or `user`. Maximum length: `64`. Must match pattern: `^(\\*$|[a-zA-Z0-9_?][a-zA-Z0-9-_?*.].{0,62})$`. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "user")
 

@@ -26,7 +26,7 @@ namespace Pulumi.Aiven.Outputs
         /// </summary>
         public readonly int? ConsumerFetchMaxBytes;
         /// <summary>
-        /// Enum: `ReadCommitted`, `ReadUncommitted`. Transaction read isolation level. ReadUncommitted is the default, but ReadCommitted can be used if consume-exactly-once behavior is desired.
+        /// Enum: `ReadCommitted`, `ReadUncommitted`. Transaction read isolation level. `ReadUncommitted` is the default, but `ReadCommitted` can be used if consume-exactly-once behavior is desired.
         /// </summary>
         public readonly string? ConsumerIsolationLevel;
         /// <summary>
@@ -54,7 +54,7 @@ namespace Pulumi.Aiven.Outputs
         /// </summary>
         public readonly bool? PreferIpv6AddressEnable;
         /// <summary>
-        /// This setting gives the upper bound of the batch size to be sent. If there are fewer than this many bytes accumulated for this partition, the producer will `Linger` for the linger.ms time waiting for more records to show up. A batch size of zero will disable batching entirely (defaults to 16384).
+        /// This setting gives the upper bound of the batch size to be sent. If there are fewer than this many bytes accumulated for this partition, the producer will `Linger` for the `linger.ms` time waiting for more records to show up. A batch size of zero will disable batching entirely (defaults to 16384).
         /// </summary>
         public readonly int? ProducerBatchSize;
         /// <summary>
@@ -66,7 +66,7 @@ namespace Pulumi.Aiven.Outputs
         /// </summary>
         public readonly string? ProducerCompressionType;
         /// <summary>
-        /// This setting gives the upper bound on the delay for batching: once there is batch.size worth of records for a partition it will be sent immediately regardless of this setting, however if there are fewer than this many bytes accumulated for this partition the producer will `Linger` for the specified time waiting for more records to show up. Defaults to 0.
+        /// This setting gives the upper bound on the delay for batching: once there is `batch.size` worth of records for a partition it will be sent immediately regardless of this setting, however if there are fewer than this many bytes accumulated for this partition the producer will `Linger` for the specified time waiting for more records to show up. Defaults to 0.
         /// </summary>
         public readonly int? ProducerLingerMs;
         /// <summary>

@@ -18,7 +18,7 @@ namespace Pulumi.Aiven.Outputs
         /// </summary>
         public readonly string? AdditionalBackupRegions;
         /// <summary>
-        /// Setting has no effect with Grafana 11 and onward. Enable or disable Grafana legacy alerting functionality. This should not be enabled with unified*alerting*enabled.
+        /// Setting has no effect with Grafana 11 and onward. Enable or disable Grafana legacy alerting functionality. This should not be enabled with `UnifiedAlertingEnabled`.
         /// </summary>
         public readonly bool? AlertingEnabled;
         /// <summary>
@@ -66,15 +66,15 @@ namespace Pulumi.Aiven.Outputs
         /// </summary>
         public readonly string? CookieSamesite;
         /// <summary>
-        /// Serve the web frontend using a custom CNAME pointing to the Aiven DNS name. When you set a custom domain for a service deployed in a VPC, the service certificate is only created for the public-* hostname and the custom domain. Example: `grafana.example.org`.
+        /// Serve the web frontend using a custom CNAME pointing to the Aiven DNS name. When you set a custom domain for a service deployed in a VPC, the service certificate is only created for the `public-*` hostname and the custom domain. Example: `grafana.example.org`.
         /// </summary>
         public readonly string? CustomDomain;
         /// <summary>
-        /// Enable browsing of dashboards in grid (pictures) mode. This feature is new in Grafana 9 and is quite resource intensive. It may cause low-end plans to work more slowly while the dashboard previews are rendering.
+        /// Setting has no effect. Dashboard previews were removed from Grafana upstream, and Aiven for Grafana no longer ships the image renderer plugin that this setting used to enable.
         /// </summary>
         public readonly bool? DashboardPreviewsEnabled;
         /// <summary>
-        /// Enable use of the Grafana Scenes Library as the dashboard engine. i.e. the `dashboardScene` feature flag. Upstream blog post at https://grafana.com/blog/2024/10/31/grafana-dashboards-are-now-powered-by-scenes-big-changes-same-ui/.
+        /// Setting has no effect with Grafana 11 and onward. Grafana renders dashboards with the Scenes Library by default.
         /// </summary>
         public readonly bool? DashboardScenesEnabled;
         /// <summary>
@@ -114,7 +114,7 @@ namespace Pulumi.Aiven.Outputs
         /// </summary>
         public readonly string? GoogleAnalyticsUaId;
         /// <summary>
-        /// Enum: `11`, and newer. Grafana major version.
+        /// Enum: `11`, `12`, `13`, and newer. Grafana major version.
         /// </summary>
         public readonly string? GrafanaVersion;
         /// <summary>
@@ -130,6 +130,10 @@ namespace Pulumi.Aiven.Outputs
         /// </summary>
         [Obsolete(@"Deprecated. Use `IpFilterString` instead.")]
         public readonly ImmutableArray<string> IpFilters;
+        /// <summary>
+        /// Do not collect the `grafana_stat_total_*` and `grafana_stat_totals_*` metrics, which require periodic database queries. Defaults to true, unless `MetricsEnabled` is set.
+        /// </summary>
+        public readonly bool? MetricsDisableTotalStats;
         /// <summary>
         /// Enable Grafana's /metrics endpoint.
         /// </summary>
@@ -175,7 +179,7 @@ namespace Pulumi.Aiven.Outputs
         /// </summary>
         public readonly bool? StaticIps;
         /// <summary>
-        /// Enable or disable Grafana unified alerting functionality. By default this is enabled and any legacy alerts will be migrated on upgrade to Grafana 9+. To stay on legacy alerting, set unified*alerting*enabled to false and AlertingEnabled to true. See https://grafana.com/docs/grafana/latest/alerting/ for more details.
+        /// Enable or disable Grafana unified alerting functionality. By default this is enabled and any legacy alerts will be migrated on upgrade to Grafana 9+. To stay on legacy alerting, set `UnifiedAlertingEnabled` to false and `AlertingEnabled` to true. See https://grafana.com/docs/grafana/latest/alerting/ for more details.
         /// </summary>
         public readonly bool? UnifiedAlertingEnabled;
         /// <summary>
@@ -255,6 +259,8 @@ namespace Pulumi.Aiven.Outputs
 
             ImmutableArray<string> ipFilters,
 
+            bool? metricsDisableTotalStats,
+
             bool? metricsEnabled,
 
             bool? oauthAllowInsecureEmailLookup,
@@ -318,6 +324,7 @@ namespace Pulumi.Aiven.Outputs
 #pragma warning disable CS0618
             IpFilters = ipFilters;
 #pragma warning restore CS0618
+            MetricsDisableTotalStats = metricsDisableTotalStats;
             MetricsEnabled = metricsEnabled;
             OauthAllowInsecureEmailLookup = oauthAllowInsecureEmailLookup;
             PrivateAccess = privateAccess;

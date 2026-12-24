@@ -29,7 +29,7 @@ namespace Pulumi.Aiven
         public Output<string> AccountId { get; private set; } = null!;
 
         /// <summary>
-        /// If ParentId is set, grant account owner team admin access to the new project. The default value is `True`.
+        /// If `ParentId` is set, grant account owner team admin access to the new project. The default value is `True`.
         /// </summary>
         [Output("addAccountOwnersAdminAccess")]
         [Obsolete(@"This field is deprecated and will be removed in the next major release. Currently, it will always be set to true, regardless of the value set in the manifest.")]
@@ -168,7 +168,7 @@ namespace Pulumi.Aiven
         public Input<string>? AccountId { get; set; }
 
         /// <summary>
-        /// If ParentId is set, grant account owner team admin access to the new project. The default value is `True`.
+        /// If `ParentId` is set, grant account owner team admin access to the new project. The default value is `True`.
         /// </summary>
         [Input("addAccountOwnersAdminAccess")]
         [Obsolete(@"This field is deprecated and will be removed in the next major release. Currently, it will always be set to true, regardless of the value set in the manifest.")]
@@ -251,7 +251,7 @@ namespace Pulumi.Aiven
         public Input<string>? AccountId { get; set; }
 
         /// <summary>
-        /// If ParentId is set, grant account owner team admin access to the new project. The default value is `True`.
+        /// If `ParentId` is set, grant account owner team admin access to the new project. The default value is `True`.
         /// </summary>
         [Input("addAccountOwnersAdminAccess")]
         [Obsolete(@"This field is deprecated and will be removed in the next major release. Currently, it will always be set to true, regardless of the value set in the manifest.")]

@@ -6,6 +6,7 @@ package com.pulumi.aiven.outputs;
 import com.pulumi.aiven.outputs.PgPgUserConfigIpFilterObject;
 import com.pulumi.aiven.outputs.PgPgUserConfigMigration;
 import com.pulumi.aiven.outputs.PgPgUserConfigPg;
+import com.pulumi.aiven.outputs.PgPgUserConfigPgCron;
 import com.pulumi.aiven.outputs.PgPgUserConfigPgQualstats;
 import com.pulumi.aiven.outputs.PgPgUserConfigPgaudit;
 import com.pulumi.aiven.outputs.PgPgUserConfigPgbouncer;
@@ -101,12 +102,17 @@ public final class PgPgUserConfig {
      */
     private @Nullable Integer nodeCount;
     /**
-     * @return postgresql.conf configuration values
+     * @return `postgresql.conf` configuration values
      * 
      */
     private @Nullable PgPgUserConfigPg pg;
     /**
-     * @return System-wide settings for the pg*qualstats extension
+     * @return System-wide settings for the `pgCron` extension
+     * 
+     */
+    private @Nullable PgPgUserConfigPgCron pgCron;
+    /**
+     * @return System-wide settings for the `pgQualstats` extension
      * 
      * @deprecated This property is deprecated.
      * 
@@ -114,27 +120,27 @@ public final class PgPgUserConfig {
     @Deprecated
     private @Nullable PgPgUserConfigPgQualstats pgQualstats;
     /**
-     * @return Should the service which is being forked be a read replica (deprecated, use readReplica service integration instead).
+     * @return Should the service which is being forked be a read replica (deprecated, use `readReplica` service integration instead).
      * 
      */
     private @Nullable Boolean pgReadReplica;
     /**
-     * @return Name of the PG Service from which to fork (deprecated, use service*to*fork_from). This has effect only when a new service is being created. Example: `anotherservicename`.
+     * @return Name of the PG Service from which to fork (deprecated, use `serviceToForkFrom`). This has effect only when a new service is being created. Example: `anotherservicename`.
      * 
      */
     private @Nullable String pgServiceToForkFrom;
     /**
-     * @return Enable the pg*stat*monitor extension. Changing this parameter causes a service restart. When this extension is enabled, pg*stat*statements results for utility commands are unreliable. Default: `false`.
+     * @return Enable the `pgStatMonitor` extension. Changing this parameter causes a service restart. When this extension is enabled, `pgStatStatements` results for utility commands are unreliable. Default: `false`.
      * 
      */
     private @Nullable Boolean pgStatMonitorEnable;
     /**
-     * @return Enable the pg*stat*plans extension. Changing this parameter causes a service restart. Tracks execution plans for SQL queries. Default: `false`.
+     * @return Enable the `pgStatPlans` extension. Changing this parameter causes a service restart. Tracks execution plans for SQL queries. Default: `false`.
      * 
      */
     private @Nullable Boolean pgStatPlansEnable;
     /**
-     * @return Enum: `10`, `11`, `12`, `13`, `14`, `15`, `16`, `17`, `18`, and newer. PostgreSQL major version.
+     * @return Enum: `10`, `11`, `12`, `13`, `14`, `15`, `16`, `17`, `18`, `19`, and newer. PostgreSQL major version.
      * 
      */
     private @Nullable String pgVersion;
@@ -189,7 +195,7 @@ public final class PgPgUserConfig {
      */
     private @Nullable String serviceToForkFrom;
     /**
-     * @return Percentage of total RAM that the database server uses for shared memory buffers. Valid range is 20-60 (float), which corresponds to 20% - 60%. This setting adjusts the sharedBuffers configuration value. Changing this parameter causes a service restart. Example: `41.5`.
+     * @return Percentage of total RAM that the database server uses for shared memory buffers. Valid range is 20-60 (float), which corresponds to 20% - 60%. This setting adjusts the `sharedBuffers` configuration value. Changing this parameter causes a service restart. Example: `41.5`.
      * 
      */
     private @Nullable Double sharedBuffersPercentage;
@@ -200,7 +206,7 @@ public final class PgPgUserConfig {
     private @Nullable Boolean staticIps;
     private @Nullable List<PgPgUserConfigSwitchoverWindow> switchoverWindows;
     /**
-     * @return Enum: `off`, `quorum`. Use synchronous*commit instead. Any change to this setting will automatically update synchronous*commit. Setting the value to quorum changes synchronous*commit to remote*write, while setting it to off changes synchronousCommit to off.
+     * @return Enum: `off`, `quorum`. Use `synchronousCommit` instead. Any change to this setting will automatically update `synchronousCommit`. Setting the value to quorum changes `synchronousCommit` to `remoteWrite`, while setting it to off changes `synchronousCommit` to off.
      * 
      */
     private @Nullable String synchronousReplication;
@@ -323,14 +329,21 @@ public final class PgPgUserConfig {
         return Optional.ofNullable(this.nodeCount);
     }
     /**
-     * @return postgresql.conf configuration values
+     * @return `postgresql.conf` configuration values
      * 
      */
     public Optional<PgPgUserConfigPg> pg() {
         return Optional.ofNullable(this.pg);
     }
     /**
-     * @return System-wide settings for the pg*qualstats extension
+     * @return System-wide settings for the `pgCron` extension
+     * 
+     */
+    public Optional<PgPgUserConfigPgCron> pgCron() {
+        return Optional.ofNullable(this.pgCron);
+    }
+    /**
+     * @return System-wide settings for the `pgQualstats` extension
      * 
      * @deprecated This property is deprecated.
      * 
@@ -340,35 +353,35 @@ public final class PgPgUserConfig {
         return Optional.ofNullable(this.pgQualstats);
     }
     /**
-     * @return Should the service which is being forked be a read replica (deprecated, use readReplica service integration instead).
+     * @return Should the service which is being forked be a read replica (deprecated, use `readReplica` service integration instead).
      * 
      */
     public Optional<Boolean> pgReadReplica() {
         return Optional.ofNullable(this.pgReadReplica);
     }
     /**
-     * @return Name of the PG Service from which to fork (deprecated, use service*to*fork_from). This has effect only when a new service is being created. Example: `anotherservicename`.
+     * @return Name of the PG Service from which to fork (deprecated, use `serviceToForkFrom`). This has effect only when a new service is being created. Example: `anotherservicename`.
      * 
      */
     public Optional<String> pgServiceToForkFrom() {
         return Optional.ofNullable(this.pgServiceToForkFrom);
     }
     /**
-     * @return Enable the pg*stat*monitor extension. Changing this parameter causes a service restart. When this extension is enabled, pg*stat*statements results for utility commands are unreliable. Default: `false`.
+     * @return Enable the `pgStatMonitor` extension. Changing this parameter causes a service restart. When this extension is enabled, `pgStatStatements` results for utility commands are unreliable. Default: `false`.
      * 
      */
     public Optional<Boolean> pgStatMonitorEnable() {
         return Optional.ofNullable(this.pgStatMonitorEnable);
     }
     /**
-     * @return Enable the pg*stat*plans extension. Changing this parameter causes a service restart. Tracks execution plans for SQL queries. Default: `false`.
+     * @return Enable the `pgStatPlans` extension. Changing this parameter causes a service restart. Tracks execution plans for SQL queries. Default: `false`.
      * 
      */
     public Optional<Boolean> pgStatPlansEnable() {
         return Optional.ofNullable(this.pgStatPlansEnable);
     }
     /**
-     * @return Enum: `10`, `11`, `12`, `13`, `14`, `15`, `16`, `17`, `18`, and newer. PostgreSQL major version.
+     * @return Enum: `10`, `11`, `12`, `13`, `14`, `15`, `16`, `17`, `18`, `19`, and newer. PostgreSQL major version.
      * 
      */
     public Optional<String> pgVersion() {
@@ -445,7 +458,7 @@ public final class PgPgUserConfig {
         return Optional.ofNullable(this.serviceToForkFrom);
     }
     /**
-     * @return Percentage of total RAM that the database server uses for shared memory buffers. Valid range is 20-60 (float), which corresponds to 20% - 60%. This setting adjusts the sharedBuffers configuration value. Changing this parameter causes a service restart. Example: `41.5`.
+     * @return Percentage of total RAM that the database server uses for shared memory buffers. Valid range is 20-60 (float), which corresponds to 20% - 60%. This setting adjusts the `sharedBuffers` configuration value. Changing this parameter causes a service restart. Example: `41.5`.
      * 
      */
     public Optional<Double> sharedBuffersPercentage() {
@@ -462,7 +475,7 @@ public final class PgPgUserConfig {
         return this.switchoverWindows == null ? List.of() : this.switchoverWindows;
     }
     /**
-     * @return Enum: `off`, `quorum`. Use synchronous*commit instead. Any change to this setting will automatically update synchronous*commit. Setting the value to quorum changes synchronous*commit to remote*write, while setting it to off changes synchronousCommit to off.
+     * @return Enum: `off`, `quorum`. Use `synchronousCommit` instead. Any change to this setting will automatically update `synchronousCommit`. Setting the value to quorum changes `synchronousCommit` to `remoteWrite`, while setting it to off changes `synchronousCommit` to off.
      * 
      */
     public Optional<String> synchronousReplication() {
@@ -514,6 +527,7 @@ public final class PgPgUserConfig {
         private @Nullable PgPgUserConfigMigration migration;
         private @Nullable Integer nodeCount;
         private @Nullable PgPgUserConfigPg pg;
+        private @Nullable PgPgUserConfigPgCron pgCron;
         private @Nullable PgPgUserConfigPgQualstats pgQualstats;
         private @Nullable Boolean pgReadReplica;
         private @Nullable String pgServiceToForkFrom;
@@ -555,6 +569,7 @@ public final class PgPgUserConfig {
     	      this.migration = defaults.migration;
     	      this.nodeCount = defaults.nodeCount;
     	      this.pg = defaults.pg;
+    	      this.pgCron = defaults.pgCron;
     	      this.pgQualstats = defaults.pgQualstats;
     	      this.pgReadReplica = defaults.pgReadReplica;
     	      this.pgServiceToForkFrom = defaults.pgServiceToForkFrom;
@@ -677,6 +692,12 @@ public final class PgPgUserConfig {
         public Builder pg(@Nullable PgPgUserConfigPg pg) {
 
             this.pg = pg;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder pgCron(@Nullable PgPgUserConfigPgCron pgCron) {
+
+            this.pgCron = pgCron;
             return this;
         }
         @CustomType.Setter
@@ -837,6 +858,7 @@ public final class PgPgUserConfig {
             _resultValue.migration = migration;
             _resultValue.nodeCount = nodeCount;
             _resultValue.pg = pg;
+            _resultValue.pgCron = pgCron;
             _resultValue.pgQualstats = pgQualstats;
             _resultValue.pgReadReplica = pgReadReplica;
             _resultValue.pgServiceToForkFrom = pgServiceToForkFrom;

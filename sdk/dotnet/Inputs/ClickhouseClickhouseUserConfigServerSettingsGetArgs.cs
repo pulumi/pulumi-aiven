@@ -13,7 +13,7 @@ namespace Pulumi.Aiven.Inputs
     public sealed class ClickhouseClickhouseUserConfigServerSettingsGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Fraction of total server memory allocated to the vector similarity index cache. 0 disables the cache. Default is 0.07 (7% of server memory). Only effective on ClickHouse 25.8+. Default: `0.07`.
+        /// Fraction of total server memory allocated to the vector similarity index cache. 0 disables the cache. Default is `0.07` (7% of server memory). Only effective on ClickHouse 25.8+. Default: `0.07`.
         /// </summary>
         [Input("vectorSimilarityIndexCacheSize")]
         public Input<double>? VectorSimilarityIndexCacheSize { get; set; }

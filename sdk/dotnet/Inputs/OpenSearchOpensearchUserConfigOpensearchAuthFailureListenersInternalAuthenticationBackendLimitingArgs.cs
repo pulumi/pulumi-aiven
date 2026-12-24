@@ -19,7 +19,7 @@ namespace Pulumi.Aiven.Inputs
         public Input<int>? AllowedTries { get; set; }
 
         /// <summary>
-        /// Enum: `Internal`. internal*authentication*backend*limiting.authentication*backend.
+        /// Enum: `Internal`. `internal_authentication_backend_limiting.authentication_backend`.
         /// </summary>
         [Input("authenticationBackend")]
         public Input<string>? AuthenticationBackend { get; set; }
@@ -31,7 +31,7 @@ namespace Pulumi.Aiven.Inputs
         public Input<int>? BlockExpirySeconds { get; set; }
 
         /// <summary>
-        /// internal*authentication*backend*limiting.max*blocked_clients. Example: `100000`.
+        /// `internal_authentication_backend_limiting.max_blocked_clients`. Example: `100000`.
         /// </summary>
         [Input("maxBlockedClients")]
         public Input<int>? MaxBlockedClients { get; set; }
@@ -49,7 +49,7 @@ namespace Pulumi.Aiven.Inputs
         public Input<int>? TimeWindowSeconds { get; set; }
 
         /// <summary>
-        /// Enum: `Username`. internal*authentication*backend_limiting.type.
+        /// Enum: `Username`. `internal_authentication_backend_limiting.type`.
         /// </summary>
         [Input("type")]
         public Input<string>? Type { get; set; }

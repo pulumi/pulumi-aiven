@@ -50,7 +50,7 @@ export interface GetOpensearchSecurityPluginConfigArgs {
  */
 export interface GetOpensearchSecurityPluginConfigResult {
     /**
-     * security plugin admin defined.
+     * Security plugin admin defined.
      */
     readonly adminEnabled: boolean;
     /**

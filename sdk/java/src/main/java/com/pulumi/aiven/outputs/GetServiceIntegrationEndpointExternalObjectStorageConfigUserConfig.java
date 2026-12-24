@@ -8,8 +8,6 @@ import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Integer;
 import java.lang.String;
 import java.util.Objects;
-import java.util.Optional;
-import javax.annotation.Nullable;
 
 @CustomType
 public final class GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfig {
@@ -17,59 +15,59 @@ public final class GetServiceIntegrationEndpointExternalObjectStorageConfigUserC
      * @return Azure account secret key (Azure only). Example: `YWNjb3VudCBrZXkgZXhhbXBsZQ==`.
      * 
      */
-    private @Nullable String accountKey;
+    private String accountKey;
     /**
      * @return Azure account name (Azure only). Example: `myazureaccount`.
      * 
      */
-    private @Nullable String accountName;
+    private String accountName;
     /**
      * @return AWS access key ID (S3 only). Example: `AKIAIOSFODNN7EXAMPLE`.
      * 
      */
-    private @Nullable String awsAccessKeyId;
+    private String awsAccessKeyId;
     /**
      * @return AWS secret access key (S3 only). Example: `wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY`.
      * 
      */
-    private @Nullable String awsSecretAccessKey;
+    private String awsSecretAccessKey;
     /**
      * @return Bucket name. Example: `my-thanos-bucket`.
      * 
      */
-    private @Nullable String bucketName;
+    private String bucketName;
     /**
      * @return Google service account credentials JSON (Google Cloud Storage only). Example: `{&#34;type&#34;: &#34;serviceAccount&#34;, ...`.
      * 
      */
-    private @Nullable String credentials;
+    private String credentials;
     /**
      * @return S3-compatible endpoint host (S3 only). Example: `s3.eu-west-1.amazonaws.com`.
      * 
      */
-    private @Nullable String host;
+    private String host;
     /**
      * @return S3-compatible endpoint port (S3 only). Example: `443`.
      * 
      */
-    private @Nullable Integer port;
+    private Integer port;
     /**
      * @return Object storage prefix / path. Example: `thanos-data/`.
      * 
      */
-    private @Nullable String prefix;
+    private String prefix;
     /**
      * @return GCP project ID (Google Cloud Storage only). Example: `my-gcp-project`.
      * 
      */
-    private @Nullable String projectId;
+    private String projectId;
     /**
      * @return AWS S3 region (S3 only). Example: `eu-west-1`.
      * 
      */
-    private @Nullable String region;
+    private String region;
     /**
-     * @return Enum: `azure`, `google`, `s3`. Object storage type.
+     * @return Object storage type. The possible values are `azure`, `google` and `s3`.
      * 
      */
     private String storageType;
@@ -79,81 +77,81 @@ public final class GetServiceIntegrationEndpointExternalObjectStorageConfigUserC
      * @return Azure account secret key (Azure only). Example: `YWNjb3VudCBrZXkgZXhhbXBsZQ==`.
      * 
      */
-    public Optional<String> accountKey() {
-        return Optional.ofNullable(this.accountKey);
+    public String accountKey() {
+        return this.accountKey;
     }
     /**
      * @return Azure account name (Azure only). Example: `myazureaccount`.
      * 
      */
-    public Optional<String> accountName() {
-        return Optional.ofNullable(this.accountName);
+    public String accountName() {
+        return this.accountName;
     }
     /**
      * @return AWS access key ID (S3 only). Example: `AKIAIOSFODNN7EXAMPLE`.
      * 
      */
-    public Optional<String> awsAccessKeyId() {
-        return Optional.ofNullable(this.awsAccessKeyId);
+    public String awsAccessKeyId() {
+        return this.awsAccessKeyId;
     }
     /**
      * @return AWS secret access key (S3 only). Example: `wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY`.
      * 
      */
-    public Optional<String> awsSecretAccessKey() {
-        return Optional.ofNullable(this.awsSecretAccessKey);
+    public String awsSecretAccessKey() {
+        return this.awsSecretAccessKey;
     }
     /**
      * @return Bucket name. Example: `my-thanos-bucket`.
      * 
      */
-    public Optional<String> bucketName() {
-        return Optional.ofNullable(this.bucketName);
+    public String bucketName() {
+        return this.bucketName;
     }
     /**
      * @return Google service account credentials JSON (Google Cloud Storage only). Example: `{&#34;type&#34;: &#34;serviceAccount&#34;, ...`.
      * 
      */
-    public Optional<String> credentials() {
-        return Optional.ofNullable(this.credentials);
+    public String credentials() {
+        return this.credentials;
     }
     /**
      * @return S3-compatible endpoint host (S3 only). Example: `s3.eu-west-1.amazonaws.com`.
      * 
      */
-    public Optional<String> host() {
-        return Optional.ofNullable(this.host);
+    public String host() {
+        return this.host;
     }
     /**
      * @return S3-compatible endpoint port (S3 only). Example: `443`.
      * 
      */
-    public Optional<Integer> port() {
-        return Optional.ofNullable(this.port);
+    public Integer port() {
+        return this.port;
     }
     /**
      * @return Object storage prefix / path. Example: `thanos-data/`.
      * 
      */
-    public Optional<String> prefix() {
-        return Optional.ofNullable(this.prefix);
+    public String prefix() {
+        return this.prefix;
     }
     /**
      * @return GCP project ID (Google Cloud Storage only). Example: `my-gcp-project`.
      * 
      */
-    public Optional<String> projectId() {
-        return Optional.ofNullable(this.projectId);
+    public String projectId() {
+        return this.projectId;
     }
     /**
      * @return AWS S3 region (S3 only). Example: `eu-west-1`.
      * 
      */
-    public Optional<String> region() {
-        return Optional.ofNullable(this.region);
+    public String region() {
+        return this.region;
     }
     /**
-     * @return Enum: `azure`, `google`, `s3`. Object storage type.
+     * @return Object storage type. The possible values are `azure`, `google` and `s3`.
      * 
      */
     public String storageType() {
@@ -169,17 +167,17 @@ public final class GetServiceIntegrationEndpointExternalObjectStorageConfigUserC
     }
     @CustomType.Builder
     public static final class Builder {
-        private @Nullable String accountKey;
-        private @Nullable String accountName;
-        private @Nullable String awsAccessKeyId;
-        private @Nullable String awsSecretAccessKey;
-        private @Nullable String bucketName;
-        private @Nullable String credentials;
-        private @Nullable String host;
-        private @Nullable Integer port;
-        private @Nullable String prefix;
-        private @Nullable String projectId;
-        private @Nullable String region;
+        private String accountKey;
+        private String accountName;
+        private String awsAccessKeyId;
+        private String awsSecretAccessKey;
+        private String bucketName;
+        private String credentials;
+        private String host;
+        private Integer port;
+        private String prefix;
+        private String projectId;
+        private String region;
         private String storageType;
         public Builder() {}
         public Builder(GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfig defaults) {
@@ -199,68 +197,90 @@ public final class GetServiceIntegrationEndpointExternalObjectStorageConfigUserC
         }
 
         @CustomType.Setter
-        public Builder accountKey(@Nullable String accountKey) {
-
+        public Builder accountKey(String accountKey) {
+            if (accountKey == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfig", "accountKey");
+            }
             this.accountKey = accountKey;
             return this;
         }
         @CustomType.Setter
-        public Builder accountName(@Nullable String accountName) {
-
+        public Builder accountName(String accountName) {
+            if (accountName == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfig", "accountName");
+            }
             this.accountName = accountName;
             return this;
         }
         @CustomType.Setter
-        public Builder awsAccessKeyId(@Nullable String awsAccessKeyId) {
-
+        public Builder awsAccessKeyId(String awsAccessKeyId) {
+            if (awsAccessKeyId == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfig", "awsAccessKeyId");
+            }
             this.awsAccessKeyId = awsAccessKeyId;
             return this;
         }
         @CustomType.Setter
-        public Builder awsSecretAccessKey(@Nullable String awsSecretAccessKey) {
-
+        public Builder awsSecretAccessKey(String awsSecretAccessKey) {
+            if (awsSecretAccessKey == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfig", "awsSecretAccessKey");
+            }
             this.awsSecretAccessKey = awsSecretAccessKey;
             return this;
         }
         @CustomType.Setter
-        public Builder bucketName(@Nullable String bucketName) {
-
+        public Builder bucketName(String bucketName) {
+            if (bucketName == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfig", "bucketName");
+            }
             this.bucketName = bucketName;
             return this;
         }
         @CustomType.Setter
-        public Builder credentials(@Nullable String credentials) {
-
+        public Builder credentials(String credentials) {
+            if (credentials == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfig", "credentials");
+            }
             this.credentials = credentials;
             return this;
         }
         @CustomType.Setter
-        public Builder host(@Nullable String host) {
-
+        public Builder host(String host) {
+            if (host == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfig", "host");
+            }
             this.host = host;
             return this;
         }
         @CustomType.Setter
-        public Builder port(@Nullable Integer port) {
-
+        public Builder port(Integer port) {
+            if (port == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfig", "port");
+            }
             this.port = port;
             return this;
         }
         @CustomType.Setter
-        public Builder prefix(@Nullable String prefix) {
-
+        public Builder prefix(String prefix) {
+            if (prefix == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfig", "prefix");
+            }
             this.prefix = prefix;
             return this;
         }
         @CustomType.Setter
-        public Builder projectId(@Nullable String projectId) {
-
+        public Builder projectId(String projectId) {
+            if (projectId == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfig", "projectId");
+            }
             this.projectId = projectId;
             return this;
         }
         @CustomType.Setter
-        public Builder region(@Nullable String region) {
-
+        public Builder region(String region) {
+            if (region == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfig", "region");
+            }
             this.region = region;
             return this;
         }

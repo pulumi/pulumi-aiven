@@ -17,17 +17,17 @@ public final class GetClickhouseClickhouseUserConfigPrivateAccess {
      */
     private @Nullable Boolean clickhouse;
     /**
-     * @return Allow clients to connect to clickhouseArrowflight with a DNS name that always resolves to the service&#39;s private IP addresses. Only available in certain network locations.
+     * @return Allow clients to connect to `clickhouseArrowflight` with a DNS name that always resolves to the service&#39;s private IP addresses. Only available in certain network locations.
      * 
      */
     private @Nullable Boolean clickhouseArrowflight;
     /**
-     * @return Allow clients to connect to clickhouseHttps with a DNS name that always resolves to the service&#39;s private IP addresses. Only available in certain network locations.
+     * @return Allow clients to connect to `clickhouseHttps` with a DNS name that always resolves to the service&#39;s private IP addresses. Only available in certain network locations.
      * 
      */
     private @Nullable Boolean clickhouseHttps;
     /**
-     * @return Allow clients to connect to clickhouseMysql with a DNS name that always resolves to the service&#39;s private IP addresses. Only available in certain network locations.
+     * @return Allow clients to connect to `clickhouseMysql` with a DNS name that always resolves to the service&#39;s private IP addresses. Only available in certain network locations.
      * 
      */
     private @Nullable Boolean clickhouseMysql;
@@ -46,21 +46,21 @@ public final class GetClickhouseClickhouseUserConfigPrivateAccess {
         return Optional.ofNullable(this.clickhouse);
     }
     /**
-     * @return Allow clients to connect to clickhouseArrowflight with a DNS name that always resolves to the service&#39;s private IP addresses. Only available in certain network locations.
+     * @return Allow clients to connect to `clickhouseArrowflight` with a DNS name that always resolves to the service&#39;s private IP addresses. Only available in certain network locations.
      * 
      */
     public Optional<Boolean> clickhouseArrowflight() {
         return Optional.ofNullable(this.clickhouseArrowflight);
     }
     /**
-     * @return Allow clients to connect to clickhouseHttps with a DNS name that always resolves to the service&#39;s private IP addresses. Only available in certain network locations.
+     * @return Allow clients to connect to `clickhouseHttps` with a DNS name that always resolves to the service&#39;s private IP addresses. Only available in certain network locations.
      * 
      */
     public Optional<Boolean> clickhouseHttps() {
         return Optional.ofNullable(this.clickhouseHttps);
     }
     /**
-     * @return Allow clients to connect to clickhouseMysql with a DNS name that always resolves to the service&#39;s private IP addresses. Only available in certain network locations.
+     * @return Allow clients to connect to `clickhouseMysql` with a DNS name that always resolves to the service&#39;s private IP addresses. Only available in certain network locations.
      * 
      */
     public Optional<Boolean> clickhouseMysql() {

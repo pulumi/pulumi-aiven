@@ -12,7 +12,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// Creates and manages an Aiven for OpenSearch® service user. If this resource is missing (for example, after a service power off), it's removed from the state and a new create plan is generated.
+// Creates and manages an Aiven for OpenSearch® service user. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
 //
 // ## Example Usage
 //
@@ -57,12 +57,14 @@ import (
 // ```sh
 // $ pulumi import aiven:index/opensearchUser:OpensearchUser example PROJECT/SERVICE_NAME/USERNAME
 // ```
+//
+// With Terraform 1.12 or later, you can also import using resource identity:
 type OpensearchUser struct {
 	pulumi.CustomResourceState
 
 	// The password of the service user (auto-generated if not provided). The field conflicts with `passwordWo`. Length must be between `8` and `256`.
 	Password pulumi.StringOutput `pulumi:"password"`
-	// The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. 'unknown' is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
+	// The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. `unknown` is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
 	PasswordEncryptionType pulumi.StringOutput `pulumi:"passwordEncryptionType"`
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// The password of the service user (write-only, not stored in state). The field is required with `passwordWoVersion`. The field conflicts with `password`. Length must be between `8` and `256`.
@@ -76,7 +78,7 @@ type OpensearchUser struct {
 	Timeouts    OpensearchUserTimeoutsPtrOutput `pulumi:"timeouts"`
 	// Account type.
 	Type pulumi.StringOutput `pulumi:"type"`
-	// Account username. Maximum length: `64`. Changing this property forces recreation of the resource.
+	// Service username. Maximum length: `64`. Changing this property forces recreation of the resource.
 	Username pulumi.StringOutput `pulumi:"username"`
 }
 
@@ -132,7 +134,7 @@ func GetOpensearchUser(ctx *pulumi.Context,
 type opensearchUserState struct {
 	// The password of the service user (auto-generated if not provided). The field conflicts with `passwordWo`. Length must be between `8` and `256`.
 	Password *string `pulumi:"password"`
-	// The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. 'unknown' is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
+	// The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. `unknown` is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
 	PasswordEncryptionType *string `pulumi:"passwordEncryptionType"`
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// The password of the service user (write-only, not stored in state). The field is required with `passwordWoVersion`. The field conflicts with `password`. Length must be between `8` and `256`.
@@ -146,14 +148,14 @@ type opensearchUserState struct {
 	Timeouts    *OpensearchUserTimeouts `pulumi:"timeouts"`
 	// Account type.
 	Type *string `pulumi:"type"`
-	// Account username. Maximum length: `64`. Changing this property forces recreation of the resource.
+	// Service username. Maximum length: `64`. Changing this property forces recreation of the resource.
 	Username *string `pulumi:"username"`
 }
 
 type OpensearchUserState struct {
 	// The password of the service user (auto-generated if not provided). The field conflicts with `passwordWo`. Length must be between `8` and `256`.
 	Password pulumi.StringPtrInput
-	// The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. 'unknown' is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
+	// The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. `unknown` is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
 	PasswordEncryptionType pulumi.StringPtrInput
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// The password of the service user (write-only, not stored in state). The field is required with `passwordWoVersion`. The field conflicts with `password`. Length must be between `8` and `256`.
@@ -167,7 +169,7 @@ type OpensearchUserState struct {
 	Timeouts    OpensearchUserTimeoutsPtrInput
 	// Account type.
 	Type pulumi.StringPtrInput
-	// Account username. Maximum length: `64`. Changing this property forces recreation of the resource.
+	// Service username. Maximum length: `64`. Changing this property forces recreation of the resource.
 	Username pulumi.StringPtrInput
 }
 
@@ -194,7 +196,7 @@ type opensearchUserArgs struct {
 	// Service name. Changing this property forces recreation of the resource.
 	ServiceName string                  `pulumi:"serviceName"`
 	Timeouts    *OpensearchUserTimeouts `pulumi:"timeouts"`
-	// Account username. Maximum length: `64`. Changing this property forces recreation of the resource.
+	// Service username. Maximum length: `64`. Changing this property forces recreation of the resource.
 	Username string `pulumi:"username"`
 }
 
@@ -212,7 +214,7 @@ type OpensearchUserArgs struct {
 	// Service name. Changing this property forces recreation of the resource.
 	ServiceName pulumi.StringInput
 	Timeouts    OpensearchUserTimeoutsPtrInput
-	// Account username. Maximum length: `64`. Changing this property forces recreation of the resource.
+	// Service username. Maximum length: `64`. Changing this property forces recreation of the resource.
 	Username pulumi.StringInput
 }
 
@@ -308,7 +310,7 @@ func (o OpensearchUserOutput) Password() pulumi.StringOutput {
 	return o.ApplyT(func(v *OpensearchUser) pulumi.StringOutput { return v.Password }).(pulumi.StringOutput)
 }
 
-// The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. 'unknown' is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
+// The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. `unknown` is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
 func (o OpensearchUserOutput) PasswordEncryptionType() pulumi.StringOutput {
 	return o.ApplyT(func(v *OpensearchUser) pulumi.StringOutput { return v.PasswordEncryptionType }).(pulumi.StringOutput)
 }
@@ -343,7 +345,7 @@ func (o OpensearchUserOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v *OpensearchUser) pulumi.StringOutput { return v.Type }).(pulumi.StringOutput)
 }
 
-// Account username. Maximum length: `64`. Changing this property forces recreation of the resource.
+// Service username. Maximum length: `64`. Changing this property forces recreation of the resource.
 func (o OpensearchUserOutput) Username() pulumi.StringOutput {
 	return o.ApplyT(func(v *OpensearchUser) pulumi.StringOutput { return v.Username }).(pulumi.StringOutput)
 }

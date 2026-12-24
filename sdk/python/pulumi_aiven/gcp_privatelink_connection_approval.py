@@ -13,6 +13,8 @@ if sys.version_info >= (3, 11):
 else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
 from . import _utilities
+from . import outputs
+from ._inputs import *
 
 __all__ = ['GcpPrivatelinkConnectionApprovalArgs', 'GcpPrivatelinkConnectionApproval']
 
@@ -22,26 +24,29 @@ class GcpPrivatelinkConnectionApprovalArgs:
                  project: pulumi.Input[_builtins.str],
                  service_name: pulumi.Input[_builtins.str],
                  user_ip_address: pulumi.Input[_builtins.str],
-                 psc_connection_id: pulumi.Input[Optional[_builtins.str]] = None):
+                 psc_connection_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 timeouts: pulumi.Input[Optional['GcpPrivatelinkConnectionApprovalTimeoutsArgs']] = None):
         """
         The set of arguments for constructing a GcpPrivatelinkConnectionApproval resource.
 
-        :param pulumi.Input[_builtins.str] project: The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
-        :param pulumi.Input[_builtins.str] service_name: The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
-        :param pulumi.Input[_builtins.str] user_ip_address: The Private Service Connect connection user IP address.
-        :param pulumi.Input[_builtins.str] psc_connection_id: The Google Private Service Connect connection ID.
+        :param pulumi.Input[_builtins.str] project: Project name. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] service_name: Service name. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] user_ip_address: Frontend IP address of the consumer forwarding rule. Changing this address on an approved connection fails during apply. To use a different IP, recreate the forwarding rule and approve the new connection using its new `psc_connection_id`. Must be a valid IPv4 address.
+        :param pulumi.Input[_builtins.str] psc_connection_id: Google Private Service Connect connection ID for this connection. Changing to a different nonempty ID forces recreation of the resource. An empty string keeps the currently managed connection.
         """
         pulumi.set(__self__, "project", project)
         pulumi.set(__self__, "service_name", service_name)
         pulumi.set(__self__, "user_ip_address", user_ip_address)
         if psc_connection_id is not None:
             pulumi.set(__self__, "psc_connection_id", psc_connection_id)
+        if timeouts is not None:
+            pulumi.set(__self__, "timeouts", timeouts)
 
     @_builtins.property
     @pulumi.getter
     def project(self) -> pulumi.Input[_builtins.str]:
         """
-        The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+        Project name. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "project")
 
@@ -53,7 +58,7 @@ class GcpPrivatelinkConnectionApprovalArgs:
     @pulumi.getter(name="serviceName")
     def service_name(self) -> pulumi.Input[_builtins.str]:
         """
-        The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+        Service name. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "service_name")
 
@@ -65,7 +70,7 @@ class GcpPrivatelinkConnectionApprovalArgs:
     @pulumi.getter(name="userIpAddress")
     def user_ip_address(self) -> pulumi.Input[_builtins.str]:
         """
-        The Private Service Connect connection user IP address.
+        Frontend IP address of the consumer forwarding rule. Changing this address on an approved connection fails during apply. To use a different IP, recreate the forwarding rule and approve the new connection using its new `psc_connection_id`. Must be a valid IPv4 address.
         """
         return pulumi.get(self, "user_ip_address")
 
@@ -77,13 +82,22 @@ class GcpPrivatelinkConnectionApprovalArgs:
     @pulumi.getter(name="pscConnectionId")
     def psc_connection_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Google Private Service Connect connection ID.
+        Google Private Service Connect connection ID for this connection. Changing to a different nonempty ID forces recreation of the resource. An empty string keeps the currently managed connection.
         """
         return pulumi.get(self, "psc_connection_id")
 
     @psc_connection_id.setter
     def psc_connection_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "psc_connection_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def timeouts(self) -> pulumi.Input[Optional['GcpPrivatelinkConnectionApprovalTimeoutsArgs']]:
+        return pulumi.get(self, "timeouts")
+
+    @timeouts.setter
+    def timeouts(self, value: pulumi.Input[Optional['GcpPrivatelinkConnectionApprovalTimeoutsArgs']]):
+        pulumi.set(self, "timeouts", value)
 
 
 @pulumi.input_type
@@ -94,16 +108,17 @@ class _GcpPrivatelinkConnectionApprovalState:
                  psc_connection_id: pulumi.Input[Optional[_builtins.str]] = None,
                  service_name: pulumi.Input[Optional[_builtins.str]] = None,
                  state: pulumi.Input[Optional[_builtins.str]] = None,
+                 timeouts: pulumi.Input[Optional['GcpPrivatelinkConnectionApprovalTimeoutsArgs']] = None,
                  user_ip_address: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering GcpPrivatelinkConnectionApproval resources.
 
-        :param pulumi.Input[_builtins.str] privatelink_connection_id: Aiven internal ID for the private link connection.
-        :param pulumi.Input[_builtins.str] project: The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
-        :param pulumi.Input[_builtins.str] psc_connection_id: The Google Private Service Connect connection ID.
-        :param pulumi.Input[_builtins.str] service_name: The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
-        :param pulumi.Input[_builtins.str] state: The state of the connection.
-        :param pulumi.Input[_builtins.str] user_ip_address: The Private Service Connect connection user IP address.
+        :param pulumi.Input[_builtins.str] privatelink_connection_id: Privatelink connection ID.
+        :param pulumi.Input[_builtins.str] project: Project name. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] psc_connection_id: Google Private Service Connect connection ID for this connection. Changing to a different nonempty ID forces recreation of the resource. An empty string keeps the currently managed connection.
+        :param pulumi.Input[_builtins.str] service_name: Service name. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] state: The Aiven connection state. The Google endpoint status has a separate value. The possible values are `active`, `connected`, `pending-user-approval` and `user-approved`.
+        :param pulumi.Input[_builtins.str] user_ip_address: Frontend IP address of the consumer forwarding rule. Changing this address on an approved connection fails during apply. To use a different IP, recreate the forwarding rule and approve the new connection using its new `psc_connection_id`. Must be a valid IPv4 address.
         """
         if privatelink_connection_id is not None:
             pulumi.set(__self__, "privatelink_connection_id", privatelink_connection_id)
@@ -115,6 +130,8 @@ class _GcpPrivatelinkConnectionApprovalState:
             pulumi.set(__self__, "service_name", service_name)
         if state is not None:
             pulumi.set(__self__, "state", state)
+        if timeouts is not None:
+            pulumi.set(__self__, "timeouts", timeouts)
         if user_ip_address is not None:
             pulumi.set(__self__, "user_ip_address", user_ip_address)
 
@@ -122,7 +139,7 @@ class _GcpPrivatelinkConnectionApprovalState:
     @pulumi.getter(name="privatelinkConnectionId")
     def privatelink_connection_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Aiven internal ID for the private link connection.
+        Privatelink connection ID.
         """
         return pulumi.get(self, "privatelink_connection_id")
 
@@ -134,7 +151,7 @@ class _GcpPrivatelinkConnectionApprovalState:
     @pulumi.getter
     def project(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+        Project name. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "project")
 
@@ -146,7 +163,7 @@ class _GcpPrivatelinkConnectionApprovalState:
     @pulumi.getter(name="pscConnectionId")
     def psc_connection_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Google Private Service Connect connection ID.
+        Google Private Service Connect connection ID for this connection. Changing to a different nonempty ID forces recreation of the resource. An empty string keeps the currently managed connection.
         """
         return pulumi.get(self, "psc_connection_id")
 
@@ -158,7 +175,7 @@ class _GcpPrivatelinkConnectionApprovalState:
     @pulumi.getter(name="serviceName")
     def service_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+        Service name. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "service_name")
 
@@ -170,7 +187,7 @@ class _GcpPrivatelinkConnectionApprovalState:
     @pulumi.getter
     def state(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The state of the connection.
+        The Aiven connection state. The Google endpoint status has a separate value. The possible values are `active`, `connected`, `pending-user-approval` and `user-approved`.
         """
         return pulumi.get(self, "state")
 
@@ -179,10 +196,19 @@ class _GcpPrivatelinkConnectionApprovalState:
         pulumi.set(self, "state", value)
 
     @_builtins.property
+    @pulumi.getter
+    def timeouts(self) -> pulumi.Input[Optional['GcpPrivatelinkConnectionApprovalTimeoutsArgs']]:
+        return pulumi.get(self, "timeouts")
+
+    @timeouts.setter
+    def timeouts(self, value: pulumi.Input[Optional['GcpPrivatelinkConnectionApprovalTimeoutsArgs']]):
+        pulumi.set(self, "timeouts", value)
+
+    @_builtins.property
     @pulumi.getter(name="userIpAddress")
     def user_ip_address(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Private Service Connect connection user IP address.
+        Frontend IP address of the consumer forwarding rule. Changing this address on an approved connection fails during apply. To use a different IP, recreate the forwarding rule and approve the new connection using its new `psc_connection_id`. Must be a valid IPv4 address.
         """
         return pulumi.get(self, "user_ip_address")
 
@@ -200,36 +226,74 @@ class GcpPrivatelinkConnectionApproval(pulumi.CustomResource):
                  project: pulumi.Input[Optional[_builtins.str]] = None,
                  psc_connection_id: pulumi.Input[Optional[_builtins.str]] = None,
                  service_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 timeouts: pulumi.Input[Optional[Union['GcpPrivatelinkConnectionApprovalTimeoutsArgs', 'GcpPrivatelinkConnectionApprovalTimeoutsArgsDict', 'outputs.GcpPrivatelinkConnectionApprovalTimeouts']]] = None,
                  user_ip_address: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Approves a Google Private Service Connect connection to an Aiven service with an associated endpoint IP.
+        Approve a new Google Private Service Connect connection.
+
+        Destroying this resource removes it from Terraform state only. It does not revoke approval or delete the endpoint. To remove one connection, delete its consumer forwarding rule. Deleting the parent `GcpPrivatelink` resource removes service-level PrivateLink and can disrupt other PSC connections for the service. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
 
         ## Example Usage
 
         ```python
         import pulumi
         import pulumi_aiven as aiven
+        import pulumi_google as google
 
-        approve = aiven.GcpPrivatelinkConnectionApproval("approve",
-            project=example_project["project"],
-            service_name=example_kafka["serviceName"],
-            user_ip_address="10.0.0.100")
+        # The existing Aiven service must be in an Aiven VPC in google-europe-west1,
+        # with privatelink_access enabled in its service user configuration.
+        example = aiven.GcpPrivatelink("example",
+            project="my-aiven-project",
+            service_name="my-service")
+        consumer = google.ComputeNetwork("consumer",
+            name=psc-consumer,
+            auto_create_subnetworks=False)
+        consumer_compute_subnetwork = google.ComputeSubnetwork("consumer",
+            name=psc-consumer,
+            network=consumer.id,
+            region=europe-west1,
+            ip_cidr_range=10.80.0.0/24)
+        endpoint = google.ComputeAddress("endpoint",
+            name=aiven-psc,
+            address_type=INTERNAL,
+            subnetwork=consumer_compute_subnetwork.id,
+            region=europe-west1)
+        endpoint_compute_forwarding_rule = google.ComputeForwardingRule("endpoint",
+            name=aiven-psc,
+            region=europe-west1,
+            network=consumer.id,
+            ip_address=endpoint.id,
+            target=example.google_service_attachment,
+            load_balancing_scheme=)
+        example_gcp_privatelink_connection_approval = aiven.GcpPrivatelinkConnectionApproval("example",
+            project=example.project,
+            service_name=example.service_name,
+            psc_connection_id=endpoint_compute_forwarding_rule["pscConnectionId"],
+            user_ip_address=endpoint["address"])
         ```
 
         ## Import
 
         ```sh
-        $ pulumi import aiven:index/gcpPrivatelinkConnectionApproval:GcpPrivatelinkConnectionApproval main PROJECT/SERVICE_NAME
+        $ pulumi import aiven:index/gcpPrivatelinkConnectionApproval:GcpPrivatelinkConnectionApproval example PROJECT/SERVICE_NAME
         ```
+
+        For a service with multiple PSC connections, run this instead:
+        terraform import aiven_gcp_privatelink_connection_approval.example PROJECT/SERVICE_NAME/PSC_CONNECTION_ID
+
+        Identity-based import requires exactly one PSC connection for the service.
+        For multiple connections, use the PSC-qualified string import above.
+
+        With Terraform 1.12 or later, you can also import using resource identity:
 
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] project: The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
-        :param pulumi.Input[_builtins.str] psc_connection_id: The Google Private Service Connect connection ID.
-        :param pulumi.Input[_builtins.str] service_name: The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
-        :param pulumi.Input[_builtins.str] user_ip_address: The Private Service Connect connection user IP address.
+        :param pulumi.Input[_builtins.str] project: Project name. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] psc_connection_id: Google Private Service Connect connection ID for this connection. Changing to a different nonempty ID forces recreation of the resource. An empty string keeps the currently managed connection.
+        :param pulumi.Input[_builtins.str] service_name: Service name. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] user_ip_address: Frontend IP address of the consumer forwarding rule. Changing this address on an approved connection fails during apply. To use a different IP, recreate the forwarding rule and approve the new connection using its new `psc_connection_id`. Must be a valid IPv4 address.
         """
         ...
     @overload
@@ -238,25 +302,62 @@ class GcpPrivatelinkConnectionApproval(pulumi.CustomResource):
                  args: GcpPrivatelinkConnectionApprovalArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Approves a Google Private Service Connect connection to an Aiven service with an associated endpoint IP.
+        Approve a new Google Private Service Connect connection.
+
+        Destroying this resource removes it from Terraform state only. It does not revoke approval or delete the endpoint. To remove one connection, delete its consumer forwarding rule. Deleting the parent `GcpPrivatelink` resource removes service-level PrivateLink and can disrupt other PSC connections for the service. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
 
         ## Example Usage
 
         ```python
         import pulumi
         import pulumi_aiven as aiven
+        import pulumi_google as google
 
-        approve = aiven.GcpPrivatelinkConnectionApproval("approve",
-            project=example_project["project"],
-            service_name=example_kafka["serviceName"],
-            user_ip_address="10.0.0.100")
+        # The existing Aiven service must be in an Aiven VPC in google-europe-west1,
+        # with privatelink_access enabled in its service user configuration.
+        example = aiven.GcpPrivatelink("example",
+            project="my-aiven-project",
+            service_name="my-service")
+        consumer = google.ComputeNetwork("consumer",
+            name=psc-consumer,
+            auto_create_subnetworks=False)
+        consumer_compute_subnetwork = google.ComputeSubnetwork("consumer",
+            name=psc-consumer,
+            network=consumer.id,
+            region=europe-west1,
+            ip_cidr_range=10.80.0.0/24)
+        endpoint = google.ComputeAddress("endpoint",
+            name=aiven-psc,
+            address_type=INTERNAL,
+            subnetwork=consumer_compute_subnetwork.id,
+            region=europe-west1)
+        endpoint_compute_forwarding_rule = google.ComputeForwardingRule("endpoint",
+            name=aiven-psc,
+            region=europe-west1,
+            network=consumer.id,
+            ip_address=endpoint.id,
+            target=example.google_service_attachment,
+            load_balancing_scheme=)
+        example_gcp_privatelink_connection_approval = aiven.GcpPrivatelinkConnectionApproval("example",
+            project=example.project,
+            service_name=example.service_name,
+            psc_connection_id=endpoint_compute_forwarding_rule["pscConnectionId"],
+            user_ip_address=endpoint["address"])
         ```
 
         ## Import
 
         ```sh
-        $ pulumi import aiven:index/gcpPrivatelinkConnectionApproval:GcpPrivatelinkConnectionApproval main PROJECT/SERVICE_NAME
+        $ pulumi import aiven:index/gcpPrivatelinkConnectionApproval:GcpPrivatelinkConnectionApproval example PROJECT/SERVICE_NAME
         ```
+
+        For a service with multiple PSC connections, run this instead:
+        terraform import aiven_gcp_privatelink_connection_approval.example PROJECT/SERVICE_NAME/PSC_CONNECTION_ID
+
+        Identity-based import requires exactly one PSC connection for the service.
+        For multiple connections, use the PSC-qualified string import above.
+
+        With Terraform 1.12 or later, you can also import using resource identity:
 
 
         :param str resource_name: The name of the resource.
@@ -277,6 +378,7 @@ class GcpPrivatelinkConnectionApproval(pulumi.CustomResource):
                  project: pulumi.Input[Optional[_builtins.str]] = None,
                  psc_connection_id: pulumi.Input[Optional[_builtins.str]] = None,
                  service_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 timeouts: pulumi.Input[Optional[Union['GcpPrivatelinkConnectionApprovalTimeoutsArgs', 'GcpPrivatelinkConnectionApprovalTimeoutsArgsDict', 'outputs.GcpPrivatelinkConnectionApprovalTimeouts']]] = None,
                  user_ip_address: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
@@ -294,6 +396,7 @@ class GcpPrivatelinkConnectionApproval(pulumi.CustomResource):
             if service_name is None and not opts.urn:
                 raise TypeError("Missing required property 'service_name'")
             __props__.__dict__["service_name"] = service_name
+            __props__.__dict__["timeouts"] = timeouts
             if user_ip_address is None and not opts.urn:
                 raise TypeError("Missing required property 'user_ip_address'")
             __props__.__dict__["user_ip_address"] = user_ip_address
@@ -314,6 +417,7 @@ class GcpPrivatelinkConnectionApproval(pulumi.CustomResource):
             psc_connection_id: pulumi.Input[Optional[_builtins.str]] = None,
             service_name: pulumi.Input[Optional[_builtins.str]] = None,
             state: pulumi.Input[Optional[_builtins.str]] = None,
+            timeouts: pulumi.Input[Optional[Union['GcpPrivatelinkConnectionApprovalTimeoutsArgs', 'GcpPrivatelinkConnectionApprovalTimeoutsArgsDict', 'outputs.GcpPrivatelinkConnectionApprovalTimeouts']]] = None,
             user_ip_address: pulumi.Input[Optional[_builtins.str]] = None) -> 'GcpPrivatelinkConnectionApproval':
         """
         Get an existing GcpPrivatelinkConnectionApproval resource's state with the given name, id, and optional extra
@@ -322,12 +426,12 @@ class GcpPrivatelinkConnectionApproval(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] privatelink_connection_id: Aiven internal ID for the private link connection.
-        :param pulumi.Input[_builtins.str] project: The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
-        :param pulumi.Input[_builtins.str] psc_connection_id: The Google Private Service Connect connection ID.
-        :param pulumi.Input[_builtins.str] service_name: The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
-        :param pulumi.Input[_builtins.str] state: The state of the connection.
-        :param pulumi.Input[_builtins.str] user_ip_address: The Private Service Connect connection user IP address.
+        :param pulumi.Input[_builtins.str] privatelink_connection_id: Privatelink connection ID.
+        :param pulumi.Input[_builtins.str] project: Project name. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] psc_connection_id: Google Private Service Connect connection ID for this connection. Changing to a different nonempty ID forces recreation of the resource. An empty string keeps the currently managed connection.
+        :param pulumi.Input[_builtins.str] service_name: Service name. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] state: The Aiven connection state. The Google endpoint status has a separate value. The possible values are `active`, `connected`, `pending-user-approval` and `user-approved`.
+        :param pulumi.Input[_builtins.str] user_ip_address: Frontend IP address of the consumer forwarding rule. Changing this address on an approved connection fails during apply. To use a different IP, recreate the forwarding rule and approve the new connection using its new `psc_connection_id`. Must be a valid IPv4 address.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -338,6 +442,7 @@ class GcpPrivatelinkConnectionApproval(pulumi.CustomResource):
         __props__.__dict__["psc_connection_id"] = psc_connection_id
         __props__.__dict__["service_name"] = service_name
         __props__.__dict__["state"] = state
+        __props__.__dict__["timeouts"] = timeouts
         __props__.__dict__["user_ip_address"] = user_ip_address
         return GcpPrivatelinkConnectionApproval(resource_name, opts=opts, __props__=__props__)
 
@@ -349,6 +454,7 @@ class GcpPrivatelinkConnectionApproval(pulumi.CustomResource):
             psc_connection_id: pulumi.Input[Optional[_builtins.str]] = None,
             service_name: pulumi.Input[Optional[_builtins.str]] = None,
             state: pulumi.Input[Optional[_builtins.str]] = None,
+            timeouts: pulumi.Input[Optional[Union['GcpPrivatelinkConnectionApprovalTimeoutsArgs', 'GcpPrivatelinkConnectionApprovalTimeoutsArgsDict', 'outputs.GcpPrivatelinkConnectionApprovalTimeouts']]] = None,
             user_ip_address: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["privatelinkConnectionId"] = privatelink_connection_id
@@ -356,6 +462,7 @@ class GcpPrivatelinkConnectionApproval(pulumi.CustomResource):
         __props__["pscConnectionId"] = psc_connection_id
         __props__["serviceName"] = service_name
         __props__["state"] = state
+        __props__["timeouts"] = timeouts
         __props__["userIpAddress"] = user_ip_address
         return pulumi.runtime.exists_resource(None, 'aiven:index/gcpPrivatelinkConnectionApproval:GcpPrivatelinkConnectionApproval', id, __props__, opts or pulumi.ResourceOptions())
 
@@ -363,7 +470,7 @@ class GcpPrivatelinkConnectionApproval(pulumi.CustomResource):
     @pulumi.getter(name="privatelinkConnectionId")
     def privatelink_connection_id(self) -> pulumi.Output[_builtins.str]:
         """
-        Aiven internal ID for the private link connection.
+        Privatelink connection ID.
         """
         return pulumi.get(self, "privatelink_connection_id")
 
@@ -371,7 +478,7 @@ class GcpPrivatelinkConnectionApproval(pulumi.CustomResource):
     @pulumi.getter
     def project(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+        Project name. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "project")
 
@@ -379,7 +486,7 @@ class GcpPrivatelinkConnectionApproval(pulumi.CustomResource):
     @pulumi.getter(name="pscConnectionId")
     def psc_connection_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The Google Private Service Connect connection ID.
+        Google Private Service Connect connection ID for this connection. Changing to a different nonempty ID forces recreation of the resource. An empty string keeps the currently managed connection.
         """
         return pulumi.get(self, "psc_connection_id")
 
@@ -387,7 +494,7 @@ class GcpPrivatelinkConnectionApproval(pulumi.CustomResource):
     @pulumi.getter(name="serviceName")
     def service_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+        Service name. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "service_name")
 
@@ -395,15 +502,20 @@ class GcpPrivatelinkConnectionApproval(pulumi.CustomResource):
     @pulumi.getter
     def state(self) -> pulumi.Output[_builtins.str]:
         """
-        The state of the connection.
+        The Aiven connection state. The Google endpoint status has a separate value. The possible values are `active`, `connected`, `pending-user-approval` and `user-approved`.
         """
         return pulumi.get(self, "state")
+
+    @_builtins.property
+    @pulumi.getter
+    def timeouts(self) -> pulumi.Output[Optional['outputs.GcpPrivatelinkConnectionApprovalTimeouts']]:
+        return pulumi.get(self, "timeouts")
 
     @_builtins.property
     @pulumi.getter(name="userIpAddress")
     def user_ip_address(self) -> pulumi.Output[_builtins.str]:
         """
-        The Private Service Connect connection user IP address.
+        Frontend IP address of the consumer forwarding rule. Changing this address on an approved connection fails during apply. To use a different IP, recreate the forwarding rule and approve the new connection using its new `psc_connection_id`. Must be a valid IPv4 address.
         """
         return pulumi.get(self, "user_ip_address")
 

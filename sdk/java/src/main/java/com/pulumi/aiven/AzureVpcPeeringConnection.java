@@ -6,16 +6,22 @@ package com.pulumi.aiven;
 import com.pulumi.aiven.AzureVpcPeeringConnectionArgs;
 import com.pulumi.aiven.Utilities;
 import com.pulumi.aiven.inputs.AzureVpcPeeringConnectionState;
+import com.pulumi.aiven.outputs.AzureVpcPeeringConnectionTimeouts;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Export;
 import com.pulumi.core.annotations.ResourceType;
 import com.pulumi.core.internal.Codegen;
 import java.lang.String;
 import java.util.Map;
+import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
- * Creates and manages an Azure VPC peering connection with an Aiven VPC.
+ * Creates and manages an Azure VPC peering connection with an Aiven VPC. Configure either `vpcId` or both `project` and `projectVpcId` to select the Aiven VPC.
+ * 
+ * The import ID does not include the resource group. Import requires a unique subscription and VNet name among the Aiven VPC&#39;s peering connections, even when `peerResourceGroup` is configured.
+ * 
+ * If creation succeeds but the readiness check fails, Terraform keeps the connection in state for replacement. To retry with the same peer identifiers, use destroy-before-create for the recovery apply. With `createBeforeDestroy`, the existing connection prevents creation of its replacement. If a refresh can&#39;t find this resource, it&#39;s removed from the state and a new create plan is generated.
  * 
  * ## Example Usage
  * 
@@ -26,8 +32,6 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
- * import com.pulumi.aiven.ProjectVpc;
- * import com.pulumi.aiven.ProjectVpcArgs;
  * import com.pulumi.aiven.AzureVpcPeeringConnection;
  * import com.pulumi.aiven.AzureVpcPeeringConnectionArgs;
  * import java.util.ArrayList;
@@ -43,19 +47,14 @@ import javax.annotation.Nullable;
  *     }
  * 
  *     public static void stack(Context ctx) {
- *         var exampleVpc = new ProjectVpc("exampleVpc", ProjectVpcArgs.builder()
- *             .project(exampleProject.get("project"))
- *             .cloudName("google-europe-west1")
- *             .networkCidr("192.168.1.0/24")
- *             .build());
- * 
- *         var azureToAivenPeering = new AzureVpcPeeringConnection("azureToAivenPeering", AzureVpcPeeringConnectionArgs.builder()
- *             .vpcId(exampleVpc.id())
- *             .azureSubscriptionId("00000000-0000-0000-0000-000000000000")
- *             .peerResourceGroup("example-resource-group")
- *             .vnetName("example-vnet")
- *             .peerAzureAppId("00000000-0000-0000-0000-000000000000")
- *             .peerAzureTenantId("00000000-0000-0000-0000-000000000000")
+ *         var example = new AzureVpcPeeringConnection("example", AzureVpcPeeringConnectionArgs.builder()
+ *             .project("example-project")
+ *             .projectVpcId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
+ *             .azureSubscriptionId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
+ *             .vnetName("my-vnet")
+ *             .peerAzureAppId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
+ *             .peerAzureTenantId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
+ *             .peerResourceGroup("my-resource-group")
  *             .build());
  * 
  *     }
@@ -66,91 +65,135 @@ import javax.annotation.Nullable;
  * ## Import
  * 
  * ```sh
- * $ pulumi import aiven:index/azureVpcPeeringConnection:AzureVpcPeeringConnection azure_to_aiven_peering PROJECT/VPC_ID/AZURE_SUBSCRIPTION_ID/VNET_NAME
+ * $ pulumi import aiven:index/azureVpcPeeringConnection:AzureVpcPeeringConnection example PROJECT/PROJECT_VPC_ID/AZURE_SUBSCRIPTION_ID/VNET_NAME
  * ```
+ * 
+ * With Terraform 1.12 or later, you can also import using resource identity:
  * 
  */
 @ResourceType(type="aiven:index/azureVpcPeeringConnection:AzureVpcPeeringConnection")
 public class AzureVpcPeeringConnection extends com.pulumi.resources.CustomResource {
     /**
-     * The ID of the Azure subscription in UUID4 format. Changing this property forces recreation of the resource.
+     * The ID of the Azure subscription in UUID4 format. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`. Changing this property forces recreation of the resource.
      * 
      */
     @Export(name="azureSubscriptionId", refs={String.class}, tree="[0]")
     private Output<String> azureSubscriptionId;
 
     /**
-     * @return The ID of the Azure subscription in UUID4 format. Changing this property forces recreation of the resource.
+     * @return The ID of the Azure subscription in UUID4 format. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`. Changing this property forces recreation of the resource.
      * 
      */
     public Output<String> azureSubscriptionId() {
         return this.azureSubscriptionId;
     }
     /**
-     * The ID of the Azure app that is allowed to create a peering to the Azure Virtual Network (VNet) in UUID4 format. Changing this property forces recreation of the resource.
+     * VPC peering connection creation timestamp. Re-creating a connection updates this timestamp even when its ID stays the same.
+     * 
+     */
+    @Export(name="createTime", refs={String.class}, tree="[0]")
+    private Output<String> createTime;
+
+    /**
+     * @return VPC peering connection creation timestamp. Re-creating a connection updates this timestamp even when its ID stays the same.
+     * 
+     */
+    public Output<String> createTime() {
+        return this.createTime;
+    }
+    /**
+     * Azure app registration id in UUID4 form that is allowed to create a peering to the peer vnet. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`. Changing this property forces recreation of the resource.
      * 
      */
     @Export(name="peerAzureAppId", refs={String.class}, tree="[0]")
     private Output<String> peerAzureAppId;
 
     /**
-     * @return The ID of the Azure app that is allowed to create a peering to the Azure Virtual Network (VNet) in UUID4 format. Changing this property forces recreation of the resource.
+     * @return Azure app registration id in UUID4 form that is allowed to create a peering to the peer vnet. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`. Changing this property forces recreation of the resource.
      * 
      */
     public Output<String> peerAzureAppId() {
         return this.peerAzureAppId;
     }
     /**
-     * The Azure tenant ID in UUID4 format. Changing this property forces recreation of the resource.
+     * Azure tenant id in UUID4 form. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`. Changing this property forces recreation of the resource.
      * 
      */
     @Export(name="peerAzureTenantId", refs={String.class}, tree="[0]")
     private Output<String> peerAzureTenantId;
 
     /**
-     * @return The Azure tenant ID in UUID4 format. Changing this property forces recreation of the resource.
+     * @return Azure tenant id in UUID4 form. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`. Changing this property forces recreation of the resource.
      * 
      */
     public Output<String> peerAzureTenantId() {
         return this.peerAzureTenantId;
     }
     /**
-     * The name of the Azure resource group associated with the VNet. Changing this property forces recreation of the resource.
+     * Azure resource group name of the peered VPC. Maximum length: `1024`. Must match pattern: `^[a-z0-9_.()-]{0,89}[a-z0-9_()-]$`. Changing this property forces recreation of the resource.
      * 
      */
     @Export(name="peerResourceGroup", refs={String.class}, tree="[0]")
     private Output<String> peerResourceGroup;
 
     /**
-     * @return The name of the Azure resource group associated with the VNet. Changing this property forces recreation of the resource.
+     * @return Azure resource group name of the peered VPC. Maximum length: `1024`. Must match pattern: `^[a-z0-9_.()-]{0,89}[a-z0-9_()-]$`. Changing this property forces recreation of the resource.
      * 
      */
     public Output<String> peerResourceGroup() {
         return this.peerResourceGroup;
     }
     /**
-     * The ID of the cloud provider for the peering connection.
+     * Legacy attribute retained for state compatibility. It is not populated by the Project VPC API.
      * 
      */
     @Export(name="peeringConnectionId", refs={String.class}, tree="[0]")
     private Output<String> peeringConnectionId;
 
     /**
-     * @return The ID of the cloud provider for the peering connection.
+     * @return Legacy attribute retained for state compatibility. It is not populated by the Project VPC API.
      * 
      */
     public Output<String> peeringConnectionId() {
         return this.peeringConnectionId;
     }
     /**
-     * State of the peering connection
+     * The name of the project the Aiven VPC belongs to. Changing the Aiven VPC forces recreation of the resource. The field is required with `projectVpcId`.
+     * 
+     */
+    @Export(name="project", refs={String.class}, tree="[0]")
+    private Output<String> project;
+
+    /**
+     * @return The name of the project the Aiven VPC belongs to. Changing the Aiven VPC forces recreation of the resource. The field is required with `projectVpcId`.
+     * 
+     */
+    public Output<String> project() {
+        return this.project;
+    }
+    /**
+     * The ID of the Aiven VPC. Changing the Aiven VPC forces recreation of the resource. The field is required with `project`. The field conflicts with `vpcId`. Must be a valid UUID. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
+     * 
+     */
+    @Export(name="projectVpcId", refs={String.class}, tree="[0]")
+    private Output<String> projectVpcId;
+
+    /**
+     * @return The ID of the Aiven VPC. Changing the Aiven VPC forces recreation of the resource. The field is required with `project`. The field conflicts with `vpcId`. Must be a valid UUID. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
+     * 
+     */
+    public Output<String> projectVpcId() {
+        return this.projectVpcId;
+    }
+    /**
+     * Project VPC peering connection state. The possible values are `ACTIVE`, `APPROVED`, `APPROVED_PEER_REQUESTED`, `DELETED`, `DELETED_BY_PEER`, `DELETING`, `ERROR`, `INVALID_SPECIFICATION`, `PENDING_PEER` and `REJECTED_BY_PEER`.
      * 
      */
     @Export(name="state", refs={String.class}, tree="[0]")
     private Output<String> state;
 
     /**
-     * @return State of the peering connection
+     * @return Project VPC peering connection state. The possible values are `ACTIVE`, `APPROVED`, `APPROVED_PEER_REQUESTED`, `DELETED`, `DELETED_BY_PEER`, `DELETING`, `ERROR`, `INVALID_SPECIFICATION`, `PENDING_PEER` and `REJECTED_BY_PEER`.
      * 
      */
     public Output<String> state() {
@@ -170,29 +213,35 @@ public class AzureVpcPeeringConnection extends com.pulumi.resources.CustomResour
     public Output<Map<String,String>> stateInfo() {
         return this.stateInfo;
     }
+    @Export(name="timeouts", refs={AzureVpcPeeringConnectionTimeouts.class}, tree="[0]")
+    private Output</* @Nullable */ AzureVpcPeeringConnectionTimeouts> timeouts;
+
+    public Output<Optional<AzureVpcPeeringConnectionTimeouts>> timeouts() {
+        return Codegen.optional(this.timeouts);
+    }
     /**
-     * The name of the Azure VNet. Changing this property forces recreation of the resource.
+     * The name of the Azure VNet. Maximum length: `1024`. Must match pattern: `^[a-z0-9][a-z0-9_.-]{0,62}[a-z0-9]$`. Changing this property forces recreation of the resource.
      * 
      */
     @Export(name="vnetName", refs={String.class}, tree="[0]")
     private Output<String> vnetName;
 
     /**
-     * @return The name of the Azure VNet. Changing this property forces recreation of the resource.
+     * @return The name of the Azure VNet. Maximum length: `1024`. Must match pattern: `^[a-z0-9][a-z0-9_.-]{0,62}[a-z0-9]$`. Changing this property forces recreation of the resource.
      * 
      */
     public Output<String> vnetName() {
         return this.vnetName;
     }
     /**
-     * The ID of the Aiven VPC. Changing this property forces recreation of the resource.
+     * The ID of the Aiven VPC, in the `PROJECT/PROJECT_VPC_ID` format. Changing the Aiven VPC forces recreation of the resource; switching to `project` and `projectVpcId` doesn&#39;t. Exactly one of the fields must be specified: `project` or `vpcId`. Must match pattern: `^[^/]*&#47;[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
      * 
      */
     @Export(name="vpcId", refs={String.class}, tree="[0]")
     private Output<String> vpcId;
 
     /**
-     * @return The ID of the Aiven VPC. Changing this property forces recreation of the resource.
+     * @return The ID of the Aiven VPC, in the `PROJECT/PROJECT_VPC_ID` format. Changing the Aiven VPC forces recreation of the resource; switching to `project` and `projectVpcId` doesn&#39;t. Exactly one of the fields must be specified: `project` or `vpcId`. Must match pattern: `^[^/]*&#47;[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
      * 
      */
     public Output<String> vpcId() {

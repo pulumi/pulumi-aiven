@@ -16,7 +16,7 @@ namespace Pulumi.Aiven.Outputs
         /// <summary>
         /// The alias under which the Kafka cluster is known to MirrorMaker. Can contain the following symbols: ASCII alphanumerics, `.`, `_`, and `-`. Example: `kafka-abc`.
         /// </summary>
-        public readonly string? ClusterAlias;
+        public readonly string ClusterAlias;
         /// <summary>
         /// Kafka MirrorMaker configuration values
         /// </summary>
@@ -24,7 +24,7 @@ namespace Pulumi.Aiven.Outputs
 
         [OutputConstructor]
         private GetServiceIntegrationKafkaMirrormakerUserConfigResult(
-            string? clusterAlias,
+            string clusterAlias,
 
             Outputs.GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerResult? kafkaMirrormaker)
         {

@@ -15,9 +15,10 @@ import * as utilities from "./utilities";
  * import * as pulumi from "@pulumi/pulumi";
  * import * as aiven from "@pulumi/aiven";
  *
- * const config = aiven.getKafkaSchemaConfiguration({
- *     project: kafka_schemas_project1.project,
- *     serviceName: kafka_service1.serviceName,
+ * const example = aiven.getKafkaSchema({
+ *     project: "my-project",
+ *     serviceName: "my-kafka",
+ *     subjectName: "my-topic-value",
  * });
  * ```
  */
@@ -25,8 +26,10 @@ export function getKafkaSchema(args: GetKafkaSchemaArgs, opts?: pulumi.InvokeOpt
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invoke("aiven:index/getKafkaSchema:getKafkaSchema", {
         "project": args.project,
+        "references": args.references,
         "serviceName": args.serviceName,
         "subjectName": args.subjectName,
+        "timeouts": args.timeouts,
     }, opts);
 }
 
@@ -35,17 +38,22 @@ export function getKafkaSchema(args: GetKafkaSchemaArgs, opts?: pulumi.InvokeOpt
  */
 export interface GetKafkaSchemaArgs {
     /**
-     * The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+     * Project name.
      */
     project: string;
     /**
-     * The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+     * Schema references
+     */
+    references?: inputs.GetKafkaSchemaReference[];
+    /**
+     * Service name.
      */
     serviceName: string;
     /**
-     * The Kafka Schema Subject name. Changing this property forces recreation of the resource.
+     * Subject name.
      */
     subjectName: string;
+    timeouts?: inputs.GetKafkaSchemaTimeouts;
 }
 
 /**
@@ -53,39 +61,40 @@ export interface GetKafkaSchemaArgs {
  */
 export interface GetKafkaSchemaResult {
     /**
-     * Kafka Schemas compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
+     * Compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
      */
     readonly compatibilityLevel: string;
     /**
-     * The provider-assigned unique ID for this managed resource.
+     * Resource ID composed as: `project/service_name/subject_name`.
      */
     readonly id: string;
     /**
-     * The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+     * Project name.
      */
     readonly project: string;
     /**
-     * Schema references.
+     * Schema references
      */
-    readonly references: outputs.GetKafkaSchemaReference[];
+    readonly references?: outputs.GetKafkaSchemaReference[];
     /**
      * Kafka Schema configuration. Should be a valid Avro, JSON, or Protobuf schema, depending on the schema type.
      */
     readonly schema: string;
     /**
-     * Kafka Schema configuration type. Defaults to AVRO. The possible values are `AVRO`, `JSON` and `PROTOBUF`.
+     * Schema type, `AVRO` by default. Changing it forces recreation of the resource; removing it keeps the current type. The possible values are `AVRO`, `JSON` and `PROTOBUF`.
      */
     readonly schemaType: string;
     /**
-     * The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+     * Service name.
      */
     readonly serviceName: string;
     /**
-     * The Kafka Schema Subject name. Changing this property forces recreation of the resource.
+     * Subject name.
      */
     readonly subjectName: string;
+    readonly timeouts?: outputs.GetKafkaSchemaTimeouts;
     /**
-     * Kafka Schema configuration version.
+     * Version.
      */
     readonly version: number;
 }
@@ -98,9 +107,10 @@ export interface GetKafkaSchemaResult {
  * import * as pulumi from "@pulumi/pulumi";
  * import * as aiven from "@pulumi/aiven";
  *
- * const config = aiven.getKafkaSchemaConfiguration({
- *     project: kafka_schemas_project1.project,
- *     serviceName: kafka_service1.serviceName,
+ * const example = aiven.getKafkaSchema({
+ *     project: "my-project",
+ *     serviceName: "my-kafka",
+ *     subjectName: "my-topic-value",
  * });
  * ```
  */
@@ -108,8 +118,10 @@ export function getKafkaSchemaOutput(args: GetKafkaSchemaOutputArgs, opts?: pulu
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invokeOutput("aiven:index/getKafkaSchema:getKafkaSchema", {
         "project": args.project,
+        "references": args.references,
         "serviceName": args.serviceName,
         "subjectName": args.subjectName,
+        "timeouts": args.timeouts,
     }, opts);
 }
 
@@ -118,15 +130,20 @@ export function getKafkaSchemaOutput(args: GetKafkaSchemaOutputArgs, opts?: pulu
  */
 export interface GetKafkaSchemaOutputArgs {
     /**
-     * The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+     * Project name.
      */
     project: pulumi.Input<string>;
     /**
-     * The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+     * Schema references
+     */
+    references?: pulumi.Input<pulumi.Input<inputs.GetKafkaSchemaReferenceArgs>[] | undefined>;
+    /**
+     * Service name.
      */
     serviceName: pulumi.Input<string>;
     /**
-     * The Kafka Schema Subject name. Changing this property forces recreation of the resource.
+     * Subject name.
      */
     subjectName: pulumi.Input<string>;
+    timeouts?: pulumi.Input<inputs.GetKafkaSchemaTimeoutsArgs | undefined>;
 }

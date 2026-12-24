@@ -15,10 +15,9 @@ import * as utilities from "./utilities";
  * import * as pulumi from "@pulumi/pulumi";
  * import * as aiven from "@pulumi/aiven";
  *
- * const config = new aiven.KafkaSchemaConfiguration("config", {
- *     project: kafka_schemas_project1.project,
- *     serviceName: kafka_service1.serviceName,
- *     compatibilityLevel: "BACKWARD",
+ * const example = aiven.getKafkaSchemaConfiguration({
+ *     project: "my-project",
+ *     serviceName: "my-kafka",
  * });
  * ```
  */
@@ -27,6 +26,7 @@ export function getKafkaSchemaConfiguration(args: GetKafkaSchemaConfigurationArg
     return pulumi.runtime.invoke("aiven:index/getKafkaSchemaConfiguration:getKafkaSchemaConfiguration", {
         "project": args.project,
         "serviceName": args.serviceName,
+        "timeouts": args.timeouts,
     }, opts);
 }
 
@@ -35,13 +35,14 @@ export function getKafkaSchemaConfiguration(args: GetKafkaSchemaConfigurationArg
  */
 export interface GetKafkaSchemaConfigurationArgs {
     /**
-     * The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+     * Project name.
      */
     project: string;
     /**
-     * The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+     * Service name.
      */
     serviceName: string;
+    timeouts?: inputs.GetKafkaSchemaConfigurationTimeouts;
 }
 
 /**
@@ -49,41 +50,22 @@ export interface GetKafkaSchemaConfigurationArgs {
  */
 export interface GetKafkaSchemaConfigurationResult {
     /**
-     * Kafka Schemas compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
+     * Compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
      */
     readonly compatibilityLevel: string;
     /**
-     * The provider-assigned unique ID for this managed resource.
+     * Resource ID composed as: `project/service_name`.
      */
     readonly id: string;
     /**
-     * The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+     * Project name.
      */
     readonly project: string;
     /**
-     * Schema references.
-     */
-    readonly references: outputs.GetKafkaSchemaConfigurationReference[];
-    /**
-     * Kafka Schema configuration. Should be a valid Avro, JSON, or Protobuf schema, depending on the schema type.
-     */
-    readonly schema: string;
-    /**
-     * Kafka Schema configuration type. Defaults to AVRO. The possible values are `AVRO`, `JSON` and `PROTOBUF`.
-     */
-    readonly schemaType: string;
-    /**
-     * The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+     * Service name.
      */
     readonly serviceName: string;
-    /**
-     * The Kafka Schema Subject name. Changing this property forces recreation of the resource.
-     */
-    readonly subjectName: string;
-    /**
-     * Kafka Schema configuration version.
-     */
-    readonly version: number;
+    readonly timeouts?: outputs.GetKafkaSchemaConfigurationTimeouts;
 }
 /**
  * The Kafka Schema Configuration data source provides information about the existing Aiven Kafka Schema Configuration.
@@ -94,10 +76,9 @@ export interface GetKafkaSchemaConfigurationResult {
  * import * as pulumi from "@pulumi/pulumi";
  * import * as aiven from "@pulumi/aiven";
  *
- * const config = new aiven.KafkaSchemaConfiguration("config", {
- *     project: kafka_schemas_project1.project,
- *     serviceName: kafka_service1.serviceName,
- *     compatibilityLevel: "BACKWARD",
+ * const example = aiven.getKafkaSchemaConfiguration({
+ *     project: "my-project",
+ *     serviceName: "my-kafka",
  * });
  * ```
  */
@@ -106,6 +87,7 @@ export function getKafkaSchemaConfigurationOutput(args: GetKafkaSchemaConfigurat
     return pulumi.runtime.invokeOutput("aiven:index/getKafkaSchemaConfiguration:getKafkaSchemaConfiguration", {
         "project": args.project,
         "serviceName": args.serviceName,
+        "timeouts": args.timeouts,
     }, opts);
 }
 
@@ -114,11 +96,12 @@ export function getKafkaSchemaConfigurationOutput(args: GetKafkaSchemaConfigurat
  */
 export interface GetKafkaSchemaConfigurationOutputArgs {
     /**
-     * The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+     * Project name.
      */
     project: pulumi.Input<string>;
     /**
-     * The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+     * Service name.
      */
     serviceName: pulumi.Input<string>;
+    timeouts?: pulumi.Input<inputs.GetKafkaSchemaConfigurationTimeoutsArgs | undefined>;
 }

@@ -57,7 +57,7 @@ class GetOrganizationUserGroupMemberListResult:
     @pulumi.getter
     def members(self) -> Optional[Sequence['outputs.GetOrganizationUserGroupMemberListMemberResult']]:
         """
-        User group members.
+        User group members
         """
         return pulumi.get(self, "members")
 
@@ -115,7 +115,7 @@ def get_organization_user_group_member_list(members: Optional[Sequence[Union['Ge
     ```
 
 
-    :param Sequence[Union['GetOrganizationUserGroupMemberListMemberArgs', 'GetOrganizationUserGroupMemberListMemberArgsDict', 'outputs.GetOrganizationUserGroupMemberListMemberResult']] members: User group members.
+    :param Sequence[Union['GetOrganizationUserGroupMemberListMemberArgs', 'GetOrganizationUserGroupMemberListMemberArgsDict', 'outputs.GetOrganizationUserGroupMemberListMemberResult']] members: User group members
     :param _builtins.str organization_id: ID of an organization.
     :param _builtins.str user_group_id: ID of the user group.
     """
@@ -152,7 +152,7 @@ def get_organization_user_group_member_list_output(members: pulumi.Input[Optiona
     ```
 
 
-    :param Sequence[Union['GetOrganizationUserGroupMemberListMemberArgs', 'GetOrganizationUserGroupMemberListMemberArgsDict', 'outputs.GetOrganizationUserGroupMemberListMemberResult']] members: User group members.
+    :param Sequence[Union['GetOrganizationUserGroupMemberListMemberArgs', 'GetOrganizationUserGroupMemberListMemberArgsDict', 'outputs.GetOrganizationUserGroupMemberListMemberResult']] members: User group members
     :param _builtins.str organization_id: ID of an organization.
     :param _builtins.str user_group_id: ID of the user group.
     """

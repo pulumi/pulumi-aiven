@@ -4,10 +4,9 @@
 package com.pulumi.aiven.outputs;
 
 import com.pulumi.core.annotations.CustomType;
+import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
 import java.util.Objects;
-import java.util.Optional;
-import javax.annotation.Nullable;
 
 @CustomType
 public final class GetServiceIntegrationEndpointExternalPrometheusUserConfig {
@@ -15,39 +14,39 @@ public final class GetServiceIntegrationEndpointExternalPrometheusUserConfig {
      * @return Prometheus basic authentication password. Example: `fhyFNBjj3R`.
      * 
      */
-    private @Nullable String basicAuthPassword;
+    private String basicAuthPassword;
     /**
      * @return Prometheus basic authentication username. Example: `prom4851`.
      * 
      */
-    private @Nullable String basicAuthUsername;
+    private String basicAuthUsername;
     /**
      * @return Prometheus enabled write endpoint. Example: `https://write.example.com/`.
      * 
      */
-    private @Nullable String serviceUri;
+    private String serviceUri;
 
     private GetServiceIntegrationEndpointExternalPrometheusUserConfig() {}
     /**
      * @return Prometheus basic authentication password. Example: `fhyFNBjj3R`.
      * 
      */
-    public Optional<String> basicAuthPassword() {
-        return Optional.ofNullable(this.basicAuthPassword);
+    public String basicAuthPassword() {
+        return this.basicAuthPassword;
     }
     /**
      * @return Prometheus basic authentication username. Example: `prom4851`.
      * 
      */
-    public Optional<String> basicAuthUsername() {
-        return Optional.ofNullable(this.basicAuthUsername);
+    public String basicAuthUsername() {
+        return this.basicAuthUsername;
     }
     /**
      * @return Prometheus enabled write endpoint. Example: `https://write.example.com/`.
      * 
      */
-    public Optional<String> serviceUri() {
-        return Optional.ofNullable(this.serviceUri);
+    public String serviceUri() {
+        return this.serviceUri;
     }
 
     public static Builder builder() {
@@ -59,9 +58,9 @@ public final class GetServiceIntegrationEndpointExternalPrometheusUserConfig {
     }
     @CustomType.Builder
     public static final class Builder {
-        private @Nullable String basicAuthPassword;
-        private @Nullable String basicAuthUsername;
-        private @Nullable String serviceUri;
+        private String basicAuthPassword;
+        private String basicAuthUsername;
+        private String serviceUri;
         public Builder() {}
         public Builder(GetServiceIntegrationEndpointExternalPrometheusUserConfig defaults) {
     	      Objects.requireNonNull(defaults);
@@ -71,20 +70,26 @@ public final class GetServiceIntegrationEndpointExternalPrometheusUserConfig {
         }
 
         @CustomType.Setter
-        public Builder basicAuthPassword(@Nullable String basicAuthPassword) {
-
+        public Builder basicAuthPassword(String basicAuthPassword) {
+            if (basicAuthPassword == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationEndpointExternalPrometheusUserConfig", "basicAuthPassword");
+            }
             this.basicAuthPassword = basicAuthPassword;
             return this;
         }
         @CustomType.Setter
-        public Builder basicAuthUsername(@Nullable String basicAuthUsername) {
-
+        public Builder basicAuthUsername(String basicAuthUsername) {
+            if (basicAuthUsername == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationEndpointExternalPrometheusUserConfig", "basicAuthUsername");
+            }
             this.basicAuthUsername = basicAuthUsername;
             return this;
         }
         @CustomType.Setter
-        public Builder serviceUri(@Nullable String serviceUri) {
-
+        public Builder serviceUri(String serviceUri) {
+            if (serviceUri == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationEndpointExternalPrometheusUserConfig", "serviceUri");
+            }
             this.serviceUri = serviceUri;
             return this;
         }

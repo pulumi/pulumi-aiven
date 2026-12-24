@@ -13,7 +13,7 @@ namespace Pulumi.Aiven.Inputs
     public sealed class ServiceIntegrationEndpointRsyslogUserConfigGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// PEM encoded CA certificate. Example: `-----BEGIN CERTIFICATE-----
+        /// PEM encoded CA certificate. Maximum length: `16384`. Example: `-----BEGIN CERTIFICATE-----
         /// ...
         /// -----END CERTIFICATE-----
         /// `.
@@ -22,7 +22,7 @@ namespace Pulumi.Aiven.Inputs
         public Input<string>? Ca { get; set; }
 
         /// <summary>
-        /// PEM encoded client certificate. Example: `-----BEGIN CERTIFICATE-----
+        /// PEM encoded client certificate. Maximum length: `16384`. Example: `-----BEGIN CERTIFICATE-----
         /// ...
         /// -----END CERTIFICATE-----
         /// `.
@@ -31,13 +31,13 @@ namespace Pulumi.Aiven.Inputs
         public Input<string>? Cert { get; set; }
 
         /// <summary>
-        /// When true, embedded newlines in a log message are escaped so a multi-line record (e.g. a stack trace) is delivered as one complete log entry. Useful for newline-delimited cloud log intakes that drop continuation lines. Default: `False`.
+        /// Escape embedded newlines so a multi-line record (e.g. a stack trace) is delivered as one complete log entry. Enabled by default. Set to false if the receiving server expects raw newlines in messages. The default value is `True`.
         /// </summary>
         [Input("escapeNewlines")]
         public Input<bool>? EscapeNewlines { get; set; }
 
         /// <summary>
-        /// Enum: `Custom`, `Rfc3164`, `Rfc5424`. Message format. Default: `Rfc5424`.
+        /// Message format. The possible values are `Custom`, `Rfc3164` and `Rfc5424`. The default value is `Rfc5424`.
         /// </summary>
         [Input("format", required: true)]
         public Input<string> Format { get; set; } = null!;
@@ -46,7 +46,7 @@ namespace Pulumi.Aiven.Inputs
         private Input<string>? _key;
 
         /// <summary>
-        /// PEM encoded client key. Example: `-----BEGIN PRIVATE KEY-----
+        /// PEM encoded client key. Maximum length: `16384`. Example: `-----BEGIN PRIVATE KEY-----
         /// ...
         /// -----END PRIVATE KEY-----
         /// `.
@@ -62,37 +62,43 @@ namespace Pulumi.Aiven.Inputs
         }
 
         /// <summary>
-        /// Custom syslog message format. Example: `&lt;%pri%&gt;%timestamp:::date-rfc3339% %HOSTNAME% %app-name% %msg%`.
+        /// Custom syslog message format. Length must be between `1` and `512`. Must match pattern: `^[ -~\t]+$`. Example: `&lt;%pri%&gt;%timestamp:::date-rfc3339% %HOSTNAME% %app-name% %msg%`.
         /// </summary>
         [Input("logline")]
         public Input<string>? Logline { get; set; }
 
         /// <summary>
-        /// Rsyslog max message size. Default: `8192`.
+        /// Rsyslog max message size. Value must be between `2048` and `2147483647`. The default value is `8192`.
         /// </summary>
         [Input("maxMessageSize")]
         public Input<int>? MaxMessageSize { get; set; }
 
         /// <summary>
-        /// Rsyslog server port. Default: `514`.
+        /// Frame each log message with its length prefix (RFC 6587 section `3.4.1`) so multi-line records arrive whole at receivers that support it. Only enable it if the receiver supports octet-counted framing (for example rsyslog or syslog-ng); other receivers cannot parse the length prefix. Disabled by default. When enabled, it takes precedence over `EscapeNewlines`. The default value is `False`.
+        /// </summary>
+        [Input("octetCountedFraming")]
+        public Input<bool>? OctetCountedFraming { get; set; }
+
+        /// <summary>
+        /// Rsyslog server port. Value must be between `1` and `65535`. The default value is `514`.
         /// </summary>
         [Input("port", required: true)]
         public Input<int> Port { get; set; } = null!;
 
         /// <summary>
-        /// Structured data block for log message. Example: `TOKEN tag="LiteralValue"`.
+        /// Structured data block for log message. Maximum length: `1024`. Example: `TOKEN tag="LiteralValue"`.
         /// </summary>
         [Input("sd")]
         public Input<string>? Sd { get; set; }
 
         /// <summary>
-        /// Rsyslog server IP address or hostname. Example: `logs.example.com`.
+        /// Rsyslog server IP address or hostname. Length must be between `4` and `255`. Example: `logs.example.com`.
         /// </summary>
         [Input("server", required: true)]
         public Input<string> Server { get; set; } = null!;
 
         /// <summary>
-        /// Require TLS. Default: `True`.
+        /// Require TLS. The default value is `True`.
         /// </summary>
         [Input("tls", required: true)]
         public Input<bool> Tls { get; set; } = null!;

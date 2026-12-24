@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class ServiceIntegrationEndpointExternalGoogleCloudBigquery {
     /**
-     * @return GCP project id. Example: `snappy-photon-12345`.
+     * @return GCP project id. Length must be between `6` and `30`. Example: `snappy-photon-12345`.
      * 
      */
     private String projectId;
     /**
-     * @return This is a JSON object with the fields documented in https://cloud.google.com/iam/docs/creating-managing-service-account-keys. Example: `{&#34;type&#34;: &#34;serviceAccount&#34;, ...`.
+     * @return This is a JSON object with the fields documented in https://cloud.google.com/iam/docs/creating-managing-service-account-keys. Maximum length: `4096`. Example: `{&#34;type&#34;: &#34;serviceAccount&#34;, ...`.
      * 
      */
     private String serviceAccountCredentials;
 
     private ServiceIntegrationEndpointExternalGoogleCloudBigquery() {}
     /**
-     * @return GCP project id. Example: `snappy-photon-12345`.
+     * @return GCP project id. Length must be between `6` and `30`. Example: `snappy-photon-12345`.
      * 
      */
     public String projectId() {
         return this.projectId;
     }
     /**
-     * @return This is a JSON object with the fields documented in https://cloud.google.com/iam/docs/creating-managing-service-account-keys. Example: `{&#34;type&#34;: &#34;serviceAccount&#34;, ...`.
+     * @return This is a JSON object with the fields documented in https://cloud.google.com/iam/docs/creating-managing-service-account-keys. Maximum length: `4096`. Example: `{&#34;type&#34;: &#34;serviceAccount&#34;, ...`.
      * 
      */
     public String serviceAccountCredentials() {

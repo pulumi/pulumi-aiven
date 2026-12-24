@@ -18,7 +18,7 @@ namespace Pulumi.Aiven.Outputs
         /// </summary>
         public readonly int CapGb;
         /// <summary>
-        /// Enum: `AutoscaleDisk`. Type of autoscale event.
+        /// Type of autoscale event. The possible values are `AutoscaleCpuFraction` and `AutoscaleDisk`.
         /// </summary>
         public readonly string Type;
 

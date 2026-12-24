@@ -22,7 +22,7 @@ namespace Pulumi.Aiven.Outputs
         /// </summary>
         public readonly string? CreatedBy;
         /// <summary>
-        /// Flink JarApplicationVersion FileInfo.
+        /// Flink JarApplicationVersion FileInfo
         /// </summary>
         public readonly ImmutableArray<Outputs.FlinkJarApplicationApplicationVersionFileInfo> FileInfos;
         /// <summary>

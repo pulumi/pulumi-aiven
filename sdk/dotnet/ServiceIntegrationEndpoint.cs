@@ -14,7 +14,7 @@ namespace Pulumi.Aiven
     /// 
     /// Integration endpoints let you send data like metrics and logs from Aiven services to external systems. The `Autoscaler` endpoint lets you automatically scale the disk space on your services.
     /// 
-    /// After creating an endpoint, use the service integration resource to connect it to a service.
+    /// After creating an endpoint, use the service integration resource to connect it to a service. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
     /// 
     /// ## Example Usage
     /// 
@@ -29,6 +29,10 @@ namespace Pulumi.Aiven
     ///     // Datadog endpoint
     ///     var exampleEndpoint = new Aiven.ServiceIntegrationEndpoint("example_endpoint", new()
     ///     {
+    ///         DatadogUserConfig = new Aiven.Inputs.ServiceIntegrationEndpointDatadogUserConfigArgs
+    ///         {
+    ///             DatadogApiKey = datadogApiKey,
+    ///         },
     ///         Project = exampleProject.Project,
     ///         EndpointName = "Datadog endpoint",
     ///         EndpointType = "datadog",
@@ -59,8 +63,10 @@ namespace Pulumi.Aiven
     /// ## Import
     /// 
     /// ```sh
-    /// $ pulumi import aiven:index/serviceIntegrationEndpoint:ServiceIntegrationEndpoint example_endpoint PROJECT/ID
+    /// $ pulumi import aiven:index/serviceIntegrationEndpoint:ServiceIntegrationEndpoint example PROJECT/ENDPOINT_ID
     /// ```
+    /// 
+    /// With Terraform 1.12 or later, you can also import using resource identity:
     /// </summary>
     [AivenResourceType("aiven:index/serviceIntegrationEndpoint:ServiceIntegrationEndpoint")]
     public partial class ServiceIntegrationEndpoint : global::Pulumi.CustomResource
@@ -78,19 +84,25 @@ namespace Pulumi.Aiven
         public Output<Outputs.ServiceIntegrationEndpointDatadogUserConfig?> DatadogUserConfig { get; private set; } = null!;
 
         /// <summary>
-        /// Backend configuration for the endpoint.
+        /// Service integration endpoint backend settings.
         /// </summary>
         [Output("endpointConfig")]
         public Output<ImmutableDictionary<string, string>> EndpointConfig { get; private set; } = null!;
 
         /// <summary>
-        /// Name of the service integration endpoint.
+        /// Integration endpoint ID.
+        /// </summary>
+        [Output("endpointId")]
+        public Output<string> EndpointId { get; private set; } = null!;
+
+        /// <summary>
+        /// Integration endpoint name. Length must be between `1` and `40`. Changing this property forces recreation of the resource.
         /// </summary>
         [Output("endpointName")]
         public Output<string> EndpointName { get; private set; } = null!;
 
         /// <summary>
-        /// The type of service integration endpoint. The possible values are `Autoscaler`, `Datadog`, `ExternalAwsCloudwatchLogs`, `ExternalAwsCloudwatchMetrics`, `ExternalAwsS3`, `ExternalAzureBlobStorage`, `ExternalClickhouse`, `ExternalElasticsearchLogs`, `ExternalGoogleCloudBigquery`, `ExternalGoogleCloudLogging`, `ExternalKafka`, `ExternalMysql`, `ExternalObjectStorageConfig`, `ExternalOpensearchLogs`, `ExternalPostgresql`, `ExternalPrometheus`, `ExternalRedis`, `ExternalSchemaRegistry`, `ExternalSumologicLogs`, `Jolokia`, `Opentelemetry`, `Prometheus` and `Rsyslog`.
+        /// Service integration endpoint type. The possible values are `Autoscaler`, `Datadog`, `ExternalAwsCloudwatchLogs`, `ExternalAwsCloudwatchMetrics`, `ExternalAwsS3`, `ExternalAzureBlobStorage`, `ExternalClickhouse`, `ExternalElasticsearchLogs`, `ExternalGoogleCloudBigquery`, `ExternalGoogleCloudLogging`, `ExternalKafka`, `ExternalMysql`, `ExternalObjectStorageConfig`, `ExternalOpensearchLogs`, `ExternalPostgresql`, `ExternalPrometheus`, `ExternalRedis`, `ExternalSchemaRegistry`, `ExternalSumologicLogs`, `Jolokia`, `Opentelemetry`, `Prometheus` and `Rsyslog`. Changing this property forces recreation of the resource.
         /// </summary>
         [Output("endpointType")]
         public Output<string> EndpointType { get; private set; } = null!;
@@ -198,7 +210,7 @@ namespace Pulumi.Aiven
         public Output<Outputs.ServiceIntegrationEndpointOpentelemetryUserConfig?> OpentelemetryUserConfig { get; private set; } = null!;
 
         /// <summary>
-        /// Project the service integration endpoint is in.
+        /// Project name. Changing this property forces recreation of the resource.
         /// </summary>
         [Output("project")]
         public Output<string> Project { get; private set; } = null!;
@@ -214,6 +226,9 @@ namespace Pulumi.Aiven
         /// </summary>
         [Output("rsyslogUserConfig")]
         public Output<Outputs.ServiceIntegrationEndpointRsyslogUserConfig?> RsyslogUserConfig { get; private set; } = null!;
+
+        [Output("timeouts")]
+        public Output<Outputs.ServiceIntegrationEndpointTimeouts?> Timeouts { get; private set; } = null!;
 
 
         /// <summary>
@@ -274,13 +289,13 @@ namespace Pulumi.Aiven
         public Input<Inputs.ServiceIntegrationEndpointDatadogUserConfigArgs>? DatadogUserConfig { get; set; }
 
         /// <summary>
-        /// Name of the service integration endpoint.
+        /// Integration endpoint name. Length must be between `1` and `40`. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("endpointName", required: true)]
         public Input<string> EndpointName { get; set; } = null!;
 
         /// <summary>
-        /// The type of service integration endpoint. The possible values are `Autoscaler`, `Datadog`, `ExternalAwsCloudwatchLogs`, `ExternalAwsCloudwatchMetrics`, `ExternalAwsS3`, `ExternalAzureBlobStorage`, `ExternalClickhouse`, `ExternalElasticsearchLogs`, `ExternalGoogleCloudBigquery`, `ExternalGoogleCloudLogging`, `ExternalKafka`, `ExternalMysql`, `ExternalObjectStorageConfig`, `ExternalOpensearchLogs`, `ExternalPostgresql`, `ExternalPrometheus`, `ExternalRedis`, `ExternalSchemaRegistry`, `ExternalSumologicLogs`, `Jolokia`, `Opentelemetry`, `Prometheus` and `Rsyslog`.
+        /// Service integration endpoint type. The possible values are `Autoscaler`, `Datadog`, `ExternalAwsCloudwatchLogs`, `ExternalAwsCloudwatchMetrics`, `ExternalAwsS3`, `ExternalAzureBlobStorage`, `ExternalClickhouse`, `ExternalElasticsearchLogs`, `ExternalGoogleCloudBigquery`, `ExternalGoogleCloudLogging`, `ExternalKafka`, `ExternalMysql`, `ExternalObjectStorageConfig`, `ExternalOpensearchLogs`, `ExternalPostgresql`, `ExternalPrometheus`, `ExternalRedis`, `ExternalSchemaRegistry`, `ExternalSumologicLogs`, `Jolokia`, `Opentelemetry`, `Prometheus` and `Rsyslog`. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("endpointType", required: true)]
         public Input<string> EndpointType { get; set; } = null!;
@@ -388,7 +403,7 @@ namespace Pulumi.Aiven
         public Input<Inputs.ServiceIntegrationEndpointOpentelemetryUserConfigArgs>? OpentelemetryUserConfig { get; set; }
 
         /// <summary>
-        /// Project the service integration endpoint is in.
+        /// Project name. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("project", required: true)]
         public Input<string> Project { get; set; } = null!;
@@ -404,6 +419,9 @@ namespace Pulumi.Aiven
         /// </summary>
         [Input("rsyslogUserConfig")]
         public Input<Inputs.ServiceIntegrationEndpointRsyslogUserConfigArgs>? RsyslogUserConfig { get; set; }
+
+        [Input("timeouts")]
+        public Input<Inputs.ServiceIntegrationEndpointTimeoutsArgs>? Timeouts { get; set; }
 
         public ServiceIntegrationEndpointArgs()
         {
@@ -429,7 +447,7 @@ namespace Pulumi.Aiven
         private InputMap<string>? _endpointConfig;
 
         /// <summary>
-        /// Backend configuration for the endpoint.
+        /// Service integration endpoint backend settings.
         /// </summary>
         public InputMap<string> EndpointConfig
         {
@@ -438,13 +456,19 @@ namespace Pulumi.Aiven
         }
 
         /// <summary>
-        /// Name of the service integration endpoint.
+        /// Integration endpoint ID.
+        /// </summary>
+        [Input("endpointId")]
+        public Input<string>? EndpointId { get; set; }
+
+        /// <summary>
+        /// Integration endpoint name. Length must be between `1` and `40`. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("endpointName")]
         public Input<string>? EndpointName { get; set; }
 
         /// <summary>
-        /// The type of service integration endpoint. The possible values are `Autoscaler`, `Datadog`, `ExternalAwsCloudwatchLogs`, `ExternalAwsCloudwatchMetrics`, `ExternalAwsS3`, `ExternalAzureBlobStorage`, `ExternalClickhouse`, `ExternalElasticsearchLogs`, `ExternalGoogleCloudBigquery`, `ExternalGoogleCloudLogging`, `ExternalKafka`, `ExternalMysql`, `ExternalObjectStorageConfig`, `ExternalOpensearchLogs`, `ExternalPostgresql`, `ExternalPrometheus`, `ExternalRedis`, `ExternalSchemaRegistry`, `ExternalSumologicLogs`, `Jolokia`, `Opentelemetry`, `Prometheus` and `Rsyslog`.
+        /// Service integration endpoint type. The possible values are `Autoscaler`, `Datadog`, `ExternalAwsCloudwatchLogs`, `ExternalAwsCloudwatchMetrics`, `ExternalAwsS3`, `ExternalAzureBlobStorage`, `ExternalClickhouse`, `ExternalElasticsearchLogs`, `ExternalGoogleCloudBigquery`, `ExternalGoogleCloudLogging`, `ExternalKafka`, `ExternalMysql`, `ExternalObjectStorageConfig`, `ExternalOpensearchLogs`, `ExternalPostgresql`, `ExternalPrometheus`, `ExternalRedis`, `ExternalSchemaRegistry`, `ExternalSumologicLogs`, `Jolokia`, `Opentelemetry`, `Prometheus` and `Rsyslog`. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("endpointType")]
         public Input<string>? EndpointType { get; set; }
@@ -552,7 +576,7 @@ namespace Pulumi.Aiven
         public Input<Inputs.ServiceIntegrationEndpointOpentelemetryUserConfigGetArgs>? OpentelemetryUserConfig { get; set; }
 
         /// <summary>
-        /// Project the service integration endpoint is in.
+        /// Project name. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("project")]
         public Input<string>? Project { get; set; }
@@ -568,6 +592,9 @@ namespace Pulumi.Aiven
         /// </summary>
         [Input("rsyslogUserConfig")]
         public Input<Inputs.ServiceIntegrationEndpointRsyslogUserConfigGetArgs>? RsyslogUserConfig { get; set; }
+
+        [Input("timeouts")]
+        public Input<Inputs.ServiceIntegrationEndpointTimeoutsGetArgs>? Timeouts { get; set; }
 
         public ServiceIntegrationEndpointState()
         {

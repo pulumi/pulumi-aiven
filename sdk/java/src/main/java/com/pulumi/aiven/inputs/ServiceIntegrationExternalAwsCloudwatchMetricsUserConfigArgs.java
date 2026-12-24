@@ -18,14 +18,14 @@ public final class ServiceIntegrationExternalAwsCloudwatchMetricsUserConfigArgs 
     public static final ServiceIntegrationExternalAwsCloudwatchMetricsUserConfigArgs Empty = new ServiceIntegrationExternalAwsCloudwatchMetricsUserConfigArgs();
 
     /**
-     * Metrics to not send to AWS CloudWatch (takes precedence over extra*metrics)
+     * Metrics to not send to AWS CloudWatch (takes precedence over `extraMetrics`)
      * 
      */
     @Import(name="droppedMetrics")
     private @Nullable Output<List<ServiceIntegrationExternalAwsCloudwatchMetricsUserConfigDroppedMetricArgs>> droppedMetrics;
 
     /**
-     * @return Metrics to not send to AWS CloudWatch (takes precedence over extra*metrics)
+     * @return Metrics to not send to AWS CloudWatch (takes precedence over `extraMetrics`)
      * 
      */
     public Optional<Output<List<ServiceIntegrationExternalAwsCloudwatchMetricsUserConfigDroppedMetricArgs>>> droppedMetrics() {
@@ -73,7 +73,7 @@ public final class ServiceIntegrationExternalAwsCloudwatchMetricsUserConfigArgs 
         }
 
         /**
-         * @param droppedMetrics Metrics to not send to AWS CloudWatch (takes precedence over extra*metrics)
+         * @param droppedMetrics Metrics to not send to AWS CloudWatch (takes precedence over `extraMetrics`)
          * 
          * @return builder
          * 
@@ -84,7 +84,7 @@ public final class ServiceIntegrationExternalAwsCloudwatchMetricsUserConfigArgs 
         }
 
         /**
-         * @param droppedMetrics Metrics to not send to AWS CloudWatch (takes precedence over extra*metrics)
+         * @param droppedMetrics Metrics to not send to AWS CloudWatch (takes precedence over `extraMetrics`)
          * 
          * @return builder
          * 
@@ -94,7 +94,7 @@ public final class ServiceIntegrationExternalAwsCloudwatchMetricsUserConfigArgs 
         }
 
         /**
-         * @param droppedMetrics Metrics to not send to AWS CloudWatch (takes precedence over extra*metrics)
+         * @param droppedMetrics Metrics to not send to AWS CloudWatch (takes precedence over `extraMetrics`)
          * 
          * @return builder
          * 

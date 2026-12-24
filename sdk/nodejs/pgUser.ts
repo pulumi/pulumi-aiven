@@ -7,7 +7,7 @@ import * as outputs from "./types/output";
 import * as utilities from "./utilities";
 
 /**
- * Creates and manages an Aiven for PostgreSQL® service user. The built-in admin user belongs to the service itself. Write-only password management is not supported. If this resource is missing (for example, after a service power off), it's removed from the state and a new create plan is generated.
+ * Creates and manages an Aiven for PostgreSQL® service user. The built-in admin user belongs to the service itself. Write-only password management is not supported. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
  *
  * ## Example Usage
  *
@@ -35,6 +35,8 @@ import * as utilities from "./utilities";
  * ```sh
  * $ pulumi import aiven:index/pgUser:PgUser example PROJECT/SERVICE_NAME/USERNAME
  * ```
+ *
+ * With Terraform 1.12 or later, you can also import using resource identity:
  */
 export class PgUser extends pulumi.CustomResource {
     /**
@@ -88,7 +90,7 @@ export class PgUser extends pulumi.CustomResource {
      */
     declare public readonly password: pulumi.Output<string>;
     /**
-     * The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. 'unknown' is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
+     * The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. `unknown` is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
      */
     declare public /*out*/ readonly passwordEncryptionType: pulumi.Output<string>;
     /**
@@ -195,7 +197,7 @@ export interface PgUserState {
      */
     password?: pulumi.Input<string | undefined>;
     /**
-     * The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. 'unknown' is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
+     * The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. `unknown` is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
      */
     passwordEncryptionType?: pulumi.Input<string | undefined>;
     /**

@@ -146,7 +146,7 @@ namespace Pulumi.Aiven.Inputs
         public Input<bool>? StaticIps { get; set; }
 
         /// <summary>
-        /// Enum: `Allchannels`, `Resetchannels`. Determines default pub/sub channels' ACL for new users if ACL is not supplied. When this option is not defined, AllChannels is assumed to keep backward compatibility. This option doesn't affect Valkey configuration acl-pubsub-default.
+        /// Enum: `Allchannels`, `Resetchannels`. Determines default pub/sub channels' ACL for new users if ACL is not supplied. When this option is not defined, `AllChannels` is assumed to keep backward compatibility. This option doesn't affect Valkey configuration acl-pubsub-default.
         /// </summary>
         [Input("valkeyAclChannelsDefault")]
         public Input<string>? ValkeyAclChannelsDefault { get; set; }
@@ -176,7 +176,25 @@ namespace Pulumi.Aiven.Inputs
         public Input<bool>? ValkeyActivedefrag { get; set; }
 
         /// <summary>
-        /// Set Valkey IO thread count. Changing this will cause a restart of the Valkey service. Example: `1`.
+        /// Percentage of key accesses sampled for hot key detection. Lower values reduce overhead at the cost of accuracy. Only takes effect when `ValkeyHotkeysTopK` is above 0. Defaults to 1. Requires Valkey `9.2` or later.
+        /// </summary>
+        [Input("valkeyHotkeysSamplingPercentage")]
+        public Input<int>? ValkeyHotkeysSamplingPercentage { get; set; }
+
+        /// <summary>
+        /// Number of hottest keys to track and report with the HOTKEYS GET command. 0 disables hot key detection. Requires Valkey `9.2` or later.
+        /// </summary>
+        [Input("valkeyHotkeysTopK")]
+        public Input<int>? ValkeyHotkeysTopK { get; set; }
+
+        /// <summary>
+        /// Length of the hot key reporting window in seconds. HOTKEYS GET reports the last completed window. Only takes effect when `ValkeyHotkeysTopK` is above 0. Defaults to 1. Requires Valkey `9.2` or later.
+        /// </summary>
+        [Input("valkeyHotkeysWindowSeconds")]
+        public Input<int>? ValkeyHotkeysWindowSeconds { get; set; }
+
+        /// <summary>
+        /// Set Valkey IO thread count. On Valkey `9.0` and later, changes are applied without a restart. On Valkey `8.1`, changing this replaces the service nodes. Example: `1`.
         /// </summary>
         [Input("valkeyIoThreads")]
         public Input<int>? ValkeyIoThreads { get; set; }
@@ -198,6 +216,18 @@ namespace Pulumi.Aiven.Inputs
         /// </summary>
         [Input("valkeyMaxmemoryPolicy")]
         public Input<string>? ValkeyMaxmemoryPolicy { get; set; }
+
+        [Input("valkeyModulesEnableds")]
+        private InputList<string>? _valkeyModulesEnableds;
+
+        /// <summary>
+        /// Modules loaded by the service. `Json` is available on all versions, `Bloom` and `Search` require Valkey 9 or later. Removing a module that still holds data is rejected. Changing the list replaces the service nodes.
+        /// </summary>
+        public InputList<string> ValkeyModulesEnableds
+        {
+            get => _valkeyModulesEnableds ?? (_valkeyModulesEnableds = new InputList<string>());
+            set => _valkeyModulesEnableds = value;
+        }
 
         /// <summary>
         /// Set notify-keyspace-events option.
@@ -236,7 +266,7 @@ namespace Pulumi.Aiven.Inputs
         public Input<int>? ValkeyTimeout { get; set; }
 
         /// <summary>
-        /// Enum: `8.1`, `9.0`, `9.1`, and newer. Valkey major version.
+        /// Enum: `8.1`, `9.0`, `9.1`, `9.2`, and newer. Valkey major version.
         /// </summary>
         [Input("valkeyVersion")]
         public Input<string>? ValkeyVersion { get; set; }

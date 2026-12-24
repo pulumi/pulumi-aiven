@@ -46,7 +46,7 @@ export interface GetKafkaUserArgs {
     serviceName: string;
     timeouts?: inputs.GetKafkaUserTimeouts;
     /**
-     * Account username.
+     * Service username.
      */
     username: string;
 }
@@ -72,7 +72,7 @@ export interface GetKafkaUserResult {
      */
     readonly password: string;
     /**
-     * The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. 'unknown' is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
+     * The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. `unknown` is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
      */
     readonly passwordEncryptionType: string;
     /**
@@ -89,7 +89,7 @@ export interface GetKafkaUserResult {
      */
     readonly type: string;
     /**
-     * Account username.
+     * Service username.
      */
     readonly username: string;
 }
@@ -133,7 +133,7 @@ export interface GetKafkaUserOutputArgs {
     serviceName: pulumi.Input<string>;
     timeouts?: pulumi.Input<inputs.GetKafkaUserTimeoutsArgs | undefined>;
     /**
-     * Account username.
+     * Service username.
      */
     username: pulumi.Input<string>;
 }

@@ -25,12 +25,12 @@ namespace Pulumi.Aiven
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var exampleOrganization = new Aiven.Organization("example", new()
+    ///     var example = Aiven.GetOrganization.Invoke(new()
     ///     {
     ///         Name = "Aiven Ltd",
     ///     });
     /// 
-    ///     var example = new Aiven.GovernanceAccess("example", new()
+    ///     var exampleGovernanceAccess = new Aiven.GovernanceAccess("example", new()
     ///     {
     ///         AccessData = new Aiven.Inputs.GovernanceAccessAccessDataArgs
     ///         {
@@ -49,7 +49,7 @@ namespace Pulumi.Aiven
     ///             ServiceName = "service-1",
     ///             Username = "api3",
     ///         },
-    ///         OrganizationId = exampleOrganization.Id,
+    ///         OrganizationId = example.Apply(getOrganizationResult =&gt; getOrganizationResult.Id),
     ///         AccessName = "My Access",
     ///         AccessType = "KAFKA",
     ///         OwnerUserGroupId = "ug22ba494e096",
@@ -63,12 +63,14 @@ namespace Pulumi.Aiven
     /// ```sh
     /// $ pulumi import aiven:index/governanceAccess:GovernanceAccess example ORGANIZATION_ID/ACCESS_ID
     /// ```
+    /// 
+    /// With Terraform 1.12 or later, you can also import using resource identity:
     /// </summary>
     [AivenResourceType("aiven:index/governanceAccess:GovernanceAccess")]
     public partial class GovernanceAccess : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// access type specific data. Changing this property forces recreation of the resource.
+        /// Access type specific data. Changing this property forces recreation of the resource
         /// </summary>
         [Output("accessData")]
         public Output<Outputs.GovernanceAccessAccessData> AccessData { get; private set; } = null!;
@@ -153,7 +155,7 @@ namespace Pulumi.Aiven
     public sealed class GovernanceAccessArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// access type specific data. Changing this property forces recreation of the resource.
+        /// Access type specific data. Changing this property forces recreation of the resource
         /// </summary>
         [Input("accessData", required: true)]
         public Input<Inputs.GovernanceAccessAccessDataArgs> AccessData { get; set; } = null!;
@@ -194,7 +196,7 @@ namespace Pulumi.Aiven
     public sealed class GovernanceAccessState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// access type specific data. Changing this property forces recreation of the resource.
+        /// Access type specific data. Changing this property forces recreation of the resource
         /// </summary>
         [Input("accessData")]
         public Input<Inputs.GovernanceAccessAccessDataGetArgs>? AccessData { get; set; }

@@ -20,7 +20,7 @@ namespace Pulumi.Aiven.Outputs
         /// <summary>
         /// AWS CloudWatch log group name. Example: `my-log-group`.
         /// </summary>
-        public readonly string? LogGroupName;
+        public readonly string LogGroupName;
         /// <summary>
         /// AWS region. Example: `us-east-1`.
         /// </summary>
@@ -34,7 +34,7 @@ namespace Pulumi.Aiven.Outputs
         private GetServiceIntegrationEndpointExternalAwsCloudwatchLogsUserConfigResult(
             string accessKey,
 
-            string? logGroupName,
+            string logGroupName,
 
             string region,
 

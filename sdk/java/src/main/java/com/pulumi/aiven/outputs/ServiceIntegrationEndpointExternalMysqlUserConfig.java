@@ -14,27 +14,27 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ServiceIntegrationEndpointExternalMysqlUserConfig {
     /**
-     * @return Hostname or IP address of the server. Example: `my.server.com`.
+     * @return Hostname or IP address of the server. Maximum length: `255`. Example: `my.server.com`.
      * 
      */
     private String host;
     /**
-     * @return Password. Example: `jjKk45Nnd`.
+     * @return Password. Maximum length: `256`. Example: `jjKk45Nnd`.
      * 
      */
     private String password;
     /**
-     * @return Port number of the server. Example: `5432`.
+     * @return Port number of the server. Value must be between `1` and `65535`. Example: `5432`.
      * 
      */
     private Integer port;
     /**
-     * @return Enum: `verify-full`. SSL Mode. Default: `verify-full`.
+     * @return SSL Mode. The possible value is `verify-full`. The default value is `verify-full`.
      * 
      */
     private @Nullable String sslMode;
     /**
-     * @return SSL Root Cert. Example: `-----BEGIN CERTIFICATE-----
+     * @return SSL Root Cert. Maximum length: `16384`. Example: `-----BEGIN CERTIFICATE-----
      * ...
      * -----END CERTIFICATE-----
      * `.
@@ -42,42 +42,42 @@ public final class ServiceIntegrationEndpointExternalMysqlUserConfig {
      */
     private @Nullable String sslRootCert;
     /**
-     * @return User name. Example: `myname`.
+     * @return User name. Maximum length: `256`. Example: `myname`.
      * 
      */
     private String username;
 
     private ServiceIntegrationEndpointExternalMysqlUserConfig() {}
     /**
-     * @return Hostname or IP address of the server. Example: `my.server.com`.
+     * @return Hostname or IP address of the server. Maximum length: `255`. Example: `my.server.com`.
      * 
      */
     public String host() {
         return this.host;
     }
     /**
-     * @return Password. Example: `jjKk45Nnd`.
+     * @return Password. Maximum length: `256`. Example: `jjKk45Nnd`.
      * 
      */
     public String password() {
         return this.password;
     }
     /**
-     * @return Port number of the server. Example: `5432`.
+     * @return Port number of the server. Value must be between `1` and `65535`. Example: `5432`.
      * 
      */
     public Integer port() {
         return this.port;
     }
     /**
-     * @return Enum: `verify-full`. SSL Mode. Default: `verify-full`.
+     * @return SSL Mode. The possible value is `verify-full`. The default value is `verify-full`.
      * 
      */
     public Optional<String> sslMode() {
         return Optional.ofNullable(this.sslMode);
     }
     /**
-     * @return SSL Root Cert. Example: `-----BEGIN CERTIFICATE-----
+     * @return SSL Root Cert. Maximum length: `16384`. Example: `-----BEGIN CERTIFICATE-----
      * ...
      * -----END CERTIFICATE-----
      * `.
@@ -87,7 +87,7 @@ public final class ServiceIntegrationEndpointExternalMysqlUserConfig {
         return Optional.ofNullable(this.sslRootCert);
     }
     /**
-     * @return User name. Example: `myname`.
+     * @return User name. Maximum length: `256`. Example: `myname`.
      * 
      */
     public String username() {

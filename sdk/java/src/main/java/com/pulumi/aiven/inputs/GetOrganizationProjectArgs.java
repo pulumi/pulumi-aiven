@@ -50,14 +50,14 @@ public final class GetOrganizationProjectArgs extends com.pulumi.resources.Invok
     }
 
     /**
-     * Tags are key-value pairs that allow you to categorize projects.
+     * Tags are key-value pairs that allow you to categorize projects
      * 
      */
     @Import(name="tags")
     private @Nullable Output<List<GetOrganizationProjectTagArgs>> tags;
 
     /**
-     * @return Tags are key-value pairs that allow you to categorize projects.
+     * @return Tags are key-value pairs that allow you to categorize projects
      * 
      */
     public Optional<Output<List<GetOrganizationProjectTagArgs>>> tags() {
@@ -141,7 +141,7 @@ public final class GetOrganizationProjectArgs extends com.pulumi.resources.Invok
         }
 
         /**
-         * @param tags Tags are key-value pairs that allow you to categorize projects.
+         * @param tags Tags are key-value pairs that allow you to categorize projects
          * 
          * @return builder
          * 
@@ -152,7 +152,7 @@ public final class GetOrganizationProjectArgs extends com.pulumi.resources.Invok
         }
 
         /**
-         * @param tags Tags are key-value pairs that allow you to categorize projects.
+         * @param tags Tags are key-value pairs that allow you to categorize projects
          * 
          * @return builder
          * 
@@ -162,7 +162,7 @@ public final class GetOrganizationProjectArgs extends com.pulumi.resources.Invok
         }
 
         /**
-         * @param tags Tags are key-value pairs that allow you to categorize projects.
+         * @param tags Tags are key-value pairs that allow you to categorize projects
          * 
          * @return builder
          * 

@@ -27,11 +27,10 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := aiven.NewKafkaSchemaConfiguration(ctx, "config", &aiven.KafkaSchemaConfigurationArgs{
-//				Project:            pulumi.Any(kafka_schemas_project1.Project),
-//				ServiceName:        pulumi.Any(kafka_service1.ServiceName),
-//				CompatibilityLevel: pulumi.String("BACKWARD"),
-//			})
+//			_, err := aiven.GetKafkaSchemaConfiguration(ctx, &aiven.LookupKafkaSchemaConfigurationArgs{
+//				Project:     "my-project",
+//				ServiceName: "my-kafka",
+//			}, nil)
 //			if err != nil {
 //				return err
 //			}
@@ -52,32 +51,24 @@ func LookupKafkaSchemaConfiguration(ctx *pulumi.Context, args *LookupKafkaSchema
 
 // A collection of arguments for invoking getKafkaSchemaConfiguration.
 type LookupKafkaSchemaConfigurationArgs struct {
-	// The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+	// Project name.
 	Project string `pulumi:"project"`
-	// The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
-	ServiceName string `pulumi:"serviceName"`
+	// Service name.
+	ServiceName string                               `pulumi:"serviceName"`
+	Timeouts    *GetKafkaSchemaConfigurationTimeouts `pulumi:"timeouts"`
 }
 
 // A collection of values returned by getKafkaSchemaConfiguration.
 type LookupKafkaSchemaConfigurationResult struct {
-	// Kafka Schemas compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
+	// Compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
 	CompatibilityLevel string `pulumi:"compatibilityLevel"`
-	// The provider-assigned unique ID for this managed resource.
+	// Resource ID composed as: `project/service_name`.
 	Id string `pulumi:"id"`
-	// The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+	// Project name.
 	Project string `pulumi:"project"`
-	// Schema references.
-	References []GetKafkaSchemaConfigurationReference `pulumi:"references"`
-	// Kafka Schema configuration. Should be a valid Avro, JSON, or Protobuf schema, depending on the schema type.
-	Schema string `pulumi:"schema"`
-	// Kafka Schema configuration type. Defaults to AVRO. The possible values are `AVRO`, `JSON` and `PROTOBUF`.
-	SchemaType string `pulumi:"schemaType"`
-	// The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
-	ServiceName string `pulumi:"serviceName"`
-	// The Kafka Schema Subject name. Changing this property forces recreation of the resource.
-	SubjectName string `pulumi:"subjectName"`
-	// Kafka Schema configuration version.
-	Version int `pulumi:"version"`
+	// Service name.
+	ServiceName string                               `pulumi:"serviceName"`
+	Timeouts    *GetKafkaSchemaConfigurationTimeouts `pulumi:"timeouts"`
 }
 
 func LookupKafkaSchemaConfigurationOutput(ctx *pulumi.Context, args LookupKafkaSchemaConfigurationOutputArgs, opts ...pulumi.InvokeOption) LookupKafkaSchemaConfigurationResultOutput {
@@ -87,10 +78,11 @@ func LookupKafkaSchemaConfigurationOutput(ctx *pulumi.Context, args LookupKafkaS
 
 // A collection of arguments for invoking getKafkaSchemaConfiguration.
 type LookupKafkaSchemaConfigurationOutputArgs struct {
-	// The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+	// Project name.
 	Project pulumi.StringInput `pulumi:"project"`
-	// The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
-	ServiceName pulumi.StringInput `pulumi:"serviceName"`
+	// Service name.
+	ServiceName pulumi.StringInput                          `pulumi:"serviceName"`
+	Timeouts    GetKafkaSchemaConfigurationTimeoutsPtrInput `pulumi:"timeouts"`
 }
 
 func (LookupKafkaSchemaConfigurationOutputArgs) ElementType() reflect.Type {
@@ -112,51 +104,28 @@ func (o LookupKafkaSchemaConfigurationResultOutput) ToLookupKafkaSchemaConfigura
 	return o
 }
 
-// Kafka Schemas compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
+// Compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
 func (o LookupKafkaSchemaConfigurationResultOutput) CompatibilityLevel() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupKafkaSchemaConfigurationResult) string { return v.CompatibilityLevel }).(pulumi.StringOutput)
 }
 
-// The provider-assigned unique ID for this managed resource.
+// Resource ID composed as: `project/service_name`.
 func (o LookupKafkaSchemaConfigurationResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupKafkaSchemaConfigurationResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+// Project name.
 func (o LookupKafkaSchemaConfigurationResultOutput) Project() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupKafkaSchemaConfigurationResult) string { return v.Project }).(pulumi.StringOutput)
 }
 
-// Schema references.
-func (o LookupKafkaSchemaConfigurationResultOutput) References() GetKafkaSchemaConfigurationReferenceArrayOutput {
-	return o.ApplyT(func(v LookupKafkaSchemaConfigurationResult) []GetKafkaSchemaConfigurationReference {
-		return v.References
-	}).(GetKafkaSchemaConfigurationReferenceArrayOutput)
-}
-
-// Kafka Schema configuration. Should be a valid Avro, JSON, or Protobuf schema, depending on the schema type.
-func (o LookupKafkaSchemaConfigurationResultOutput) Schema() pulumi.StringOutput {
-	return o.ApplyT(func(v LookupKafkaSchemaConfigurationResult) string { return v.Schema }).(pulumi.StringOutput)
-}
-
-// Kafka Schema configuration type. Defaults to AVRO. The possible values are `AVRO`, `JSON` and `PROTOBUF`.
-func (o LookupKafkaSchemaConfigurationResultOutput) SchemaType() pulumi.StringOutput {
-	return o.ApplyT(func(v LookupKafkaSchemaConfigurationResult) string { return v.SchemaType }).(pulumi.StringOutput)
-}
-
-// The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+// Service name.
 func (o LookupKafkaSchemaConfigurationResultOutput) ServiceName() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupKafkaSchemaConfigurationResult) string { return v.ServiceName }).(pulumi.StringOutput)
 }
 
-// The Kafka Schema Subject name. Changing this property forces recreation of the resource.
-func (o LookupKafkaSchemaConfigurationResultOutput) SubjectName() pulumi.StringOutput {
-	return o.ApplyT(func(v LookupKafkaSchemaConfigurationResult) string { return v.SubjectName }).(pulumi.StringOutput)
-}
-
-// Kafka Schema configuration version.
-func (o LookupKafkaSchemaConfigurationResultOutput) Version() pulumi.IntOutput {
-	return o.ApplyT(func(v LookupKafkaSchemaConfigurationResult) int { return v.Version }).(pulumi.IntOutput)
+func (o LookupKafkaSchemaConfigurationResultOutput) Timeouts() GetKafkaSchemaConfigurationTimeoutsPtrOutput {
+	return o.ApplyT(func(v LookupKafkaSchemaConfigurationResult) *GetKafkaSchemaConfigurationTimeouts { return v.Timeouts }).(GetKafkaSchemaConfigurationTimeoutsPtrOutput)
 }
 
 func init() {

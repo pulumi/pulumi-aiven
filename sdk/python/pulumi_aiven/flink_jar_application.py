@@ -103,10 +103,10 @@ class _FlinkJarApplicationState:
         Input properties used for looking up and filtering FlinkJarApplication resources.
 
         :param pulumi.Input[_builtins.str] application_id: Application ID.
-        :param pulumi.Input[Sequence[pulumi.Input['FlinkJarApplicationApplicationVersionArgs']]] application_versions: JarApplicationVersions.
+        :param pulumi.Input[Sequence[pulumi.Input['FlinkJarApplicationApplicationVersionArgs']]] application_versions: JarApplicationVersions
         :param pulumi.Input[_builtins.str] created_at: The creation timestamp of this entity in ISO 8601 format, always in UTC.
         :param pulumi.Input[_builtins.str] created_by: The creator of this entity.
-        :param pulumi.Input[Sequence[pulumi.Input['FlinkJarApplicationCurrentDeploymentArgs']]] current_deployments: Flink JarApplicationDeployment.
+        :param pulumi.Input[Sequence[pulumi.Input['FlinkJarApplicationCurrentDeploymentArgs']]] current_deployments: Flink JarApplicationDeployment
         :param pulumi.Input[_builtins.str] name: Application name. Maximum length: `128`.
         :param pulumi.Input[_builtins.str] project: Project name. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] service_name: Service name. Changing this property forces recreation of the resource.
@@ -152,7 +152,7 @@ class _FlinkJarApplicationState:
     @pulumi.getter(name="applicationVersions")
     def application_versions(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['FlinkJarApplicationApplicationVersionArgs']]]]:
         """
-        JarApplicationVersions.
+        JarApplicationVersions
         """
         return pulumi.get(self, "application_versions")
 
@@ -188,7 +188,7 @@ class _FlinkJarApplicationState:
     @pulumi.getter(name="currentDeployments")
     def current_deployments(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['FlinkJarApplicationCurrentDeploymentArgs']]]]:
         """
-        Flink JarApplicationDeployment.
+        Flink JarApplicationDeployment
         """
         return pulumi.get(self, "current_deployments")
 
@@ -278,7 +278,7 @@ class FlinkJarApplication(pulumi.CustomResource):
                  timeouts: pulumi.Input[Optional[Union['FlinkJarApplicationTimeoutsArgs', 'FlinkJarApplicationTimeoutsArgsDict', 'outputs.FlinkJarApplicationTimeouts']]] = None,
                  __props__=None):
         """
-        Creates and manages an [Aiven for Apache Flink® jar application](https://aiven.io/docs/products/flink/howto/create-jar-application). Requires the `Flink` service to have `flink_user_config.custom_code` enabled, which allows uploading and deploying custom JARs. If this resource is missing (for example, after a service power off), it's removed from the state and a new create plan is generated.
+        Creates and manages an [Aiven for Apache Flink® jar application](https://aiven.io/docs/products/flink/howto/create-jar-application). Requires the `Flink` service to have `flink_user_config.custom_code` enabled, which allows uploading and deploying custom JARs. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
 
         > **Beta resource in limited availability**
         This feature is in the limited availability stage and may change without notice. To enable this feature, contact the [sales team](http://aiven.io/contact). Once it's enabled, set the `PROVIDER_AIVEN_ENABLE_BETA` environment variable to use the resource.
@@ -304,6 +304,8 @@ class FlinkJarApplication(pulumi.CustomResource):
         ```sh
         $ pulumi import aiven:index/flinkJarApplication:FlinkJarApplication example PROJECT/SERVICE_NAME/APPLICATION_ID
         ```
+
+        With Terraform 1.12 or later, you can also import using resource identity:
 
 
         :param str resource_name: The name of the resource.
@@ -319,7 +321,7 @@ class FlinkJarApplication(pulumi.CustomResource):
                  args: FlinkJarApplicationArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Creates and manages an [Aiven for Apache Flink® jar application](https://aiven.io/docs/products/flink/howto/create-jar-application). Requires the `Flink` service to have `flink_user_config.custom_code` enabled, which allows uploading and deploying custom JARs. If this resource is missing (for example, after a service power off), it's removed from the state and a new create plan is generated.
+        Creates and manages an [Aiven for Apache Flink® jar application](https://aiven.io/docs/products/flink/howto/create-jar-application). Requires the `Flink` service to have `flink_user_config.custom_code` enabled, which allows uploading and deploying custom JARs. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
 
         > **Beta resource in limited availability**
         This feature is in the limited availability stage and may change without notice. To enable this feature, contact the [sales team](http://aiven.io/contact). Once it's enabled, set the `PROVIDER_AIVEN_ENABLE_BETA` environment variable to use the resource.
@@ -345,6 +347,8 @@ class FlinkJarApplication(pulumi.CustomResource):
         ```sh
         $ pulumi import aiven:index/flinkJarApplication:FlinkJarApplication example PROJECT/SERVICE_NAME/APPLICATION_ID
         ```
+
+        With Terraform 1.12 or later, you can also import using resource identity:
 
 
         :param str resource_name: The name of the resource.
@@ -419,10 +423,10 @@ class FlinkJarApplication(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] application_id: Application ID.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['FlinkJarApplicationApplicationVersionArgs', 'FlinkJarApplicationApplicationVersionArgsDict', 'outputs.FlinkJarApplicationApplicationVersion']]]] application_versions: JarApplicationVersions.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['FlinkJarApplicationApplicationVersionArgs', 'FlinkJarApplicationApplicationVersionArgsDict', 'outputs.FlinkJarApplicationApplicationVersion']]]] application_versions: JarApplicationVersions
         :param pulumi.Input[_builtins.str] created_at: The creation timestamp of this entity in ISO 8601 format, always in UTC.
         :param pulumi.Input[_builtins.str] created_by: The creator of this entity.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['FlinkJarApplicationCurrentDeploymentArgs', 'FlinkJarApplicationCurrentDeploymentArgsDict', 'outputs.FlinkJarApplicationCurrentDeployment']]]] current_deployments: Flink JarApplicationDeployment.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['FlinkJarApplicationCurrentDeploymentArgs', 'FlinkJarApplicationCurrentDeploymentArgsDict', 'outputs.FlinkJarApplicationCurrentDeployment']]]] current_deployments: Flink JarApplicationDeployment
         :param pulumi.Input[_builtins.str] name: Application name. Maximum length: `128`.
         :param pulumi.Input[_builtins.str] project: Project name. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] service_name: Service name. Changing this property forces recreation of the resource.
@@ -486,7 +490,7 @@ class FlinkJarApplication(pulumi.CustomResource):
     @pulumi.getter(name="applicationVersions")
     def application_versions(self) -> pulumi.Output[Sequence['outputs.FlinkJarApplicationApplicationVersion']]:
         """
-        JarApplicationVersions.
+        JarApplicationVersions
         """
         return pulumi.get(self, "application_versions")
 
@@ -510,7 +514,7 @@ class FlinkJarApplication(pulumi.CustomResource):
     @pulumi.getter(name="currentDeployments")
     def current_deployments(self) -> pulumi.Output[Sequence['outputs.FlinkJarApplicationCurrentDeployment']]:
         """
-        Flink JarApplicationDeployment.
+        Flink JarApplicationDeployment
         """
         return pulumi.get(self, "current_deployments")
 

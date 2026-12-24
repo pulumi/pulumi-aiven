@@ -35,14 +35,14 @@ public final class GetServiceListArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * List of services under the project.
+     * List of services under the project
      * 
      */
     @Import(name="services")
     private @Nullable Output<List<GetServiceListServiceArgs>> services;
 
     /**
-     * @return List of services under the project.
+     * @return List of services under the project
      * 
      */
     public Optional<Output<List<GetServiceListServiceArgs>>> services() {
@@ -104,7 +104,7 @@ public final class GetServiceListArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param services List of services under the project.
+         * @param services List of services under the project
          * 
          * @return builder
          * 
@@ -115,7 +115,7 @@ public final class GetServiceListArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param services List of services under the project.
+         * @param services List of services under the project
          * 
          * @return builder
          * 
@@ -125,7 +125,7 @@ public final class GetServiceListArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param services List of services under the project.
+         * @param services List of services under the project
          * 
          * @return builder
          * 

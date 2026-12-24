@@ -12,38 +12,38 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ServiceIntegrationEndpointExternalPrometheusUserConfig {
     /**
-     * @return Prometheus basic authentication password. Example: `fhyFNBjj3R`.
+     * @return Prometheus basic authentication password. Length must be between `8` and `256`. Example: `fhyFNBjj3R`.
      * 
      */
     private @Nullable String basicAuthPassword;
     /**
-     * @return Prometheus basic authentication username. Example: `prom4851`.
+     * @return Prometheus basic authentication username. Length must be between `5` and `32`. Must match pattern: `^[a-z0-9-{@literal @}_]{5,32}$`. Example: `prom4851`.
      * 
      */
     private @Nullable String basicAuthUsername;
     /**
-     * @return Prometheus enabled write endpoint. Example: `https://write.example.com/`.
+     * @return Prometheus enabled write endpoint. Maximum length: `2048`. Example: `https://write.example.com/`.
      * 
      */
     private @Nullable String serviceUri;
 
     private ServiceIntegrationEndpointExternalPrometheusUserConfig() {}
     /**
-     * @return Prometheus basic authentication password. Example: `fhyFNBjj3R`.
+     * @return Prometheus basic authentication password. Length must be between `8` and `256`. Example: `fhyFNBjj3R`.
      * 
      */
     public Optional<String> basicAuthPassword() {
         return Optional.ofNullable(this.basicAuthPassword);
     }
     /**
-     * @return Prometheus basic authentication username. Example: `prom4851`.
+     * @return Prometheus basic authentication username. Length must be between `5` and `32`. Must match pattern: `^[a-z0-9-{@literal @}_]{5,32}$`. Example: `prom4851`.
      * 
      */
     public Optional<String> basicAuthUsername() {
         return Optional.ofNullable(this.basicAuthUsername);
     }
     /**
-     * @return Prometheus enabled write endpoint. Example: `https://write.example.com/`.
+     * @return Prometheus enabled write endpoint. Maximum length: `2048`. Example: `https://write.example.com/`.
      * 
      */
     public Optional<String> serviceUri() {

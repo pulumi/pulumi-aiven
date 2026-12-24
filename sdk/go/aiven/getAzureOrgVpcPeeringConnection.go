@@ -29,8 +29,8 @@ import (
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := aiven.GetAzureOrgVpcPeeringConnection(ctx, &aiven.LookupAzureOrgVpcPeeringConnectionArgs{
 //				OrganizationId:      "org1a23f456789",
-//				OrganizationVpcId:   "1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d",
-//				AzureSubscriptionId: "12345678-1234-1234-1234-123456789012",
+//				OrganizationVpcId:   "1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d",
+//				AzureSubscriptionId: "1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d",
 //				VnetName:            "my-vnet",
 //				PeerResourceGroup:   "my-resource-group",
 //			}, nil)
@@ -77,9 +77,9 @@ type LookupAzureOrgVpcPeeringConnectionResult struct {
 	OrganizationId string `pulumi:"organizationId"`
 	// Organization VPC ID.
 	OrganizationVpcId string `pulumi:"organizationVpcId"`
-	// The ID of the Azure app that is allowed to create a peering to the Azure Virtual Network (VNet) in UUID4 format.
+	// Azure app registration id in UUID4 form that is allowed to create a peering to the peer vnet.
 	PeerAzureAppId string `pulumi:"peerAzureAppId"`
-	// The Azure tenant ID in UUID4 format.
+	// Azure tenant id in UUID4 form.
 	PeerAzureTenantId string `pulumi:"peerAzureTenantId"`
 	// The name of the Azure resource group associated with the VNet.
 	PeerResourceGroup string `pulumi:"peerResourceGroup"`
@@ -151,12 +151,12 @@ func (o LookupAzureOrgVpcPeeringConnectionResultOutput) OrganizationVpcId() pulu
 	return o.ApplyT(func(v LookupAzureOrgVpcPeeringConnectionResult) string { return v.OrganizationVpcId }).(pulumi.StringOutput)
 }
 
-// The ID of the Azure app that is allowed to create a peering to the Azure Virtual Network (VNet) in UUID4 format.
+// Azure app registration id in UUID4 form that is allowed to create a peering to the peer vnet.
 func (o LookupAzureOrgVpcPeeringConnectionResultOutput) PeerAzureAppId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupAzureOrgVpcPeeringConnectionResult) string { return v.PeerAzureAppId }).(pulumi.StringOutput)
 }
 
-// The Azure tenant ID in UUID4 format.
+// Azure tenant id in UUID4 form.
 func (o LookupAzureOrgVpcPeeringConnectionResultOutput) PeerAzureTenantId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupAzureOrgVpcPeeringConnectionResult) string { return v.PeerAzureTenantId }).(pulumi.StringOutput)
 }

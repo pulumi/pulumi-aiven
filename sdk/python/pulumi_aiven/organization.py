@@ -171,6 +171,8 @@ class Organization(pulumi.CustomResource):
         $ pulumi import aiven:index/organization:Organization example ORGANIZATION_ID
         ```
 
+        With Terraform 1.12 or later, you can also import using resource identity:
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -199,6 +201,8 @@ class Organization(pulumi.CustomResource):
         ```sh
         $ pulumi import aiven:index/organization:Organization example ORGANIZATION_ID
         ```
+
+        With Terraform 1.12 or later, you can also import using resource identity:
 
 
         :param str resource_name: The name of the resource.

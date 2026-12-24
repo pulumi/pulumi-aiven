@@ -16,7 +16,7 @@ import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
- * Creates and manages an [Aiven for Apache Flink® application](https://aiven.io/docs/products/flink/concepts/flink-applications). If this resource is missing (for example, after a service power off), it&#39;s removed from the state and a new create plan is generated.
+ * Creates and manages an [Aiven for Apache Flink® application](https://aiven.io/docs/products/flink/concepts/flink-applications). If a refresh can&#39;t find this resource, it&#39;s removed from the state and a new create plan is generated.
  * 
  * ## Example Usage
  * 
@@ -66,6 +66,8 @@ import javax.annotation.Nullable;
  * ```sh
  * $ pulumi import aiven:index/flinkApplication:FlinkApplication example PROJECT/SERVICE_NAME/APPLICATION_ID
  * ```
+ * 
+ * With Terraform 1.12 or later, you can also import using resource identity:
  * 
  */
 @ResourceType(type="aiven:index/flinkApplication:FlinkApplication")

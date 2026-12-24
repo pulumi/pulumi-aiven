@@ -63,14 +63,14 @@ public final class KafkaUserState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. &#39;unknown&#39; is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
+     * The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. `unknown` is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
      * 
      */
     @Import(name="passwordEncryptionType")
     private @Nullable Output<String> passwordEncryptionType;
 
     /**
-     * @return The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. &#39;unknown&#39; is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
+     * @return The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. `unknown` is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
      * 
      */
     public Optional<Output<String>> passwordEncryptionType() {
@@ -162,14 +162,14 @@ public final class KafkaUserState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Account username. Maximum length: `64`. Changing this property forces recreation of the resource.
+     * Service username. Maximum length: `64`. Changing this property forces recreation of the resource.
      * 
      */
     @Import(name="username")
     private @Nullable Output<String> username;
 
     /**
-     * @return Account username. Maximum length: `64`. Changing this property forces recreation of the resource.
+     * @return Service username. Maximum length: `64`. Changing this property forces recreation of the resource.
      * 
      */
     public Optional<Output<String>> username() {
@@ -274,7 +274,7 @@ public final class KafkaUserState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param passwordEncryptionType The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. &#39;unknown&#39; is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
+         * @param passwordEncryptionType The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. `unknown` is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
          * 
          * @return builder
          * 
@@ -285,7 +285,7 @@ public final class KafkaUserState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param passwordEncryptionType The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. &#39;unknown&#39; is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
+         * @param passwordEncryptionType The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. `unknown` is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
          * 
          * @return builder
          * 
@@ -411,7 +411,7 @@ public final class KafkaUserState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param username Account username. Maximum length: `64`. Changing this property forces recreation of the resource.
+         * @param username Service username. Maximum length: `64`. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -422,7 +422,7 @@ public final class KafkaUserState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param username Account username. Maximum length: `64`. Changing this property forces recreation of the resource.
+         * @param username Service username. Maximum length: `64`. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 

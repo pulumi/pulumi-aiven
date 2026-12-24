@@ -14,15 +14,15 @@ namespace Pulumi.Aiven.Outputs
     public sealed class ServiceIntegrationEndpointExternalAzureBlobStorageUserConfig
     {
         /// <summary>
-        /// Blob path. Example: `path/to/blob/file.csv`.
+        /// Blob path. Maximum length: `1024`. Example: `path/to/blob/file.csv`.
         /// </summary>
         public readonly string? BlobPath;
         /// <summary>
-        /// Azure Blob Storage connection string. Example: `AccountName=IDENT;AccountKey=SECRET`.
+        /// Azure Blob Storage connection string. Maximum length: `4096`. Must match pattern: `^([a-zA-Z0-9]+)=([^;]+)(?:;([a-zA-Z0-9]+)=([^;]+))*(;)?$`. Example: `AccountName=IDENT;AccountKey=SECRET`.
         /// </summary>
         public readonly string ConnectionString;
         /// <summary>
-        /// Container. Example: `container-dev`.
+        /// Container. Maximum length: `256`. Example: `container-dev`.
         /// </summary>
         public readonly string Container;
 

@@ -96,29 +96,230 @@ namespace Pulumi.Aiven
 
     public sealed class GetServiceIntegrationArgs : global::Pulumi.InvokeArgs
     {
-        /// <summary>
-        /// Destination service for the integration.
-        /// </summary>
-        [Input("destinationServiceName", required: true)]
-        public string DestinationServiceName { get; set; } = null!;
+        [Input("clickhouseCredentialsUserConfigs")]
+        private List<Inputs.GetServiceIntegrationClickhouseCredentialsUserConfigArgs>? _clickhouseCredentialsUserConfigs;
 
         /// <summary>
-        /// Type of the service integration. The possible values are `AlertTriageKafka`, `Alertmanager`, `Autoscaler`, `Caching`, `ClickhouseCredentials`, `ClickhouseKafka`, `ClickhousePostgresql`, `Dashboard`, `Datadog`, `DatahubMetadataIngestion`, `Datasource`, `DisasterRecovery`, `ExternalAwsCloudwatchLogs`, `ExternalAwsCloudwatchMetrics`, `ExternalElasticsearchLogs`, `ExternalGoogleCloudLogging`, `ExternalOpensearchLogs`, `Flink`, `FlinkExternalBigquery`, `FlinkExternalKafka`, `FlinkExternalPostgresql`, `InternalConnectivity`, `Jolokia`, `KafkaConnect`, `KafkaConnectPostgresql`, `KafkaLogs`, `KafkaMirrormaker`, `Logs`, `Metrics`, `OpensearchCrossClusterReplication`, `OpensearchCrossClusterSearch`, `Opentelemetry`, `PgForAnalyticsCredentials`, `PostgresqlClickhouseCdc`, `Prometheus`, `ReadReplica`, `Rsyslog`, `SchemaRegistryProxy`, `ServiceComposition`, `Stresstester`, `ThanosDistributedQuery`, `ThanosMigrate`, `ThanosObjectStorage`, `Thanoscompactor`, `Thanosquery`, `Thanosruler`, `Thanosstore`, `Vector` and `Vmalert`.
+        /// ClickhouseCredentials user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         /// </summary>
-        [Input("integrationType", required: true)]
-        public string IntegrationType { get; set; } = null!;
+        public List<Inputs.GetServiceIntegrationClickhouseCredentialsUserConfigArgs> ClickhouseCredentialsUserConfigs
+        {
+            get => _clickhouseCredentialsUserConfigs ?? (_clickhouseCredentialsUserConfigs = new List<Inputs.GetServiceIntegrationClickhouseCredentialsUserConfigArgs>());
+            set => _clickhouseCredentialsUserConfigs = value;
+        }
+
+        [Input("clickhouseKafkaUserConfigs")]
+        private List<Inputs.GetServiceIntegrationClickhouseKafkaUserConfigArgs>? _clickhouseKafkaUserConfigs;
 
         /// <summary>
-        /// Project the integration belongs to.
+        /// ClickhouseKafka user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+        /// </summary>
+        public List<Inputs.GetServiceIntegrationClickhouseKafkaUserConfigArgs> ClickhouseKafkaUserConfigs
+        {
+            get => _clickhouseKafkaUserConfigs ?? (_clickhouseKafkaUserConfigs = new List<Inputs.GetServiceIntegrationClickhouseKafkaUserConfigArgs>());
+            set => _clickhouseKafkaUserConfigs = value;
+        }
+
+        [Input("clickhousePostgresqlUserConfigs")]
+        private List<Inputs.GetServiceIntegrationClickhousePostgresqlUserConfigArgs>? _clickhousePostgresqlUserConfigs;
+
+        /// <summary>
+        /// ClickhousePostgresql user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+        /// </summary>
+        public List<Inputs.GetServiceIntegrationClickhousePostgresqlUserConfigArgs> ClickhousePostgresqlUserConfigs
+        {
+            get => _clickhousePostgresqlUserConfigs ?? (_clickhousePostgresqlUserConfigs = new List<Inputs.GetServiceIntegrationClickhousePostgresqlUserConfigArgs>());
+            set => _clickhousePostgresqlUserConfigs = value;
+        }
+
+        [Input("datadogUserConfigs")]
+        private List<Inputs.GetServiceIntegrationDatadogUserConfigArgs>? _datadogUserConfigs;
+
+        /// <summary>
+        /// Datadog user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+        /// </summary>
+        public List<Inputs.GetServiceIntegrationDatadogUserConfigArgs> DatadogUserConfigs
+        {
+            get => _datadogUserConfigs ?? (_datadogUserConfigs = new List<Inputs.GetServiceIntegrationDatadogUserConfigArgs>());
+            set => _datadogUserConfigs = value;
+        }
+
+        /// <summary>
+        /// Destination service name. Provide either `IntegrationId`, or all of `DestinationServiceName`, `IntegrationType` and `SourceServiceName` together.
+        /// </summary>
+        [Input("destinationServiceName")]
+        public string? DestinationServiceName { get; set; }
+
+        [Input("externalAwsCloudwatchLogsUserConfigs")]
+        private List<Inputs.GetServiceIntegrationExternalAwsCloudwatchLogsUserConfigArgs>? _externalAwsCloudwatchLogsUserConfigs;
+
+        /// <summary>
+        /// ExternalAwsCloudwatchLogs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+        /// </summary>
+        public List<Inputs.GetServiceIntegrationExternalAwsCloudwatchLogsUserConfigArgs> ExternalAwsCloudwatchLogsUserConfigs
+        {
+            get => _externalAwsCloudwatchLogsUserConfigs ?? (_externalAwsCloudwatchLogsUserConfigs = new List<Inputs.GetServiceIntegrationExternalAwsCloudwatchLogsUserConfigArgs>());
+            set => _externalAwsCloudwatchLogsUserConfigs = value;
+        }
+
+        [Input("externalAwsCloudwatchMetricsUserConfigs")]
+        private List<Inputs.GetServiceIntegrationExternalAwsCloudwatchMetricsUserConfigArgs>? _externalAwsCloudwatchMetricsUserConfigs;
+
+        /// <summary>
+        /// ExternalAwsCloudwatchMetrics user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+        /// </summary>
+        public List<Inputs.GetServiceIntegrationExternalAwsCloudwatchMetricsUserConfigArgs> ExternalAwsCloudwatchMetricsUserConfigs
+        {
+            get => _externalAwsCloudwatchMetricsUserConfigs ?? (_externalAwsCloudwatchMetricsUserConfigs = new List<Inputs.GetServiceIntegrationExternalAwsCloudwatchMetricsUserConfigArgs>());
+            set => _externalAwsCloudwatchMetricsUserConfigs = value;
+        }
+
+        [Input("externalElasticsearchLogsUserConfigs")]
+        private List<Inputs.GetServiceIntegrationExternalElasticsearchLogsUserConfigArgs>? _externalElasticsearchLogsUserConfigs;
+
+        /// <summary>
+        /// ExternalElasticsearchLogs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+        /// </summary>
+        public List<Inputs.GetServiceIntegrationExternalElasticsearchLogsUserConfigArgs> ExternalElasticsearchLogsUserConfigs
+        {
+            get => _externalElasticsearchLogsUserConfigs ?? (_externalElasticsearchLogsUserConfigs = new List<Inputs.GetServiceIntegrationExternalElasticsearchLogsUserConfigArgs>());
+            set => _externalElasticsearchLogsUserConfigs = value;
+        }
+
+        [Input("externalOpensearchLogsUserConfigs")]
+        private List<Inputs.GetServiceIntegrationExternalOpensearchLogsUserConfigArgs>? _externalOpensearchLogsUserConfigs;
+
+        /// <summary>
+        /// ExternalOpensearchLogs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+        /// </summary>
+        public List<Inputs.GetServiceIntegrationExternalOpensearchLogsUserConfigArgs> ExternalOpensearchLogsUserConfigs
+        {
+            get => _externalOpensearchLogsUserConfigs ?? (_externalOpensearchLogsUserConfigs = new List<Inputs.GetServiceIntegrationExternalOpensearchLogsUserConfigArgs>());
+            set => _externalOpensearchLogsUserConfigs = value;
+        }
+
+        [Input("flinkExternalPostgresqlUserConfigs")]
+        private List<Inputs.GetServiceIntegrationFlinkExternalPostgresqlUserConfigArgs>? _flinkExternalPostgresqlUserConfigs;
+
+        /// <summary>
+        /// FlinkExternalPostgresql user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+        /// </summary>
+        public List<Inputs.GetServiceIntegrationFlinkExternalPostgresqlUserConfigArgs> FlinkExternalPostgresqlUserConfigs
+        {
+            get => _flinkExternalPostgresqlUserConfigs ?? (_flinkExternalPostgresqlUserConfigs = new List<Inputs.GetServiceIntegrationFlinkExternalPostgresqlUserConfigArgs>());
+            set => _flinkExternalPostgresqlUserConfigs = value;
+        }
+
+        /// <summary>
+        /// Integration ID. Provide either `IntegrationId`, or all of `DestinationServiceName`, `IntegrationType` and `SourceServiceName` together.
+        /// </summary>
+        [Input("integrationId")]
+        public string? IntegrationId { get; set; }
+
+        /// <summary>
+        /// Service integration type. The possible values are `AlertTriageKafka`, `Alertmanager`, `Autoscaler`, `Caching`, `ClickhouseCredentials`, `ClickhouseKafka`, `ClickhousePostgresql`, `ContextCatalogPostgresql`, `Dashboard`, `Datadog`, `DatahubMetadataIngestion`, `Datasource`, `DisasterRecovery`, `ExternalAwsCloudwatchLogs`, `ExternalAwsCloudwatchMetrics`, `ExternalElasticsearchLogs`, `ExternalGoogleCloudLogging`, `ExternalOpensearchLogs`, `Flink`, `FlinkExternalBigquery`, `FlinkExternalKafka`, `FlinkExternalPostgresql`, `InternalConnectivity`, `Jolokia`, `KafkaConnect`, `KafkaConnectPostgresql`, `KafkaLogs`, `KafkaMirrormaker`, `Logs`, `Metrics`, `OpensearchCrossClusterReplication`, `OpensearchCrossClusterSearch`, `Opentelemetry`, `PgForAnalyticsCredentials`, `PostgresqlClickhouseCdc`, `Prometheus`, `ReadReplica`, `Rsyslog`, `SchemaRegistryProxy`, `ServiceComposition`, `Stresstester`, `ThanosDistributedQuery`, `ThanosMigrate`, `ThanosObjectStorage`, `Thanoscompactor`, `Thanosquery`, `Thanosruler`, `Thanosstore`, `Vector` and `Vmalert`. Provide either `IntegrationId`, or all of `DestinationServiceName`, `IntegrationType` and `SourceServiceName` together.
+        /// </summary>
+        [Input("integrationType")]
+        public string? IntegrationType { get; set; }
+
+        [Input("kafkaConnectUserConfigs")]
+        private List<Inputs.GetServiceIntegrationKafkaConnectUserConfigArgs>? _kafkaConnectUserConfigs;
+
+        /// <summary>
+        /// KafkaConnect user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+        /// </summary>
+        public List<Inputs.GetServiceIntegrationKafkaConnectUserConfigArgs> KafkaConnectUserConfigs
+        {
+            get => _kafkaConnectUserConfigs ?? (_kafkaConnectUserConfigs = new List<Inputs.GetServiceIntegrationKafkaConnectUserConfigArgs>());
+            set => _kafkaConnectUserConfigs = value;
+        }
+
+        [Input("kafkaLogsUserConfigs")]
+        private List<Inputs.GetServiceIntegrationKafkaLogsUserConfigArgs>? _kafkaLogsUserConfigs;
+
+        /// <summary>
+        /// KafkaLogs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+        /// </summary>
+        public List<Inputs.GetServiceIntegrationKafkaLogsUserConfigArgs> KafkaLogsUserConfigs
+        {
+            get => _kafkaLogsUserConfigs ?? (_kafkaLogsUserConfigs = new List<Inputs.GetServiceIntegrationKafkaLogsUserConfigArgs>());
+            set => _kafkaLogsUserConfigs = value;
+        }
+
+        [Input("kafkaMirrormakerUserConfigs")]
+        private List<Inputs.GetServiceIntegrationKafkaMirrormakerUserConfigArgs>? _kafkaMirrormakerUserConfigs;
+
+        /// <summary>
+        /// KafkaMirrormaker user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+        /// </summary>
+        public List<Inputs.GetServiceIntegrationKafkaMirrormakerUserConfigArgs> KafkaMirrormakerUserConfigs
+        {
+            get => _kafkaMirrormakerUserConfigs ?? (_kafkaMirrormakerUserConfigs = new List<Inputs.GetServiceIntegrationKafkaMirrormakerUserConfigArgs>());
+            set => _kafkaMirrormakerUserConfigs = value;
+        }
+
+        [Input("logsUserConfigs")]
+        private List<Inputs.GetServiceIntegrationLogsUserConfigArgs>? _logsUserConfigs;
+
+        /// <summary>
+        /// Logs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+        /// </summary>
+        public List<Inputs.GetServiceIntegrationLogsUserConfigArgs> LogsUserConfigs
+        {
+            get => _logsUserConfigs ?? (_logsUserConfigs = new List<Inputs.GetServiceIntegrationLogsUserConfigArgs>());
+            set => _logsUserConfigs = value;
+        }
+
+        [Input("metricsUserConfigs")]
+        private List<Inputs.GetServiceIntegrationMetricsUserConfigArgs>? _metricsUserConfigs;
+
+        /// <summary>
+        /// Metrics user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+        /// </summary>
+        public List<Inputs.GetServiceIntegrationMetricsUserConfigArgs> MetricsUserConfigs
+        {
+            get => _metricsUserConfigs ?? (_metricsUserConfigs = new List<Inputs.GetServiceIntegrationMetricsUserConfigArgs>());
+            set => _metricsUserConfigs = value;
+        }
+
+        /// <summary>
+        /// Project name.
         /// </summary>
         [Input("project", required: true)]
         public string Project { get; set; } = null!;
 
+        [Input("prometheusUserConfigs")]
+        private List<Inputs.GetServiceIntegrationPrometheusUserConfigArgs>? _prometheusUserConfigs;
+
         /// <summary>
-        /// Source service for the integration (if any)
+        /// Prometheus user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         /// </summary>
-        [Input("sourceServiceName", required: true)]
-        public string SourceServiceName { get; set; } = null!;
+        public List<Inputs.GetServiceIntegrationPrometheusUserConfigArgs> PrometheusUserConfigs
+        {
+            get => _prometheusUserConfigs ?? (_prometheusUserConfigs = new List<Inputs.GetServiceIntegrationPrometheusUserConfigArgs>());
+            set => _prometheusUserConfigs = value;
+        }
+
+        [Input("rsyslogUserConfigs")]
+        private List<Inputs.GetServiceIntegrationRsyslogUserConfigArgs>? _rsyslogUserConfigs;
+
+        /// <summary>
+        /// Rsyslog user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+        /// </summary>
+        public List<Inputs.GetServiceIntegrationRsyslogUserConfigArgs> RsyslogUserConfigs
+        {
+            get => _rsyslogUserConfigs ?? (_rsyslogUserConfigs = new List<Inputs.GetServiceIntegrationRsyslogUserConfigArgs>());
+            set => _rsyslogUserConfigs = value;
+        }
+
+        /// <summary>
+        /// Source service name. Provide either `IntegrationId`, or all of `DestinationServiceName`, `IntegrationType` and `SourceServiceName` together.
+        /// </summary>
+        [Input("sourceServiceName")]
+        public string? SourceServiceName { get; set; }
+
+        [Input("timeouts")]
+        public Inputs.GetServiceIntegrationTimeoutsArgs? Timeouts { get; set; }
 
         public GetServiceIntegrationArgs()
         {
@@ -128,29 +329,230 @@ namespace Pulumi.Aiven
 
     public sealed class GetServiceIntegrationInvokeArgs : global::Pulumi.InvokeArgs
     {
-        /// <summary>
-        /// Destination service for the integration.
-        /// </summary>
-        [Input("destinationServiceName", required: true)]
-        public Input<string> DestinationServiceName { get; set; } = null!;
+        [Input("clickhouseCredentialsUserConfigs")]
+        private InputList<Inputs.GetServiceIntegrationClickhouseCredentialsUserConfigInputArgs>? _clickhouseCredentialsUserConfigs;
 
         /// <summary>
-        /// Type of the service integration. The possible values are `AlertTriageKafka`, `Alertmanager`, `Autoscaler`, `Caching`, `ClickhouseCredentials`, `ClickhouseKafka`, `ClickhousePostgresql`, `Dashboard`, `Datadog`, `DatahubMetadataIngestion`, `Datasource`, `DisasterRecovery`, `ExternalAwsCloudwatchLogs`, `ExternalAwsCloudwatchMetrics`, `ExternalElasticsearchLogs`, `ExternalGoogleCloudLogging`, `ExternalOpensearchLogs`, `Flink`, `FlinkExternalBigquery`, `FlinkExternalKafka`, `FlinkExternalPostgresql`, `InternalConnectivity`, `Jolokia`, `KafkaConnect`, `KafkaConnectPostgresql`, `KafkaLogs`, `KafkaMirrormaker`, `Logs`, `Metrics`, `OpensearchCrossClusterReplication`, `OpensearchCrossClusterSearch`, `Opentelemetry`, `PgForAnalyticsCredentials`, `PostgresqlClickhouseCdc`, `Prometheus`, `ReadReplica`, `Rsyslog`, `SchemaRegistryProxy`, `ServiceComposition`, `Stresstester`, `ThanosDistributedQuery`, `ThanosMigrate`, `ThanosObjectStorage`, `Thanoscompactor`, `Thanosquery`, `Thanosruler`, `Thanosstore`, `Vector` and `Vmalert`.
+        /// ClickhouseCredentials user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         /// </summary>
-        [Input("integrationType", required: true)]
-        public Input<string> IntegrationType { get; set; } = null!;
+        public InputList<Inputs.GetServiceIntegrationClickhouseCredentialsUserConfigInputArgs> ClickhouseCredentialsUserConfigs
+        {
+            get => _clickhouseCredentialsUserConfigs ?? (_clickhouseCredentialsUserConfigs = new InputList<Inputs.GetServiceIntegrationClickhouseCredentialsUserConfigInputArgs>());
+            set => _clickhouseCredentialsUserConfigs = value;
+        }
+
+        [Input("clickhouseKafkaUserConfigs")]
+        private InputList<Inputs.GetServiceIntegrationClickhouseKafkaUserConfigInputArgs>? _clickhouseKafkaUserConfigs;
 
         /// <summary>
-        /// Project the integration belongs to.
+        /// ClickhouseKafka user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+        /// </summary>
+        public InputList<Inputs.GetServiceIntegrationClickhouseKafkaUserConfigInputArgs> ClickhouseKafkaUserConfigs
+        {
+            get => _clickhouseKafkaUserConfigs ?? (_clickhouseKafkaUserConfigs = new InputList<Inputs.GetServiceIntegrationClickhouseKafkaUserConfigInputArgs>());
+            set => _clickhouseKafkaUserConfigs = value;
+        }
+
+        [Input("clickhousePostgresqlUserConfigs")]
+        private InputList<Inputs.GetServiceIntegrationClickhousePostgresqlUserConfigInputArgs>? _clickhousePostgresqlUserConfigs;
+
+        /// <summary>
+        /// ClickhousePostgresql user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+        /// </summary>
+        public InputList<Inputs.GetServiceIntegrationClickhousePostgresqlUserConfigInputArgs> ClickhousePostgresqlUserConfigs
+        {
+            get => _clickhousePostgresqlUserConfigs ?? (_clickhousePostgresqlUserConfigs = new InputList<Inputs.GetServiceIntegrationClickhousePostgresqlUserConfigInputArgs>());
+            set => _clickhousePostgresqlUserConfigs = value;
+        }
+
+        [Input("datadogUserConfigs")]
+        private InputList<Inputs.GetServiceIntegrationDatadogUserConfigInputArgs>? _datadogUserConfigs;
+
+        /// <summary>
+        /// Datadog user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+        /// </summary>
+        public InputList<Inputs.GetServiceIntegrationDatadogUserConfigInputArgs> DatadogUserConfigs
+        {
+            get => _datadogUserConfigs ?? (_datadogUserConfigs = new InputList<Inputs.GetServiceIntegrationDatadogUserConfigInputArgs>());
+            set => _datadogUserConfigs = value;
+        }
+
+        /// <summary>
+        /// Destination service name. Provide either `IntegrationId`, or all of `DestinationServiceName`, `IntegrationType` and `SourceServiceName` together.
+        /// </summary>
+        [Input("destinationServiceName")]
+        public Input<string>? DestinationServiceName { get; set; }
+
+        [Input("externalAwsCloudwatchLogsUserConfigs")]
+        private InputList<Inputs.GetServiceIntegrationExternalAwsCloudwatchLogsUserConfigInputArgs>? _externalAwsCloudwatchLogsUserConfigs;
+
+        /// <summary>
+        /// ExternalAwsCloudwatchLogs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+        /// </summary>
+        public InputList<Inputs.GetServiceIntegrationExternalAwsCloudwatchLogsUserConfigInputArgs> ExternalAwsCloudwatchLogsUserConfigs
+        {
+            get => _externalAwsCloudwatchLogsUserConfigs ?? (_externalAwsCloudwatchLogsUserConfigs = new InputList<Inputs.GetServiceIntegrationExternalAwsCloudwatchLogsUserConfigInputArgs>());
+            set => _externalAwsCloudwatchLogsUserConfigs = value;
+        }
+
+        [Input("externalAwsCloudwatchMetricsUserConfigs")]
+        private InputList<Inputs.GetServiceIntegrationExternalAwsCloudwatchMetricsUserConfigInputArgs>? _externalAwsCloudwatchMetricsUserConfigs;
+
+        /// <summary>
+        /// ExternalAwsCloudwatchMetrics user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+        /// </summary>
+        public InputList<Inputs.GetServiceIntegrationExternalAwsCloudwatchMetricsUserConfigInputArgs> ExternalAwsCloudwatchMetricsUserConfigs
+        {
+            get => _externalAwsCloudwatchMetricsUserConfigs ?? (_externalAwsCloudwatchMetricsUserConfigs = new InputList<Inputs.GetServiceIntegrationExternalAwsCloudwatchMetricsUserConfigInputArgs>());
+            set => _externalAwsCloudwatchMetricsUserConfigs = value;
+        }
+
+        [Input("externalElasticsearchLogsUserConfigs")]
+        private InputList<Inputs.GetServiceIntegrationExternalElasticsearchLogsUserConfigInputArgs>? _externalElasticsearchLogsUserConfigs;
+
+        /// <summary>
+        /// ExternalElasticsearchLogs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+        /// </summary>
+        public InputList<Inputs.GetServiceIntegrationExternalElasticsearchLogsUserConfigInputArgs> ExternalElasticsearchLogsUserConfigs
+        {
+            get => _externalElasticsearchLogsUserConfigs ?? (_externalElasticsearchLogsUserConfigs = new InputList<Inputs.GetServiceIntegrationExternalElasticsearchLogsUserConfigInputArgs>());
+            set => _externalElasticsearchLogsUserConfigs = value;
+        }
+
+        [Input("externalOpensearchLogsUserConfigs")]
+        private InputList<Inputs.GetServiceIntegrationExternalOpensearchLogsUserConfigInputArgs>? _externalOpensearchLogsUserConfigs;
+
+        /// <summary>
+        /// ExternalOpensearchLogs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+        /// </summary>
+        public InputList<Inputs.GetServiceIntegrationExternalOpensearchLogsUserConfigInputArgs> ExternalOpensearchLogsUserConfigs
+        {
+            get => _externalOpensearchLogsUserConfigs ?? (_externalOpensearchLogsUserConfigs = new InputList<Inputs.GetServiceIntegrationExternalOpensearchLogsUserConfigInputArgs>());
+            set => _externalOpensearchLogsUserConfigs = value;
+        }
+
+        [Input("flinkExternalPostgresqlUserConfigs")]
+        private InputList<Inputs.GetServiceIntegrationFlinkExternalPostgresqlUserConfigInputArgs>? _flinkExternalPostgresqlUserConfigs;
+
+        /// <summary>
+        /// FlinkExternalPostgresql user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+        /// </summary>
+        public InputList<Inputs.GetServiceIntegrationFlinkExternalPostgresqlUserConfigInputArgs> FlinkExternalPostgresqlUserConfigs
+        {
+            get => _flinkExternalPostgresqlUserConfigs ?? (_flinkExternalPostgresqlUserConfigs = new InputList<Inputs.GetServiceIntegrationFlinkExternalPostgresqlUserConfigInputArgs>());
+            set => _flinkExternalPostgresqlUserConfigs = value;
+        }
+
+        /// <summary>
+        /// Integration ID. Provide either `IntegrationId`, or all of `DestinationServiceName`, `IntegrationType` and `SourceServiceName` together.
+        /// </summary>
+        [Input("integrationId")]
+        public Input<string>? IntegrationId { get; set; }
+
+        /// <summary>
+        /// Service integration type. The possible values are `AlertTriageKafka`, `Alertmanager`, `Autoscaler`, `Caching`, `ClickhouseCredentials`, `ClickhouseKafka`, `ClickhousePostgresql`, `ContextCatalogPostgresql`, `Dashboard`, `Datadog`, `DatahubMetadataIngestion`, `Datasource`, `DisasterRecovery`, `ExternalAwsCloudwatchLogs`, `ExternalAwsCloudwatchMetrics`, `ExternalElasticsearchLogs`, `ExternalGoogleCloudLogging`, `ExternalOpensearchLogs`, `Flink`, `FlinkExternalBigquery`, `FlinkExternalKafka`, `FlinkExternalPostgresql`, `InternalConnectivity`, `Jolokia`, `KafkaConnect`, `KafkaConnectPostgresql`, `KafkaLogs`, `KafkaMirrormaker`, `Logs`, `Metrics`, `OpensearchCrossClusterReplication`, `OpensearchCrossClusterSearch`, `Opentelemetry`, `PgForAnalyticsCredentials`, `PostgresqlClickhouseCdc`, `Prometheus`, `ReadReplica`, `Rsyslog`, `SchemaRegistryProxy`, `ServiceComposition`, `Stresstester`, `ThanosDistributedQuery`, `ThanosMigrate`, `ThanosObjectStorage`, `Thanoscompactor`, `Thanosquery`, `Thanosruler`, `Thanosstore`, `Vector` and `Vmalert`. Provide either `IntegrationId`, or all of `DestinationServiceName`, `IntegrationType` and `SourceServiceName` together.
+        /// </summary>
+        [Input("integrationType")]
+        public Input<string>? IntegrationType { get; set; }
+
+        [Input("kafkaConnectUserConfigs")]
+        private InputList<Inputs.GetServiceIntegrationKafkaConnectUserConfigInputArgs>? _kafkaConnectUserConfigs;
+
+        /// <summary>
+        /// KafkaConnect user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+        /// </summary>
+        public InputList<Inputs.GetServiceIntegrationKafkaConnectUserConfigInputArgs> KafkaConnectUserConfigs
+        {
+            get => _kafkaConnectUserConfigs ?? (_kafkaConnectUserConfigs = new InputList<Inputs.GetServiceIntegrationKafkaConnectUserConfigInputArgs>());
+            set => _kafkaConnectUserConfigs = value;
+        }
+
+        [Input("kafkaLogsUserConfigs")]
+        private InputList<Inputs.GetServiceIntegrationKafkaLogsUserConfigInputArgs>? _kafkaLogsUserConfigs;
+
+        /// <summary>
+        /// KafkaLogs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+        /// </summary>
+        public InputList<Inputs.GetServiceIntegrationKafkaLogsUserConfigInputArgs> KafkaLogsUserConfigs
+        {
+            get => _kafkaLogsUserConfigs ?? (_kafkaLogsUserConfigs = new InputList<Inputs.GetServiceIntegrationKafkaLogsUserConfigInputArgs>());
+            set => _kafkaLogsUserConfigs = value;
+        }
+
+        [Input("kafkaMirrormakerUserConfigs")]
+        private InputList<Inputs.GetServiceIntegrationKafkaMirrormakerUserConfigInputArgs>? _kafkaMirrormakerUserConfigs;
+
+        /// <summary>
+        /// KafkaMirrormaker user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+        /// </summary>
+        public InputList<Inputs.GetServiceIntegrationKafkaMirrormakerUserConfigInputArgs> KafkaMirrormakerUserConfigs
+        {
+            get => _kafkaMirrormakerUserConfigs ?? (_kafkaMirrormakerUserConfigs = new InputList<Inputs.GetServiceIntegrationKafkaMirrormakerUserConfigInputArgs>());
+            set => _kafkaMirrormakerUserConfigs = value;
+        }
+
+        [Input("logsUserConfigs")]
+        private InputList<Inputs.GetServiceIntegrationLogsUserConfigInputArgs>? _logsUserConfigs;
+
+        /// <summary>
+        /// Logs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+        /// </summary>
+        public InputList<Inputs.GetServiceIntegrationLogsUserConfigInputArgs> LogsUserConfigs
+        {
+            get => _logsUserConfigs ?? (_logsUserConfigs = new InputList<Inputs.GetServiceIntegrationLogsUserConfigInputArgs>());
+            set => _logsUserConfigs = value;
+        }
+
+        [Input("metricsUserConfigs")]
+        private InputList<Inputs.GetServiceIntegrationMetricsUserConfigInputArgs>? _metricsUserConfigs;
+
+        /// <summary>
+        /// Metrics user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+        /// </summary>
+        public InputList<Inputs.GetServiceIntegrationMetricsUserConfigInputArgs> MetricsUserConfigs
+        {
+            get => _metricsUserConfigs ?? (_metricsUserConfigs = new InputList<Inputs.GetServiceIntegrationMetricsUserConfigInputArgs>());
+            set => _metricsUserConfigs = value;
+        }
+
+        /// <summary>
+        /// Project name.
         /// </summary>
         [Input("project", required: true)]
         public Input<string> Project { get; set; } = null!;
 
+        [Input("prometheusUserConfigs")]
+        private InputList<Inputs.GetServiceIntegrationPrometheusUserConfigInputArgs>? _prometheusUserConfigs;
+
         /// <summary>
-        /// Source service for the integration (if any)
+        /// Prometheus user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         /// </summary>
-        [Input("sourceServiceName", required: true)]
-        public Input<string> SourceServiceName { get; set; } = null!;
+        public InputList<Inputs.GetServiceIntegrationPrometheusUserConfigInputArgs> PrometheusUserConfigs
+        {
+            get => _prometheusUserConfigs ?? (_prometheusUserConfigs = new InputList<Inputs.GetServiceIntegrationPrometheusUserConfigInputArgs>());
+            set => _prometheusUserConfigs = value;
+        }
+
+        [Input("rsyslogUserConfigs")]
+        private InputList<Inputs.GetServiceIntegrationRsyslogUserConfigInputArgs>? _rsyslogUserConfigs;
+
+        /// <summary>
+        /// Rsyslog user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+        /// </summary>
+        public InputList<Inputs.GetServiceIntegrationRsyslogUserConfigInputArgs> RsyslogUserConfigs
+        {
+            get => _rsyslogUserConfigs ?? (_rsyslogUserConfigs = new InputList<Inputs.GetServiceIntegrationRsyslogUserConfigInputArgs>());
+            set => _rsyslogUserConfigs = value;
+        }
+
+        /// <summary>
+        /// Source service name. Provide either `IntegrationId`, or all of `DestinationServiceName`, `IntegrationType` and `SourceServiceName` together.
+        /// </summary>
+        [Input("sourceServiceName")]
+        public Input<string>? SourceServiceName { get; set; }
+
+        [Input("timeouts")]
+        public Input<Inputs.GetServiceIntegrationTimeoutsInputArgs>? Timeouts { get; set; }
 
         public GetServiceIntegrationInvokeArgs()
         {
@@ -162,6 +564,10 @@ namespace Pulumi.Aiven
     [OutputType]
     public sealed class GetServiceIntegrationResult
     {
+        /// <summary>
+        /// True when integration is active.
+        /// </summary>
+        public readonly bool Active;
         /// <summary>
         /// ClickhouseCredentials user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         /// </summary>
@@ -179,17 +585,29 @@ namespace Pulumi.Aiven
         /// </summary>
         public readonly ImmutableArray<Outputs.GetServiceIntegrationDatadogUserConfigResult> DatadogUserConfigs;
         /// <summary>
-        /// Destination endpoint for the integration.
+        /// Description of the integration.
+        /// </summary>
+        public readonly string Description;
+        /// <summary>
+        /// Integration destination endpoint ID. The field conflicts with `DestinationServiceName`.
         /// </summary>
         public readonly string DestinationEndpointId;
         /// <summary>
-        /// Destination service for the integration.
+        /// Destination endpoint name.
+        /// </summary>
+        public readonly string DestinationEndpointName;
+        /// <summary>
+        /// Destination service name. Provide either `IntegrationId`, or all of `DestinationServiceName`, `IntegrationType` and `SourceServiceName` together.
         /// </summary>
         public readonly string DestinationServiceName;
         /// <summary>
-        /// Destination service project name
+        /// Destination service project name. Defaults to `Project`.
         /// </summary>
         public readonly string DestinationServiceProject;
+        /// <summary>
+        /// Service type code.
+        /// </summary>
+        public readonly string DestinationServiceType;
         /// <summary>
         /// ExternalAwsCloudwatchLogs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         /// </summary>
@@ -211,15 +629,15 @@ namespace Pulumi.Aiven
         /// </summary>
         public readonly ImmutableArray<Outputs.GetServiceIntegrationFlinkExternalPostgresqlUserConfigResult> FlinkExternalPostgresqlUserConfigs;
         /// <summary>
-        /// The provider-assigned unique ID for this managed resource.
+        /// Resource ID composed as: `project/integration_id`.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The ID of the Aiven service integration.
+        /// Integration ID. Provide either `IntegrationId`, or all of `DestinationServiceName`, `IntegrationType` and `SourceServiceName` together.
         /// </summary>
         public readonly string IntegrationId;
         /// <summary>
-        /// Type of the service integration. The possible values are `AlertTriageKafka`, `Alertmanager`, `Autoscaler`, `Caching`, `ClickhouseCredentials`, `ClickhouseKafka`, `ClickhousePostgresql`, `Dashboard`, `Datadog`, `DatahubMetadataIngestion`, `Datasource`, `DisasterRecovery`, `ExternalAwsCloudwatchLogs`, `ExternalAwsCloudwatchMetrics`, `ExternalElasticsearchLogs`, `ExternalGoogleCloudLogging`, `ExternalOpensearchLogs`, `Flink`, `FlinkExternalBigquery`, `FlinkExternalKafka`, `FlinkExternalPostgresql`, `InternalConnectivity`, `Jolokia`, `KafkaConnect`, `KafkaConnectPostgresql`, `KafkaLogs`, `KafkaMirrormaker`, `Logs`, `Metrics`, `OpensearchCrossClusterReplication`, `OpensearchCrossClusterSearch`, `Opentelemetry`, `PgForAnalyticsCredentials`, `PostgresqlClickhouseCdc`, `Prometheus`, `ReadReplica`, `Rsyslog`, `SchemaRegistryProxy`, `ServiceComposition`, `Stresstester`, `ThanosDistributedQuery`, `ThanosMigrate`, `ThanosObjectStorage`, `Thanoscompactor`, `Thanosquery`, `Thanosruler`, `Thanosstore`, `Vector` and `Vmalert`.
+        /// Service integration type. The possible values are `AlertTriageKafka`, `Alertmanager`, `Autoscaler`, `Caching`, `ClickhouseCredentials`, `ClickhouseKafka`, `ClickhousePostgresql`, `ContextCatalogPostgresql`, `Dashboard`, `Datadog`, `DatahubMetadataIngestion`, `Datasource`, `DisasterRecovery`, `ExternalAwsCloudwatchLogs`, `ExternalAwsCloudwatchMetrics`, `ExternalElasticsearchLogs`, `ExternalGoogleCloudLogging`, `ExternalOpensearchLogs`, `Flink`, `FlinkExternalBigquery`, `FlinkExternalKafka`, `FlinkExternalPostgresql`, `InternalConnectivity`, `Jolokia`, `KafkaConnect`, `KafkaConnectPostgresql`, `KafkaLogs`, `KafkaMirrormaker`, `Logs`, `Metrics`, `OpensearchCrossClusterReplication`, `OpensearchCrossClusterSearch`, `Opentelemetry`, `PgForAnalyticsCredentials`, `PostgresqlClickhouseCdc`, `Prometheus`, `ReadReplica`, `Rsyslog`, `SchemaRegistryProxy`, `ServiceComposition`, `Stresstester`, `ThanosDistributedQuery`, `ThanosMigrate`, `ThanosObjectStorage`, `Thanoscompactor`, `Thanosquery`, `Thanosruler`, `Thanosstore`, `Vector` and `Vmalert`. Provide either `IntegrationId`, or all of `DestinationServiceName`, `IntegrationType` and `SourceServiceName` together.
         /// </summary>
         public readonly string IntegrationType;
         /// <summary>
@@ -243,7 +661,7 @@ namespace Pulumi.Aiven
         /// </summary>
         public readonly ImmutableArray<Outputs.GetServiceIntegrationMetricsUserConfigResult> MetricsUserConfigs;
         /// <summary>
-        /// Project the integration belongs to.
+        /// Project name.
         /// </summary>
         public readonly string Project;
         /// <summary>
@@ -255,20 +673,31 @@ namespace Pulumi.Aiven
         /// </summary>
         public readonly ImmutableArray<Outputs.GetServiceIntegrationRsyslogUserConfigResult> RsyslogUserConfigs;
         /// <summary>
-        /// Source endpoint for the integration.
+        /// Integration source endpoint ID. The field conflicts with `SourceServiceName`.
         /// </summary>
         public readonly string SourceEndpointId;
         /// <summary>
-        /// Source service for the integration (if any)
+        /// Source endpoint name.
+        /// </summary>
+        public readonly string SourceEndpointName;
+        /// <summary>
+        /// Source service name. Provide either `IntegrationId`, or all of `DestinationServiceName`, `IntegrationType` and `SourceServiceName` together.
         /// </summary>
         public readonly string SourceServiceName;
         /// <summary>
-        /// Source service project name
+        /// Source service project name. Defaults to `Project`.
         /// </summary>
         public readonly string SourceServiceProject;
+        /// <summary>
+        /// Service type code.
+        /// </summary>
+        public readonly string SourceServiceType;
+        public readonly Outputs.GetServiceIntegrationTimeoutsResult? Timeouts;
 
         [OutputConstructor]
         private GetServiceIntegrationResult(
+            bool active,
+
             ImmutableArray<Outputs.GetServiceIntegrationClickhouseCredentialsUserConfigResult> clickhouseCredentialsUserConfigs,
 
             ImmutableArray<Outputs.GetServiceIntegrationClickhouseKafkaUserConfigResult> clickhouseKafkaUserConfigs,
@@ -277,11 +706,17 @@ namespace Pulumi.Aiven
 
             ImmutableArray<Outputs.GetServiceIntegrationDatadogUserConfigResult> datadogUserConfigs,
 
+            string description,
+
             string destinationEndpointId,
+
+            string destinationEndpointName,
 
             string destinationServiceName,
 
             string destinationServiceProject,
+
+            string destinationServiceType,
 
             ImmutableArray<Outputs.GetServiceIntegrationExternalAwsCloudwatchLogsUserConfigResult> externalAwsCloudwatchLogsUserConfigs,
 
@@ -317,17 +752,27 @@ namespace Pulumi.Aiven
 
             string sourceEndpointId,
 
+            string sourceEndpointName,
+
             string sourceServiceName,
 
-            string sourceServiceProject)
+            string sourceServiceProject,
+
+            string sourceServiceType,
+
+            Outputs.GetServiceIntegrationTimeoutsResult? timeouts)
         {
+            Active = active;
             ClickhouseCredentialsUserConfigs = clickhouseCredentialsUserConfigs;
             ClickhouseKafkaUserConfigs = clickhouseKafkaUserConfigs;
             ClickhousePostgresqlUserConfigs = clickhousePostgresqlUserConfigs;
             DatadogUserConfigs = datadogUserConfigs;
+            Description = description;
             DestinationEndpointId = destinationEndpointId;
+            DestinationEndpointName = destinationEndpointName;
             DestinationServiceName = destinationServiceName;
             DestinationServiceProject = destinationServiceProject;
+            DestinationServiceType = destinationServiceType;
             ExternalAwsCloudwatchLogsUserConfigs = externalAwsCloudwatchLogsUserConfigs;
             ExternalAwsCloudwatchMetricsUserConfigs = externalAwsCloudwatchMetricsUserConfigs;
             ExternalElasticsearchLogsUserConfigs = externalElasticsearchLogsUserConfigs;
@@ -345,8 +790,11 @@ namespace Pulumi.Aiven
             PrometheusUserConfigs = prometheusUserConfigs;
             RsyslogUserConfigs = rsyslogUserConfigs;
             SourceEndpointId = sourceEndpointId;
+            SourceEndpointName = sourceEndpointName;
             SourceServiceName = sourceServiceName;
             SourceServiceProject = sourceServiceProject;
+            SourceServiceType = sourceServiceType;
+            Timeouts = timeouts;
         }
     }
 }

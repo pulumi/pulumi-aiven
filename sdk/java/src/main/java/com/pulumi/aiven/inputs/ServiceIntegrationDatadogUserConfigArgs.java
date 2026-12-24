@@ -38,14 +38,14 @@ public final class ServiceIntegrationDatadogUserConfigArgs extends com.pulumi.re
     }
 
     /**
-     * Enable collection of PL/pgSQL function metrics from pg*stat*user_functions. Requires `trackFunctions` to be set to `pl` or `all` in the service configuration.
+     * Enable collection of PL/pgSQL function metrics from `pgStatUserFunctions`. Requires `trackFunctions` to be set to `pl` or `all` in the service configuration.
      * 
      */
     @Import(name="datadogFunctionMetricsEnabled")
     private @Nullable Output<Boolean> datadogFunctionMetricsEnabled;
 
     /**
-     * @return Enable collection of PL/pgSQL function metrics from pg*stat*user_functions. Requires `trackFunctions` to be set to `pl` or `all` in the service configuration.
+     * @return Enable collection of PL/pgSQL function metrics from `pgStatUserFunctions`. Requires `trackFunctions` to be set to `pl` or `all` in the service configuration.
      * 
      */
     public Optional<Output<Boolean>> datadogFunctionMetricsEnabled() {
@@ -53,14 +53,14 @@ public final class ServiceIntegrationDatadogUserConfigArgs extends com.pulumi.re
     }
 
     /**
-     * Database the Datadog PostgreSQL check connects to. Relation metrics are collected only from this database. The main service database is used when unset. Database Monitoring collects query statistics from every database regardless of this option. Example: `defaultdb`.
+     * Database the Datadog PostgreSQL check connects to. Relation metrics are collected only from this database. The main service database is used when unset. Database Monitoring collects query statistics from every database regardless of this option. Maximum length: `63`. Must match pattern: `^[_A-Za-z0-9][-_A-Za-z0-9]{0,62}$`. Example: `defaultdb`.
      * 
      */
     @Import(name="datadogPgDbname")
     private @Nullable Output<String> datadogPgDbname;
 
     /**
-     * @return Database the Datadog PostgreSQL check connects to. Relation metrics are collected only from this database. The main service database is used when unset. Database Monitoring collects query statistics from every database regardless of this option. Example: `defaultdb`.
+     * @return Database the Datadog PostgreSQL check connects to. Relation metrics are collected only from this database. The main service database is used when unset. Database Monitoring collects query statistics from every database regardless of this option. Maximum length: `63`. Must match pattern: `^[_A-Za-z0-9][-_A-Za-z0-9]{0,62}$`. Example: `defaultdb`.
      * 
      */
     public Optional<Output<String>> datadogPgDbname() {
@@ -173,14 +173,14 @@ public final class ServiceIntegrationDatadogUserConfigArgs extends com.pulumi.re
     }
 
     /**
-     * List of custom metrics.
+     * List of custom metrics. The possible values are `kafka.log.log_end_offset`, `kafka.log.log_size` and `kafka.log.log_start_offset`.
      * 
      */
     @Import(name="kafkaCustomMetrics")
     private @Nullable Output<List<String>> kafkaCustomMetrics;
 
     /**
-     * @return List of custom metrics.
+     * @return List of custom metrics. The possible values are `kafka.log.log_end_offset`, `kafka.log.log_size` and `kafka.log.log_start_offset`.
      * 
      */
     public Optional<Output<List<String>>> kafkaCustomMetrics() {
@@ -188,14 +188,14 @@ public final class ServiceIntegrationDatadogUserConfigArgs extends com.pulumi.re
     }
 
     /**
-     * Maximum number of JMX metrics to send. Example: `2000`.
+     * Maximum number of JMX metrics to send. Value must be between `10` and `100000`. Example: `2000`.
      * 
      */
     @Import(name="maxJmxMetrics")
     private @Nullable Output<Integer> maxJmxMetrics;
 
     /**
-     * @return Maximum number of JMX metrics to send. Example: `2000`.
+     * @return Maximum number of JMX metrics to send. Value must be between `10` and `100000`. Example: `2000`.
      * 
      */
     public Optional<Output<Integer>> maxJmxMetrics() {
@@ -203,14 +203,14 @@ public final class ServiceIntegrationDatadogUserConfigArgs extends com.pulumi.re
     }
 
     /**
-     * List of custom metrics.
+     * List of custom metrics. The possible value is `kafka_mirrormaker_summary.replication_lag`.
      * 
      */
     @Import(name="mirrormakerCustomMetrics")
     private @Nullable Output<List<String>> mirrormakerCustomMetrics;
 
     /**
-     * @return List of custom metrics.
+     * @return List of custom metrics. The possible value is `kafka_mirrormaker_summary.replication_lag`.
      * 
      */
     public Optional<Output<List<String>>> mirrormakerCustomMetrics() {
@@ -307,7 +307,7 @@ public final class ServiceIntegrationDatadogUserConfigArgs extends com.pulumi.re
         }
 
         /**
-         * @param datadogFunctionMetricsEnabled Enable collection of PL/pgSQL function metrics from pg*stat*user_functions. Requires `trackFunctions` to be set to `pl` or `all` in the service configuration.
+         * @param datadogFunctionMetricsEnabled Enable collection of PL/pgSQL function metrics from `pgStatUserFunctions`. Requires `trackFunctions` to be set to `pl` or `all` in the service configuration.
          * 
          * @return builder
          * 
@@ -318,7 +318,7 @@ public final class ServiceIntegrationDatadogUserConfigArgs extends com.pulumi.re
         }
 
         /**
-         * @param datadogFunctionMetricsEnabled Enable collection of PL/pgSQL function metrics from pg*stat*user_functions. Requires `trackFunctions` to be set to `pl` or `all` in the service configuration.
+         * @param datadogFunctionMetricsEnabled Enable collection of PL/pgSQL function metrics from `pgStatUserFunctions`. Requires `trackFunctions` to be set to `pl` or `all` in the service configuration.
          * 
          * @return builder
          * 
@@ -328,7 +328,7 @@ public final class ServiceIntegrationDatadogUserConfigArgs extends com.pulumi.re
         }
 
         /**
-         * @param datadogPgDbname Database the Datadog PostgreSQL check connects to. Relation metrics are collected only from this database. The main service database is used when unset. Database Monitoring collects query statistics from every database regardless of this option. Example: `defaultdb`.
+         * @param datadogPgDbname Database the Datadog PostgreSQL check connects to. Relation metrics are collected only from this database. The main service database is used when unset. Database Monitoring collects query statistics from every database regardless of this option. Maximum length: `63`. Must match pattern: `^[_A-Za-z0-9][-_A-Za-z0-9]{0,62}$`. Example: `defaultdb`.
          * 
          * @return builder
          * 
@@ -339,7 +339,7 @@ public final class ServiceIntegrationDatadogUserConfigArgs extends com.pulumi.re
         }
 
         /**
-         * @param datadogPgDbname Database the Datadog PostgreSQL check connects to. Relation metrics are collected only from this database. The main service database is used when unset. Database Monitoring collects query statistics from every database regardless of this option. Example: `defaultdb`.
+         * @param datadogPgDbname Database the Datadog PostgreSQL check connects to. Relation metrics are collected only from this database. The main service database is used when unset. Database Monitoring collects query statistics from every database regardless of this option. Maximum length: `63`. Must match pattern: `^[_A-Za-z0-9][-_A-Za-z0-9]{0,62}$`. Example: `defaultdb`.
          * 
          * @return builder
          * 
@@ -556,7 +556,7 @@ public final class ServiceIntegrationDatadogUserConfigArgs extends com.pulumi.re
         }
 
         /**
-         * @param kafkaCustomMetrics List of custom metrics.
+         * @param kafkaCustomMetrics List of custom metrics. The possible values are `kafka.log.log_end_offset`, `kafka.log.log_size` and `kafka.log.log_start_offset`.
          * 
          * @return builder
          * 
@@ -567,7 +567,7 @@ public final class ServiceIntegrationDatadogUserConfigArgs extends com.pulumi.re
         }
 
         /**
-         * @param kafkaCustomMetrics List of custom metrics.
+         * @param kafkaCustomMetrics List of custom metrics. The possible values are `kafka.log.log_end_offset`, `kafka.log.log_size` and `kafka.log.log_start_offset`.
          * 
          * @return builder
          * 
@@ -577,7 +577,7 @@ public final class ServiceIntegrationDatadogUserConfigArgs extends com.pulumi.re
         }
 
         /**
-         * @param kafkaCustomMetrics List of custom metrics.
+         * @param kafkaCustomMetrics List of custom metrics. The possible values are `kafka.log.log_end_offset`, `kafka.log.log_size` and `kafka.log.log_start_offset`.
          * 
          * @return builder
          * 
@@ -587,7 +587,7 @@ public final class ServiceIntegrationDatadogUserConfigArgs extends com.pulumi.re
         }
 
         /**
-         * @param maxJmxMetrics Maximum number of JMX metrics to send. Example: `2000`.
+         * @param maxJmxMetrics Maximum number of JMX metrics to send. Value must be between `10` and `100000`. Example: `2000`.
          * 
          * @return builder
          * 
@@ -598,7 +598,7 @@ public final class ServiceIntegrationDatadogUserConfigArgs extends com.pulumi.re
         }
 
         /**
-         * @param maxJmxMetrics Maximum number of JMX metrics to send. Example: `2000`.
+         * @param maxJmxMetrics Maximum number of JMX metrics to send. Value must be between `10` and `100000`. Example: `2000`.
          * 
          * @return builder
          * 
@@ -608,7 +608,7 @@ public final class ServiceIntegrationDatadogUserConfigArgs extends com.pulumi.re
         }
 
         /**
-         * @param mirrormakerCustomMetrics List of custom metrics.
+         * @param mirrormakerCustomMetrics List of custom metrics. The possible value is `kafka_mirrormaker_summary.replication_lag`.
          * 
          * @return builder
          * 
@@ -619,7 +619,7 @@ public final class ServiceIntegrationDatadogUserConfigArgs extends com.pulumi.re
         }
 
         /**
-         * @param mirrormakerCustomMetrics List of custom metrics.
+         * @param mirrormakerCustomMetrics List of custom metrics. The possible value is `kafka_mirrormaker_summary.replication_lag`.
          * 
          * @return builder
          * 
@@ -629,7 +629,7 @@ public final class ServiceIntegrationDatadogUserConfigArgs extends com.pulumi.re
         }
 
         /**
-         * @param mirrormakerCustomMetrics List of custom metrics.
+         * @param mirrormakerCustomMetrics List of custom metrics. The possible value is `kafka_mirrormaker_summary.replication_lag`.
          * 
          * @return builder
          * 

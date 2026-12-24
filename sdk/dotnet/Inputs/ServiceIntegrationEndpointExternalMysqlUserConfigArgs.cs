@@ -13,7 +13,7 @@ namespace Pulumi.Aiven.Inputs
     public sealed class ServiceIntegrationEndpointExternalMysqlUserConfigArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Hostname or IP address of the server. Example: `my.server.com`.
+        /// Hostname or IP address of the server. Maximum length: `255`. Example: `my.server.com`.
         /// </summary>
         [Input("host", required: true)]
         public Input<string> Host { get; set; } = null!;
@@ -22,7 +22,7 @@ namespace Pulumi.Aiven.Inputs
         private Input<string>? _password;
 
         /// <summary>
-        /// Password. Example: `jjKk45Nnd`.
+        /// Password. Maximum length: `256`. Example: `jjKk45Nnd`.
         /// </summary>
         public Input<string>? Password
         {
@@ -35,19 +35,19 @@ namespace Pulumi.Aiven.Inputs
         }
 
         /// <summary>
-        /// Port number of the server. Example: `5432`.
+        /// Port number of the server. Value must be between `1` and `65535`. Example: `5432`.
         /// </summary>
         [Input("port", required: true)]
         public Input<int> Port { get; set; } = null!;
 
         /// <summary>
-        /// Enum: `verify-full`. SSL Mode. Default: `verify-full`.
+        /// SSL Mode. The possible value is `verify-full`. The default value is `verify-full`.
         /// </summary>
         [Input("sslMode")]
         public Input<string>? SslMode { get; set; }
 
         /// <summary>
-        /// SSL Root Cert. Example: `-----BEGIN CERTIFICATE-----
+        /// SSL Root Cert. Maximum length: `16384`. Example: `-----BEGIN CERTIFICATE-----
         /// ...
         /// -----END CERTIFICATE-----
         /// `.
@@ -56,7 +56,7 @@ namespace Pulumi.Aiven.Inputs
         public Input<string>? SslRootCert { get; set; }
 
         /// <summary>
-        /// User name. Example: `Myname`.
+        /// User name. Maximum length: `256`. Example: `Myname`.
         /// </summary>
         [Input("username", required: true)]
         public Input<string> Username { get; set; } = null!;

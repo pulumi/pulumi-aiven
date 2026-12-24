@@ -43,7 +43,7 @@ namespace Pulumi.Aiven
         private List<Inputs.GetServicePlanListServicePlanArgs>? _servicePlans;
 
         /// <summary>
-        /// List of plans available for this type of service.
+        /// List of plans available for this type of service
         /// </summary>
         public List<Inputs.GetServicePlanListServicePlanArgs> ServicePlans
         {
@@ -78,7 +78,7 @@ namespace Pulumi.Aiven
         private InputList<Inputs.GetServicePlanListServicePlanInputArgs>? _servicePlans;
 
         /// <summary>
-        /// List of plans available for this type of service.
+        /// List of plans available for this type of service
         /// </summary>
         public InputList<Inputs.GetServicePlanListServicePlanInputArgs> ServicePlans
         {
@@ -114,7 +114,7 @@ namespace Pulumi.Aiven
         /// </summary>
         public readonly string Project;
         /// <summary>
-        /// List of plans available for this type of service.
+        /// List of plans available for this type of service
         /// </summary>
         public readonly ImmutableArray<Outputs.GetServicePlanListServicePlanResult> ServicePlans;
         /// <summary>

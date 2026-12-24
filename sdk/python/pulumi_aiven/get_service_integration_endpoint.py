@@ -14,6 +14,7 @@ else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
 from . import _utilities
 from . import outputs
+from ._inputs import *
 
 __all__ = [
     'GetServiceIntegrationEndpointResult',
@@ -27,7 +28,7 @@ class GetServiceIntegrationEndpointResult:
     """
     A collection of values returned by getServiceIntegrationEndpoint.
     """
-    def __init__(__self__, autoscaler_user_configs=None, datadog_user_configs=None, endpoint_config=None, endpoint_name=None, endpoint_type=None, external_aws_cloudwatch_logs_user_configs=None, external_aws_cloudwatch_metrics_user_configs=None, external_aws_s3_user_configs=None, external_azure_blob_storage_user_configs=None, external_clickhouse_user_configs=None, external_elasticsearch_logs_user_configs=None, external_google_cloud_bigqueries=None, external_google_cloud_logging_user_configs=None, external_kafka_user_configs=None, external_mysql_user_configs=None, external_object_storage_config_user_configs=None, external_opensearch_logs_user_configs=None, external_postgresqls=None, external_prometheus_user_configs=None, external_schema_registry_user_configs=None, id=None, jolokia_user_configs=None, opentelemetry_user_configs=None, project=None, prometheus_user_configs=None, rsyslog_user_configs=None):
+    def __init__(__self__, autoscaler_user_configs=None, datadog_user_configs=None, endpoint_config=None, endpoint_id=None, endpoint_name=None, endpoint_type=None, external_aws_cloudwatch_logs_user_configs=None, external_aws_cloudwatch_metrics_user_configs=None, external_aws_s3_user_configs=None, external_azure_blob_storage_user_configs=None, external_clickhouse_user_configs=None, external_elasticsearch_logs_user_configs=None, external_google_cloud_bigqueries=None, external_google_cloud_logging_user_configs=None, external_kafka_user_configs=None, external_mysql_user_configs=None, external_object_storage_config_user_configs=None, external_opensearch_logs_user_configs=None, external_postgresqls=None, external_prometheus_user_configs=None, external_schema_registry_user_configs=None, id=None, jolokia_user_configs=None, opentelemetry_user_configs=None, project=None, prometheus_user_configs=None, rsyslog_user_configs=None, timeouts=None):
         if autoscaler_user_configs and not isinstance(autoscaler_user_configs, list):
             raise TypeError("Expected argument 'autoscaler_user_configs' to be a list")
         pulumi.set(__self__, "autoscaler_user_configs", autoscaler_user_configs)
@@ -37,6 +38,9 @@ class GetServiceIntegrationEndpointResult:
         if endpoint_config and not isinstance(endpoint_config, dict):
             raise TypeError("Expected argument 'endpoint_config' to be a dict")
         pulumi.set(__self__, "endpoint_config", endpoint_config)
+        if endpoint_id and not isinstance(endpoint_id, str):
+            raise TypeError("Expected argument 'endpoint_id' to be a str")
+        pulumi.set(__self__, "endpoint_id", endpoint_id)
         if endpoint_name and not isinstance(endpoint_name, str):
             raise TypeError("Expected argument 'endpoint_name' to be a str")
         pulumi.set(__self__, "endpoint_name", endpoint_name)
@@ -106,10 +110,13 @@ class GetServiceIntegrationEndpointResult:
         if rsyslog_user_configs and not isinstance(rsyslog_user_configs, list):
             raise TypeError("Expected argument 'rsyslog_user_configs' to be a list")
         pulumi.set(__self__, "rsyslog_user_configs", rsyslog_user_configs)
+        if timeouts and not isinstance(timeouts, dict):
+            raise TypeError("Expected argument 'timeouts' to be a dict")
+        pulumi.set(__self__, "timeouts", timeouts)
 
     @_builtins.property
     @pulumi.getter(name="autoscalerUserConfigs")
-    def autoscaler_user_configs(self) -> Sequence['outputs.GetServiceIntegrationEndpointAutoscalerUserConfigResult']:
+    def autoscaler_user_configs(self) -> Optional[Sequence['outputs.GetServiceIntegrationEndpointAutoscalerUserConfigResult']]:
         """
         Autoscaler user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         """
@@ -117,7 +124,7 @@ class GetServiceIntegrationEndpointResult:
 
     @_builtins.property
     @pulumi.getter(name="datadogUserConfigs")
-    def datadog_user_configs(self) -> Sequence['outputs.GetServiceIntegrationEndpointDatadogUserConfigResult']:
+    def datadog_user_configs(self) -> Optional[Sequence['outputs.GetServiceIntegrationEndpointDatadogUserConfigResult']]:
         """
         Datadog user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         """
@@ -127,15 +134,23 @@ class GetServiceIntegrationEndpointResult:
     @pulumi.getter(name="endpointConfig")
     def endpoint_config(self) -> Mapping[str, _builtins.str]:
         """
-        Backend configuration for the endpoint.
+        Service integration endpoint backend settings.
         """
         return pulumi.get(self, "endpoint_config")
+
+    @_builtins.property
+    @pulumi.getter(name="endpointId")
+    def endpoint_id(self) -> _builtins.str:
+        """
+        Integration endpoint ID. Exactly one of the fields must be specified: `endpoint_id` or `endpoint_name`.
+        """
+        return pulumi.get(self, "endpoint_id")
 
     @_builtins.property
     @pulumi.getter(name="endpointName")
     def endpoint_name(self) -> _builtins.str:
         """
-        Name of the service integration endpoint.
+        Integration endpoint name. Exactly one of the fields must be specified: `endpoint_id` or `endpoint_name`.
         """
         return pulumi.get(self, "endpoint_name")
 
@@ -143,13 +158,13 @@ class GetServiceIntegrationEndpointResult:
     @pulumi.getter(name="endpointType")
     def endpoint_type(self) -> _builtins.str:
         """
-        The type of service integration endpoint. The possible values are `autoscaler`, `datadog`, `external_aws_cloudwatch_logs`, `external_aws_cloudwatch_metrics`, `external_aws_s3`, `external_azure_blob_storage`, `external_clickhouse`, `external_elasticsearch_logs`, `external_google_cloud_bigquery`, `external_google_cloud_logging`, `external_kafka`, `external_mysql`, `external_object_storage_config`, `external_opensearch_logs`, `external_postgresql`, `external_prometheus`, `external_redis`, `external_schema_registry`, `external_sumologic_logs`, `jolokia`, `opentelemetry`, `prometheus` and `rsyslog`.
+        Service integration endpoint type. The possible values are `autoscaler`, `datadog`, `external_aws_cloudwatch_logs`, `external_aws_cloudwatch_metrics`, `external_aws_s3`, `external_azure_blob_storage`, `external_clickhouse`, `external_elasticsearch_logs`, `external_google_cloud_bigquery`, `external_google_cloud_logging`, `external_kafka`, `external_mysql`, `external_object_storage_config`, `external_opensearch_logs`, `external_postgresql`, `external_prometheus`, `external_redis`, `external_schema_registry`, `external_sumologic_logs`, `jolokia`, `opentelemetry`, `prometheus` and `rsyslog`.
         """
         return pulumi.get(self, "endpoint_type")
 
     @_builtins.property
     @pulumi.getter(name="externalAwsCloudwatchLogsUserConfigs")
-    def external_aws_cloudwatch_logs_user_configs(self) -> Sequence['outputs.GetServiceIntegrationEndpointExternalAwsCloudwatchLogsUserConfigResult']:
+    def external_aws_cloudwatch_logs_user_configs(self) -> Optional[Sequence['outputs.GetServiceIntegrationEndpointExternalAwsCloudwatchLogsUserConfigResult']]:
         """
         ExternalAwsCloudwatchLogs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         """
@@ -157,7 +172,7 @@ class GetServiceIntegrationEndpointResult:
 
     @_builtins.property
     @pulumi.getter(name="externalAwsCloudwatchMetricsUserConfigs")
-    def external_aws_cloudwatch_metrics_user_configs(self) -> Sequence['outputs.GetServiceIntegrationEndpointExternalAwsCloudwatchMetricsUserConfigResult']:
+    def external_aws_cloudwatch_metrics_user_configs(self) -> Optional[Sequence['outputs.GetServiceIntegrationEndpointExternalAwsCloudwatchMetricsUserConfigResult']]:
         """
         ExternalAwsCloudwatchMetrics user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         """
@@ -165,7 +180,7 @@ class GetServiceIntegrationEndpointResult:
 
     @_builtins.property
     @pulumi.getter(name="externalAwsS3UserConfigs")
-    def external_aws_s3_user_configs(self) -> Sequence['outputs.GetServiceIntegrationEndpointExternalAwsS3UserConfigResult']:
+    def external_aws_s3_user_configs(self) -> Optional[Sequence['outputs.GetServiceIntegrationEndpointExternalAwsS3UserConfigResult']]:
         """
         ExternalAwsS3 user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         """
@@ -173,7 +188,7 @@ class GetServiceIntegrationEndpointResult:
 
     @_builtins.property
     @pulumi.getter(name="externalAzureBlobStorageUserConfigs")
-    def external_azure_blob_storage_user_configs(self) -> Sequence['outputs.GetServiceIntegrationEndpointExternalAzureBlobStorageUserConfigResult']:
+    def external_azure_blob_storage_user_configs(self) -> Optional[Sequence['outputs.GetServiceIntegrationEndpointExternalAzureBlobStorageUserConfigResult']]:
         """
         ExternalAzureBlobStorage user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         """
@@ -181,7 +196,7 @@ class GetServiceIntegrationEndpointResult:
 
     @_builtins.property
     @pulumi.getter(name="externalClickhouseUserConfigs")
-    def external_clickhouse_user_configs(self) -> Sequence['outputs.GetServiceIntegrationEndpointExternalClickhouseUserConfigResult']:
+    def external_clickhouse_user_configs(self) -> Optional[Sequence['outputs.GetServiceIntegrationEndpointExternalClickhouseUserConfigResult']]:
         """
         ExternalClickhouse user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         """
@@ -189,7 +204,7 @@ class GetServiceIntegrationEndpointResult:
 
     @_builtins.property
     @pulumi.getter(name="externalElasticsearchLogsUserConfigs")
-    def external_elasticsearch_logs_user_configs(self) -> Sequence['outputs.GetServiceIntegrationEndpointExternalElasticsearchLogsUserConfigResult']:
+    def external_elasticsearch_logs_user_configs(self) -> Optional[Sequence['outputs.GetServiceIntegrationEndpointExternalElasticsearchLogsUserConfigResult']]:
         """
         ExternalElasticsearchLogs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         """
@@ -197,7 +212,7 @@ class GetServiceIntegrationEndpointResult:
 
     @_builtins.property
     @pulumi.getter(name="externalGoogleCloudBigqueries")
-    def external_google_cloud_bigqueries(self) -> Sequence['outputs.GetServiceIntegrationEndpointExternalGoogleCloudBigqueryResult']:
+    def external_google_cloud_bigqueries(self) -> Optional[Sequence['outputs.GetServiceIntegrationEndpointExternalGoogleCloudBigqueryResult']]:
         """
         ExternalGoogleCloudBigquery user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         """
@@ -205,7 +220,7 @@ class GetServiceIntegrationEndpointResult:
 
     @_builtins.property
     @pulumi.getter(name="externalGoogleCloudLoggingUserConfigs")
-    def external_google_cloud_logging_user_configs(self) -> Sequence['outputs.GetServiceIntegrationEndpointExternalGoogleCloudLoggingUserConfigResult']:
+    def external_google_cloud_logging_user_configs(self) -> Optional[Sequence['outputs.GetServiceIntegrationEndpointExternalGoogleCloudLoggingUserConfigResult']]:
         """
         ExternalGoogleCloudLogging user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         """
@@ -213,7 +228,7 @@ class GetServiceIntegrationEndpointResult:
 
     @_builtins.property
     @pulumi.getter(name="externalKafkaUserConfigs")
-    def external_kafka_user_configs(self) -> Sequence['outputs.GetServiceIntegrationEndpointExternalKafkaUserConfigResult']:
+    def external_kafka_user_configs(self) -> Optional[Sequence['outputs.GetServiceIntegrationEndpointExternalKafkaUserConfigResult']]:
         """
         ExternalKafka user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         """
@@ -221,7 +236,7 @@ class GetServiceIntegrationEndpointResult:
 
     @_builtins.property
     @pulumi.getter(name="externalMysqlUserConfigs")
-    def external_mysql_user_configs(self) -> Sequence['outputs.GetServiceIntegrationEndpointExternalMysqlUserConfigResult']:
+    def external_mysql_user_configs(self) -> Optional[Sequence['outputs.GetServiceIntegrationEndpointExternalMysqlUserConfigResult']]:
         """
         ExternalMysql user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         """
@@ -229,7 +244,7 @@ class GetServiceIntegrationEndpointResult:
 
     @_builtins.property
     @pulumi.getter(name="externalObjectStorageConfigUserConfigs")
-    def external_object_storage_config_user_configs(self) -> Sequence['outputs.GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfigResult']:
+    def external_object_storage_config_user_configs(self) -> Optional[Sequence['outputs.GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfigResult']]:
         """
         ExternalObjectStorageConfig user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         """
@@ -237,7 +252,7 @@ class GetServiceIntegrationEndpointResult:
 
     @_builtins.property
     @pulumi.getter(name="externalOpensearchLogsUserConfigs")
-    def external_opensearch_logs_user_configs(self) -> Sequence['outputs.GetServiceIntegrationEndpointExternalOpensearchLogsUserConfigResult']:
+    def external_opensearch_logs_user_configs(self) -> Optional[Sequence['outputs.GetServiceIntegrationEndpointExternalOpensearchLogsUserConfigResult']]:
         """
         ExternalOpensearchLogs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         """
@@ -245,7 +260,7 @@ class GetServiceIntegrationEndpointResult:
 
     @_builtins.property
     @pulumi.getter(name="externalPostgresqls")
-    def external_postgresqls(self) -> Sequence['outputs.GetServiceIntegrationEndpointExternalPostgresqlResult']:
+    def external_postgresqls(self) -> Optional[Sequence['outputs.GetServiceIntegrationEndpointExternalPostgresqlResult']]:
         """
         ExternalPostgresql user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         """
@@ -253,7 +268,7 @@ class GetServiceIntegrationEndpointResult:
 
     @_builtins.property
     @pulumi.getter(name="externalPrometheusUserConfigs")
-    def external_prometheus_user_configs(self) -> Sequence['outputs.GetServiceIntegrationEndpointExternalPrometheusUserConfigResult']:
+    def external_prometheus_user_configs(self) -> Optional[Sequence['outputs.GetServiceIntegrationEndpointExternalPrometheusUserConfigResult']]:
         """
         ExternalPrometheus user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         """
@@ -261,7 +276,7 @@ class GetServiceIntegrationEndpointResult:
 
     @_builtins.property
     @pulumi.getter(name="externalSchemaRegistryUserConfigs")
-    def external_schema_registry_user_configs(self) -> Sequence['outputs.GetServiceIntegrationEndpointExternalSchemaRegistryUserConfigResult']:
+    def external_schema_registry_user_configs(self) -> Optional[Sequence['outputs.GetServiceIntegrationEndpointExternalSchemaRegistryUserConfigResult']]:
         """
         ExternalSchemaRegistry user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         """
@@ -271,13 +286,13 @@ class GetServiceIntegrationEndpointResult:
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The provider-assigned unique ID for this managed resource.
+        Resource ID composed as: `project/endpoint_id`.
         """
         return pulumi.get(self, "id")
 
     @_builtins.property
     @pulumi.getter(name="jolokiaUserConfigs")
-    def jolokia_user_configs(self) -> Sequence['outputs.GetServiceIntegrationEndpointJolokiaUserConfigResult']:
+    def jolokia_user_configs(self) -> Optional[Sequence['outputs.GetServiceIntegrationEndpointJolokiaUserConfigResult']]:
         """
         Jolokia user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         """
@@ -285,7 +300,7 @@ class GetServiceIntegrationEndpointResult:
 
     @_builtins.property
     @pulumi.getter(name="opentelemetryUserConfigs")
-    def opentelemetry_user_configs(self) -> Sequence['outputs.GetServiceIntegrationEndpointOpentelemetryUserConfigResult']:
+    def opentelemetry_user_configs(self) -> Optional[Sequence['outputs.GetServiceIntegrationEndpointOpentelemetryUserConfigResult']]:
         """
         Opentelemetry user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         """
@@ -295,13 +310,13 @@ class GetServiceIntegrationEndpointResult:
     @pulumi.getter
     def project(self) -> _builtins.str:
         """
-        Project the service integration endpoint is in.
+        Project name.
         """
         return pulumi.get(self, "project")
 
     @_builtins.property
     @pulumi.getter(name="prometheusUserConfigs")
-    def prometheus_user_configs(self) -> Sequence['outputs.GetServiceIntegrationEndpointPrometheusUserConfigResult']:
+    def prometheus_user_configs(self) -> Optional[Sequence['outputs.GetServiceIntegrationEndpointPrometheusUserConfigResult']]:
         """
         Prometheus user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         """
@@ -309,11 +324,16 @@ class GetServiceIntegrationEndpointResult:
 
     @_builtins.property
     @pulumi.getter(name="rsyslogUserConfigs")
-    def rsyslog_user_configs(self) -> Sequence['outputs.GetServiceIntegrationEndpointRsyslogUserConfigResult']:
+    def rsyslog_user_configs(self) -> Optional[Sequence['outputs.GetServiceIntegrationEndpointRsyslogUserConfigResult']]:
         """
         Rsyslog user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         """
         return pulumi.get(self, "rsyslog_user_configs")
+
+    @_builtins.property
+    @pulumi.getter
+    def timeouts(self) -> Optional['outputs.GetServiceIntegrationEndpointTimeoutsResult']:
+        return pulumi.get(self, "timeouts")
 
 
 class AwaitableGetServiceIntegrationEndpointResult(GetServiceIntegrationEndpointResult):
@@ -325,6 +345,7 @@ class AwaitableGetServiceIntegrationEndpointResult(GetServiceIntegrationEndpoint
             autoscaler_user_configs=self.autoscaler_user_configs,
             datadog_user_configs=self.datadog_user_configs,
             endpoint_config=self.endpoint_config,
+            endpoint_id=self.endpoint_id,
             endpoint_name=self.endpoint_name,
             endpoint_type=self.endpoint_type,
             external_aws_cloudwatch_logs_user_configs=self.external_aws_cloudwatch_logs_user_configs,
@@ -347,11 +368,35 @@ class AwaitableGetServiceIntegrationEndpointResult(GetServiceIntegrationEndpoint
             opentelemetry_user_configs=self.opentelemetry_user_configs,
             project=self.project,
             prometheus_user_configs=self.prometheus_user_configs,
-            rsyslog_user_configs=self.rsyslog_user_configs)
+            rsyslog_user_configs=self.rsyslog_user_configs,
+            timeouts=self.timeouts)
 
 
-def get_service_integration_endpoint(endpoint_name: Optional[_builtins.str] = None,
+def get_service_integration_endpoint(autoscaler_user_configs: Optional[Sequence[Union['GetServiceIntegrationEndpointAutoscalerUserConfigArgs', 'GetServiceIntegrationEndpointAutoscalerUserConfigArgsDict', 'outputs.GetServiceIntegrationEndpointAutoscalerUserConfigResult']]] = None,
+                                     datadog_user_configs: Optional[Sequence[Union['GetServiceIntegrationEndpointDatadogUserConfigArgs', 'GetServiceIntegrationEndpointDatadogUserConfigArgsDict', 'outputs.GetServiceIntegrationEndpointDatadogUserConfigResult']]] = None,
+                                     endpoint_id: Optional[_builtins.str] = None,
+                                     endpoint_name: Optional[_builtins.str] = None,
+                                     external_aws_cloudwatch_logs_user_configs: Optional[Sequence[Union['GetServiceIntegrationEndpointExternalAwsCloudwatchLogsUserConfigArgs', 'GetServiceIntegrationEndpointExternalAwsCloudwatchLogsUserConfigArgsDict', 'outputs.GetServiceIntegrationEndpointExternalAwsCloudwatchLogsUserConfigResult']]] = None,
+                                     external_aws_cloudwatch_metrics_user_configs: Optional[Sequence[Union['GetServiceIntegrationEndpointExternalAwsCloudwatchMetricsUserConfigArgs', 'GetServiceIntegrationEndpointExternalAwsCloudwatchMetricsUserConfigArgsDict', 'outputs.GetServiceIntegrationEndpointExternalAwsCloudwatchMetricsUserConfigResult']]] = None,
+                                     external_aws_s3_user_configs: Optional[Sequence[Union['GetServiceIntegrationEndpointExternalAwsS3UserConfigArgs', 'GetServiceIntegrationEndpointExternalAwsS3UserConfigArgsDict', 'outputs.GetServiceIntegrationEndpointExternalAwsS3UserConfigResult']]] = None,
+                                     external_azure_blob_storage_user_configs: Optional[Sequence[Union['GetServiceIntegrationEndpointExternalAzureBlobStorageUserConfigArgs', 'GetServiceIntegrationEndpointExternalAzureBlobStorageUserConfigArgsDict', 'outputs.GetServiceIntegrationEndpointExternalAzureBlobStorageUserConfigResult']]] = None,
+                                     external_clickhouse_user_configs: Optional[Sequence[Union['GetServiceIntegrationEndpointExternalClickhouseUserConfigArgs', 'GetServiceIntegrationEndpointExternalClickhouseUserConfigArgsDict', 'outputs.GetServiceIntegrationEndpointExternalClickhouseUserConfigResult']]] = None,
+                                     external_elasticsearch_logs_user_configs: Optional[Sequence[Union['GetServiceIntegrationEndpointExternalElasticsearchLogsUserConfigArgs', 'GetServiceIntegrationEndpointExternalElasticsearchLogsUserConfigArgsDict', 'outputs.GetServiceIntegrationEndpointExternalElasticsearchLogsUserConfigResult']]] = None,
+                                     external_google_cloud_bigqueries: Optional[Sequence[Union['GetServiceIntegrationEndpointExternalGoogleCloudBigqueryArgs', 'GetServiceIntegrationEndpointExternalGoogleCloudBigqueryArgsDict', 'outputs.GetServiceIntegrationEndpointExternalGoogleCloudBigqueryResult']]] = None,
+                                     external_google_cloud_logging_user_configs: Optional[Sequence[Union['GetServiceIntegrationEndpointExternalGoogleCloudLoggingUserConfigArgs', 'GetServiceIntegrationEndpointExternalGoogleCloudLoggingUserConfigArgsDict', 'outputs.GetServiceIntegrationEndpointExternalGoogleCloudLoggingUserConfigResult']]] = None,
+                                     external_kafka_user_configs: Optional[Sequence[Union['GetServiceIntegrationEndpointExternalKafkaUserConfigArgs', 'GetServiceIntegrationEndpointExternalKafkaUserConfigArgsDict', 'outputs.GetServiceIntegrationEndpointExternalKafkaUserConfigResult']]] = None,
+                                     external_mysql_user_configs: Optional[Sequence[Union['GetServiceIntegrationEndpointExternalMysqlUserConfigArgs', 'GetServiceIntegrationEndpointExternalMysqlUserConfigArgsDict', 'outputs.GetServiceIntegrationEndpointExternalMysqlUserConfigResult']]] = None,
+                                     external_object_storage_config_user_configs: Optional[Sequence[Union['GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfigArgs', 'GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfigArgsDict', 'outputs.GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfigResult']]] = None,
+                                     external_opensearch_logs_user_configs: Optional[Sequence[Union['GetServiceIntegrationEndpointExternalOpensearchLogsUserConfigArgs', 'GetServiceIntegrationEndpointExternalOpensearchLogsUserConfigArgsDict', 'outputs.GetServiceIntegrationEndpointExternalOpensearchLogsUserConfigResult']]] = None,
+                                     external_postgresqls: Optional[Sequence[Union['GetServiceIntegrationEndpointExternalPostgresqlArgs', 'GetServiceIntegrationEndpointExternalPostgresqlArgsDict', 'outputs.GetServiceIntegrationEndpointExternalPostgresqlResult']]] = None,
+                                     external_prometheus_user_configs: Optional[Sequence[Union['GetServiceIntegrationEndpointExternalPrometheusUserConfigArgs', 'GetServiceIntegrationEndpointExternalPrometheusUserConfigArgsDict', 'outputs.GetServiceIntegrationEndpointExternalPrometheusUserConfigResult']]] = None,
+                                     external_schema_registry_user_configs: Optional[Sequence[Union['GetServiceIntegrationEndpointExternalSchemaRegistryUserConfigArgs', 'GetServiceIntegrationEndpointExternalSchemaRegistryUserConfigArgsDict', 'outputs.GetServiceIntegrationEndpointExternalSchemaRegistryUserConfigResult']]] = None,
+                                     jolokia_user_configs: Optional[Sequence[Union['GetServiceIntegrationEndpointJolokiaUserConfigArgs', 'GetServiceIntegrationEndpointJolokiaUserConfigArgsDict', 'outputs.GetServiceIntegrationEndpointJolokiaUserConfigResult']]] = None,
+                                     opentelemetry_user_configs: Optional[Sequence[Union['GetServiceIntegrationEndpointOpentelemetryUserConfigArgs', 'GetServiceIntegrationEndpointOpentelemetryUserConfigArgsDict', 'outputs.GetServiceIntegrationEndpointOpentelemetryUserConfigResult']]] = None,
                                      project: Optional[_builtins.str] = None,
+                                     prometheus_user_configs: Optional[Sequence[Union['GetServiceIntegrationEndpointPrometheusUserConfigArgs', 'GetServiceIntegrationEndpointPrometheusUserConfigArgsDict', 'outputs.GetServiceIntegrationEndpointPrometheusUserConfigResult']]] = None,
+                                     rsyslog_user_configs: Optional[Sequence[Union['GetServiceIntegrationEndpointRsyslogUserConfigArgs', 'GetServiceIntegrationEndpointRsyslogUserConfigArgsDict', 'outputs.GetServiceIntegrationEndpointRsyslogUserConfigResult']]] = None,
+                                     timeouts: Optional[Union['GetServiceIntegrationEndpointTimeoutsArgs', 'GetServiceIntegrationEndpointTimeoutsArgsDict', 'outputs.GetServiceIntegrationEndpointTimeoutsResult']] = None,
                                      opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetServiceIntegrationEndpointResult:
     """
     Gets information about an integration endpoint.
@@ -367,12 +412,57 @@ def get_service_integration_endpoint(endpoint_name: Optional[_builtins.str] = No
     ```
 
 
-    :param _builtins.str endpoint_name: Name of the service integration endpoint.
-    :param _builtins.str project: Project the service integration endpoint is in.
+    :param Sequence[Union['GetServiceIntegrationEndpointAutoscalerUserConfigArgs', 'GetServiceIntegrationEndpointAutoscalerUserConfigArgsDict', 'outputs.GetServiceIntegrationEndpointAutoscalerUserConfigResult']] autoscaler_user_configs: Autoscaler user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+    :param Sequence[Union['GetServiceIntegrationEndpointDatadogUserConfigArgs', 'GetServiceIntegrationEndpointDatadogUserConfigArgsDict', 'outputs.GetServiceIntegrationEndpointDatadogUserConfigResult']] datadog_user_configs: Datadog user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+    :param _builtins.str endpoint_id: Integration endpoint ID. Exactly one of the fields must be specified: `endpoint_id` or `endpoint_name`.
+    :param _builtins.str endpoint_name: Integration endpoint name. Exactly one of the fields must be specified: `endpoint_id` or `endpoint_name`.
+    :param Sequence[Union['GetServiceIntegrationEndpointExternalAwsCloudwatchLogsUserConfigArgs', 'GetServiceIntegrationEndpointExternalAwsCloudwatchLogsUserConfigArgsDict', 'outputs.GetServiceIntegrationEndpointExternalAwsCloudwatchLogsUserConfigResult']] external_aws_cloudwatch_logs_user_configs: ExternalAwsCloudwatchLogs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+    :param Sequence[Union['GetServiceIntegrationEndpointExternalAwsCloudwatchMetricsUserConfigArgs', 'GetServiceIntegrationEndpointExternalAwsCloudwatchMetricsUserConfigArgsDict', 'outputs.GetServiceIntegrationEndpointExternalAwsCloudwatchMetricsUserConfigResult']] external_aws_cloudwatch_metrics_user_configs: ExternalAwsCloudwatchMetrics user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+    :param Sequence[Union['GetServiceIntegrationEndpointExternalAwsS3UserConfigArgs', 'GetServiceIntegrationEndpointExternalAwsS3UserConfigArgsDict', 'outputs.GetServiceIntegrationEndpointExternalAwsS3UserConfigResult']] external_aws_s3_user_configs: ExternalAwsS3 user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+    :param Sequence[Union['GetServiceIntegrationEndpointExternalAzureBlobStorageUserConfigArgs', 'GetServiceIntegrationEndpointExternalAzureBlobStorageUserConfigArgsDict', 'outputs.GetServiceIntegrationEndpointExternalAzureBlobStorageUserConfigResult']] external_azure_blob_storage_user_configs: ExternalAzureBlobStorage user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+    :param Sequence[Union['GetServiceIntegrationEndpointExternalClickhouseUserConfigArgs', 'GetServiceIntegrationEndpointExternalClickhouseUserConfigArgsDict', 'outputs.GetServiceIntegrationEndpointExternalClickhouseUserConfigResult']] external_clickhouse_user_configs: ExternalClickhouse user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+    :param Sequence[Union['GetServiceIntegrationEndpointExternalElasticsearchLogsUserConfigArgs', 'GetServiceIntegrationEndpointExternalElasticsearchLogsUserConfigArgsDict', 'outputs.GetServiceIntegrationEndpointExternalElasticsearchLogsUserConfigResult']] external_elasticsearch_logs_user_configs: ExternalElasticsearchLogs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+    :param Sequence[Union['GetServiceIntegrationEndpointExternalGoogleCloudBigqueryArgs', 'GetServiceIntegrationEndpointExternalGoogleCloudBigqueryArgsDict', 'outputs.GetServiceIntegrationEndpointExternalGoogleCloudBigqueryResult']] external_google_cloud_bigqueries: ExternalGoogleCloudBigquery user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+    :param Sequence[Union['GetServiceIntegrationEndpointExternalGoogleCloudLoggingUserConfigArgs', 'GetServiceIntegrationEndpointExternalGoogleCloudLoggingUserConfigArgsDict', 'outputs.GetServiceIntegrationEndpointExternalGoogleCloudLoggingUserConfigResult']] external_google_cloud_logging_user_configs: ExternalGoogleCloudLogging user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+    :param Sequence[Union['GetServiceIntegrationEndpointExternalKafkaUserConfigArgs', 'GetServiceIntegrationEndpointExternalKafkaUserConfigArgsDict', 'outputs.GetServiceIntegrationEndpointExternalKafkaUserConfigResult']] external_kafka_user_configs: ExternalKafka user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+    :param Sequence[Union['GetServiceIntegrationEndpointExternalMysqlUserConfigArgs', 'GetServiceIntegrationEndpointExternalMysqlUserConfigArgsDict', 'outputs.GetServiceIntegrationEndpointExternalMysqlUserConfigResult']] external_mysql_user_configs: ExternalMysql user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+    :param Sequence[Union['GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfigArgs', 'GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfigArgsDict', 'outputs.GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfigResult']] external_object_storage_config_user_configs: ExternalObjectStorageConfig user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+    :param Sequence[Union['GetServiceIntegrationEndpointExternalOpensearchLogsUserConfigArgs', 'GetServiceIntegrationEndpointExternalOpensearchLogsUserConfigArgsDict', 'outputs.GetServiceIntegrationEndpointExternalOpensearchLogsUserConfigResult']] external_opensearch_logs_user_configs: ExternalOpensearchLogs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+    :param Sequence[Union['GetServiceIntegrationEndpointExternalPostgresqlArgs', 'GetServiceIntegrationEndpointExternalPostgresqlArgsDict', 'outputs.GetServiceIntegrationEndpointExternalPostgresqlResult']] external_postgresqls: ExternalPostgresql user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+    :param Sequence[Union['GetServiceIntegrationEndpointExternalPrometheusUserConfigArgs', 'GetServiceIntegrationEndpointExternalPrometheusUserConfigArgsDict', 'outputs.GetServiceIntegrationEndpointExternalPrometheusUserConfigResult']] external_prometheus_user_configs: ExternalPrometheus user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+    :param Sequence[Union['GetServiceIntegrationEndpointExternalSchemaRegistryUserConfigArgs', 'GetServiceIntegrationEndpointExternalSchemaRegistryUserConfigArgsDict', 'outputs.GetServiceIntegrationEndpointExternalSchemaRegistryUserConfigResult']] external_schema_registry_user_configs: ExternalSchemaRegistry user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+    :param Sequence[Union['GetServiceIntegrationEndpointJolokiaUserConfigArgs', 'GetServiceIntegrationEndpointJolokiaUserConfigArgsDict', 'outputs.GetServiceIntegrationEndpointJolokiaUserConfigResult']] jolokia_user_configs: Jolokia user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+    :param Sequence[Union['GetServiceIntegrationEndpointOpentelemetryUserConfigArgs', 'GetServiceIntegrationEndpointOpentelemetryUserConfigArgsDict', 'outputs.GetServiceIntegrationEndpointOpentelemetryUserConfigResult']] opentelemetry_user_configs: Opentelemetry user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+    :param _builtins.str project: Project name.
+    :param Sequence[Union['GetServiceIntegrationEndpointPrometheusUserConfigArgs', 'GetServiceIntegrationEndpointPrometheusUserConfigArgsDict', 'outputs.GetServiceIntegrationEndpointPrometheusUserConfigResult']] prometheus_user_configs: Prometheus user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+    :param Sequence[Union['GetServiceIntegrationEndpointRsyslogUserConfigArgs', 'GetServiceIntegrationEndpointRsyslogUserConfigArgsDict', 'outputs.GetServiceIntegrationEndpointRsyslogUserConfigResult']] rsyslog_user_configs: Rsyslog user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
     """
     __args__ = dict()
+    __args__['autoscalerUserConfigs'] = autoscaler_user_configs
+    __args__['datadogUserConfigs'] = datadog_user_configs
+    __args__['endpointId'] = endpoint_id
     __args__['endpointName'] = endpoint_name
+    __args__['externalAwsCloudwatchLogsUserConfigs'] = external_aws_cloudwatch_logs_user_configs
+    __args__['externalAwsCloudwatchMetricsUserConfigs'] = external_aws_cloudwatch_metrics_user_configs
+    __args__['externalAwsS3UserConfigs'] = external_aws_s3_user_configs
+    __args__['externalAzureBlobStorageUserConfigs'] = external_azure_blob_storage_user_configs
+    __args__['externalClickhouseUserConfigs'] = external_clickhouse_user_configs
+    __args__['externalElasticsearchLogsUserConfigs'] = external_elasticsearch_logs_user_configs
+    __args__['externalGoogleCloudBigqueries'] = external_google_cloud_bigqueries
+    __args__['externalGoogleCloudLoggingUserConfigs'] = external_google_cloud_logging_user_configs
+    __args__['externalKafkaUserConfigs'] = external_kafka_user_configs
+    __args__['externalMysqlUserConfigs'] = external_mysql_user_configs
+    __args__['externalObjectStorageConfigUserConfigs'] = external_object_storage_config_user_configs
+    __args__['externalOpensearchLogsUserConfigs'] = external_opensearch_logs_user_configs
+    __args__['externalPostgresqls'] = external_postgresqls
+    __args__['externalPrometheusUserConfigs'] = external_prometheus_user_configs
+    __args__['externalSchemaRegistryUserConfigs'] = external_schema_registry_user_configs
+    __args__['jolokiaUserConfigs'] = jolokia_user_configs
+    __args__['opentelemetryUserConfigs'] = opentelemetry_user_configs
     __args__['project'] = project
+    __args__['prometheusUserConfigs'] = prometheus_user_configs
+    __args__['rsyslogUserConfigs'] = rsyslog_user_configs
+    __args__['timeouts'] = timeouts
     opts = pulumi.InvokeOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke('aiven:index/getServiceIntegrationEndpoint:getServiceIntegrationEndpoint', __args__, opts=opts, typ=GetServiceIntegrationEndpointResult).value
 
@@ -380,6 +470,7 @@ def get_service_integration_endpoint(endpoint_name: Optional[_builtins.str] = No
         autoscaler_user_configs=pulumi.get(__ret__, 'autoscaler_user_configs'),
         datadog_user_configs=pulumi.get(__ret__, 'datadog_user_configs'),
         endpoint_config=pulumi.get(__ret__, 'endpoint_config'),
+        endpoint_id=pulumi.get(__ret__, 'endpoint_id'),
         endpoint_name=pulumi.get(__ret__, 'endpoint_name'),
         endpoint_type=pulumi.get(__ret__, 'endpoint_type'),
         external_aws_cloudwatch_logs_user_configs=pulumi.get(__ret__, 'external_aws_cloudwatch_logs_user_configs'),
@@ -402,9 +493,33 @@ def get_service_integration_endpoint(endpoint_name: Optional[_builtins.str] = No
         opentelemetry_user_configs=pulumi.get(__ret__, 'opentelemetry_user_configs'),
         project=pulumi.get(__ret__, 'project'),
         prometheus_user_configs=pulumi.get(__ret__, 'prometheus_user_configs'),
-        rsyslog_user_configs=pulumi.get(__ret__, 'rsyslog_user_configs'))
-def get_service_integration_endpoint_output(endpoint_name: pulumi.Input[Optional[_builtins.str]] = None,
+        rsyslog_user_configs=pulumi.get(__ret__, 'rsyslog_user_configs'),
+        timeouts=pulumi.get(__ret__, 'timeouts'))
+def get_service_integration_endpoint_output(autoscaler_user_configs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetServiceIntegrationEndpointAutoscalerUserConfigArgs', 'GetServiceIntegrationEndpointAutoscalerUserConfigArgsDict', 'outputs.GetServiceIntegrationEndpointAutoscalerUserConfigResult']]]]] = None,
+                                            datadog_user_configs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetServiceIntegrationEndpointDatadogUserConfigArgs', 'GetServiceIntegrationEndpointDatadogUserConfigArgsDict', 'outputs.GetServiceIntegrationEndpointDatadogUserConfigResult']]]]] = None,
+                                            endpoint_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                            endpoint_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                            external_aws_cloudwatch_logs_user_configs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetServiceIntegrationEndpointExternalAwsCloudwatchLogsUserConfigArgs', 'GetServiceIntegrationEndpointExternalAwsCloudwatchLogsUserConfigArgsDict', 'outputs.GetServiceIntegrationEndpointExternalAwsCloudwatchLogsUserConfigResult']]]]] = None,
+                                            external_aws_cloudwatch_metrics_user_configs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetServiceIntegrationEndpointExternalAwsCloudwatchMetricsUserConfigArgs', 'GetServiceIntegrationEndpointExternalAwsCloudwatchMetricsUserConfigArgsDict', 'outputs.GetServiceIntegrationEndpointExternalAwsCloudwatchMetricsUserConfigResult']]]]] = None,
+                                            external_aws_s3_user_configs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetServiceIntegrationEndpointExternalAwsS3UserConfigArgs', 'GetServiceIntegrationEndpointExternalAwsS3UserConfigArgsDict', 'outputs.GetServiceIntegrationEndpointExternalAwsS3UserConfigResult']]]]] = None,
+                                            external_azure_blob_storage_user_configs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetServiceIntegrationEndpointExternalAzureBlobStorageUserConfigArgs', 'GetServiceIntegrationEndpointExternalAzureBlobStorageUserConfigArgsDict', 'outputs.GetServiceIntegrationEndpointExternalAzureBlobStorageUserConfigResult']]]]] = None,
+                                            external_clickhouse_user_configs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetServiceIntegrationEndpointExternalClickhouseUserConfigArgs', 'GetServiceIntegrationEndpointExternalClickhouseUserConfigArgsDict', 'outputs.GetServiceIntegrationEndpointExternalClickhouseUserConfigResult']]]]] = None,
+                                            external_elasticsearch_logs_user_configs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetServiceIntegrationEndpointExternalElasticsearchLogsUserConfigArgs', 'GetServiceIntegrationEndpointExternalElasticsearchLogsUserConfigArgsDict', 'outputs.GetServiceIntegrationEndpointExternalElasticsearchLogsUserConfigResult']]]]] = None,
+                                            external_google_cloud_bigqueries: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetServiceIntegrationEndpointExternalGoogleCloudBigqueryArgs', 'GetServiceIntegrationEndpointExternalGoogleCloudBigqueryArgsDict', 'outputs.GetServiceIntegrationEndpointExternalGoogleCloudBigqueryResult']]]]] = None,
+                                            external_google_cloud_logging_user_configs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetServiceIntegrationEndpointExternalGoogleCloudLoggingUserConfigArgs', 'GetServiceIntegrationEndpointExternalGoogleCloudLoggingUserConfigArgsDict', 'outputs.GetServiceIntegrationEndpointExternalGoogleCloudLoggingUserConfigResult']]]]] = None,
+                                            external_kafka_user_configs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetServiceIntegrationEndpointExternalKafkaUserConfigArgs', 'GetServiceIntegrationEndpointExternalKafkaUserConfigArgsDict', 'outputs.GetServiceIntegrationEndpointExternalKafkaUserConfigResult']]]]] = None,
+                                            external_mysql_user_configs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetServiceIntegrationEndpointExternalMysqlUserConfigArgs', 'GetServiceIntegrationEndpointExternalMysqlUserConfigArgsDict', 'outputs.GetServiceIntegrationEndpointExternalMysqlUserConfigResult']]]]] = None,
+                                            external_object_storage_config_user_configs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfigArgs', 'GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfigArgsDict', 'outputs.GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfigResult']]]]] = None,
+                                            external_opensearch_logs_user_configs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetServiceIntegrationEndpointExternalOpensearchLogsUserConfigArgs', 'GetServiceIntegrationEndpointExternalOpensearchLogsUserConfigArgsDict', 'outputs.GetServiceIntegrationEndpointExternalOpensearchLogsUserConfigResult']]]]] = None,
+                                            external_postgresqls: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetServiceIntegrationEndpointExternalPostgresqlArgs', 'GetServiceIntegrationEndpointExternalPostgresqlArgsDict', 'outputs.GetServiceIntegrationEndpointExternalPostgresqlResult']]]]] = None,
+                                            external_prometheus_user_configs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetServiceIntegrationEndpointExternalPrometheusUserConfigArgs', 'GetServiceIntegrationEndpointExternalPrometheusUserConfigArgsDict', 'outputs.GetServiceIntegrationEndpointExternalPrometheusUserConfigResult']]]]] = None,
+                                            external_schema_registry_user_configs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetServiceIntegrationEndpointExternalSchemaRegistryUserConfigArgs', 'GetServiceIntegrationEndpointExternalSchemaRegistryUserConfigArgsDict', 'outputs.GetServiceIntegrationEndpointExternalSchemaRegistryUserConfigResult']]]]] = None,
+                                            jolokia_user_configs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetServiceIntegrationEndpointJolokiaUserConfigArgs', 'GetServiceIntegrationEndpointJolokiaUserConfigArgsDict', 'outputs.GetServiceIntegrationEndpointJolokiaUserConfigResult']]]]] = None,
+                                            opentelemetry_user_configs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetServiceIntegrationEndpointOpentelemetryUserConfigArgs', 'GetServiceIntegrationEndpointOpentelemetryUserConfigArgsDict', 'outputs.GetServiceIntegrationEndpointOpentelemetryUserConfigResult']]]]] = None,
                                             project: pulumi.Input[Optional[_builtins.str]] = None,
+                                            prometheus_user_configs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetServiceIntegrationEndpointPrometheusUserConfigArgs', 'GetServiceIntegrationEndpointPrometheusUserConfigArgsDict', 'outputs.GetServiceIntegrationEndpointPrometheusUserConfigResult']]]]] = None,
+                                            rsyslog_user_configs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetServiceIntegrationEndpointRsyslogUserConfigArgs', 'GetServiceIntegrationEndpointRsyslogUserConfigArgsDict', 'outputs.GetServiceIntegrationEndpointRsyslogUserConfigResult']]]]] = None,
+                                            timeouts: pulumi.Input[Optional[Union['GetServiceIntegrationEndpointTimeoutsArgs', 'GetServiceIntegrationEndpointTimeoutsArgsDict', 'outputs.GetServiceIntegrationEndpointTimeoutsResult']]] = None,
                                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetServiceIntegrationEndpointResult]:
     """
     Gets information about an integration endpoint.
@@ -420,18 +535,64 @@ def get_service_integration_endpoint_output(endpoint_name: pulumi.Input[Optional
     ```
 
 
-    :param _builtins.str endpoint_name: Name of the service integration endpoint.
-    :param _builtins.str project: Project the service integration endpoint is in.
+    :param Sequence[Union['GetServiceIntegrationEndpointAutoscalerUserConfigArgs', 'GetServiceIntegrationEndpointAutoscalerUserConfigArgsDict', 'outputs.GetServiceIntegrationEndpointAutoscalerUserConfigResult']] autoscaler_user_configs: Autoscaler user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+    :param Sequence[Union['GetServiceIntegrationEndpointDatadogUserConfigArgs', 'GetServiceIntegrationEndpointDatadogUserConfigArgsDict', 'outputs.GetServiceIntegrationEndpointDatadogUserConfigResult']] datadog_user_configs: Datadog user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+    :param _builtins.str endpoint_id: Integration endpoint ID. Exactly one of the fields must be specified: `endpoint_id` or `endpoint_name`.
+    :param _builtins.str endpoint_name: Integration endpoint name. Exactly one of the fields must be specified: `endpoint_id` or `endpoint_name`.
+    :param Sequence[Union['GetServiceIntegrationEndpointExternalAwsCloudwatchLogsUserConfigArgs', 'GetServiceIntegrationEndpointExternalAwsCloudwatchLogsUserConfigArgsDict', 'outputs.GetServiceIntegrationEndpointExternalAwsCloudwatchLogsUserConfigResult']] external_aws_cloudwatch_logs_user_configs: ExternalAwsCloudwatchLogs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+    :param Sequence[Union['GetServiceIntegrationEndpointExternalAwsCloudwatchMetricsUserConfigArgs', 'GetServiceIntegrationEndpointExternalAwsCloudwatchMetricsUserConfigArgsDict', 'outputs.GetServiceIntegrationEndpointExternalAwsCloudwatchMetricsUserConfigResult']] external_aws_cloudwatch_metrics_user_configs: ExternalAwsCloudwatchMetrics user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+    :param Sequence[Union['GetServiceIntegrationEndpointExternalAwsS3UserConfigArgs', 'GetServiceIntegrationEndpointExternalAwsS3UserConfigArgsDict', 'outputs.GetServiceIntegrationEndpointExternalAwsS3UserConfigResult']] external_aws_s3_user_configs: ExternalAwsS3 user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+    :param Sequence[Union['GetServiceIntegrationEndpointExternalAzureBlobStorageUserConfigArgs', 'GetServiceIntegrationEndpointExternalAzureBlobStorageUserConfigArgsDict', 'outputs.GetServiceIntegrationEndpointExternalAzureBlobStorageUserConfigResult']] external_azure_blob_storage_user_configs: ExternalAzureBlobStorage user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+    :param Sequence[Union['GetServiceIntegrationEndpointExternalClickhouseUserConfigArgs', 'GetServiceIntegrationEndpointExternalClickhouseUserConfigArgsDict', 'outputs.GetServiceIntegrationEndpointExternalClickhouseUserConfigResult']] external_clickhouse_user_configs: ExternalClickhouse user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+    :param Sequence[Union['GetServiceIntegrationEndpointExternalElasticsearchLogsUserConfigArgs', 'GetServiceIntegrationEndpointExternalElasticsearchLogsUserConfigArgsDict', 'outputs.GetServiceIntegrationEndpointExternalElasticsearchLogsUserConfigResult']] external_elasticsearch_logs_user_configs: ExternalElasticsearchLogs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+    :param Sequence[Union['GetServiceIntegrationEndpointExternalGoogleCloudBigqueryArgs', 'GetServiceIntegrationEndpointExternalGoogleCloudBigqueryArgsDict', 'outputs.GetServiceIntegrationEndpointExternalGoogleCloudBigqueryResult']] external_google_cloud_bigqueries: ExternalGoogleCloudBigquery user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+    :param Sequence[Union['GetServiceIntegrationEndpointExternalGoogleCloudLoggingUserConfigArgs', 'GetServiceIntegrationEndpointExternalGoogleCloudLoggingUserConfigArgsDict', 'outputs.GetServiceIntegrationEndpointExternalGoogleCloudLoggingUserConfigResult']] external_google_cloud_logging_user_configs: ExternalGoogleCloudLogging user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+    :param Sequence[Union['GetServiceIntegrationEndpointExternalKafkaUserConfigArgs', 'GetServiceIntegrationEndpointExternalKafkaUserConfigArgsDict', 'outputs.GetServiceIntegrationEndpointExternalKafkaUserConfigResult']] external_kafka_user_configs: ExternalKafka user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+    :param Sequence[Union['GetServiceIntegrationEndpointExternalMysqlUserConfigArgs', 'GetServiceIntegrationEndpointExternalMysqlUserConfigArgsDict', 'outputs.GetServiceIntegrationEndpointExternalMysqlUserConfigResult']] external_mysql_user_configs: ExternalMysql user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+    :param Sequence[Union['GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfigArgs', 'GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfigArgsDict', 'outputs.GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfigResult']] external_object_storage_config_user_configs: ExternalObjectStorageConfig user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+    :param Sequence[Union['GetServiceIntegrationEndpointExternalOpensearchLogsUserConfigArgs', 'GetServiceIntegrationEndpointExternalOpensearchLogsUserConfigArgsDict', 'outputs.GetServiceIntegrationEndpointExternalOpensearchLogsUserConfigResult']] external_opensearch_logs_user_configs: ExternalOpensearchLogs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+    :param Sequence[Union['GetServiceIntegrationEndpointExternalPostgresqlArgs', 'GetServiceIntegrationEndpointExternalPostgresqlArgsDict', 'outputs.GetServiceIntegrationEndpointExternalPostgresqlResult']] external_postgresqls: ExternalPostgresql user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+    :param Sequence[Union['GetServiceIntegrationEndpointExternalPrometheusUserConfigArgs', 'GetServiceIntegrationEndpointExternalPrometheusUserConfigArgsDict', 'outputs.GetServiceIntegrationEndpointExternalPrometheusUserConfigResult']] external_prometheus_user_configs: ExternalPrometheus user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+    :param Sequence[Union['GetServiceIntegrationEndpointExternalSchemaRegistryUserConfigArgs', 'GetServiceIntegrationEndpointExternalSchemaRegistryUserConfigArgsDict', 'outputs.GetServiceIntegrationEndpointExternalSchemaRegistryUserConfigResult']] external_schema_registry_user_configs: ExternalSchemaRegistry user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+    :param Sequence[Union['GetServiceIntegrationEndpointJolokiaUserConfigArgs', 'GetServiceIntegrationEndpointJolokiaUserConfigArgsDict', 'outputs.GetServiceIntegrationEndpointJolokiaUserConfigResult']] jolokia_user_configs: Jolokia user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+    :param Sequence[Union['GetServiceIntegrationEndpointOpentelemetryUserConfigArgs', 'GetServiceIntegrationEndpointOpentelemetryUserConfigArgsDict', 'outputs.GetServiceIntegrationEndpointOpentelemetryUserConfigResult']] opentelemetry_user_configs: Opentelemetry user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+    :param _builtins.str project: Project name.
+    :param Sequence[Union['GetServiceIntegrationEndpointPrometheusUserConfigArgs', 'GetServiceIntegrationEndpointPrometheusUserConfigArgsDict', 'outputs.GetServiceIntegrationEndpointPrometheusUserConfigResult']] prometheus_user_configs: Prometheus user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+    :param Sequence[Union['GetServiceIntegrationEndpointRsyslogUserConfigArgs', 'GetServiceIntegrationEndpointRsyslogUserConfigArgsDict', 'outputs.GetServiceIntegrationEndpointRsyslogUserConfigResult']] rsyslog_user_configs: Rsyslog user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
     """
     __args__ = dict()
+    __args__['autoscalerUserConfigs'] = autoscaler_user_configs
+    __args__['datadogUserConfigs'] = datadog_user_configs
+    __args__['endpointId'] = endpoint_id
     __args__['endpointName'] = endpoint_name
+    __args__['externalAwsCloudwatchLogsUserConfigs'] = external_aws_cloudwatch_logs_user_configs
+    __args__['externalAwsCloudwatchMetricsUserConfigs'] = external_aws_cloudwatch_metrics_user_configs
+    __args__['externalAwsS3UserConfigs'] = external_aws_s3_user_configs
+    __args__['externalAzureBlobStorageUserConfigs'] = external_azure_blob_storage_user_configs
+    __args__['externalClickhouseUserConfigs'] = external_clickhouse_user_configs
+    __args__['externalElasticsearchLogsUserConfigs'] = external_elasticsearch_logs_user_configs
+    __args__['externalGoogleCloudBigqueries'] = external_google_cloud_bigqueries
+    __args__['externalGoogleCloudLoggingUserConfigs'] = external_google_cloud_logging_user_configs
+    __args__['externalKafkaUserConfigs'] = external_kafka_user_configs
+    __args__['externalMysqlUserConfigs'] = external_mysql_user_configs
+    __args__['externalObjectStorageConfigUserConfigs'] = external_object_storage_config_user_configs
+    __args__['externalOpensearchLogsUserConfigs'] = external_opensearch_logs_user_configs
+    __args__['externalPostgresqls'] = external_postgresqls
+    __args__['externalPrometheusUserConfigs'] = external_prometheus_user_configs
+    __args__['externalSchemaRegistryUserConfigs'] = external_schema_registry_user_configs
+    __args__['jolokiaUserConfigs'] = jolokia_user_configs
+    __args__['opentelemetryUserConfigs'] = opentelemetry_user_configs
     __args__['project'] = project
+    __args__['prometheusUserConfigs'] = prometheus_user_configs
+    __args__['rsyslogUserConfigs'] = rsyslog_user_configs
+    __args__['timeouts'] = timeouts
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke_output('aiven:index/getServiceIntegrationEndpoint:getServiceIntegrationEndpoint', __args__, opts=opts, typ=GetServiceIntegrationEndpointResult)
     return __ret__.apply(lambda __response__: GetServiceIntegrationEndpointResult(
         autoscaler_user_configs=pulumi.get(__response__, 'autoscaler_user_configs'),
         datadog_user_configs=pulumi.get(__response__, 'datadog_user_configs'),
         endpoint_config=pulumi.get(__response__, 'endpoint_config'),
+        endpoint_id=pulumi.get(__response__, 'endpoint_id'),
         endpoint_name=pulumi.get(__response__, 'endpoint_name'),
         endpoint_type=pulumi.get(__response__, 'endpoint_type'),
         external_aws_cloudwatch_logs_user_configs=pulumi.get(__response__, 'external_aws_cloudwatch_logs_user_configs'),
@@ -454,4 +615,5 @@ def get_service_integration_endpoint_output(endpoint_name: pulumi.Input[Optional
         opentelemetry_user_configs=pulumi.get(__response__, 'opentelemetry_user_configs'),
         project=pulumi.get(__response__, 'project'),
         prometheus_user_configs=pulumi.get(__response__, 'prometheus_user_configs'),
-        rsyslog_user_configs=pulumi.get(__response__, 'rsyslog_user_configs')))
+        rsyslog_user_configs=pulumi.get(__response__, 'rsyslog_user_configs'),
+        timeouts=pulumi.get(__response__, 'timeouts')))

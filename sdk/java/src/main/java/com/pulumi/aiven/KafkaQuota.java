@@ -6,6 +6,7 @@ package com.pulumi.aiven;
 import com.pulumi.aiven.KafkaQuotaArgs;
 import com.pulumi.aiven.Utilities;
 import com.pulumi.aiven.inputs.KafkaQuotaState;
+import com.pulumi.aiven.outputs.KafkaQuotaTimeouts;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Export;
 import com.pulumi.core.annotations.ResourceType;
@@ -17,7 +18,7 @@ import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
- * Creates and manages quotas for an Aiven for Apache Kafka® service user.
+ * Creates and manages quotas for an Aiven for Apache Kafka® service user. If a refresh can&#39;t find this resource, it&#39;s removed from the state and a new create plan is generated.
  * 
  * ## Example Usage
  * 
@@ -28,6 +29,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
+ * import com.pulumi.aiven.Kafka;
+ * import com.pulumi.aiven.KafkaArgs;
  * import com.pulumi.aiven.KafkaQuota;
  * import com.pulumi.aiven.KafkaQuotaArgs;
  * import java.util.ArrayList;
@@ -43,14 +46,20 @@ import javax.annotation.Nullable;
  *     }
  * 
  *     public static void stack(Context ctx) {
- *         var exampleQuota = new KafkaQuota("exampleQuota", KafkaQuotaArgs.builder()
- *             .project(foo.get("project"))
- *             .serviceName(exampleKafka.get("serviceName"))
- *             .user("example-kafka-user")
- *             .clientId("example_client")
- *             .consumerByteRate(1000)
- *             .producerByteRate(1000)
- *             .requestPercentage(50.0)
+ *         var exampleKafka = new Kafka("exampleKafka", KafkaArgs.builder()
+ *             .project("my-project")
+ *             .plan("business-4")
+ *             .serviceName("example-kafka")
+ *             .build());
+ * 
+ *         var example = new KafkaQuota("example", KafkaQuotaArgs.builder()
+ *             .project(exampleKafka.project())
+ *             .serviceName(exampleKafka.serviceName())
+ *             .clientId("abc123")
+ *             .user("alice")
+ *             .consumerByteRate(1073741824)
+ *             .producerByteRate(1073741824)
+ *             .requestPercentage(100.0)
  *             .build());
  * 
  *     }
@@ -60,148 +69,114 @@ import javax.annotation.Nullable;
  * 
  * ## Import
  * 
- * When both USER and CLIENT_ID are specified
- * 
  * ```sh
- * $ pulumi import aiven:index/kafkaQuota:KafkaQuota example_quota PROJECT/SERVICE_NAME/CLIENT_ID/USER
+ * $ pulumi import aiven:index/kafkaQuota:KafkaQuota example PROJECT/SERVICE_NAME/CLIENT_ID/USER
  * ```
  * 
- * When only USER is specified
- * 
- * ```sh
- * $ pulumi import aiven:index/kafkaQuota:KafkaQuota example_quota PROJECT/SERVICE_NAME//USER
- * ```
- * 
- * When only CLIENT_ID is specified
- * 
- * ```sh
- * $ pulumi import aiven:index/kafkaQuota:KafkaQuota example_quota PROJECT/SERVICE_NAME/CLIENT_ID/
- * ```
+ * With Terraform 1.12 or later, you can also import using resource identity:
  * 
  */
 @ResourceType(type="aiven:index/kafkaQuota:KafkaQuota")
 public class KafkaQuota extends com.pulumi.resources.CustomResource {
     /**
-     * Represents a logical group of clients, assigned a unique name by the client application.
-     * Quotas can be applied based on user, client-id, or both.
-     * The most relevant quota is chosen for each connection.
-     * All connections within a quota group share the same quota.
-     * It is possible to set default quotas for each (user, client-id), user or client-id group by specifying &#39;default&#39;
+     * Represents a logical group of clients, assigned a unique name by the client application. Quotas can be applied based on user, client-id, or both. The most relevant quota is chosen for each connection. All connections within a quota group share the same quota. At least one of the fields must be specified: `clientId` or `user`. Maximum length: `255`. Changing this property forces recreation of the resource.
      * 
      */
     @Export(name="clientId", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> clientId;
 
     /**
-     * @return Represents a logical group of clients, assigned a unique name by the client application.
-     * Quotas can be applied based on user, client-id, or both.
-     * The most relevant quota is chosen for each connection.
-     * All connections within a quota group share the same quota.
-     * It is possible to set default quotas for each (user, client-id), user or client-id group by specifying &#39;default&#39;
+     * @return Represents a logical group of clients, assigned a unique name by the client application. Quotas can be applied based on user, client-id, or both. The most relevant quota is chosen for each connection. All connections within a quota group share the same quota. At least one of the fields must be specified: `clientId` or `user`. Maximum length: `255`. Changing this property forces recreation of the resource.
      * 
      */
     public Output<Optional<String>> clientId() {
         return Codegen.optional(this.clientId);
     }
     /**
-     * Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota.
-     * Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis.
-     * Exceeding this limit results in client throttling.
+     * Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota. Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis. Exceeding this limit results in client throttling. At least one of the fields must be specified: `consumerByteRate`, `producerByteRate` or `requestPercentage`. Maximum value: `1073741824`.
      * 
      */
     @Export(name="consumerByteRate", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> consumerByteRate;
 
     /**
-     * @return Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota.
-     * Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis.
-     * Exceeding this limit results in client throttling.
+     * @return Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota. Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis. Exceeding this limit results in client throttling. At least one of the fields must be specified: `consumerByteRate`, `producerByteRate` or `requestPercentage`. Maximum value: `1073741824`.
      * 
      */
     public Output<Optional<Integer>> consumerByteRate() {
         return Codegen.optional(this.consumerByteRate);
     }
     /**
-     * Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota.
-     * Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis.
-     * Exceeding this limit results in client throttling.
+     * Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota. Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis. Exceeding this limit results in client throttling. At least one of the fields must be specified: `consumerByteRate`, `producerByteRate` or `requestPercentage`. Maximum value: `1073741824`.
      * 
      */
     @Export(name="producerByteRate", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> producerByteRate;
 
     /**
-     * @return Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota.
-     * Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis.
-     * Exceeding this limit results in client throttling.
+     * @return Defines the bandwidth limit in bytes/sec for each group of clients sharing a quota. Every distinct client group is allocated a specific quota, as defined by the cluster, on a per-broker basis. Exceeding this limit results in client throttling. At least one of the fields must be specified: `consumerByteRate`, `producerByteRate` or `requestPercentage`. Maximum value: `1073741824`.
      * 
      */
     public Output<Optional<Integer>> producerByteRate() {
         return Codegen.optional(this.producerByteRate);
     }
     /**
-     * The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+     * Project name. Changing this property forces recreation of the resource.
      * 
      */
     @Export(name="project", refs={String.class}, tree="[0]")
     private Output<String> project;
 
     /**
-     * @return The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+     * @return Project name. Changing this property forces recreation of the resource.
      * 
      */
     public Output<String> project() {
         return this.project;
     }
     /**
-     * Sets the maximum percentage of CPU time that a client group can use on request handler I/O and network threads per broker within a quota window.
-     * Exceeding this limit triggers throttling.
-     * The quota, expressed as a percentage, also indicates the total allowable CPU usage for the client groups sharing the quota.
+     * Sets the maximum percentage of CPU time that a client group can use on request handler I/O and network threads per broker within a quota window. Exceeding this limit triggers throttling. The quota, expressed as a percentage, also indicates the total allowable CPU usage for the client groups sharing the quota. At least one of the fields must be specified: `consumerByteRate`, `producerByteRate` or `requestPercentage`. Maximum value: `100`.
      * 
      */
     @Export(name="requestPercentage", refs={Double.class}, tree="[0]")
     private Output</* @Nullable */ Double> requestPercentage;
 
     /**
-     * @return Sets the maximum percentage of CPU time that a client group can use on request handler I/O and network threads per broker within a quota window.
-     * Exceeding this limit triggers throttling.
-     * The quota, expressed as a percentage, also indicates the total allowable CPU usage for the client groups sharing the quota.
+     * @return Sets the maximum percentage of CPU time that a client group can use on request handler I/O and network threads per broker within a quota window. Exceeding this limit triggers throttling. The quota, expressed as a percentage, also indicates the total allowable CPU usage for the client groups sharing the quota. At least one of the fields must be specified: `consumerByteRate`, `producerByteRate` or `requestPercentage`. Maximum value: `100`.
      * 
      */
     public Output<Optional<Double>> requestPercentage() {
         return Codegen.optional(this.requestPercentage);
     }
     /**
-     * The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+     * Service name. Changing this property forces recreation of the resource.
      * 
      */
     @Export(name="serviceName", refs={String.class}, tree="[0]")
     private Output<String> serviceName;
 
     /**
-     * @return The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+     * @return Service name. Changing this property forces recreation of the resource.
      * 
      */
     public Output<String> serviceName() {
         return this.serviceName;
     }
+    @Export(name="timeouts", refs={KafkaQuotaTimeouts.class}, tree="[0]")
+    private Output</* @Nullable */ KafkaQuotaTimeouts> timeouts;
+
+    public Output<Optional<KafkaQuotaTimeouts>> timeouts() {
+        return Codegen.optional(this.timeouts);
+    }
     /**
-     * Represents a logical group of clients, assigned a unique name by the client application.
-     * Quotas can be applied based on user, client-id, or both.
-     * The most relevant quota is chosen for each connection.
-     * All connections within a quota group share the same quota.
-     * It is possible to set default quotas for each (user, client-id), user or client-id group by specifying &#39;default&#39;
+     * Represents a logical group of clients, assigned a unique name by the client application. Quotas can be applied based on user, client-id, or both. The most relevant quota is chosen for each connection. All connections within a quota group share the same quota. At least one of the fields must be specified: `clientId` or `user`. Maximum length: `64`. Must match pattern: `^(&#92;*$|[a-zA-Z0-9_?][a-zA-Z0-9-_?*.].{0,62})$`. Changing this property forces recreation of the resource.
      * 
      */
     @Export(name="user", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> user;
 
     /**
-     * @return Represents a logical group of clients, assigned a unique name by the client application.
-     * Quotas can be applied based on user, client-id, or both.
-     * The most relevant quota is chosen for each connection.
-     * All connections within a quota group share the same quota.
-     * It is possible to set default quotas for each (user, client-id), user or client-id group by specifying &#39;default&#39;
+     * @return Represents a logical group of clients, assigned a unique name by the client application. Quotas can be applied based on user, client-id, or both. The most relevant quota is chosen for each connection. All connections within a quota group share the same quota. At least one of the fields must be specified: `clientId` or `user`. Maximum length: `64`. Must match pattern: `^(&#92;*$|[a-zA-Z0-9_?][a-zA-Z0-9-_?*.].{0,62})$`. Changing this property forces recreation of the resource.
      * 
      */
     public Output<Optional<String>> user() {

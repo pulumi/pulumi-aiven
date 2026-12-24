@@ -19,7 +19,7 @@ public final class ServiceIntegrationEndpointRsyslogUserConfigArgs extends com.p
     public static final ServiceIntegrationEndpointRsyslogUserConfigArgs Empty = new ServiceIntegrationEndpointRsyslogUserConfigArgs();
 
     /**
-     * PEM encoded CA certificate. Example: `-----BEGIN CERTIFICATE-----
+     * PEM encoded CA certificate. Maximum length: `16384`. Example: `-----BEGIN CERTIFICATE-----
      * ...
      * -----END CERTIFICATE-----
      * `.
@@ -29,7 +29,7 @@ public final class ServiceIntegrationEndpointRsyslogUserConfigArgs extends com.p
     private @Nullable Output<String> ca;
 
     /**
-     * @return PEM encoded CA certificate. Example: `-----BEGIN CERTIFICATE-----
+     * @return PEM encoded CA certificate. Maximum length: `16384`. Example: `-----BEGIN CERTIFICATE-----
      * ...
      * -----END CERTIFICATE-----
      * `.
@@ -40,7 +40,7 @@ public final class ServiceIntegrationEndpointRsyslogUserConfigArgs extends com.p
     }
 
     /**
-     * PEM encoded client certificate. Example: `-----BEGIN CERTIFICATE-----
+     * PEM encoded client certificate. Maximum length: `16384`. Example: `-----BEGIN CERTIFICATE-----
      * ...
      * -----END CERTIFICATE-----
      * `.
@@ -50,7 +50,7 @@ public final class ServiceIntegrationEndpointRsyslogUserConfigArgs extends com.p
     private @Nullable Output<String> cert;
 
     /**
-     * @return PEM encoded client certificate. Example: `-----BEGIN CERTIFICATE-----
+     * @return PEM encoded client certificate. Maximum length: `16384`. Example: `-----BEGIN CERTIFICATE-----
      * ...
      * -----END CERTIFICATE-----
      * `.
@@ -61,14 +61,14 @@ public final class ServiceIntegrationEndpointRsyslogUserConfigArgs extends com.p
     }
 
     /**
-     * When true, embedded newlines in a log message are escaped so a multi-line record (e.g. a stack trace) is delivered as one complete log entry. Useful for newline-delimited cloud log intakes that drop continuation lines. Default: `false`.
+     * Escape embedded newlines so a multi-line record (e.g. a stack trace) is delivered as one complete log entry. Enabled by default. Set to false if the receiving server expects raw newlines in messages. The default value is `true`.
      * 
      */
     @Import(name="escapeNewlines")
     private @Nullable Output<Boolean> escapeNewlines;
 
     /**
-     * @return When true, embedded newlines in a log message are escaped so a multi-line record (e.g. a stack trace) is delivered as one complete log entry. Useful for newline-delimited cloud log intakes that drop continuation lines. Default: `false`.
+     * @return Escape embedded newlines so a multi-line record (e.g. a stack trace) is delivered as one complete log entry. Enabled by default. Set to false if the receiving server expects raw newlines in messages. The default value is `true`.
      * 
      */
     public Optional<Output<Boolean>> escapeNewlines() {
@@ -76,14 +76,14 @@ public final class ServiceIntegrationEndpointRsyslogUserConfigArgs extends com.p
     }
 
     /**
-     * Enum: `custom`, `rfc3164`, `rfc5424`. Message format. Default: `rfc5424`.
+     * Message format. The possible values are `custom`, `rfc3164` and `rfc5424`. The default value is `rfc5424`.
      * 
      */
     @Import(name="format", required=true)
     private Output<String> format;
 
     /**
-     * @return Enum: `custom`, `rfc3164`, `rfc5424`. Message format. Default: `rfc5424`.
+     * @return Message format. The possible values are `custom`, `rfc3164` and `rfc5424`. The default value is `rfc5424`.
      * 
      */
     public Output<String> format() {
@@ -91,7 +91,7 @@ public final class ServiceIntegrationEndpointRsyslogUserConfigArgs extends com.p
     }
 
     /**
-     * PEM encoded client key. Example: `-----BEGIN PRIVATE KEY-----
+     * PEM encoded client key. Maximum length: `16384`. Example: `-----BEGIN PRIVATE KEY-----
      * ...
      * -----END PRIVATE KEY-----
      * `.
@@ -101,7 +101,7 @@ public final class ServiceIntegrationEndpointRsyslogUserConfigArgs extends com.p
     private @Nullable Output<String> key;
 
     /**
-     * @return PEM encoded client key. Example: `-----BEGIN PRIVATE KEY-----
+     * @return PEM encoded client key. Maximum length: `16384`. Example: `-----BEGIN PRIVATE KEY-----
      * ...
      * -----END PRIVATE KEY-----
      * `.
@@ -112,14 +112,14 @@ public final class ServiceIntegrationEndpointRsyslogUserConfigArgs extends com.p
     }
 
     /**
-     * Custom syslog message format. Example: `&lt;%pri%&gt;%timestamp:::date-rfc3339% %HOSTNAME% %app-name% %msg%`.
+     * Custom syslog message format. Length must be between `1` and `512`. Must match pattern: `^[ -~&#92;t]+$`. Example: `&lt;%pri%&gt;%timestamp:::date-rfc3339% %HOSTNAME% %app-name% %msg%`.
      * 
      */
     @Import(name="logline")
     private @Nullable Output<String> logline;
 
     /**
-     * @return Custom syslog message format. Example: `&lt;%pri%&gt;%timestamp:::date-rfc3339% %HOSTNAME% %app-name% %msg%`.
+     * @return Custom syslog message format. Length must be between `1` and `512`. Must match pattern: `^[ -~&#92;t]+$`. Example: `&lt;%pri%&gt;%timestamp:::date-rfc3339% %HOSTNAME% %app-name% %msg%`.
      * 
      */
     public Optional<Output<String>> logline() {
@@ -127,14 +127,14 @@ public final class ServiceIntegrationEndpointRsyslogUserConfigArgs extends com.p
     }
 
     /**
-     * Rsyslog max message size. Default: `8192`.
+     * Rsyslog max message size. Value must be between `2048` and `2147483647`. The default value is `8192`.
      * 
      */
     @Import(name="maxMessageSize")
     private @Nullable Output<Integer> maxMessageSize;
 
     /**
-     * @return Rsyslog max message size. Default: `8192`.
+     * @return Rsyslog max message size. Value must be between `2048` and `2147483647`. The default value is `8192`.
      * 
      */
     public Optional<Output<Integer>> maxMessageSize() {
@@ -142,14 +142,29 @@ public final class ServiceIntegrationEndpointRsyslogUserConfigArgs extends com.p
     }
 
     /**
-     * Rsyslog server port. Default: `514`.
+     * Frame each log message with its length prefix (RFC 6587 section `3.4.1`) so multi-line records arrive whole at receivers that support it. Only enable it if the receiver supports octet-counted framing (for example rsyslog or syslog-ng); other receivers cannot parse the length prefix. Disabled by default. When enabled, it takes precedence over `escapeNewlines`. The default value is `false`.
+     * 
+     */
+    @Import(name="octetCountedFraming")
+    private @Nullable Output<Boolean> octetCountedFraming;
+
+    /**
+     * @return Frame each log message with its length prefix (RFC 6587 section `3.4.1`) so multi-line records arrive whole at receivers that support it. Only enable it if the receiver supports octet-counted framing (for example rsyslog or syslog-ng); other receivers cannot parse the length prefix. Disabled by default. When enabled, it takes precedence over `escapeNewlines`. The default value is `false`.
+     * 
+     */
+    public Optional<Output<Boolean>> octetCountedFraming() {
+        return Optional.ofNullable(this.octetCountedFraming);
+    }
+
+    /**
+     * Rsyslog server port. Value must be between `1` and `65535`. The default value is `514`.
      * 
      */
     @Import(name="port", required=true)
     private Output<Integer> port;
 
     /**
-     * @return Rsyslog server port. Default: `514`.
+     * @return Rsyslog server port. Value must be between `1` and `65535`. The default value is `514`.
      * 
      */
     public Output<Integer> port() {
@@ -157,14 +172,14 @@ public final class ServiceIntegrationEndpointRsyslogUserConfigArgs extends com.p
     }
 
     /**
-     * Structured data block for log message. Example: `TOKEN tag=&#34;LiteralValue&#34;`.
+     * Structured data block for log message. Maximum length: `1024`. Example: `TOKEN tag=&#34;LiteralValue&#34;`.
      * 
      */
     @Import(name="sd")
     private @Nullable Output<String> sd;
 
     /**
-     * @return Structured data block for log message. Example: `TOKEN tag=&#34;LiteralValue&#34;`.
+     * @return Structured data block for log message. Maximum length: `1024`. Example: `TOKEN tag=&#34;LiteralValue&#34;`.
      * 
      */
     public Optional<Output<String>> sd() {
@@ -172,14 +187,14 @@ public final class ServiceIntegrationEndpointRsyslogUserConfigArgs extends com.p
     }
 
     /**
-     * Rsyslog server IP address or hostname. Example: `logs.example.com`.
+     * Rsyslog server IP address or hostname. Length must be between `4` and `255`. Example: `logs.example.com`.
      * 
      */
     @Import(name="server", required=true)
     private Output<String> server;
 
     /**
-     * @return Rsyslog server IP address or hostname. Example: `logs.example.com`.
+     * @return Rsyslog server IP address or hostname. Length must be between `4` and `255`. Example: `logs.example.com`.
      * 
      */
     public Output<String> server() {
@@ -187,14 +202,14 @@ public final class ServiceIntegrationEndpointRsyslogUserConfigArgs extends com.p
     }
 
     /**
-     * Require TLS. Default: `true`.
+     * Require TLS. The default value is `true`.
      * 
      */
     @Import(name="tls", required=true)
     private Output<Boolean> tls;
 
     /**
-     * @return Require TLS. Default: `true`.
+     * @return Require TLS. The default value is `true`.
      * 
      */
     public Output<Boolean> tls() {
@@ -211,6 +226,7 @@ public final class ServiceIntegrationEndpointRsyslogUserConfigArgs extends com.p
         this.key = $.key;
         this.logline = $.logline;
         this.maxMessageSize = $.maxMessageSize;
+        this.octetCountedFraming = $.octetCountedFraming;
         this.port = $.port;
         this.sd = $.sd;
         this.server = $.server;
@@ -236,7 +252,7 @@ public final class ServiceIntegrationEndpointRsyslogUserConfigArgs extends com.p
         }
 
         /**
-         * @param ca PEM encoded CA certificate. Example: `-----BEGIN CERTIFICATE-----
+         * @param ca PEM encoded CA certificate. Maximum length: `16384`. Example: `-----BEGIN CERTIFICATE-----
          * ...
          * -----END CERTIFICATE-----
          * `.
@@ -250,7 +266,7 @@ public final class ServiceIntegrationEndpointRsyslogUserConfigArgs extends com.p
         }
 
         /**
-         * @param ca PEM encoded CA certificate. Example: `-----BEGIN CERTIFICATE-----
+         * @param ca PEM encoded CA certificate. Maximum length: `16384`. Example: `-----BEGIN CERTIFICATE-----
          * ...
          * -----END CERTIFICATE-----
          * `.
@@ -263,7 +279,7 @@ public final class ServiceIntegrationEndpointRsyslogUserConfigArgs extends com.p
         }
 
         /**
-         * @param cert PEM encoded client certificate. Example: `-----BEGIN CERTIFICATE-----
+         * @param cert PEM encoded client certificate. Maximum length: `16384`. Example: `-----BEGIN CERTIFICATE-----
          * ...
          * -----END CERTIFICATE-----
          * `.
@@ -277,7 +293,7 @@ public final class ServiceIntegrationEndpointRsyslogUserConfigArgs extends com.p
         }
 
         /**
-         * @param cert PEM encoded client certificate. Example: `-----BEGIN CERTIFICATE-----
+         * @param cert PEM encoded client certificate. Maximum length: `16384`. Example: `-----BEGIN CERTIFICATE-----
          * ...
          * -----END CERTIFICATE-----
          * `.
@@ -290,7 +306,7 @@ public final class ServiceIntegrationEndpointRsyslogUserConfigArgs extends com.p
         }
 
         /**
-         * @param escapeNewlines When true, embedded newlines in a log message are escaped so a multi-line record (e.g. a stack trace) is delivered as one complete log entry. Useful for newline-delimited cloud log intakes that drop continuation lines. Default: `false`.
+         * @param escapeNewlines Escape embedded newlines so a multi-line record (e.g. a stack trace) is delivered as one complete log entry. Enabled by default. Set to false if the receiving server expects raw newlines in messages. The default value is `true`.
          * 
          * @return builder
          * 
@@ -301,7 +317,7 @@ public final class ServiceIntegrationEndpointRsyslogUserConfigArgs extends com.p
         }
 
         /**
-         * @param escapeNewlines When true, embedded newlines in a log message are escaped so a multi-line record (e.g. a stack trace) is delivered as one complete log entry. Useful for newline-delimited cloud log intakes that drop continuation lines. Default: `false`.
+         * @param escapeNewlines Escape embedded newlines so a multi-line record (e.g. a stack trace) is delivered as one complete log entry. Enabled by default. Set to false if the receiving server expects raw newlines in messages. The default value is `true`.
          * 
          * @return builder
          * 
@@ -311,7 +327,7 @@ public final class ServiceIntegrationEndpointRsyslogUserConfigArgs extends com.p
         }
 
         /**
-         * @param format Enum: `custom`, `rfc3164`, `rfc5424`. Message format. Default: `rfc5424`.
+         * @param format Message format. The possible values are `custom`, `rfc3164` and `rfc5424`. The default value is `rfc5424`.
          * 
          * @return builder
          * 
@@ -322,7 +338,7 @@ public final class ServiceIntegrationEndpointRsyslogUserConfigArgs extends com.p
         }
 
         /**
-         * @param format Enum: `custom`, `rfc3164`, `rfc5424`. Message format. Default: `rfc5424`.
+         * @param format Message format. The possible values are `custom`, `rfc3164` and `rfc5424`. The default value is `rfc5424`.
          * 
          * @return builder
          * 
@@ -332,7 +348,7 @@ public final class ServiceIntegrationEndpointRsyslogUserConfigArgs extends com.p
         }
 
         /**
-         * @param key PEM encoded client key. Example: `-----BEGIN PRIVATE KEY-----
+         * @param key PEM encoded client key. Maximum length: `16384`. Example: `-----BEGIN PRIVATE KEY-----
          * ...
          * -----END PRIVATE KEY-----
          * `.
@@ -346,7 +362,7 @@ public final class ServiceIntegrationEndpointRsyslogUserConfigArgs extends com.p
         }
 
         /**
-         * @param key PEM encoded client key. Example: `-----BEGIN PRIVATE KEY-----
+         * @param key PEM encoded client key. Maximum length: `16384`. Example: `-----BEGIN PRIVATE KEY-----
          * ...
          * -----END PRIVATE KEY-----
          * `.
@@ -359,7 +375,7 @@ public final class ServiceIntegrationEndpointRsyslogUserConfigArgs extends com.p
         }
 
         /**
-         * @param logline Custom syslog message format. Example: `&lt;%pri%&gt;%timestamp:::date-rfc3339% %HOSTNAME% %app-name% %msg%`.
+         * @param logline Custom syslog message format. Length must be between `1` and `512`. Must match pattern: `^[ -~&#92;t]+$`. Example: `&lt;%pri%&gt;%timestamp:::date-rfc3339% %HOSTNAME% %app-name% %msg%`.
          * 
          * @return builder
          * 
@@ -370,7 +386,7 @@ public final class ServiceIntegrationEndpointRsyslogUserConfigArgs extends com.p
         }
 
         /**
-         * @param logline Custom syslog message format. Example: `&lt;%pri%&gt;%timestamp:::date-rfc3339% %HOSTNAME% %app-name% %msg%`.
+         * @param logline Custom syslog message format. Length must be between `1` and `512`. Must match pattern: `^[ -~&#92;t]+$`. Example: `&lt;%pri%&gt;%timestamp:::date-rfc3339% %HOSTNAME% %app-name% %msg%`.
          * 
          * @return builder
          * 
@@ -380,7 +396,7 @@ public final class ServiceIntegrationEndpointRsyslogUserConfigArgs extends com.p
         }
 
         /**
-         * @param maxMessageSize Rsyslog max message size. Default: `8192`.
+         * @param maxMessageSize Rsyslog max message size. Value must be between `2048` and `2147483647`. The default value is `8192`.
          * 
          * @return builder
          * 
@@ -391,7 +407,7 @@ public final class ServiceIntegrationEndpointRsyslogUserConfigArgs extends com.p
         }
 
         /**
-         * @param maxMessageSize Rsyslog max message size. Default: `8192`.
+         * @param maxMessageSize Rsyslog max message size. Value must be between `2048` and `2147483647`. The default value is `8192`.
          * 
          * @return builder
          * 
@@ -401,7 +417,28 @@ public final class ServiceIntegrationEndpointRsyslogUserConfigArgs extends com.p
         }
 
         /**
-         * @param port Rsyslog server port. Default: `514`.
+         * @param octetCountedFraming Frame each log message with its length prefix (RFC 6587 section `3.4.1`) so multi-line records arrive whole at receivers that support it. Only enable it if the receiver supports octet-counted framing (for example rsyslog or syslog-ng); other receivers cannot parse the length prefix. Disabled by default. When enabled, it takes precedence over `escapeNewlines`. The default value is `false`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder octetCountedFraming(@Nullable Output<Boolean> octetCountedFraming) {
+            $.octetCountedFraming = octetCountedFraming;
+            return this;
+        }
+
+        /**
+         * @param octetCountedFraming Frame each log message with its length prefix (RFC 6587 section `3.4.1`) so multi-line records arrive whole at receivers that support it. Only enable it if the receiver supports octet-counted framing (for example rsyslog or syslog-ng); other receivers cannot parse the length prefix. Disabled by default. When enabled, it takes precedence over `escapeNewlines`. The default value is `false`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder octetCountedFraming(Boolean octetCountedFraming) {
+            return octetCountedFraming(Output.of(octetCountedFraming));
+        }
+
+        /**
+         * @param port Rsyslog server port. Value must be between `1` and `65535`. The default value is `514`.
          * 
          * @return builder
          * 
@@ -412,7 +449,7 @@ public final class ServiceIntegrationEndpointRsyslogUserConfigArgs extends com.p
         }
 
         /**
-         * @param port Rsyslog server port. Default: `514`.
+         * @param port Rsyslog server port. Value must be between `1` and `65535`. The default value is `514`.
          * 
          * @return builder
          * 
@@ -422,7 +459,7 @@ public final class ServiceIntegrationEndpointRsyslogUserConfigArgs extends com.p
         }
 
         /**
-         * @param sd Structured data block for log message. Example: `TOKEN tag=&#34;LiteralValue&#34;`.
+         * @param sd Structured data block for log message. Maximum length: `1024`. Example: `TOKEN tag=&#34;LiteralValue&#34;`.
          * 
          * @return builder
          * 
@@ -433,7 +470,7 @@ public final class ServiceIntegrationEndpointRsyslogUserConfigArgs extends com.p
         }
 
         /**
-         * @param sd Structured data block for log message. Example: `TOKEN tag=&#34;LiteralValue&#34;`.
+         * @param sd Structured data block for log message. Maximum length: `1024`. Example: `TOKEN tag=&#34;LiteralValue&#34;`.
          * 
          * @return builder
          * 
@@ -443,7 +480,7 @@ public final class ServiceIntegrationEndpointRsyslogUserConfigArgs extends com.p
         }
 
         /**
-         * @param server Rsyslog server IP address or hostname. Example: `logs.example.com`.
+         * @param server Rsyslog server IP address or hostname. Length must be between `4` and `255`. Example: `logs.example.com`.
          * 
          * @return builder
          * 
@@ -454,7 +491,7 @@ public final class ServiceIntegrationEndpointRsyslogUserConfigArgs extends com.p
         }
 
         /**
-         * @param server Rsyslog server IP address or hostname. Example: `logs.example.com`.
+         * @param server Rsyslog server IP address or hostname. Length must be between `4` and `255`. Example: `logs.example.com`.
          * 
          * @return builder
          * 
@@ -464,7 +501,7 @@ public final class ServiceIntegrationEndpointRsyslogUserConfigArgs extends com.p
         }
 
         /**
-         * @param tls Require TLS. Default: `true`.
+         * @param tls Require TLS. The default value is `true`.
          * 
          * @return builder
          * 
@@ -475,7 +512,7 @@ public final class ServiceIntegrationEndpointRsyslogUserConfigArgs extends com.p
         }
 
         /**
-         * @param tls Require TLS. Default: `true`.
+         * @param tls Require TLS. The default value is `true`.
          * 
          * @return builder
          * 

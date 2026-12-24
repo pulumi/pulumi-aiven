@@ -14,11 +14,11 @@ namespace Pulumi.Aiven.Outputs
     public sealed class GetKafkaSchemaReferenceResult
     {
         /// <summary>
-        /// The name used to reference the provided subject and version. Maximum length: `1024`.
+        /// The name used to reference the provided subject and version.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// Subject. Maximum length: `1024`.
+        /// Subject.
         /// </summary>
         public readonly string Subject;
         /// <summary>

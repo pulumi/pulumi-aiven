@@ -246,7 +246,7 @@ class AwsPrivatelink(pulumi.CustomResource):
                  timeouts: pulumi.Input[Optional[Union['AwsPrivatelinkTimeoutsArgs', 'AwsPrivatelinkTimeoutsArgsDict', 'outputs.AwsPrivatelinkTimeouts']]] = None,
                  __props__=None):
         """
-        Creates and manages an [AWS PrivateLink for Aiven services](https://aiven.io/docs/platform/howto/use-aws-privatelinks) in a VPC. If this resource is missing (for example, after a service power off), it's removed from the state and a new create plan is generated.
+        Creates and manages an [AWS PrivateLink for Aiven services](https://aiven.io/docs/platform/howto/use-aws-privatelinks) in a VPC. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
 
         ## Example Usage
 
@@ -266,6 +266,8 @@ class AwsPrivatelink(pulumi.CustomResource):
         ```sh
         $ pulumi import aiven:index/awsPrivatelink:AwsPrivatelink example PROJECT/SERVICE_NAME
         ```
+
+        With Terraform 1.12 or later, you can also import using resource identity:
 
 
         :param str resource_name: The name of the resource.
@@ -282,7 +284,7 @@ class AwsPrivatelink(pulumi.CustomResource):
                  args: AwsPrivatelinkArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Creates and manages an [AWS PrivateLink for Aiven services](https://aiven.io/docs/platform/howto/use-aws-privatelinks) in a VPC. If this resource is missing (for example, after a service power off), it's removed from the state and a new create plan is generated.
+        Creates and manages an [AWS PrivateLink for Aiven services](https://aiven.io/docs/platform/howto/use-aws-privatelinks) in a VPC. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
 
         ## Example Usage
 
@@ -302,6 +304,8 @@ class AwsPrivatelink(pulumi.CustomResource):
         ```sh
         $ pulumi import aiven:index/awsPrivatelink:AwsPrivatelink example PROJECT/SERVICE_NAME
         ```
+
+        With Terraform 1.12 or later, you can also import using resource identity:
 
 
         :param str resource_name: The name of the resource.

@@ -14,15 +14,15 @@ namespace Pulumi.Aiven.Outputs
     public sealed class OpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTask
     {
         /// <summary>
-        /// The maximum number of search tasks to cancel in a single iteration of the observer thread. Default is 5.0.
+        /// The maximum number of search tasks to cancel in a single iteration of the observer thread. Default is `5.0`.
         /// </summary>
         public readonly double? CancellationBurst;
         /// <summary>
-        /// The maximum number of search tasks to cancel per millisecond of elapsed time. Default is 0.003.
+        /// The maximum number of search tasks to cancel per millisecond of elapsed time. Default is `0.003`.
         /// </summary>
         public readonly double? CancellationRate;
         /// <summary>
-        /// The maximum number of search tasks to cancel, as a percentage of successful search task completions. Default is 0.1.
+        /// The maximum number of search tasks to cancel, as a percentage of successful search task completions. Default is `0.1`.
         /// </summary>
         public readonly double? CancellationRatio;
         /// <summary>
@@ -38,15 +38,15 @@ namespace Pulumi.Aiven.Outputs
         /// </summary>
         public readonly int? HeapMovingAverageWindowSize;
         /// <summary>
-        /// The heap usage threshold (as a percentage) required for an individual parent task before it is considered for cancellation. Default is 0.2.
+        /// The heap usage threshold (as a percentage) required for an individual parent task before it is considered for cancellation. Default is `0.2`.
         /// </summary>
         public readonly double? HeapPercentThreshold;
         /// <summary>
-        /// The heap usage variance required for an individual parent task before it is considered for cancellation. A task is considered for cancellation when taskHeapUsage is greater than or equal to heapUsageMovingAverage * variance. Default is 2.0.
+        /// The heap usage variance required for an individual parent task before it is considered for cancellation. A task is considered for cancellation when taskHeapUsage is greater than or equal to heapUsageMovingAverage `*` variance. Default is `2.0`.
         /// </summary>
         public readonly double? HeapVariance;
         /// <summary>
-        /// The heap usage threshold (as a percentage) required for the sum of heap usages of all search tasks before cancellation is applied. Default is 0.5.
+        /// The heap usage threshold (as a percentage) required for the sum of heap usages of all search tasks before cancellation is applied. Default is `0.5`.
         /// </summary>
         public readonly double? TotalHeapPercentThreshold;
 

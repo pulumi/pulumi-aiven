@@ -36,7 +36,11 @@ namespace Pulumi.Aiven.Outputs
         /// </summary>
         public readonly Outputs.GetKafkaMirrorMakerKafkaMirrormakerUserConfigKafkaMirrormakerResult? KafkaMirrormaker;
         /// <summary>
-        /// List of preferred zone IDs for service node placement. Nodes will be placed in these zones when available. If a specified zone is unavailable (e.g., due to capacity constraints), nodes will be placed in other available zones to maintain the configured number of zones for availability. Invalid zone IDs are rejected at configuration time. Zone IDs are cloud-specific: AWS uses zone IDs like `euc1-az1`, GCP uses zone names like `europe-west1-a`, and Azure uses `location/zone` format like `germanywestcentral/1`. If SingleZone is enabled with an availability_zone, that setting takes precedence over preferred_zones. Changes take effect on next node recreation (e.g., maintenance or plan change). For eligible plans, nodes outside preferred zones are automatically rebalanced once per day.
+        /// Enum: `3.9`, `4.2`, `4.3`, and newer. Kafka MirrorMaker major version.
+        /// </summary>
+        public readonly string? KafkaMirrormakerVersion;
+        /// <summary>
+        /// List of preferred zone IDs for service node placement. Nodes will be placed in these zones when available. If a specified zone is unavailable (e.g., due to capacity constraints), nodes will be placed in other available zones to maintain the configured number of zones for availability. Invalid zone IDs are rejected at configuration time. Zone IDs are cloud-specific: AWS uses zone IDs like `euc1-az1`, GCP uses zone names like `europe-west1-a`, and Azure uses `location/zone` format like `germanywestcentral/1`. If `SingleZone` is enabled with an `AvailabilityZone`, that setting takes precedence over `PreferredZones`. Changes take effect on next node recreation (e.g., maintenance or plan change). For eligible plans, nodes outside preferred zones are automatically rebalanced once per day.
         /// </summary>
         public readonly ImmutableArray<string> PreferredZones;
         /// <summary>
@@ -64,6 +68,8 @@ namespace Pulumi.Aiven.Outputs
 
             Outputs.GetKafkaMirrorMakerKafkaMirrormakerUserConfigKafkaMirrormakerResult? kafkaMirrormaker,
 
+            string? kafkaMirrormakerVersion,
+
             ImmutableArray<string> preferredZones,
 
             ImmutableArray<string> saslOauthbearerAllowedUrls,
@@ -81,6 +87,7 @@ namespace Pulumi.Aiven.Outputs
             IpFilters = ipFilters;
 #pragma warning restore CS0618
             KafkaMirrormaker = kafkaMirrormaker;
+            KafkaMirrormakerVersion = kafkaMirrormakerVersion;
             PreferredZones = preferredZones;
             SaslOauthbearerAllowedUrls = saslOauthbearerAllowedUrls;
             ServiceLog = serviceLog;

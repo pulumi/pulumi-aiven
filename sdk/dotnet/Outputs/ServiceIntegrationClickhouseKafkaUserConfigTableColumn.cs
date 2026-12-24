@@ -14,11 +14,11 @@ namespace Pulumi.Aiven.Outputs
     public sealed class ServiceIntegrationClickhouseKafkaUserConfigTableColumn
     {
         /// <summary>
-        /// The name of the column in the ClickHouse table. This should match the field names in your Kafka message format. Example: `Key`.
+        /// The name of the column in the ClickHouse table. This should match the field names in your Kafka message format. Length must be between `1` and `40`. Example: `Key`.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// The ClickHouse data type for this column. Must be a valid ClickHouse data type that can handle the data format. Example: `UInt64`.
+        /// The ClickHouse data type for this column. Must be a valid ClickHouse data type that can handle the data format. Length must be between `1` and `1000`. Example: `UInt64`.
         /// </summary>
         public readonly string Type;
 

@@ -33,14 +33,14 @@ public final class ByocPermissionsState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * ID of a custom cloud environment. Changing this property forces recreation of the resource.
+     * ID of a custom cloud environment. Must be a valid UUID. Changing this property forces recreation of the resource.
      * 
      */
     @Import(name="customCloudEnvironmentId")
     private @Nullable Output<String> customCloudEnvironmentId;
 
     /**
-     * @return ID of a custom cloud environment. Changing this property forces recreation of the resource.
+     * @return ID of a custom cloud environment. Must be a valid UUID. Changing this property forces recreation of the resource.
      * 
      */
     public Optional<Output<String>> customCloudEnvironmentId() {
@@ -144,7 +144,7 @@ public final class ByocPermissionsState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param customCloudEnvironmentId ID of a custom cloud environment. Changing this property forces recreation of the resource.
+         * @param customCloudEnvironmentId ID of a custom cloud environment. Must be a valid UUID. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -155,7 +155,7 @@ public final class ByocPermissionsState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param customCloudEnvironmentId ID of a custom cloud environment. Changing this property forces recreation of the resource.
+         * @param customCloudEnvironmentId ID of a custom cloud environment. Must be a valid UUID. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 

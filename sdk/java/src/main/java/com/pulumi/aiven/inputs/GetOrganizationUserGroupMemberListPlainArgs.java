@@ -19,14 +19,14 @@ public final class GetOrganizationUserGroupMemberListPlainArgs extends com.pulum
     public static final GetOrganizationUserGroupMemberListPlainArgs Empty = new GetOrganizationUserGroupMemberListPlainArgs();
 
     /**
-     * User group members.
+     * User group members
      * 
      */
     @Import(name="members")
     private @Nullable List<GetOrganizationUserGroupMemberListMember> members;
 
     /**
-     * @return User group members.
+     * @return User group members
      * 
      */
     public Optional<List<GetOrganizationUserGroupMemberListMember>> members() {
@@ -98,7 +98,7 @@ public final class GetOrganizationUserGroupMemberListPlainArgs extends com.pulum
         }
 
         /**
-         * @param members User group members.
+         * @param members User group members
          * 
          * @return builder
          * 
@@ -109,7 +109,7 @@ public final class GetOrganizationUserGroupMemberListPlainArgs extends com.pulum
         }
 
         /**
-         * @param members User group members.
+         * @param members User group members
          * 
          * @return builder
          * 

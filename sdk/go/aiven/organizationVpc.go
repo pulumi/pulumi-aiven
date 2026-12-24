@@ -12,7 +12,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// Creates and manages a VPC for an Aiven organization. If this resource is missing (for example, after a service power off), it's removed from the state and a new create plan is generated.
+// Creates and manages a VPC for an Aiven organization. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
 //
 // ## Example Usage
 //
@@ -28,14 +28,14 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			exampleOrganization, err := aiven.NewOrganization(ctx, "example", &aiven.OrganizationArgs{
-//				Name: pulumi.String("Aiven Ltd"),
-//			})
+//			example, err := aiven.GetOrganization(ctx, &aiven.LookupOrganizationArgs{
+//				Name: pulumi.StringRef("Aiven Ltd"),
+//			}, nil)
 //			if err != nil {
 //				return err
 //			}
 //			_, err = aiven.NewOrganizationVpc(ctx, "example", &aiven.OrganizationVpcArgs{
-//				OrganizationId: exampleOrganization.ID(),
+//				OrganizationId: pulumi.String(example.Id),
 //				CloudName:      pulumi.String("aws-eu-west-1"),
 //				NetworkCidr:    pulumi.String("10.0.0.0/24"),
 //				DisplayName:    pulumi.String("My organization VPC"),
@@ -54,6 +54,8 @@ import (
 // ```sh
 // $ pulumi import aiven:index/organizationVpc:OrganizationVpc example ORGANIZATION_ID/ORGANIZATION_VPC_ID
 // ```
+//
+// With Terraform 1.12 or later, you can also import using resource identity:
 type OrganizationVpc struct {
 	pulumi.CustomResourceState
 

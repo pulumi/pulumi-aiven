@@ -26,7 +26,7 @@ public final class GetServicePlanListResult {
      */
     private String project;
     /**
-     * @return List of plans available for this type of service.
+     * @return List of plans available for this type of service
      * 
      */
     private @Nullable List<GetServicePlanListServicePlan> servicePlans;
@@ -53,7 +53,7 @@ public final class GetServicePlanListResult {
         return this.project;
     }
     /**
-     * @return List of plans available for this type of service.
+     * @return List of plans available for this type of service
      * 
      */
     public List<GetServicePlanListServicePlan> servicePlans() {

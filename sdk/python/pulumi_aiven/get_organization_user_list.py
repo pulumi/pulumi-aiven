@@ -67,7 +67,7 @@ class GetOrganizationUserListResult:
     @pulumi.getter
     def users(self) -> Optional[Sequence['outputs.GetOrganizationUserListUserResult']]:
         """
-        List of users of the organization.
+        List of users of the organization
         """
         return pulumi.get(self, "users")
 
@@ -104,7 +104,7 @@ def get_organization_user_list(id: Optional[_builtins.str] = None,
 
     :param _builtins.str id: ID of an organization. Exactly one of the fields must be specified: `id` or `name`.
     :param _builtins.str name: The name of the organization. Exactly one of the fields must be specified: `id` or `name`.
-    :param Sequence[Union['GetOrganizationUserListUserArgs', 'GetOrganizationUserListUserArgsDict', 'outputs.GetOrganizationUserListUserResult']] users: List of users of the organization.
+    :param Sequence[Union['GetOrganizationUserListUserArgs', 'GetOrganizationUserListUserArgsDict', 'outputs.GetOrganizationUserListUserResult']] users: List of users of the organization
     """
     __args__ = dict()
     __args__['id'] = id
@@ -139,7 +139,7 @@ def get_organization_user_list_output(id: pulumi.Input[Optional[_builtins.str]] 
 
     :param _builtins.str id: ID of an organization. Exactly one of the fields must be specified: `id` or `name`.
     :param _builtins.str name: The name of the organization. Exactly one of the fields must be specified: `id` or `name`.
-    :param Sequence[Union['GetOrganizationUserListUserArgs', 'GetOrganizationUserListUserArgsDict', 'outputs.GetOrganizationUserListUserResult']] users: List of users of the organization.
+    :param Sequence[Union['GetOrganizationUserListUserArgs', 'GetOrganizationUserListUserArgsDict', 'outputs.GetOrganizationUserListUserResult']] users: List of users of the organization
     """
     __args__ = dict()
     __args__['id'] = id

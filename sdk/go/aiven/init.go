@@ -67,8 +67,6 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &Cmk{}
 	case "aiven:index/connectionPool:ConnectionPool":
 		r = &ConnectionPool{}
-	case "aiven:index/dragonfly:Dragonfly":
-		r = &Dragonfly{}
 	case "aiven:index/flink:Flink":
 		r = &Flink{}
 	case "aiven:index/flinkApplication:FlinkApplication":
@@ -337,11 +335,6 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"aiven",
 		"index/connectionPool",
-		&module{version},
-	)
-	pulumi.RegisterResourceModule(
-		"aiven",
-		"index/dragonfly",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

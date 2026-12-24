@@ -185,7 +185,7 @@ class GcpPrivatelink(pulumi.CustomResource):
                  timeouts: pulumi.Input[Optional[Union['GcpPrivatelinkTimeoutsArgs', 'GcpPrivatelinkTimeoutsArgsDict', 'outputs.GcpPrivatelinkTimeouts']]] = None,
                  __props__=None):
         """
-        Creates and manages a Google Private Service Connect for an Aiven service in a VPC. If this resource is missing (for example, after a service power off), it's removed from the state and a new create plan is generated.
+        Creates and manages a Google Private Service Connect for an Aiven service in a VPC. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
 
         ## Example Usage
 
@@ -203,6 +203,8 @@ class GcpPrivatelink(pulumi.CustomResource):
         ```sh
         $ pulumi import aiven:index/gcpPrivatelink:GcpPrivatelink example PROJECT/SERVICE_NAME
         ```
+
+        With Terraform 1.12 or later, you can also import using resource identity:
 
 
         :param str resource_name: The name of the resource.
@@ -217,7 +219,7 @@ class GcpPrivatelink(pulumi.CustomResource):
                  args: GcpPrivatelinkArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Creates and manages a Google Private Service Connect for an Aiven service in a VPC. If this resource is missing (for example, after a service power off), it's removed from the state and a new create plan is generated.
+        Creates and manages a Google Private Service Connect for an Aiven service in a VPC. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
 
         ## Example Usage
 
@@ -235,6 +237,8 @@ class GcpPrivatelink(pulumi.CustomResource):
         ```sh
         $ pulumi import aiven:index/gcpPrivatelink:GcpPrivatelink example PROJECT/SERVICE_NAME
         ```
+
+        With Terraform 1.12 or later, you can also import using resource identity:
 
 
         :param str resource_name: The name of the resource.

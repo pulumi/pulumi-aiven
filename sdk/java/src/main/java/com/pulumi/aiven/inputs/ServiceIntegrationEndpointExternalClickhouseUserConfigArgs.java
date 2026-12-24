@@ -16,14 +16,14 @@ public final class ServiceIntegrationEndpointExternalClickhouseUserConfigArgs ex
     public static final ServiceIntegrationEndpointExternalClickhouseUserConfigArgs Empty = new ServiceIntegrationEndpointExternalClickhouseUserConfigArgs();
 
     /**
-     * Hostname or IP address of the server. Example: `my.server.com`.
+     * Hostname or IP address of the server. Maximum length: `255`. Example: `my.server.com`.
      * 
      */
     @Import(name="host", required=true)
     private Output<String> host;
 
     /**
-     * @return Hostname or IP address of the server. Example: `my.server.com`.
+     * @return Hostname or IP address of the server. Maximum length: `255`. Example: `my.server.com`.
      * 
      */
     public Output<String> host() {
@@ -31,14 +31,14 @@ public final class ServiceIntegrationEndpointExternalClickhouseUserConfigArgs ex
     }
 
     /**
-     * Password. Example: `jjKk45Nnd`.
+     * Password. Maximum length: `256`. Example: `jjKk45Nnd`.
      * 
      */
     @Import(name="password", required=true)
     private Output<String> password;
 
     /**
-     * @return Password. Example: `jjKk45Nnd`.
+     * @return Password. Maximum length: `256`. Example: `jjKk45Nnd`.
      * 
      */
     public Output<String> password() {
@@ -46,14 +46,14 @@ public final class ServiceIntegrationEndpointExternalClickhouseUserConfigArgs ex
     }
 
     /**
-     * Secure TCP server port. Example: `9440`.
+     * Secure TCP server port. Value must be between `1` and `65535`. Example: `9440`.
      * 
      */
     @Import(name="port", required=true)
     private Output<Integer> port;
 
     /**
-     * @return Secure TCP server port. Example: `9440`.
+     * @return Secure TCP server port. Value must be between `1` and `65535`. Example: `9440`.
      * 
      */
     public Output<Integer> port() {
@@ -61,14 +61,14 @@ public final class ServiceIntegrationEndpointExternalClickhouseUserConfigArgs ex
     }
 
     /**
-     * User name. Example: `default`.
+     * User name. Maximum length: `64`. Example: `default`.
      * 
      */
     @Import(name="username", required=true)
     private Output<String> username;
 
     /**
-     * @return User name. Example: `default`.
+     * @return User name. Maximum length: `64`. Example: `default`.
      * 
      */
     public Output<String> username() {
@@ -103,7 +103,7 @@ public final class ServiceIntegrationEndpointExternalClickhouseUserConfigArgs ex
         }
 
         /**
-         * @param host Hostname or IP address of the server. Example: `my.server.com`.
+         * @param host Hostname or IP address of the server. Maximum length: `255`. Example: `my.server.com`.
          * 
          * @return builder
          * 
@@ -114,7 +114,7 @@ public final class ServiceIntegrationEndpointExternalClickhouseUserConfigArgs ex
         }
 
         /**
-         * @param host Hostname or IP address of the server. Example: `my.server.com`.
+         * @param host Hostname or IP address of the server. Maximum length: `255`. Example: `my.server.com`.
          * 
          * @return builder
          * 
@@ -124,7 +124,7 @@ public final class ServiceIntegrationEndpointExternalClickhouseUserConfigArgs ex
         }
 
         /**
-         * @param password Password. Example: `jjKk45Nnd`.
+         * @param password Password. Maximum length: `256`. Example: `jjKk45Nnd`.
          * 
          * @return builder
          * 
@@ -135,7 +135,7 @@ public final class ServiceIntegrationEndpointExternalClickhouseUserConfigArgs ex
         }
 
         /**
-         * @param password Password. Example: `jjKk45Nnd`.
+         * @param password Password. Maximum length: `256`. Example: `jjKk45Nnd`.
          * 
          * @return builder
          * 
@@ -145,7 +145,7 @@ public final class ServiceIntegrationEndpointExternalClickhouseUserConfigArgs ex
         }
 
         /**
-         * @param port Secure TCP server port. Example: `9440`.
+         * @param port Secure TCP server port. Value must be between `1` and `65535`. Example: `9440`.
          * 
          * @return builder
          * 
@@ -156,7 +156,7 @@ public final class ServiceIntegrationEndpointExternalClickhouseUserConfigArgs ex
         }
 
         /**
-         * @param port Secure TCP server port. Example: `9440`.
+         * @param port Secure TCP server port. Value must be between `1` and `65535`. Example: `9440`.
          * 
          * @return builder
          * 
@@ -166,7 +166,7 @@ public final class ServiceIntegrationEndpointExternalClickhouseUserConfigArgs ex
         }
 
         /**
-         * @param username User name. Example: `default`.
+         * @param username User name. Maximum length: `64`. Example: `default`.
          * 
          * @return builder
          * 
@@ -177,7 +177,7 @@ public final class ServiceIntegrationEndpointExternalClickhouseUserConfigArgs ex
         }
 
         /**
-         * @param username User name. Example: `default`.
+         * @param username User name. Maximum length: `64`. Example: `default`.
          * 
          * @return builder
          * 

@@ -8,8 +8,6 @@ import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Integer;
 import java.lang.String;
 import java.util.Objects;
-import java.util.Optional;
-import javax.annotation.Nullable;
 
 @CustomType
 public final class GetServiceIntegrationEndpointExternalPostgresql {
@@ -17,7 +15,7 @@ public final class GetServiceIntegrationEndpointExternalPostgresql {
      * @return Default database. Example: `testdb`.
      * 
      */
-    private @Nullable String defaultDatabase;
+    private String defaultDatabase;
     /**
      * @return Hostname or IP address of the server. Example: `my.server.com`.
      * 
@@ -27,7 +25,7 @@ public final class GetServiceIntegrationEndpointExternalPostgresql {
      * @return Password. Example: `jjKk45Nnd`.
      * 
      */
-    private @Nullable String password;
+    private String password;
     /**
      * @return Port number of the server. Example: `5432`.
      * 
@@ -40,19 +38,19 @@ public final class GetServiceIntegrationEndpointExternalPostgresql {
      * `.
      * 
      */
-    private @Nullable String sslClientCertificate;
+    private String sslClientCertificate;
     /**
      * @return Client key. Example: `-----BEGIN PRIVATE KEY-----
      * ...
      * -----END PRIVATE KEY-----`.
      * 
      */
-    private @Nullable String sslClientKey;
+    private String sslClientKey;
     /**
-     * @return Enum: `allow`, `disable`, `prefer`, `require`, `verify-ca`, `verify-full`. SSL mode to use for the connection. Please note that Aiven requires TLS for all connections to external PostgreSQL services. Default: `verify-full`.
+     * @return SSL mode to use for the connection. Please note that Aiven requires TLS for all connections to external PostgreSQL services. The possible values are `require`, `verify-ca` and `verify-full`. The default value is `verify-full`.
      * 
      */
-    private @Nullable String sslMode;
+    private String sslMode;
     /**
      * @return SSL Root Cert. Example: `-----BEGIN CERTIFICATE-----
      * ...
@@ -60,7 +58,7 @@ public final class GetServiceIntegrationEndpointExternalPostgresql {
      * `.
      * 
      */
-    private @Nullable String sslRootCert;
+    private String sslRootCert;
     /**
      * @return User name. Example: `myname`.
      * 
@@ -72,8 +70,8 @@ public final class GetServiceIntegrationEndpointExternalPostgresql {
      * @return Default database. Example: `testdb`.
      * 
      */
-    public Optional<String> defaultDatabase() {
-        return Optional.ofNullable(this.defaultDatabase);
+    public String defaultDatabase() {
+        return this.defaultDatabase;
     }
     /**
      * @return Hostname or IP address of the server. Example: `my.server.com`.
@@ -86,8 +84,8 @@ public final class GetServiceIntegrationEndpointExternalPostgresql {
      * @return Password. Example: `jjKk45Nnd`.
      * 
      */
-    public Optional<String> password() {
-        return Optional.ofNullable(this.password);
+    public String password() {
+        return this.password;
     }
     /**
      * @return Port number of the server. Example: `5432`.
@@ -103,8 +101,8 @@ public final class GetServiceIntegrationEndpointExternalPostgresql {
      * `.
      * 
      */
-    public Optional<String> sslClientCertificate() {
-        return Optional.ofNullable(this.sslClientCertificate);
+    public String sslClientCertificate() {
+        return this.sslClientCertificate;
     }
     /**
      * @return Client key. Example: `-----BEGIN PRIVATE KEY-----
@@ -112,15 +110,15 @@ public final class GetServiceIntegrationEndpointExternalPostgresql {
      * -----END PRIVATE KEY-----`.
      * 
      */
-    public Optional<String> sslClientKey() {
-        return Optional.ofNullable(this.sslClientKey);
+    public String sslClientKey() {
+        return this.sslClientKey;
     }
     /**
-     * @return Enum: `allow`, `disable`, `prefer`, `require`, `verify-ca`, `verify-full`. SSL mode to use for the connection. Please note that Aiven requires TLS for all connections to external PostgreSQL services. Default: `verify-full`.
+     * @return SSL mode to use for the connection. Please note that Aiven requires TLS for all connections to external PostgreSQL services. The possible values are `require`, `verify-ca` and `verify-full`. The default value is `verify-full`.
      * 
      */
-    public Optional<String> sslMode() {
-        return Optional.ofNullable(this.sslMode);
+    public String sslMode() {
+        return this.sslMode;
     }
     /**
      * @return SSL Root Cert. Example: `-----BEGIN CERTIFICATE-----
@@ -129,8 +127,8 @@ public final class GetServiceIntegrationEndpointExternalPostgresql {
      * `.
      * 
      */
-    public Optional<String> sslRootCert() {
-        return Optional.ofNullable(this.sslRootCert);
+    public String sslRootCert() {
+        return this.sslRootCert;
     }
     /**
      * @return User name. Example: `myname`.
@@ -149,14 +147,14 @@ public final class GetServiceIntegrationEndpointExternalPostgresql {
     }
     @CustomType.Builder
     public static final class Builder {
-        private @Nullable String defaultDatabase;
+        private String defaultDatabase;
         private String host;
-        private @Nullable String password;
+        private String password;
         private Integer port;
-        private @Nullable String sslClientCertificate;
-        private @Nullable String sslClientKey;
-        private @Nullable String sslMode;
-        private @Nullable String sslRootCert;
+        private String sslClientCertificate;
+        private String sslClientKey;
+        private String sslMode;
+        private String sslRootCert;
         private String username;
         public Builder() {}
         public Builder(GetServiceIntegrationEndpointExternalPostgresql defaults) {
@@ -173,8 +171,10 @@ public final class GetServiceIntegrationEndpointExternalPostgresql {
         }
 
         @CustomType.Setter
-        public Builder defaultDatabase(@Nullable String defaultDatabase) {
-
+        public Builder defaultDatabase(String defaultDatabase) {
+            if (defaultDatabase == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationEndpointExternalPostgresql", "defaultDatabase");
+            }
             this.defaultDatabase = defaultDatabase;
             return this;
         }
@@ -187,8 +187,10 @@ public final class GetServiceIntegrationEndpointExternalPostgresql {
             return this;
         }
         @CustomType.Setter
-        public Builder password(@Nullable String password) {
-
+        public Builder password(String password) {
+            if (password == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationEndpointExternalPostgresql", "password");
+            }
             this.password = password;
             return this;
         }
@@ -201,26 +203,34 @@ public final class GetServiceIntegrationEndpointExternalPostgresql {
             return this;
         }
         @CustomType.Setter
-        public Builder sslClientCertificate(@Nullable String sslClientCertificate) {
-
+        public Builder sslClientCertificate(String sslClientCertificate) {
+            if (sslClientCertificate == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationEndpointExternalPostgresql", "sslClientCertificate");
+            }
             this.sslClientCertificate = sslClientCertificate;
             return this;
         }
         @CustomType.Setter
-        public Builder sslClientKey(@Nullable String sslClientKey) {
-
+        public Builder sslClientKey(String sslClientKey) {
+            if (sslClientKey == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationEndpointExternalPostgresql", "sslClientKey");
+            }
             this.sslClientKey = sslClientKey;
             return this;
         }
         @CustomType.Setter
-        public Builder sslMode(@Nullable String sslMode) {
-
+        public Builder sslMode(String sslMode) {
+            if (sslMode == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationEndpointExternalPostgresql", "sslMode");
+            }
             this.sslMode = sslMode;
             return this;
         }
         @CustomType.Setter
-        public Builder sslRootCert(@Nullable String sslRootCert) {
-
+        public Builder sslRootCert(String sslRootCert) {
+            if (sslRootCert == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationEndpointExternalPostgresql", "sslRootCert");
+            }
             this.sslRootCert = sslRootCert;
             return this;
         }

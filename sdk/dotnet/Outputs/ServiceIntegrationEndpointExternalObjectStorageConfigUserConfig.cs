@@ -14,51 +14,51 @@ namespace Pulumi.Aiven.Outputs
     public sealed class ServiceIntegrationEndpointExternalObjectStorageConfigUserConfig
     {
         /// <summary>
-        /// Azure account secret key (Azure only). Example: `YWNjb3VudCBrZXkgZXhhbXBsZQ==`.
+        /// Azure account secret key (Azure only). Maximum length: `256`. Example: `YWNjb3VudCBrZXkgZXhhbXBsZQ==`.
         /// </summary>
         public readonly string? AccountKey;
         /// <summary>
-        /// Azure account name (Azure only). Example: `Myazureaccount`.
+        /// Azure account name (Azure only). Maximum length: `256`. Example: `Myazureaccount`.
         /// </summary>
         public readonly string? AccountName;
         /// <summary>
-        /// AWS access key ID (S3 only). Example: `AKIAIOSFODNN7EXAMPLE`.
+        /// AWS access key ID (S3 only). Maximum length: `128`. Example: `AKIAIOSFODNN7EXAMPLE`.
         /// </summary>
         public readonly string? AwsAccessKeyId;
         /// <summary>
-        /// AWS secret access key (S3 only). Example: `wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY`.
+        /// AWS secret access key (S3 only). Maximum length: `128`. Example: `wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY`.
         /// </summary>
         public readonly string? AwsSecretAccessKey;
         /// <summary>
-        /// Bucket name. Example: `my-thanos-bucket`.
+        /// Bucket name. Maximum length: `256`. Example: `my-thanos-bucket`.
         /// </summary>
         public readonly string? BucketName;
         /// <summary>
-        /// Google service account credentials JSON (Google Cloud Storage only). Example: `{"type": "ServiceAccount", ...`.
+        /// Google service account credentials JSON (Google Cloud Storage only). Maximum length: `4096`. Example: `{"type": "ServiceAccount", ...`.
         /// </summary>
         public readonly string? Credentials;
         /// <summary>
-        /// S3-compatible endpoint host (S3 only). Example: `s3.eu-west-1.amazonaws.com`.
+        /// S3-compatible endpoint host (S3 only). Maximum length: `2048`. Example: `s3.eu-west-1.amazonaws.com`.
         /// </summary>
         public readonly string? Host;
         /// <summary>
-        /// S3-compatible endpoint port (S3 only). Example: `443`.
+        /// S3-compatible endpoint port (S3 only). Value must be between `1` and `65535`. Example: `443`.
         /// </summary>
         public readonly int? Port;
         /// <summary>
-        /// Object storage prefix / path. Example: `thanos-data/`.
+        /// Object storage prefix / path. Maximum length: `256`. Example: `thanos-data/`.
         /// </summary>
         public readonly string? Prefix;
         /// <summary>
-        /// GCP project ID (Google Cloud Storage only). Example: `my-gcp-project`.
+        /// GCP project ID (Google Cloud Storage only). Maximum length: `256`. Example: `my-gcp-project`.
         /// </summary>
         public readonly string? ProjectId;
         /// <summary>
-        /// AWS S3 region (S3 only). Example: `eu-west-1`.
+        /// AWS S3 region (S3 only). Maximum length: `256`. Example: `eu-west-1`.
         /// </summary>
         public readonly string? Region;
         /// <summary>
-        /// Enum: `Azure`, `Google`, `S3`. Object storage type.
+        /// Object storage type. The possible values are `Azure`, `Google` and `S3`.
         /// </summary>
         public readonly string StorageType;
 

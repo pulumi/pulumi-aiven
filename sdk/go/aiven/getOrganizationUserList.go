@@ -55,7 +55,7 @@ type GetOrganizationUserListArgs struct {
 	// The name of the organization. Exactly one of the fields must be specified: `id` or `name`.
 	Name     *string                          `pulumi:"name"`
 	Timeouts *GetOrganizationUserListTimeouts `pulumi:"timeouts"`
-	// List of users of the organization.
+	// List of users of the organization
 	Users []GetOrganizationUserListUser `pulumi:"users"`
 }
 
@@ -66,7 +66,7 @@ type GetOrganizationUserListResult struct {
 	// The name of the organization. Exactly one of the fields must be specified: `id` or `name`.
 	Name     string                           `pulumi:"name"`
 	Timeouts *GetOrganizationUserListTimeouts `pulumi:"timeouts"`
-	// List of users of the organization.
+	// List of users of the organization
 	Users []GetOrganizationUserListUser `pulumi:"users"`
 }
 
@@ -82,7 +82,7 @@ type GetOrganizationUserListOutputArgs struct {
 	// The name of the organization. Exactly one of the fields must be specified: `id` or `name`.
 	Name     pulumi.StringPtrInput                   `pulumi:"name"`
 	Timeouts GetOrganizationUserListTimeoutsPtrInput `pulumi:"timeouts"`
-	// List of users of the organization.
+	// List of users of the organization
 	Users GetOrganizationUserListUserArrayInput `pulumi:"users"`
 }
 
@@ -119,7 +119,7 @@ func (o GetOrganizationUserListResultOutput) Timeouts() GetOrganizationUserListT
 	return o.ApplyT(func(v GetOrganizationUserListResult) *GetOrganizationUserListTimeouts { return v.Timeouts }).(GetOrganizationUserListTimeoutsPtrOutput)
 }
 
-// List of users of the organization.
+// List of users of the organization
 func (o GetOrganizationUserListResultOutput) Users() GetOrganizationUserListUserArrayOutput {
 	return o.ApplyT(func(v GetOrganizationUserListResult) []GetOrganizationUserListUser { return v.Users }).(GetOrganizationUserListUserArrayOutput)
 }

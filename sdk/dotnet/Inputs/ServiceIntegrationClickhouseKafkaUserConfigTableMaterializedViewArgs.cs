@@ -13,13 +13,13 @@ namespace Pulumi.Aiven.Inputs
     public sealed class ServiceIntegrationClickhouseKafkaUserConfigTableMaterializedViewArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The database to create the materialized view in. Must not be the Kafka integration database as it is not replicated and may be dropped. Default: `Default`.
+        /// The database to create the materialized view in. Must not be the Kafka integration database as it is not replicated and may be dropped. Length must be between `1` and `40`. The default value is `Default`.
         /// </summary>
         [Input("databaseName")]
         public Input<string>? DatabaseName { get; set; }
 
         /// <summary>
-        /// Enum: `AggregatingMergeTree`, `CollapsingMergeTree`, `MergeTree`, `ReplacingMergeTree`, `SummingMergeTree`, `VersionedCollapsingMergeTree`. The MergeTree-family engine for the materialized view's target table. Default: `MergeTree`.
+        /// The MergeTree-family engine for the materialized view's target table. The possible values are `AggregatingMergeTree`, `CollapsingMergeTree`, `MergeTree`, `ReplacingMergeTree`, `SummingMergeTree` and `VersionedCollapsingMergeTree`. The default value is `MergeTree`.
         /// </summary>
         [Input("engine")]
         public Input<string>? Engine { get; set; }
@@ -37,7 +37,7 @@ namespace Pulumi.Aiven.Inputs
         }
 
         /// <summary>
-        /// Number of days after which data is moved from local disk to remote storage (tiered storage). Must be specified together with ttl_column. Example: `7`.
+        /// Number of days after which data is moved from local disk to remote storage (tiered storage). Must be specified together with `TtlColumn`. Value must be between `1` and `36500`. Example: `7`.
         /// </summary>
         [Input("localDiskTtlDays")]
         public Input<int>? LocalDiskTtlDays { get; set; }
@@ -55,19 +55,19 @@ namespace Pulumi.Aiven.Inputs
         }
 
         /// <summary>
-        /// Date or DateTime column used for both row deletion TTL and local disk tiered storage TTL. Must be specified when ttl*days or local*disk*ttl*days is set. Example: `CreatedAt`.
+        /// Date or DateTime column used for both row deletion TTL and local disk tiered storage TTL. Must be specified when `TtlDays` or `LocalDiskTtlDays` is set. Length must be between `1` and `40`. Example: `CreatedAt`.
         /// </summary>
         [Input("ttlColumn")]
         public Input<string>? TtlColumn { get; set; }
 
         /// <summary>
-        /// Number of days after which rows are deleted, calculated from the TTL column value. Must be specified together with ttl_column. Example: `30`.
+        /// Number of days after which rows are deleted, calculated from the TTL column value. Must be specified together with `TtlColumn`. Value must be between `1` and `36500`. Example: `30`.
         /// </summary>
         [Input("ttlDays")]
         public Input<int>? TtlDays { get; set; }
 
         /// <summary>
-        /// The name of the materialized view to create. Example: `EventsMv`.
+        /// The name of the materialized view to create. Length must be between `1` and `40`. Example: `EventsMv`.
         /// </summary>
         [Input("viewName", required: true)]
         public Input<string> ViewName { get; set; } = null!;

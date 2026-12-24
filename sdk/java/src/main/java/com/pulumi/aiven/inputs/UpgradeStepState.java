@@ -108,14 +108,14 @@ public final class UpgradeStepState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Upgrade step ID. The possible value is `550e8400-e29b-41d4-a716-446655440000`.
+     * Upgrade step ID (UUIDv4, e.g. 550e8400-e29b-41d4-a716-446655440000).
      * 
      */
     @Import(name="stepId")
     private @Nullable Output<String> stepId;
 
     /**
-     * @return Upgrade step ID. The possible value is `550e8400-e29b-41d4-a716-446655440000`.
+     * @return Upgrade step ID (UUIDv4, e.g. 550e8400-e29b-41d4-a716-446655440000).
      * 
      */
     public Optional<Output<String>> stepId() {
@@ -287,7 +287,7 @@ public final class UpgradeStepState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param stepId Upgrade step ID. The possible value is `550e8400-e29b-41d4-a716-446655440000`.
+         * @param stepId Upgrade step ID (UUIDv4, e.g. 550e8400-e29b-41d4-a716-446655440000).
          * 
          * @return builder
          * 
@@ -298,7 +298,7 @@ public final class UpgradeStepState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param stepId Upgrade step ID. The possible value is `550e8400-e29b-41d4-a716-446655440000`.
+         * @param stepId Upgrade step ID (UUIDv4, e.g. 550e8400-e29b-41d4-a716-446655440000).
          * 
          * @return builder
          * 

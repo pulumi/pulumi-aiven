@@ -29,7 +29,7 @@ import (
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := aiven.GetOrganizationProject(ctx, &aiven.LookupOrganizationProjectArgs{
 //				OrganizationId: "org1234abcd",
-//				ProjectId:      "project-1",
+//				ProjectId:      "my-project",
 //			}, nil)
 //			if err != nil {
 //				return err
@@ -55,7 +55,7 @@ type LookupOrganizationProjectArgs struct {
 	OrganizationId string `pulumi:"organizationId"`
 	// The name of the project. Names must be globally unique among all Aiven customers. Names must begin with a letter (a-z), and consist of letters, numbers, and dashes. It's recommended to use a random string or your organization name as a prefix or suffix. Changing this property forces recreation of the resource.
 	ProjectId string `pulumi:"projectId"`
-	// Tags are key-value pairs that allow you to categorize projects.
+	// Tags are key-value pairs that allow you to categorize projects
 	Tags     []GetOrganizationProjectTag     `pulumi:"tags"`
 	Timeouts *GetOrganizationProjectTimeouts `pulumi:"timeouts"`
 }
@@ -76,7 +76,7 @@ type LookupOrganizationProjectResult struct {
 	ParentId string `pulumi:"parentId"`
 	// The name of the project. Names must be globally unique among all Aiven customers. Names must begin with a letter (a-z), and consist of letters, numbers, and dashes. It's recommended to use a random string or your organization name as a prefix or suffix. Changing this property forces recreation of the resource.
 	ProjectId string `pulumi:"projectId"`
-	// Tags are key-value pairs that allow you to categorize projects.
+	// Tags are key-value pairs that allow you to categorize projects
 	Tags []GetOrganizationProjectTag `pulumi:"tags"`
 	// The email addresses for [project contacts](https://aiven.io/docs/platform/howto/technical-emails), who will receive important alerts and updates about this project and its services. You can also set email contacts at the service level. It's good practice to keep these up-to-date to be aware of any potential issues with your project.
 	TechnicalEmails []string                        `pulumi:"technicalEmails"`
@@ -94,7 +94,7 @@ type LookupOrganizationProjectOutputArgs struct {
 	OrganizationId pulumi.StringInput `pulumi:"organizationId"`
 	// The name of the project. Names must be globally unique among all Aiven customers. Names must begin with a letter (a-z), and consist of letters, numbers, and dashes. It's recommended to use a random string or your organization name as a prefix or suffix. Changing this property forces recreation of the resource.
 	ProjectId pulumi.StringInput `pulumi:"projectId"`
-	// Tags are key-value pairs that allow you to categorize projects.
+	// Tags are key-value pairs that allow you to categorize projects
 	Tags     GetOrganizationProjectTagArrayInput    `pulumi:"tags"`
 	Timeouts GetOrganizationProjectTimeoutsPtrInput `pulumi:"timeouts"`
 }
@@ -153,7 +153,7 @@ func (o LookupOrganizationProjectResultOutput) ProjectId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupOrganizationProjectResult) string { return v.ProjectId }).(pulumi.StringOutput)
 }
 
-// Tags are key-value pairs that allow you to categorize projects.
+// Tags are key-value pairs that allow you to categorize projects
 func (o LookupOrganizationProjectResultOutput) Tags() GetOrganizationProjectTagArrayOutput {
 	return o.ApplyT(func(v LookupOrganizationProjectResult) []GetOrganizationProjectTag { return v.Tags }).(GetOrganizationProjectTagArrayOutput)
 }

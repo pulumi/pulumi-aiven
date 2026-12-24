@@ -14,7 +14,7 @@ import (
 
 // Creates and manages Kafka-native [access control lists](https://aiven.io/docs/products/kafka/concepts/acl) (ACLs) for an Aiven for Apache Kafka® service. ACLs control access to Kafka topics, consumer groups, clusters, and Schema Registry.
 //
-// Kafka-native ACLs provide advanced resource-level access control with fine-grained permissions, including `ALLOW` and `DENY` rules. For simplified topic-level control you can use Aiven ACLs. If this resource is missing (for example, after a service power off), it's removed from the state and a new create plan is generated.
+// Kafka-native ACLs provide advanced resource-level access control with fine-grained permissions, including `ALLOW` and `DENY` rules. For simplified topic-level control you can use Aiven ACLs. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
 //
 // ## Example Usage
 //
@@ -63,12 +63,14 @@ import (
 // ```sh
 // $ pulumi import aiven:index/kafkaNativeAcl:KafkaNativeAcl example PROJECT/SERVICE_NAME/ACL_ID
 // ```
+//
+// With Terraform 1.12 or later, you can also import using resource identity:
 type KafkaNativeAcl struct {
 	pulumi.CustomResourceState
 
 	// Kafka ACL ID.
 	AclId pulumi.StringOutput `pulumi:"aclId"`
-	// the host or `*` for all hosts. Maximum length: `256`. The default value is `*`. Changing this property forces recreation of the resource.
+	// The host or `*` for all hosts. Maximum length: `256`. The default value is `*`. Changing this property forces recreation of the resource.
 	Host pulumi.StringOutput `pulumi:"host"`
 	// Kafka ACL operation represents an operation which an ACL grants or denies permission to perform. The possible values are `All`, `Alter`, `AlterConfigs`, `ClusterAction`, `Create`, `CreateTokens`, `Delete`, `Describe`, `DescribeConfigs`, `DescribeTokens`, `IdempotentWrite`, `Read` and `Write`. Changing this property forces recreation of the resource.
 	Operation pulumi.StringOutput `pulumi:"operation"`
@@ -76,7 +78,7 @@ type KafkaNativeAcl struct {
 	PatternType pulumi.StringOutput `pulumi:"patternType"`
 	// Whether a Kafka-native ACL allows or denies its operation. The possible values are `ALLOW` and `DENY`. Changing this property forces recreation of the resource.
 	PermissionType pulumi.StringOutput `pulumi:"permissionType"`
-	// principal is in 'principalType:name' format. Maximum length: `256`. Changing this property forces recreation of the resource.
+	// Principal is in `principalType:name` format. Maximum length: `256`. Changing this property forces recreation of the resource.
 	Principal pulumi.StringOutput `pulumi:"principal"`
 	// Project name. Changing this property forces recreation of the resource.
 	Project pulumi.StringOutput `pulumi:"project"`
@@ -145,7 +147,7 @@ func GetKafkaNativeAcl(ctx *pulumi.Context,
 type kafkaNativeAclState struct {
 	// Kafka ACL ID.
 	AclId *string `pulumi:"aclId"`
-	// the host or `*` for all hosts. Maximum length: `256`. The default value is `*`. Changing this property forces recreation of the resource.
+	// The host or `*` for all hosts. Maximum length: `256`. The default value is `*`. Changing this property forces recreation of the resource.
 	Host *string `pulumi:"host"`
 	// Kafka ACL operation represents an operation which an ACL grants or denies permission to perform. The possible values are `All`, `Alter`, `AlterConfigs`, `ClusterAction`, `Create`, `CreateTokens`, `Delete`, `Describe`, `DescribeConfigs`, `DescribeTokens`, `IdempotentWrite`, `Read` and `Write`. Changing this property forces recreation of the resource.
 	Operation *string `pulumi:"operation"`
@@ -153,7 +155,7 @@ type kafkaNativeAclState struct {
 	PatternType *string `pulumi:"patternType"`
 	// Whether a Kafka-native ACL allows or denies its operation. The possible values are `ALLOW` and `DENY`. Changing this property forces recreation of the resource.
 	PermissionType *string `pulumi:"permissionType"`
-	// principal is in 'principalType:name' format. Maximum length: `256`. Changing this property forces recreation of the resource.
+	// Principal is in `principalType:name` format. Maximum length: `256`. Changing this property forces recreation of the resource.
 	Principal *string `pulumi:"principal"`
 	// Project name. Changing this property forces recreation of the resource.
 	Project *string `pulumi:"project"`
@@ -169,7 +171,7 @@ type kafkaNativeAclState struct {
 type KafkaNativeAclState struct {
 	// Kafka ACL ID.
 	AclId pulumi.StringPtrInput
-	// the host or `*` for all hosts. Maximum length: `256`. The default value is `*`. Changing this property forces recreation of the resource.
+	// The host or `*` for all hosts. Maximum length: `256`. The default value is `*`. Changing this property forces recreation of the resource.
 	Host pulumi.StringPtrInput
 	// Kafka ACL operation represents an operation which an ACL grants or denies permission to perform. The possible values are `All`, `Alter`, `AlterConfigs`, `ClusterAction`, `Create`, `CreateTokens`, `Delete`, `Describe`, `DescribeConfigs`, `DescribeTokens`, `IdempotentWrite`, `Read` and `Write`. Changing this property forces recreation of the resource.
 	Operation pulumi.StringPtrInput
@@ -177,7 +179,7 @@ type KafkaNativeAclState struct {
 	PatternType pulumi.StringPtrInput
 	// Whether a Kafka-native ACL allows or denies its operation. The possible values are `ALLOW` and `DENY`. Changing this property forces recreation of the resource.
 	PermissionType pulumi.StringPtrInput
-	// principal is in 'principalType:name' format. Maximum length: `256`. Changing this property forces recreation of the resource.
+	// Principal is in `principalType:name` format. Maximum length: `256`. Changing this property forces recreation of the resource.
 	Principal pulumi.StringPtrInput
 	// Project name. Changing this property forces recreation of the resource.
 	Project pulumi.StringPtrInput
@@ -201,7 +203,7 @@ func KafkaNativeAclExists(ctx *pulumi.Context,
 }
 
 type kafkaNativeAclArgs struct {
-	// the host or `*` for all hosts. Maximum length: `256`. The default value is `*`. Changing this property forces recreation of the resource.
+	// The host or `*` for all hosts. Maximum length: `256`. The default value is `*`. Changing this property forces recreation of the resource.
 	Host *string `pulumi:"host"`
 	// Kafka ACL operation represents an operation which an ACL grants or denies permission to perform. The possible values are `All`, `Alter`, `AlterConfigs`, `ClusterAction`, `Create`, `CreateTokens`, `Delete`, `Describe`, `DescribeConfigs`, `DescribeTokens`, `IdempotentWrite`, `Read` and `Write`. Changing this property forces recreation of the resource.
 	Operation string `pulumi:"operation"`
@@ -209,7 +211,7 @@ type kafkaNativeAclArgs struct {
 	PatternType string `pulumi:"patternType"`
 	// Whether a Kafka-native ACL allows or denies its operation. The possible values are `ALLOW` and `DENY`. Changing this property forces recreation of the resource.
 	PermissionType string `pulumi:"permissionType"`
-	// principal is in 'principalType:name' format. Maximum length: `256`. Changing this property forces recreation of the resource.
+	// Principal is in `principalType:name` format. Maximum length: `256`. Changing this property forces recreation of the resource.
 	Principal string `pulumi:"principal"`
 	// Project name. Changing this property forces recreation of the resource.
 	Project string `pulumi:"project"`
@@ -224,7 +226,7 @@ type kafkaNativeAclArgs struct {
 
 // The set of arguments for constructing a KafkaNativeAcl resource.
 type KafkaNativeAclArgs struct {
-	// the host or `*` for all hosts. Maximum length: `256`. The default value is `*`. Changing this property forces recreation of the resource.
+	// The host or `*` for all hosts. Maximum length: `256`. The default value is `*`. Changing this property forces recreation of the resource.
 	Host pulumi.StringPtrInput
 	// Kafka ACL operation represents an operation which an ACL grants or denies permission to perform. The possible values are `All`, `Alter`, `AlterConfigs`, `ClusterAction`, `Create`, `CreateTokens`, `Delete`, `Describe`, `DescribeConfigs`, `DescribeTokens`, `IdempotentWrite`, `Read` and `Write`. Changing this property forces recreation of the resource.
 	Operation pulumi.StringInput
@@ -232,7 +234,7 @@ type KafkaNativeAclArgs struct {
 	PatternType pulumi.StringInput
 	// Whether a Kafka-native ACL allows or denies its operation. The possible values are `ALLOW` and `DENY`. Changing this property forces recreation of the resource.
 	PermissionType pulumi.StringInput
-	// principal is in 'principalType:name' format. Maximum length: `256`. Changing this property forces recreation of the resource.
+	// Principal is in `principalType:name` format. Maximum length: `256`. Changing this property forces recreation of the resource.
 	Principal pulumi.StringInput
 	// Project name. Changing this property forces recreation of the resource.
 	Project pulumi.StringInput
@@ -337,7 +339,7 @@ func (o KafkaNativeAclOutput) AclId() pulumi.StringOutput {
 	return o.ApplyT(func(v *KafkaNativeAcl) pulumi.StringOutput { return v.AclId }).(pulumi.StringOutput)
 }
 
-// the host or `*` for all hosts. Maximum length: `256`. The default value is `*`. Changing this property forces recreation of the resource.
+// The host or `*` for all hosts. Maximum length: `256`. The default value is `*`. Changing this property forces recreation of the resource.
 func (o KafkaNativeAclOutput) Host() pulumi.StringOutput {
 	return o.ApplyT(func(v *KafkaNativeAcl) pulumi.StringOutput { return v.Host }).(pulumi.StringOutput)
 }
@@ -357,7 +359,7 @@ func (o KafkaNativeAclOutput) PermissionType() pulumi.StringOutput {
 	return o.ApplyT(func(v *KafkaNativeAcl) pulumi.StringOutput { return v.PermissionType }).(pulumi.StringOutput)
 }
 
-// principal is in 'principalType:name' format. Maximum length: `256`. Changing this property forces recreation of the resource.
+// Principal is in `principalType:name` format. Maximum length: `256`. Changing this property forces recreation of the resource.
 func (o KafkaNativeAclOutput) Principal() pulumi.StringOutput {
 	return o.ApplyT(func(v *KafkaNativeAcl) pulumi.StringOutput { return v.Principal }).(pulumi.StringOutput)
 }

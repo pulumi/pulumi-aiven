@@ -34,14 +34,14 @@ public final class PgPgUserConfigPgauditArgs extends com.pulumi.resources.Resour
     }
 
     /**
-     * Specifies that session logging should be enabled in the case where all relations in a statement are in pg_catalog. Default: `true`.
+     * Specifies that session logging should be enabled in the case where all relations in a statement are in `pgCatalog`. Default: `true`.
      * 
      */
     @Import(name="logCatalog")
     private @Nullable Output<Boolean> logCatalog;
 
     /**
-     * @return Specifies that session logging should be enabled in the case where all relations in a statement are in pg_catalog. Default: `true`.
+     * @return Specifies that session logging should be enabled in the case where all relations in a statement are in `pgCatalog`. Default: `true`.
      * 
      */
     public Optional<Output<Boolean>> logCatalog() {
@@ -79,14 +79,14 @@ public final class PgPgUserConfigPgauditArgs extends com.pulumi.resources.Resour
     }
 
     /**
-     * Crop parameters representation and whole statements if they exceed this threshold. A (default) value of -1 disable the truncation. Default: `-1`.
+     * Crop parameters representation and whole statements if they exceed this threshold. A (default) value of `-1` disable the truncation. Default: `-1`.
      * 
      */
     @Import(name="logMaxStringLength")
     private @Nullable Output<Integer> logMaxStringLength;
 
     /**
-     * @return Crop parameters representation and whole statements if they exceed this threshold. A (default) value of -1 disable the truncation. Default: `-1`.
+     * @return Crop parameters representation and whole statements if they exceed this threshold. A (default) value of `-1` disable the truncation. Default: `-1`.
      * 
      */
     public Optional<Output<Integer>> logMaxStringLength() {
@@ -124,14 +124,14 @@ public final class PgPgUserConfigPgauditArgs extends com.pulumi.resources.Resour
     }
 
     /**
-     * Specifies that parameter values longer than this setting (in bytes) should not be logged, but replaced with &#92;n&#92;n. Default: `0`.
+     * Specifies that parameter values longer than this setting (in bytes) should not be logged, but replaced with `&lt;long param suppressed&gt;`. Default: `0`.
      * 
      */
     @Import(name="logParameterMaxSize")
     private @Nullable Output<Integer> logParameterMaxSize;
 
     /**
-     * @return Specifies that parameter values longer than this setting (in bytes) should not be logged, but replaced with &#92;n&#92;n. Default: `0`.
+     * @return Specifies that parameter values longer than this setting (in bytes) should not be logged, but replaced with `&lt;long param suppressed&gt;`. Default: `0`.
      * 
      */
     public Optional<Output<Integer>> logParameterMaxSize() {
@@ -287,7 +287,7 @@ public final class PgPgUserConfigPgauditArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param logCatalog Specifies that session logging should be enabled in the case where all relations in a statement are in pg_catalog. Default: `true`.
+         * @param logCatalog Specifies that session logging should be enabled in the case where all relations in a statement are in `pgCatalog`. Default: `true`.
          * 
          * @return builder
          * 
@@ -298,7 +298,7 @@ public final class PgPgUserConfigPgauditArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param logCatalog Specifies that session logging should be enabled in the case where all relations in a statement are in pg_catalog. Default: `true`.
+         * @param logCatalog Specifies that session logging should be enabled in the case where all relations in a statement are in `pgCatalog`. Default: `true`.
          * 
          * @return builder
          * 
@@ -350,7 +350,7 @@ public final class PgPgUserConfigPgauditArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param logMaxStringLength Crop parameters representation and whole statements if they exceed this threshold. A (default) value of -1 disable the truncation. Default: `-1`.
+         * @param logMaxStringLength Crop parameters representation and whole statements if they exceed this threshold. A (default) value of `-1` disable the truncation. Default: `-1`.
          * 
          * @return builder
          * 
@@ -361,7 +361,7 @@ public final class PgPgUserConfigPgauditArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param logMaxStringLength Crop parameters representation and whole statements if they exceed this threshold. A (default) value of -1 disable the truncation. Default: `-1`.
+         * @param logMaxStringLength Crop parameters representation and whole statements if they exceed this threshold. A (default) value of `-1` disable the truncation. Default: `-1`.
          * 
          * @return builder
          * 
@@ -413,7 +413,7 @@ public final class PgPgUserConfigPgauditArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param logParameterMaxSize Specifies that parameter values longer than this setting (in bytes) should not be logged, but replaced with &#92;n&#92;n. Default: `0`.
+         * @param logParameterMaxSize Specifies that parameter values longer than this setting (in bytes) should not be logged, but replaced with `&lt;long param suppressed&gt;`. Default: `0`.
          * 
          * @return builder
          * 
@@ -424,7 +424,7 @@ public final class PgPgUserConfigPgauditArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param logParameterMaxSize Specifies that parameter values longer than this setting (in bytes) should not be logged, but replaced with &#92;n&#92;n. Default: `0`.
+         * @param logParameterMaxSize Specifies that parameter values longer than this setting (in bytes) should not be logged, but replaced with `&lt;long param suppressed&gt;`. Default: `0`.
          * 
          * @return builder
          * 

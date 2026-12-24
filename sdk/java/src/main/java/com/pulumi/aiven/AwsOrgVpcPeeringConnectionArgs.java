@@ -78,14 +78,14 @@ public final class AwsOrgVpcPeeringConnectionArgs extends com.pulumi.resources.R
     }
 
     /**
-     * Organization VPC ID. Changing this property forces recreation of the resource.
+     * Organization VPC ID. Must be a valid UUID. Changing this property forces recreation of the resource.
      * 
      */
     @Import(name="organizationVpcId", required=true)
     private Output<String> organizationVpcId;
 
     /**
-     * @return Organization VPC ID. Changing this property forces recreation of the resource.
+     * @return Organization VPC ID. Must be a valid UUID. Changing this property forces recreation of the resource.
      * 
      */
     public Output<String> organizationVpcId() {
@@ -213,7 +213,7 @@ public final class AwsOrgVpcPeeringConnectionArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param organizationVpcId Organization VPC ID. Changing this property forces recreation of the resource.
+         * @param organizationVpcId Organization VPC ID. Must be a valid UUID. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -224,7 +224,7 @@ public final class AwsOrgVpcPeeringConnectionArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param organizationVpcId Organization VPC ID. Changing this property forces recreation of the resource.
+         * @param organizationVpcId Organization VPC ID. Must be a valid UUID. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 

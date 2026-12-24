@@ -10,7 +10,7 @@ using Pulumi.Serialization;
 namespace Pulumi.Aiven
 {
     /// <summary>
-    /// Creates and manages an Aiven for PostgreSQL® service user. The built-in admin user belongs to the service itself. Write-only password management is not supported. If this resource is missing (for example, after a service power off), it's removed from the state and a new create plan is generated.
+    /// Creates and manages an Aiven for PostgreSQL® service user. The built-in admin user belongs to the service itself. Write-only password management is not supported. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
     /// 
     /// ## Example Usage
     /// 
@@ -47,6 +47,8 @@ namespace Pulumi.Aiven
     /// ```sh
     /// $ pulumi import aiven:index/pgUser:PgUser example PROJECT/SERVICE_NAME/USERNAME
     /// ```
+    /// 
+    /// With Terraform 1.12 or later, you can also import using resource identity:
     /// </summary>
     [AivenResourceType("aiven:index/pgUser:PgUser")]
     public partial class PgUser : global::Pulumi.CustomResource
@@ -70,7 +72,7 @@ namespace Pulumi.Aiven
         public Output<string> Password { get; private set; } = null!;
 
         /// <summary>
-        /// The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. 'unknown' is reported when the hash is missing or uses an unrecognised format. The possible values are `Md5`, `scram-sha-256` and `Unknown`.
+        /// The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. `Unknown` is reported when the hash is missing or uses an unrecognised format. The possible values are `Md5`, `scram-sha-256` and `Unknown`.
         /// </summary>
         [Output("passwordEncryptionType")]
         public Output<string> PasswordEncryptionType { get; private set; } = null!;
@@ -297,7 +299,7 @@ namespace Pulumi.Aiven
         }
 
         /// <summary>
-        /// The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. 'unknown' is reported when the hash is missing or uses an unrecognised format. The possible values are `Md5`, `scram-sha-256` and `Unknown`.
+        /// The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. `Unknown` is reported when the hash is missing or uses an unrecognised format. The possible values are `Md5`, `scram-sha-256` and `Unknown`.
         /// </summary>
         [Input("passwordEncryptionType")]
         public Input<string>? PasswordEncryptionType { get; set; }

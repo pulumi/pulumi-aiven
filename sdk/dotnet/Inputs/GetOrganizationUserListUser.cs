@@ -31,6 +31,12 @@ namespace Pulumi.Aiven.Inputs
         public string LastActivityTime { get; set; } = null!;
 
         /// <summary>
+        /// An enumeration. The possible values are `Active`, `Deactivated` and `Deleted`.
+        /// </summary>
+        [Input("state", required: true)]
+        public string State { get; set; } = null!;
+
+        /// <summary>
         /// User ID.
         /// </summary>
         [Input("userId", required: true)]
@@ -40,7 +46,7 @@ namespace Pulumi.Aiven.Inputs
         private List<Inputs.GetOrganizationUserListUserUserInfoArgs>? _userInfos;
 
         /// <summary>
-        /// OrganizationUserInfo.
+        /// OrganizationUserInfo
         /// </summary>
         public List<Inputs.GetOrganizationUserListUserUserInfoArgs> UserInfos
         {

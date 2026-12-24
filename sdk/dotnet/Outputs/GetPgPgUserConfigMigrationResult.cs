@@ -30,7 +30,7 @@ namespace Pulumi.Aiven.Outputs
         /// </summary>
         public readonly string? IgnoreRoles;
         /// <summary>
-        /// Enum: `Dump`, `Replication`. The migration method to be used (currently supported only by Redis, Dragonfly, MySQL and PostgreSQL service types).
+        /// Enum: `Dump`, `Replication`. The migration method to be used (currently supported only by Redis, MySQL and PostgreSQL service types).
         /// </summary>
         public readonly string? Method;
         /// <summary>

@@ -6,6 +6,7 @@ package com.pulumi.aiven;
 import com.pulumi.aiven.KafkaSchemaConfigurationArgs;
 import com.pulumi.aiven.Utilities;
 import com.pulumi.aiven.inputs.KafkaSchemaConfigurationState;
+import com.pulumi.aiven.outputs.KafkaSchemaConfigurationTimeouts;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Export;
 import com.pulumi.core.annotations.ResourceType;
@@ -15,7 +16,7 @@ import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
- * The Kafka Schema Configuration resource allows the creation and management of Aiven Kafka Schema Configurations.
+ * The Kafka Schema Configuration resource allows the creation and management of Aiven Kafka Schema Configurations. If a refresh can&#39;t find this resource, it&#39;s removed from the state and a new create plan is generated.
  * 
  * ## Example Usage
  * 
@@ -26,6 +27,9 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
+ * import com.pulumi.aiven.Kafka;
+ * import com.pulumi.aiven.KafkaArgs;
+ * import com.pulumi.aiven.inputs.KafkaKafkaUserConfigArgs;
  * import com.pulumi.aiven.KafkaSchemaConfiguration;
  * import com.pulumi.aiven.KafkaSchemaConfigurationArgs;
  * import java.util.ArrayList;
@@ -41,10 +45,19 @@ import javax.annotation.Nullable;
  *     }
  * 
  *     public static void stack(Context ctx) {
- *         var config = new KafkaSchemaConfiguration("config", KafkaSchemaConfigurationArgs.builder()
- *             .project(kafka_schemas_project1.get("project"))
- *             .serviceName(kafka_service1.get("serviceName"))
- *             .compatibilityLevel("BACKWARD")
+ *         var exampleKafka = new Kafka("exampleKafka", KafkaArgs.builder()
+ *             .kafkaUserConfig(KafkaKafkaUserConfigArgs.builder()
+ *                 .schemaRegistry(true)
+ *                 .build())
+ *             .project("my-project")
+ *             .plan("business-4")
+ *             .serviceName("example-kafka")
+ *             .build());
+ * 
+ *         var example = new KafkaSchemaConfiguration("example", KafkaSchemaConfigurationArgs.builder()
+ *             .project(exampleKafka.project())
+ *             .serviceName(exampleKafka.serviceName())
+ *             .compatibilityLevel("FULL")
  *             .build());
  * 
  *     }
@@ -55,53 +68,61 @@ import javax.annotation.Nullable;
  * ## Import
  * 
  * ```sh
- * $ pulumi import aiven:index/kafkaSchemaConfiguration:KafkaSchemaConfiguration config PROJECT/SERVICE_NAME
+ * $ pulumi import aiven:index/kafkaSchemaConfiguration:KafkaSchemaConfiguration example PROJECT/SERVICE_NAME
  * ```
+ * 
+ * With Terraform 1.12 or later, you can also import using resource identity:
  * 
  */
 @ResourceType(type="aiven:index/kafkaSchemaConfiguration:KafkaSchemaConfiguration")
 public class KafkaSchemaConfiguration extends com.pulumi.resources.CustomResource {
     /**
-     * Kafka Schemas compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
+     * Compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
      * 
      */
     @Export(name="compatibilityLevel", refs={String.class}, tree="[0]")
-    private Output</* @Nullable */ String> compatibilityLevel;
+    private Output<String> compatibilityLevel;
 
     /**
-     * @return Kafka Schemas compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
+     * @return Compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
      * 
      */
-    public Output<Optional<String>> compatibilityLevel() {
-        return Codegen.optional(this.compatibilityLevel);
+    public Output<String> compatibilityLevel() {
+        return this.compatibilityLevel;
     }
     /**
-     * The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+     * Project name. Changing this property forces recreation of the resource.
      * 
      */
     @Export(name="project", refs={String.class}, tree="[0]")
     private Output<String> project;
 
     /**
-     * @return The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+     * @return Project name. Changing this property forces recreation of the resource.
      * 
      */
     public Output<String> project() {
         return this.project;
     }
     /**
-     * The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+     * Service name. Changing this property forces recreation of the resource.
      * 
      */
     @Export(name="serviceName", refs={String.class}, tree="[0]")
     private Output<String> serviceName;
 
     /**
-     * @return The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+     * @return Service name. Changing this property forces recreation of the resource.
      * 
      */
     public Output<String> serviceName() {
         return this.serviceName;
+    }
+    @Export(name="timeouts", refs={KafkaSchemaConfigurationTimeouts.class}, tree="[0]")
+    private Output</* @Nullable */ KafkaSchemaConfigurationTimeouts> timeouts;
+
+    public Output<Optional<KafkaSchemaConfigurationTimeouts>> timeouts() {
+        return Codegen.optional(this.timeouts);
     }
 
     /**

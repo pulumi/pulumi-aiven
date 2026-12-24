@@ -37,12 +37,12 @@ class KafkaNativeAclArgs:
         :param pulumi.Input[_builtins.str] operation: Kafka ACL operation represents an operation which an ACL grants or denies permission to perform. The possible values are `All`, `Alter`, `AlterConfigs`, `ClusterAction`, `Create`, `CreateTokens`, `Delete`, `Describe`, `DescribeConfigs`, `DescribeTokens`, `IdempotentWrite`, `Read` and `Write`. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] pattern_type: How a Kafka-native ACL matches its resource name. The possible values are `LITERAL` and `PREFIXED`. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] permission_type: Whether a Kafka-native ACL allows or denies its operation. The possible values are `ALLOW` and `DENY`. Changing this property forces recreation of the resource.
-        :param pulumi.Input[_builtins.str] principal: principal is in 'principalType:name' format. Maximum length: `256`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] principal: Principal is in `principalType:name` format. Maximum length: `256`. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] project: Project name. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] resource_name: Resource pattern used to match specified resources. Maximum length: `256`. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] resource_type: Kafka ACL resource type represents a type of resource which an ACL can be applied to. The possible values are `Cluster`, `DelegationToken`, `Group`, `Topic`, `TransactionalId` and `User`. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] service_name: Service name. Changing this property forces recreation of the resource.
-        :param pulumi.Input[_builtins.str] host: the host or `*` for all hosts. Maximum length: `256`. The default value is `*`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] host: The host or `*` for all hosts. Maximum length: `256`. The default value is `*`. Changing this property forces recreation of the resource.
         """
         pulumi.set(__self__, "operation", operation)
         pulumi.set(__self__, "pattern_type", pattern_type)
@@ -97,7 +97,7 @@ class KafkaNativeAclArgs:
     @pulumi.getter
     def principal(self) -> pulumi.Input[_builtins.str]:
         """
-        principal is in 'principalType:name' format. Maximum length: `256`. Changing this property forces recreation of the resource.
+        Principal is in `principalType:name` format. Maximum length: `256`. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "principal")
 
@@ -157,7 +157,7 @@ class KafkaNativeAclArgs:
     @pulumi.getter
     def host(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        the host or `*` for all hosts. Maximum length: `256`. The default value is `*`. Changing this property forces recreation of the resource.
+        The host or `*` for all hosts. Maximum length: `256`. The default value is `*`. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "host")
 
@@ -193,11 +193,11 @@ class _KafkaNativeAclState:
         Input properties used for looking up and filtering KafkaNativeAcl resources.
 
         :param pulumi.Input[_builtins.str] acl_id: Kafka ACL ID.
-        :param pulumi.Input[_builtins.str] host: the host or `*` for all hosts. Maximum length: `256`. The default value is `*`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] host: The host or `*` for all hosts. Maximum length: `256`. The default value is `*`. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] operation: Kafka ACL operation represents an operation which an ACL grants or denies permission to perform. The possible values are `All`, `Alter`, `AlterConfigs`, `ClusterAction`, `Create`, `CreateTokens`, `Delete`, `Describe`, `DescribeConfigs`, `DescribeTokens`, `IdempotentWrite`, `Read` and `Write`. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] pattern_type: How a Kafka-native ACL matches its resource name. The possible values are `LITERAL` and `PREFIXED`. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] permission_type: Whether a Kafka-native ACL allows or denies its operation. The possible values are `ALLOW` and `DENY`. Changing this property forces recreation of the resource.
-        :param pulumi.Input[_builtins.str] principal: principal is in 'principalType:name' format. Maximum length: `256`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] principal: Principal is in `principalType:name` format. Maximum length: `256`. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] project: Project name. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] resource_name: Resource pattern used to match specified resources. Maximum length: `256`. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] resource_type: Kafka ACL resource type represents a type of resource which an ACL can be applied to. The possible values are `Cluster`, `DelegationToken`, `Group`, `Topic`, `TransactionalId` and `User`. Changing this property forces recreation of the resource.
@@ -242,7 +242,7 @@ class _KafkaNativeAclState:
     @pulumi.getter
     def host(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        the host or `*` for all hosts. Maximum length: `256`. The default value is `*`. Changing this property forces recreation of the resource.
+        The host or `*` for all hosts. Maximum length: `256`. The default value is `*`. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "host")
 
@@ -290,7 +290,7 @@ class _KafkaNativeAclState:
     @pulumi.getter
     def principal(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        principal is in 'principalType:name' format. Maximum length: `256`. Changing this property forces recreation of the resource.
+        Principal is in `principalType:name` format. Maximum length: `256`. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "principal")
 
@@ -376,7 +376,7 @@ class KafkaNativeAcl(pulumi.CustomResource):
         """
         Creates and manages Kafka-native [access control lists](https://aiven.io/docs/products/kafka/concepts/acl) (ACLs) for an Aiven for Apache Kafka® service. ACLs control access to Kafka topics, consumer groups, clusters, and Schema Registry.
 
-        Kafka-native ACLs provide advanced resource-level access control with fine-grained permissions, including `ALLOW` and `DENY` rules. For simplified topic-level control you can use Aiven ACLs. If this resource is missing (for example, after a service power off), it's removed from the state and a new create plan is generated.
+        Kafka-native ACLs provide advanced resource-level access control with fine-grained permissions, including `ALLOW` and `DENY` rules. For simplified topic-level control you can use Aiven ACLs. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
 
         ## Example Usage
 
@@ -406,14 +406,16 @@ class KafkaNativeAcl(pulumi.CustomResource):
         $ pulumi import aiven:index/kafkaNativeAcl:KafkaNativeAcl example PROJECT/SERVICE_NAME/ACL_ID
         ```
 
+        With Terraform 1.12 or later, you can also import using resource identity:
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] host: the host or `*` for all hosts. Maximum length: `256`. The default value is `*`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] host: The host or `*` for all hosts. Maximum length: `256`. The default value is `*`. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] operation: Kafka ACL operation represents an operation which an ACL grants or denies permission to perform. The possible values are `All`, `Alter`, `AlterConfigs`, `ClusterAction`, `Create`, `CreateTokens`, `Delete`, `Describe`, `DescribeConfigs`, `DescribeTokens`, `IdempotentWrite`, `Read` and `Write`. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] pattern_type: How a Kafka-native ACL matches its resource name. The possible values are `LITERAL` and `PREFIXED`. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] permission_type: Whether a Kafka-native ACL allows or denies its operation. The possible values are `ALLOW` and `DENY`. Changing this property forces recreation of the resource.
-        :param pulumi.Input[_builtins.str] principal: principal is in 'principalType:name' format. Maximum length: `256`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] principal: Principal is in `principalType:name` format. Maximum length: `256`. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] project: Project name. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] resource_name_: Resource pattern used to match specified resources. Maximum length: `256`. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] resource_type: Kafka ACL resource type represents a type of resource which an ACL can be applied to. The possible values are `Cluster`, `DelegationToken`, `Group`, `Topic`, `TransactionalId` and `User`. Changing this property forces recreation of the resource.
@@ -428,7 +430,7 @@ class KafkaNativeAcl(pulumi.CustomResource):
         """
         Creates and manages Kafka-native [access control lists](https://aiven.io/docs/products/kafka/concepts/acl) (ACLs) for an Aiven for Apache Kafka® service. ACLs control access to Kafka topics, consumer groups, clusters, and Schema Registry.
 
-        Kafka-native ACLs provide advanced resource-level access control with fine-grained permissions, including `ALLOW` and `DENY` rules. For simplified topic-level control you can use Aiven ACLs. If this resource is missing (for example, after a service power off), it's removed from the state and a new create plan is generated.
+        Kafka-native ACLs provide advanced resource-level access control with fine-grained permissions, including `ALLOW` and `DENY` rules. For simplified topic-level control you can use Aiven ACLs. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
 
         ## Example Usage
 
@@ -457,6 +459,8 @@ class KafkaNativeAcl(pulumi.CustomResource):
         ```sh
         $ pulumi import aiven:index/kafkaNativeAcl:KafkaNativeAcl example PROJECT/SERVICE_NAME/ACL_ID
         ```
+
+        With Terraform 1.12 or later, you can also import using resource identity:
 
 
         :param str resource_name: The name of the resource.
@@ -549,11 +553,11 @@ class KafkaNativeAcl(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] acl_id: Kafka ACL ID.
-        :param pulumi.Input[_builtins.str] host: the host or `*` for all hosts. Maximum length: `256`. The default value is `*`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] host: The host or `*` for all hosts. Maximum length: `256`. The default value is `*`. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] operation: Kafka ACL operation represents an operation which an ACL grants or denies permission to perform. The possible values are `All`, `Alter`, `AlterConfigs`, `ClusterAction`, `Create`, `CreateTokens`, `Delete`, `Describe`, `DescribeConfigs`, `DescribeTokens`, `IdempotentWrite`, `Read` and `Write`. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] pattern_type: How a Kafka-native ACL matches its resource name. The possible values are `LITERAL` and `PREFIXED`. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] permission_type: Whether a Kafka-native ACL allows or denies its operation. The possible values are `ALLOW` and `DENY`. Changing this property forces recreation of the resource.
-        :param pulumi.Input[_builtins.str] principal: principal is in 'principalType:name' format. Maximum length: `256`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] principal: Principal is in `principalType:name` format. Maximum length: `256`. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] project: Project name. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] resource_name_: Resource pattern used to match specified resources. Maximum length: `256`. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] resource_type: Kafka ACL resource type represents a type of resource which an ACL can be applied to. The possible values are `Cluster`, `DelegationToken`, `Group`, `Topic`, `TransactionalId` and `User`. Changing this property forces recreation of the resource.
@@ -616,7 +620,7 @@ class KafkaNativeAcl(pulumi.CustomResource):
     @pulumi.getter
     def host(self) -> pulumi.Output[_builtins.str]:
         """
-        the host or `*` for all hosts. Maximum length: `256`. The default value is `*`. Changing this property forces recreation of the resource.
+        The host or `*` for all hosts. Maximum length: `256`. The default value is `*`. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "host")
 
@@ -648,7 +652,7 @@ class KafkaNativeAcl(pulumi.CustomResource):
     @pulumi.getter
     def principal(self) -> pulumi.Output[_builtins.str]:
         """
-        principal is in 'principalType:name' format. Maximum length: `256`. Changing this property forces recreation of the resource.
+        Principal is in `principalType:name` format. Maximum length: `256`. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "principal")
 

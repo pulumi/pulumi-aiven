@@ -6,15 +6,19 @@ package com.pulumi.aiven;
 import com.pulumi.aiven.GcpPrivatelinkConnectionApprovalArgs;
 import com.pulumi.aiven.Utilities;
 import com.pulumi.aiven.inputs.GcpPrivatelinkConnectionApprovalState;
+import com.pulumi.aiven.outputs.GcpPrivatelinkConnectionApprovalTimeouts;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Export;
 import com.pulumi.core.annotations.ResourceType;
 import com.pulumi.core.internal.Codegen;
 import java.lang.String;
+import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
- * Approves a Google Private Service Connect connection to an Aiven service with an associated endpoint IP.
+ * Approve a new Google Private Service Connect connection.
+ * 
+ * Destroying this resource removes it from Terraform state only. It does not revoke approval or delete the endpoint. To remove one connection, delete its consumer forwarding rule. Deleting the parent `aiven.GcpPrivatelink` resource removes service-level PrivateLink and can disrupt other PSC connections for the service. If a refresh can&#39;t find this resource, it&#39;s removed from the state and a new create plan is generated.
  * 
  * ## Example Usage
  * 
@@ -25,6 +29,16 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
+ * import com.pulumi.aiven.GcpPrivatelink;
+ * import com.pulumi.aiven.GcpPrivatelinkArgs;
+ * import com.pulumi.google.ComputeNetwork;
+ * import com.pulumi.google.ComputeNetworkArgs;
+ * import com.pulumi.google.ComputeSubnetwork;
+ * import com.pulumi.google.ComputeSubnetworkArgs;
+ * import com.pulumi.google.ComputeAddress;
+ * import com.pulumi.google.ComputeAddressArgs;
+ * import com.pulumi.google.ComputeForwardingRule;
+ * import com.pulumi.google.ComputeForwardingRuleArgs;
  * import com.pulumi.aiven.GcpPrivatelinkConnectionApproval;
  * import com.pulumi.aiven.GcpPrivatelinkConnectionApprovalArgs;
  * import java.util.ArrayList;
@@ -40,10 +54,46 @@ import javax.annotation.Nullable;
  *     }
  * 
  *     public static void stack(Context ctx) {
- *         var approve = new GcpPrivatelinkConnectionApproval("approve", GcpPrivatelinkConnectionApprovalArgs.builder()
- *             .project(exampleProject.get("project"))
- *             .serviceName(exampleKafka.get("serviceName"))
- *             .userIpAddress("10.0.0.100")
+ *         // The existing Aiven service must be in an Aiven VPC in google-europe-west1,
+ *         // with privatelink_access enabled in its service user configuration.
+ *         var example = new GcpPrivatelink("example", GcpPrivatelinkArgs.builder()
+ *             .project("my-aiven-project")
+ *             .serviceName("my-service")
+ *             .build());
+ * 
+ *         var consumer = new ComputeNetwork("consumer", ComputeNetworkArgs.builder()
+ *             .name("psc-consumer")
+ *             .autoCreateSubnetworks(false)
+ *             .build());
+ * 
+ *         var consumerComputeSubnetwork = new ComputeSubnetwork("consumerComputeSubnetwork", ComputeSubnetworkArgs.builder()
+ *             .name("psc-consumer")
+ *             .network(consumer.get("id"))
+ *             .region("europe-west1")
+ *             .ipCidrRange("10.80.0.0/24")
+ *             .build());
+ * 
+ *         var endpoint = new ComputeAddress("endpoint", ComputeAddressArgs.builder()
+ *             .name("aiven-psc")
+ *             .addressType("INTERNAL")
+ *             .subnetwork(consumerComputeSubnetwork.get("id"))
+ *             .region("europe-west1")
+ *             .build());
+ * 
+ *         var endpointComputeForwardingRule = new ComputeForwardingRule("endpointComputeForwardingRule", ComputeForwardingRuleArgs.builder()
+ *             .name("aiven-psc")
+ *             .region("europe-west1")
+ *             .network(consumer.get("id"))
+ *             .ipAddress(endpoint.get("id"))
+ *             .target(example.googleServiceAttachment())
+ *             .loadBalancingScheme("")
+ *             .build());
+ * 
+ *         var exampleGcpPrivatelinkConnectionApproval = new GcpPrivatelinkConnectionApproval("exampleGcpPrivatelinkConnectionApproval", GcpPrivatelinkConnectionApprovalArgs.builder()
+ *             .project(example.project())
+ *             .serviceName(example.serviceName())
+ *             .pscConnectionId(endpointComputeForwardingRule.get("pscConnectionId"))
+ *             .userIpAddress(endpoint.get("address"))
  *             .build());
  * 
  *     }
@@ -54,91 +104,105 @@ import javax.annotation.Nullable;
  * ## Import
  * 
  * ```sh
- * $ pulumi import aiven:index/gcpPrivatelinkConnectionApproval:GcpPrivatelinkConnectionApproval main PROJECT/SERVICE_NAME
+ * $ pulumi import aiven:index/gcpPrivatelinkConnectionApproval:GcpPrivatelinkConnectionApproval example PROJECT/SERVICE_NAME
  * ```
+ * 
+ * For a service with multiple PSC connections, run this instead:
+ * terraform import aiven_gcp_privatelink_connection_approval.example PROJECT/SERVICE_NAME/PSC_CONNECTION_ID
+ * 
+ * Identity-based import requires exactly one PSC connection for the service.
+ * For multiple connections, use the PSC-qualified string import above.
+ * 
+ * With Terraform 1.12 or later, you can also import using resource identity:
  * 
  */
 @ResourceType(type="aiven:index/gcpPrivatelinkConnectionApproval:GcpPrivatelinkConnectionApproval")
 public class GcpPrivatelinkConnectionApproval extends com.pulumi.resources.CustomResource {
     /**
-     * Aiven internal ID for the private link connection.
+     * Privatelink connection ID.
      * 
      */
     @Export(name="privatelinkConnectionId", refs={String.class}, tree="[0]")
     private Output<String> privatelinkConnectionId;
 
     /**
-     * @return Aiven internal ID for the private link connection.
+     * @return Privatelink connection ID.
      * 
      */
     public Output<String> privatelinkConnectionId() {
         return this.privatelinkConnectionId;
     }
     /**
-     * The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+     * Project name. Changing this property forces recreation of the resource.
      * 
      */
     @Export(name="project", refs={String.class}, tree="[0]")
     private Output<String> project;
 
     /**
-     * @return The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+     * @return Project name. Changing this property forces recreation of the resource.
      * 
      */
     public Output<String> project() {
         return this.project;
     }
     /**
-     * The Google Private Service Connect connection ID.
+     * Google Private Service Connect connection ID for this connection. Changing to a different nonempty ID forces recreation of the resource. An empty string keeps the currently managed connection.
      * 
      */
     @Export(name="pscConnectionId", refs={String.class}, tree="[0]")
     private Output<String> pscConnectionId;
 
     /**
-     * @return The Google Private Service Connect connection ID.
+     * @return Google Private Service Connect connection ID for this connection. Changing to a different nonempty ID forces recreation of the resource. An empty string keeps the currently managed connection.
      * 
      */
     public Output<String> pscConnectionId() {
         return this.pscConnectionId;
     }
     /**
-     * The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+     * Service name. Changing this property forces recreation of the resource.
      * 
      */
     @Export(name="serviceName", refs={String.class}, tree="[0]")
     private Output<String> serviceName;
 
     /**
-     * @return The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+     * @return Service name. Changing this property forces recreation of the resource.
      * 
      */
     public Output<String> serviceName() {
         return this.serviceName;
     }
     /**
-     * The state of the connection.
+     * The Aiven connection state. The Google endpoint status has a separate value. The possible values are `active`, `connected`, `pending-user-approval` and `user-approved`.
      * 
      */
     @Export(name="state", refs={String.class}, tree="[0]")
     private Output<String> state;
 
     /**
-     * @return The state of the connection.
+     * @return The Aiven connection state. The Google endpoint status has a separate value. The possible values are `active`, `connected`, `pending-user-approval` and `user-approved`.
      * 
      */
     public Output<String> state() {
         return this.state;
     }
+    @Export(name="timeouts", refs={GcpPrivatelinkConnectionApprovalTimeouts.class}, tree="[0]")
+    private Output</* @Nullable */ GcpPrivatelinkConnectionApprovalTimeouts> timeouts;
+
+    public Output<Optional<GcpPrivatelinkConnectionApprovalTimeouts>> timeouts() {
+        return Codegen.optional(this.timeouts);
+    }
     /**
-     * The Private Service Connect connection user IP address.
+     * Frontend IP address of the consumer forwarding rule. Changing this address on an approved connection fails during apply. To use a different IP, recreate the forwarding rule and approve the new connection using its new `pscConnectionId`. Must be a valid IPv4 address.
      * 
      */
     @Export(name="userIpAddress", refs={String.class}, tree="[0]")
     private Output<String> userIpAddress;
 
     /**
-     * @return The Private Service Connect connection user IP address.
+     * @return Frontend IP address of the consumer forwarding rule. Changing this address on an approved connection fails during apply. To use a different IP, recreate the forwarding rule and approve the new connection using its new `pscConnectionId`. Must be a valid IPv4 address.
      * 
      */
     public Output<String> userIpAddress() {

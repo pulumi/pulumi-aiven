@@ -49,14 +49,14 @@ public final class FlinkJarApplicationApplicationVersionArgs extends com.pulumi.
     }
 
     /**
-     * Flink JarApplicationVersion FileInfo.
+     * Flink JarApplicationVersion FileInfo
      * 
      */
     @Import(name="fileInfos")
     private @Nullable Output<List<FlinkJarApplicationApplicationVersionFileInfoArgs>> fileInfos;
 
     /**
-     * @return Flink JarApplicationVersion FileInfo.
+     * @return Flink JarApplicationVersion FileInfo
      * 
      */
     public Optional<Output<List<FlinkJarApplicationApplicationVersionFileInfoArgs>>> fileInfos() {
@@ -164,7 +164,7 @@ public final class FlinkJarApplicationApplicationVersionArgs extends com.pulumi.
         }
 
         /**
-         * @param fileInfos Flink JarApplicationVersion FileInfo.
+         * @param fileInfos Flink JarApplicationVersion FileInfo
          * 
          * @return builder
          * 
@@ -175,7 +175,7 @@ public final class FlinkJarApplicationApplicationVersionArgs extends com.pulumi.
         }
 
         /**
-         * @param fileInfos Flink JarApplicationVersion FileInfo.
+         * @param fileInfos Flink JarApplicationVersion FileInfo
          * 
          * @return builder
          * 
@@ -185,7 +185,7 @@ public final class FlinkJarApplicationApplicationVersionArgs extends com.pulumi.
         }
 
         /**
-         * @param fileInfos Flink JarApplicationVersion FileInfo.
+         * @param fileInfos Flink JarApplicationVersion FileInfo
          * 
          * @return builder
          * 

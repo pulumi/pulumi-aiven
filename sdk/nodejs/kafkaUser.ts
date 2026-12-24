@@ -7,7 +7,7 @@ import * as outputs from "./types/output";
 import * as utilities from "./utilities";
 
 /**
- * Creates and manages an Aiven for Apache Kafka® or Aiven for Apache Kafka® Connect service user. If this resource is missing (for example, after a service power off), it's removed from the state and a new create plan is generated.
+ * Creates and manages an Aiven for Apache Kafka® or Aiven for Apache Kafka® Connect service user. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
  *
  * ## Example Usage
  *
@@ -34,6 +34,8 @@ import * as utilities from "./utilities";
  * ```sh
  * $ pulumi import aiven:index/kafkaUser:KafkaUser example PROJECT/SERVICE_NAME/USERNAME
  * ```
+ *
+ * With Terraform 1.12 or later, you can also import using resource identity:
  */
 export class KafkaUser extends pulumi.CustomResource {
     /**
@@ -87,7 +89,7 @@ export class KafkaUser extends pulumi.CustomResource {
      */
     declare public readonly password: pulumi.Output<string>;
     /**
-     * The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. 'unknown' is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
+     * The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. `unknown` is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
      */
     declare public /*out*/ readonly passwordEncryptionType: pulumi.Output<string>;
     /**
@@ -113,7 +115,7 @@ export class KafkaUser extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly type: pulumi.Output<string>;
     /**
-     * Account username. Maximum length: `64`. Changing this property forces recreation of the resource.
+     * Service username. Maximum length: `64`. Changing this property forces recreation of the resource.
      */
     declare public readonly username: pulumi.Output<string>;
 
@@ -188,7 +190,7 @@ export interface KafkaUserState {
      */
     password?: pulumi.Input<string | undefined>;
     /**
-     * The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. 'unknown' is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
+     * The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. `unknown` is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
      */
     passwordEncryptionType?: pulumi.Input<string | undefined>;
     /**
@@ -214,7 +216,7 @@ export interface KafkaUserState {
      */
     type?: pulumi.Input<string | undefined>;
     /**
-     * Account username. Maximum length: `64`. Changing this property forces recreation of the resource.
+     * Service username. Maximum length: `64`. Changing this property forces recreation of the resource.
      */
     username?: pulumi.Input<string | undefined>;
 }
@@ -246,7 +248,7 @@ export interface KafkaUserArgs {
     serviceName: pulumi.Input<string>;
     timeouts?: pulumi.Input<inputs.KafkaUserTimeouts | undefined>;
     /**
-     * Account username. Maximum length: `64`. Changing this property forces recreation of the resource.
+     * Service username. Maximum length: `64`. Changing this property forces recreation of the resource.
      */
     username: pulumi.Input<string>;
 }

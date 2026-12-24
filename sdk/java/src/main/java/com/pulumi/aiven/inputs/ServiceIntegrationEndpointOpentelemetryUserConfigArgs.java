@@ -35,14 +35,14 @@ public final class ServiceIntegrationEndpointOpentelemetryUserConfigArgs extends
     }
 
     /**
-     * Enum: `gzip`, `none`. Payload compression.
+     * Payload compression. The possible values are `gzip` and `none`.
      * 
      */
     @Import(name="compression", required=true)
     private Output<String> compression;
 
     /**
-     * @return Enum: `gzip`, `none`. Payload compression.
+     * @return Payload compression. The possible values are `gzip` and `none`.
      * 
      */
     public Output<String> compression() {
@@ -50,14 +50,14 @@ public final class ServiceIntegrationEndpointOpentelemetryUserConfigArgs extends
     }
 
     /**
-     * Enum: `json`, `protobuf`. Encoding used for exported metrics. Leave unset to use telegraf&#39;s default.
+     * Encoding used for exported metrics. Leave unset to use telegraf&#39;s default. The possible values are `json` and `protobuf`.
      * 
      */
     @Import(name="encodingType")
     private @Nullable Output<String> encodingType;
 
     /**
-     * @return Enum: `json`, `protobuf`. Encoding used for exported metrics. Leave unset to use telegraf&#39;s default.
+     * @return Encoding used for exported metrics. Leave unset to use telegraf&#39;s default. The possible values are `json` and `protobuf`.
      * 
      */
     public Optional<Output<String>> encodingType() {
@@ -65,14 +65,14 @@ public final class ServiceIntegrationEndpointOpentelemetryUserConfigArgs extends
     }
 
     /**
-     * If set, only these measurements are sent to this endpoint; everything else is dropped for this destination only, leaving every other destination (other integrations, Prometheus, etc.) unaffected. Matched after bucketing and any overrideMeasurements rename, i.e. against the final measurement name as it will appear at the destination (e.g. `kafka`, or `do.databases.kafka` if renamed). Leave unset to export every measurement, same as today. Telegraf&#39;s underlying namepass filter treats an empty list the same as unset (both export everything), so an empty list isn&#39;t accepted here -- it wouldn&#39;t do what it looks like it does.
+     * If set, only these measurements are sent to this endpoint; everything else is dropped for this destination only, leaving every other destination (other integrations, Prometheus, etc.) unaffected. Matched after bucketing and any `overrideMeasurements` rename, i.e. against the final measurement name as it will appear at the destination (e.g. `kafka`, or `do.databases.kafka` if renamed). Leave unset to export every measurement, same as today. Telegraf&#39;s underlying namepass filter treats an empty list the same as unset (both export everything), so an empty list isn&#39;t accepted here -- it wouldn&#39;t do what it looks like it does.
      * 
      */
     @Import(name="filterMeasurements")
     private @Nullable Output<List<String>> filterMeasurements;
 
     /**
-     * @return If set, only these measurements are sent to this endpoint; everything else is dropped for this destination only, leaving every other destination (other integrations, Prometheus, etc.) unaffected. Matched after bucketing and any overrideMeasurements rename, i.e. against the final measurement name as it will appear at the destination (e.g. `kafka`, or `do.databases.kafka` if renamed). Leave unset to export every measurement, same as today. Telegraf&#39;s underlying namepass filter treats an empty list the same as unset (both export everything), so an empty list isn&#39;t accepted here -- it wouldn&#39;t do what it looks like it does.
+     * @return If set, only these measurements are sent to this endpoint; everything else is dropped for this destination only, leaving every other destination (other integrations, Prometheus, etc.) unaffected. Matched after bucketing and any `overrideMeasurements` rename, i.e. against the final measurement name as it will appear at the destination (e.g. `kafka`, or `do.databases.kafka` if renamed). Leave unset to export every measurement, same as today. Telegraf&#39;s underlying namepass filter treats an empty list the same as unset (both export everything), so an empty list isn&#39;t accepted here -- it wouldn&#39;t do what it looks like it does.
      * 
      */
     public Optional<Output<List<String>>> filterMeasurements() {
@@ -110,14 +110,14 @@ public final class ServiceIntegrationEndpointOpentelemetryUserConfigArgs extends
     }
 
     /**
-     * Either a bare `host:port` (OTLP/gRPC, no URL scheme) or an `http://`/`https://` URL (OTLP/HTTP). Example: `otel-collector.example.avns.net:4317`.
+     * Either a bare `host:port` (OTLP/gRPC, no URL scheme) or an `http://`/`https://` URL (OTLP/HTTP). Maximum length: `2048`. Example: `otel-collector.example.avns.net:4317`.
      * 
      */
     @Import(name="serviceAddress", required=true)
     private Output<String> serviceAddress;
 
     /**
-     * @return Either a bare `host:port` (OTLP/gRPC, no URL scheme) or an `http://`/`https://` URL (OTLP/HTTP). Example: `otel-collector.example.avns.net:4317`.
+     * @return Either a bare `host:port` (OTLP/gRPC, no URL scheme) or an `http://`/`https://` URL (OTLP/HTTP). Maximum length: `2048`. Example: `otel-collector.example.avns.net:4317`.
      * 
      */
     public Output<String> serviceAddress() {
@@ -125,14 +125,14 @@ public final class ServiceIntegrationEndpointOpentelemetryUserConfigArgs extends
     }
 
     /**
-     * Connection timeout in seconds. Example: `10`.
+     * Connection timeout in seconds. Value must be between `1` and `30`. Example: `10`.
      * 
      */
     @Import(name="timeout", required=true)
     private Output<Integer> timeout;
 
     /**
-     * @return Connection timeout in seconds. Example: `10`.
+     * @return Connection timeout in seconds. Value must be between `1` and `30`. Example: `10`.
      * 
      */
     public Output<Integer> timeout() {
@@ -192,7 +192,7 @@ public final class ServiceIntegrationEndpointOpentelemetryUserConfigArgs extends
         }
 
         /**
-         * @param compression Enum: `gzip`, `none`. Payload compression.
+         * @param compression Payload compression. The possible values are `gzip` and `none`.
          * 
          * @return builder
          * 
@@ -203,7 +203,7 @@ public final class ServiceIntegrationEndpointOpentelemetryUserConfigArgs extends
         }
 
         /**
-         * @param compression Enum: `gzip`, `none`. Payload compression.
+         * @param compression Payload compression. The possible values are `gzip` and `none`.
          * 
          * @return builder
          * 
@@ -213,7 +213,7 @@ public final class ServiceIntegrationEndpointOpentelemetryUserConfigArgs extends
         }
 
         /**
-         * @param encodingType Enum: `json`, `protobuf`. Encoding used for exported metrics. Leave unset to use telegraf&#39;s default.
+         * @param encodingType Encoding used for exported metrics. Leave unset to use telegraf&#39;s default. The possible values are `json` and `protobuf`.
          * 
          * @return builder
          * 
@@ -224,7 +224,7 @@ public final class ServiceIntegrationEndpointOpentelemetryUserConfigArgs extends
         }
 
         /**
-         * @param encodingType Enum: `json`, `protobuf`. Encoding used for exported metrics. Leave unset to use telegraf&#39;s default.
+         * @param encodingType Encoding used for exported metrics. Leave unset to use telegraf&#39;s default. The possible values are `json` and `protobuf`.
          * 
          * @return builder
          * 
@@ -234,7 +234,7 @@ public final class ServiceIntegrationEndpointOpentelemetryUserConfigArgs extends
         }
 
         /**
-         * @param filterMeasurements If set, only these measurements are sent to this endpoint; everything else is dropped for this destination only, leaving every other destination (other integrations, Prometheus, etc.) unaffected. Matched after bucketing and any overrideMeasurements rename, i.e. against the final measurement name as it will appear at the destination (e.g. `kafka`, or `do.databases.kafka` if renamed). Leave unset to export every measurement, same as today. Telegraf&#39;s underlying namepass filter treats an empty list the same as unset (both export everything), so an empty list isn&#39;t accepted here -- it wouldn&#39;t do what it looks like it does.
+         * @param filterMeasurements If set, only these measurements are sent to this endpoint; everything else is dropped for this destination only, leaving every other destination (other integrations, Prometheus, etc.) unaffected. Matched after bucketing and any `overrideMeasurements` rename, i.e. against the final measurement name as it will appear at the destination (e.g. `kafka`, or `do.databases.kafka` if renamed). Leave unset to export every measurement, same as today. Telegraf&#39;s underlying namepass filter treats an empty list the same as unset (both export everything), so an empty list isn&#39;t accepted here -- it wouldn&#39;t do what it looks like it does.
          * 
          * @return builder
          * 
@@ -245,7 +245,7 @@ public final class ServiceIntegrationEndpointOpentelemetryUserConfigArgs extends
         }
 
         /**
-         * @param filterMeasurements If set, only these measurements are sent to this endpoint; everything else is dropped for this destination only, leaving every other destination (other integrations, Prometheus, etc.) unaffected. Matched after bucketing and any overrideMeasurements rename, i.e. against the final measurement name as it will appear at the destination (e.g. `kafka`, or `do.databases.kafka` if renamed). Leave unset to export every measurement, same as today. Telegraf&#39;s underlying namepass filter treats an empty list the same as unset (both export everything), so an empty list isn&#39;t accepted here -- it wouldn&#39;t do what it looks like it does.
+         * @param filterMeasurements If set, only these measurements are sent to this endpoint; everything else is dropped for this destination only, leaving every other destination (other integrations, Prometheus, etc.) unaffected. Matched after bucketing and any `overrideMeasurements` rename, i.e. against the final measurement name as it will appear at the destination (e.g. `kafka`, or `do.databases.kafka` if renamed). Leave unset to export every measurement, same as today. Telegraf&#39;s underlying namepass filter treats an empty list the same as unset (both export everything), so an empty list isn&#39;t accepted here -- it wouldn&#39;t do what it looks like it does.
          * 
          * @return builder
          * 
@@ -255,7 +255,7 @@ public final class ServiceIntegrationEndpointOpentelemetryUserConfigArgs extends
         }
 
         /**
-         * @param filterMeasurements If set, only these measurements are sent to this endpoint; everything else is dropped for this destination only, leaving every other destination (other integrations, Prometheus, etc.) unaffected. Matched after bucketing and any overrideMeasurements rename, i.e. against the final measurement name as it will appear at the destination (e.g. `kafka`, or `do.databases.kafka` if renamed). Leave unset to export every measurement, same as today. Telegraf&#39;s underlying namepass filter treats an empty list the same as unset (both export everything), so an empty list isn&#39;t accepted here -- it wouldn&#39;t do what it looks like it does.
+         * @param filterMeasurements If set, only these measurements are sent to this endpoint; everything else is dropped for this destination only, leaving every other destination (other integrations, Prometheus, etc.) unaffected. Matched after bucketing and any `overrideMeasurements` rename, i.e. against the final measurement name as it will appear at the destination (e.g. `kafka`, or `do.databases.kafka` if renamed). Leave unset to export every measurement, same as today. Telegraf&#39;s underlying namepass filter treats an empty list the same as unset (both export everything), so an empty list isn&#39;t accepted here -- it wouldn&#39;t do what it looks like it does.
          * 
          * @return builder
          * 
@@ -307,7 +307,7 @@ public final class ServiceIntegrationEndpointOpentelemetryUserConfigArgs extends
         }
 
         /**
-         * @param serviceAddress Either a bare `host:port` (OTLP/gRPC, no URL scheme) or an `http://`/`https://` URL (OTLP/HTTP). Example: `otel-collector.example.avns.net:4317`.
+         * @param serviceAddress Either a bare `host:port` (OTLP/gRPC, no URL scheme) or an `http://`/`https://` URL (OTLP/HTTP). Maximum length: `2048`. Example: `otel-collector.example.avns.net:4317`.
          * 
          * @return builder
          * 
@@ -318,7 +318,7 @@ public final class ServiceIntegrationEndpointOpentelemetryUserConfigArgs extends
         }
 
         /**
-         * @param serviceAddress Either a bare `host:port` (OTLP/gRPC, no URL scheme) or an `http://`/`https://` URL (OTLP/HTTP). Example: `otel-collector.example.avns.net:4317`.
+         * @param serviceAddress Either a bare `host:port` (OTLP/gRPC, no URL scheme) or an `http://`/`https://` URL (OTLP/HTTP). Maximum length: `2048`. Example: `otel-collector.example.avns.net:4317`.
          * 
          * @return builder
          * 
@@ -328,7 +328,7 @@ public final class ServiceIntegrationEndpointOpentelemetryUserConfigArgs extends
         }
 
         /**
-         * @param timeout Connection timeout in seconds. Example: `10`.
+         * @param timeout Connection timeout in seconds. Value must be between `1` and `30`. Example: `10`.
          * 
          * @return builder
          * 
@@ -339,7 +339,7 @@ public final class ServiceIntegrationEndpointOpentelemetryUserConfigArgs extends
         }
 
         /**
-         * @param timeout Connection timeout in seconds. Example: `10`.
+         * @param timeout Connection timeout in seconds. Value must be between `1` and `30`. Example: `10`.
          * 
          * @return builder
          * 

@@ -25,12 +25,12 @@ namespace Pulumi.Aiven
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var exampleOrganization = new Aiven.Organization("example", new()
+    ///     var example = Aiven.GetOrganization.Invoke(new()
     ///     {
     ///         Name = "Aiven Ltd",
     ///     });
     /// 
-    ///     var example = new Aiven.ByocAwsEntity("example", new()
+    ///     var exampleByocAwsEntity = new Aiven.ByocAwsEntity("example", new()
     ///     {
     ///         ContactEmails = new[]
     ///         {
@@ -41,7 +41,7 @@ namespace Pulumi.Aiven
     ///                 Role = "admin",
     ///             },
     ///         },
-    ///         OrganizationId = exampleOrganization.Id,
+    ///         OrganizationId = example.Apply(getOrganizationResult =&gt; getOrganizationResult.Id),
     ///         CloudProvider = "aws",
     ///         CloudRegion = "eu-west-1",
     ///         DeploymentModel = "standard",
@@ -61,6 +61,8 @@ namespace Pulumi.Aiven
     /// ```sh
     /// $ pulumi import aiven:index/byocAwsEntity:ByocAwsEntity example ORGANIZATION_ID/CUSTOM_CLOUD_ENVIRONMENT_ID
     /// ```
+    /// 
+    /// With Terraform 1.12 or later, you can also import using resource identity:
     /// </summary>
     [AivenResourceType("aiven:index/byocAwsEntity:ByocAwsEntity")]
     public partial class ByocAwsEntity : global::Pulumi.CustomResource
@@ -144,7 +146,7 @@ namespace Pulumi.Aiven
         public Output<string> CloudRegion { get; private set; } = null!;
 
         /// <summary>
-        /// Email addresses for notifications and alerts for this BYOC cloud.
+        /// Email addresses for notifications and alerts for this BYOC cloud
         /// </summary>
         [Output("contactEmails")]
         public Output<ImmutableArray<Outputs.ByocAwsEntityContactEmail>> ContactEmails { get; private set; } = null!;
@@ -174,7 +176,7 @@ namespace Pulumi.Aiven
         public Output<string> OrganizationId { get; private set; } = null!;
 
         /// <summary>
-        /// CIDR range reserved for Aiven provisioned networks in the BYOC cloud. Maximum length: `18`. Changing this property forces recreation of the resource.
+        /// CIDR range reserved for Aiven provisioned networks in the BYOC cloud. Must be a valid IPv4 CIDR block, for example `10.0.0.0/24`. Changing this property forces recreation of the resource.
         /// </summary>
         [Output("reservedCidr")]
         public Output<string> ReservedCidr { get; private set; } = null!;
@@ -256,7 +258,7 @@ namespace Pulumi.Aiven
         private InputList<Inputs.ByocAwsEntityContactEmailArgs>? _contactEmails;
 
         /// <summary>
-        /// Email addresses for notifications and alerts for this BYOC cloud.
+        /// Email addresses for notifications and alerts for this BYOC cloud
         /// </summary>
         public InputList<Inputs.ByocAwsEntityContactEmailArgs> ContactEmails
         {
@@ -283,7 +285,7 @@ namespace Pulumi.Aiven
         public Input<string> OrganizationId { get; set; } = null!;
 
         /// <summary>
-        /// CIDR range reserved for Aiven provisioned networks in the BYOC cloud. Maximum length: `18`. Changing this property forces recreation of the resource.
+        /// CIDR range reserved for Aiven provisioned networks in the BYOC cloud. Must be a valid IPv4 CIDR block, for example `10.0.0.0/24`. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("reservedCidr", required: true)]
         public Input<string> ReservedCidr { get; set; } = null!;
@@ -423,7 +425,7 @@ namespace Pulumi.Aiven
         private InputList<Inputs.ByocAwsEntityContactEmailGetArgs>? _contactEmails;
 
         /// <summary>
-        /// Email addresses for notifications and alerts for this BYOC cloud.
+        /// Email addresses for notifications and alerts for this BYOC cloud
         /// </summary>
         public InputList<Inputs.ByocAwsEntityContactEmailGetArgs> ContactEmails
         {
@@ -456,7 +458,7 @@ namespace Pulumi.Aiven
         public Input<string>? OrganizationId { get; set; }
 
         /// <summary>
-        /// CIDR range reserved for Aiven provisioned networks in the BYOC cloud. Maximum length: `18`. Changing this property forces recreation of the resource.
+        /// CIDR range reserved for Aiven provisioned networks in the BYOC cloud. Must be a valid IPv4 CIDR block, for example `10.0.0.0/24`. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("reservedCidr")]
         public Input<string>? ReservedCidr { get; set; }

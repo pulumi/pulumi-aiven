@@ -18,7 +18,7 @@ namespace Pulumi.Aiven.Outputs
         /// </summary>
         public readonly bool? FeatureEnabled;
         /// <summary>
-        /// Specifies that session logging should be enabled in the case where all relations in a statement are in pg_catalog. Default: `True`.
+        /// Specifies that session logging should be enabled in the case where all relations in a statement are in `PgCatalog`. Default: `True`.
         /// </summary>
         public readonly bool? LogCatalog;
         /// <summary>
@@ -30,7 +30,7 @@ namespace Pulumi.Aiven.Outputs
         /// </summary>
         public readonly string? LogLevel;
         /// <summary>
-        /// Crop parameters representation and whole statements if they exceed this threshold. A (default) value of -1 disable the truncation. Default: `-1`.
+        /// Crop parameters representation and whole statements if they exceed this threshold. A (default) value of `-1` disable the truncation. Default: `-1`.
         /// </summary>
         public readonly int? LogMaxStringLength;
         /// <summary>
@@ -42,7 +42,7 @@ namespace Pulumi.Aiven.Outputs
         /// </summary>
         public readonly bool? LogParameter;
         /// <summary>
-        /// Specifies that parameter values longer than this setting (in bytes) should not be logged, but replaced with \n\n. Default: `0`.
+        /// Specifies that parameter values longer than this setting (in bytes) should not be logged, but replaced with `&lt;long param suppressed&gt;`. Default: `0`.
         /// </summary>
         public readonly int? LogParameterMaxSize;
         /// <summary>

@@ -24,11 +24,12 @@ namespace Pulumi.Aiven
         /// 
         /// return await Deployment.RunAsync(() =&gt; 
         /// {
-        ///     var main = Aiven.GetGcpVpcPeeringConnection.Invoke(new()
+        ///     var example = Aiven.GetGcpVpcPeeringConnection.Invoke(new()
         ///     {
-        ///         VpcId = vpc.Id,
-        ///         GcpProjectId = "example-project",
-        ///         PeerVpc = "example-network",
+        ///         Project = "example-project",
+        ///         ProjectVpcId = "1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d",
+        ///         GcpProjectId = "my-gcp-project",
+        ///         PeerVpc = "my-vpc",
         ///     });
         /// 
         /// });
@@ -50,11 +51,12 @@ namespace Pulumi.Aiven
         /// 
         /// return await Deployment.RunAsync(() =&gt; 
         /// {
-        ///     var main = Aiven.GetGcpVpcPeeringConnection.Invoke(new()
+        ///     var example = Aiven.GetGcpVpcPeeringConnection.Invoke(new()
         ///     {
-        ///         VpcId = vpc.Id,
-        ///         GcpProjectId = "example-project",
-        ///         PeerVpc = "example-network",
+        ///         Project = "example-project",
+        ///         ProjectVpcId = "1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d",
+        ///         GcpProjectId = "my-gcp-project",
+        ///         PeerVpc = "my-vpc",
         ///     });
         /// 
         /// });
@@ -76,11 +78,12 @@ namespace Pulumi.Aiven
         /// 
         /// return await Deployment.RunAsync(() =&gt; 
         /// {
-        ///     var main = Aiven.GetGcpVpcPeeringConnection.Invoke(new()
+        ///     var example = Aiven.GetGcpVpcPeeringConnection.Invoke(new()
         ///     {
-        ///         VpcId = vpc.Id,
-        ///         GcpProjectId = "example-project",
-        ///         PeerVpc = "example-network",
+        ///         Project = "example-project",
+        ///         ProjectVpcId = "1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d",
+        ///         GcpProjectId = "my-gcp-project",
+        ///         PeerVpc = "my-vpc",
         ///     });
         /// 
         /// });
@@ -94,22 +97,37 @@ namespace Pulumi.Aiven
     public sealed class GetGcpVpcPeeringConnectionArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// Google Cloud project ID. Changing this property forces recreation of the resource.
+        /// Google Cloud project ID.
         /// </summary>
         [Input("gcpProjectId", required: true)]
         public string GcpProjectId { get; set; } = null!;
 
         /// <summary>
-        /// Google Cloud VPC network name. Changing this property forces recreation of the resource.
+        /// Google Cloud VPC network name.
         /// </summary>
         [Input("peerVpc", required: true)]
         public string PeerVpc { get; set; } = null!;
 
         /// <summary>
-        /// The VPC the peering connection belongs to. Changing this property forces recreation of the resource.
+        /// The name of the project the Aiven VPC belongs to. The field is required with `ProjectVpcId`.
         /// </summary>
-        [Input("vpcId", required: true)]
-        public string VpcId { get; set; } = null!;
+        [Input("project")]
+        public string? Project { get; set; }
+
+        /// <summary>
+        /// The ID of the Aiven VPC. The field is required with `Project`. The field conflicts with `VpcId`.
+        /// </summary>
+        [Input("projectVpcId")]
+        public string? ProjectVpcId { get; set; }
+
+        [Input("timeouts")]
+        public Inputs.GetGcpVpcPeeringConnectionTimeoutsArgs? Timeouts { get; set; }
+
+        /// <summary>
+        /// The VPC the peering connection belongs to, in the `PROJECT/PROJECT_VPC_ID` format. Exactly one of the fields must be specified: `Project` or `VpcId`.
+        /// </summary>
+        [Input("vpcId")]
+        public string? VpcId { get; set; }
 
         public GetGcpVpcPeeringConnectionArgs()
         {
@@ -120,22 +138,37 @@ namespace Pulumi.Aiven
     public sealed class GetGcpVpcPeeringConnectionInvokeArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// Google Cloud project ID. Changing this property forces recreation of the resource.
+        /// Google Cloud project ID.
         /// </summary>
         [Input("gcpProjectId", required: true)]
         public Input<string> GcpProjectId { get; set; } = null!;
 
         /// <summary>
-        /// Google Cloud VPC network name. Changing this property forces recreation of the resource.
+        /// Google Cloud VPC network name.
         /// </summary>
         [Input("peerVpc", required: true)]
         public Input<string> PeerVpc { get; set; } = null!;
 
         /// <summary>
-        /// The VPC the peering connection belongs to. Changing this property forces recreation of the resource.
+        /// The name of the project the Aiven VPC belongs to. The field is required with `ProjectVpcId`.
         /// </summary>
-        [Input("vpcId", required: true)]
-        public Input<string> VpcId { get; set; } = null!;
+        [Input("project")]
+        public Input<string>? Project { get; set; }
+
+        /// <summary>
+        /// The ID of the Aiven VPC. The field is required with `Project`. The field conflicts with `VpcId`.
+        /// </summary>
+        [Input("projectVpcId")]
+        public Input<string>? ProjectVpcId { get; set; }
+
+        [Input("timeouts")]
+        public Input<Inputs.GetGcpVpcPeeringConnectionTimeoutsInputArgs>? Timeouts { get; set; }
+
+        /// <summary>
+        /// The VPC the peering connection belongs to, in the `PROJECT/PROJECT_VPC_ID` format. Exactly one of the fields must be specified: `Project` or `VpcId`.
+        /// </summary>
+        [Input("vpcId")]
+        public Input<string>? VpcId { get; set; }
 
         public GetGcpVpcPeeringConnectionInvokeArgs()
         {
@@ -148,41 +181,60 @@ namespace Pulumi.Aiven
     public sealed class GetGcpVpcPeeringConnectionResult
     {
         /// <summary>
-        /// Google Cloud project ID. Changing this property forces recreation of the resource.
+        /// VPC peering connection creation timestamp. Re-creating a connection updates this timestamp even when its ID stays the same. May be `Null` for legacy connections whose creation time is unknown.
+        /// </summary>
+        public readonly string CreateTime;
+        /// <summary>
+        /// Google Cloud project ID.
         /// </summary>
         public readonly string GcpProjectId;
         /// <summary>
-        /// The provider-assigned unique ID for this managed resource.
+        /// Resource ID composed as: `project/project_vpc_id/gcp_project_id/peer_vpc`.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Google Cloud VPC network name. Changing this property forces recreation of the resource.
+        /// Google Cloud VPC network name.
         /// </summary>
         public readonly string PeerVpc;
+        /// <summary>
+        /// The name of the project the Aiven VPC belongs to. The field is required with `ProjectVpcId`.
+        /// </summary>
+        public readonly string Project;
+        /// <summary>
+        /// The ID of the Aiven VPC. The field is required with `Project`. The field conflicts with `VpcId`.
+        /// </summary>
+        public readonly string ProjectVpcId;
         /// <summary>
         /// Computed Google Cloud network peering link.
         /// </summary>
         public readonly string SelfLink;
         /// <summary>
-        /// State of the peering connection.
+        /// Project VPC peering connection state. The possible values are `ACTIVE`, `APPROVED`, `APPROVED_PEER_REQUESTED`, `DELETED`, `DELETED_BY_PEER`, `DELETING`, `ERROR`, `INVALID_SPECIFICATION`, `PENDING_PEER` and `REJECTED_BY_PEER`.
         /// </summary>
         public readonly string State;
         /// <summary>
         /// State-specific help or error information.
         /// </summary>
         public readonly ImmutableDictionary<string, string> StateInfo;
+        public readonly Outputs.GetGcpVpcPeeringConnectionTimeoutsResult? Timeouts;
         /// <summary>
-        /// The VPC the peering connection belongs to. Changing this property forces recreation of the resource.
+        /// The VPC the peering connection belongs to, in the `PROJECT/PROJECT_VPC_ID` format. Exactly one of the fields must be specified: `Project` or `VpcId`.
         /// </summary>
         public readonly string VpcId;
 
         [OutputConstructor]
         private GetGcpVpcPeeringConnectionResult(
+            string createTime,
+
             string gcpProjectId,
 
             string id,
 
             string peerVpc,
+
+            string project,
+
+            string projectVpcId,
 
             string selfLink,
 
@@ -190,14 +242,20 @@ namespace Pulumi.Aiven
 
             ImmutableDictionary<string, string> stateInfo,
 
+            Outputs.GetGcpVpcPeeringConnectionTimeoutsResult? timeouts,
+
             string vpcId)
         {
+            CreateTime = createTime;
             GcpProjectId = gcpProjectId;
             Id = id;
             PeerVpc = peerVpc;
+            Project = project;
+            ProjectVpcId = projectVpcId;
             SelfLink = selfLink;
             State = state;
             StateInfo = stateInfo;
+            Timeouts = timeouts;
             VpcId = vpcId;
         }
     }

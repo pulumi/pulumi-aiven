@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressure {
     /**
-     * @return Enum: `disabled`, `enforced`, `monitorOnly`. The search backpressure mode. Valid values are monitor_only, enforced, or disabled. Default is monitor_only.
+     * @return Enum: `disabled`, `enforced`, `monitorOnly`. The search backpressure mode. Valid values are `monitorOnly`, enforced, or disabled. Default is `monitorOnly`.
      * 
      */
     private @Nullable String mode;
@@ -37,7 +37,7 @@ public final class GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressure
 
     private GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressure() {}
     /**
-     * @return Enum: `disabled`, `enforced`, `monitorOnly`. The search backpressure mode. Valid values are monitor_only, enforced, or disabled. Default is monitor_only.
+     * @return Enum: `disabled`, `enforced`, `monitorOnly`. The search backpressure mode. Valid values are `monitorOnly`, enforced, or disabled. Default is `monitorOnly`.
      * 
      */
     public Optional<String> mode() {

@@ -14,6 +14,7 @@ else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
 from . import _utilities
 from . import outputs
+from ._inputs import *
 
 __all__ = [
     'GetKafkaSchemaResult',
@@ -27,7 +28,7 @@ class GetKafkaSchemaResult:
     """
     A collection of values returned by getKafkaSchema.
     """
-    def __init__(__self__, compatibility_level=None, id=None, project=None, references=None, schema=None, schema_type=None, service_name=None, subject_name=None, version=None):
+    def __init__(__self__, compatibility_level=None, id=None, project=None, references=None, schema=None, schema_type=None, service_name=None, subject_name=None, timeouts=None, version=None):
         if compatibility_level and not isinstance(compatibility_level, str):
             raise TypeError("Expected argument 'compatibility_level' to be a str")
         pulumi.set(__self__, "compatibility_level", compatibility_level)
@@ -52,6 +53,9 @@ class GetKafkaSchemaResult:
         if subject_name and not isinstance(subject_name, str):
             raise TypeError("Expected argument 'subject_name' to be a str")
         pulumi.set(__self__, "subject_name", subject_name)
+        if timeouts and not isinstance(timeouts, dict):
+            raise TypeError("Expected argument 'timeouts' to be a dict")
+        pulumi.set(__self__, "timeouts", timeouts)
         if version and not isinstance(version, int):
             raise TypeError("Expected argument 'version' to be a int")
         pulumi.set(__self__, "version", version)
@@ -60,7 +64,7 @@ class GetKafkaSchemaResult:
     @pulumi.getter(name="compatibilityLevel")
     def compatibility_level(self) -> _builtins.str:
         """
-        Kafka Schemas compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
+        Compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
         """
         return pulumi.get(self, "compatibility_level")
 
@@ -68,7 +72,7 @@ class GetKafkaSchemaResult:
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The provider-assigned unique ID for this managed resource.
+        Resource ID composed as: `project/service_name/subject_name`.
         """
         return pulumi.get(self, "id")
 
@@ -76,15 +80,15 @@ class GetKafkaSchemaResult:
     @pulumi.getter
     def project(self) -> _builtins.str:
         """
-        The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+        Project name.
         """
         return pulumi.get(self, "project")
 
     @_builtins.property
     @pulumi.getter
-    def references(self) -> Sequence['outputs.GetKafkaSchemaReferenceResult']:
+    def references(self) -> Optional[Sequence['outputs.GetKafkaSchemaReferenceResult']]:
         """
-        Schema references.
+        Schema references
         """
         return pulumi.get(self, "references")
 
@@ -100,7 +104,7 @@ class GetKafkaSchemaResult:
     @pulumi.getter(name="schemaType")
     def schema_type(self) -> _builtins.str:
         """
-        Kafka Schema configuration type. Defaults to AVRO. The possible values are `AVRO`, `JSON` and `PROTOBUF`.
+        Schema type, `AVRO` by default. Changing it forces recreation of the resource; removing it keeps the current type. The possible values are `AVRO`, `JSON` and `PROTOBUF`.
         """
         return pulumi.get(self, "schema_type")
 
@@ -108,7 +112,7 @@ class GetKafkaSchemaResult:
     @pulumi.getter(name="serviceName")
     def service_name(self) -> _builtins.str:
         """
-        The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+        Service name.
         """
         return pulumi.get(self, "service_name")
 
@@ -116,15 +120,20 @@ class GetKafkaSchemaResult:
     @pulumi.getter(name="subjectName")
     def subject_name(self) -> _builtins.str:
         """
-        The Kafka Schema Subject name. Changing this property forces recreation of the resource.
+        Subject name.
         """
         return pulumi.get(self, "subject_name")
 
     @_builtins.property
     @pulumi.getter
+    def timeouts(self) -> Optional['outputs.GetKafkaSchemaTimeoutsResult']:
+        return pulumi.get(self, "timeouts")
+
+    @_builtins.property
+    @pulumi.getter
     def version(self) -> _builtins.int:
         """
-        Kafka Schema configuration version.
+        Version.
         """
         return pulumi.get(self, "version")
 
@@ -143,12 +152,15 @@ class AwaitableGetKafkaSchemaResult(GetKafkaSchemaResult):
             schema_type=self.schema_type,
             service_name=self.service_name,
             subject_name=self.subject_name,
+            timeouts=self.timeouts,
             version=self.version)
 
 
 def get_kafka_schema(project: Optional[_builtins.str] = None,
+                     references: Optional[Sequence[Union['GetKafkaSchemaReferenceArgs', 'GetKafkaSchemaReferenceArgsDict', 'outputs.GetKafkaSchemaReferenceResult']]] = None,
                      service_name: Optional[_builtins.str] = None,
                      subject_name: Optional[_builtins.str] = None,
+                     timeouts: Optional[Union['GetKafkaSchemaTimeoutsArgs', 'GetKafkaSchemaTimeoutsArgsDict', 'outputs.GetKafkaSchemaTimeoutsResult']] = None,
                      opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetKafkaSchemaResult:
     """
     The Kafka Schema data source provides information about the existing Aiven Kafka Schema.
@@ -159,19 +171,23 @@ def get_kafka_schema(project: Optional[_builtins.str] = None,
     import pulumi
     import pulumi_aiven as aiven
 
-    config = aiven.get_kafka_schema_configuration(project=kafka_schemas_project1["project"],
-        service_name=kafka_service1["serviceName"])
+    example = aiven.get_kafka_schema(project="my-project",
+        service_name="my-kafka",
+        subject_name="my-topic-value")
     ```
 
 
-    :param _builtins.str project: The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
-    :param _builtins.str service_name: The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
-    :param _builtins.str subject_name: The Kafka Schema Subject name. Changing this property forces recreation of the resource.
+    :param _builtins.str project: Project name.
+    :param Sequence[Union['GetKafkaSchemaReferenceArgs', 'GetKafkaSchemaReferenceArgsDict', 'outputs.GetKafkaSchemaReferenceResult']] references: Schema references
+    :param _builtins.str service_name: Service name.
+    :param _builtins.str subject_name: Subject name.
     """
     __args__ = dict()
     __args__['project'] = project
+    __args__['references'] = references
     __args__['serviceName'] = service_name
     __args__['subjectName'] = subject_name
+    __args__['timeouts'] = timeouts
     opts = pulumi.InvokeOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke('aiven:index/getKafkaSchema:getKafkaSchema', __args__, opts=opts, typ=GetKafkaSchemaResult).value
 
@@ -184,10 +200,13 @@ def get_kafka_schema(project: Optional[_builtins.str] = None,
         schema_type=pulumi.get(__ret__, 'schema_type'),
         service_name=pulumi.get(__ret__, 'service_name'),
         subject_name=pulumi.get(__ret__, 'subject_name'),
+        timeouts=pulumi.get(__ret__, 'timeouts'),
         version=pulumi.get(__ret__, 'version'))
 def get_kafka_schema_output(project: pulumi.Input[Optional[_builtins.str]] = None,
+                            references: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetKafkaSchemaReferenceArgs', 'GetKafkaSchemaReferenceArgsDict', 'outputs.GetKafkaSchemaReferenceResult']]]]] = None,
                             service_name: pulumi.Input[Optional[_builtins.str]] = None,
                             subject_name: pulumi.Input[Optional[_builtins.str]] = None,
+                            timeouts: pulumi.Input[Optional[Union['GetKafkaSchemaTimeoutsArgs', 'GetKafkaSchemaTimeoutsArgsDict', 'outputs.GetKafkaSchemaTimeoutsResult']]] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetKafkaSchemaResult]:
     """
     The Kafka Schema data source provides information about the existing Aiven Kafka Schema.
@@ -198,19 +217,23 @@ def get_kafka_schema_output(project: pulumi.Input[Optional[_builtins.str]] = Non
     import pulumi
     import pulumi_aiven as aiven
 
-    config = aiven.get_kafka_schema_configuration(project=kafka_schemas_project1["project"],
-        service_name=kafka_service1["serviceName"])
+    example = aiven.get_kafka_schema(project="my-project",
+        service_name="my-kafka",
+        subject_name="my-topic-value")
     ```
 
 
-    :param _builtins.str project: The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
-    :param _builtins.str service_name: The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
-    :param _builtins.str subject_name: The Kafka Schema Subject name. Changing this property forces recreation of the resource.
+    :param _builtins.str project: Project name.
+    :param Sequence[Union['GetKafkaSchemaReferenceArgs', 'GetKafkaSchemaReferenceArgsDict', 'outputs.GetKafkaSchemaReferenceResult']] references: Schema references
+    :param _builtins.str service_name: Service name.
+    :param _builtins.str subject_name: Subject name.
     """
     __args__ = dict()
     __args__['project'] = project
+    __args__['references'] = references
     __args__['serviceName'] = service_name
     __args__['subjectName'] = subject_name
+    __args__['timeouts'] = timeouts
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke_output('aiven:index/getKafkaSchema:getKafkaSchema', __args__, opts=opts, typ=GetKafkaSchemaResult)
     return __ret__.apply(lambda __response__: GetKafkaSchemaResult(
@@ -222,4 +245,5 @@ def get_kafka_schema_output(project: pulumi.Input[Optional[_builtins.str]] = Non
         schema_type=pulumi.get(__response__, 'schema_type'),
         service_name=pulumi.get(__response__, 'service_name'),
         subject_name=pulumi.get(__response__, 'subject_name'),
+        timeouts=pulumi.get(__response__, 'timeouts'),
         version=pulumi.get(__response__, 'version')))

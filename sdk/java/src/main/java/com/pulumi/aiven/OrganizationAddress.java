@@ -28,8 +28,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
- * import com.pulumi.aiven.Organization;
- * import com.pulumi.aiven.OrganizationArgs;
+ * import com.pulumi.aiven.AivenFunctions;
+ * import com.pulumi.aiven.inputs.GetOrganizationArgs;
  * import com.pulumi.aiven.OrganizationAddress;
  * import com.pulumi.aiven.OrganizationAddressArgs;
  * import java.util.ArrayList;
@@ -45,12 +45,12 @@ import javax.annotation.Nullable;
  *     }
  * 
  *     public static void stack(Context ctx) {
- *         var exampleOrganization = new Organization("exampleOrganization", OrganizationArgs.builder()
+ *         final var example = AivenFunctions.getOrganization(GetOrganizationArgs.builder()
  *             .name("Aiven Ltd")
  *             .build());
  * 
- *         var example = new OrganizationAddress("example", OrganizationAddressArgs.builder()
- *             .organizationId(exampleOrganization.id())
+ *         var exampleOrganizationAddress = new OrganizationAddress("exampleOrganizationAddress", OrganizationAddressArgs.builder()
+ *             .organizationId(example.id())
  *             .addressLines(            
  *                 "Street 1",
  *                 "Street 2")
@@ -71,6 +71,8 @@ import javax.annotation.Nullable;
  * ```sh
  * $ pulumi import aiven:index/organizationAddress:OrganizationAddress example ORGANIZATION_ID/ADDRESS_ID
  * ```
+ * 
+ * With Terraform 1.12 or later, you can also import using resource identity:
  * 
  */
 @ResourceType(type="aiven:index/organizationAddress:OrganizationAddress")

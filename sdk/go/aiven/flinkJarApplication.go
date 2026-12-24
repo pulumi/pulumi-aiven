@@ -12,7 +12,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// Creates and manages an [Aiven for Apache Flink® jar application](https://aiven.io/docs/products/flink/howto/create-jar-application). Requires the `Flink` service to have `flink_user_config.custom_code` enabled, which allows uploading and deploying custom JARs. If this resource is missing (for example, after a service power off), it's removed from the state and a new create plan is generated.
+// Creates and manages an [Aiven for Apache Flink® jar application](https://aiven.io/docs/products/flink/howto/create-jar-application). Requires the `Flink` service to have `flink_user_config.custom_code` enabled, which allows uploading and deploying custom JARs. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
 //
 // > **Beta resource in limited availability**
 // This feature is in the limited availability stage and may change without notice. To enable this feature, contact the [sales team](http://aiven.io/contact). Once it's enabled, set the `PROVIDER_AIVEN_ENABLE_BETA` environment variable to use the resource.
@@ -58,18 +58,20 @@ import (
 // ```sh
 // $ pulumi import aiven:index/flinkJarApplication:FlinkJarApplication example PROJECT/SERVICE_NAME/APPLICATION_ID
 // ```
+//
+// With Terraform 1.12 or later, you can also import using resource identity:
 type FlinkJarApplication struct {
 	pulumi.CustomResourceState
 
 	// Application ID.
 	ApplicationId pulumi.StringOutput `pulumi:"applicationId"`
-	// JarApplicationVersions.
+	// JarApplicationVersions
 	ApplicationVersions FlinkJarApplicationApplicationVersionArrayOutput `pulumi:"applicationVersions"`
 	// The creation timestamp of this entity in ISO 8601 format, always in UTC.
 	CreatedAt pulumi.StringOutput `pulumi:"createdAt"`
 	// The creator of this entity.
 	CreatedBy pulumi.StringOutput `pulumi:"createdBy"`
-	// Flink JarApplicationDeployment.
+	// Flink JarApplicationDeployment
 	CurrentDeployments FlinkJarApplicationCurrentDeploymentArrayOutput `pulumi:"currentDeployments"`
 	// Application name. Maximum length: `128`.
 	Name pulumi.StringOutput `pulumi:"name"`
@@ -122,13 +124,13 @@ func GetFlinkJarApplication(ctx *pulumi.Context,
 type flinkJarApplicationState struct {
 	// Application ID.
 	ApplicationId *string `pulumi:"applicationId"`
-	// JarApplicationVersions.
+	// JarApplicationVersions
 	ApplicationVersions []FlinkJarApplicationApplicationVersion `pulumi:"applicationVersions"`
 	// The creation timestamp of this entity in ISO 8601 format, always in UTC.
 	CreatedAt *string `pulumi:"createdAt"`
 	// The creator of this entity.
 	CreatedBy *string `pulumi:"createdBy"`
-	// Flink JarApplicationDeployment.
+	// Flink JarApplicationDeployment
 	CurrentDeployments []FlinkJarApplicationCurrentDeployment `pulumi:"currentDeployments"`
 	// Application name. Maximum length: `128`.
 	Name *string `pulumi:"name"`
@@ -146,13 +148,13 @@ type flinkJarApplicationState struct {
 type FlinkJarApplicationState struct {
 	// Application ID.
 	ApplicationId pulumi.StringPtrInput
-	// JarApplicationVersions.
+	// JarApplicationVersions
 	ApplicationVersions FlinkJarApplicationApplicationVersionArrayInput
 	// The creation timestamp of this entity in ISO 8601 format, always in UTC.
 	CreatedAt pulumi.StringPtrInput
 	// The creator of this entity.
 	CreatedBy pulumi.StringPtrInput
-	// Flink JarApplicationDeployment.
+	// Flink JarApplicationDeployment
 	CurrentDeployments FlinkJarApplicationCurrentDeploymentArrayInput
 	// Application name. Maximum length: `128`.
 	Name pulumi.StringPtrInput
@@ -290,7 +292,7 @@ func (o FlinkJarApplicationOutput) ApplicationId() pulumi.StringOutput {
 	return o.ApplyT(func(v *FlinkJarApplication) pulumi.StringOutput { return v.ApplicationId }).(pulumi.StringOutput)
 }
 
-// JarApplicationVersions.
+// JarApplicationVersions
 func (o FlinkJarApplicationOutput) ApplicationVersions() FlinkJarApplicationApplicationVersionArrayOutput {
 	return o.ApplyT(func(v *FlinkJarApplication) FlinkJarApplicationApplicationVersionArrayOutput {
 		return v.ApplicationVersions
@@ -307,7 +309,7 @@ func (o FlinkJarApplicationOutput) CreatedBy() pulumi.StringOutput {
 	return o.ApplyT(func(v *FlinkJarApplication) pulumi.StringOutput { return v.CreatedBy }).(pulumi.StringOutput)
 }
 
-// Flink JarApplicationDeployment.
+// Flink JarApplicationDeployment
 func (o FlinkJarApplicationOutput) CurrentDeployments() FlinkJarApplicationCurrentDeploymentArrayOutput {
 	return o.ApplyT(func(v *FlinkJarApplication) FlinkJarApplicationCurrentDeploymentArrayOutput {
 		return v.CurrentDeployments

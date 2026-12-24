@@ -17,14 +17,14 @@ public final class ServiceIntegrationDatadogUserConfigDatadogPgRelationArgs exte
     public static final ServiceIntegrationDatadogUserConfigDatadogPgRelationArgs Empty = new ServiceIntegrationDatadogUserConfigDatadogPgRelationArgs();
 
     /**
-     * Name of a single relation to collect metrics for. Example: `orders`.
+     * Name of a single relation to collect metrics for. Length must be between `1` and `63`. Must match pattern: `^[0-9A-Za-z_][0-9A-Za-z_$]*$`. Example: `orders`.
      * 
      */
     @Import(name="relationName")
     private @Nullable Output<String> relationName;
 
     /**
-     * @return Name of a single relation to collect metrics for. Example: `orders`.
+     * @return Name of a single relation to collect metrics for. Length must be between `1` and `63`. Must match pattern: `^[0-9A-Za-z_][0-9A-Za-z_$]*$`. Example: `orders`.
      * 
      */
     public Optional<Output<String>> relationName() {
@@ -32,14 +32,14 @@ public final class ServiceIntegrationDatadogUserConfigDatadogPgRelationArgs exte
     }
 
     /**
-     * Regular expression matching the names of the relations to collect metrics for. Example: `^orders_.*`.
+     * Regular expression matching the names of the relations to collect metrics for. Length must be between `1` and `128`. Example: `^orders_.*`.
      * 
      */
     @Import(name="relationRegex")
     private @Nullable Output<String> relationRegex;
 
     /**
-     * @return Regular expression matching the names of the relations to collect metrics for. Example: `^orders_.*`.
+     * @return Regular expression matching the names of the relations to collect metrics for. Length must be between `1` and `128`. Example: `^orders_.*`.
      * 
      */
     public Optional<Output<String>> relationRegex() {
@@ -47,14 +47,14 @@ public final class ServiceIntegrationDatadogUserConfigDatadogPgRelationArgs exte
     }
 
     /**
-     * Only collect lock metrics for these relation kinds. Applies to ordinary tables when unset. Accepted values are the `relkind` values of `pgClass`: `r` (ordinary table), `i` (index), `S` (sequence), `t` (TOAST table), `m` (materialized view), `c` (composite type), `f` (foreign table), `p` (partitioned table).
+     * Only collect lock metrics for these relation kinds. Applies to ordinary tables when unset. Accepted values are the `relkind` values of `pgClass`: `r` (ordinary table), `i` (index), `S` (sequence), `t` (TOAST table), `m` (materialized view), `c` (composite type), `f` (foreign table), `p` (partitioned table). The possible values are `S`, `c`, `f`, `i`, `m`, `p`, `r` and `t`.
      * 
      */
     @Import(name="relkinds")
     private @Nullable Output<List<String>> relkinds;
 
     /**
-     * @return Only collect lock metrics for these relation kinds. Applies to ordinary tables when unset. Accepted values are the `relkind` values of `pgClass`: `r` (ordinary table), `i` (index), `S` (sequence), `t` (TOAST table), `m` (materialized view), `c` (composite type), `f` (foreign table), `p` (partitioned table).
+     * @return Only collect lock metrics for these relation kinds. Applies to ordinary tables when unset. Accepted values are the `relkind` values of `pgClass`: `r` (ordinary table), `i` (index), `S` (sequence), `t` (TOAST table), `m` (materialized view), `c` (composite type), `f` (foreign table), `p` (partitioned table). The possible values are `S`, `c`, `f`, `i`, `m`, `p`, `r` and `t`.
      * 
      */
     public Optional<Output<List<String>>> relkinds() {
@@ -104,7 +104,7 @@ public final class ServiceIntegrationDatadogUserConfigDatadogPgRelationArgs exte
         }
 
         /**
-         * @param relationName Name of a single relation to collect metrics for. Example: `orders`.
+         * @param relationName Name of a single relation to collect metrics for. Length must be between `1` and `63`. Must match pattern: `^[0-9A-Za-z_][0-9A-Za-z_$]*$`. Example: `orders`.
          * 
          * @return builder
          * 
@@ -115,7 +115,7 @@ public final class ServiceIntegrationDatadogUserConfigDatadogPgRelationArgs exte
         }
 
         /**
-         * @param relationName Name of a single relation to collect metrics for. Example: `orders`.
+         * @param relationName Name of a single relation to collect metrics for. Length must be between `1` and `63`. Must match pattern: `^[0-9A-Za-z_][0-9A-Za-z_$]*$`. Example: `orders`.
          * 
          * @return builder
          * 
@@ -125,7 +125,7 @@ public final class ServiceIntegrationDatadogUserConfigDatadogPgRelationArgs exte
         }
 
         /**
-         * @param relationRegex Regular expression matching the names of the relations to collect metrics for. Example: `^orders_.*`.
+         * @param relationRegex Regular expression matching the names of the relations to collect metrics for. Length must be between `1` and `128`. Example: `^orders_.*`.
          * 
          * @return builder
          * 
@@ -136,7 +136,7 @@ public final class ServiceIntegrationDatadogUserConfigDatadogPgRelationArgs exte
         }
 
         /**
-         * @param relationRegex Regular expression matching the names of the relations to collect metrics for. Example: `^orders_.*`.
+         * @param relationRegex Regular expression matching the names of the relations to collect metrics for. Length must be between `1` and `128`. Example: `^orders_.*`.
          * 
          * @return builder
          * 
@@ -146,7 +146,7 @@ public final class ServiceIntegrationDatadogUserConfigDatadogPgRelationArgs exte
         }
 
         /**
-         * @param relkinds Only collect lock metrics for these relation kinds. Applies to ordinary tables when unset. Accepted values are the `relkind` values of `pgClass`: `r` (ordinary table), `i` (index), `S` (sequence), `t` (TOAST table), `m` (materialized view), `c` (composite type), `f` (foreign table), `p` (partitioned table).
+         * @param relkinds Only collect lock metrics for these relation kinds. Applies to ordinary tables when unset. Accepted values are the `relkind` values of `pgClass`: `r` (ordinary table), `i` (index), `S` (sequence), `t` (TOAST table), `m` (materialized view), `c` (composite type), `f` (foreign table), `p` (partitioned table). The possible values are `S`, `c`, `f`, `i`, `m`, `p`, `r` and `t`.
          * 
          * @return builder
          * 
@@ -157,7 +157,7 @@ public final class ServiceIntegrationDatadogUserConfigDatadogPgRelationArgs exte
         }
 
         /**
-         * @param relkinds Only collect lock metrics for these relation kinds. Applies to ordinary tables when unset. Accepted values are the `relkind` values of `pgClass`: `r` (ordinary table), `i` (index), `S` (sequence), `t` (TOAST table), `m` (materialized view), `c` (composite type), `f` (foreign table), `p` (partitioned table).
+         * @param relkinds Only collect lock metrics for these relation kinds. Applies to ordinary tables when unset. Accepted values are the `relkind` values of `pgClass`: `r` (ordinary table), `i` (index), `S` (sequence), `t` (TOAST table), `m` (materialized view), `c` (composite type), `f` (foreign table), `p` (partitioned table). The possible values are `S`, `c`, `f`, `i`, `m`, `p`, `r` and `t`.
          * 
          * @return builder
          * 
@@ -167,7 +167,7 @@ public final class ServiceIntegrationDatadogUserConfigDatadogPgRelationArgs exte
         }
 
         /**
-         * @param relkinds Only collect lock metrics for these relation kinds. Applies to ordinary tables when unset. Accepted values are the `relkind` values of `pgClass`: `r` (ordinary table), `i` (index), `S` (sequence), `t` (TOAST table), `m` (materialized view), `c` (composite type), `f` (foreign table), `p` (partitioned table).
+         * @param relkinds Only collect lock metrics for these relation kinds. Applies to ordinary tables when unset. Accepted values are the `relkind` values of `pgClass`: `r` (ordinary table), `i` (index), `S` (sequence), `t` (TOAST table), `m` (materialized view), `c` (composite type), `f` (foreign table), `p` (partitioned table). The possible values are `S`, `c`, `f`, `i`, `m`, `p`, `r` and `t`.
          * 
          * @return builder
          * 

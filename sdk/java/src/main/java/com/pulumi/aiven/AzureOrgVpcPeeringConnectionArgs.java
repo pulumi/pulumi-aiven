@@ -18,14 +18,14 @@ public final class AzureOrgVpcPeeringConnectionArgs extends com.pulumi.resources
     public static final AzureOrgVpcPeeringConnectionArgs Empty = new AzureOrgVpcPeeringConnectionArgs();
 
     /**
-     * The ID of the Azure subscription in UUID4 format. Maximum length: `1024`. Changing this property forces recreation of the resource.
+     * The ID of the Azure subscription in UUID4 format. Changing this property forces recreation of the resource.
      * 
      */
     @Import(name="azureSubscriptionId", required=true)
     private Output<String> azureSubscriptionId;
 
     /**
-     * @return The ID of the Azure subscription in UUID4 format. Maximum length: `1024`. Changing this property forces recreation of the resource.
+     * @return The ID of the Azure subscription in UUID4 format. Changing this property forces recreation of the resource.
      * 
      */
     public Output<String> azureSubscriptionId() {
@@ -48,14 +48,14 @@ public final class AzureOrgVpcPeeringConnectionArgs extends com.pulumi.resources
     }
 
     /**
-     * Organization VPC ID. Changing this property forces recreation of the resource.
+     * Organization VPC ID. Must be a valid UUID. Changing this property forces recreation of the resource.
      * 
      */
     @Import(name="organizationVpcId", required=true)
     private Output<String> organizationVpcId;
 
     /**
-     * @return Organization VPC ID. Changing this property forces recreation of the resource.
+     * @return Organization VPC ID. Must be a valid UUID. Changing this property forces recreation of the resource.
      * 
      */
     public Output<String> organizationVpcId() {
@@ -63,14 +63,14 @@ public final class AzureOrgVpcPeeringConnectionArgs extends com.pulumi.resources
     }
 
     /**
-     * The ID of the Azure app that is allowed to create a peering to the Azure Virtual Network (VNet) in UUID4 format. Maximum length: `1024`. Changing this property forces recreation of the resource.
+     * Azure app registration id in UUID4 form that is allowed to create a peering to the peer vnet. Changing this property forces recreation of the resource.
      * 
      */
     @Import(name="peerAzureAppId", required=true)
     private Output<String> peerAzureAppId;
 
     /**
-     * @return The ID of the Azure app that is allowed to create a peering to the Azure Virtual Network (VNet) in UUID4 format. Maximum length: `1024`. Changing this property forces recreation of the resource.
+     * @return Azure app registration id in UUID4 form that is allowed to create a peering to the peer vnet. Changing this property forces recreation of the resource.
      * 
      */
     public Output<String> peerAzureAppId() {
@@ -78,14 +78,14 @@ public final class AzureOrgVpcPeeringConnectionArgs extends com.pulumi.resources
     }
 
     /**
-     * The Azure tenant ID in UUID4 format. Maximum length: `1024`. Changing this property forces recreation of the resource.
+     * Azure tenant id in UUID4 form. Changing this property forces recreation of the resource.
      * 
      */
     @Import(name="peerAzureTenantId", required=true)
     private Output<String> peerAzureTenantId;
 
     /**
-     * @return The Azure tenant ID in UUID4 format. Maximum length: `1024`. Changing this property forces recreation of the resource.
+     * @return Azure tenant id in UUID4 form. Changing this property forces recreation of the resource.
      * 
      */
     public Output<String> peerAzureTenantId() {
@@ -161,7 +161,7 @@ public final class AzureOrgVpcPeeringConnectionArgs extends com.pulumi.resources
         }
 
         /**
-         * @param azureSubscriptionId The ID of the Azure subscription in UUID4 format. Maximum length: `1024`. Changing this property forces recreation of the resource.
+         * @param azureSubscriptionId The ID of the Azure subscription in UUID4 format. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -172,7 +172,7 @@ public final class AzureOrgVpcPeeringConnectionArgs extends com.pulumi.resources
         }
 
         /**
-         * @param azureSubscriptionId The ID of the Azure subscription in UUID4 format. Maximum length: `1024`. Changing this property forces recreation of the resource.
+         * @param azureSubscriptionId The ID of the Azure subscription in UUID4 format. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -203,7 +203,7 @@ public final class AzureOrgVpcPeeringConnectionArgs extends com.pulumi.resources
         }
 
         /**
-         * @param organizationVpcId Organization VPC ID. Changing this property forces recreation of the resource.
+         * @param organizationVpcId Organization VPC ID. Must be a valid UUID. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -214,7 +214,7 @@ public final class AzureOrgVpcPeeringConnectionArgs extends com.pulumi.resources
         }
 
         /**
-         * @param organizationVpcId Organization VPC ID. Changing this property forces recreation of the resource.
+         * @param organizationVpcId Organization VPC ID. Must be a valid UUID. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -224,7 +224,7 @@ public final class AzureOrgVpcPeeringConnectionArgs extends com.pulumi.resources
         }
 
         /**
-         * @param peerAzureAppId The ID of the Azure app that is allowed to create a peering to the Azure Virtual Network (VNet) in UUID4 format. Maximum length: `1024`. Changing this property forces recreation of the resource.
+         * @param peerAzureAppId Azure app registration id in UUID4 form that is allowed to create a peering to the peer vnet. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -235,7 +235,7 @@ public final class AzureOrgVpcPeeringConnectionArgs extends com.pulumi.resources
         }
 
         /**
-         * @param peerAzureAppId The ID of the Azure app that is allowed to create a peering to the Azure Virtual Network (VNet) in UUID4 format. Maximum length: `1024`. Changing this property forces recreation of the resource.
+         * @param peerAzureAppId Azure app registration id in UUID4 form that is allowed to create a peering to the peer vnet. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -245,7 +245,7 @@ public final class AzureOrgVpcPeeringConnectionArgs extends com.pulumi.resources
         }
 
         /**
-         * @param peerAzureTenantId The Azure tenant ID in UUID4 format. Maximum length: `1024`. Changing this property forces recreation of the resource.
+         * @param peerAzureTenantId Azure tenant id in UUID4 form. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -256,7 +256,7 @@ public final class AzureOrgVpcPeeringConnectionArgs extends com.pulumi.resources
         }
 
         /**
-         * @param peerAzureTenantId The Azure tenant ID in UUID4 format. Maximum length: `1024`. Changing this property forces recreation of the resource.
+         * @param peerAzureTenantId Azure tenant id in UUID4 form. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 

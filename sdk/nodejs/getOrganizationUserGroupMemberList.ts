@@ -36,7 +36,7 @@ export function getOrganizationUserGroupMemberList(args: GetOrganizationUserGrou
  */
 export interface GetOrganizationUserGroupMemberListArgs {
     /**
-     * User group members.
+     * User group members
      */
     members?: inputs.GetOrganizationUserGroupMemberListMember[];
     /**
@@ -59,7 +59,7 @@ export interface GetOrganizationUserGroupMemberListResult {
      */
     readonly id: string;
     /**
-     * User group members.
+     * User group members
      */
     readonly members?: outputs.GetOrganizationUserGroupMemberListMember[];
     /**
@@ -102,7 +102,7 @@ export function getOrganizationUserGroupMemberListOutput(args: GetOrganizationUs
  */
 export interface GetOrganizationUserGroupMemberListOutputArgs {
     /**
-     * User group members.
+     * User group members
      */
     members?: pulumi.Input<pulumi.Input<inputs.GetOrganizationUserGroupMemberListMemberArgs>[] | undefined>;
     /**

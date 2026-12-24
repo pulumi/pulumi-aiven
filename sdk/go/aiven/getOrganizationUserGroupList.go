@@ -53,7 +53,7 @@ type GetOrganizationUserGroupListArgs struct {
 	// ID of an organization.
 	OrganizationId string                                `pulumi:"organizationId"`
 	Timeouts       *GetOrganizationUserGroupListTimeouts `pulumi:"timeouts"`
-	// User Groups.
+	// User Groups
 	UserGroups []GetOrganizationUserGroupListUserGroup `pulumi:"userGroups"`
 }
 
@@ -64,7 +64,7 @@ type GetOrganizationUserGroupListResult struct {
 	// ID of an organization.
 	OrganizationId string                                `pulumi:"organizationId"`
 	Timeouts       *GetOrganizationUserGroupListTimeouts `pulumi:"timeouts"`
-	// User Groups.
+	// User Groups
 	UserGroups []GetOrganizationUserGroupListUserGroup `pulumi:"userGroups"`
 }
 
@@ -78,7 +78,7 @@ type GetOrganizationUserGroupListOutputArgs struct {
 	// ID of an organization.
 	OrganizationId pulumi.StringInput                           `pulumi:"organizationId"`
 	Timeouts       GetOrganizationUserGroupListTimeoutsPtrInput `pulumi:"timeouts"`
-	// User Groups.
+	// User Groups
 	UserGroups GetOrganizationUserGroupListUserGroupArrayInput `pulumi:"userGroups"`
 }
 
@@ -115,7 +115,7 @@ func (o GetOrganizationUserGroupListResultOutput) Timeouts() GetOrganizationUser
 	return o.ApplyT(func(v GetOrganizationUserGroupListResult) *GetOrganizationUserGroupListTimeouts { return v.Timeouts }).(GetOrganizationUserGroupListTimeoutsPtrOutput)
 }
 
-// User Groups.
+// User Groups
 func (o GetOrganizationUserGroupListResultOutput) UserGroups() GetOrganizationUserGroupListUserGroupArrayOutput {
 	return o.ApplyT(func(v GetOrganizationUserGroupListResult) []GetOrganizationUserGroupListUserGroup {
 		return v.UserGroups

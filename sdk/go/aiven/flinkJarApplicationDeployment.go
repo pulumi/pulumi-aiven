@@ -12,7 +12,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// Creates and manages the deployment of an [Aiven for Apache Flink® jar application](https://aiven.io/docs/products/flink/howto/create-jar-application). If this resource is missing (for example, after a service power off), it's removed from the state and a new create plan is generated.
+// Creates and manages the deployment of an [Aiven for Apache Flink® jar application](https://aiven.io/docs/products/flink/howto/create-jar-application). If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
 //
 // > **Beta resource in limited availability**
 // This feature is in the limited availability stage and may change without notice. To enable this feature, contact the [sales team](http://aiven.io/contact). Once it's enabled, set the `PROVIDER_AIVEN_ENABLE_BETA` environment variable to use the resource.
@@ -83,10 +83,12 @@ import (
 // ```sh
 // $ pulumi import aiven:index/flinkJarApplicationDeployment:FlinkJarApplicationDeployment example PROJECT/SERVICE_NAME/APPLICATION_ID/DEPLOYMENT_ID
 // ```
+//
+// With Terraform 1.12 or later, you can also import using resource identity:
 type FlinkJarApplicationDeployment struct {
 	pulumi.CustomResourceState
 
-	// Application Id. Changing this property forces recreation of the resource.
+	// Application Id. Must be a valid UUID. Changing this property forces recreation of the resource.
 	ApplicationId pulumi.StringOutput `pulumi:"applicationId"`
 	// The creation timestamp of this entity in ISO 8601 format, always in UTC.
 	CreatedAt pulumi.StringOutput `pulumi:"createdAt"`
@@ -102,7 +104,7 @@ type FlinkJarApplicationDeployment struct {
 	JobId pulumi.StringOutput `pulumi:"jobId"`
 	// Job savepoint.
 	LastSavepoint pulumi.StringOutput `pulumi:"lastSavepoint"`
-	// Reading of Flink parallel execution documentation is recommended before setting this value to other than 1. Please do not set this value higher than (total number of nodes x number*of*task_slots), or every new job created will fail. Value must be between `1` and `128`. Changing this property forces recreation of the resource.
+	// Reading of Flink parallel execution documentation is recommended before setting this value to other than 1. Please do not set this value higher than (total number of nodes x `numberOfTaskSlots`), or every new job created will fail. Value must be between `1` and `128`. Changing this property forces recreation of the resource.
 	Parallelism pulumi.IntOutput `pulumi:"parallelism"`
 	// Arguments to pass during Flink job submission through the programArgsList parameter. Changing this property forces recreation of the resource.
 	ProgramArgs pulumi.StringArrayOutput `pulumi:"programArgs"`
@@ -117,7 +119,7 @@ type FlinkJarApplicationDeployment struct {
 	// Deployment status. The possible values are `CANCELED`, `CANCELLING`, `CANCELLING_REQUESTED`, `CREATED`, `DELETE_REQUESTED`, `DELETING`, `FAILED`, `FAILING`, `FINISHED`, `INITIALIZING`, `RECONCILING`, `RESTARTING`, `RUNNING`, `SAVING`, `SAVING_AND_STOP`, `SAVING_AND_STOP_REQUESTED` and `SUSPENDED`.
 	Status   pulumi.StringOutput                            `pulumi:"status"`
 	Timeouts FlinkJarApplicationDeploymentTimeoutsPtrOutput `pulumi:"timeouts"`
-	// ApplicationVersion ID. Length must be exactly `36`. Changing this property forces recreation of the resource.
+	// ApplicationVersion ID. Must be a valid UUID. Changing this property forces recreation of the resource.
 	VersionId pulumi.StringOutput `pulumi:"versionId"`
 }
 
@@ -163,7 +165,7 @@ func GetFlinkJarApplicationDeployment(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering FlinkJarApplicationDeployment resources.
 type flinkJarApplicationDeploymentState struct {
-	// Application Id. Changing this property forces recreation of the resource.
+	// Application Id. Must be a valid UUID. Changing this property forces recreation of the resource.
 	ApplicationId *string `pulumi:"applicationId"`
 	// The creation timestamp of this entity in ISO 8601 format, always in UTC.
 	CreatedAt *string `pulumi:"createdAt"`
@@ -179,7 +181,7 @@ type flinkJarApplicationDeploymentState struct {
 	JobId *string `pulumi:"jobId"`
 	// Job savepoint.
 	LastSavepoint *string `pulumi:"lastSavepoint"`
-	// Reading of Flink parallel execution documentation is recommended before setting this value to other than 1. Please do not set this value higher than (total number of nodes x number*of*task_slots), or every new job created will fail. Value must be between `1` and `128`. Changing this property forces recreation of the resource.
+	// Reading of Flink parallel execution documentation is recommended before setting this value to other than 1. Please do not set this value higher than (total number of nodes x `numberOfTaskSlots`), or every new job created will fail. Value must be between `1` and `128`. Changing this property forces recreation of the resource.
 	Parallelism *int `pulumi:"parallelism"`
 	// Arguments to pass during Flink job submission through the programArgsList parameter. Changing this property forces recreation of the resource.
 	ProgramArgs []string `pulumi:"programArgs"`
@@ -194,12 +196,12 @@ type flinkJarApplicationDeploymentState struct {
 	// Deployment status. The possible values are `CANCELED`, `CANCELLING`, `CANCELLING_REQUESTED`, `CREATED`, `DELETE_REQUESTED`, `DELETING`, `FAILED`, `FAILING`, `FINISHED`, `INITIALIZING`, `RECONCILING`, `RESTARTING`, `RUNNING`, `SAVING`, `SAVING_AND_STOP`, `SAVING_AND_STOP_REQUESTED` and `SUSPENDED`.
 	Status   *string                                `pulumi:"status"`
 	Timeouts *FlinkJarApplicationDeploymentTimeouts `pulumi:"timeouts"`
-	// ApplicationVersion ID. Length must be exactly `36`. Changing this property forces recreation of the resource.
+	// ApplicationVersion ID. Must be a valid UUID. Changing this property forces recreation of the resource.
 	VersionId *string `pulumi:"versionId"`
 }
 
 type FlinkJarApplicationDeploymentState struct {
-	// Application Id. Changing this property forces recreation of the resource.
+	// Application Id. Must be a valid UUID. Changing this property forces recreation of the resource.
 	ApplicationId pulumi.StringPtrInput
 	// The creation timestamp of this entity in ISO 8601 format, always in UTC.
 	CreatedAt pulumi.StringPtrInput
@@ -215,7 +217,7 @@ type FlinkJarApplicationDeploymentState struct {
 	JobId pulumi.StringPtrInput
 	// Job savepoint.
 	LastSavepoint pulumi.StringPtrInput
-	// Reading of Flink parallel execution documentation is recommended before setting this value to other than 1. Please do not set this value higher than (total number of nodes x number*of*task_slots), or every new job created will fail. Value must be between `1` and `128`. Changing this property forces recreation of the resource.
+	// Reading of Flink parallel execution documentation is recommended before setting this value to other than 1. Please do not set this value higher than (total number of nodes x `numberOfTaskSlots`), or every new job created will fail. Value must be between `1` and `128`. Changing this property forces recreation of the resource.
 	Parallelism pulumi.IntPtrInput
 	// Arguments to pass during Flink job submission through the programArgsList parameter. Changing this property forces recreation of the resource.
 	ProgramArgs pulumi.StringArrayInput
@@ -230,7 +232,7 @@ type FlinkJarApplicationDeploymentState struct {
 	// Deployment status. The possible values are `CANCELED`, `CANCELLING`, `CANCELLING_REQUESTED`, `CREATED`, `DELETE_REQUESTED`, `DELETING`, `FAILED`, `FAILING`, `FINISHED`, `INITIALIZING`, `RECONCILING`, `RESTARTING`, `RUNNING`, `SAVING`, `SAVING_AND_STOP`, `SAVING_AND_STOP_REQUESTED` and `SUSPENDED`.
 	Status   pulumi.StringPtrInput
 	Timeouts FlinkJarApplicationDeploymentTimeoutsPtrInput
-	// ApplicationVersion ID. Length must be exactly `36`. Changing this property forces recreation of the resource.
+	// ApplicationVersion ID. Must be a valid UUID. Changing this property forces recreation of the resource.
 	VersionId pulumi.StringPtrInput
 }
 
@@ -245,11 +247,11 @@ func FlinkJarApplicationDeploymentExists(ctx *pulumi.Context,
 }
 
 type flinkJarApplicationDeploymentArgs struct {
-	// Application Id. Changing this property forces recreation of the resource.
+	// Application Id. Must be a valid UUID. Changing this property forces recreation of the resource.
 	ApplicationId string `pulumi:"applicationId"`
 	// The fully qualified name of the entry class to pass during Flink job submission through the entryClass parameter. Length must be between `1` and `128`. Changing this property forces recreation of the resource.
 	EntryClass *string `pulumi:"entryClass"`
-	// Reading of Flink parallel execution documentation is recommended before setting this value to other than 1. Please do not set this value higher than (total number of nodes x number*of*task_slots), or every new job created will fail. Value must be between `1` and `128`. Changing this property forces recreation of the resource.
+	// Reading of Flink parallel execution documentation is recommended before setting this value to other than 1. Please do not set this value higher than (total number of nodes x `numberOfTaskSlots`), or every new job created will fail. Value must be between `1` and `128`. Changing this property forces recreation of the resource.
 	Parallelism *int `pulumi:"parallelism"`
 	// Arguments to pass during Flink job submission through the programArgsList parameter. Changing this property forces recreation of the resource.
 	ProgramArgs []string `pulumi:"programArgs"`
@@ -262,17 +264,17 @@ type flinkJarApplicationDeploymentArgs struct {
 	// Job savepoint. Length must be between `1` and `2048`. Changing this property forces recreation of the resource.
 	StartingSavepoint *string                                `pulumi:"startingSavepoint"`
 	Timeouts          *FlinkJarApplicationDeploymentTimeouts `pulumi:"timeouts"`
-	// ApplicationVersion ID. Length must be exactly `36`. Changing this property forces recreation of the resource.
+	// ApplicationVersion ID. Must be a valid UUID. Changing this property forces recreation of the resource.
 	VersionId string `pulumi:"versionId"`
 }
 
 // The set of arguments for constructing a FlinkJarApplicationDeployment resource.
 type FlinkJarApplicationDeploymentArgs struct {
-	// Application Id. Changing this property forces recreation of the resource.
+	// Application Id. Must be a valid UUID. Changing this property forces recreation of the resource.
 	ApplicationId pulumi.StringInput
 	// The fully qualified name of the entry class to pass during Flink job submission through the entryClass parameter. Length must be between `1` and `128`. Changing this property forces recreation of the resource.
 	EntryClass pulumi.StringPtrInput
-	// Reading of Flink parallel execution documentation is recommended before setting this value to other than 1. Please do not set this value higher than (total number of nodes x number*of*task_slots), or every new job created will fail. Value must be between `1` and `128`. Changing this property forces recreation of the resource.
+	// Reading of Flink parallel execution documentation is recommended before setting this value to other than 1. Please do not set this value higher than (total number of nodes x `numberOfTaskSlots`), or every new job created will fail. Value must be between `1` and `128`. Changing this property forces recreation of the resource.
 	Parallelism pulumi.IntPtrInput
 	// Arguments to pass during Flink job submission through the programArgsList parameter. Changing this property forces recreation of the resource.
 	ProgramArgs pulumi.StringArrayInput
@@ -285,7 +287,7 @@ type FlinkJarApplicationDeploymentArgs struct {
 	// Job savepoint. Length must be between `1` and `2048`. Changing this property forces recreation of the resource.
 	StartingSavepoint pulumi.StringPtrInput
 	Timeouts          FlinkJarApplicationDeploymentTimeoutsPtrInput
-	// ApplicationVersion ID. Length must be exactly `36`. Changing this property forces recreation of the resource.
+	// ApplicationVersion ID. Must be a valid UUID. Changing this property forces recreation of the resource.
 	VersionId pulumi.StringInput
 }
 
@@ -376,7 +378,7 @@ func (o FlinkJarApplicationDeploymentOutput) ToFlinkJarApplicationDeploymentOutp
 	return o
 }
 
-// Application Id. Changing this property forces recreation of the resource.
+// Application Id. Must be a valid UUID. Changing this property forces recreation of the resource.
 func (o FlinkJarApplicationDeploymentOutput) ApplicationId() pulumi.StringOutput {
 	return o.ApplyT(func(v *FlinkJarApplicationDeployment) pulumi.StringOutput { return v.ApplicationId }).(pulumi.StringOutput)
 }
@@ -416,7 +418,7 @@ func (o FlinkJarApplicationDeploymentOutput) LastSavepoint() pulumi.StringOutput
 	return o.ApplyT(func(v *FlinkJarApplicationDeployment) pulumi.StringOutput { return v.LastSavepoint }).(pulumi.StringOutput)
 }
 
-// Reading of Flink parallel execution documentation is recommended before setting this value to other than 1. Please do not set this value higher than (total number of nodes x number*of*task_slots), or every new job created will fail. Value must be between `1` and `128`. Changing this property forces recreation of the resource.
+// Reading of Flink parallel execution documentation is recommended before setting this value to other than 1. Please do not set this value higher than (total number of nodes x `numberOfTaskSlots`), or every new job created will fail. Value must be between `1` and `128`. Changing this property forces recreation of the resource.
 func (o FlinkJarApplicationDeploymentOutput) Parallelism() pulumi.IntOutput {
 	return o.ApplyT(func(v *FlinkJarApplicationDeployment) pulumi.IntOutput { return v.Parallelism }).(pulumi.IntOutput)
 }
@@ -457,7 +459,7 @@ func (o FlinkJarApplicationDeploymentOutput) Timeouts() FlinkJarApplicationDeplo
 	}).(FlinkJarApplicationDeploymentTimeoutsPtrOutput)
 }
 
-// ApplicationVersion ID. Length must be exactly `36`. Changing this property forces recreation of the resource.
+// ApplicationVersion ID. Must be a valid UUID. Changing this property forces recreation of the resource.
 func (o FlinkJarApplicationDeploymentOutput) VersionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *FlinkJarApplicationDeployment) pulumi.StringOutput { return v.VersionId }).(pulumi.StringOutput)
 }

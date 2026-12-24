@@ -46,7 +46,7 @@ namespace Pulumi.Aiven.Inputs
         private Dictionary<string, Inputs.GetServicePlanListServicePlanRegionsArgs>? _regions;
 
         /// <summary>
-        /// Service plan hourly price per cloud region.
+        /// Service plan hourly price per cloud region
         /// </summary>
         public Dictionary<string, Inputs.GetServicePlanListServicePlanRegionsArgs> Regions
         {

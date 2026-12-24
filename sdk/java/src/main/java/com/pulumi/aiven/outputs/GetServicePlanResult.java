@@ -17,7 +17,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetServicePlanResult {
     /**
-     * @return Backup configuration for this service plan.
+     * @return Backup configuration for this service plan
      * 
      */
     private @Nullable List<GetServicePlanBackupConfig> backupConfigs;
@@ -95,7 +95,7 @@ public final class GetServicePlanResult {
 
     private GetServicePlanResult() {}
     /**
-     * @return Backup configuration for this service plan.
+     * @return Backup configuration for this service plan
      * 
      */
     public List<GetServicePlanBackupConfig> backupConfigs() {

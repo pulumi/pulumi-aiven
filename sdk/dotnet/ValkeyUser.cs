@@ -10,7 +10,7 @@ using Pulumi.Serialization;
 namespace Pulumi.Aiven
 {
     /// <summary>
-    /// Creates and manages an [Aiven for Valkey™](https://aiven.io/docs/products/valkey) service user. If this resource is missing (for example, after a service power off), it's removed from the state and a new create plan is generated.
+    /// Creates and manages an [Aiven for Valkey™](https://aiven.io/docs/products/valkey) service user. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
     /// 
     /// ## Example Usage
     /// 
@@ -53,6 +53,10 @@ namespace Pulumi.Aiven
     ///             "-flushall",
     ///             "-flushdb",
     ///         },
+    ///         ValkeyAclDatabases = new[]
+    ///         {
+    ///             "0",
+    ///         },
     ///         ValkeyAclKeys = new[]
     ///         {
     ///             "session:*",
@@ -67,6 +71,8 @@ namespace Pulumi.Aiven
     /// ```sh
     /// $ pulumi import aiven:index/valkeyUser:ValkeyUser example PROJECT/SERVICE_NAME/USERNAME
     /// ```
+    /// 
+    /// With Terraform 1.12 or later, you can also import using resource identity:
     /// </summary>
     [AivenResourceType("aiven:index/valkeyUser:ValkeyUser")]
     public partial class ValkeyUser : global::Pulumi.CustomResource
@@ -78,7 +84,7 @@ namespace Pulumi.Aiven
         public Output<string> Password { get; private set; } = null!;
 
         /// <summary>
-        /// The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. 'unknown' is reported when the hash is missing or uses an unrecognised format. The possible values are `Md5`, `scram-sha-256` and `Unknown`.
+        /// The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. `Unknown` is reported when the hash is missing or uses an unrecognised format. The possible values are `Md5`, `scram-sha-256` and `Unknown`.
         /// </summary>
         [Output("passwordEncryptionType")]
         public Output<string> PasswordEncryptionType { get; private set; } = null!;
@@ -140,6 +146,12 @@ namespace Pulumi.Aiven
         /// </summary>
         [Output("valkeyAclCommands")]
         public Output<ImmutableArray<string>> ValkeyAclCommands { get; private set; } = null!;
+
+        /// <summary>
+        /// Database ids the user can access. Requires Valkey `9.1` or later. Leave empty to grant all databases, or set the only item to `Alldbs` to grant all databases or `Resetdbs` to grant none.
+        /// </summary>
+        [Output("valkeyAclDatabases")]
+        public Output<ImmutableArray<string>> ValkeyAclDatabases { get; private set; } = null!;
 
         /// <summary>
         /// Key access rules. Entries are defined as standard glob patterns. The field is required with `ValkeyAclCategories` and `ValkeyAclCommands`.
@@ -294,6 +306,18 @@ namespace Pulumi.Aiven
             set => _valkeyAclCommands = value;
         }
 
+        [Input("valkeyAclDatabases")]
+        private InputList<string>? _valkeyAclDatabases;
+
+        /// <summary>
+        /// Database ids the user can access. Requires Valkey `9.1` or later. Leave empty to grant all databases, or set the only item to `Alldbs` to grant all databases or `Resetdbs` to grant none.
+        /// </summary>
+        public InputList<string> ValkeyAclDatabases
+        {
+            get => _valkeyAclDatabases ?? (_valkeyAclDatabases = new InputList<string>());
+            set => _valkeyAclDatabases = value;
+        }
+
         [Input("valkeyAclKeys")]
         private InputList<string>? _valkeyAclKeys;
 
@@ -331,7 +355,7 @@ namespace Pulumi.Aiven
         }
 
         /// <summary>
-        /// The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. 'unknown' is reported when the hash is missing or uses an unrecognised format. The possible values are `Md5`, `scram-sha-256` and `Unknown`.
+        /// The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. `Unknown` is reported when the hash is missing or uses an unrecognised format. The possible values are `Md5`, `scram-sha-256` and `Unknown`.
         /// </summary>
         [Input("passwordEncryptionType")]
         public Input<string>? PasswordEncryptionType { get; set; }
@@ -420,6 +444,18 @@ namespace Pulumi.Aiven
         {
             get => _valkeyAclCommands ?? (_valkeyAclCommands = new InputList<string>());
             set => _valkeyAclCommands = value;
+        }
+
+        [Input("valkeyAclDatabases")]
+        private InputList<string>? _valkeyAclDatabases;
+
+        /// <summary>
+        /// Database ids the user can access. Requires Valkey `9.1` or later. Leave empty to grant all databases, or set the only item to `Alldbs` to grant all databases or `Resetdbs` to grant none.
+        /// </summary>
+        public InputList<string> ValkeyAclDatabases
+        {
+            get => _valkeyAclDatabases ?? (_valkeyAclDatabases = new InputList<string>());
+            set => _valkeyAclDatabases = value;
         }
 
         [Input("valkeyAclKeys")]

@@ -16,7 +16,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetOrganizationBillingGroupListResult {
     /**
-     * @return A list of all billing groups belonging to the organization.
+     * @return A list of all billing groups belonging to the organization
      * 
      */
     private @Nullable List<GetOrganizationBillingGroupListBillingGroup> billingGroups;
@@ -34,7 +34,7 @@ public final class GetOrganizationBillingGroupListResult {
 
     private GetOrganizationBillingGroupListResult() {}
     /**
-     * @return A list of all billing groups belonging to the organization.
+     * @return A list of all billing groups belonging to the organization
      * 
      */
     public List<GetOrganizationBillingGroupListBillingGroup> billingGroups() {

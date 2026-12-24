@@ -67,7 +67,7 @@ type LookupValkeyUserResult struct {
 	Id string `pulumi:"id"`
 	// The password of the service user (auto-generated if not provided). The field conflicts with `passwordWo`.
 	Password string `pulumi:"password"`
-	// The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. 'unknown' is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
+	// The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. `unknown` is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
 	PasswordEncryptionType string `pulumi:"passwordEncryptionType"`
 	// Project name.
 	Project string `pulumi:"project"`
@@ -84,6 +84,8 @@ type LookupValkeyUserResult struct {
 	ValkeyAclChannels []string `pulumi:"valkeyAclChannels"`
 	// Defines rules for individual commands. To allow a command use the prefix `+` and to disallow use `-`. The field is required with `valkeyAclCategories` and `valkeyAclKeys`.
 	ValkeyAclCommands []string `pulumi:"valkeyAclCommands"`
+	// Database ids the user can access. Requires Valkey `9.1` or later. Leave empty to grant all databases, or set the only item to `alldbs` to grant all databases or `resetdbs` to grant none.
+	ValkeyAclDatabases []string `pulumi:"valkeyAclDatabases"`
 	// Key access rules. Entries are defined as standard glob patterns. The field is required with `valkeyAclCategories` and `valkeyAclCommands`.
 	ValkeyAclKeys []string `pulumi:"valkeyAclKeys"`
 }
@@ -133,7 +135,7 @@ func (o LookupValkeyUserResultOutput) Password() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupValkeyUserResult) string { return v.Password }).(pulumi.StringOutput)
 }
 
-// The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. 'unknown' is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
+// The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. `unknown` is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
 func (o LookupValkeyUserResultOutput) PasswordEncryptionType() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupValkeyUserResult) string { return v.PasswordEncryptionType }).(pulumi.StringOutput)
 }
@@ -175,6 +177,11 @@ func (o LookupValkeyUserResultOutput) ValkeyAclChannels() pulumi.StringArrayOutp
 // Defines rules for individual commands. To allow a command use the prefix `+` and to disallow use `-`. The field is required with `valkeyAclCategories` and `valkeyAclKeys`.
 func (o LookupValkeyUserResultOutput) ValkeyAclCommands() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v LookupValkeyUserResult) []string { return v.ValkeyAclCommands }).(pulumi.StringArrayOutput)
+}
+
+// Database ids the user can access. Requires Valkey `9.1` or later. Leave empty to grant all databases, or set the only item to `alldbs` to grant all databases or `resetdbs` to grant none.
+func (o LookupValkeyUserResultOutput) ValkeyAclDatabases() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v LookupValkeyUserResult) []string { return v.ValkeyAclDatabases }).(pulumi.StringArrayOutput)
 }
 
 // Key access rules. Entries are defined as standard glob patterns. The field is required with `valkeyAclCategories` and `valkeyAclCommands`.

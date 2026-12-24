@@ -230,7 +230,7 @@ class StaticIp(pulumi.CustomResource):
                  timeouts: pulumi.Input[Optional[Union['StaticIpTimeoutsArgs', 'StaticIpTimeoutsArgsDict', 'outputs.StaticIpTimeouts']]] = None,
                  __props__=None):
         """
-        The StaticIp resource allows the creation and deletion of static ips. Please note that once a static ip is in the 'assigned' state it is bound to the node it is assigned to and cannot be deleted or disassociated until the node is recycled. Plans that would delete static ips that are in the assigned state will be blocked.
+        The `StaticIp` resource allows the creation and deletion of static ips. Please note that once a static ip is in the `assigned` state it is bound to the node it is assigned to and cannot be deleted or disassociated until the node is recycled. Plans that would delete static ips that are in the assigned state will be blocked.
 
         ## Example Usage
 
@@ -238,38 +238,8 @@ class StaticIp(pulumi.CustomResource):
         import pulumi
         import pulumi_aiven as aiven
 
-        example_organization = aiven.Organization("example", name="Aiven Ltd")
-        example_organization_address = aiven.OrganizationAddress("example",
-            organization_id=example_organization.id,
-            address_lines=[
-                "Street 1",
-                "Street 2",
-            ],
-            city="Helsinki",
-            country_code="FI",
-            name="Aiven Oy")
-        example_organization_billing_group = aiven.OrganizationBillingGroup("example",
-            payment_method={
-                "payment_method_id": "pm4b1ff1ceeaa",
-                "payment_method_type": "credit_card",
-            },
-            billing_contact_emails=[{
-                "email": "jane@example.com",
-            }],
-            billing_emails=[{
-                "email": "jane@example.com",
-            }],
-            organization_id=example_organization.id,
-            billing_address_id=example_organization_address.address_id,
-            shipping_address_id=example_organization_address.address_id,
-            billing_group_name="Default billing group for the organization")
-        example_organization_project = aiven.OrganizationProject("example",
-            organization_id=example_organization.id,
-            project_id="project-1",
-            billing_group_id=example_organization_billing_group.billing_group_id,
-            parent_id=example_organization.id)
         example = aiven.StaticIp("example",
-            project=example_organization_project.project_id,
+            project="my-project",
             cloud_name="aws-eu-central-1",
             termination_protection=False)
         ```
@@ -279,6 +249,8 @@ class StaticIp(pulumi.CustomResource):
         ```sh
         $ pulumi import aiven:index/staticIp:StaticIp example PROJECT/STATIC_IP_ADDRESS_ID
         ```
+
+        With Terraform 1.12 or later, you can also import using resource identity:
 
 
         :param str resource_name: The name of the resource.
@@ -294,7 +266,7 @@ class StaticIp(pulumi.CustomResource):
                  args: StaticIpArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        The StaticIp resource allows the creation and deletion of static ips. Please note that once a static ip is in the 'assigned' state it is bound to the node it is assigned to and cannot be deleted or disassociated until the node is recycled. Plans that would delete static ips that are in the assigned state will be blocked.
+        The `StaticIp` resource allows the creation and deletion of static ips. Please note that once a static ip is in the `assigned` state it is bound to the node it is assigned to and cannot be deleted or disassociated until the node is recycled. Plans that would delete static ips that are in the assigned state will be blocked.
 
         ## Example Usage
 
@@ -302,38 +274,8 @@ class StaticIp(pulumi.CustomResource):
         import pulumi
         import pulumi_aiven as aiven
 
-        example_organization = aiven.Organization("example", name="Aiven Ltd")
-        example_organization_address = aiven.OrganizationAddress("example",
-            organization_id=example_organization.id,
-            address_lines=[
-                "Street 1",
-                "Street 2",
-            ],
-            city="Helsinki",
-            country_code="FI",
-            name="Aiven Oy")
-        example_organization_billing_group = aiven.OrganizationBillingGroup("example",
-            payment_method={
-                "payment_method_id": "pm4b1ff1ceeaa",
-                "payment_method_type": "credit_card",
-            },
-            billing_contact_emails=[{
-                "email": "jane@example.com",
-            }],
-            billing_emails=[{
-                "email": "jane@example.com",
-            }],
-            organization_id=example_organization.id,
-            billing_address_id=example_organization_address.address_id,
-            shipping_address_id=example_organization_address.address_id,
-            billing_group_name="Default billing group for the organization")
-        example_organization_project = aiven.OrganizationProject("example",
-            organization_id=example_organization.id,
-            project_id="project-1",
-            billing_group_id=example_organization_billing_group.billing_group_id,
-            parent_id=example_organization.id)
         example = aiven.StaticIp("example",
-            project=example_organization_project.project_id,
+            project="my-project",
             cloud_name="aws-eu-central-1",
             termination_protection=False)
         ```
@@ -343,6 +285,8 @@ class StaticIp(pulumi.CustomResource):
         ```sh
         $ pulumi import aiven:index/staticIp:StaticIp example PROJECT/STATIC_IP_ADDRESS_ID
         ```
+
+        With Terraform 1.12 or later, you can also import using resource identity:
 
 
         :param str resource_name: The name of the resource.

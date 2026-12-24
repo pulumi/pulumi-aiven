@@ -51,7 +51,7 @@ func GetOrganizationUserGroupMemberList(ctx *pulumi.Context, args *GetOrganizati
 
 // A collection of arguments for invoking getOrganizationUserGroupMemberList.
 type GetOrganizationUserGroupMemberListArgs struct {
-	// User group members.
+	// User group members
 	Members []GetOrganizationUserGroupMemberListMember `pulumi:"members"`
 	// ID of an organization.
 	OrganizationId string                                      `pulumi:"organizationId"`
@@ -64,7 +64,7 @@ type GetOrganizationUserGroupMemberListArgs struct {
 type GetOrganizationUserGroupMemberListResult struct {
 	// Resource ID composed as: `organization_id/user_group_id`.
 	Id string `pulumi:"id"`
-	// User group members.
+	// User group members
 	Members []GetOrganizationUserGroupMemberListMember `pulumi:"members"`
 	// ID of an organization.
 	OrganizationId string                                      `pulumi:"organizationId"`
@@ -80,7 +80,7 @@ func GetOrganizationUserGroupMemberListOutput(ctx *pulumi.Context, args GetOrgan
 
 // A collection of arguments for invoking getOrganizationUserGroupMemberList.
 type GetOrganizationUserGroupMemberListOutputArgs struct {
-	// User group members.
+	// User group members
 	Members GetOrganizationUserGroupMemberListMemberArrayInput `pulumi:"members"`
 	// ID of an organization.
 	OrganizationId pulumi.StringInput                                 `pulumi:"organizationId"`
@@ -113,7 +113,7 @@ func (o GetOrganizationUserGroupMemberListResultOutput) Id() pulumi.StringOutput
 	return o.ApplyT(func(v GetOrganizationUserGroupMemberListResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// User group members.
+// User group members
 func (o GetOrganizationUserGroupMemberListResultOutput) Members() GetOrganizationUserGroupMemberListMemberArrayOutput {
 	return o.ApplyT(func(v GetOrganizationUserGroupMemberListResult) []GetOrganizationUserGroupMemberListMember {
 		return v.Members

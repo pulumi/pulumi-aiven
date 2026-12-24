@@ -54,14 +54,14 @@ public final class GetKafkaUserPlainArgs extends com.pulumi.resources.InvokeArgs
     }
 
     /**
-     * Account username.
+     * Service username.
      * 
      */
     @Import(name="username", required=true)
     private String username;
 
     /**
-     * @return Account username.
+     * @return Service username.
      * 
      */
     public String username() {
@@ -123,7 +123,7 @@ public final class GetKafkaUserPlainArgs extends com.pulumi.resources.InvokeArgs
         }
 
         /**
-         * @param username Account username.
+         * @param username Service username.
          * 
          * @return builder
          * 

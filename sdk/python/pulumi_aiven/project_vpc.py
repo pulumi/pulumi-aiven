@@ -29,7 +29,7 @@ class ProjectVpcArgs:
         The set of arguments for constructing a ProjectVpc resource.
 
         :param pulumi.Input[_builtins.str] cloud_name: Target cloud. Maximum length: `256`. Changing this property forces recreation of the resource.
-        :param pulumi.Input[_builtins.str] network_cidr: IPv4 network range CIDR. Maximum length: `18`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] network_cidr: IPv4 network range CIDR. Must be a valid IPv4 CIDR block, for example `10.0.0.0/24`. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] project: Project name. Changing this property forces recreation of the resource.
         """
         pulumi.set(__self__, "cloud_name", cloud_name)
@@ -54,7 +54,7 @@ class ProjectVpcArgs:
     @pulumi.getter(name="networkCidr")
     def network_cidr(self) -> pulumi.Input[_builtins.str]:
         """
-        IPv4 network range CIDR. Maximum length: `18`. Changing this property forces recreation of the resource.
+        IPv4 network range CIDR. Must be a valid IPv4 CIDR block, for example `10.0.0.0/24`. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "network_cidr")
 
@@ -97,7 +97,7 @@ class _ProjectVpcState:
         Input properties used for looking up and filtering ProjectVpc resources.
 
         :param pulumi.Input[_builtins.str] cloud_name: Target cloud. Maximum length: `256`. Changing this property forces recreation of the resource.
-        :param pulumi.Input[_builtins.str] network_cidr: IPv4 network range CIDR. Maximum length: `18`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] network_cidr: IPv4 network range CIDR. Must be a valid IPv4 CIDR block, for example `10.0.0.0/24`. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] project: Project name. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] project_vpc_id: Project VPC ID.
         :param pulumi.Input[_builtins.str] state: Project VPC state. The possible values are `ACTIVE`, `APPROVED`, `DELETED` and `DELETING`.
@@ -131,7 +131,7 @@ class _ProjectVpcState:
     @pulumi.getter(name="networkCidr")
     def network_cidr(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        IPv4 network range CIDR. Maximum length: `18`. Changing this property forces recreation of the resource.
+        IPv4 network range CIDR. Must be a valid IPv4 CIDR block, for example `10.0.0.0/24`. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "network_cidr")
 
@@ -197,7 +197,7 @@ class ProjectVpc(pulumi.CustomResource):
                  timeouts: pulumi.Input[Optional[Union['ProjectVpcTimeoutsArgs', 'ProjectVpcTimeoutsArgsDict', 'outputs.ProjectVpcTimeouts']]] = None,
                  __props__=None):
         """
-        Creates and manages a VPC for an Aiven project. If this resource is missing (for example, after a service power off), it's removed from the state and a new create plan is generated.
+        Creates and manages a VPC for an Aiven project. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
 
         ## Example Usage
 
@@ -205,38 +205,8 @@ class ProjectVpc(pulumi.CustomResource):
         import pulumi
         import pulumi_aiven as aiven
 
-        example_organization = aiven.Organization("example", name="Aiven Ltd")
-        example_organization_address = aiven.OrganizationAddress("example",
-            organization_id=example_organization.id,
-            address_lines=[
-                "Street 1",
-                "Street 2",
-            ],
-            city="Helsinki",
-            country_code="FI",
-            name="Aiven Oy")
-        example_organization_billing_group = aiven.OrganizationBillingGroup("example",
-            payment_method={
-                "payment_method_id": "pm4b1ff1ceeaa",
-                "payment_method_type": "credit_card",
-            },
-            billing_contact_emails=[{
-                "email": "jane@example.com",
-            }],
-            billing_emails=[{
-                "email": "jane@example.com",
-            }],
-            organization_id=example_organization.id,
-            billing_address_id=example_organization_address.address_id,
-            shipping_address_id=example_organization_address.address_id,
-            billing_group_name="Default billing group for the organization")
-        example_organization_project = aiven.OrganizationProject("example",
-            organization_id=example_organization.id,
-            project_id="project-1",
-            billing_group_id=example_organization_billing_group.billing_group_id,
-            parent_id=example_organization.id)
         example = aiven.ProjectVpc("example",
-            project=example_organization_project.project_id,
+            project="my-project",
             cloud_name="aws-eu-central-1",
             network_cidr="192.168.6.0/24")
         ```
@@ -247,11 +217,13 @@ class ProjectVpc(pulumi.CustomResource):
         $ pulumi import aiven:index/projectVpc:ProjectVpc example PROJECT/PROJECT_VPC_ID
         ```
 
+        With Terraform 1.12 or later, you can also import using resource identity:
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] cloud_name: Target cloud. Maximum length: `256`. Changing this property forces recreation of the resource.
-        :param pulumi.Input[_builtins.str] network_cidr: IPv4 network range CIDR. Maximum length: `18`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] network_cidr: IPv4 network range CIDR. Must be a valid IPv4 CIDR block, for example `10.0.0.0/24`. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] project: Project name. Changing this property forces recreation of the resource.
         """
         ...
@@ -261,7 +233,7 @@ class ProjectVpc(pulumi.CustomResource):
                  args: ProjectVpcArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Creates and manages a VPC for an Aiven project. If this resource is missing (for example, after a service power off), it's removed from the state and a new create plan is generated.
+        Creates and manages a VPC for an Aiven project. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
 
         ## Example Usage
 
@@ -269,38 +241,8 @@ class ProjectVpc(pulumi.CustomResource):
         import pulumi
         import pulumi_aiven as aiven
 
-        example_organization = aiven.Organization("example", name="Aiven Ltd")
-        example_organization_address = aiven.OrganizationAddress("example",
-            organization_id=example_organization.id,
-            address_lines=[
-                "Street 1",
-                "Street 2",
-            ],
-            city="Helsinki",
-            country_code="FI",
-            name="Aiven Oy")
-        example_organization_billing_group = aiven.OrganizationBillingGroup("example",
-            payment_method={
-                "payment_method_id": "pm4b1ff1ceeaa",
-                "payment_method_type": "credit_card",
-            },
-            billing_contact_emails=[{
-                "email": "jane@example.com",
-            }],
-            billing_emails=[{
-                "email": "jane@example.com",
-            }],
-            organization_id=example_organization.id,
-            billing_address_id=example_organization_address.address_id,
-            shipping_address_id=example_organization_address.address_id,
-            billing_group_name="Default billing group for the organization")
-        example_organization_project = aiven.OrganizationProject("example",
-            organization_id=example_organization.id,
-            project_id="project-1",
-            billing_group_id=example_organization_billing_group.billing_group_id,
-            parent_id=example_organization.id)
         example = aiven.ProjectVpc("example",
-            project=example_organization_project.project_id,
+            project="my-project",
             cloud_name="aws-eu-central-1",
             network_cidr="192.168.6.0/24")
         ```
@@ -310,6 +252,8 @@ class ProjectVpc(pulumi.CustomResource):
         ```sh
         $ pulumi import aiven:index/projectVpc:ProjectVpc example PROJECT/PROJECT_VPC_ID
         ```
+
+        With Terraform 1.12 or later, you can also import using resource identity:
 
 
         :param str resource_name: The name of the resource.
@@ -376,7 +320,7 @@ class ProjectVpc(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] cloud_name: Target cloud. Maximum length: `256`. Changing this property forces recreation of the resource.
-        :param pulumi.Input[_builtins.str] network_cidr: IPv4 network range CIDR. Maximum length: `18`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] network_cidr: IPv4 network range CIDR. Must be a valid IPv4 CIDR block, for example `10.0.0.0/24`. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] project: Project name. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] project_vpc_id: Project VPC ID.
         :param pulumi.Input[_builtins.str] state: Project VPC state. The possible values are `ACTIVE`, `APPROVED`, `DELETED` and `DELETING`.
@@ -423,7 +367,7 @@ class ProjectVpc(pulumi.CustomResource):
     @pulumi.getter(name="networkCidr")
     def network_cidr(self) -> pulumi.Output[_builtins.str]:
         """
-        IPv4 network range CIDR. Maximum length: `18`. Changing this property forces recreation of the resource.
+        IPv4 network range CIDR. Must be a valid IPv4 CIDR block, for example `10.0.0.0/24`. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "network_cidr")
 

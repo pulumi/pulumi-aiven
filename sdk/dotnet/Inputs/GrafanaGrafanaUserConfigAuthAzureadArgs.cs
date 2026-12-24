@@ -70,6 +70,24 @@ namespace Pulumi.Aiven.Inputs
             }
         }
 
+        [Input("orgMappings")]
+        private InputList<string>? _orgMappings;
+
+        /// <summary>
+        /// Map Azure AD groups to Grafana organizations and roles. Each entry is `&lt;group object ID&gt;:&lt;organization ID&gt;:&lt;role&gt;`. Use `*` as the group to match all users, or as the organization to match all organizations. The role defaults to Viewer. Users matching at least one entry are removed from organizations they are not mapped to.
+        /// </summary>
+        public InputList<string> OrgMappings
+        {
+            get => _orgMappings ?? (_orgMappings = new InputList<string>());
+            set => _orgMappings = value;
+        }
+
+        /// <summary>
+        /// Stop automatically syncing user organizations and roles at sign-in.
+        /// </summary>
+        [Input("skipOrgRoleSync")]
+        public Input<bool>? SkipOrgRoleSync { get; set; }
+
         /// <summary>
         /// Token URL. Example: `https://login.microsoftonline.com/&lt;AZURE_TENANT_ID&gt;/oauth2/v2.0/token`.
         /// </summary>

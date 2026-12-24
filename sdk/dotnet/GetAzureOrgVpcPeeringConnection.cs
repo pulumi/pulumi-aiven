@@ -27,8 +27,8 @@ namespace Pulumi.Aiven
         ///     var example = Aiven.GetAzureOrgVpcPeeringConnection.Invoke(new()
         ///     {
         ///         OrganizationId = "org1a23f456789",
-        ///         OrganizationVpcId = "1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d",
-        ///         AzureSubscriptionId = "12345678-1234-1234-1234-123456789012",
+        ///         OrganizationVpcId = "1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d",
+        ///         AzureSubscriptionId = "1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d",
         ///         VnetName = "my-vnet",
         ///         PeerResourceGroup = "my-resource-group",
         ///     });
@@ -55,8 +55,8 @@ namespace Pulumi.Aiven
         ///     var example = Aiven.GetAzureOrgVpcPeeringConnection.Invoke(new()
         ///     {
         ///         OrganizationId = "org1a23f456789",
-        ///         OrganizationVpcId = "1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d",
-        ///         AzureSubscriptionId = "12345678-1234-1234-1234-123456789012",
+        ///         OrganizationVpcId = "1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d",
+        ///         AzureSubscriptionId = "1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d",
         ///         VnetName = "my-vnet",
         ///         PeerResourceGroup = "my-resource-group",
         ///     });
@@ -83,8 +83,8 @@ namespace Pulumi.Aiven
         ///     var example = Aiven.GetAzureOrgVpcPeeringConnection.Invoke(new()
         ///     {
         ///         OrganizationId = "org1a23f456789",
-        ///         OrganizationVpcId = "1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d",
-        ///         AzureSubscriptionId = "12345678-1234-1234-1234-123456789012",
+        ///         OrganizationVpcId = "1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d",
+        ///         AzureSubscriptionId = "1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d",
         ///         VnetName = "my-vnet",
         ///         PeerResourceGroup = "my-resource-group",
         ///     });
@@ -200,11 +200,11 @@ namespace Pulumi.Aiven
         /// </summary>
         public readonly string OrganizationVpcId;
         /// <summary>
-        /// The ID of the Azure app that is allowed to create a peering to the Azure Virtual Network (VNet) in UUID4 format.
+        /// Azure app registration id in UUID4 form that is allowed to create a peering to the peer vnet.
         /// </summary>
         public readonly string PeerAzureAppId;
         /// <summary>
-        /// The Azure tenant ID in UUID4 format.
+        /// Azure tenant id in UUID4 form.
         /// </summary>
         public readonly string PeerAzureTenantId;
         /// <summary>

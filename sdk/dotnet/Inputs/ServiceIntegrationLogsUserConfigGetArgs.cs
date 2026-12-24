@@ -13,13 +13,13 @@ namespace Pulumi.Aiven.Inputs
     public sealed class ServiceIntegrationLogsUserConfigGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Elasticsearch index retention limit. Default: `3`.
+        /// Elasticsearch index retention limit. Value must be between `1` and `10000`. The default value is `3`.
         /// </summary>
         [Input("elasticsearchIndexDaysMax")]
         public Input<int>? ElasticsearchIndexDaysMax { get; set; }
 
         /// <summary>
-        /// Elasticsearch index prefix. Default: `Logs`.
+        /// Elasticsearch index prefix. Length must be between `1` and `1024`. Must match pattern: `^[a-z0-9][a-z0-9-_.]+$`. The default value is `Logs`.
         /// </summary>
         [Input("elasticsearchIndexPrefix")]
         public Input<string>? ElasticsearchIndexPrefix { get; set; }
@@ -28,7 +28,7 @@ namespace Pulumi.Aiven.Inputs
         private InputList<string>? _selectedLogFields;
 
         /// <summary>
-        /// The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent.
+        /// The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent. The possible values are `HOSTNAME`, `PRIORITY`, `REALTIME_TIMESTAMP`, `SYSTEMD_UNIT` and `ServiceName`.
         /// </summary>
         public InputList<string> SelectedLogFields
         {

@@ -48,14 +48,14 @@ public final class GetOrganizationUserGroupMemberListMember extends com.pulumi.r
     }
 
     /**
-     * OrganizationUserInfo.
+     * OrganizationUserInfo
      * 
      */
     @Import(name="userInfos")
     private @Nullable List<GetOrganizationUserGroupMemberListMemberUserInfo> userInfos;
 
     /**
-     * @return OrganizationUserInfo.
+     * @return OrganizationUserInfo
      * 
      */
     public Optional<List<GetOrganizationUserGroupMemberListMemberUserInfo>> userInfos() {
@@ -111,7 +111,7 @@ public final class GetOrganizationUserGroupMemberListMember extends com.pulumi.r
         }
 
         /**
-         * @param userInfos OrganizationUserInfo.
+         * @param userInfos OrganizationUserInfo
          * 
          * @return builder
          * 
@@ -122,7 +122,7 @@ public final class GetOrganizationUserGroupMemberListMember extends com.pulumi.r
         }
 
         /**
-         * @param userInfos OrganizationUserInfo.
+         * @param userInfos OrganizationUserInfo
          * 
          * @return builder
          * 

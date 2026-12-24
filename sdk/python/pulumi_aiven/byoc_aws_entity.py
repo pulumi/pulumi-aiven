@@ -38,8 +38,8 @@ class ByocAwsEntityArgs:
         :param pulumi.Input[_builtins.str] deployment_model: Deployment model for the BYOC cloud. The possible values are `direct_ipsec_ingress`, `hipaa`, `ipsec_ingress`, `pci_dss`, `standard` and `standard_public`. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] display_name: Short name for this BYOC cloud. Maximum length: `64`.
         :param pulumi.Input[_builtins.str] organization_id: ID of an organization. Changing this property forces recreation of the resource.
-        :param pulumi.Input[_builtins.str] reserved_cidr: CIDR range reserved for Aiven provisioned networks in the BYOC cloud. Maximum length: `18`. Changing this property forces recreation of the resource.
-        :param pulumi.Input[Sequence[pulumi.Input['ByocAwsEntityContactEmailArgs']]] contact_emails: Email addresses for notifications and alerts for this BYOC cloud.
+        :param pulumi.Input[_builtins.str] reserved_cidr: CIDR range reserved for Aiven provisioned networks in the BYOC cloud. Must be a valid IPv4 CIDR block, for example `10.0.0.0/24`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[Sequence[pulumi.Input['ByocAwsEntityContactEmailArgs']]] contact_emails: Email addresses for notifications and alerts for this BYOC cloud
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Set of resource tags.
         """
         pulumi.set(__self__, "cloud_provider", cloud_provider)
@@ -119,7 +119,7 @@ class ByocAwsEntityArgs:
     @pulumi.getter(name="reservedCidr")
     def reserved_cidr(self) -> pulumi.Input[_builtins.str]:
         """
-        CIDR range reserved for Aiven provisioned networks in the BYOC cloud. Maximum length: `18`. Changing this property forces recreation of the resource.
+        CIDR range reserved for Aiven provisioned networks in the BYOC cloud. Must be a valid IPv4 CIDR block, for example `10.0.0.0/24`. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "reserved_cidr")
 
@@ -131,7 +131,7 @@ class ByocAwsEntityArgs:
     @pulumi.getter(name="contactEmails")
     def contact_emails(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ByocAwsEntityContactEmailArgs']]]]:
         """
-        Email addresses for notifications and alerts for this BYOC cloud.
+        Email addresses for notifications and alerts for this BYOC cloud
         """
         return pulumi.get(self, "contact_emails")
 
@@ -202,12 +202,12 @@ class _ByocAwsEntityState:
         :param pulumi.Input[_builtins.str] byoc_unique_name: Name for all the resources created for the custom cloud environment.
         :param pulumi.Input[_builtins.str] cloud_provider: Cloud provider for the BYOC cloud. The possible values are `aws`, `azure`, `google` and `oracle`. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] cloud_region: Cloud region for the BYOC cloud. Maximum length: `32`. Changing this property forces recreation of the resource.
-        :param pulumi.Input[Sequence[pulumi.Input['ByocAwsEntityContactEmailArgs']]] contact_emails: Email addresses for notifications and alerts for this BYOC cloud.
+        :param pulumi.Input[Sequence[pulumi.Input['ByocAwsEntityContactEmailArgs']]] contact_emails: Email addresses for notifications and alerts for this BYOC cloud
         :param pulumi.Input[_builtins.str] custom_cloud_environment_id: ID of a custom cloud environment.
         :param pulumi.Input[_builtins.str] deployment_model: Deployment model for the BYOC cloud. The possible values are `direct_ipsec_ingress`, `hipaa`, `ipsec_ingress`, `pci_dss`, `standard` and `standard_public`. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] display_name: Short name for this BYOC cloud. Maximum length: `64`.
         :param pulumi.Input[_builtins.str] organization_id: ID of an organization. Changing this property forces recreation of the resource.
-        :param pulumi.Input[_builtins.str] reserved_cidr: CIDR range reserved for Aiven provisioned networks in the BYOC cloud. Maximum length: `18`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] reserved_cidr: CIDR range reserved for Aiven provisioned networks in the BYOC cloud. Must be a valid IPv4 CIDR block, for example `10.0.0.0/24`. Changing this property forces recreation of the resource.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Set of resource tags.
         :param pulumi.Input[_builtins.bool] use_customer_owned_storage: True if this BYOC cloud is using customer owned storage.
         """
@@ -416,7 +416,7 @@ class _ByocAwsEntityState:
     @pulumi.getter(name="contactEmails")
     def contact_emails(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ByocAwsEntityContactEmailArgs']]]]:
         """
-        Email addresses for notifications and alerts for this BYOC cloud.
+        Email addresses for notifications and alerts for this BYOC cloud
         """
         return pulumi.get(self, "contact_emails")
 
@@ -476,7 +476,7 @@ class _ByocAwsEntityState:
     @pulumi.getter(name="reservedCidr")
     def reserved_cidr(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        CIDR range reserved for Aiven provisioned networks in the BYOC cloud. Maximum length: `18`. Changing this property forces recreation of the resource.
+        CIDR range reserved for Aiven provisioned networks in the BYOC cloud. Must be a valid IPv4 CIDR block, for example `10.0.0.0/24`. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "reserved_cidr")
 
@@ -546,14 +546,14 @@ class ByocAwsEntity(pulumi.CustomResource):
         import pulumi
         import pulumi_aiven as aiven
 
-        example_organization = aiven.Organization("example", name="Aiven Ltd")
-        example = aiven.ByocAwsEntity("example",
+        example = aiven.get_organization(name="Aiven Ltd")
+        example_byoc_aws_entity = aiven.ByocAwsEntity("example",
             contact_emails=[{
                 "email": "jane@example.com",
                 "real_name": "Jane Smith",
                 "role": "admin",
             }],
-            organization_id=example_organization.id,
+            organization_id=example.id,
             cloud_provider="aws",
             cloud_region="eu-west-1",
             deployment_model="standard",
@@ -570,16 +570,18 @@ class ByocAwsEntity(pulumi.CustomResource):
         $ pulumi import aiven:index/byocAwsEntity:ByocAwsEntity example ORGANIZATION_ID/CUSTOM_CLOUD_ENVIRONMENT_ID
         ```
 
+        With Terraform 1.12 or later, you can also import using resource identity:
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] cloud_provider: Cloud provider for the BYOC cloud. The possible values are `aws`, `azure`, `google` and `oracle`. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] cloud_region: Cloud region for the BYOC cloud. Maximum length: `32`. Changing this property forces recreation of the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ByocAwsEntityContactEmailArgs', 'ByocAwsEntityContactEmailArgsDict', 'outputs.ByocAwsEntityContactEmail']]]] contact_emails: Email addresses for notifications and alerts for this BYOC cloud.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ByocAwsEntityContactEmailArgs', 'ByocAwsEntityContactEmailArgsDict', 'outputs.ByocAwsEntityContactEmail']]]] contact_emails: Email addresses for notifications and alerts for this BYOC cloud
         :param pulumi.Input[_builtins.str] deployment_model: Deployment model for the BYOC cloud. The possible values are `direct_ipsec_ingress`, `hipaa`, `ipsec_ingress`, `pci_dss`, `standard` and `standard_public`. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] display_name: Short name for this BYOC cloud. Maximum length: `64`.
         :param pulumi.Input[_builtins.str] organization_id: ID of an organization. Changing this property forces recreation of the resource.
-        :param pulumi.Input[_builtins.str] reserved_cidr: CIDR range reserved for Aiven provisioned networks in the BYOC cloud. Maximum length: `18`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] reserved_cidr: CIDR range reserved for Aiven provisioned networks in the BYOC cloud. Must be a valid IPv4 CIDR block, for example `10.0.0.0/24`. Changing this property forces recreation of the resource.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Set of resource tags.
         """
         ...
@@ -600,14 +602,14 @@ class ByocAwsEntity(pulumi.CustomResource):
         import pulumi
         import pulumi_aiven as aiven
 
-        example_organization = aiven.Organization("example", name="Aiven Ltd")
-        example = aiven.ByocAwsEntity("example",
+        example = aiven.get_organization(name="Aiven Ltd")
+        example_byoc_aws_entity = aiven.ByocAwsEntity("example",
             contact_emails=[{
                 "email": "jane@example.com",
                 "real_name": "Jane Smith",
                 "role": "admin",
             }],
-            organization_id=example_organization.id,
+            organization_id=example.id,
             cloud_provider="aws",
             cloud_region="eu-west-1",
             deployment_model="standard",
@@ -623,6 +625,8 @@ class ByocAwsEntity(pulumi.CustomResource):
         ```sh
         $ pulumi import aiven:index/byocAwsEntity:ByocAwsEntity example ORGANIZATION_ID/CUSTOM_CLOUD_ENVIRONMENT_ID
         ```
+
+        With Terraform 1.12 or later, you can also import using resource identity:
 
 
         :param str resource_name: The name of the resource.
@@ -744,12 +748,12 @@ class ByocAwsEntity(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] byoc_unique_name: Name for all the resources created for the custom cloud environment.
         :param pulumi.Input[_builtins.str] cloud_provider: Cloud provider for the BYOC cloud. The possible values are `aws`, `azure`, `google` and `oracle`. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] cloud_region: Cloud region for the BYOC cloud. Maximum length: `32`. Changing this property forces recreation of the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ByocAwsEntityContactEmailArgs', 'ByocAwsEntityContactEmailArgsDict', 'outputs.ByocAwsEntityContactEmail']]]] contact_emails: Email addresses for notifications and alerts for this BYOC cloud.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ByocAwsEntityContactEmailArgs', 'ByocAwsEntityContactEmailArgsDict', 'outputs.ByocAwsEntityContactEmail']]]] contact_emails: Email addresses for notifications and alerts for this BYOC cloud
         :param pulumi.Input[_builtins.str] custom_cloud_environment_id: ID of a custom cloud environment.
         :param pulumi.Input[_builtins.str] deployment_model: Deployment model for the BYOC cloud. The possible values are `direct_ipsec_ingress`, `hipaa`, `ipsec_ingress`, `pci_dss`, `standard` and `standard_public`. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] display_name: Short name for this BYOC cloud. Maximum length: `64`.
         :param pulumi.Input[_builtins.str] organization_id: ID of an organization. Changing this property forces recreation of the resource.
-        :param pulumi.Input[_builtins.str] reserved_cidr: CIDR range reserved for Aiven provisioned networks in the BYOC cloud. Maximum length: `18`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] reserved_cidr: CIDR range reserved for Aiven provisioned networks in the BYOC cloud. Must be a valid IPv4 CIDR block, for example `10.0.0.0/24`. Changing this property forces recreation of the resource.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Set of resource tags.
         :param pulumi.Input[_builtins.bool] use_customer_owned_storage: True if this BYOC cloud is using customer owned storage.
         """
@@ -939,7 +943,7 @@ class ByocAwsEntity(pulumi.CustomResource):
     @pulumi.getter(name="contactEmails")
     def contact_emails(self) -> pulumi.Output[Optional[Sequence['outputs.ByocAwsEntityContactEmail']]]:
         """
-        Email addresses for notifications and alerts for this BYOC cloud.
+        Email addresses for notifications and alerts for this BYOC cloud
         """
         return pulumi.get(self, "contact_emails")
 
@@ -979,7 +983,7 @@ class ByocAwsEntity(pulumi.CustomResource):
     @pulumi.getter(name="reservedCidr")
     def reserved_cidr(self) -> pulumi.Output[_builtins.str]:
         """
-        CIDR range reserved for Aiven provisioned networks in the BYOC cloud. Maximum length: `18`. Changing this property forces recreation of the resource.
+        CIDR range reserved for Aiven provisioned networks in the BYOC cloud. Must be a valid IPv4 CIDR block, for example `10.0.0.0/24`. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "reserved_cidr")
 

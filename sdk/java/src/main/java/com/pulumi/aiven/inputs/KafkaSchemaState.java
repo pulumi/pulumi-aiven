@@ -4,6 +4,7 @@
 package com.pulumi.aiven.inputs;
 
 import com.pulumi.aiven.inputs.KafkaSchemaReferenceArgs;
+import com.pulumi.aiven.inputs.KafkaSchemaTimeoutsArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import java.lang.Integer;
@@ -19,14 +20,14 @@ public final class KafkaSchemaState extends com.pulumi.resources.ResourceArgs {
     public static final KafkaSchemaState Empty = new KafkaSchemaState();
 
     /**
-     * Kafka Schemas compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
+     * Compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
      * 
      */
     @Import(name="compatibilityLevel")
     private @Nullable Output<String> compatibilityLevel;
 
     /**
-     * @return Kafka Schemas compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
+     * @return Compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
      * 
      */
     public Optional<Output<String>> compatibilityLevel() {
@@ -34,14 +35,14 @@ public final class KafkaSchemaState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+     * Project name. Changing this property forces recreation of the resource.
      * 
      */
     @Import(name="project")
     private @Nullable Output<String> project;
 
     /**
-     * @return The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+     * @return Project name. Changing this property forces recreation of the resource.
      * 
      */
     public Optional<Output<String>> project() {
@@ -49,14 +50,14 @@ public final class KafkaSchemaState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Schema references.
+     * Schema references
      * 
      */
     @Import(name="references")
     private @Nullable Output<List<KafkaSchemaReferenceArgs>> references;
 
     /**
-     * @return Schema references.
+     * @return Schema references
      * 
      */
     public Optional<Output<List<KafkaSchemaReferenceArgs>>> references() {
@@ -64,14 +65,14 @@ public final class KafkaSchemaState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Kafka Schema configuration. Should be a valid Avro, JSON, or Protobuf schema, depending on the schema type.
+     * Kafka Schema configuration. Should be a valid Avro, JSON, or Protobuf schema, depending on the schema type. Maximum length: `1048576`.
      * 
      */
     @Import(name="schema")
     private @Nullable Output<String> schema;
 
     /**
-     * @return Kafka Schema configuration. Should be a valid Avro, JSON, or Protobuf schema, depending on the schema type.
+     * @return Kafka Schema configuration. Should be a valid Avro, JSON, or Protobuf schema, depending on the schema type. Maximum length: `1048576`.
      * 
      */
     public Optional<Output<String>> schema() {
@@ -79,14 +80,14 @@ public final class KafkaSchemaState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Kafka Schema configuration type. Defaults to AVRO. The possible values are `AVRO`, `JSON` and `PROTOBUF`.
+     * Schema type, `AVRO` by default. Changing it forces recreation of the resource; removing it keeps the current type. The possible values are `AVRO`, `JSON` and `PROTOBUF`.
      * 
      */
     @Import(name="schemaType")
     private @Nullable Output<String> schemaType;
 
     /**
-     * @return Kafka Schema configuration type. Defaults to AVRO. The possible values are `AVRO`, `JSON` and `PROTOBUF`.
+     * @return Schema type, `AVRO` by default. Changing it forces recreation of the resource; removing it keeps the current type. The possible values are `AVRO`, `JSON` and `PROTOBUF`.
      * 
      */
     public Optional<Output<String>> schemaType() {
@@ -94,14 +95,14 @@ public final class KafkaSchemaState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+     * Service name. Changing this property forces recreation of the resource.
      * 
      */
     @Import(name="serviceName")
     private @Nullable Output<String> serviceName;
 
     /**
-     * @return The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+     * @return Service name. Changing this property forces recreation of the resource.
      * 
      */
     public Optional<Output<String>> serviceName() {
@@ -109,29 +110,36 @@ public final class KafkaSchemaState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The Kafka Schema Subject name. Changing this property forces recreation of the resource.
+     * Subject name. Changing this property forces recreation of the resource.
      * 
      */
     @Import(name="subjectName")
     private @Nullable Output<String> subjectName;
 
     /**
-     * @return The Kafka Schema Subject name. Changing this property forces recreation of the resource.
+     * @return Subject name. Changing this property forces recreation of the resource.
      * 
      */
     public Optional<Output<String>> subjectName() {
         return Optional.ofNullable(this.subjectName);
     }
 
+    @Import(name="timeouts")
+    private @Nullable Output<KafkaSchemaTimeoutsArgs> timeouts;
+
+    public Optional<Output<KafkaSchemaTimeoutsArgs>> timeouts() {
+        return Optional.ofNullable(this.timeouts);
+    }
+
     /**
-     * Kafka Schema configuration version.
+     * Version.
      * 
      */
     @Import(name="version")
     private @Nullable Output<Integer> version;
 
     /**
-     * @return Kafka Schema configuration version.
+     * @return Version.
      * 
      */
     public Optional<Output<Integer>> version() {
@@ -148,6 +156,7 @@ public final class KafkaSchemaState extends com.pulumi.resources.ResourceArgs {
         this.schemaType = $.schemaType;
         this.serviceName = $.serviceName;
         this.subjectName = $.subjectName;
+        this.timeouts = $.timeouts;
         this.version = $.version;
     }
 
@@ -170,7 +179,7 @@ public final class KafkaSchemaState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param compatibilityLevel Kafka Schemas compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
+         * @param compatibilityLevel Compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
          * 
          * @return builder
          * 
@@ -181,7 +190,7 @@ public final class KafkaSchemaState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param compatibilityLevel Kafka Schemas compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
+         * @param compatibilityLevel Compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
          * 
          * @return builder
          * 
@@ -191,7 +200,7 @@ public final class KafkaSchemaState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param project The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+         * @param project Project name. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -202,7 +211,7 @@ public final class KafkaSchemaState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param project The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+         * @param project Project name. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -212,7 +221,7 @@ public final class KafkaSchemaState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param references Schema references.
+         * @param references Schema references
          * 
          * @return builder
          * 
@@ -223,7 +232,7 @@ public final class KafkaSchemaState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param references Schema references.
+         * @param references Schema references
          * 
          * @return builder
          * 
@@ -233,7 +242,7 @@ public final class KafkaSchemaState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param references Schema references.
+         * @param references Schema references
          * 
          * @return builder
          * 
@@ -243,7 +252,7 @@ public final class KafkaSchemaState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param schema Kafka Schema configuration. Should be a valid Avro, JSON, or Protobuf schema, depending on the schema type.
+         * @param schema Kafka Schema configuration. Should be a valid Avro, JSON, or Protobuf schema, depending on the schema type. Maximum length: `1048576`.
          * 
          * @return builder
          * 
@@ -254,7 +263,7 @@ public final class KafkaSchemaState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param schema Kafka Schema configuration. Should be a valid Avro, JSON, or Protobuf schema, depending on the schema type.
+         * @param schema Kafka Schema configuration. Should be a valid Avro, JSON, or Protobuf schema, depending on the schema type. Maximum length: `1048576`.
          * 
          * @return builder
          * 
@@ -264,7 +273,7 @@ public final class KafkaSchemaState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param schemaType Kafka Schema configuration type. Defaults to AVRO. The possible values are `AVRO`, `JSON` and `PROTOBUF`.
+         * @param schemaType Schema type, `AVRO` by default. Changing it forces recreation of the resource; removing it keeps the current type. The possible values are `AVRO`, `JSON` and `PROTOBUF`.
          * 
          * @return builder
          * 
@@ -275,7 +284,7 @@ public final class KafkaSchemaState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param schemaType Kafka Schema configuration type. Defaults to AVRO. The possible values are `AVRO`, `JSON` and `PROTOBUF`.
+         * @param schemaType Schema type, `AVRO` by default. Changing it forces recreation of the resource; removing it keeps the current type. The possible values are `AVRO`, `JSON` and `PROTOBUF`.
          * 
          * @return builder
          * 
@@ -285,7 +294,7 @@ public final class KafkaSchemaState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param serviceName The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+         * @param serviceName Service name. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -296,7 +305,7 @@ public final class KafkaSchemaState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param serviceName The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+         * @param serviceName Service name. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -306,7 +315,7 @@ public final class KafkaSchemaState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param subjectName The Kafka Schema Subject name. Changing this property forces recreation of the resource.
+         * @param subjectName Subject name. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -317,7 +326,7 @@ public final class KafkaSchemaState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param subjectName The Kafka Schema Subject name. Changing this property forces recreation of the resource.
+         * @param subjectName Subject name. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -326,8 +335,17 @@ public final class KafkaSchemaState extends com.pulumi.resources.ResourceArgs {
             return subjectName(Output.of(subjectName));
         }
 
+        public Builder timeouts(@Nullable Output<KafkaSchemaTimeoutsArgs> timeouts) {
+            $.timeouts = timeouts;
+            return this;
+        }
+
+        public Builder timeouts(KafkaSchemaTimeoutsArgs timeouts) {
+            return timeouts(Output.of(timeouts));
+        }
+
         /**
-         * @param version Kafka Schema configuration version.
+         * @param version Version.
          * 
          * @return builder
          * 
@@ -338,7 +356,7 @@ public final class KafkaSchemaState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param version Kafka Schema configuration version.
+         * @param version Version.
          * 
          * @return builder
          * 

@@ -22,10 +22,12 @@ import com.pulumi.aiven.outputs.ServiceIntegrationLogsUserConfig;
 import com.pulumi.aiven.outputs.ServiceIntegrationMetricsUserConfig;
 import com.pulumi.aiven.outputs.ServiceIntegrationPrometheusUserConfig;
 import com.pulumi.aiven.outputs.ServiceIntegrationRsyslogUserConfig;
+import com.pulumi.aiven.outputs.ServiceIntegrationTimeouts;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Export;
 import com.pulumi.core.annotations.ResourceType;
 import com.pulumi.core.internal.Codegen;
+import java.lang.Boolean;
 import java.lang.String;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -35,16 +37,14 @@ import javax.annotation.Nullable;
  * 
  * &gt; Services integrations are not supported for services running on hobbyist plans.
  * 
- * You can set up an integration between two Aiven services or an Aiven service and an external
- * service. For example, you can send metrics from an Aiven service to a Grafana service to show dashboards, or create an observability pipeline by shipping logs
- * into Aiven for OpenSearch or Aiven for Clickhouse. For external integrations, you also need an
- * integration endpoint.
+ * You can set up an integration between two Aiven services or an Aiven service and an external service. For example, you can send metrics from an Aiven service to a Grafana service to show dashboards, or create an observability pipeline by shipping logs into Aiven for OpenSearch or Aiven for Clickhouse. For external integrations, you also need an integration endpoint.
  * 
  * You can also use service integrations to enable and use the disk autoscaler.
  * 
- * &gt; **Warning**
- * For services managed by Terraform, removing an autoscaler integration on services with `additionalDiskSpace` resets the service disk space to the service plan&#39;s disk size.
+ * &gt; **Warning:** For services managed by Terraform, removing an autoscaler integration on services with `additionalDiskSpace` resets the service disk space to the service plan&#39;s disk size.
  * See [Remove the autoscaler](https://www.terraform.io/providers/aiven/aiven/latest/docs/guides/disk-autoscaler#remove-the-autoscaler) for more.
+ * 
+ * If a refresh can&#39;t find this resource, it&#39;s removed from the state and a new create plan is generated.
  * 
  * ## Example Usage
  * 
@@ -110,12 +110,28 @@ import javax.annotation.Nullable;
  * ## Import
  * 
  * ```sh
- * $ pulumi import aiven:index/serviceIntegration:ServiceIntegration example_integration PROJECT/INTEGRATION_ID
+ * $ pulumi import aiven:index/serviceIntegration:ServiceIntegration example PROJECT/INTEGRATION_ID
  * ```
+ * 
+ * With Terraform 1.12 or later, you can also import using resource identity:
  * 
  */
 @ResourceType(type="aiven:index/serviceIntegration:ServiceIntegration")
 public class ServiceIntegration extends com.pulumi.resources.CustomResource {
+    /**
+     * True when integration is active.
+     * 
+     */
+    @Export(name="active", refs={Boolean.class}, tree="[0]")
+    private Output<Boolean> active;
+
+    /**
+     * @return True when integration is active.
+     * 
+     */
+    public Output<Boolean> active() {
+        return this.active;
+    }
     /**
      * ClickhouseCredentials user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
      * 
@@ -173,46 +189,88 @@ public class ServiceIntegration extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.datadogUserConfig);
     }
     /**
-     * Destination endpoint for the integration.
+     * Description of the integration.
+     * 
+     */
+    @Export(name="description", refs={String.class}, tree="[0]")
+    private Output<String> description;
+
+    /**
+     * @return Description of the integration.
+     * 
+     */
+    public Output<String> description() {
+        return this.description;
+    }
+    /**
+     * Integration destination endpoint ID. The field conflicts with `destinationServiceName`. Maximum length: `100`. Must match pattern: `^[a-zA-Z0-9_-]*&#47;[a-zA-Z0-9_-]*$`. Changing this property forces recreation of the resource.
      * 
      */
     @Export(name="destinationEndpointId", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> destinationEndpointId;
 
     /**
-     * @return Destination endpoint for the integration.
+     * @return Integration destination endpoint ID. The field conflicts with `destinationServiceName`. Maximum length: `100`. Must match pattern: `^[a-zA-Z0-9_-]*&#47;[a-zA-Z0-9_-]*$`. Changing this property forces recreation of the resource.
      * 
      */
     public Output<Optional<String>> destinationEndpointId() {
         return Codegen.optional(this.destinationEndpointId);
     }
     /**
-     * Destination service for the integration.
+     * Destination endpoint name.
+     * 
+     */
+    @Export(name="destinationEndpointName", refs={String.class}, tree="[0]")
+    private Output<String> destinationEndpointName;
+
+    /**
+     * @return Destination endpoint name.
+     * 
+     */
+    public Output<String> destinationEndpointName() {
+        return this.destinationEndpointName;
+    }
+    /**
+     * Destination service name. Maximum length: `64`. Changing this property forces recreation of the resource.
      * 
      */
     @Export(name="destinationServiceName", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> destinationServiceName;
 
     /**
-     * @return Destination service for the integration.
+     * @return Destination service name. Maximum length: `64`. Changing this property forces recreation of the resource.
      * 
      */
     public Output<Optional<String>> destinationServiceName() {
         return Codegen.optional(this.destinationServiceName);
     }
     /**
-     * Destination service project name
+     * Destination service project name. Defaults to `project`. Maximum length: `63`. Changing this property forces recreation of the resource.
      * 
      */
     @Export(name="destinationServiceProject", refs={String.class}, tree="[0]")
     private Output<String> destinationServiceProject;
 
     /**
-     * @return Destination service project name
+     * @return Destination service project name. Defaults to `project`. Maximum length: `63`. Changing this property forces recreation of the resource.
      * 
      */
     public Output<String> destinationServiceProject() {
         return this.destinationServiceProject;
+    }
+    /**
+     * Service type code.
+     * 
+     */
+    @Export(name="destinationServiceType", refs={String.class}, tree="[0]")
+    private Output<String> destinationServiceType;
+
+    /**
+     * @return Service type code.
+     * 
+     */
+    public Output<String> destinationServiceType() {
+        return this.destinationServiceType;
     }
     /**
      * ExternalAwsCloudwatchLogs user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
@@ -285,28 +343,28 @@ public class ServiceIntegration extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.flinkExternalPostgresqlUserConfig);
     }
     /**
-     * The ID of the Aiven service integration.
+     * Integration ID.
      * 
      */
     @Export(name="integrationId", refs={String.class}, tree="[0]")
     private Output<String> integrationId;
 
     /**
-     * @return The ID of the Aiven service integration.
+     * @return Integration ID.
      * 
      */
     public Output<String> integrationId() {
         return this.integrationId;
     }
     /**
-     * Type of the service integration. The possible values are `alertTriageKafka`, `alertmanager`, `autoscaler`, `caching`, `clickhouseCredentials`, `clickhouseKafka`, `clickhousePostgresql`, `dashboard`, `datadog`, `datahubMetadataIngestion`, `datasource`, `disasterRecovery`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalElasticsearchLogs`, `externalGoogleCloudLogging`, `externalOpensearchLogs`, `flink`, `flinkExternalBigquery`, `flinkExternalKafka`, `flinkExternalPostgresql`, `internalConnectivity`, `jolokia`, `kafkaConnect`, `kafkaConnectPostgresql`, `kafkaLogs`, `kafkaMirrormaker`, `logs`, `metrics`, `opensearchCrossClusterReplication`, `opensearchCrossClusterSearch`, `opentelemetry`, `pgForAnalyticsCredentials`, `postgresqlClickhouseCdc`, `prometheus`, `readReplica`, `rsyslog`, `schemaRegistryProxy`, `serviceComposition`, `stresstester`, `thanosDistributedQuery`, `thanosMigrate`, `thanosObjectStorage`, `thanoscompactor`, `thanosquery`, `thanosruler`, `thanosstore`, `vector` and `vmalert`.
+     * Service integration type. The possible values are `alertTriageKafka`, `alertmanager`, `autoscaler`, `caching`, `clickhouseCredentials`, `clickhouseKafka`, `clickhousePostgresql`, `contextCatalogPostgresql`, `dashboard`, `datadog`, `datahubMetadataIngestion`, `datasource`, `disasterRecovery`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalElasticsearchLogs`, `externalGoogleCloudLogging`, `externalOpensearchLogs`, `flink`, `flinkExternalBigquery`, `flinkExternalKafka`, `flinkExternalPostgresql`, `internalConnectivity`, `jolokia`, `kafkaConnect`, `kafkaConnectPostgresql`, `kafkaLogs`, `kafkaMirrormaker`, `logs`, `metrics`, `opensearchCrossClusterReplication`, `opensearchCrossClusterSearch`, `opentelemetry`, `pgForAnalyticsCredentials`, `postgresqlClickhouseCdc`, `prometheus`, `readReplica`, `rsyslog`, `schemaRegistryProxy`, `serviceComposition`, `stresstester`, `thanosDistributedQuery`, `thanosMigrate`, `thanosObjectStorage`, `thanoscompactor`, `thanosquery`, `thanosruler`, `thanosstore`, `vector` and `vmalert`. Changing this property forces recreation of the resource.
      * 
      */
     @Export(name="integrationType", refs={String.class}, tree="[0]")
     private Output<String> integrationType;
 
     /**
-     * @return Type of the service integration. The possible values are `alertTriageKafka`, `alertmanager`, `autoscaler`, `caching`, `clickhouseCredentials`, `clickhouseKafka`, `clickhousePostgresql`, `dashboard`, `datadog`, `datahubMetadataIngestion`, `datasource`, `disasterRecovery`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalElasticsearchLogs`, `externalGoogleCloudLogging`, `externalOpensearchLogs`, `flink`, `flinkExternalBigquery`, `flinkExternalKafka`, `flinkExternalPostgresql`, `internalConnectivity`, `jolokia`, `kafkaConnect`, `kafkaConnectPostgresql`, `kafkaLogs`, `kafkaMirrormaker`, `logs`, `metrics`, `opensearchCrossClusterReplication`, `opensearchCrossClusterSearch`, `opentelemetry`, `pgForAnalyticsCredentials`, `postgresqlClickhouseCdc`, `prometheus`, `readReplica`, `rsyslog`, `schemaRegistryProxy`, `serviceComposition`, `stresstester`, `thanosDistributedQuery`, `thanosMigrate`, `thanosObjectStorage`, `thanoscompactor`, `thanosquery`, `thanosruler`, `thanosstore`, `vector` and `vmalert`.
+     * @return Service integration type. The possible values are `alertTriageKafka`, `alertmanager`, `autoscaler`, `caching`, `clickhouseCredentials`, `clickhouseKafka`, `clickhousePostgresql`, `contextCatalogPostgresql`, `dashboard`, `datadog`, `datahubMetadataIngestion`, `datasource`, `disasterRecovery`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalElasticsearchLogs`, `externalGoogleCloudLogging`, `externalOpensearchLogs`, `flink`, `flinkExternalBigquery`, `flinkExternalKafka`, `flinkExternalPostgresql`, `internalConnectivity`, `jolokia`, `kafkaConnect`, `kafkaConnectPostgresql`, `kafkaLogs`, `kafkaMirrormaker`, `logs`, `metrics`, `opensearchCrossClusterReplication`, `opensearchCrossClusterSearch`, `opentelemetry`, `pgForAnalyticsCredentials`, `postgresqlClickhouseCdc`, `prometheus`, `readReplica`, `rsyslog`, `schemaRegistryProxy`, `serviceComposition`, `stresstester`, `thanosDistributedQuery`, `thanosMigrate`, `thanosObjectStorage`, `thanoscompactor`, `thanosquery`, `thanosruler`, `thanosstore`, `vector` and `vmalert`. Changing this property forces recreation of the resource.
      * 
      */
     public Output<String> integrationType() {
@@ -383,14 +441,14 @@ public class ServiceIntegration extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.metricsUserConfig);
     }
     /**
-     * Project the integration belongs to.
+     * Project name. Changing this property forces recreation of the resource.
      * 
      */
     @Export(name="project", refs={String.class}, tree="[0]")
     private Output<String> project;
 
     /**
-     * @return Project the integration belongs to.
+     * @return Project name. Changing this property forces recreation of the resource.
      * 
      */
     public Output<String> project() {
@@ -425,46 +483,80 @@ public class ServiceIntegration extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.rsyslogUserConfig);
     }
     /**
-     * Source endpoint for the integration.
+     * Integration source endpoint ID. The field conflicts with `sourceServiceName`. Maximum length: `100`. Must match pattern: `^[a-zA-Z0-9_-]*&#47;[a-zA-Z0-9_-]*$`. Changing this property forces recreation of the resource.
      * 
      */
     @Export(name="sourceEndpointId", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> sourceEndpointId;
 
     /**
-     * @return Source endpoint for the integration.
+     * @return Integration source endpoint ID. The field conflicts with `sourceServiceName`. Maximum length: `100`. Must match pattern: `^[a-zA-Z0-9_-]*&#47;[a-zA-Z0-9_-]*$`. Changing this property forces recreation of the resource.
      * 
      */
     public Output<Optional<String>> sourceEndpointId() {
         return Codegen.optional(this.sourceEndpointId);
     }
     /**
-     * Source service for the integration (if any)
+     * Source endpoint name.
+     * 
+     */
+    @Export(name="sourceEndpointName", refs={String.class}, tree="[0]")
+    private Output<String> sourceEndpointName;
+
+    /**
+     * @return Source endpoint name.
+     * 
+     */
+    public Output<String> sourceEndpointName() {
+        return this.sourceEndpointName;
+    }
+    /**
+     * Source service name. Maximum length: `64`. Changing this property forces recreation of the resource.
      * 
      */
     @Export(name="sourceServiceName", refs={String.class}, tree="[0]")
     private Output<String> sourceServiceName;
 
     /**
-     * @return Source service for the integration (if any)
+     * @return Source service name. Maximum length: `64`. Changing this property forces recreation of the resource.
      * 
      */
     public Output<String> sourceServiceName() {
         return this.sourceServiceName;
     }
     /**
-     * Source service project name
+     * Source service project name. Defaults to `project`. Maximum length: `63`. Changing this property forces recreation of the resource.
      * 
      */
     @Export(name="sourceServiceProject", refs={String.class}, tree="[0]")
     private Output<String> sourceServiceProject;
 
     /**
-     * @return Source service project name
+     * @return Source service project name. Defaults to `project`. Maximum length: `63`. Changing this property forces recreation of the resource.
      * 
      */
     public Output<String> sourceServiceProject() {
         return this.sourceServiceProject;
+    }
+    /**
+     * Service type code.
+     * 
+     */
+    @Export(name="sourceServiceType", refs={String.class}, tree="[0]")
+    private Output<String> sourceServiceType;
+
+    /**
+     * @return Service type code.
+     * 
+     */
+    public Output<String> sourceServiceType() {
+        return this.sourceServiceType;
+    }
+    @Export(name="timeouts", refs={ServiceIntegrationTimeouts.class}, tree="[0]")
+    private Output</* @Nullable */ ServiceIntegrationTimeouts> timeouts;
+
+    public Output<Optional<ServiceIntegrationTimeouts>> timeouts() {
+        return Codegen.optional(this.timeouts);
     }
 
     /**

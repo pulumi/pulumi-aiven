@@ -16,7 +16,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetKafkaTopicListTopic {
     /**
-     * @return The retention policy to use on old segments. Possible values include &#39;delete&#39;, &#39;compact&#39;, or a comma-separated list of them. The default policy (&#39;delete&#39;) will discard old segments when their retention time or size limit has been reached. The &#39;compact&#39; setting will enable log compaction on the topic.
+     * @return The retention policy to use on old segments. Possible values include `delete`, `compact`, or a comma-separated list of them. The default policy (`delete`) will discard old segments when their retention time or size limit has been reached. The `compact` setting will enable log compaction on the topic.
      * 
      */
     private String cleanupPolicy;
@@ -26,7 +26,7 @@ public final class GetKafkaTopicListTopic {
      */
     private Boolean disklessEnable;
     /**
-     * @return When a producer sets acks to &#39;all&#39; (or &#39;-1&#39;), this configuration specifies the minimum number of replicas that must acknowledge a write for the write to be considered successful. If this minimum cannot be met, then the producer will raise an exception (either NotEnoughReplicas or NotEnoughReplicasAfterAppend). When used together, min.insync.replicas and acks allow you to enforce greater durability guarantees. A typical scenario would be to create a topic with a replication factor of 3, set min.insync.replicas to 2, and produce with acks of &#39;all&#39;. This will ensure that the producer raises an exception if a majority of replicas do not receive a write.
+     * @return When a producer sets acks to `all` (or `-1`), this configuration specifies the minimum number of replicas that must acknowledge a write for the write to be considered successful. If this minimum cannot be met, then the producer will raise an exception (either NotEnoughReplicas or NotEnoughReplicasAfterAppend). When used together, `min.insync.replicas` and acks allow you to enforce greater durability guarantees. A typical scenario would be to create a topic with a replication factor of 3, set `min.insync.replicas` to 2, and produce with acks of `all`. This will ensure that the producer raises an exception if a majority of replicas do not receive a write.
      * 
      */
     private Integer minInsyncReplicas;
@@ -51,7 +51,7 @@ public final class GetKafkaTopicListTopic {
      */
     private Integer replication;
     /**
-     * @return This configuration controls the maximum size a partition (which consists of log segments) can grow to before we will discard old log segments to free up space if we are using the &#39;delete&#39; retention policy. By default there is no size limit only a time limit. Since this limit is enforced at the partition level, multiply it by the number of partitions to compute the topic retention in bytes.
+     * @return This configuration controls the maximum size a partition (which consists of log segments) can grow to before we will discard old log segments to free up space if we are using the `delete` retention policy. By default there is no size limit only a time limit. Since this limit is enforced at the partition level, multiply it by the number of partitions to compute the topic retention in bytes.
      * 
      */
     private Integer retentionBytes;
@@ -66,7 +66,7 @@ public final class GetKafkaTopicListTopic {
      */
     private String state;
     /**
-     * @return Topic tags.
+     * @return Topic tags
      * 
      */
     private @Nullable List<GetKafkaTopicListTopicTag> tags;
@@ -83,7 +83,7 @@ public final class GetKafkaTopicListTopic {
 
     private GetKafkaTopicListTopic() {}
     /**
-     * @return The retention policy to use on old segments. Possible values include &#39;delete&#39;, &#39;compact&#39;, or a comma-separated list of them. The default policy (&#39;delete&#39;) will discard old segments when their retention time or size limit has been reached. The &#39;compact&#39; setting will enable log compaction on the topic.
+     * @return The retention policy to use on old segments. Possible values include `delete`, `compact`, or a comma-separated list of them. The default policy (`delete`) will discard old segments when their retention time or size limit has been reached. The `compact` setting will enable log compaction on the topic.
      * 
      */
     public String cleanupPolicy() {
@@ -97,7 +97,7 @@ public final class GetKafkaTopicListTopic {
         return this.disklessEnable;
     }
     /**
-     * @return When a producer sets acks to &#39;all&#39; (or &#39;-1&#39;), this configuration specifies the minimum number of replicas that must acknowledge a write for the write to be considered successful. If this minimum cannot be met, then the producer will raise an exception (either NotEnoughReplicas or NotEnoughReplicasAfterAppend). When used together, min.insync.replicas and acks allow you to enforce greater durability guarantees. A typical scenario would be to create a topic with a replication factor of 3, set min.insync.replicas to 2, and produce with acks of &#39;all&#39;. This will ensure that the producer raises an exception if a majority of replicas do not receive a write.
+     * @return When a producer sets acks to `all` (or `-1`), this configuration specifies the minimum number of replicas that must acknowledge a write for the write to be considered successful. If this minimum cannot be met, then the producer will raise an exception (either NotEnoughReplicas or NotEnoughReplicasAfterAppend). When used together, `min.insync.replicas` and acks allow you to enforce greater durability guarantees. A typical scenario would be to create a topic with a replication factor of 3, set `min.insync.replicas` to 2, and produce with acks of `all`. This will ensure that the producer raises an exception if a majority of replicas do not receive a write.
      * 
      */
     public Integer minInsyncReplicas() {
@@ -132,7 +132,7 @@ public final class GetKafkaTopicListTopic {
         return this.replication;
     }
     /**
-     * @return This configuration controls the maximum size a partition (which consists of log segments) can grow to before we will discard old log segments to free up space if we are using the &#39;delete&#39; retention policy. By default there is no size limit only a time limit. Since this limit is enforced at the partition level, multiply it by the number of partitions to compute the topic retention in bytes.
+     * @return This configuration controls the maximum size a partition (which consists of log segments) can grow to before we will discard old log segments to free up space if we are using the `delete` retention policy. By default there is no size limit only a time limit. Since this limit is enforced at the partition level, multiply it by the number of partitions to compute the topic retention in bytes.
      * 
      */
     public Integer retentionBytes() {
@@ -153,7 +153,7 @@ public final class GetKafkaTopicListTopic {
         return this.state;
     }
     /**
-     * @return Topic tags.
+     * @return Topic tags
      * 
      */
     public List<GetKafkaTopicListTopicTag> tags() {

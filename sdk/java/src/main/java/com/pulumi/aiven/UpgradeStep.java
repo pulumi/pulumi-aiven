@@ -31,8 +31,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
- * import com.pulumi.aiven.Organization;
- * import com.pulumi.aiven.OrganizationArgs;
+ * import com.pulumi.aiven.AivenFunctions;
+ * import com.pulumi.aiven.inputs.GetOrganizationArgs;
  * import com.pulumi.aiven.UpgradeStep;
  * import com.pulumi.aiven.UpgradeStepArgs;
  * import java.util.ArrayList;
@@ -48,12 +48,12 @@ import javax.annotation.Nullable;
  *     }
  * 
  *     public static void stack(Context ctx) {
- *         var exampleOrganization = new Organization("exampleOrganization", OrganizationArgs.builder()
+ *         final var example = AivenFunctions.getOrganization(GetOrganizationArgs.builder()
  *             .name("Aiven Ltd")
  *             .build());
  * 
- *         var example = new UpgradeStep("example", UpgradeStepArgs.builder()
- *             .organizationId(exampleOrganization.id())
+ *         var exampleUpgradeStep = new UpgradeStep("exampleUpgradeStep", UpgradeStepArgs.builder()
+ *             .organizationId(example.id())
  *             .destinationProjectName("prod-project")
  *             .destinationServiceName("pg-prod")
  *             .sourceProjectName("dev-project")
@@ -71,6 +71,8 @@ import javax.annotation.Nullable;
  * ```sh
  * $ pulumi import aiven:index/upgradeStep:UpgradeStep example ORGANIZATION_ID/STEP_ID
  * ```
+ * 
+ * With Terraform 1.12 or later, you can also import using resource identity:
  * 
  */
 @ResourceType(type="aiven:index/upgradeStep:UpgradeStep")
@@ -160,14 +162,14 @@ public class UpgradeStep extends com.pulumi.resources.CustomResource {
         return this.sourceServiceName;
     }
     /**
-     * Upgrade step ID. The possible value is `550e8400-e29b-41d4-a716-446655440000`.
+     * Upgrade step ID (UUIDv4, e.g. 550e8400-e29b-41d4-a716-446655440000).
      * 
      */
     @Export(name="stepId", refs={String.class}, tree="[0]")
     private Output<String> stepId;
 
     /**
-     * @return Upgrade step ID. The possible value is `550e8400-e29b-41d4-a716-446655440000`.
+     * @return Upgrade step ID (UUIDv4, e.g. 550e8400-e29b-41d4-a716-446655440000).
      * 
      */
     public Output<String> stepId() {

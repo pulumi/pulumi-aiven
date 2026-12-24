@@ -149,7 +149,7 @@ def get_project_vpc(cloud_name: Optional[_builtins.str] = None,
     import pulumi_aiven as aiven
 
     example = aiven.get_project_vpc(project="my-project",
-        project_vpc_id="1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d")
+        project_vpc_id="1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
     ```
 
 
@@ -192,7 +192,7 @@ def get_project_vpc_output(cloud_name: pulumi.Input[Optional[_builtins.str]] = N
     import pulumi_aiven as aiven
 
     example = aiven.get_project_vpc(project="my-project",
-        project_vpc_id="1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d")
+        project_vpc_id="1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
     ```
 
 

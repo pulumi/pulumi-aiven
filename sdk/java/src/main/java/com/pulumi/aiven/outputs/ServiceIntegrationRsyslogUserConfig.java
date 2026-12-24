@@ -16,6 +16,11 @@ public final class ServiceIntegrationRsyslogUserConfig {
      * 
      */
     private @Nullable Boolean escapeNewlines;
+    /**
+     * @return Per-service override for octet-counted framing (RFC 6587 section `3.4.1`). When set, it overrides the rsyslog endpoint setting for this service. When unset, the endpoint setting applies.
+     * 
+     */
+    private @Nullable Boolean octetCountedFraming;
 
     private ServiceIntegrationRsyslogUserConfig() {}
     /**
@@ -24,6 +29,13 @@ public final class ServiceIntegrationRsyslogUserConfig {
      */
     public Optional<Boolean> escapeNewlines() {
         return Optional.ofNullable(this.escapeNewlines);
+    }
+    /**
+     * @return Per-service override for octet-counted framing (RFC 6587 section `3.4.1`). When set, it overrides the rsyslog endpoint setting for this service. When unset, the endpoint setting applies.
+     * 
+     */
+    public Optional<Boolean> octetCountedFraming() {
+        return Optional.ofNullable(this.octetCountedFraming);
     }
 
     public static Builder builder() {
@@ -36,10 +48,12 @@ public final class ServiceIntegrationRsyslogUserConfig {
     @CustomType.Builder
     public static final class Builder {
         private @Nullable Boolean escapeNewlines;
+        private @Nullable Boolean octetCountedFraming;
         public Builder() {}
         public Builder(ServiceIntegrationRsyslogUserConfig defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.escapeNewlines = defaults.escapeNewlines;
+    	      this.octetCountedFraming = defaults.octetCountedFraming;
         }
 
         @CustomType.Setter
@@ -48,9 +62,16 @@ public final class ServiceIntegrationRsyslogUserConfig {
             this.escapeNewlines = escapeNewlines;
             return this;
         }
+        @CustomType.Setter
+        public Builder octetCountedFraming(@Nullable Boolean octetCountedFraming) {
+
+            this.octetCountedFraming = octetCountedFraming;
+            return this;
+        }
         public ServiceIntegrationRsyslogUserConfig build() {
             final var _resultValue = new ServiceIntegrationRsyslogUserConfig();
             _resultValue.escapeNewlines = escapeNewlines;
+            _resultValue.octetCountedFraming = octetCountedFraming;
             return _resultValue;
         }
     }

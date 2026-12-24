@@ -92,7 +92,7 @@ class GetServiceComponentResult:
     @pulumi.getter(name="kafkaAuthenticationMethod")
     def kafka_authentication_method(self) -> Optional[_builtins.str]:
         """
-        Kafka authentication method. This is a value specific to the 'kafka' service component. The possible values are `certificate` and `sasl`.
+        Kafka authentication method. This is a value specific to the `kafka` service component. The possible values are `certificate` and `sasl`.
         """
         return pulumi.get(self, "kafka_authentication_method")
 
@@ -156,7 +156,7 @@ class GetServiceComponentResult:
     @pulumi.getter
     def usage(self) -> Optional[_builtins.str]:
         """
-        DNS usage name. The possible values are `disaster_recovery`, `ha_replica`, `primary` and `replica`.
+        DNS usage name. The possible values are `disaster_recovery`, `ha_replica`, `node`, `primary`, `replica` and `shard`.
         """
         return pulumi.get(self, "usage")
 
@@ -211,14 +211,14 @@ def get_service_component(component: Optional[_builtins.str] = None,
 
 
     :param _builtins.str component: Service component name
-    :param _builtins.str kafka_authentication_method: Kafka authentication method. This is a value specific to the 'kafka' service component. The possible values are `certificate` and `sasl`.
+    :param _builtins.str kafka_authentication_method: Kafka authentication method. This is a value specific to the `kafka` service component. The possible values are `certificate` and `sasl`.
     :param _builtins.str kafka_ssl_ca: Kafka certificate used. The possible values are `letsencrypt` and `project_ca`.
     :param _builtins.str privatelink_connection_id: Privatelink connection ID
     :param _builtins.str project: Project name
     :param _builtins.str route: Network access route. The possible values are `dynamic`, `private`, `privatelink` and `public`.
     :param _builtins.str service_name: Service name
     :param _builtins.bool ssl: Whether the endpoint is encrypted or accepts plaintext. By default endpoints are always encrypted and this property is only included for service components that may disable encryption
-    :param _builtins.str usage: DNS usage name. The possible values are `disaster_recovery`, `ha_replica`, `primary` and `replica`.
+    :param _builtins.str usage: DNS usage name. The possible values are `disaster_recovery`, `ha_replica`, `node`, `primary`, `replica` and `shard`.
     """
     __args__ = dict()
     __args__['component'] = component
@@ -276,14 +276,14 @@ def get_service_component_output(component: pulumi.Input[Optional[_builtins.str]
 
 
     :param _builtins.str component: Service component name
-    :param _builtins.str kafka_authentication_method: Kafka authentication method. This is a value specific to the 'kafka' service component. The possible values are `certificate` and `sasl`.
+    :param _builtins.str kafka_authentication_method: Kafka authentication method. This is a value specific to the `kafka` service component. The possible values are `certificate` and `sasl`.
     :param _builtins.str kafka_ssl_ca: Kafka certificate used. The possible values are `letsencrypt` and `project_ca`.
     :param _builtins.str privatelink_connection_id: Privatelink connection ID
     :param _builtins.str project: Project name
     :param _builtins.str route: Network access route. The possible values are `dynamic`, `private`, `privatelink` and `public`.
     :param _builtins.str service_name: Service name
     :param _builtins.bool ssl: Whether the endpoint is encrypted or accepts plaintext. By default endpoints are always encrypted and this property is only included for service components that may disable encryption
-    :param _builtins.str usage: DNS usage name. The possible values are `disaster_recovery`, `ha_replica`, `primary` and `replica`.
+    :param _builtins.str usage: DNS usage name. The possible values are `disaster_recovery`, `ha_replica`, `node`, `primary`, `replica` and `shard`.
     """
     __args__ = dict()
     __args__['component'] = component

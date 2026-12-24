@@ -17,14 +17,14 @@ public final class OpenSearchOpensearchUserConfigOpensearchSearchBackpressureNod
     public static final OpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressArgs Empty = new OpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressArgs();
 
     /**
-     * The CPU usage threshold (as a percentage) required for a node to be considered to be under duress. Default is 0.9.
+     * The CPU usage threshold (as a percentage) required for a node to be considered to be under duress. Default is `0.9`.
      * 
      */
     @Import(name="cpuThreshold")
     private @Nullable Output<Double> cpuThreshold;
 
     /**
-     * @return The CPU usage threshold (as a percentage) required for a node to be considered to be under duress. Default is 0.9.
+     * @return The CPU usage threshold (as a percentage) required for a node to be considered to be under duress. Default is `0.9`.
      * 
      */
     public Optional<Output<Double>> cpuThreshold() {
@@ -32,14 +32,14 @@ public final class OpenSearchOpensearchUserConfigOpensearchSearchBackpressureNod
     }
 
     /**
-     * The heap usage threshold (as a percentage) required for a node to be considered to be under duress. Default is 0.7.
+     * The heap usage threshold (as a percentage) required for a node to be considered to be under duress. Default is `0.7`.
      * 
      */
     @Import(name="heapThreshold")
     private @Nullable Output<Double> heapThreshold;
 
     /**
-     * @return The heap usage threshold (as a percentage) required for a node to be considered to be under duress. Default is 0.7.
+     * @return The heap usage threshold (as a percentage) required for a node to be considered to be under duress. Default is `0.7`.
      * 
      */
     public Optional<Output<Double>> heapThreshold() {
@@ -88,7 +88,7 @@ public final class OpenSearchOpensearchUserConfigOpensearchSearchBackpressureNod
         }
 
         /**
-         * @param cpuThreshold The CPU usage threshold (as a percentage) required for a node to be considered to be under duress. Default is 0.9.
+         * @param cpuThreshold The CPU usage threshold (as a percentage) required for a node to be considered to be under duress. Default is `0.9`.
          * 
          * @return builder
          * 
@@ -99,7 +99,7 @@ public final class OpenSearchOpensearchUserConfigOpensearchSearchBackpressureNod
         }
 
         /**
-         * @param cpuThreshold The CPU usage threshold (as a percentage) required for a node to be considered to be under duress. Default is 0.9.
+         * @param cpuThreshold The CPU usage threshold (as a percentage) required for a node to be considered to be under duress. Default is `0.9`.
          * 
          * @return builder
          * 
@@ -109,7 +109,7 @@ public final class OpenSearchOpensearchUserConfigOpensearchSearchBackpressureNod
         }
 
         /**
-         * @param heapThreshold The heap usage threshold (as a percentage) required for a node to be considered to be under duress. Default is 0.7.
+         * @param heapThreshold The heap usage threshold (as a percentage) required for a node to be considered to be under duress. Default is `0.7`.
          * 
          * @return builder
          * 
@@ -120,7 +120,7 @@ public final class OpenSearchOpensearchUserConfigOpensearchSearchBackpressureNod
         }
 
         /**
-         * @param heapThreshold The heap usage threshold (as a percentage) required for a node to be considered to be under duress. Default is 0.7.
+         * @param heapThreshold The heap usage threshold (as a percentage) required for a node to be considered to be under duress. Default is `0.7`.
          * 
          * @return builder
          * 

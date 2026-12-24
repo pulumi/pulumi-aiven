@@ -18,9 +18,11 @@ import * as utilities from "./utilities";
  * import * as pulumi from "@pulumi/pulumi";
  * import * as aiven from "@pulumi/aiven";
  *
- * const exampleOrganization = new aiven.Organization("example", {name: "Aiven Ltd"});
- * const example = new aiven.UpgradeStep("example", {
- *     organizationId: exampleOrganization.id,
+ * const example = aiven.getOrganization({
+ *     name: "Aiven Ltd",
+ * });
+ * const exampleUpgradeStep = new aiven.UpgradeStep("example", {
+ *     organizationId: example.then(example => example.id),
  *     destinationProjectName: "prod-project",
  *     destinationServiceName: "pg-prod",
  *     sourceProjectName: "dev-project",
@@ -34,6 +36,8 @@ import * as utilities from "./utilities";
  * ```sh
  * $ pulumi import aiven:index/upgradeStep:UpgradeStep example ORGANIZATION_ID/STEP_ID
  * ```
+ *
+ * With Terraform 1.12 or later, you can also import using resource identity:
  */
 export class UpgradeStep extends pulumi.CustomResource {
     /**
@@ -99,7 +103,7 @@ export class UpgradeStep extends pulumi.CustomResource {
      */
     declare public readonly sourceServiceName: pulumi.Output<string>;
     /**
-     * Upgrade step ID. The possible value is `550e8400-e29b-41d4-a716-446655440000`.
+     * Upgrade step ID (UUIDv4, e.g. 550e8400-e29b-41d4-a716-446655440000).
      */
     declare public /*out*/ readonly stepId: pulumi.Output<string>;
     declare public readonly timeouts: pulumi.Output<outputs.UpgradeStepTimeouts | undefined>;
@@ -185,7 +189,7 @@ export interface UpgradeStepState {
      */
     sourceServiceName?: pulumi.Input<string | undefined>;
     /**
-     * Upgrade step ID. The possible value is `550e8400-e29b-41d4-a716-446655440000`.
+     * Upgrade step ID (UUIDv4, e.g. 550e8400-e29b-41d4-a716-446655440000).
      */
     stepId?: pulumi.Input<string | undefined>;
     timeouts?: pulumi.Input<inputs.UpgradeStepTimeouts | undefined>;

@@ -18,6 +18,10 @@ namespace Pulumi.Aiven.Outputs
         /// </summary>
         public readonly bool? AutomaticSpPrivileges;
         /// <summary>
+        /// Enum: `Utf8mb40900AiCi`, `Utf8mb40900AsCi`, `Utf8mb40900AsCs`, `Utf8mb40900Bin`, `Utf8mb4Bg0900AiCi`, `Utf8mb4Bg0900AsCs`, `Utf8mb4Bin`, `Utf8mb4Bs0900AiCi`, `Utf8mb4Bs0900AsCs`, `Utf8mb4CroatianCi`, `Utf8mb4Cs0900AiCi`, `Utf8mb4Cs0900AsCs`, `Utf8mb4CzechCi`, `Utf8mb4Da0900AiCi`, `Utf8mb4Da0900AsCs`, `Utf8mb4DanishCi`, `Utf8mb4DePb0900AiCi`, `Utf8mb4DePb0900AsCs`, `Utf8mb4Eo0900AiCi`, `Utf8mb4Eo0900AsCs`, `Utf8mb4Es0900AiCi`, `Utf8mb4Es0900AsCs`, `Utf8mb4EsTrad0900AiCi`, `Utf8mb4EsTrad0900AsCs`, `Utf8mb4EsperantoCi`, `Utf8mb4EstonianCi`, `Utf8mb4Et0900AiCi`, `Utf8mb4Et0900AsCs`, `Utf8mb4GeneralCi`, `Utf8mb4German2Ci`, `Utf8mb4Gl0900AiCi`, `Utf8mb4Gl0900AsCs`, `Utf8mb4Hr0900AiCi`, `Utf8mb4Hr0900AsCs`, `Utf8mb4Hu0900AiCi`, `Utf8mb4Hu0900AsCs`, `Utf8mb4HungarianCi`, `Utf8mb4IcelandicCi`, `Utf8mb4Is0900AiCi`, `Utf8mb4Is0900AsCs`, `Utf8mb4Ja0900AsCs`, `Utf8mb4Ja0900AsCsKs`, `Utf8mb4La0900AiCi`, `Utf8mb4La0900AsCs`, `Utf8mb4LatvianCi`, `Utf8mb4LithuanianCi`, `Utf8mb4Lt0900AiCi`, `Utf8mb4Lt0900AsCs`, `Utf8mb4Lv0900AiCi`, `Utf8mb4Lv0900AsCs`, `Utf8mb4MnCyrl0900AiCi`, `Utf8mb4MnCyrl0900AsCs`, `Utf8mb4Nb0900AiCi`, `Utf8mb4Nb0900AsCs`, `Utf8mb4Nn0900AiCi`, `Utf8mb4Nn0900AsCs`, `Utf8mb4PersianCi`, `Utf8mb4Pl0900AiCi`, `Utf8mb4Pl0900AsCs`, `Utf8mb4PolishCi`, `Utf8mb4Ro0900AiCi`, `Utf8mb4Ro0900AsCs`, `Utf8mb4RomanCi`, `Utf8mb4RomanianCi`, `Utf8mb4Ru0900AiCi`, `Utf8mb4Ru0900AsCs`, `Utf8mb4SinhalaCi`, `Utf8mb4Sk0900AiCi`, `Utf8mb4Sk0900AsCs`, `Utf8mb4Sl0900AiCi`, `Utf8mb4Sl0900AsCs`, `Utf8mb4SlovakCi`, `Utf8mb4SlovenianCi`, `Utf8mb4Spanish2Ci`, `Utf8mb4SpanishCi`, `Utf8mb4SrLatn0900AiCi`, `Utf8mb4SrLatn0900AsCs`, `Utf8mb4Sv0900AiCi`, `Utf8mb4Sv0900AsCs`, `Utf8mb4SwedishCi`, `Utf8mb4Tr0900AiCi`, `Utf8mb4Tr0900AsCs`, `Utf8mb4TurkishCi`, `Utf8mb4Unicode520Ci`, `Utf8mb4UnicodeCi`, `Utf8mb4Vi0900AiCi`, `Utf8mb4Vi0900AsCs`, `Utf8mb4VietnameseCi`, `Utf8mb4Zh0900AsCs`. The default collation for databases created without one, which their new tables then inherit. Only collations of the utf8mb4 character set are accepted. Databases Aiven creates, defaultdb and those added through the API or Console, keep `Utf8mb40900AiCi`. Changing it leaves existing databases as they are. A change applies to new connections at once. After the next server restart, for example at maintenance, an upgrade, a plan change or a node replacement, sessions reset with `COM_RESET_CONNECTION` also compare strings with this collation, which a change without a restart does not do. Every 0900 collation except `Utf8mb40900AiCi` has an id above 255, so after that restart MySQL announces a wrong character set to connecting clients. Clients that take their character set from the server, such as PHP mysqli and PDO without a charset option and MySQL Connector/NET (MySql.Data) without CharSet, must then set utf8mb4 themselves. Default is `Utf8mb40900AiCi`.
+        /// </summary>
+        public readonly string? CollationServer;
+        /// <summary>
         /// The number of seconds that the mysqld server waits for a connect packet before responding with Bad handshake. Example: `10`.
         /// </summary>
         public readonly int? ConnectTimeout;
@@ -38,7 +42,11 @@ namespace Pulumi.Aiven.Outputs
         /// </summary>
         public readonly int? EqRangeIndexDiveLimit;
         /// <summary>
-        /// The maximum permitted result length in bytes for the GROUP_CONCAT() function. Example: `1024`.
+        /// Enum: `OFF`, `ON`. Whether the event scheduler runs the events created with CREATE EVENT. Set OFF to stop every event on the service without dropping it, and ON to start them again. A change applies at once, without a restart. Events take effect only on the primary node. After a failover, they are re-enabled on the new primary. Default is ON.
+        /// </summary>
+        public readonly string? EventScheduler;
+        /// <summary>
+        /// The maximum permitted result length in bytes for the `GROUP_CONCAT()` function. Example: `1024`.
         /// </summary>
         public readonly int? GroupConcatMaxLen;
         /// <summary>
@@ -54,9 +62,17 @@ namespace Pulumi.Aiven.Outputs
         /// </summary>
         public readonly int? InnodbChangeBufferMaxSize;
         /// <summary>
+        /// Enum: `All`, `Changes`, `Deletes`, `Inserts`, `None`, `Purges`. Which changes to secondary indexes InnoDB buffers and applies later: none, inserts, deletes, changes, purges or all. Buffering speeds up bulk loads and write-heavy workloads on tables whose secondary indexes are larger than the buffer pool. Default is all on MySQL `8.0` and none on MySQL `8.4`.
+        /// </summary>
+        public readonly string? InnodbChangeBuffering;
+        /// <summary>
         /// Specifies whether flushing a page from the InnoDB buffer pool also flushes other dirty pages in the same extent (default is 1): 0 - dirty pages in the same extent are not flushed, 1 - flush contiguous dirty pages in the same extent, 2 - flush dirty pages in the same extent. Example: `0`.
         /// </summary>
         public readonly int? InnodbFlushNeighbors;
+        /// <summary>
+        /// The size in bytes of the InnoDB FULLTEXT index cache for each table. Pending index updates are flushed to disk when the cache reaches this limit. `InnodbFtTotalCacheSize` controls the combined cache limit for all tables. Default is 8000000. Changing this parameter will lead to a restart of the MySQL service.
+        /// </summary>
+        public readonly int? InnodbFtCacheSize;
         /// <summary>
         /// Whether stopword processing is applied when creating or rebuilding an InnoDB FULLTEXT index. Enabled by default.
         /// </summary>
@@ -82,15 +98,23 @@ namespace Pulumi.Aiven.Outputs
         /// </summary>
         public readonly string? InnodbFtServerStopwordTable;
         /// <summary>
+        /// The number of parallel threads used to tokenize and index text when building an InnoDB FULLTEXT index. Default is 2. Changing this parameter will lead to a restart of the MySQL service. Example: `2`.
+        /// </summary>
+        public readonly int? InnodbFtSortPllDegree;
+        /// <summary>
+        /// The combined memory limit in bytes for InnoDB FULLTEXT index caches across all tables. When an index operation reaches this limit, InnoDB forces cached index updates to disk to reduce memory usage. Values above 5% of plan RAM are rejected. Changing this parameter will lead to a restart of the MySQL service.
+        /// </summary>
+        public readonly int? InnodbFtTotalCacheSize;
+        /// <summary>
         /// This option is used to specify your own InnoDB FULLTEXT index stopword list for specific InnoDB tables. Example: `db_name/table_name`.
         /// </summary>
         public readonly string? InnodbFtUserStopwordTable;
         /// <summary>
-        /// The number of I/O operations per second (IOPS) available to InnoDB background tasks, such as flushing pages from the buffer pool and merging data from the change buffer. Set this to a value appropriate for the underlying storage; it must not exceed innodb_io_capacity_max. Example: `2000`.
+        /// The number of I/O operations per second (IOPS) available to InnoDB background tasks, such as flushing pages from the buffer pool and merging data from the change buffer. Set this to a value appropriate for the underlying storage; it must not exceed `InnodbIoCapacityMax`. Example: `2000`.
         /// </summary>
         public readonly int? InnodbIoCapacity;
         /// <summary>
-        /// The maximum number of I/O operations per second (IOPS) that InnoDB background tasks may perform when flushing falls behind. Defaults to twice InnodbIoCapacity (minimum 2000). This must be greater than or equal to innodb_io_capacity.
+        /// The maximum number of I/O operations per second (IOPS) that InnoDB background tasks may perform when flushing falls behind. Defaults to twice `InnodbIoCapacity` (minimum 2000). This must be greater than or equal to `InnodbIoCapacity`.
         /// </summary>
         public readonly int? InnodbIoCapacityMax;
         /// <summary>
@@ -102,19 +126,19 @@ namespace Pulumi.Aiven.Outputs
         /// </summary>
         public readonly int? InnodbLogBufferSize;
         /// <summary>
-        /// Percentage of dirty pages in the InnoDB buffer pool at which InnoDB starts flushing aggressively. Lowering it spreads write I/O more evenly and shortens crash recovery, at the cost of flushing pages that might have been modified again. Must stay at or above innodb_max_dirty_pages_pct_lwm. Default is 90. Example: `75`.
+        /// Percentage of dirty pages in the InnoDB buffer pool at which InnoDB starts flushing aggressively. Lowering it spreads write I/O more evenly and shortens crash recovery, at the cost of flushing pages that might have been modified again. Must stay at or above `InnodbMaxDirtyPagesPctLwm`. Default is 90. Example: `75`.
         /// </summary>
         public readonly double? InnodbMaxDirtyPagesPct;
         /// <summary>
-        /// Percentage of dirty pages in the InnoDB buffer pool at which InnoDB starts pre-flushing, to keep the dirty page ratio from reaching innodb_max_dirty_pages_pct. 0 turns pre-flushing off. Cannot be set above innodb_max_dirty_pages_pct. Default is 10. Example: `10`.
+        /// Percentage of dirty pages in the InnoDB buffer pool at which InnoDB starts pre-flushing, to keep the dirty page ratio from reaching `InnodbMaxDirtyPagesPct`. 0 turns pre-flushing off. Cannot be set above `InnodbMaxDirtyPagesPct`. Default is 10. Example: `10`.
         /// </summary>
         public readonly double? InnodbMaxDirtyPagesPctLwm;
         /// <summary>
-        /// Number of outstanding transactions the InnoDB purge operation may fall behind by before INSERT, UPDATE and DELETE are delayed to let it catch up. The delay applies per row and grows with the lag, and it is capped by innodb_max_purge_lag_delay, which has to be set as well for this option to have any effect. Default is 0, which never delays anything.
+        /// Number of outstanding transactions the InnoDB purge operation may fall behind by before INSERT, UPDATE and DELETE are delayed to let it catch up. The delay applies per row and grows with the lag, and it is capped by `InnodbMaxPurgeLagDelay`, which has to be set as well for this option to have any effect. Default is 0, which never delays anything.
         /// </summary>
         public readonly int? InnodbMaxPurgeLag;
         /// <summary>
-        /// Cap in microseconds on the per-row delay InnodbMaxPurgeLag applies to INSERT, UPDATE and DELETE. MySQL clamps the delay to this value unconditionally, so while this is 0 no delay is ever applied and InnodbMaxPurgeLag on its own does nothing. Both options must be non-zero for either to take effect. Default is 0. Example: `10000`.
+        /// Cap in microseconds on the per-row delay `InnodbMaxPurgeLag` applies to INSERT, UPDATE and DELETE. MySQL clamps the delay to this value unconditionally, so while this is 0 no delay is ever applied and `InnodbMaxPurgeLag` on its own does nothing. Both options must be non-zero for either to take effect. Default is 0. Example: `10000`.
         /// </summary>
         public readonly int? InnodbMaxPurgeLagDelay;
         /// <summary>
@@ -138,6 +162,10 @@ namespace Pulumi.Aiven.Outputs
         /// </summary>
         public readonly bool? InnodbRollbackOnTimeout;
         /// <summary>
+        /// The size in bytes of the sort buffer used when creating InnoDB indexes. Also controls the read and write buffer sizes for the temporary log used during online DDL operations. Default is 1048576 (1 MiB). Changing this parameter will lead to a restart of the MySQL service.
+        /// </summary>
+        public readonly int? InnodbSortBufferSize;
+        /// <summary>
         /// Defines the maximum number of threads permitted inside of InnoDB. Default is 0 (infinite concurrency - no limit). Example: `10`.
         /// </summary>
         public readonly int? InnodbThreadConcurrency;
@@ -154,11 +182,11 @@ namespace Pulumi.Aiven.Outputs
         /// </summary>
         public readonly string? InternalTmpMemStorageEngine;
         /// <summary>
-        /// Enum: `INSIGHTS`, `INSIGHTS,TABLE`, `NONE`, `TABLE`. The slow log output destination when SlowQueryLog is ON. To enable MySQL AI Insights, choose INSIGHTS. To use MySQL AI Insights and the mysql.slow_log table at the same time, choose INSIGHTS,TABLE. To only use the mysql.slow_log table, choose TABLE. To silence slow logs, choose NONE.
+        /// Enum: `INSIGHTS`, `INSIGHTS,TABLE`, `NONE`, `TABLE`. The slow log output destination when `SlowQueryLog` is ON. To enable MySQL AI Insights, choose INSIGHTS. To use MySQL AI Insights and the `mysql.slow_log` table at the same time, choose INSIGHTS,TABLE. To only use the `mysql.slow_log` table, choose TABLE. To silence slow logs, choose NONE.
         /// </summary>
         public readonly string? LogOutput;
         /// <summary>
-        /// The SlowQueryLogs work as SQL statements that take more than LongQueryTime seconds to execute. Example: `10`.
+        /// The `SlowQueryLogs` work as SQL statements that take more than `LongQueryTime` seconds to execute. Requests to set this below `0.05` seconds are rejected. Lower values log almost every statement, which can fill the disk, and AI Insights ignores queries under 50 ms. Example: `10`.
         /// </summary>
         public readonly double? LongQueryTime;
         /// <summary>
@@ -178,7 +206,7 @@ namespace Pulumi.Aiven.Outputs
         /// </summary>
         public readonly int? MaxExecutionTime;
         /// <summary>
-        /// Limits the size of internal in-memory tables. Also set tmp_table_size. Default is 16777216 (16M).
+        /// Limits the size of internal in-memory tables. Also set `TmpTableSize`. Default is 16777216 (16M).
         /// </summary>
         public readonly int? MaxHeapTableSize;
         /// <summary>
@@ -186,7 +214,7 @@ namespace Pulumi.Aiven.Outputs
         /// </summary>
         public readonly int? MaxSeeksForKey;
         /// <summary>
-        /// The maximum number of simultaneous connections permitted to any single user account. 0, the default, means no per-account limit. Any other value must be at least 10 below max_connections, so that monitoring and your own admin sessions can still connect when an application saturates its own limit. Aiven's replication and management connections are unaffected however low you set this. Example: `50`.
+        /// The maximum number of simultaneous connections permitted to any single user account. 0, the default, means no per-account limit. Any other value must be at least 10 below `MaxConnections`, so that monitoring and your own admin sessions can still connect when an application saturates its own limit. Aiven's replication and management connections are unaffected however low you set this. Example: `50`.
         /// </summary>
         public readonly int? MaxUserConnections;
         /// <summary>
@@ -214,7 +242,7 @@ namespace Pulumi.Aiven.Outputs
         /// </summary>
         public readonly string? OptimizerSwitch;
         /// <summary>
-        /// The number of rows per thread in the EventsStatementsHistory table. Changing this parameter will lead to a restart of the MySQL service.
+        /// The number of rows per thread in the `EventsStatementsHistory` table. Changing this parameter will lead to a restart of the MySQL service.
         /// </summary>
         public readonly int? PerformanceSchemaEventsStatementsHistorySize;
         /// <summary>
@@ -222,7 +250,11 @@ namespace Pulumi.Aiven.Outputs
         /// </summary>
         public readonly int? RelayLogSpaceLimit;
         /// <summary>
-        /// Slow query log enables capturing of slow queries. Setting SlowQueryLog to false also truncates the mysql.slow_log table.
+        /// The number of schema definition objects the data dictionary object cache can hold. Raise it above the number of schemas on the service to keep their definitions in memory. Each cached definition uses a small amount of memory, and the cache never holds more than the service's own schemas, so a high value costs nothing extra on a service with few schemas. Default is 256. Example: `4000`.
+        /// </summary>
+        public readonly int? SchemaDefinitionCache;
+        /// <summary>
+        /// Slow query log enables capturing of slow queries. Setting `SlowQueryLog` to false also truncates the `mysql.slow_log` table.
         /// </summary>
         public readonly bool? SlowQueryLog;
         /// <summary>
@@ -238,7 +270,11 @@ namespace Pulumi.Aiven.Outputs
         /// </summary>
         public readonly bool? SqlRequirePrimaryKey;
         /// <summary>
-        /// Limits the size of internal in-memory tables. Also set max_heap_table_size. Default is 16777216 (16M).
+        /// The number of tablespace definition objects the data dictionary object cache can hold. Each InnoDB table stored in its own file is a separate tablespace, so raise it above the number of tables on the service to keep their tablespace definitions in memory. Each cached definition uses a small amount of memory, and the cache never holds more than the service's own tables, so a high value costs nothing extra on a service with few tables. Default is 256. Example: `10000`.
+        /// </summary>
+        public readonly int? TablespaceDefinitionCache;
+        /// <summary>
+        /// Limits the size of internal in-memory tables. Also set `MaxHeapTableSize`. Default is 16777216 (16M).
         /// </summary>
         public readonly int? TmpTableSize;
         /// <summary>
@@ -254,6 +290,8 @@ namespace Pulumi.Aiven.Outputs
         private GetMySqlMysqlUserConfigMysqlResult(
             bool? automaticSpPrivileges,
 
+            string? collationServer,
+
             int? connectTimeout,
 
             string? defaultTimeZone,
@@ -264,6 +302,8 @@ namespace Pulumi.Aiven.Outputs
 
             int? eqRangeIndexDiveLimit,
 
+            string? eventScheduler,
+
             int? groupConcatMaxLen,
 
             int? informationSchemaStatsExpiry,
@@ -272,7 +312,11 @@ namespace Pulumi.Aiven.Outputs
 
             int? innodbChangeBufferMaxSize,
 
+            string? innodbChangeBuffering,
+
             int? innodbFlushNeighbors,
+
+            int? innodbFtCacheSize,
 
             bool? innodbFtEnableStopword,
 
@@ -285,6 +329,10 @@ namespace Pulumi.Aiven.Outputs
             int? innodbFtResultCacheLimit,
 
             string? innodbFtServerStopwordTable,
+
+            int? innodbFtSortPllDegree,
+
+            int? innodbFtTotalCacheSize,
 
             string? innodbFtUserStopwordTable,
 
@@ -313,6 +361,8 @@ namespace Pulumi.Aiven.Outputs
             int? innodbReadIoThreads,
 
             bool? innodbRollbackOnTimeout,
+
+            int? innodbSortBufferSize,
 
             int? innodbThreadConcurrency,
 
@@ -356,6 +406,8 @@ namespace Pulumi.Aiven.Outputs
 
             int? relayLogSpaceLimit,
 
+            int? schemaDefinitionCache,
+
             bool? slowQueryLog,
 
             int? sortBufferSize,
@@ -364,6 +416,8 @@ namespace Pulumi.Aiven.Outputs
 
             bool? sqlRequirePrimaryKey,
 
+            int? tablespaceDefinitionCache,
+
             int? tmpTableSize,
 
             int? waitTimeout,
@@ -371,22 +425,28 @@ namespace Pulumi.Aiven.Outputs
             bool? windowingUseHighPrecision)
         {
             AutomaticSpPrivileges = automaticSpPrivileges;
+            CollationServer = collationServer;
             ConnectTimeout = connectTimeout;
             DefaultTimeZone = defaultTimeZone;
             DivPrecisionIncrement = divPrecisionIncrement;
             EndMarkersInJson = endMarkersInJson;
             EqRangeIndexDiveLimit = eqRangeIndexDiveLimit;
+            EventScheduler = eventScheduler;
             GroupConcatMaxLen = groupConcatMaxLen;
             InformationSchemaStatsExpiry = informationSchemaStatsExpiry;
             InnodbAdaptiveHashIndex = innodbAdaptiveHashIndex;
             InnodbChangeBufferMaxSize = innodbChangeBufferMaxSize;
+            InnodbChangeBuffering = innodbChangeBuffering;
             InnodbFlushNeighbors = innodbFlushNeighbors;
+            InnodbFtCacheSize = innodbFtCacheSize;
             InnodbFtEnableStopword = innodbFtEnableStopword;
             InnodbFtMaxTokenSize = innodbFtMaxTokenSize;
             InnodbFtMinTokenSize = innodbFtMinTokenSize;
             InnodbFtNumWordOptimize = innodbFtNumWordOptimize;
             InnodbFtResultCacheLimit = innodbFtResultCacheLimit;
             InnodbFtServerStopwordTable = innodbFtServerStopwordTable;
+            InnodbFtSortPllDegree = innodbFtSortPllDegree;
+            InnodbFtTotalCacheSize = innodbFtTotalCacheSize;
             InnodbFtUserStopwordTable = innodbFtUserStopwordTable;
             InnodbIoCapacity = innodbIoCapacity;
             InnodbIoCapacityMax = innodbIoCapacityMax;
@@ -401,6 +461,7 @@ namespace Pulumi.Aiven.Outputs
             InnodbPrintAllDeadlocks = innodbPrintAllDeadlocks;
             InnodbReadIoThreads = innodbReadIoThreads;
             InnodbRollbackOnTimeout = innodbRollbackOnTimeout;
+            InnodbSortBufferSize = innodbSortBufferSize;
             InnodbThreadConcurrency = innodbThreadConcurrency;
             InnodbWriteIoThreads = innodbWriteIoThreads;
             InteractiveTimeout = interactiveTimeout;
@@ -422,10 +483,12 @@ namespace Pulumi.Aiven.Outputs
             OptimizerSwitch = optimizerSwitch;
             PerformanceSchemaEventsStatementsHistorySize = performanceSchemaEventsStatementsHistorySize;
             RelayLogSpaceLimit = relayLogSpaceLimit;
+            SchemaDefinitionCache = schemaDefinitionCache;
             SlowQueryLog = slowQueryLog;
             SortBufferSize = sortBufferSize;
             SqlMode = sqlMode;
             SqlRequirePrimaryKey = sqlRequirePrimaryKey;
+            TablespaceDefinitionCache = tablespaceDefinitionCache;
             TmpTableSize = tmpTableSize;
             WaitTimeout = waitTimeout;
             WindowingUseHighPrecision = windowingUseHighPrecision;

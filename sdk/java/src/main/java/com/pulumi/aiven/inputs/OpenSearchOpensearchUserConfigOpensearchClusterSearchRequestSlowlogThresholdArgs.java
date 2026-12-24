@@ -16,14 +16,14 @@ public final class OpenSearchOpensearchUserConfigOpensearchClusterSearchRequestS
     public static final OpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdArgs Empty = new OpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdArgs();
 
     /**
-     * Debug threshold for total request took time. The value should be in the form count and unit, where unit one of (s,m,h,d,nanos,ms,micros) or -1. Default is -1.
+     * Debug threshold for total request took time. The value should be in the form count and unit, where unit one of (s,m,h,d,nanos,ms,micros) or `-1`. Default is `-1`.
      * 
      */
     @Import(name="debug")
     private @Nullable Output<String> debug;
 
     /**
-     * @return Debug threshold for total request took time. The value should be in the form count and unit, where unit one of (s,m,h,d,nanos,ms,micros) or -1. Default is -1.
+     * @return Debug threshold for total request took time. The value should be in the form count and unit, where unit one of (s,m,h,d,nanos,ms,micros) or `-1`. Default is `-1`.
      * 
      */
     public Optional<Output<String>> debug() {
@@ -31,14 +31,14 @@ public final class OpenSearchOpensearchUserConfigOpensearchClusterSearchRequestS
     }
 
     /**
-     * Info threshold for total request took time. The value should be in the form count and unit, where unit one of (s,m,h,d,nanos,ms,micros) or -1. Default is -1.
+     * Info threshold for total request took time. The value should be in the form count and unit, where unit one of (s,m,h,d,nanos,ms,micros) or `-1`. Default is `-1`.
      * 
      */
     @Import(name="info")
     private @Nullable Output<String> info;
 
     /**
-     * @return Info threshold for total request took time. The value should be in the form count and unit, where unit one of (s,m,h,d,nanos,ms,micros) or -1. Default is -1.
+     * @return Info threshold for total request took time. The value should be in the form count and unit, where unit one of (s,m,h,d,nanos,ms,micros) or `-1`. Default is `-1`.
      * 
      */
     public Optional<Output<String>> info() {
@@ -46,14 +46,14 @@ public final class OpenSearchOpensearchUserConfigOpensearchClusterSearchRequestS
     }
 
     /**
-     * Trace threshold for total request took time. The value should be in the form count and unit, where unit one of (s,m,h,d,nanos,ms,micros) or -1. Default is -1.
+     * Trace threshold for total request took time. The value should be in the form count and unit, where unit one of (s,m,h,d,nanos,ms,micros) or `-1`. Default is `-1`.
      * 
      */
     @Import(name="trace")
     private @Nullable Output<String> trace;
 
     /**
-     * @return Trace threshold for total request took time. The value should be in the form count and unit, where unit one of (s,m,h,d,nanos,ms,micros) or -1. Default is -1.
+     * @return Trace threshold for total request took time. The value should be in the form count and unit, where unit one of (s,m,h,d,nanos,ms,micros) or `-1`. Default is `-1`.
      * 
      */
     public Optional<Output<String>> trace() {
@@ -61,14 +61,14 @@ public final class OpenSearchOpensearchUserConfigOpensearchClusterSearchRequestS
     }
 
     /**
-     * Warning threshold for total request took time. The value should be in the form count and unit, where unit one of (s,m,h,d,nanos,ms,micros) or -1. Default is -1.
+     * Warning threshold for total request took time. The value should be in the form count and unit, where unit one of (s,m,h,d,nanos,ms,micros) or `-1`. Default is `-1`.
      * 
      */
     @Import(name="warn")
     private @Nullable Output<String> warn;
 
     /**
-     * @return Warning threshold for total request took time. The value should be in the form count and unit, where unit one of (s,m,h,d,nanos,ms,micros) or -1. Default is -1.
+     * @return Warning threshold for total request took time. The value should be in the form count and unit, where unit one of (s,m,h,d,nanos,ms,micros) or `-1`. Default is `-1`.
      * 
      */
     public Optional<Output<String>> warn() {
@@ -103,7 +103,7 @@ public final class OpenSearchOpensearchUserConfigOpensearchClusterSearchRequestS
         }
 
         /**
-         * @param debug Debug threshold for total request took time. The value should be in the form count and unit, where unit one of (s,m,h,d,nanos,ms,micros) or -1. Default is -1.
+         * @param debug Debug threshold for total request took time. The value should be in the form count and unit, where unit one of (s,m,h,d,nanos,ms,micros) or `-1`. Default is `-1`.
          * 
          * @return builder
          * 
@@ -114,7 +114,7 @@ public final class OpenSearchOpensearchUserConfigOpensearchClusterSearchRequestS
         }
 
         /**
-         * @param debug Debug threshold for total request took time. The value should be in the form count and unit, where unit one of (s,m,h,d,nanos,ms,micros) or -1. Default is -1.
+         * @param debug Debug threshold for total request took time. The value should be in the form count and unit, where unit one of (s,m,h,d,nanos,ms,micros) or `-1`. Default is `-1`.
          * 
          * @return builder
          * 
@@ -124,7 +124,7 @@ public final class OpenSearchOpensearchUserConfigOpensearchClusterSearchRequestS
         }
 
         /**
-         * @param info Info threshold for total request took time. The value should be in the form count and unit, where unit one of (s,m,h,d,nanos,ms,micros) or -1. Default is -1.
+         * @param info Info threshold for total request took time. The value should be in the form count and unit, where unit one of (s,m,h,d,nanos,ms,micros) or `-1`. Default is `-1`.
          * 
          * @return builder
          * 
@@ -135,7 +135,7 @@ public final class OpenSearchOpensearchUserConfigOpensearchClusterSearchRequestS
         }
 
         /**
-         * @param info Info threshold for total request took time. The value should be in the form count and unit, where unit one of (s,m,h,d,nanos,ms,micros) or -1. Default is -1.
+         * @param info Info threshold for total request took time. The value should be in the form count and unit, where unit one of (s,m,h,d,nanos,ms,micros) or `-1`. Default is `-1`.
          * 
          * @return builder
          * 
@@ -145,7 +145,7 @@ public final class OpenSearchOpensearchUserConfigOpensearchClusterSearchRequestS
         }
 
         /**
-         * @param trace Trace threshold for total request took time. The value should be in the form count and unit, where unit one of (s,m,h,d,nanos,ms,micros) or -1. Default is -1.
+         * @param trace Trace threshold for total request took time. The value should be in the form count and unit, where unit one of (s,m,h,d,nanos,ms,micros) or `-1`. Default is `-1`.
          * 
          * @return builder
          * 
@@ -156,7 +156,7 @@ public final class OpenSearchOpensearchUserConfigOpensearchClusterSearchRequestS
         }
 
         /**
-         * @param trace Trace threshold for total request took time. The value should be in the form count and unit, where unit one of (s,m,h,d,nanos,ms,micros) or -1. Default is -1.
+         * @param trace Trace threshold for total request took time. The value should be in the form count and unit, where unit one of (s,m,h,d,nanos,ms,micros) or `-1`. Default is `-1`.
          * 
          * @return builder
          * 
@@ -166,7 +166,7 @@ public final class OpenSearchOpensearchUserConfigOpensearchClusterSearchRequestS
         }
 
         /**
-         * @param warn Warning threshold for total request took time. The value should be in the form count and unit, where unit one of (s,m,h,d,nanos,ms,micros) or -1. Default is -1.
+         * @param warn Warning threshold for total request took time. The value should be in the form count and unit, where unit one of (s,m,h,d,nanos,ms,micros) or `-1`. Default is `-1`.
          * 
          * @return builder
          * 
@@ -177,7 +177,7 @@ public final class OpenSearchOpensearchUserConfigOpensearchClusterSearchRequestS
         }
 
         /**
-         * @param warn Warning threshold for total request took time. The value should be in the form count and unit, where unit one of (s,m,h,d,nanos,ms,micros) or -1. Default is -1.
+         * @param warn Warning threshold for total request took time. The value should be in the form count and unit, where unit one of (s,m,h,d,nanos,ms,micros) or `-1`. Default is `-1`.
          * 
          * @return builder
          * 

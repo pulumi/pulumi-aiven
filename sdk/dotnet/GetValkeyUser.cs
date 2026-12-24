@@ -162,7 +162,7 @@ namespace Pulumi.Aiven
         /// </summary>
         public readonly string Password;
         /// <summary>
-        /// The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. 'unknown' is reported when the hash is missing or uses an unrecognised format. The possible values are `Md5`, `scram-sha-256` and `Unknown`.
+        /// The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. `Unknown` is reported when the hash is missing or uses an unrecognised format. The possible values are `Md5`, `scram-sha-256` and `Unknown`.
         /// </summary>
         public readonly string PasswordEncryptionType;
         /// <summary>
@@ -195,6 +195,10 @@ namespace Pulumi.Aiven
         /// </summary>
         public readonly ImmutableArray<string> ValkeyAclCommands;
         /// <summary>
+        /// Database ids the user can access. Requires Valkey `9.1` or later. Leave empty to grant all databases, or set the only item to `Alldbs` to grant all databases or `Resetdbs` to grant none.
+        /// </summary>
+        public readonly ImmutableArray<string> ValkeyAclDatabases;
+        /// <summary>
         /// Key access rules. Entries are defined as standard glob patterns. The field is required with `ValkeyAclCategories` and `ValkeyAclCommands`.
         /// </summary>
         public readonly ImmutableArray<string> ValkeyAclKeys;
@@ -223,6 +227,8 @@ namespace Pulumi.Aiven
 
             ImmutableArray<string> valkeyAclCommands,
 
+            ImmutableArray<string> valkeyAclDatabases,
+
             ImmutableArray<string> valkeyAclKeys)
         {
             Id = id;
@@ -236,6 +242,7 @@ namespace Pulumi.Aiven
             ValkeyAclCategories = valkeyAclCategories;
             ValkeyAclChannels = valkeyAclChannels;
             ValkeyAclCommands = valkeyAclCommands;
+            ValkeyAclDatabases = valkeyAclDatabases;
             ValkeyAclKeys = valkeyAclKeys;
         }
     }

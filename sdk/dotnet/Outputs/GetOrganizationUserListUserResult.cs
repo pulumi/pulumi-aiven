@@ -26,11 +26,15 @@ namespace Pulumi.Aiven.Outputs
         /// </summary>
         public readonly string LastActivityTime;
         /// <summary>
+        /// An enumeration. The possible values are `Active`, `Deactivated` and `Deleted`.
+        /// </summary>
+        public readonly string State;
+        /// <summary>
         /// User ID.
         /// </summary>
         public readonly string UserId;
         /// <summary>
-        /// OrganizationUserInfo.
+        /// OrganizationUserInfo
         /// </summary>
         public readonly ImmutableArray<Outputs.GetOrganizationUserListUserUserInfoResult> UserInfos;
 
@@ -42,6 +46,8 @@ namespace Pulumi.Aiven.Outputs
 
             string lastActivityTime,
 
+            string state,
+
             string userId,
 
             ImmutableArray<Outputs.GetOrganizationUserListUserUserInfoResult> userInfos)
@@ -49,6 +55,7 @@ namespace Pulumi.Aiven.Outputs
             IsSuperAdmin = isSuperAdmin;
             JoinTime = joinTime;
             LastActivityTime = lastActivityTime;
+            State = state;
             UserId = userId;
             UserInfos = userInfos;
         }

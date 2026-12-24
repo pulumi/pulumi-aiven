@@ -13,38 +13,38 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ServiceIntegrationEndpointExternalAzureBlobStorageUserConfig {
     /**
-     * @return Blob path. Example: `path/to/blob/file.csv`.
+     * @return Blob path. Maximum length: `1024`. Example: `path/to/blob/file.csv`.
      * 
      */
     private @Nullable String blobPath;
     /**
-     * @return Azure Blob Storage connection string. Example: `AccountName=IDENT;AccountKey=SECRET`.
+     * @return Azure Blob Storage connection string. Maximum length: `4096`. Must match pattern: `^([a-zA-Z0-9]+)=([^;]+)(?:;([a-zA-Z0-9]+)=([^;]+))*(;)?$`. Example: `AccountName=IDENT;AccountKey=SECRET`.
      * 
      */
     private String connectionString;
     /**
-     * @return Container. Example: `container-dev`.
+     * @return Container. Maximum length: `256`. Example: `container-dev`.
      * 
      */
     private String container;
 
     private ServiceIntegrationEndpointExternalAzureBlobStorageUserConfig() {}
     /**
-     * @return Blob path. Example: `path/to/blob/file.csv`.
+     * @return Blob path. Maximum length: `1024`. Example: `path/to/blob/file.csv`.
      * 
      */
     public Optional<String> blobPath() {
         return Optional.ofNullable(this.blobPath);
     }
     /**
-     * @return Azure Blob Storage connection string. Example: `AccountName=IDENT;AccountKey=SECRET`.
+     * @return Azure Blob Storage connection string. Maximum length: `4096`. Must match pattern: `^([a-zA-Z0-9]+)=([^;]+)(?:;([a-zA-Z0-9]+)=([^;]+))*(;)?$`. Example: `AccountName=IDENT;AccountKey=SECRET`.
      * 
      */
     public String connectionString() {
         return this.connectionString;
     }
     /**
-     * @return Container. Example: `container-dev`.
+     * @return Container. Maximum length: `256`. Example: `container-dev`.
      * 
      */
     public String container() {

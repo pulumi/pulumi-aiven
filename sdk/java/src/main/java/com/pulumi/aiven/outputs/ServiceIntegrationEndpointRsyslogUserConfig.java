@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ServiceIntegrationEndpointRsyslogUserConfig {
     /**
-     * @return PEM encoded CA certificate. Example: `-----BEGIN CERTIFICATE-----
+     * @return PEM encoded CA certificate. Maximum length: `16384`. Example: `-----BEGIN CERTIFICATE-----
      * ...
      * -----END CERTIFICATE-----
      * `.
@@ -23,7 +23,7 @@ public final class ServiceIntegrationEndpointRsyslogUserConfig {
      */
     private @Nullable String ca;
     /**
-     * @return PEM encoded client certificate. Example: `-----BEGIN CERTIFICATE-----
+     * @return PEM encoded client certificate. Maximum length: `16384`. Example: `-----BEGIN CERTIFICATE-----
      * ...
      * -----END CERTIFICATE-----
      * `.
@@ -31,17 +31,17 @@ public final class ServiceIntegrationEndpointRsyslogUserConfig {
      */
     private @Nullable String cert;
     /**
-     * @return When true, embedded newlines in a log message are escaped so a multi-line record (e.g. a stack trace) is delivered as one complete log entry. Useful for newline-delimited cloud log intakes that drop continuation lines. Default: `false`.
+     * @return Escape embedded newlines so a multi-line record (e.g. a stack trace) is delivered as one complete log entry. Enabled by default. Set to false if the receiving server expects raw newlines in messages. The default value is `true`.
      * 
      */
     private @Nullable Boolean escapeNewlines;
     /**
-     * @return Enum: `custom`, `rfc3164`, `rfc5424`. Message format. Default: `rfc5424`.
+     * @return Message format. The possible values are `custom`, `rfc3164` and `rfc5424`. The default value is `rfc5424`.
      * 
      */
     private String format;
     /**
-     * @return PEM encoded client key. Example: `-----BEGIN PRIVATE KEY-----
+     * @return PEM encoded client key. Maximum length: `16384`. Example: `-----BEGIN PRIVATE KEY-----
      * ...
      * -----END PRIVATE KEY-----
      * `.
@@ -49,39 +49,44 @@ public final class ServiceIntegrationEndpointRsyslogUserConfig {
      */
     private @Nullable String key;
     /**
-     * @return Custom syslog message format. Example: `&lt;%pri%&gt;%timestamp:::date-rfc3339% %HOSTNAME% %app-name% %msg%`.
+     * @return Custom syslog message format. Length must be between `1` and `512`. Must match pattern: `^[ -~&#92;t]+$`. Example: `&lt;%pri%&gt;%timestamp:::date-rfc3339% %HOSTNAME% %app-name% %msg%`.
      * 
      */
     private @Nullable String logline;
     /**
-     * @return Rsyslog max message size. Default: `8192`.
+     * @return Rsyslog max message size. Value must be between `2048` and `2147483647`. The default value is `8192`.
      * 
      */
     private @Nullable Integer maxMessageSize;
     /**
-     * @return Rsyslog server port. Default: `514`.
+     * @return Frame each log message with its length prefix (RFC 6587 section `3.4.1`) so multi-line records arrive whole at receivers that support it. Only enable it if the receiver supports octet-counted framing (for example rsyslog or syslog-ng); other receivers cannot parse the length prefix. Disabled by default. When enabled, it takes precedence over `escapeNewlines`. The default value is `false`.
+     * 
+     */
+    private @Nullable Boolean octetCountedFraming;
+    /**
+     * @return Rsyslog server port. Value must be between `1` and `65535`. The default value is `514`.
      * 
      */
     private Integer port;
     /**
-     * @return Structured data block for log message. Example: `TOKEN tag=&#34;LiteralValue&#34;`.
+     * @return Structured data block for log message. Maximum length: `1024`. Example: `TOKEN tag=&#34;LiteralValue&#34;`.
      * 
      */
     private @Nullable String sd;
     /**
-     * @return Rsyslog server IP address or hostname. Example: `logs.example.com`.
+     * @return Rsyslog server IP address or hostname. Length must be between `4` and `255`. Example: `logs.example.com`.
      * 
      */
     private String server;
     /**
-     * @return Require TLS. Default: `true`.
+     * @return Require TLS. The default value is `true`.
      * 
      */
     private Boolean tls;
 
     private ServiceIntegrationEndpointRsyslogUserConfig() {}
     /**
-     * @return PEM encoded CA certificate. Example: `-----BEGIN CERTIFICATE-----
+     * @return PEM encoded CA certificate. Maximum length: `16384`. Example: `-----BEGIN CERTIFICATE-----
      * ...
      * -----END CERTIFICATE-----
      * `.
@@ -91,7 +96,7 @@ public final class ServiceIntegrationEndpointRsyslogUserConfig {
         return Optional.ofNullable(this.ca);
     }
     /**
-     * @return PEM encoded client certificate. Example: `-----BEGIN CERTIFICATE-----
+     * @return PEM encoded client certificate. Maximum length: `16384`. Example: `-----BEGIN CERTIFICATE-----
      * ...
      * -----END CERTIFICATE-----
      * `.
@@ -101,21 +106,21 @@ public final class ServiceIntegrationEndpointRsyslogUserConfig {
         return Optional.ofNullable(this.cert);
     }
     /**
-     * @return When true, embedded newlines in a log message are escaped so a multi-line record (e.g. a stack trace) is delivered as one complete log entry. Useful for newline-delimited cloud log intakes that drop continuation lines. Default: `false`.
+     * @return Escape embedded newlines so a multi-line record (e.g. a stack trace) is delivered as one complete log entry. Enabled by default. Set to false if the receiving server expects raw newlines in messages. The default value is `true`.
      * 
      */
     public Optional<Boolean> escapeNewlines() {
         return Optional.ofNullable(this.escapeNewlines);
     }
     /**
-     * @return Enum: `custom`, `rfc3164`, `rfc5424`. Message format. Default: `rfc5424`.
+     * @return Message format. The possible values are `custom`, `rfc3164` and `rfc5424`. The default value is `rfc5424`.
      * 
      */
     public String format() {
         return this.format;
     }
     /**
-     * @return PEM encoded client key. Example: `-----BEGIN PRIVATE KEY-----
+     * @return PEM encoded client key. Maximum length: `16384`. Example: `-----BEGIN PRIVATE KEY-----
      * ...
      * -----END PRIVATE KEY-----
      * `.
@@ -125,42 +130,49 @@ public final class ServiceIntegrationEndpointRsyslogUserConfig {
         return Optional.ofNullable(this.key);
     }
     /**
-     * @return Custom syslog message format. Example: `&lt;%pri%&gt;%timestamp:::date-rfc3339% %HOSTNAME% %app-name% %msg%`.
+     * @return Custom syslog message format. Length must be between `1` and `512`. Must match pattern: `^[ -~&#92;t]+$`. Example: `&lt;%pri%&gt;%timestamp:::date-rfc3339% %HOSTNAME% %app-name% %msg%`.
      * 
      */
     public Optional<String> logline() {
         return Optional.ofNullable(this.logline);
     }
     /**
-     * @return Rsyslog max message size. Default: `8192`.
+     * @return Rsyslog max message size. Value must be between `2048` and `2147483647`. The default value is `8192`.
      * 
      */
     public Optional<Integer> maxMessageSize() {
         return Optional.ofNullable(this.maxMessageSize);
     }
     /**
-     * @return Rsyslog server port. Default: `514`.
+     * @return Frame each log message with its length prefix (RFC 6587 section `3.4.1`) so multi-line records arrive whole at receivers that support it. Only enable it if the receiver supports octet-counted framing (for example rsyslog or syslog-ng); other receivers cannot parse the length prefix. Disabled by default. When enabled, it takes precedence over `escapeNewlines`. The default value is `false`.
+     * 
+     */
+    public Optional<Boolean> octetCountedFraming() {
+        return Optional.ofNullable(this.octetCountedFraming);
+    }
+    /**
+     * @return Rsyslog server port. Value must be between `1` and `65535`. The default value is `514`.
      * 
      */
     public Integer port() {
         return this.port;
     }
     /**
-     * @return Structured data block for log message. Example: `TOKEN tag=&#34;LiteralValue&#34;`.
+     * @return Structured data block for log message. Maximum length: `1024`. Example: `TOKEN tag=&#34;LiteralValue&#34;`.
      * 
      */
     public Optional<String> sd() {
         return Optional.ofNullable(this.sd);
     }
     /**
-     * @return Rsyslog server IP address or hostname. Example: `logs.example.com`.
+     * @return Rsyslog server IP address or hostname. Length must be between `4` and `255`. Example: `logs.example.com`.
      * 
      */
     public String server() {
         return this.server;
     }
     /**
-     * @return Require TLS. Default: `true`.
+     * @return Require TLS. The default value is `true`.
      * 
      */
     public Boolean tls() {
@@ -183,6 +195,7 @@ public final class ServiceIntegrationEndpointRsyslogUserConfig {
         private @Nullable String key;
         private @Nullable String logline;
         private @Nullable Integer maxMessageSize;
+        private @Nullable Boolean octetCountedFraming;
         private Integer port;
         private @Nullable String sd;
         private String server;
@@ -197,6 +210,7 @@ public final class ServiceIntegrationEndpointRsyslogUserConfig {
     	      this.key = defaults.key;
     	      this.logline = defaults.logline;
     	      this.maxMessageSize = defaults.maxMessageSize;
+    	      this.octetCountedFraming = defaults.octetCountedFraming;
     	      this.port = defaults.port;
     	      this.sd = defaults.sd;
     	      this.server = defaults.server;
@@ -248,6 +262,12 @@ public final class ServiceIntegrationEndpointRsyslogUserConfig {
             return this;
         }
         @CustomType.Setter
+        public Builder octetCountedFraming(@Nullable Boolean octetCountedFraming) {
+
+            this.octetCountedFraming = octetCountedFraming;
+            return this;
+        }
+        @CustomType.Setter
         public Builder port(Integer port) {
             if (port == null) {
               throw new MissingRequiredPropertyException("ServiceIntegrationEndpointRsyslogUserConfig", "port");
@@ -286,6 +306,7 @@ public final class ServiceIntegrationEndpointRsyslogUserConfig {
             _resultValue.key = key;
             _resultValue.logline = logline;
             _resultValue.maxMessageSize = maxMessageSize;
+            _resultValue.octetCountedFraming = octetCountedFraming;
             _resultValue.port = port;
             _resultValue.sd = sd;
             _resultValue.server = server;

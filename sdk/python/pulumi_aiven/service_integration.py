@@ -44,19 +44,20 @@ class ServiceIntegrationArgs:
                  rsyslog_user_config: pulumi.Input[Optional['ServiceIntegrationRsyslogUserConfigArgs']] = None,
                  source_endpoint_id: pulumi.Input[Optional[_builtins.str]] = None,
                  source_service_name: pulumi.Input[Optional[_builtins.str]] = None,
-                 source_service_project: pulumi.Input[Optional[_builtins.str]] = None):
+                 source_service_project: pulumi.Input[Optional[_builtins.str]] = None,
+                 timeouts: pulumi.Input[Optional['ServiceIntegrationTimeoutsArgs']] = None):
         """
         The set of arguments for constructing a ServiceIntegration resource.
 
-        :param pulumi.Input[_builtins.str] integration_type: Type of the service integration. The possible values are `alert_triage_kafka`, `alertmanager`, `autoscaler`, `caching`, `clickhouse_credentials`, `clickhouse_kafka`, `clickhouse_postgresql`, `dashboard`, `datadog`, `datahub_metadata_ingestion`, `datasource`, `disaster_recovery`, `external_aws_cloudwatch_logs`, `external_aws_cloudwatch_metrics`, `external_elasticsearch_logs`, `external_google_cloud_logging`, `external_opensearch_logs`, `flink`, `flink_external_bigquery`, `flink_external_kafka`, `flink_external_postgresql`, `internal_connectivity`, `jolokia`, `kafka_connect`, `kafka_connect_postgresql`, `kafka_logs`, `kafka_mirrormaker`, `logs`, `metrics`, `opensearch_cross_cluster_replication`, `opensearch_cross_cluster_search`, `opentelemetry`, `pg_for_analytics_credentials`, `postgresql_clickhouse_cdc`, `prometheus`, `read_replica`, `rsyslog`, `schema_registry_proxy`, `service_composition`, `stresstester`, `thanos_distributed_query`, `thanos_migrate`, `thanos_object_storage`, `thanoscompactor`, `thanosquery`, `thanosruler`, `thanosstore`, `vector` and `vmalert`.
-        :param pulumi.Input[_builtins.str] project: Project the integration belongs to.
+        :param pulumi.Input[_builtins.str] integration_type: Service integration type. The possible values are `alert_triage_kafka`, `alertmanager`, `autoscaler`, `caching`, `clickhouse_credentials`, `clickhouse_kafka`, `clickhouse_postgresql`, `context_catalog_postgresql`, `dashboard`, `datadog`, `datahub_metadata_ingestion`, `datasource`, `disaster_recovery`, `external_aws_cloudwatch_logs`, `external_aws_cloudwatch_metrics`, `external_elasticsearch_logs`, `external_google_cloud_logging`, `external_opensearch_logs`, `flink`, `flink_external_bigquery`, `flink_external_kafka`, `flink_external_postgresql`, `internal_connectivity`, `jolokia`, `kafka_connect`, `kafka_connect_postgresql`, `kafka_logs`, `kafka_mirrormaker`, `logs`, `metrics`, `opensearch_cross_cluster_replication`, `opensearch_cross_cluster_search`, `opentelemetry`, `pg_for_analytics_credentials`, `postgresql_clickhouse_cdc`, `prometheus`, `read_replica`, `rsyslog`, `schema_registry_proxy`, `service_composition`, `stresstester`, `thanos_distributed_query`, `thanos_migrate`, `thanos_object_storage`, `thanoscompactor`, `thanosquery`, `thanosruler`, `thanosstore`, `vector` and `vmalert`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] project: Project name. Changing this property forces recreation of the resource.
         :param pulumi.Input['ServiceIntegrationClickhouseCredentialsUserConfigArgs'] clickhouse_credentials_user_config: ClickhouseCredentials user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         :param pulumi.Input['ServiceIntegrationClickhouseKafkaUserConfigArgs'] clickhouse_kafka_user_config: ClickhouseKafka user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         :param pulumi.Input['ServiceIntegrationClickhousePostgresqlUserConfigArgs'] clickhouse_postgresql_user_config: ClickhousePostgresql user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         :param pulumi.Input['ServiceIntegrationDatadogUserConfigArgs'] datadog_user_config: Datadog user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
-        :param pulumi.Input[_builtins.str] destination_endpoint_id: Destination endpoint for the integration.
-        :param pulumi.Input[_builtins.str] destination_service_name: Destination service for the integration.
-        :param pulumi.Input[_builtins.str] destination_service_project: Destination service project name
+        :param pulumi.Input[_builtins.str] destination_endpoint_id: Integration destination endpoint ID. The field conflicts with `destination_service_name`. Maximum length: `100`. Must match pattern: `^[a-zA-Z0-9_-]*/[a-zA-Z0-9_-]*$`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] destination_service_name: Destination service name. Maximum length: `64`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] destination_service_project: Destination service project name. Defaults to `project`. Maximum length: `63`. Changing this property forces recreation of the resource.
         :param pulumi.Input['ServiceIntegrationExternalAwsCloudwatchLogsUserConfigArgs'] external_aws_cloudwatch_logs_user_config: ExternalAwsCloudwatchLogs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         :param pulumi.Input['ServiceIntegrationExternalAwsCloudwatchMetricsUserConfigArgs'] external_aws_cloudwatch_metrics_user_config: ExternalAwsCloudwatchMetrics user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         :param pulumi.Input['ServiceIntegrationExternalElasticsearchLogsUserConfigArgs'] external_elasticsearch_logs_user_config: ExternalElasticsearchLogs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
@@ -69,9 +70,9 @@ class ServiceIntegrationArgs:
         :param pulumi.Input['ServiceIntegrationMetricsUserConfigArgs'] metrics_user_config: Metrics user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         :param pulumi.Input['ServiceIntegrationPrometheusUserConfigArgs'] prometheus_user_config: Prometheus user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         :param pulumi.Input['ServiceIntegrationRsyslogUserConfigArgs'] rsyslog_user_config: Rsyslog user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
-        :param pulumi.Input[_builtins.str] source_endpoint_id: Source endpoint for the integration.
-        :param pulumi.Input[_builtins.str] source_service_name: Source service for the integration (if any)
-        :param pulumi.Input[_builtins.str] source_service_project: Source service project name
+        :param pulumi.Input[_builtins.str] source_endpoint_id: Integration source endpoint ID. The field conflicts with `source_service_name`. Maximum length: `100`. Must match pattern: `^[a-zA-Z0-9_-]*/[a-zA-Z0-9_-]*$`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] source_service_name: Source service name. Maximum length: `64`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] source_service_project: Source service project name. Defaults to `project`. Maximum length: `63`. Changing this property forces recreation of the resource.
         """
         pulumi.set(__self__, "integration_type", integration_type)
         pulumi.set(__self__, "project", project)
@@ -119,12 +120,14 @@ class ServiceIntegrationArgs:
             pulumi.set(__self__, "source_service_name", source_service_name)
         if source_service_project is not None:
             pulumi.set(__self__, "source_service_project", source_service_project)
+        if timeouts is not None:
+            pulumi.set(__self__, "timeouts", timeouts)
 
     @_builtins.property
     @pulumi.getter(name="integrationType")
     def integration_type(self) -> pulumi.Input[_builtins.str]:
         """
-        Type of the service integration. The possible values are `alert_triage_kafka`, `alertmanager`, `autoscaler`, `caching`, `clickhouse_credentials`, `clickhouse_kafka`, `clickhouse_postgresql`, `dashboard`, `datadog`, `datahub_metadata_ingestion`, `datasource`, `disaster_recovery`, `external_aws_cloudwatch_logs`, `external_aws_cloudwatch_metrics`, `external_elasticsearch_logs`, `external_google_cloud_logging`, `external_opensearch_logs`, `flink`, `flink_external_bigquery`, `flink_external_kafka`, `flink_external_postgresql`, `internal_connectivity`, `jolokia`, `kafka_connect`, `kafka_connect_postgresql`, `kafka_logs`, `kafka_mirrormaker`, `logs`, `metrics`, `opensearch_cross_cluster_replication`, `opensearch_cross_cluster_search`, `opentelemetry`, `pg_for_analytics_credentials`, `postgresql_clickhouse_cdc`, `prometheus`, `read_replica`, `rsyslog`, `schema_registry_proxy`, `service_composition`, `stresstester`, `thanos_distributed_query`, `thanos_migrate`, `thanos_object_storage`, `thanoscompactor`, `thanosquery`, `thanosruler`, `thanosstore`, `vector` and `vmalert`.
+        Service integration type. The possible values are `alert_triage_kafka`, `alertmanager`, `autoscaler`, `caching`, `clickhouse_credentials`, `clickhouse_kafka`, `clickhouse_postgresql`, `context_catalog_postgresql`, `dashboard`, `datadog`, `datahub_metadata_ingestion`, `datasource`, `disaster_recovery`, `external_aws_cloudwatch_logs`, `external_aws_cloudwatch_metrics`, `external_elasticsearch_logs`, `external_google_cloud_logging`, `external_opensearch_logs`, `flink`, `flink_external_bigquery`, `flink_external_kafka`, `flink_external_postgresql`, `internal_connectivity`, `jolokia`, `kafka_connect`, `kafka_connect_postgresql`, `kafka_logs`, `kafka_mirrormaker`, `logs`, `metrics`, `opensearch_cross_cluster_replication`, `opensearch_cross_cluster_search`, `opentelemetry`, `pg_for_analytics_credentials`, `postgresql_clickhouse_cdc`, `prometheus`, `read_replica`, `rsyslog`, `schema_registry_proxy`, `service_composition`, `stresstester`, `thanos_distributed_query`, `thanos_migrate`, `thanos_object_storage`, `thanoscompactor`, `thanosquery`, `thanosruler`, `thanosstore`, `vector` and `vmalert`. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "integration_type")
 
@@ -136,7 +139,7 @@ class ServiceIntegrationArgs:
     @pulumi.getter
     def project(self) -> pulumi.Input[_builtins.str]:
         """
-        Project the integration belongs to.
+        Project name. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "project")
 
@@ -196,7 +199,7 @@ class ServiceIntegrationArgs:
     @pulumi.getter(name="destinationEndpointId")
     def destination_endpoint_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Destination endpoint for the integration.
+        Integration destination endpoint ID. The field conflicts with `destination_service_name`. Maximum length: `100`. Must match pattern: `^[a-zA-Z0-9_-]*/[a-zA-Z0-9_-]*$`. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "destination_endpoint_id")
 
@@ -208,7 +211,7 @@ class ServiceIntegrationArgs:
     @pulumi.getter(name="destinationServiceName")
     def destination_service_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Destination service for the integration.
+        Destination service name. Maximum length: `64`. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "destination_service_name")
 
@@ -220,7 +223,7 @@ class ServiceIntegrationArgs:
     @pulumi.getter(name="destinationServiceProject")
     def destination_service_project(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Destination service project name
+        Destination service project name. Defaults to `project`. Maximum length: `63`. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "destination_service_project")
 
@@ -376,7 +379,7 @@ class ServiceIntegrationArgs:
     @pulumi.getter(name="sourceEndpointId")
     def source_endpoint_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Source endpoint for the integration.
+        Integration source endpoint ID. The field conflicts with `source_service_name`. Maximum length: `100`. Must match pattern: `^[a-zA-Z0-9_-]*/[a-zA-Z0-9_-]*$`. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "source_endpoint_id")
 
@@ -388,7 +391,7 @@ class ServiceIntegrationArgs:
     @pulumi.getter(name="sourceServiceName")
     def source_service_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Source service for the integration (if any)
+        Source service name. Maximum length: `64`. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "source_service_name")
 
@@ -400,7 +403,7 @@ class ServiceIntegrationArgs:
     @pulumi.getter(name="sourceServiceProject")
     def source_service_project(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Source service project name
+        Source service project name. Defaults to `project`. Maximum length: `63`. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "source_service_project")
 
@@ -408,17 +411,30 @@ class ServiceIntegrationArgs:
     def source_service_project(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "source_service_project", value)
 
+    @_builtins.property
+    @pulumi.getter
+    def timeouts(self) -> pulumi.Input[Optional['ServiceIntegrationTimeoutsArgs']]:
+        return pulumi.get(self, "timeouts")
+
+    @timeouts.setter
+    def timeouts(self, value: pulumi.Input[Optional['ServiceIntegrationTimeoutsArgs']]):
+        pulumi.set(self, "timeouts", value)
+
 
 @pulumi.input_type
 class _ServiceIntegrationState:
     def __init__(__self__, *,
+                 active: pulumi.Input[Optional[_builtins.bool]] = None,
                  clickhouse_credentials_user_config: pulumi.Input[Optional['ServiceIntegrationClickhouseCredentialsUserConfigArgs']] = None,
                  clickhouse_kafka_user_config: pulumi.Input[Optional['ServiceIntegrationClickhouseKafkaUserConfigArgs']] = None,
                  clickhouse_postgresql_user_config: pulumi.Input[Optional['ServiceIntegrationClickhousePostgresqlUserConfigArgs']] = None,
                  datadog_user_config: pulumi.Input[Optional['ServiceIntegrationDatadogUserConfigArgs']] = None,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
                  destination_endpoint_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 destination_endpoint_name: pulumi.Input[Optional[_builtins.str]] = None,
                  destination_service_name: pulumi.Input[Optional[_builtins.str]] = None,
                  destination_service_project: pulumi.Input[Optional[_builtins.str]] = None,
+                 destination_service_type: pulumi.Input[Optional[_builtins.str]] = None,
                  external_aws_cloudwatch_logs_user_config: pulumi.Input[Optional['ServiceIntegrationExternalAwsCloudwatchLogsUserConfigArgs']] = None,
                  external_aws_cloudwatch_metrics_user_config: pulumi.Input[Optional['ServiceIntegrationExternalAwsCloudwatchMetricsUserConfigArgs']] = None,
                  external_elasticsearch_logs_user_config: pulumi.Input[Optional['ServiceIntegrationExternalElasticsearchLogsUserConfigArgs']] = None,
@@ -435,37 +451,48 @@ class _ServiceIntegrationState:
                  prometheus_user_config: pulumi.Input[Optional['ServiceIntegrationPrometheusUserConfigArgs']] = None,
                  rsyslog_user_config: pulumi.Input[Optional['ServiceIntegrationRsyslogUserConfigArgs']] = None,
                  source_endpoint_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 source_endpoint_name: pulumi.Input[Optional[_builtins.str]] = None,
                  source_service_name: pulumi.Input[Optional[_builtins.str]] = None,
-                 source_service_project: pulumi.Input[Optional[_builtins.str]] = None):
+                 source_service_project: pulumi.Input[Optional[_builtins.str]] = None,
+                 source_service_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 timeouts: pulumi.Input[Optional['ServiceIntegrationTimeoutsArgs']] = None):
         """
         Input properties used for looking up and filtering ServiceIntegration resources.
 
+        :param pulumi.Input[_builtins.bool] active: True when integration is active.
         :param pulumi.Input['ServiceIntegrationClickhouseCredentialsUserConfigArgs'] clickhouse_credentials_user_config: ClickhouseCredentials user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         :param pulumi.Input['ServiceIntegrationClickhouseKafkaUserConfigArgs'] clickhouse_kafka_user_config: ClickhouseKafka user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         :param pulumi.Input['ServiceIntegrationClickhousePostgresqlUserConfigArgs'] clickhouse_postgresql_user_config: ClickhousePostgresql user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         :param pulumi.Input['ServiceIntegrationDatadogUserConfigArgs'] datadog_user_config: Datadog user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
-        :param pulumi.Input[_builtins.str] destination_endpoint_id: Destination endpoint for the integration.
-        :param pulumi.Input[_builtins.str] destination_service_name: Destination service for the integration.
-        :param pulumi.Input[_builtins.str] destination_service_project: Destination service project name
+        :param pulumi.Input[_builtins.str] description: Description of the integration.
+        :param pulumi.Input[_builtins.str] destination_endpoint_id: Integration destination endpoint ID. The field conflicts with `destination_service_name`. Maximum length: `100`. Must match pattern: `^[a-zA-Z0-9_-]*/[a-zA-Z0-9_-]*$`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] destination_endpoint_name: Destination endpoint name.
+        :param pulumi.Input[_builtins.str] destination_service_name: Destination service name. Maximum length: `64`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] destination_service_project: Destination service project name. Defaults to `project`. Maximum length: `63`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] destination_service_type: Service type code.
         :param pulumi.Input['ServiceIntegrationExternalAwsCloudwatchLogsUserConfigArgs'] external_aws_cloudwatch_logs_user_config: ExternalAwsCloudwatchLogs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         :param pulumi.Input['ServiceIntegrationExternalAwsCloudwatchMetricsUserConfigArgs'] external_aws_cloudwatch_metrics_user_config: ExternalAwsCloudwatchMetrics user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         :param pulumi.Input['ServiceIntegrationExternalElasticsearchLogsUserConfigArgs'] external_elasticsearch_logs_user_config: ExternalElasticsearchLogs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         :param pulumi.Input['ServiceIntegrationExternalOpensearchLogsUserConfigArgs'] external_opensearch_logs_user_config: ExternalOpensearchLogs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         :param pulumi.Input['ServiceIntegrationFlinkExternalPostgresqlUserConfigArgs'] flink_external_postgresql_user_config: FlinkExternalPostgresql user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
-        :param pulumi.Input[_builtins.str] integration_id: The ID of the Aiven service integration.
-        :param pulumi.Input[_builtins.str] integration_type: Type of the service integration. The possible values are `alert_triage_kafka`, `alertmanager`, `autoscaler`, `caching`, `clickhouse_credentials`, `clickhouse_kafka`, `clickhouse_postgresql`, `dashboard`, `datadog`, `datahub_metadata_ingestion`, `datasource`, `disaster_recovery`, `external_aws_cloudwatch_logs`, `external_aws_cloudwatch_metrics`, `external_elasticsearch_logs`, `external_google_cloud_logging`, `external_opensearch_logs`, `flink`, `flink_external_bigquery`, `flink_external_kafka`, `flink_external_postgresql`, `internal_connectivity`, `jolokia`, `kafka_connect`, `kafka_connect_postgresql`, `kafka_logs`, `kafka_mirrormaker`, `logs`, `metrics`, `opensearch_cross_cluster_replication`, `opensearch_cross_cluster_search`, `opentelemetry`, `pg_for_analytics_credentials`, `postgresql_clickhouse_cdc`, `prometheus`, `read_replica`, `rsyslog`, `schema_registry_proxy`, `service_composition`, `stresstester`, `thanos_distributed_query`, `thanos_migrate`, `thanos_object_storage`, `thanoscompactor`, `thanosquery`, `thanosruler`, `thanosstore`, `vector` and `vmalert`.
+        :param pulumi.Input[_builtins.str] integration_id: Integration ID.
+        :param pulumi.Input[_builtins.str] integration_type: Service integration type. The possible values are `alert_triage_kafka`, `alertmanager`, `autoscaler`, `caching`, `clickhouse_credentials`, `clickhouse_kafka`, `clickhouse_postgresql`, `context_catalog_postgresql`, `dashboard`, `datadog`, `datahub_metadata_ingestion`, `datasource`, `disaster_recovery`, `external_aws_cloudwatch_logs`, `external_aws_cloudwatch_metrics`, `external_elasticsearch_logs`, `external_google_cloud_logging`, `external_opensearch_logs`, `flink`, `flink_external_bigquery`, `flink_external_kafka`, `flink_external_postgresql`, `internal_connectivity`, `jolokia`, `kafka_connect`, `kafka_connect_postgresql`, `kafka_logs`, `kafka_mirrormaker`, `logs`, `metrics`, `opensearch_cross_cluster_replication`, `opensearch_cross_cluster_search`, `opentelemetry`, `pg_for_analytics_credentials`, `postgresql_clickhouse_cdc`, `prometheus`, `read_replica`, `rsyslog`, `schema_registry_proxy`, `service_composition`, `stresstester`, `thanos_distributed_query`, `thanos_migrate`, `thanos_object_storage`, `thanoscompactor`, `thanosquery`, `thanosruler`, `thanosstore`, `vector` and `vmalert`. Changing this property forces recreation of the resource.
         :param pulumi.Input['ServiceIntegrationKafkaConnectUserConfigArgs'] kafka_connect_user_config: KafkaConnect user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         :param pulumi.Input['ServiceIntegrationKafkaLogsUserConfigArgs'] kafka_logs_user_config: KafkaLogs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         :param pulumi.Input['ServiceIntegrationKafkaMirrormakerUserConfigArgs'] kafka_mirrormaker_user_config: KafkaMirrormaker user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         :param pulumi.Input['ServiceIntegrationLogsUserConfigArgs'] logs_user_config: Logs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         :param pulumi.Input['ServiceIntegrationMetricsUserConfigArgs'] metrics_user_config: Metrics user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
-        :param pulumi.Input[_builtins.str] project: Project the integration belongs to.
+        :param pulumi.Input[_builtins.str] project: Project name. Changing this property forces recreation of the resource.
         :param pulumi.Input['ServiceIntegrationPrometheusUserConfigArgs'] prometheus_user_config: Prometheus user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         :param pulumi.Input['ServiceIntegrationRsyslogUserConfigArgs'] rsyslog_user_config: Rsyslog user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
-        :param pulumi.Input[_builtins.str] source_endpoint_id: Source endpoint for the integration.
-        :param pulumi.Input[_builtins.str] source_service_name: Source service for the integration (if any)
-        :param pulumi.Input[_builtins.str] source_service_project: Source service project name
+        :param pulumi.Input[_builtins.str] source_endpoint_id: Integration source endpoint ID. The field conflicts with `source_service_name`. Maximum length: `100`. Must match pattern: `^[a-zA-Z0-9_-]*/[a-zA-Z0-9_-]*$`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] source_endpoint_name: Source endpoint name.
+        :param pulumi.Input[_builtins.str] source_service_name: Source service name. Maximum length: `64`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] source_service_project: Source service project name. Defaults to `project`. Maximum length: `63`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] source_service_type: Service type code.
         """
+        if active is not None:
+            pulumi.set(__self__, "active", active)
         if clickhouse_credentials_user_config is not None:
             pulumi.set(__self__, "clickhouse_credentials_user_config", clickhouse_credentials_user_config)
         if clickhouse_kafka_user_config is not None:
@@ -474,12 +501,18 @@ class _ServiceIntegrationState:
             pulumi.set(__self__, "clickhouse_postgresql_user_config", clickhouse_postgresql_user_config)
         if datadog_user_config is not None:
             pulumi.set(__self__, "datadog_user_config", datadog_user_config)
+        if description is not None:
+            pulumi.set(__self__, "description", description)
         if destination_endpoint_id is not None:
             pulumi.set(__self__, "destination_endpoint_id", destination_endpoint_id)
+        if destination_endpoint_name is not None:
+            pulumi.set(__self__, "destination_endpoint_name", destination_endpoint_name)
         if destination_service_name is not None:
             pulumi.set(__self__, "destination_service_name", destination_service_name)
         if destination_service_project is not None:
             pulumi.set(__self__, "destination_service_project", destination_service_project)
+        if destination_service_type is not None:
+            pulumi.set(__self__, "destination_service_type", destination_service_type)
         if external_aws_cloudwatch_logs_user_config is not None:
             pulumi.set(__self__, "external_aws_cloudwatch_logs_user_config", external_aws_cloudwatch_logs_user_config)
         if external_aws_cloudwatch_metrics_user_config is not None:
@@ -512,10 +545,28 @@ class _ServiceIntegrationState:
             pulumi.set(__self__, "rsyslog_user_config", rsyslog_user_config)
         if source_endpoint_id is not None:
             pulumi.set(__self__, "source_endpoint_id", source_endpoint_id)
+        if source_endpoint_name is not None:
+            pulumi.set(__self__, "source_endpoint_name", source_endpoint_name)
         if source_service_name is not None:
             pulumi.set(__self__, "source_service_name", source_service_name)
         if source_service_project is not None:
             pulumi.set(__self__, "source_service_project", source_service_project)
+        if source_service_type is not None:
+            pulumi.set(__self__, "source_service_type", source_service_type)
+        if timeouts is not None:
+            pulumi.set(__self__, "timeouts", timeouts)
+
+    @_builtins.property
+    @pulumi.getter
+    def active(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        True when integration is active.
+        """
+        return pulumi.get(self, "active")
+
+    @active.setter
+    def active(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "active", value)
 
     @_builtins.property
     @pulumi.getter(name="clickhouseCredentialsUserConfig")
@@ -566,10 +617,22 @@ class _ServiceIntegrationState:
         pulumi.set(self, "datadog_user_config", value)
 
     @_builtins.property
+    @pulumi.getter
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Description of the integration.
+        """
+        return pulumi.get(self, "description")
+
+    @description.setter
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "description", value)
+
+    @_builtins.property
     @pulumi.getter(name="destinationEndpointId")
     def destination_endpoint_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Destination endpoint for the integration.
+        Integration destination endpoint ID. The field conflicts with `destination_service_name`. Maximum length: `100`. Must match pattern: `^[a-zA-Z0-9_-]*/[a-zA-Z0-9_-]*$`. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "destination_endpoint_id")
 
@@ -578,10 +641,22 @@ class _ServiceIntegrationState:
         pulumi.set(self, "destination_endpoint_id", value)
 
     @_builtins.property
+    @pulumi.getter(name="destinationEndpointName")
+    def destination_endpoint_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Destination endpoint name.
+        """
+        return pulumi.get(self, "destination_endpoint_name")
+
+    @destination_endpoint_name.setter
+    def destination_endpoint_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "destination_endpoint_name", value)
+
+    @_builtins.property
     @pulumi.getter(name="destinationServiceName")
     def destination_service_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Destination service for the integration.
+        Destination service name. Maximum length: `64`. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "destination_service_name")
 
@@ -593,13 +668,25 @@ class _ServiceIntegrationState:
     @pulumi.getter(name="destinationServiceProject")
     def destination_service_project(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Destination service project name
+        Destination service project name. Defaults to `project`. Maximum length: `63`. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "destination_service_project")
 
     @destination_service_project.setter
     def destination_service_project(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "destination_service_project", value)
+
+    @_builtins.property
+    @pulumi.getter(name="destinationServiceType")
+    def destination_service_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Service type code.
+        """
+        return pulumi.get(self, "destination_service_type")
+
+    @destination_service_type.setter
+    def destination_service_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "destination_service_type", value)
 
     @_builtins.property
     @pulumi.getter(name="externalAwsCloudwatchLogsUserConfig")
@@ -665,7 +752,7 @@ class _ServiceIntegrationState:
     @pulumi.getter(name="integrationId")
     def integration_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the Aiven service integration.
+        Integration ID.
         """
         return pulumi.get(self, "integration_id")
 
@@ -677,7 +764,7 @@ class _ServiceIntegrationState:
     @pulumi.getter(name="integrationType")
     def integration_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Type of the service integration. The possible values are `alert_triage_kafka`, `alertmanager`, `autoscaler`, `caching`, `clickhouse_credentials`, `clickhouse_kafka`, `clickhouse_postgresql`, `dashboard`, `datadog`, `datahub_metadata_ingestion`, `datasource`, `disaster_recovery`, `external_aws_cloudwatch_logs`, `external_aws_cloudwatch_metrics`, `external_elasticsearch_logs`, `external_google_cloud_logging`, `external_opensearch_logs`, `flink`, `flink_external_bigquery`, `flink_external_kafka`, `flink_external_postgresql`, `internal_connectivity`, `jolokia`, `kafka_connect`, `kafka_connect_postgresql`, `kafka_logs`, `kafka_mirrormaker`, `logs`, `metrics`, `opensearch_cross_cluster_replication`, `opensearch_cross_cluster_search`, `opentelemetry`, `pg_for_analytics_credentials`, `postgresql_clickhouse_cdc`, `prometheus`, `read_replica`, `rsyslog`, `schema_registry_proxy`, `service_composition`, `stresstester`, `thanos_distributed_query`, `thanos_migrate`, `thanos_object_storage`, `thanoscompactor`, `thanosquery`, `thanosruler`, `thanosstore`, `vector` and `vmalert`.
+        Service integration type. The possible values are `alert_triage_kafka`, `alertmanager`, `autoscaler`, `caching`, `clickhouse_credentials`, `clickhouse_kafka`, `clickhouse_postgresql`, `context_catalog_postgresql`, `dashboard`, `datadog`, `datahub_metadata_ingestion`, `datasource`, `disaster_recovery`, `external_aws_cloudwatch_logs`, `external_aws_cloudwatch_metrics`, `external_elasticsearch_logs`, `external_google_cloud_logging`, `external_opensearch_logs`, `flink`, `flink_external_bigquery`, `flink_external_kafka`, `flink_external_postgresql`, `internal_connectivity`, `jolokia`, `kafka_connect`, `kafka_connect_postgresql`, `kafka_logs`, `kafka_mirrormaker`, `logs`, `metrics`, `opensearch_cross_cluster_replication`, `opensearch_cross_cluster_search`, `opentelemetry`, `pg_for_analytics_credentials`, `postgresql_clickhouse_cdc`, `prometheus`, `read_replica`, `rsyslog`, `schema_registry_proxy`, `service_composition`, `stresstester`, `thanos_distributed_query`, `thanos_migrate`, `thanos_object_storage`, `thanoscompactor`, `thanosquery`, `thanosruler`, `thanosstore`, `vector` and `vmalert`. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "integration_type")
 
@@ -749,7 +836,7 @@ class _ServiceIntegrationState:
     @pulumi.getter
     def project(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Project the integration belongs to.
+        Project name. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "project")
 
@@ -785,7 +872,7 @@ class _ServiceIntegrationState:
     @pulumi.getter(name="sourceEndpointId")
     def source_endpoint_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Source endpoint for the integration.
+        Integration source endpoint ID. The field conflicts with `source_service_name`. Maximum length: `100`. Must match pattern: `^[a-zA-Z0-9_-]*/[a-zA-Z0-9_-]*$`. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "source_endpoint_id")
 
@@ -794,10 +881,22 @@ class _ServiceIntegrationState:
         pulumi.set(self, "source_endpoint_id", value)
 
     @_builtins.property
+    @pulumi.getter(name="sourceEndpointName")
+    def source_endpoint_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Source endpoint name.
+        """
+        return pulumi.get(self, "source_endpoint_name")
+
+    @source_endpoint_name.setter
+    def source_endpoint_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "source_endpoint_name", value)
+
+    @_builtins.property
     @pulumi.getter(name="sourceServiceName")
     def source_service_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Source service for the integration (if any)
+        Source service name. Maximum length: `64`. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "source_service_name")
 
@@ -809,13 +908,34 @@ class _ServiceIntegrationState:
     @pulumi.getter(name="sourceServiceProject")
     def source_service_project(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Source service project name
+        Source service project name. Defaults to `project`. Maximum length: `63`. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "source_service_project")
 
     @source_service_project.setter
     def source_service_project(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "source_service_project", value)
+
+    @_builtins.property
+    @pulumi.getter(name="sourceServiceType")
+    def source_service_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Service type code.
+        """
+        return pulumi.get(self, "source_service_type")
+
+    @source_service_type.setter
+    def source_service_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "source_service_type", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def timeouts(self) -> pulumi.Input[Optional['ServiceIntegrationTimeoutsArgs']]:
+        return pulumi.get(self, "timeouts")
+
+    @timeouts.setter
+    def timeouts(self, value: pulumi.Input[Optional['ServiceIntegrationTimeoutsArgs']]):
+        pulumi.set(self, "timeouts", value)
 
 
 @pulumi.type_token("aiven:index/serviceIntegration:ServiceIntegration")
@@ -848,22 +968,21 @@ class ServiceIntegration(pulumi.CustomResource):
                  source_endpoint_id: pulumi.Input[Optional[_builtins.str]] = None,
                  source_service_name: pulumi.Input[Optional[_builtins.str]] = None,
                  source_service_project: pulumi.Input[Optional[_builtins.str]] = None,
+                 timeouts: pulumi.Input[Optional[Union['ServiceIntegrationTimeoutsArgs', 'ServiceIntegrationTimeoutsArgsDict', 'outputs.ServiceIntegrationTimeouts']]] = None,
                  __props__=None):
         """
         Creates and manages an Aiven [service integration](https://aiven.io/docs/platform/concepts/service-integration).
 
         > Services integrations are not supported for services running on hobbyist plans.
 
-        You can set up an integration between two Aiven services or an Aiven service and an external
-        service. For example, you can send metrics from an Aiven service to a Grafana service to show dashboards, or create an observability pipeline by shipping logs
-        into Aiven for OpenSearch or Aiven for Clickhouse. For external integrations, you also need an
-        integration endpoint.
+        You can set up an integration between two Aiven services or an Aiven service and an external service. For example, you can send metrics from an Aiven service to a Grafana service to show dashboards, or create an observability pipeline by shipping logs into Aiven for OpenSearch or Aiven for Clickhouse. For external integrations, you also need an integration endpoint.
 
         You can also use service integrations to enable and use the disk autoscaler.
 
-        > **Warning**
-        For services managed by Terraform, removing an autoscaler integration on services with `additional_disk_space` resets the service disk space to the service plan's disk size.
+        > **Warning:** For services managed by Terraform, removing an autoscaler integration on services with `additional_disk_space` resets the service disk space to the service plan's disk size.
         See [Remove the autoscaler](https://www.terraform.io/providers/aiven/aiven/latest/docs/guides/disk-autoscaler#remove-the-autoscaler) for more.
+
+        If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
 
         ## Example Usage
 
@@ -898,8 +1017,10 @@ class ServiceIntegration(pulumi.CustomResource):
         ## Import
 
         ```sh
-        $ pulumi import aiven:index/serviceIntegration:ServiceIntegration example_integration PROJECT/INTEGRATION_ID
+        $ pulumi import aiven:index/serviceIntegration:ServiceIntegration example PROJECT/INTEGRATION_ID
         ```
+
+        With Terraform 1.12 or later, you can also import using resource identity:
 
 
         :param str resource_name: The name of the resource.
@@ -908,26 +1029,26 @@ class ServiceIntegration(pulumi.CustomResource):
         :param pulumi.Input[Union['ServiceIntegrationClickhouseKafkaUserConfigArgs', 'ServiceIntegrationClickhouseKafkaUserConfigArgsDict', 'outputs.ServiceIntegrationClickhouseKafkaUserConfig']] clickhouse_kafka_user_config: ClickhouseKafka user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         :param pulumi.Input[Union['ServiceIntegrationClickhousePostgresqlUserConfigArgs', 'ServiceIntegrationClickhousePostgresqlUserConfigArgsDict', 'outputs.ServiceIntegrationClickhousePostgresqlUserConfig']] clickhouse_postgresql_user_config: ClickhousePostgresql user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         :param pulumi.Input[Union['ServiceIntegrationDatadogUserConfigArgs', 'ServiceIntegrationDatadogUserConfigArgsDict', 'outputs.ServiceIntegrationDatadogUserConfig']] datadog_user_config: Datadog user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
-        :param pulumi.Input[_builtins.str] destination_endpoint_id: Destination endpoint for the integration.
-        :param pulumi.Input[_builtins.str] destination_service_name: Destination service for the integration.
-        :param pulumi.Input[_builtins.str] destination_service_project: Destination service project name
+        :param pulumi.Input[_builtins.str] destination_endpoint_id: Integration destination endpoint ID. The field conflicts with `destination_service_name`. Maximum length: `100`. Must match pattern: `^[a-zA-Z0-9_-]*/[a-zA-Z0-9_-]*$`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] destination_service_name: Destination service name. Maximum length: `64`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] destination_service_project: Destination service project name. Defaults to `project`. Maximum length: `63`. Changing this property forces recreation of the resource.
         :param pulumi.Input[Union['ServiceIntegrationExternalAwsCloudwatchLogsUserConfigArgs', 'ServiceIntegrationExternalAwsCloudwatchLogsUserConfigArgsDict', 'outputs.ServiceIntegrationExternalAwsCloudwatchLogsUserConfig']] external_aws_cloudwatch_logs_user_config: ExternalAwsCloudwatchLogs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         :param pulumi.Input[Union['ServiceIntegrationExternalAwsCloudwatchMetricsUserConfigArgs', 'ServiceIntegrationExternalAwsCloudwatchMetricsUserConfigArgsDict', 'outputs.ServiceIntegrationExternalAwsCloudwatchMetricsUserConfig']] external_aws_cloudwatch_metrics_user_config: ExternalAwsCloudwatchMetrics user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         :param pulumi.Input[Union['ServiceIntegrationExternalElasticsearchLogsUserConfigArgs', 'ServiceIntegrationExternalElasticsearchLogsUserConfigArgsDict', 'outputs.ServiceIntegrationExternalElasticsearchLogsUserConfig']] external_elasticsearch_logs_user_config: ExternalElasticsearchLogs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         :param pulumi.Input[Union['ServiceIntegrationExternalOpensearchLogsUserConfigArgs', 'ServiceIntegrationExternalOpensearchLogsUserConfigArgsDict', 'outputs.ServiceIntegrationExternalOpensearchLogsUserConfig']] external_opensearch_logs_user_config: ExternalOpensearchLogs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         :param pulumi.Input[Union['ServiceIntegrationFlinkExternalPostgresqlUserConfigArgs', 'ServiceIntegrationFlinkExternalPostgresqlUserConfigArgsDict', 'outputs.ServiceIntegrationFlinkExternalPostgresqlUserConfig']] flink_external_postgresql_user_config: FlinkExternalPostgresql user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
-        :param pulumi.Input[_builtins.str] integration_type: Type of the service integration. The possible values are `alert_triage_kafka`, `alertmanager`, `autoscaler`, `caching`, `clickhouse_credentials`, `clickhouse_kafka`, `clickhouse_postgresql`, `dashboard`, `datadog`, `datahub_metadata_ingestion`, `datasource`, `disaster_recovery`, `external_aws_cloudwatch_logs`, `external_aws_cloudwatch_metrics`, `external_elasticsearch_logs`, `external_google_cloud_logging`, `external_opensearch_logs`, `flink`, `flink_external_bigquery`, `flink_external_kafka`, `flink_external_postgresql`, `internal_connectivity`, `jolokia`, `kafka_connect`, `kafka_connect_postgresql`, `kafka_logs`, `kafka_mirrormaker`, `logs`, `metrics`, `opensearch_cross_cluster_replication`, `opensearch_cross_cluster_search`, `opentelemetry`, `pg_for_analytics_credentials`, `postgresql_clickhouse_cdc`, `prometheus`, `read_replica`, `rsyslog`, `schema_registry_proxy`, `service_composition`, `stresstester`, `thanos_distributed_query`, `thanos_migrate`, `thanos_object_storage`, `thanoscompactor`, `thanosquery`, `thanosruler`, `thanosstore`, `vector` and `vmalert`.
+        :param pulumi.Input[_builtins.str] integration_type: Service integration type. The possible values are `alert_triage_kafka`, `alertmanager`, `autoscaler`, `caching`, `clickhouse_credentials`, `clickhouse_kafka`, `clickhouse_postgresql`, `context_catalog_postgresql`, `dashboard`, `datadog`, `datahub_metadata_ingestion`, `datasource`, `disaster_recovery`, `external_aws_cloudwatch_logs`, `external_aws_cloudwatch_metrics`, `external_elasticsearch_logs`, `external_google_cloud_logging`, `external_opensearch_logs`, `flink`, `flink_external_bigquery`, `flink_external_kafka`, `flink_external_postgresql`, `internal_connectivity`, `jolokia`, `kafka_connect`, `kafka_connect_postgresql`, `kafka_logs`, `kafka_mirrormaker`, `logs`, `metrics`, `opensearch_cross_cluster_replication`, `opensearch_cross_cluster_search`, `opentelemetry`, `pg_for_analytics_credentials`, `postgresql_clickhouse_cdc`, `prometheus`, `read_replica`, `rsyslog`, `schema_registry_proxy`, `service_composition`, `stresstester`, `thanos_distributed_query`, `thanos_migrate`, `thanos_object_storage`, `thanoscompactor`, `thanosquery`, `thanosruler`, `thanosstore`, `vector` and `vmalert`. Changing this property forces recreation of the resource.
         :param pulumi.Input[Union['ServiceIntegrationKafkaConnectUserConfigArgs', 'ServiceIntegrationKafkaConnectUserConfigArgsDict', 'outputs.ServiceIntegrationKafkaConnectUserConfig']] kafka_connect_user_config: KafkaConnect user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         :param pulumi.Input[Union['ServiceIntegrationKafkaLogsUserConfigArgs', 'ServiceIntegrationKafkaLogsUserConfigArgsDict', 'outputs.ServiceIntegrationKafkaLogsUserConfig']] kafka_logs_user_config: KafkaLogs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         :param pulumi.Input[Union['ServiceIntegrationKafkaMirrormakerUserConfigArgs', 'ServiceIntegrationKafkaMirrormakerUserConfigArgsDict', 'outputs.ServiceIntegrationKafkaMirrormakerUserConfig']] kafka_mirrormaker_user_config: KafkaMirrormaker user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         :param pulumi.Input[Union['ServiceIntegrationLogsUserConfigArgs', 'ServiceIntegrationLogsUserConfigArgsDict', 'outputs.ServiceIntegrationLogsUserConfig']] logs_user_config: Logs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         :param pulumi.Input[Union['ServiceIntegrationMetricsUserConfigArgs', 'ServiceIntegrationMetricsUserConfigArgsDict', 'outputs.ServiceIntegrationMetricsUserConfig']] metrics_user_config: Metrics user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
-        :param pulumi.Input[_builtins.str] project: Project the integration belongs to.
+        :param pulumi.Input[_builtins.str] project: Project name. Changing this property forces recreation of the resource.
         :param pulumi.Input[Union['ServiceIntegrationPrometheusUserConfigArgs', 'ServiceIntegrationPrometheusUserConfigArgsDict', 'outputs.ServiceIntegrationPrometheusUserConfig']] prometheus_user_config: Prometheus user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         :param pulumi.Input[Union['ServiceIntegrationRsyslogUserConfigArgs', 'ServiceIntegrationRsyslogUserConfigArgsDict', 'outputs.ServiceIntegrationRsyslogUserConfig']] rsyslog_user_config: Rsyslog user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
-        :param pulumi.Input[_builtins.str] source_endpoint_id: Source endpoint for the integration.
-        :param pulumi.Input[_builtins.str] source_service_name: Source service for the integration (if any)
-        :param pulumi.Input[_builtins.str] source_service_project: Source service project name
+        :param pulumi.Input[_builtins.str] source_endpoint_id: Integration source endpoint ID. The field conflicts with `source_service_name`. Maximum length: `100`. Must match pattern: `^[a-zA-Z0-9_-]*/[a-zA-Z0-9_-]*$`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] source_service_name: Source service name. Maximum length: `64`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] source_service_project: Source service project name. Defaults to `project`. Maximum length: `63`. Changing this property forces recreation of the resource.
         """
         ...
     @overload
@@ -940,16 +1061,14 @@ class ServiceIntegration(pulumi.CustomResource):
 
         > Services integrations are not supported for services running on hobbyist plans.
 
-        You can set up an integration between two Aiven services or an Aiven service and an external
-        service. For example, you can send metrics from an Aiven service to a Grafana service to show dashboards, or create an observability pipeline by shipping logs
-        into Aiven for OpenSearch or Aiven for Clickhouse. For external integrations, you also need an
-        integration endpoint.
+        You can set up an integration between two Aiven services or an Aiven service and an external service. For example, you can send metrics from an Aiven service to a Grafana service to show dashboards, or create an observability pipeline by shipping logs into Aiven for OpenSearch or Aiven for Clickhouse. For external integrations, you also need an integration endpoint.
 
         You can also use service integrations to enable and use the disk autoscaler.
 
-        > **Warning**
-        For services managed by Terraform, removing an autoscaler integration on services with `additional_disk_space` resets the service disk space to the service plan's disk size.
+        > **Warning:** For services managed by Terraform, removing an autoscaler integration on services with `additional_disk_space` resets the service disk space to the service plan's disk size.
         See [Remove the autoscaler](https://www.terraform.io/providers/aiven/aiven/latest/docs/guides/disk-autoscaler#remove-the-autoscaler) for more.
+
+        If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
 
         ## Example Usage
 
@@ -984,8 +1103,10 @@ class ServiceIntegration(pulumi.CustomResource):
         ## Import
 
         ```sh
-        $ pulumi import aiven:index/serviceIntegration:ServiceIntegration example_integration PROJECT/INTEGRATION_ID
+        $ pulumi import aiven:index/serviceIntegration:ServiceIntegration example PROJECT/INTEGRATION_ID
         ```
+
+        With Terraform 1.12 or later, you can also import using resource identity:
 
 
         :param str resource_name: The name of the resource.
@@ -1027,6 +1148,7 @@ class ServiceIntegration(pulumi.CustomResource):
                  source_endpoint_id: pulumi.Input[Optional[_builtins.str]] = None,
                  source_service_name: pulumi.Input[Optional[_builtins.str]] = None,
                  source_service_project: pulumi.Input[Optional[_builtins.str]] = None,
+                 timeouts: pulumi.Input[Optional[Union['ServiceIntegrationTimeoutsArgs', 'ServiceIntegrationTimeoutsArgsDict', 'outputs.ServiceIntegrationTimeouts']]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -1064,7 +1186,14 @@ class ServiceIntegration(pulumi.CustomResource):
             __props__.__dict__["source_endpoint_id"] = source_endpoint_id
             __props__.__dict__["source_service_name"] = source_service_name
             __props__.__dict__["source_service_project"] = source_service_project
+            __props__.__dict__["timeouts"] = timeouts
+            __props__.__dict__["active"] = None
+            __props__.__dict__["description"] = None
+            __props__.__dict__["destination_endpoint_name"] = None
+            __props__.__dict__["destination_service_type"] = None
             __props__.__dict__["integration_id"] = None
+            __props__.__dict__["source_endpoint_name"] = None
+            __props__.__dict__["source_service_type"] = None
         super(ServiceIntegration, __self__).__init__(
             'aiven:index/serviceIntegration:ServiceIntegration',
             resource_name,
@@ -1075,13 +1204,17 @@ class ServiceIntegration(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
+            active: pulumi.Input[Optional[_builtins.bool]] = None,
             clickhouse_credentials_user_config: pulumi.Input[Optional[Union['ServiceIntegrationClickhouseCredentialsUserConfigArgs', 'ServiceIntegrationClickhouseCredentialsUserConfigArgsDict', 'outputs.ServiceIntegrationClickhouseCredentialsUserConfig']]] = None,
             clickhouse_kafka_user_config: pulumi.Input[Optional[Union['ServiceIntegrationClickhouseKafkaUserConfigArgs', 'ServiceIntegrationClickhouseKafkaUserConfigArgsDict', 'outputs.ServiceIntegrationClickhouseKafkaUserConfig']]] = None,
             clickhouse_postgresql_user_config: pulumi.Input[Optional[Union['ServiceIntegrationClickhousePostgresqlUserConfigArgs', 'ServiceIntegrationClickhousePostgresqlUserConfigArgsDict', 'outputs.ServiceIntegrationClickhousePostgresqlUserConfig']]] = None,
             datadog_user_config: pulumi.Input[Optional[Union['ServiceIntegrationDatadogUserConfigArgs', 'ServiceIntegrationDatadogUserConfigArgsDict', 'outputs.ServiceIntegrationDatadogUserConfig']]] = None,
+            description: pulumi.Input[Optional[_builtins.str]] = None,
             destination_endpoint_id: pulumi.Input[Optional[_builtins.str]] = None,
+            destination_endpoint_name: pulumi.Input[Optional[_builtins.str]] = None,
             destination_service_name: pulumi.Input[Optional[_builtins.str]] = None,
             destination_service_project: pulumi.Input[Optional[_builtins.str]] = None,
+            destination_service_type: pulumi.Input[Optional[_builtins.str]] = None,
             external_aws_cloudwatch_logs_user_config: pulumi.Input[Optional[Union['ServiceIntegrationExternalAwsCloudwatchLogsUserConfigArgs', 'ServiceIntegrationExternalAwsCloudwatchLogsUserConfigArgsDict', 'outputs.ServiceIntegrationExternalAwsCloudwatchLogsUserConfig']]] = None,
             external_aws_cloudwatch_metrics_user_config: pulumi.Input[Optional[Union['ServiceIntegrationExternalAwsCloudwatchMetricsUserConfigArgs', 'ServiceIntegrationExternalAwsCloudwatchMetricsUserConfigArgsDict', 'outputs.ServiceIntegrationExternalAwsCloudwatchMetricsUserConfig']]] = None,
             external_elasticsearch_logs_user_config: pulumi.Input[Optional[Union['ServiceIntegrationExternalElasticsearchLogsUserConfigArgs', 'ServiceIntegrationExternalElasticsearchLogsUserConfigArgsDict', 'outputs.ServiceIntegrationExternalElasticsearchLogsUserConfig']]] = None,
@@ -1098,8 +1231,11 @@ class ServiceIntegration(pulumi.CustomResource):
             prometheus_user_config: pulumi.Input[Optional[Union['ServiceIntegrationPrometheusUserConfigArgs', 'ServiceIntegrationPrometheusUserConfigArgsDict', 'outputs.ServiceIntegrationPrometheusUserConfig']]] = None,
             rsyslog_user_config: pulumi.Input[Optional[Union['ServiceIntegrationRsyslogUserConfigArgs', 'ServiceIntegrationRsyslogUserConfigArgsDict', 'outputs.ServiceIntegrationRsyslogUserConfig']]] = None,
             source_endpoint_id: pulumi.Input[Optional[_builtins.str]] = None,
+            source_endpoint_name: pulumi.Input[Optional[_builtins.str]] = None,
             source_service_name: pulumi.Input[Optional[_builtins.str]] = None,
-            source_service_project: pulumi.Input[Optional[_builtins.str]] = None) -> 'ServiceIntegration':
+            source_service_project: pulumi.Input[Optional[_builtins.str]] = None,
+            source_service_type: pulumi.Input[Optional[_builtins.str]] = None,
+            timeouts: pulumi.Input[Optional[Union['ServiceIntegrationTimeoutsArgs', 'ServiceIntegrationTimeoutsArgsDict', 'outputs.ServiceIntegrationTimeouts']]] = None) -> 'ServiceIntegration':
         """
         Get an existing ServiceIntegration resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -1107,43 +1243,53 @@ class ServiceIntegration(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[_builtins.bool] active: True when integration is active.
         :param pulumi.Input[Union['ServiceIntegrationClickhouseCredentialsUserConfigArgs', 'ServiceIntegrationClickhouseCredentialsUserConfigArgsDict', 'outputs.ServiceIntegrationClickhouseCredentialsUserConfig']] clickhouse_credentials_user_config: ClickhouseCredentials user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         :param pulumi.Input[Union['ServiceIntegrationClickhouseKafkaUserConfigArgs', 'ServiceIntegrationClickhouseKafkaUserConfigArgsDict', 'outputs.ServiceIntegrationClickhouseKafkaUserConfig']] clickhouse_kafka_user_config: ClickhouseKafka user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         :param pulumi.Input[Union['ServiceIntegrationClickhousePostgresqlUserConfigArgs', 'ServiceIntegrationClickhousePostgresqlUserConfigArgsDict', 'outputs.ServiceIntegrationClickhousePostgresqlUserConfig']] clickhouse_postgresql_user_config: ClickhousePostgresql user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         :param pulumi.Input[Union['ServiceIntegrationDatadogUserConfigArgs', 'ServiceIntegrationDatadogUserConfigArgsDict', 'outputs.ServiceIntegrationDatadogUserConfig']] datadog_user_config: Datadog user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
-        :param pulumi.Input[_builtins.str] destination_endpoint_id: Destination endpoint for the integration.
-        :param pulumi.Input[_builtins.str] destination_service_name: Destination service for the integration.
-        :param pulumi.Input[_builtins.str] destination_service_project: Destination service project name
+        :param pulumi.Input[_builtins.str] description: Description of the integration.
+        :param pulumi.Input[_builtins.str] destination_endpoint_id: Integration destination endpoint ID. The field conflicts with `destination_service_name`. Maximum length: `100`. Must match pattern: `^[a-zA-Z0-9_-]*/[a-zA-Z0-9_-]*$`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] destination_endpoint_name: Destination endpoint name.
+        :param pulumi.Input[_builtins.str] destination_service_name: Destination service name. Maximum length: `64`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] destination_service_project: Destination service project name. Defaults to `project`. Maximum length: `63`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] destination_service_type: Service type code.
         :param pulumi.Input[Union['ServiceIntegrationExternalAwsCloudwatchLogsUserConfigArgs', 'ServiceIntegrationExternalAwsCloudwatchLogsUserConfigArgsDict', 'outputs.ServiceIntegrationExternalAwsCloudwatchLogsUserConfig']] external_aws_cloudwatch_logs_user_config: ExternalAwsCloudwatchLogs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         :param pulumi.Input[Union['ServiceIntegrationExternalAwsCloudwatchMetricsUserConfigArgs', 'ServiceIntegrationExternalAwsCloudwatchMetricsUserConfigArgsDict', 'outputs.ServiceIntegrationExternalAwsCloudwatchMetricsUserConfig']] external_aws_cloudwatch_metrics_user_config: ExternalAwsCloudwatchMetrics user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         :param pulumi.Input[Union['ServiceIntegrationExternalElasticsearchLogsUserConfigArgs', 'ServiceIntegrationExternalElasticsearchLogsUserConfigArgsDict', 'outputs.ServiceIntegrationExternalElasticsearchLogsUserConfig']] external_elasticsearch_logs_user_config: ExternalElasticsearchLogs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         :param pulumi.Input[Union['ServiceIntegrationExternalOpensearchLogsUserConfigArgs', 'ServiceIntegrationExternalOpensearchLogsUserConfigArgsDict', 'outputs.ServiceIntegrationExternalOpensearchLogsUserConfig']] external_opensearch_logs_user_config: ExternalOpensearchLogs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         :param pulumi.Input[Union['ServiceIntegrationFlinkExternalPostgresqlUserConfigArgs', 'ServiceIntegrationFlinkExternalPostgresqlUserConfigArgsDict', 'outputs.ServiceIntegrationFlinkExternalPostgresqlUserConfig']] flink_external_postgresql_user_config: FlinkExternalPostgresql user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
-        :param pulumi.Input[_builtins.str] integration_id: The ID of the Aiven service integration.
-        :param pulumi.Input[_builtins.str] integration_type: Type of the service integration. The possible values are `alert_triage_kafka`, `alertmanager`, `autoscaler`, `caching`, `clickhouse_credentials`, `clickhouse_kafka`, `clickhouse_postgresql`, `dashboard`, `datadog`, `datahub_metadata_ingestion`, `datasource`, `disaster_recovery`, `external_aws_cloudwatch_logs`, `external_aws_cloudwatch_metrics`, `external_elasticsearch_logs`, `external_google_cloud_logging`, `external_opensearch_logs`, `flink`, `flink_external_bigquery`, `flink_external_kafka`, `flink_external_postgresql`, `internal_connectivity`, `jolokia`, `kafka_connect`, `kafka_connect_postgresql`, `kafka_logs`, `kafka_mirrormaker`, `logs`, `metrics`, `opensearch_cross_cluster_replication`, `opensearch_cross_cluster_search`, `opentelemetry`, `pg_for_analytics_credentials`, `postgresql_clickhouse_cdc`, `prometheus`, `read_replica`, `rsyslog`, `schema_registry_proxy`, `service_composition`, `stresstester`, `thanos_distributed_query`, `thanos_migrate`, `thanos_object_storage`, `thanoscompactor`, `thanosquery`, `thanosruler`, `thanosstore`, `vector` and `vmalert`.
+        :param pulumi.Input[_builtins.str] integration_id: Integration ID.
+        :param pulumi.Input[_builtins.str] integration_type: Service integration type. The possible values are `alert_triage_kafka`, `alertmanager`, `autoscaler`, `caching`, `clickhouse_credentials`, `clickhouse_kafka`, `clickhouse_postgresql`, `context_catalog_postgresql`, `dashboard`, `datadog`, `datahub_metadata_ingestion`, `datasource`, `disaster_recovery`, `external_aws_cloudwatch_logs`, `external_aws_cloudwatch_metrics`, `external_elasticsearch_logs`, `external_google_cloud_logging`, `external_opensearch_logs`, `flink`, `flink_external_bigquery`, `flink_external_kafka`, `flink_external_postgresql`, `internal_connectivity`, `jolokia`, `kafka_connect`, `kafka_connect_postgresql`, `kafka_logs`, `kafka_mirrormaker`, `logs`, `metrics`, `opensearch_cross_cluster_replication`, `opensearch_cross_cluster_search`, `opentelemetry`, `pg_for_analytics_credentials`, `postgresql_clickhouse_cdc`, `prometheus`, `read_replica`, `rsyslog`, `schema_registry_proxy`, `service_composition`, `stresstester`, `thanos_distributed_query`, `thanos_migrate`, `thanos_object_storage`, `thanoscompactor`, `thanosquery`, `thanosruler`, `thanosstore`, `vector` and `vmalert`. Changing this property forces recreation of the resource.
         :param pulumi.Input[Union['ServiceIntegrationKafkaConnectUserConfigArgs', 'ServiceIntegrationKafkaConnectUserConfigArgsDict', 'outputs.ServiceIntegrationKafkaConnectUserConfig']] kafka_connect_user_config: KafkaConnect user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         :param pulumi.Input[Union['ServiceIntegrationKafkaLogsUserConfigArgs', 'ServiceIntegrationKafkaLogsUserConfigArgsDict', 'outputs.ServiceIntegrationKafkaLogsUserConfig']] kafka_logs_user_config: KafkaLogs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         :param pulumi.Input[Union['ServiceIntegrationKafkaMirrormakerUserConfigArgs', 'ServiceIntegrationKafkaMirrormakerUserConfigArgsDict', 'outputs.ServiceIntegrationKafkaMirrormakerUserConfig']] kafka_mirrormaker_user_config: KafkaMirrormaker user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         :param pulumi.Input[Union['ServiceIntegrationLogsUserConfigArgs', 'ServiceIntegrationLogsUserConfigArgsDict', 'outputs.ServiceIntegrationLogsUserConfig']] logs_user_config: Logs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         :param pulumi.Input[Union['ServiceIntegrationMetricsUserConfigArgs', 'ServiceIntegrationMetricsUserConfigArgsDict', 'outputs.ServiceIntegrationMetricsUserConfig']] metrics_user_config: Metrics user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
-        :param pulumi.Input[_builtins.str] project: Project the integration belongs to.
+        :param pulumi.Input[_builtins.str] project: Project name. Changing this property forces recreation of the resource.
         :param pulumi.Input[Union['ServiceIntegrationPrometheusUserConfigArgs', 'ServiceIntegrationPrometheusUserConfigArgsDict', 'outputs.ServiceIntegrationPrometheusUserConfig']] prometheus_user_config: Prometheus user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
         :param pulumi.Input[Union['ServiceIntegrationRsyslogUserConfigArgs', 'ServiceIntegrationRsyslogUserConfigArgsDict', 'outputs.ServiceIntegrationRsyslogUserConfig']] rsyslog_user_config: Rsyslog user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
-        :param pulumi.Input[_builtins.str] source_endpoint_id: Source endpoint for the integration.
-        :param pulumi.Input[_builtins.str] source_service_name: Source service for the integration (if any)
-        :param pulumi.Input[_builtins.str] source_service_project: Source service project name
+        :param pulumi.Input[_builtins.str] source_endpoint_id: Integration source endpoint ID. The field conflicts with `source_service_name`. Maximum length: `100`. Must match pattern: `^[a-zA-Z0-9_-]*/[a-zA-Z0-9_-]*$`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] source_endpoint_name: Source endpoint name.
+        :param pulumi.Input[_builtins.str] source_service_name: Source service name. Maximum length: `64`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] source_service_project: Source service project name. Defaults to `project`. Maximum length: `63`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] source_service_type: Service type code.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
         __props__ = _ServiceIntegrationState.__new__(_ServiceIntegrationState)
 
+        __props__.__dict__["active"] = active
         __props__.__dict__["clickhouse_credentials_user_config"] = clickhouse_credentials_user_config
         __props__.__dict__["clickhouse_kafka_user_config"] = clickhouse_kafka_user_config
         __props__.__dict__["clickhouse_postgresql_user_config"] = clickhouse_postgresql_user_config
         __props__.__dict__["datadog_user_config"] = datadog_user_config
+        __props__.__dict__["description"] = description
         __props__.__dict__["destination_endpoint_id"] = destination_endpoint_id
+        __props__.__dict__["destination_endpoint_name"] = destination_endpoint_name
         __props__.__dict__["destination_service_name"] = destination_service_name
         __props__.__dict__["destination_service_project"] = destination_service_project
+        __props__.__dict__["destination_service_type"] = destination_service_type
         __props__.__dict__["external_aws_cloudwatch_logs_user_config"] = external_aws_cloudwatch_logs_user_config
         __props__.__dict__["external_aws_cloudwatch_metrics_user_config"] = external_aws_cloudwatch_metrics_user_config
         __props__.__dict__["external_elasticsearch_logs_user_config"] = external_elasticsearch_logs_user_config
@@ -1160,20 +1306,27 @@ class ServiceIntegration(pulumi.CustomResource):
         __props__.__dict__["prometheus_user_config"] = prometheus_user_config
         __props__.__dict__["rsyslog_user_config"] = rsyslog_user_config
         __props__.__dict__["source_endpoint_id"] = source_endpoint_id
+        __props__.__dict__["source_endpoint_name"] = source_endpoint_name
         __props__.__dict__["source_service_name"] = source_service_name
         __props__.__dict__["source_service_project"] = source_service_project
+        __props__.__dict__["source_service_type"] = source_service_type
+        __props__.__dict__["timeouts"] = timeouts
         return ServiceIntegration(resource_name, opts=opts, __props__=__props__)
 
     @staticmethod
     def exists(id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
+            active: pulumi.Input[Optional[_builtins.bool]] = None,
             clickhouse_credentials_user_config: pulumi.Input[Optional[Union['ServiceIntegrationClickhouseCredentialsUserConfigArgs', 'ServiceIntegrationClickhouseCredentialsUserConfigArgsDict', 'outputs.ServiceIntegrationClickhouseCredentialsUserConfig']]] = None,
             clickhouse_kafka_user_config: pulumi.Input[Optional[Union['ServiceIntegrationClickhouseKafkaUserConfigArgs', 'ServiceIntegrationClickhouseKafkaUserConfigArgsDict', 'outputs.ServiceIntegrationClickhouseKafkaUserConfig']]] = None,
             clickhouse_postgresql_user_config: pulumi.Input[Optional[Union['ServiceIntegrationClickhousePostgresqlUserConfigArgs', 'ServiceIntegrationClickhousePostgresqlUserConfigArgsDict', 'outputs.ServiceIntegrationClickhousePostgresqlUserConfig']]] = None,
             datadog_user_config: pulumi.Input[Optional[Union['ServiceIntegrationDatadogUserConfigArgs', 'ServiceIntegrationDatadogUserConfigArgsDict', 'outputs.ServiceIntegrationDatadogUserConfig']]] = None,
+            description: pulumi.Input[Optional[_builtins.str]] = None,
             destination_endpoint_id: pulumi.Input[Optional[_builtins.str]] = None,
+            destination_endpoint_name: pulumi.Input[Optional[_builtins.str]] = None,
             destination_service_name: pulumi.Input[Optional[_builtins.str]] = None,
             destination_service_project: pulumi.Input[Optional[_builtins.str]] = None,
+            destination_service_type: pulumi.Input[Optional[_builtins.str]] = None,
             external_aws_cloudwatch_logs_user_config: pulumi.Input[Optional[Union['ServiceIntegrationExternalAwsCloudwatchLogsUserConfigArgs', 'ServiceIntegrationExternalAwsCloudwatchLogsUserConfigArgsDict', 'outputs.ServiceIntegrationExternalAwsCloudwatchLogsUserConfig']]] = None,
             external_aws_cloudwatch_metrics_user_config: pulumi.Input[Optional[Union['ServiceIntegrationExternalAwsCloudwatchMetricsUserConfigArgs', 'ServiceIntegrationExternalAwsCloudwatchMetricsUserConfigArgsDict', 'outputs.ServiceIntegrationExternalAwsCloudwatchMetricsUserConfig']]] = None,
             external_elasticsearch_logs_user_config: pulumi.Input[Optional[Union['ServiceIntegrationExternalElasticsearchLogsUserConfigArgs', 'ServiceIntegrationExternalElasticsearchLogsUserConfigArgsDict', 'outputs.ServiceIntegrationExternalElasticsearchLogsUserConfig']]] = None,
@@ -1190,16 +1343,23 @@ class ServiceIntegration(pulumi.CustomResource):
             prometheus_user_config: pulumi.Input[Optional[Union['ServiceIntegrationPrometheusUserConfigArgs', 'ServiceIntegrationPrometheusUserConfigArgsDict', 'outputs.ServiceIntegrationPrometheusUserConfig']]] = None,
             rsyslog_user_config: pulumi.Input[Optional[Union['ServiceIntegrationRsyslogUserConfigArgs', 'ServiceIntegrationRsyslogUserConfigArgsDict', 'outputs.ServiceIntegrationRsyslogUserConfig']]] = None,
             source_endpoint_id: pulumi.Input[Optional[_builtins.str]] = None,
+            source_endpoint_name: pulumi.Input[Optional[_builtins.str]] = None,
             source_service_name: pulumi.Input[Optional[_builtins.str]] = None,
-            source_service_project: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+            source_service_project: pulumi.Input[Optional[_builtins.str]] = None,
+            source_service_type: pulumi.Input[Optional[_builtins.str]] = None,
+            timeouts: pulumi.Input[Optional[Union['ServiceIntegrationTimeoutsArgs', 'ServiceIntegrationTimeoutsArgsDict', 'outputs.ServiceIntegrationTimeouts']]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
+        __props__["active"] = active
         __props__["clickhouseCredentialsUserConfig"] = clickhouse_credentials_user_config
         __props__["clickhouseKafkaUserConfig"] = clickhouse_kafka_user_config
         __props__["clickhousePostgresqlUserConfig"] = clickhouse_postgresql_user_config
         __props__["datadogUserConfig"] = datadog_user_config
+        __props__["description"] = description
         __props__["destinationEndpointId"] = destination_endpoint_id
+        __props__["destinationEndpointName"] = destination_endpoint_name
         __props__["destinationServiceName"] = destination_service_name
         __props__["destinationServiceProject"] = destination_service_project
+        __props__["destinationServiceType"] = destination_service_type
         __props__["externalAwsCloudwatchLogsUserConfig"] = external_aws_cloudwatch_logs_user_config
         __props__["externalAwsCloudwatchMetricsUserConfig"] = external_aws_cloudwatch_metrics_user_config
         __props__["externalElasticsearchLogsUserConfig"] = external_elasticsearch_logs_user_config
@@ -1216,9 +1376,20 @@ class ServiceIntegration(pulumi.CustomResource):
         __props__["prometheusUserConfig"] = prometheus_user_config
         __props__["rsyslogUserConfig"] = rsyslog_user_config
         __props__["sourceEndpointId"] = source_endpoint_id
+        __props__["sourceEndpointName"] = source_endpoint_name
         __props__["sourceServiceName"] = source_service_name
         __props__["sourceServiceProject"] = source_service_project
+        __props__["sourceServiceType"] = source_service_type
+        __props__["timeouts"] = timeouts
         return pulumi.runtime.exists_resource(None, 'aiven:index/serviceIntegration:ServiceIntegration', id, __props__, opts or pulumi.ResourceOptions())
+
+    @_builtins.property
+    @pulumi.getter
+    def active(self) -> pulumi.Output[_builtins.bool]:
+        """
+        True when integration is active.
+        """
+        return pulumi.get(self, "active")
 
     @_builtins.property
     @pulumi.getter(name="clickhouseCredentialsUserConfig")
@@ -1253,18 +1424,34 @@ class ServiceIntegration(pulumi.CustomResource):
         return pulumi.get(self, "datadog_user_config")
 
     @_builtins.property
+    @pulumi.getter
+    def description(self) -> pulumi.Output[_builtins.str]:
+        """
+        Description of the integration.
+        """
+        return pulumi.get(self, "description")
+
+    @_builtins.property
     @pulumi.getter(name="destinationEndpointId")
     def destination_endpoint_id(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Destination endpoint for the integration.
+        Integration destination endpoint ID. The field conflicts with `destination_service_name`. Maximum length: `100`. Must match pattern: `^[a-zA-Z0-9_-]*/[a-zA-Z0-9_-]*$`. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "destination_endpoint_id")
+
+    @_builtins.property
+    @pulumi.getter(name="destinationEndpointName")
+    def destination_endpoint_name(self) -> pulumi.Output[_builtins.str]:
+        """
+        Destination endpoint name.
+        """
+        return pulumi.get(self, "destination_endpoint_name")
 
     @_builtins.property
     @pulumi.getter(name="destinationServiceName")
     def destination_service_name(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Destination service for the integration.
+        Destination service name. Maximum length: `64`. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "destination_service_name")
 
@@ -1272,9 +1459,17 @@ class ServiceIntegration(pulumi.CustomResource):
     @pulumi.getter(name="destinationServiceProject")
     def destination_service_project(self) -> pulumi.Output[_builtins.str]:
         """
-        Destination service project name
+        Destination service project name. Defaults to `project`. Maximum length: `63`. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "destination_service_project")
+
+    @_builtins.property
+    @pulumi.getter(name="destinationServiceType")
+    def destination_service_type(self) -> pulumi.Output[_builtins.str]:
+        """
+        Service type code.
+        """
+        return pulumi.get(self, "destination_service_type")
 
     @_builtins.property
     @pulumi.getter(name="externalAwsCloudwatchLogsUserConfig")
@@ -1320,7 +1515,7 @@ class ServiceIntegration(pulumi.CustomResource):
     @pulumi.getter(name="integrationId")
     def integration_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the Aiven service integration.
+        Integration ID.
         """
         return pulumi.get(self, "integration_id")
 
@@ -1328,7 +1523,7 @@ class ServiceIntegration(pulumi.CustomResource):
     @pulumi.getter(name="integrationType")
     def integration_type(self) -> pulumi.Output[_builtins.str]:
         """
-        Type of the service integration. The possible values are `alert_triage_kafka`, `alertmanager`, `autoscaler`, `caching`, `clickhouse_credentials`, `clickhouse_kafka`, `clickhouse_postgresql`, `dashboard`, `datadog`, `datahub_metadata_ingestion`, `datasource`, `disaster_recovery`, `external_aws_cloudwatch_logs`, `external_aws_cloudwatch_metrics`, `external_elasticsearch_logs`, `external_google_cloud_logging`, `external_opensearch_logs`, `flink`, `flink_external_bigquery`, `flink_external_kafka`, `flink_external_postgresql`, `internal_connectivity`, `jolokia`, `kafka_connect`, `kafka_connect_postgresql`, `kafka_logs`, `kafka_mirrormaker`, `logs`, `metrics`, `opensearch_cross_cluster_replication`, `opensearch_cross_cluster_search`, `opentelemetry`, `pg_for_analytics_credentials`, `postgresql_clickhouse_cdc`, `prometheus`, `read_replica`, `rsyslog`, `schema_registry_proxy`, `service_composition`, `stresstester`, `thanos_distributed_query`, `thanos_migrate`, `thanos_object_storage`, `thanoscompactor`, `thanosquery`, `thanosruler`, `thanosstore`, `vector` and `vmalert`.
+        Service integration type. The possible values are `alert_triage_kafka`, `alertmanager`, `autoscaler`, `caching`, `clickhouse_credentials`, `clickhouse_kafka`, `clickhouse_postgresql`, `context_catalog_postgresql`, `dashboard`, `datadog`, `datahub_metadata_ingestion`, `datasource`, `disaster_recovery`, `external_aws_cloudwatch_logs`, `external_aws_cloudwatch_metrics`, `external_elasticsearch_logs`, `external_google_cloud_logging`, `external_opensearch_logs`, `flink`, `flink_external_bigquery`, `flink_external_kafka`, `flink_external_postgresql`, `internal_connectivity`, `jolokia`, `kafka_connect`, `kafka_connect_postgresql`, `kafka_logs`, `kafka_mirrormaker`, `logs`, `metrics`, `opensearch_cross_cluster_replication`, `opensearch_cross_cluster_search`, `opentelemetry`, `pg_for_analytics_credentials`, `postgresql_clickhouse_cdc`, `prometheus`, `read_replica`, `rsyslog`, `schema_registry_proxy`, `service_composition`, `stresstester`, `thanos_distributed_query`, `thanos_migrate`, `thanos_object_storage`, `thanoscompactor`, `thanosquery`, `thanosruler`, `thanosstore`, `vector` and `vmalert`. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "integration_type")
 
@@ -1376,7 +1571,7 @@ class ServiceIntegration(pulumi.CustomResource):
     @pulumi.getter
     def project(self) -> pulumi.Output[_builtins.str]:
         """
-        Project the integration belongs to.
+        Project name. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "project")
 
@@ -1400,15 +1595,23 @@ class ServiceIntegration(pulumi.CustomResource):
     @pulumi.getter(name="sourceEndpointId")
     def source_endpoint_id(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Source endpoint for the integration.
+        Integration source endpoint ID. The field conflicts with `source_service_name`. Maximum length: `100`. Must match pattern: `^[a-zA-Z0-9_-]*/[a-zA-Z0-9_-]*$`. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "source_endpoint_id")
+
+    @_builtins.property
+    @pulumi.getter(name="sourceEndpointName")
+    def source_endpoint_name(self) -> pulumi.Output[_builtins.str]:
+        """
+        Source endpoint name.
+        """
+        return pulumi.get(self, "source_endpoint_name")
 
     @_builtins.property
     @pulumi.getter(name="sourceServiceName")
     def source_service_name(self) -> pulumi.Output[_builtins.str]:
         """
-        Source service for the integration (if any)
+        Source service name. Maximum length: `64`. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "source_service_name")
 
@@ -1416,7 +1619,20 @@ class ServiceIntegration(pulumi.CustomResource):
     @pulumi.getter(name="sourceServiceProject")
     def source_service_project(self) -> pulumi.Output[_builtins.str]:
         """
-        Source service project name
+        Source service project name. Defaults to `project`. Maximum length: `63`. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "source_service_project")
+
+    @_builtins.property
+    @pulumi.getter(name="sourceServiceType")
+    def source_service_type(self) -> pulumi.Output[_builtins.str]:
+        """
+        Service type code.
+        """
+        return pulumi.get(self, "source_service_type")
+
+    @_builtins.property
+    @pulumi.getter
+    def timeouts(self) -> pulumi.Output[Optional['outputs.ServiceIntegrationTimeouts']]:
+        return pulumi.get(self, "timeouts")
 

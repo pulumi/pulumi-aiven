@@ -13,50 +13,50 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ServiceIntegrationEndpointExternalAwsCloudwatchLogsUserConfig {
     /**
-     * @return AWS access key. Required permissions are logs:CreateLogGroup, logs:CreateLogStream, logs:PutLogEvents and logs:DescribeLogStreams. Example: `AAAAAAAAAAAAAAAAAAAA`.
+     * @return AWS access key. Required permissions are logs:CreateLogGroup, logs:CreateLogStream, logs:PutLogEvents and logs:DescribeLogStreams. Maximum length: `4096`. Example: `AAAAAAAAAAAAAAAAAAAA`.
      * 
      */
     private String accessKey;
     /**
-     * @return AWS CloudWatch log group name. Example: `my-log-group`.
+     * @return AWS CloudWatch log group name. Length must be between `1` and `512`. Must match pattern: `^[&#92;.-_/#A-Za-z0-9]+$`. Example: `my-log-group`.
      * 
      */
     private @Nullable String logGroupName;
     /**
-     * @return AWS region. Example: `us-east-1`.
+     * @return AWS region. Maximum length: `32`. Example: `us-east-1`.
      * 
      */
     private String region;
     /**
-     * @return AWS secret key. Example: `AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA`.
+     * @return AWS secret key. Maximum length: `4096`. Example: `AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA`.
      * 
      */
     private String secretKey;
 
     private ServiceIntegrationEndpointExternalAwsCloudwatchLogsUserConfig() {}
     /**
-     * @return AWS access key. Required permissions are logs:CreateLogGroup, logs:CreateLogStream, logs:PutLogEvents and logs:DescribeLogStreams. Example: `AAAAAAAAAAAAAAAAAAAA`.
+     * @return AWS access key. Required permissions are logs:CreateLogGroup, logs:CreateLogStream, logs:PutLogEvents and logs:DescribeLogStreams. Maximum length: `4096`. Example: `AAAAAAAAAAAAAAAAAAAA`.
      * 
      */
     public String accessKey() {
         return this.accessKey;
     }
     /**
-     * @return AWS CloudWatch log group name. Example: `my-log-group`.
+     * @return AWS CloudWatch log group name. Length must be between `1` and `512`. Must match pattern: `^[&#92;.-_/#A-Za-z0-9]+$`. Example: `my-log-group`.
      * 
      */
     public Optional<String> logGroupName() {
         return Optional.ofNullable(this.logGroupName);
     }
     /**
-     * @return AWS region. Example: `us-east-1`.
+     * @return AWS region. Maximum length: `32`. Example: `us-east-1`.
      * 
      */
     public String region() {
         return this.region;
     }
     /**
-     * @return AWS secret key. Example: `AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA`.
+     * @return AWS secret key. Maximum length: `4096`. Example: `AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA`.
      * 
      */
     public String secretKey() {

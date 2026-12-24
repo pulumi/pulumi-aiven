@@ -49,14 +49,14 @@ public final class MysqlUserState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Service specific authentication details. Currently only used for MySQL where accepted options are &#39;mysql_native_password&#39; and &#39;caching_sha2_password&#39;, latter being default when this is not explicitly set. The possible values are `cachingSha2Password` and `mysqlNativePassword`.
+     * Service specific authentication details. Currently only used for MySQL where accepted options are `mysqlNativePassword` and `cachingSha2Password`, latter being default when this is not explicitly set. The possible values are `cachingSha2Password` and `mysqlNativePassword`.
      * 
      */
     @Import(name="authentication")
     private @Nullable Output<String> authentication;
 
     /**
-     * @return Service specific authentication details. Currently only used for MySQL where accepted options are &#39;mysql_native_password&#39; and &#39;caching_sha2_password&#39;, latter being default when this is not explicitly set. The possible values are `cachingSha2Password` and `mysqlNativePassword`.
+     * @return Service specific authentication details. Currently only used for MySQL where accepted options are `mysqlNativePassword` and `cachingSha2Password`, latter being default when this is not explicitly set. The possible values are `cachingSha2Password` and `mysqlNativePassword`.
      * 
      */
     public Optional<Output<String>> authentication() {
@@ -94,14 +94,14 @@ public final class MysqlUserState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. &#39;unknown&#39; is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
+     * The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. `unknown` is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
      * 
      */
     @Import(name="passwordEncryptionType")
     private @Nullable Output<String> passwordEncryptionType;
 
     /**
-     * @return The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. &#39;unknown&#39; is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
+     * @return The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. `unknown` is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
      * 
      */
     public Optional<Output<String>> passwordEncryptionType() {
@@ -286,7 +286,7 @@ public final class MysqlUserState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param authentication Service specific authentication details. Currently only used for MySQL where accepted options are &#39;mysql_native_password&#39; and &#39;caching_sha2_password&#39;, latter being default when this is not explicitly set. The possible values are `cachingSha2Password` and `mysqlNativePassword`.
+         * @param authentication Service specific authentication details. Currently only used for MySQL where accepted options are `mysqlNativePassword` and `cachingSha2Password`, latter being default when this is not explicitly set. The possible values are `cachingSha2Password` and `mysqlNativePassword`.
          * 
          * @return builder
          * 
@@ -297,7 +297,7 @@ public final class MysqlUserState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param authentication Service specific authentication details. Currently only used for MySQL where accepted options are &#39;mysql_native_password&#39; and &#39;caching_sha2_password&#39;, latter being default when this is not explicitly set. The possible values are `cachingSha2Password` and `mysqlNativePassword`.
+         * @param authentication Service specific authentication details. Currently only used for MySQL where accepted options are `mysqlNativePassword` and `cachingSha2Password`, latter being default when this is not explicitly set. The possible values are `cachingSha2Password` and `mysqlNativePassword`.
          * 
          * @return builder
          * 
@@ -359,7 +359,7 @@ public final class MysqlUserState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param passwordEncryptionType The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. &#39;unknown&#39; is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
+         * @param passwordEncryptionType The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. `unknown` is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
          * 
          * @return builder
          * 
@@ -370,7 +370,7 @@ public final class MysqlUserState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param passwordEncryptionType The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. &#39;unknown&#39; is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
+         * @param passwordEncryptionType The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. `unknown` is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
          * 
          * @return builder
          * 

@@ -10,40 +10,49 @@ using Pulumi.Serialization;
 namespace Pulumi.Aiven
 {
     /// <summary>
-    /// The Kafka Schema resource allows the creation and management of Aiven Kafka Schemas. Schemas with references are hard deleted, while schemas without references are only soft deleted.
+    /// The Kafka Schema resource allows the creation and management of Aiven Kafka Schemas. Schemas with references are hard deleted, while schemas without references are only soft deleted. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
     /// 
     /// ## Example Usage
     /// 
     /// ```csharp
     /// using System.Collections.Generic;
     /// using System.Linq;
+    /// using System.Text.Json;
     /// using Pulumi;
     /// using Aiven = Pulumi.Aiven;
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var kafka_schema1 = new Aiven.KafkaSchema("kafka-schema1", new()
+    ///     var exampleKafka = new Aiven.Kafka("example_kafka", new()
     ///     {
-    ///         Project = kafka_schemas_project1.Project,
-    ///         ServiceName = kafka_service1.ServiceName,
-    ///         SubjectName = "kafka-schema1",
-    ///         CompatibilityLevel = "FORWARD",
-    ///         Schema = @"    {
-    ///       \""doc\"": \""example\"",
-    ///       \""fields\"": [
+    ///         KafkaUserConfig = new Aiven.Inputs.KafkaKafkaUserConfigArgs
     ///         {
-    ///           \""default\"": 5,
-    ///           \""doc\"": \""my test number\"",
-    ///           \""name\"": \""test\"",
-    ///           \""namespace\"": \""test\"",
-    ///           \""type\"": \""int\""
-    ///         }
-    ///       ],
-    ///       \""name\"": \""example\"",
-    ///       \""namespace\"": \""example\"",
-    ///       \""type\"": \""record\""
-    ///     }
-    /// ",
+    ///             SchemaRegistry = true,
+    ///         },
+    ///         Project = "my-project",
+    ///         Plan = "business-4",
+    ///         ServiceName = "example-kafka",
+    ///     });
+    /// 
+    ///     var example = new Aiven.KafkaSchema("example", new()
+    ///     {
+    ///         Project = exampleKafka.Project,
+    ///         ServiceName = exampleKafka.ServiceName,
+    ///         SubjectName = "my-topic-value",
+    ///         CompatibilityLevel = "FULL",
+    ///         Schema = JsonSerializer.Serialize(new Dictionary&lt;string, object?&gt;
+    ///         {
+    ///             ["fields"] = new[]
+    ///             {
+    ///                 new Dictionary&lt;string, object?&gt;
+    ///                 {
+    ///                     ["name"] = "id",
+    ///                     ["type"] = "string",
+    ///                 },
+    ///             },
+    ///             ["name"] = "Order",
+    ///             ["type"] = "record",
+    ///         }),
     ///     });
     /// 
     /// });
@@ -52,56 +61,61 @@ namespace Pulumi.Aiven
     /// ## Import
     /// 
     /// ```sh
-    /// $ pulumi import aiven:index/kafkaSchema:KafkaSchema kafka-schema1 project/service_name/subject_name
+    /// $ pulumi import aiven:index/kafkaSchema:KafkaSchema example PROJECT/SERVICE_NAME/SUBJECT_NAME
     /// ```
+    /// 
+    /// With Terraform 1.12 or later, you can also import using resource identity:
     /// </summary>
     [AivenResourceType("aiven:index/kafkaSchema:KafkaSchema")]
     public partial class KafkaSchema : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Kafka Schemas compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
+        /// Compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
         /// </summary>
         [Output("compatibilityLevel")]
-        public Output<string?> CompatibilityLevel { get; private set; } = null!;
+        public Output<string> CompatibilityLevel { get; private set; } = null!;
 
         /// <summary>
-        /// The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+        /// Project name. Changing this property forces recreation of the resource.
         /// </summary>
         [Output("project")]
         public Output<string> Project { get; private set; } = null!;
 
         /// <summary>
-        /// Schema references.
+        /// Schema references
         /// </summary>
         [Output("references")]
         public Output<ImmutableArray<Outputs.KafkaSchemaReference>> References { get; private set; } = null!;
 
         /// <summary>
-        /// Kafka Schema configuration. Should be a valid Avro, JSON, or Protobuf schema, depending on the schema type.
+        /// Kafka Schema configuration. Should be a valid Avro, JSON, or Protobuf schema, depending on the schema type. Maximum length: `1048576`.
         /// </summary>
         [Output("schema")]
         public Output<string> Schema { get; private set; } = null!;
 
         /// <summary>
-        /// Kafka Schema configuration type. Defaults to AVRO. The possible values are `AVRO`, `JSON` and `PROTOBUF`.
+        /// Schema type, `AVRO` by default. Changing it forces recreation of the resource; removing it keeps the current type. The possible values are `AVRO`, `JSON` and `PROTOBUF`.
         /// </summary>
         [Output("schemaType")]
-        public Output<string?> SchemaType { get; private set; } = null!;
+        public Output<string> SchemaType { get; private set; } = null!;
 
         /// <summary>
-        /// The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+        /// Service name. Changing this property forces recreation of the resource.
         /// </summary>
         [Output("serviceName")]
         public Output<string> ServiceName { get; private set; } = null!;
 
         /// <summary>
-        /// The Kafka Schema Subject name. Changing this property forces recreation of the resource.
+        /// Subject name. Changing this property forces recreation of the resource.
         /// </summary>
         [Output("subjectName")]
         public Output<string> SubjectName { get; private set; } = null!;
 
+        [Output("timeouts")]
+        public Output<Outputs.KafkaSchemaTimeouts?> Timeouts { get; private set; } = null!;
+
         /// <summary>
-        /// Kafka Schema configuration version.
+        /// Version.
         /// </summary>
         [Output("version")]
         public Output<int> Version { get; private set; } = null!;
@@ -153,13 +167,13 @@ namespace Pulumi.Aiven
     public sealed class KafkaSchemaArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Kafka Schemas compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
+        /// Compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
         /// </summary>
         [Input("compatibilityLevel")]
         public Input<string>? CompatibilityLevel { get; set; }
 
         /// <summary>
-        /// The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+        /// Project name. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("project", required: true)]
         public Input<string> Project { get; set; } = null!;
@@ -168,7 +182,7 @@ namespace Pulumi.Aiven
         private InputList<Inputs.KafkaSchemaReferenceArgs>? _references;
 
         /// <summary>
-        /// Schema references.
+        /// Schema references
         /// </summary>
         public InputList<Inputs.KafkaSchemaReferenceArgs> References
         {
@@ -177,28 +191,31 @@ namespace Pulumi.Aiven
         }
 
         /// <summary>
-        /// Kafka Schema configuration. Should be a valid Avro, JSON, or Protobuf schema, depending on the schema type.
+        /// Kafka Schema configuration. Should be a valid Avro, JSON, or Protobuf schema, depending on the schema type. Maximum length: `1048576`.
         /// </summary>
         [Input("schema", required: true)]
         public Input<string> Schema { get; set; } = null!;
 
         /// <summary>
-        /// Kafka Schema configuration type. Defaults to AVRO. The possible values are `AVRO`, `JSON` and `PROTOBUF`.
+        /// Schema type, `AVRO` by default. Changing it forces recreation of the resource; removing it keeps the current type. The possible values are `AVRO`, `JSON` and `PROTOBUF`.
         /// </summary>
         [Input("schemaType")]
         public Input<string>? SchemaType { get; set; }
 
         /// <summary>
-        /// The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+        /// Service name. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("serviceName", required: true)]
         public Input<string> ServiceName { get; set; } = null!;
 
         /// <summary>
-        /// The Kafka Schema Subject name. Changing this property forces recreation of the resource.
+        /// Subject name. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("subjectName", required: true)]
         public Input<string> SubjectName { get; set; } = null!;
+
+        [Input("timeouts")]
+        public Input<Inputs.KafkaSchemaTimeoutsArgs>? Timeouts { get; set; }
 
         public KafkaSchemaArgs()
         {
@@ -209,13 +226,13 @@ namespace Pulumi.Aiven
     public sealed class KafkaSchemaState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Kafka Schemas compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
+        /// Compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
         /// </summary>
         [Input("compatibilityLevel")]
         public Input<string>? CompatibilityLevel { get; set; }
 
         /// <summary>
-        /// The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+        /// Project name. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("project")]
         public Input<string>? Project { get; set; }
@@ -224,7 +241,7 @@ namespace Pulumi.Aiven
         private InputList<Inputs.KafkaSchemaReferenceGetArgs>? _references;
 
         /// <summary>
-        /// Schema references.
+        /// Schema references
         /// </summary>
         public InputList<Inputs.KafkaSchemaReferenceGetArgs> References
         {
@@ -233,31 +250,34 @@ namespace Pulumi.Aiven
         }
 
         /// <summary>
-        /// Kafka Schema configuration. Should be a valid Avro, JSON, or Protobuf schema, depending on the schema type.
+        /// Kafka Schema configuration. Should be a valid Avro, JSON, or Protobuf schema, depending on the schema type. Maximum length: `1048576`.
         /// </summary>
         [Input("schema")]
         public Input<string>? Schema { get; set; }
 
         /// <summary>
-        /// Kafka Schema configuration type. Defaults to AVRO. The possible values are `AVRO`, `JSON` and `PROTOBUF`.
+        /// Schema type, `AVRO` by default. Changing it forces recreation of the resource; removing it keeps the current type. The possible values are `AVRO`, `JSON` and `PROTOBUF`.
         /// </summary>
         [Input("schemaType")]
         public Input<string>? SchemaType { get; set; }
 
         /// <summary>
-        /// The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+        /// Service name. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("serviceName")]
         public Input<string>? ServiceName { get; set; }
 
         /// <summary>
-        /// The Kafka Schema Subject name. Changing this property forces recreation of the resource.
+        /// Subject name. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("subjectName")]
         public Input<string>? SubjectName { get; set; }
 
+        [Input("timeouts")]
+        public Input<Inputs.KafkaSchemaTimeoutsGetArgs>? Timeouts { get; set; }
+
         /// <summary>
-        /// Kafka Schema configuration version.
+        /// Version.
         /// </summary>
         [Input("version")]
         public Input<int>? Version { get; set; }

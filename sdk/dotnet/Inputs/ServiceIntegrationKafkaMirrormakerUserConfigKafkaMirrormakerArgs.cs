@@ -13,91 +13,91 @@ namespace Pulumi.Aiven.Inputs
     public sealed class ServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Enum: `Earliest`, `Latest`. Set where consumer starts to consume data. Value `Earliest`: Start replication from the earliest offset. Value `Latest`: Start replication from the latest offset. Default is `Earliest`.
+        /// Set where consumer starts to consume data. Value `Earliest`: Start replication from the earliest offset. Value `Latest`: Start replication from the latest offset. Default is `Earliest`. The possible values are `Earliest` and `Latest`.
         /// </summary>
         [Input("consumerAutoOffsetReset")]
         public Input<string>? ConsumerAutoOffsetReset { get; set; }
 
         /// <summary>
-        /// The maximum amount of data the server should return for a fetch request. Default is `52428800` (50MiB).
+        /// The maximum amount of data the server should return for a fetch request. Default is `52428800` (50MiB). Maximum value: `104857600`.
         /// </summary>
         [Input("consumerFetchMaxBytes")]
         public Input<int>? ConsumerFetchMaxBytes { get; set; }
 
         /// <summary>
-        /// The maximum amount of time the server will block before answering the fetch request if there isn't sufficient data to immediately satisfy `ConsumerFetchMinBytes`. Default is `500`.
+        /// The maximum amount of time the server will block before answering the fetch request if there isn't sufficient data to immediately satisfy `ConsumerFetchMinBytes`. Default is `500`. Maximum value: `600000`.
         /// </summary>
         [Input("consumerFetchMaxWaitMs")]
         public Input<int>? ConsumerFetchMaxWaitMs { get; set; }
 
         /// <summary>
-        /// The minimum amount of data the server should return for a fetch request. Default is `1`. Example: `1024`.
+        /// The minimum amount of data the server should return for a fetch request. Default is `1`. Value must be between `1` and `5242880`. Example: `1024`.
         /// </summary>
         [Input("consumerFetchMinBytes")]
         public Input<int>? ConsumerFetchMinBytes { get; set; }
 
         /// <summary>
-        /// The maximum amount of data per partition the server will return. Default is `1048576` (1MiB).
+        /// The maximum amount of data per partition the server will return. Default is `1048576` (1MiB). Maximum value: `104857600`.
         /// </summary>
         [Input("consumerMaxPartitionFetchBytes")]
         public Input<int>? ConsumerMaxPartitionFetchBytes { get; set; }
 
         /// <summary>
-        /// Set consumer max.poll.records. Default is `500`.
+        /// Set consumer `max.poll.records`. Default is `500`. Value must be between `100` and `20000`.
         /// </summary>
         [Input("consumerMaxPollRecords")]
         public Input<int>? ConsumerMaxPollRecords { get; set; }
 
         /// <summary>
-        /// The size of the TCP receive buffer (SO_RCVBUF) to use when reading data. Default is `65536` (64KiB). `-1` uses the OS default.
+        /// The size of the TCP receive buffer (`SO_RCVBUF`) to use when reading data. Default is `65536` (64KiB). `-1` uses the OS default. Maximum value: `104857600`.
         /// </summary>
         [Input("consumerReceiveBufferBytes")]
         public Input<int>? ConsumerReceiveBufferBytes { get; set; }
 
         /// <summary>
-        /// The maximum time the client will wait for a response to a request. Default is `30000` (30s).
+        /// The maximum time the client will wait for a response to a request. Default is `30000` (30s). Maximum value: `600000`.
         /// </summary>
         [Input("consumerRequestTimeoutMs")]
         public Input<int>? ConsumerRequestTimeoutMs { get; set; }
 
         /// <summary>
-        /// The batch size in bytes producer will attempt to collect before publishing to broker. Default is `16384` (16KiB).
+        /// The batch size in bytes producer will attempt to collect before publishing to broker. Default is `16384` (16KiB). Maximum value: `5242880`.
         /// </summary>
         [Input("producerBatchSize")]
         public Input<int>? ProducerBatchSize { get; set; }
 
         /// <summary>
-        /// The amount of bytes producer can use for buffering data before publishing to broker. Default is `33554432` (32MiB).
+        /// The amount of bytes producer can use for buffering data before publishing to broker. Default is `33554432` (32MiB). Value must be between `5242880` and `134217728`.
         /// </summary>
         [Input("producerBufferMemory")]
         public Input<int>? ProducerBufferMemory { get; set; }
 
         /// <summary>
-        /// Enum: `Gzip`, `Lz4`, `None`, `Snappy`, `Zstd`. Specify the default compression type for producers. This configuration accepts the standard compression codecs (`Gzip`, `Snappy`, `Lz4`, `Zstd`). It additionally accepts `None` which is the default and equivalent to no compression.
+        /// Specify the default compression type for producers. This configuration accepts the standard compression codecs (`Gzip`, `Snappy`, `Lz4`, `Zstd`). It additionally accepts `None` which is the default and equivalent to no compression. The possible values are `Gzip`, `Lz4`, `None`, `Snappy` and `Zstd`.
         /// </summary>
         [Input("producerCompressionType")]
         public Input<string>? ProducerCompressionType { get; set; }
 
         /// <summary>
-        /// The linger time (ms) for waiting new data to arrive for publishing. Default is `0`. Example: `100`.
+        /// The linger time (ms) for waiting new data to arrive for publishing. Default is `0`. Maximum value: `5000`. Example: `100`.
         /// </summary>
         [Input("producerLingerMs")]
         public Input<int>? ProducerLingerMs { get; set; }
 
         /// <summary>
-        /// The maximum request size in bytes. Default is `1048576` (1MiB).
+        /// The maximum request size in bytes. Default is `1048576` (1MiB). Maximum value: `268435456`.
         /// </summary>
         [Input("producerMaxRequestSize")]
         public Input<int>? ProducerMaxRequestSize { get; set; }
 
         /// <summary>
-        /// The maximum time the client will wait for a response to a request. Default is `30000` (30s).
+        /// The maximum time the client will wait for a response to a request. Default is `30000` (30s). Maximum value: `600000`.
         /// </summary>
         [Input("producerRequestTimeoutMs")]
         public Input<int>? ProducerRequestTimeoutMs { get; set; }
 
         /// <summary>
-        /// The size of the TCP send buffer (SO_SNDBUF) to use when sending data. Default is `131072` (128KiB). `-1` uses the OS default.
+        /// The size of the TCP send buffer (`SO_SNDBUF`) to use when sending data. Default is `131072` (128KiB). `-1` uses the OS default. Maximum value: `104857600`.
         /// </summary>
         [Input("producerSendBufferBytes")]
         public Input<int>? ProducerSendBufferBytes { get; set; }

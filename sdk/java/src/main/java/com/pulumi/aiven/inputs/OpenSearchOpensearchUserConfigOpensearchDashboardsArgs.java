@@ -33,14 +33,14 @@ public final class OpenSearchOpensearchUserConfigOpensearchDashboardsArgs extend
     }
 
     /**
-     * Limits the maximum amount of memory (in MiB) the OpenSearch Dashboards process can use. This sets the max*old*space_size option of the nodejs running the OpenSearch Dashboards. Note: the memory reserved by OpenSearch Dashboards is not available for OpenSearch. Default: `128`.
+     * Limits the maximum amount of memory (in MiB) the OpenSearch Dashboards process can use. This sets the `maxOldSpaceSize` option of the nodejs running the OpenSearch Dashboards. Note: the memory reserved by OpenSearch Dashboards is not available for OpenSearch. Default: `128`.
      * 
      */
     @Import(name="maxOldSpaceSize")
     private @Nullable Output<Integer> maxOldSpaceSize;
 
     /**
-     * @return Limits the maximum amount of memory (in MiB) the OpenSearch Dashboards process can use. This sets the max*old*space_size option of the nodejs running the OpenSearch Dashboards. Note: the memory reserved by OpenSearch Dashboards is not available for OpenSearch. Default: `128`.
+     * @return Limits the maximum amount of memory (in MiB) the OpenSearch Dashboards process can use. This sets the `maxOldSpaceSize` option of the nodejs running the OpenSearch Dashboards. Note: the memory reserved by OpenSearch Dashboards is not available for OpenSearch. Default: `128`.
      * 
      */
     public Optional<Output<Integer>> maxOldSpaceSize() {
@@ -158,7 +158,7 @@ public final class OpenSearchOpensearchUserConfigOpensearchDashboardsArgs extend
         }
 
         /**
-         * @param maxOldSpaceSize Limits the maximum amount of memory (in MiB) the OpenSearch Dashboards process can use. This sets the max*old*space_size option of the nodejs running the OpenSearch Dashboards. Note: the memory reserved by OpenSearch Dashboards is not available for OpenSearch. Default: `128`.
+         * @param maxOldSpaceSize Limits the maximum amount of memory (in MiB) the OpenSearch Dashboards process can use. This sets the `maxOldSpaceSize` option of the nodejs running the OpenSearch Dashboards. Note: the memory reserved by OpenSearch Dashboards is not available for OpenSearch. Default: `128`.
          * 
          * @return builder
          * 
@@ -169,7 +169,7 @@ public final class OpenSearchOpensearchUserConfigOpensearchDashboardsArgs extend
         }
 
         /**
-         * @param maxOldSpaceSize Limits the maximum amount of memory (in MiB) the OpenSearch Dashboards process can use. This sets the max*old*space_size option of the nodejs running the OpenSearch Dashboards. Note: the memory reserved by OpenSearch Dashboards is not available for OpenSearch. Default: `128`.
+         * @param maxOldSpaceSize Limits the maximum amount of memory (in MiB) the OpenSearch Dashboards process can use. This sets the `maxOldSpaceSize` option of the nodejs running the OpenSearch Dashboards. Note: the memory reserved by OpenSearch Dashboards is not available for OpenSearch. Default: `128`.
          * 
          * @return builder
          * 

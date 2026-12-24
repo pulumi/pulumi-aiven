@@ -51,7 +51,7 @@ namespace Pulumi.Aiven
     public partial class Thanos : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Add [disk storage](https://aiven.io/docs/platform/howto/add-storage-space) in increments of 30 GiB to the default disk space defined by the `Plan`. The maximum value depends on the service type and cloud provider. Removing additional storage causes the service nodes to go through a rolling restart, and there might be a short downtime for services without an autoscaler integration or high availability capabilities. The field can be safely removed when autoscaler is enabled without causing any changes.
+        /// Add [disk storage](https://aiven.io/docs/platform/howto/add-storage-space) to the default disk space defined by the `Plan`. The increment size depends on the service type, cloud provider and plan; see the `DiskSpaceStep` attribute for the value that applies to your service. The maximum value also depends on the service type and cloud provider. Removing additional storage causes the service nodes to go through a rolling restart, and there might be a short downtime for services without an autoscaler integration or high availability capabilities. The field can be safely removed when autoscaler is enabled without causing any changes.
         /// </summary>
         [Output("additionalDiskSpace")]
         public Output<string> AdditionalDiskSpace { get; private set; } = null!;
@@ -283,7 +283,7 @@ namespace Pulumi.Aiven
     public sealed class ThanosArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Add [disk storage](https://aiven.io/docs/platform/howto/add-storage-space) in increments of 30 GiB to the default disk space defined by the `Plan`. The maximum value depends on the service type and cloud provider. Removing additional storage causes the service nodes to go through a rolling restart, and there might be a short downtime for services without an autoscaler integration or high availability capabilities. The field can be safely removed when autoscaler is enabled without causing any changes.
+        /// Add [disk storage](https://aiven.io/docs/platform/howto/add-storage-space) to the default disk space defined by the `Plan`. The increment size depends on the service type, cloud provider and plan; see the `DiskSpaceStep` attribute for the value that applies to your service. The maximum value also depends on the service type and cloud provider. Removing additional storage causes the service nodes to go through a rolling restart, and there might be a short downtime for services without an autoscaler integration or high availability capabilities. The field can be safely removed when autoscaler is enabled without causing any changes.
         /// </summary>
         [Input("additionalDiskSpace")]
         public Input<string>? AdditionalDiskSpace { get; set; }
@@ -427,7 +427,7 @@ namespace Pulumi.Aiven
     public sealed class ThanosState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Add [disk storage](https://aiven.io/docs/platform/howto/add-storage-space) in increments of 30 GiB to the default disk space defined by the `Plan`. The maximum value depends on the service type and cloud provider. Removing additional storage causes the service nodes to go through a rolling restart, and there might be a short downtime for services without an autoscaler integration or high availability capabilities. The field can be safely removed when autoscaler is enabled without causing any changes.
+        /// Add [disk storage](https://aiven.io/docs/platform/howto/add-storage-space) to the default disk space defined by the `Plan`. The increment size depends on the service type, cloud provider and plan; see the `DiskSpaceStep` attribute for the value that applies to your service. The maximum value also depends on the service type and cloud provider. Removing additional storage causes the service nodes to go through a rolling restart, and there might be a short downtime for services without an autoscaler integration or high availability capabilities. The field can be safely removed when autoscaler is enabled without causing any changes.
         /// </summary>
         [Input("additionalDiskSpace")]
         public Input<string>? AdditionalDiskSpace { get; set; }

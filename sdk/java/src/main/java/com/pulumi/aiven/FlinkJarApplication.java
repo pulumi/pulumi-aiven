@@ -19,7 +19,7 @@ import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
- * Creates and manages an [Aiven for Apache Flink® jar application](https://aiven.io/docs/products/flink/howto/create-jar-application). Requires the `aiven.Flink` service to have `flink_user_config.custom_code` enabled, which allows uploading and deploying custom JARs. If this resource is missing (for example, after a service power off), it&#39;s removed from the state and a new create plan is generated.
+ * Creates and manages an [Aiven for Apache Flink® jar application](https://aiven.io/docs/products/flink/howto/create-jar-application). Requires the `aiven.Flink` service to have `flink_user_config.custom_code` enabled, which allows uploading and deploying custom JARs. If a refresh can&#39;t find this resource, it&#39;s removed from the state and a new create plan is generated.
  * 
  * &gt; **Beta resource in limited availability**
  * This feature is in the limited availability stage and may change without notice. To enable this feature, contact the [sales team](http://aiven.io/contact). Once it&#39;s enabled, set the `PROVIDER_AIVEN_ENABLE_BETA` environment variable to use the resource.
@@ -73,6 +73,8 @@ import javax.annotation.Nullable;
  * $ pulumi import aiven:index/flinkJarApplication:FlinkJarApplication example PROJECT/SERVICE_NAME/APPLICATION_ID
  * ```
  * 
+ * With Terraform 1.12 or later, you can also import using resource identity:
+ * 
  */
 @ResourceType(type="aiven:index/flinkJarApplication:FlinkJarApplication")
 public class FlinkJarApplication extends com.pulumi.resources.CustomResource {
@@ -91,14 +93,14 @@ public class FlinkJarApplication extends com.pulumi.resources.CustomResource {
         return this.applicationId;
     }
     /**
-     * JarApplicationVersions.
+     * JarApplicationVersions
      * 
      */
     @Export(name="applicationVersions", refs={List.class,FlinkJarApplicationApplicationVersion.class}, tree="[0,1]")
     private Output<List<FlinkJarApplicationApplicationVersion>> applicationVersions;
 
     /**
-     * @return JarApplicationVersions.
+     * @return JarApplicationVersions
      * 
      */
     public Output<List<FlinkJarApplicationApplicationVersion>> applicationVersions() {
@@ -133,14 +135,14 @@ public class FlinkJarApplication extends com.pulumi.resources.CustomResource {
         return this.createdBy;
     }
     /**
-     * Flink JarApplicationDeployment.
+     * Flink JarApplicationDeployment
      * 
      */
     @Export(name="currentDeployments", refs={List.class,FlinkJarApplicationCurrentDeployment.class}, tree="[0,1]")
     private Output<List<FlinkJarApplicationCurrentDeployment>> currentDeployments;
 
     /**
-     * @return Flink JarApplicationDeployment.
+     * @return Flink JarApplicationDeployment
      * 
      */
     public Output<List<FlinkJarApplicationCurrentDeployment>> currentDeployments() {

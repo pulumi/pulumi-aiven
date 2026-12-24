@@ -16,7 +16,7 @@ import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
- * Creates and manages an AWS VPC peering connection with an Aiven Organization VPC. If this resource is missing (for example, after a service power off), it&#39;s removed from the state and a new create plan is generated.
+ * Creates and manages an AWS VPC peering connection with an Aiven Organization VPC. If a refresh can&#39;t find this resource, it&#39;s removed from the state and a new create plan is generated.
  * 
  * ## Example Usage
  * 
@@ -27,8 +27,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
- * import com.pulumi.aiven.Organization;
- * import com.pulumi.aiven.OrganizationArgs;
+ * import com.pulumi.aiven.AivenFunctions;
+ * import com.pulumi.aiven.inputs.GetOrganizationArgs;
  * import com.pulumi.aiven.OrganizationVpc;
  * import com.pulumi.aiven.OrganizationVpcArgs;
  * import com.pulumi.aiven.AwsOrgVpcPeeringConnection;
@@ -46,18 +46,18 @@ import javax.annotation.Nullable;
  *     }
  * 
  *     public static void stack(Context ctx) {
- *         var exampleOrganization = new Organization("exampleOrganization", OrganizationArgs.builder()
+ *         final var example = AivenFunctions.getOrganization(GetOrganizationArgs.builder()
  *             .name("Aiven Ltd")
  *             .build());
  * 
  *         var exampleOrganizationVpc = new OrganizationVpc("exampleOrganizationVpc", OrganizationVpcArgs.builder()
- *             .organizationId(exampleOrganization.id())
+ *             .organizationId(example.id())
  *             .cloudName("aws-eu-west-1")
  *             .networkCidr("10.0.0.0/24")
  *             .build());
  * 
- *         var example = new AwsOrgVpcPeeringConnection("example", AwsOrgVpcPeeringConnectionArgs.builder()
- *             .organizationId(exampleOrganization.id())
+ *         var exampleAwsOrgVpcPeeringConnection = new AwsOrgVpcPeeringConnection("exampleAwsOrgVpcPeeringConnection", AwsOrgVpcPeeringConnectionArgs.builder()
+ *             .organizationId(example.id())
  *             .organizationVpcId(exampleOrganizationVpc.organizationVpcId())
  *             .awsAccountId("123456789012")
  *             .awsVpcId("vpc-2f09a348")
@@ -74,6 +74,8 @@ import javax.annotation.Nullable;
  * ```sh
  * $ pulumi import aiven:index/awsOrgVpcPeeringConnection:AwsOrgVpcPeeringConnection example ORGANIZATION_ID/ORGANIZATION_VPC_ID/AWS_ACCOUNT_ID/AWS_VPC_ID/AWS_VPC_REGION
  * ```
+ * 
+ * With Terraform 1.12 or later, you can also import using resource identity:
  * 
  */
 @ResourceType(type="aiven:index/awsOrgVpcPeeringConnection:AwsOrgVpcPeeringConnection")
@@ -149,14 +151,14 @@ public class AwsOrgVpcPeeringConnection extends com.pulumi.resources.CustomResou
         return this.organizationId;
     }
     /**
-     * Organization VPC ID. Changing this property forces recreation of the resource.
+     * Organization VPC ID. Must be a valid UUID. Changing this property forces recreation of the resource.
      * 
      */
     @Export(name="organizationVpcId", refs={String.class}, tree="[0]")
     private Output<String> organizationVpcId;
 
     /**
-     * @return Organization VPC ID. Changing this property forces recreation of the resource.
+     * @return Organization VPC ID. Must be a valid UUID. Changing this property forces recreation of the resource.
      * 
      */
     public Output<String> organizationVpcId() {

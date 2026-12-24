@@ -10,7 +10,7 @@ using Pulumi.Serialization;
 namespace Pulumi.Aiven
 {
     /// <summary>
-    /// Creates and manages an AWS VPC peering connection with an Aiven Organization VPC. If this resource is missing (for example, after a service power off), it's removed from the state and a new create plan is generated.
+    /// Creates and manages an AWS VPC peering connection with an Aiven Organization VPC. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
     /// 
     /// ## Example Usage
     /// 
@@ -22,21 +22,21 @@ namespace Pulumi.Aiven
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var exampleOrganization = new Aiven.Organization("example", new()
+    ///     var example = Aiven.GetOrganization.Invoke(new()
     ///     {
     ///         Name = "Aiven Ltd",
     ///     });
     /// 
     ///     var exampleOrganizationVpc = new Aiven.OrganizationVpc("example", new()
     ///     {
-    ///         OrganizationId = exampleOrganization.Id,
+    ///         OrganizationId = example.Apply(getOrganizationResult =&gt; getOrganizationResult.Id),
     ///         CloudName = "aws-eu-west-1",
     ///         NetworkCidr = "10.0.0.0/24",
     ///     });
     /// 
-    ///     var example = new Aiven.AwsOrgVpcPeeringConnection("example", new()
+    ///     var exampleAwsOrgVpcPeeringConnection = new Aiven.AwsOrgVpcPeeringConnection("example", new()
     ///     {
-    ///         OrganizationId = exampleOrganization.Id,
+    ///         OrganizationId = example.Apply(getOrganizationResult =&gt; getOrganizationResult.Id),
     ///         OrganizationVpcId = exampleOrganizationVpc.OrganizationVpcId,
     ///         AwsAccountId = "123456789012",
     ///         AwsVpcId = "vpc-2f09a348",
@@ -51,6 +51,8 @@ namespace Pulumi.Aiven
     /// ```sh
     /// $ pulumi import aiven:index/awsOrgVpcPeeringConnection:AwsOrgVpcPeeringConnection example ORGANIZATION_ID/ORGANIZATION_VPC_ID/AWS_ACCOUNT_ID/AWS_VPC_ID/AWS_VPC_REGION
     /// ```
+    /// 
+    /// With Terraform 1.12 or later, you can also import using resource identity:
     /// </summary>
     [AivenResourceType("aiven:index/awsOrgVpcPeeringConnection:AwsOrgVpcPeeringConnection")]
     public partial class AwsOrgVpcPeeringConnection : global::Pulumi.CustomResource
@@ -86,7 +88,7 @@ namespace Pulumi.Aiven
         public Output<string> OrganizationId { get; private set; } = null!;
 
         /// <summary>
-        /// Organization VPC ID. Changing this property forces recreation of the resource.
+        /// Organization VPC ID. Must be a valid UUID. Changing this property forces recreation of the resource.
         /// </summary>
         [Output("organizationVpcId")]
         public Output<string> OrganizationVpcId { get; private set; } = null!;
@@ -177,7 +179,7 @@ namespace Pulumi.Aiven
         public Input<string> OrganizationId { get; set; } = null!;
 
         /// <summary>
-        /// Organization VPC ID. Changing this property forces recreation of the resource.
+        /// Organization VPC ID. Must be a valid UUID. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("organizationVpcId", required: true)]
         public Input<string> OrganizationVpcId { get; set; } = null!;
@@ -224,7 +226,7 @@ namespace Pulumi.Aiven
         public Input<string>? OrganizationId { get; set; }
 
         /// <summary>
-        /// Organization VPC ID. Changing this property forces recreation of the resource.
+        /// Organization VPC ID. Must be a valid UUID. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("organizationVpcId")]
         public Input<string>? OrganizationVpcId { get; set; }

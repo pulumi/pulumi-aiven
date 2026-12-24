@@ -10,7 +10,13 @@ using Pulumi.Serialization;
 namespace Pulumi.Aiven
 {
     /// <summary>
-    /// Creates and manages an AWS VPC peering connection with an Aiven VPC.
+    /// Creates and manages an AWS VPC peering connection with an Aiven VPC. Configure either `VpcId` or both `Project` and `ProjectVpcId` to select the Aiven VPC.
+    /// 
+    /// On Terraform `1.12` or later, prefer resource identity for new imports to specify each part of the connection key explicitly. Existing resources gain identity during refresh without reimporting; their string IDs remain unchanged. References to `Id` and string imports remain supported.
+    /// 
+    /// Terraform `1.12` and `1.13` cannot read saved resource identity with an older provider that doesn't support it. Upgrade Terraform to `1.14` or later before downgrading to such a provider.
+    /// 
+    /// If creation succeeds but the readiness check fails, Terraform keeps the connection in state for replacement. To retry with the same peer identifiers, use destroy-before-create for the recovery apply. With `CreateBeforeDestroy`, the existing connection prevents creation of its replacement. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
     /// 
     /// ## Example Usage
     /// 
@@ -22,19 +28,20 @@ namespace Pulumi.Aiven
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var exampleVpc = new Aiven.ProjectVpc("example_vpc", new()
+    ///     var exampleProjectVpc = new Aiven.ProjectVpc("example", new()
     ///     {
-    ///         Project = exampleProject.Project,
-    ///         CloudName = "aws-us-east-2",
-    ///         NetworkCidr = "192.168.1.0/24",
+    ///         Project = "my-project",
+    ///         CloudName = "aws-eu-central-1",
+    ///         NetworkCidr = "192.168.6.0/24",
     ///     });
     /// 
-    ///     var awsToAivenPeering = new Aiven.AwsVpcPeeringConnection("aws_to_aiven_peering", new()
+    ///     var example = new Aiven.AwsVpcPeeringConnection("example", new()
     ///     {
-    ///         VpcId = exampleVpc.Id,
-    ///         AwsAccountId = awsId,
-    ///         AwsVpcId = "vpc-1a2b3c4d5e6f7g8h9",
-    ///         AwsVpcRegion = "aws-us-east-2",
+    ///         Project = exampleProjectVpc.Project,
+    ///         ProjectVpcId = exampleProjectVpc.ProjectVpcId,
+    ///         AwsAccountId = "123456789012",
+    ///         AwsVpcId = "vpc-0123456789abcdef0",
+    ///         AwsVpcRegion = "eu-west-1",
     ///     });
     /// 
     /// });
@@ -43,20 +50,22 @@ namespace Pulumi.Aiven
     /// ## Import
     /// 
     /// ```sh
-    /// $ pulumi import aiven:index/awsVpcPeeringConnection:AwsVpcPeeringConnection aws_to_aiven_peering PROJECT/VPC_ID/AWS_ACCOUNT_ID/AWS_VPC_ID/AWS_VPC_REGION
+    /// $ pulumi import aiven:index/awsVpcPeeringConnection:AwsVpcPeeringConnection example PROJECT/PROJECT_VPC_ID/AWS_ACCOUNT_ID/AWS_VPC_ID/AWS_VPC_REGION
     /// ```
+    /// 
+    /// With Terraform 1.12 or later, you can also import using resource identity:
     /// </summary>
     [AivenResourceType("aiven:index/awsVpcPeeringConnection:AwsVpcPeeringConnection")]
     public partial class AwsVpcPeeringConnection : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// AWS account ID. Changing this property forces recreation of the resource.
+        /// AWS account ID. Maximum length: `1024`. Changing this property forces recreation of the resource.
         /// </summary>
         [Output("awsAccountId")]
         public Output<string> AwsAccountId { get; private set; } = null!;
 
         /// <summary>
-        /// AWS VPC ID. Changing this property forces recreation of the resource.
+        /// AWS VPC ID. Maximum length: `1024`. Changing this property forces recreation of the resource.
         /// </summary>
         [Output("awsVpcId")]
         public Output<string> AwsVpcId { get; private set; } = null!;
@@ -68,13 +77,31 @@ namespace Pulumi.Aiven
         public Output<string> AwsVpcPeeringConnectionId { get; private set; } = null!;
 
         /// <summary>
-        /// The AWS region of the peered VPC, if different from the Aiven VPC region. Changing this property forces recreation of the resource.
+        /// The AWS region of the peered VPC. This argument must be nonempty. When upgrading a configuration that uses `""`, set the existing connection's `AwsVpcRegion` from Terraform state. Length must be between `1` and `1024`. Changing this property forces recreation of the resource.
         /// </summary>
         [Output("awsVpcRegion")]
         public Output<string> AwsVpcRegion { get; private set; } = null!;
 
         /// <summary>
-        /// The state of the peering connection.
+        /// VPC peering connection creation timestamp. Re-creating a connection updates this timestamp even when its ID stays the same. May be `Null` for legacy connections whose creation time is unknown.
+        /// </summary>
+        [Output("createTime")]
+        public Output<string> CreateTime { get; private set; } = null!;
+
+        /// <summary>
+        /// The name of the project the Aiven VPC belongs to. Changing the Aiven VPC forces recreation of the resource. The field is required with `ProjectVpcId`.
+        /// </summary>
+        [Output("project")]
+        public Output<string> Project { get; private set; } = null!;
+
+        /// <summary>
+        /// The ID of the Aiven VPC. Changing the Aiven VPC forces recreation of the resource. The field is required with `Project`. The field conflicts with `VpcId`. Must be a valid UUID. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
+        /// </summary>
+        [Output("projectVpcId")]
+        public Output<string> ProjectVpcId { get; private set; } = null!;
+
+        /// <summary>
+        /// Project VPC peering connection state. The possible values are `ACTIVE`, `APPROVED`, `APPROVED_PEER_REQUESTED`, `DELETED`, `DELETED_BY_PEER`, `DELETING`, `ERROR`, `INVALID_SPECIFICATION`, `PENDING_PEER` and `REJECTED_BY_PEER`.
         /// </summary>
         [Output("state")]
         public Output<string> State { get; private set; } = null!;
@@ -85,8 +112,11 @@ namespace Pulumi.Aiven
         [Output("stateInfo")]
         public Output<ImmutableDictionary<string, string>> StateInfo { get; private set; } = null!;
 
+        [Output("timeouts")]
+        public Output<Outputs.AwsVpcPeeringConnectionTimeouts?> Timeouts { get; private set; } = null!;
+
         /// <summary>
-        /// The ID of the Aiven VPC. Changing this property forces recreation of the resource.
+        /// The ID of the Aiven VPC, in the `PROJECT/PROJECT_VPC_ID` format. Changing the Aiven VPC forces recreation of the resource; switching to `Project` and `ProjectVpcId` doesn't. Exactly one of the fields must be specified: `Project` or `VpcId`. Must match pattern: `^[^/]*/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
         /// </summary>
         [Output("vpcId")]
         public Output<string> VpcId { get; private set; } = null!;
@@ -138,28 +168,43 @@ namespace Pulumi.Aiven
     public sealed class AwsVpcPeeringConnectionArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// AWS account ID. Changing this property forces recreation of the resource.
+        /// AWS account ID. Maximum length: `1024`. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("awsAccountId", required: true)]
         public Input<string> AwsAccountId { get; set; } = null!;
 
         /// <summary>
-        /// AWS VPC ID. Changing this property forces recreation of the resource.
+        /// AWS VPC ID. Maximum length: `1024`. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("awsVpcId", required: true)]
         public Input<string> AwsVpcId { get; set; } = null!;
 
         /// <summary>
-        /// The AWS region of the peered VPC, if different from the Aiven VPC region. Changing this property forces recreation of the resource.
+        /// The AWS region of the peered VPC. This argument must be nonempty. When upgrading a configuration that uses `""`, set the existing connection's `AwsVpcRegion` from Terraform state. Length must be between `1` and `1024`. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("awsVpcRegion", required: true)]
         public Input<string> AwsVpcRegion { get; set; } = null!;
 
         /// <summary>
-        /// The ID of the Aiven VPC. Changing this property forces recreation of the resource.
+        /// The name of the project the Aiven VPC belongs to. Changing the Aiven VPC forces recreation of the resource. The field is required with `ProjectVpcId`.
         /// </summary>
-        [Input("vpcId", required: true)]
-        public Input<string> VpcId { get; set; } = null!;
+        [Input("project")]
+        public Input<string>? Project { get; set; }
+
+        /// <summary>
+        /// The ID of the Aiven VPC. Changing the Aiven VPC forces recreation of the resource. The field is required with `Project`. The field conflicts with `VpcId`. Must be a valid UUID. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
+        /// </summary>
+        [Input("projectVpcId")]
+        public Input<string>? ProjectVpcId { get; set; }
+
+        [Input("timeouts")]
+        public Input<Inputs.AwsVpcPeeringConnectionTimeoutsArgs>? Timeouts { get; set; }
+
+        /// <summary>
+        /// The ID of the Aiven VPC, in the `PROJECT/PROJECT_VPC_ID` format. Changing the Aiven VPC forces recreation of the resource; switching to `Project` and `ProjectVpcId` doesn't. Exactly one of the fields must be specified: `Project` or `VpcId`. Must match pattern: `^[^/]*/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
+        /// </summary>
+        [Input("vpcId")]
+        public Input<string>? VpcId { get; set; }
 
         public AwsVpcPeeringConnectionArgs()
         {
@@ -170,13 +215,13 @@ namespace Pulumi.Aiven
     public sealed class AwsVpcPeeringConnectionState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// AWS account ID. Changing this property forces recreation of the resource.
+        /// AWS account ID. Maximum length: `1024`. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("awsAccountId")]
         public Input<string>? AwsAccountId { get; set; }
 
         /// <summary>
-        /// AWS VPC ID. Changing this property forces recreation of the resource.
+        /// AWS VPC ID. Maximum length: `1024`. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("awsVpcId")]
         public Input<string>? AwsVpcId { get; set; }
@@ -188,13 +233,31 @@ namespace Pulumi.Aiven
         public Input<string>? AwsVpcPeeringConnectionId { get; set; }
 
         /// <summary>
-        /// The AWS region of the peered VPC, if different from the Aiven VPC region. Changing this property forces recreation of the resource.
+        /// The AWS region of the peered VPC. This argument must be nonempty. When upgrading a configuration that uses `""`, set the existing connection's `AwsVpcRegion` from Terraform state. Length must be between `1` and `1024`. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("awsVpcRegion")]
         public Input<string>? AwsVpcRegion { get; set; }
 
         /// <summary>
-        /// The state of the peering connection.
+        /// VPC peering connection creation timestamp. Re-creating a connection updates this timestamp even when its ID stays the same. May be `Null` for legacy connections whose creation time is unknown.
+        /// </summary>
+        [Input("createTime")]
+        public Input<string>? CreateTime { get; set; }
+
+        /// <summary>
+        /// The name of the project the Aiven VPC belongs to. Changing the Aiven VPC forces recreation of the resource. The field is required with `ProjectVpcId`.
+        /// </summary>
+        [Input("project")]
+        public Input<string>? Project { get; set; }
+
+        /// <summary>
+        /// The ID of the Aiven VPC. Changing the Aiven VPC forces recreation of the resource. The field is required with `Project`. The field conflicts with `VpcId`. Must be a valid UUID. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
+        /// </summary>
+        [Input("projectVpcId")]
+        public Input<string>? ProjectVpcId { get; set; }
+
+        /// <summary>
+        /// Project VPC peering connection state. The possible values are `ACTIVE`, `APPROVED`, `APPROVED_PEER_REQUESTED`, `DELETED`, `DELETED_BY_PEER`, `DELETING`, `ERROR`, `INVALID_SPECIFICATION`, `PENDING_PEER` and `REJECTED_BY_PEER`.
         /// </summary>
         [Input("state")]
         public Input<string>? State { get; set; }
@@ -211,8 +274,11 @@ namespace Pulumi.Aiven
             set => _stateInfo = value;
         }
 
+        [Input("timeouts")]
+        public Input<Inputs.AwsVpcPeeringConnectionTimeoutsGetArgs>? Timeouts { get; set; }
+
         /// <summary>
-        /// The ID of the Aiven VPC. Changing this property forces recreation of the resource.
+        /// The ID of the Aiven VPC, in the `PROJECT/PROJECT_VPC_ID` format. Changing the Aiven VPC forces recreation of the resource; switching to `Project` and `ProjectVpcId` doesn't. Exactly one of the fields must be specified: `Project` or `VpcId`. Must match pattern: `^[^/]*/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
         /// </summary>
         [Input("vpcId")]
         public Input<string>? VpcId { get; set; }

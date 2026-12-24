@@ -7,13 +7,11 @@ import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
 import java.util.Objects;
-import java.util.Optional;
-import javax.annotation.Nullable;
 
 @CustomType
 public final class GetServiceIntegrationEndpointExternalSchemaRegistryUserConfig {
     /**
-     * @return Enum: `basic`, `none`. Authentication method.
+     * @return Authentication method. The possible values are `basic` and `none`.
      * 
      */
     private String authentication;
@@ -21,12 +19,12 @@ public final class GetServiceIntegrationEndpointExternalSchemaRegistryUserConfig
      * @return Basic authentication password. Example: `Zm9vYg==`.
      * 
      */
-    private @Nullable String basicAuthPassword;
+    private String basicAuthPassword;
     /**
      * @return Basic authentication user name. Example: `avnadmin`.
      * 
      */
-    private @Nullable String basicAuthUsername;
+    private String basicAuthUsername;
     /**
      * @return Schema Registry URL. Example: `https://schema-registry.kafka.company.com:28419`.
      * 
@@ -35,7 +33,7 @@ public final class GetServiceIntegrationEndpointExternalSchemaRegistryUserConfig
 
     private GetServiceIntegrationEndpointExternalSchemaRegistryUserConfig() {}
     /**
-     * @return Enum: `basic`, `none`. Authentication method.
+     * @return Authentication method. The possible values are `basic` and `none`.
      * 
      */
     public String authentication() {
@@ -45,15 +43,15 @@ public final class GetServiceIntegrationEndpointExternalSchemaRegistryUserConfig
      * @return Basic authentication password. Example: `Zm9vYg==`.
      * 
      */
-    public Optional<String> basicAuthPassword() {
-        return Optional.ofNullable(this.basicAuthPassword);
+    public String basicAuthPassword() {
+        return this.basicAuthPassword;
     }
     /**
      * @return Basic authentication user name. Example: `avnadmin`.
      * 
      */
-    public Optional<String> basicAuthUsername() {
-        return Optional.ofNullable(this.basicAuthUsername);
+    public String basicAuthUsername() {
+        return this.basicAuthUsername;
     }
     /**
      * @return Schema Registry URL. Example: `https://schema-registry.kafka.company.com:28419`.
@@ -73,8 +71,8 @@ public final class GetServiceIntegrationEndpointExternalSchemaRegistryUserConfig
     @CustomType.Builder
     public static final class Builder {
         private String authentication;
-        private @Nullable String basicAuthPassword;
-        private @Nullable String basicAuthUsername;
+        private String basicAuthPassword;
+        private String basicAuthUsername;
         private String url;
         public Builder() {}
         public Builder(GetServiceIntegrationEndpointExternalSchemaRegistryUserConfig defaults) {
@@ -94,14 +92,18 @@ public final class GetServiceIntegrationEndpointExternalSchemaRegistryUserConfig
             return this;
         }
         @CustomType.Setter
-        public Builder basicAuthPassword(@Nullable String basicAuthPassword) {
-
+        public Builder basicAuthPassword(String basicAuthPassword) {
+            if (basicAuthPassword == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationEndpointExternalSchemaRegistryUserConfig", "basicAuthPassword");
+            }
             this.basicAuthPassword = basicAuthPassword;
             return this;
         }
         @CustomType.Setter
-        public Builder basicAuthUsername(@Nullable String basicAuthUsername) {
-
+        public Builder basicAuthUsername(String basicAuthUsername) {
+            if (basicAuthUsername == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationEndpointExternalSchemaRegistryUserConfig", "basicAuthUsername");
+            }
             this.basicAuthUsername = basicAuthUsername;
             return this;
         }

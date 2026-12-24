@@ -30,8 +30,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
- * import com.pulumi.aiven.Organization;
- * import com.pulumi.aiven.OrganizationArgs;
+ * import com.pulumi.aiven.AivenFunctions;
+ * import com.pulumi.aiven.inputs.GetOrganizationArgs;
  * import com.pulumi.aiven.OrganizationAddress;
  * import com.pulumi.aiven.OrganizationAddressArgs;
  * import com.pulumi.aiven.OrganizationBillingGroup;
@@ -55,12 +55,12 @@ import javax.annotation.Nullable;
  *     }}{@code
  * 
  *     public static void stack(Context ctx) }{{@code
- *         var exampleOrganization = new Organization("exampleOrganization", OrganizationArgs.builder()
+ *         final var example = AivenFunctions.getOrganization(GetOrganizationArgs.builder()
  *             .name("Aiven Ltd")
  *             .build());
  * 
  *         var exampleOrganizationAddress = new OrganizationAddress("exampleOrganizationAddress", OrganizationAddressArgs.builder()
- *             .organizationId(exampleOrganization.id())
+ *             .organizationId(example.id())
  *             .addressLines(            
  *                 "Street 1",
  *                 "Street 2")
@@ -80,21 +80,21 @@ import javax.annotation.Nullable;
  *             .billingEmails(OrganizationBillingGroupBillingEmailArgs.builder()
  *                 .email("jane}{@literal @}{@code example.com")
  *                 .build())
- *             .organizationId(exampleOrganization.id())
+ *             .organizationId(example.id())
  *             .billingAddressId(exampleOrganizationAddress.addressId())
  *             .shippingAddressId(exampleOrganizationAddress.addressId())
  *             .billingGroupName("Default billing group for the organization")
  *             .build());
  * 
- *         var example = new OrganizationProject("example", OrganizationProjectArgs.builder()
+ *         var exampleOrganizationProject = new OrganizationProject("exampleOrganizationProject", OrganizationProjectArgs.builder()
  *             .tags(OrganizationProjectTagArgs.builder()
  *                 .key("foo")
  *                 .value("foo")
  *                 .build())
- *             .organizationId(exampleOrganization.id())
- *             .projectId("project-1")
+ *             .organizationId(example.id())
+ *             .projectId("my-project")
  *             .billingGroupId(exampleOrganizationBillingGroup.billingGroupId())
- *             .parentId(exampleOrganization.id())
+ *             .parentId(example.id())
  *             .basePort(10000)
  *             .technicalEmails("foo}{@literal @}{@code example.com")
  *             .build());
@@ -109,6 +109,8 @@ import javax.annotation.Nullable;
  * ```sh
  * $ pulumi import aiven:index/organizationProject:OrganizationProject example ORGANIZATION_ID/PROJECT_ID
  * ```
+ * 
+ * With Terraform 1.12 or later, you can also import using resource identity:
  * 
  */
 @ResourceType(type="aiven:index/organizationProject:OrganizationProject")
@@ -128,14 +130,14 @@ public class OrganizationProject extends com.pulumi.resources.CustomResource {
         return this.basePort;
     }
     /**
-     * Billing group ID to assign to the project. It&#39;s required when moving projects between organizations. Minimum length: `1`.
+     * Billing group ID to assign to the project. It&#39;s required when moving projects between organizations. Must be a valid UUID.
      * 
      */
     @Export(name="billingGroupId", refs={String.class}, tree="[0]")
     private Output<String> billingGroupId;
 
     /**
-     * @return Billing group ID to assign to the project. It&#39;s required when moving projects between organizations. Minimum length: `1`.
+     * @return Billing group ID to assign to the project. It&#39;s required when moving projects between organizations. Must be a valid UUID.
      * 
      */
     public Output<String> billingGroupId() {
@@ -198,14 +200,14 @@ public class OrganizationProject extends com.pulumi.resources.CustomResource {
         return this.projectId;
     }
     /**
-     * Tags are key-value pairs that allow you to categorize projects.
+     * Tags are key-value pairs that allow you to categorize projects
      * 
      */
     @Export(name="tags", refs={List.class,OrganizationProjectTag.class}, tree="[0,1]")
     private Output</* @Nullable */ List<OrganizationProjectTag>> tags;
 
     /**
-     * @return Tags are key-value pairs that allow you to categorize projects.
+     * @return Tags are key-value pairs that allow you to categorize projects
      * 
      */
     public Output<Optional<List<OrganizationProjectTag>>> tags() {

@@ -91,7 +91,7 @@ namespace Pulumi.Aiven
         private List<Inputs.GetOrganizationBillingGroupListBillingGroupArgs>? _billingGroups;
 
         /// <summary>
-        /// A list of all billing groups belonging to the organization.
+        /// A list of all billing groups belonging to the organization
         /// </summary>
         public List<Inputs.GetOrganizationBillingGroupListBillingGroupArgs> BillingGroups
         {
@@ -120,7 +120,7 @@ namespace Pulumi.Aiven
         private InputList<Inputs.GetOrganizationBillingGroupListBillingGroupInputArgs>? _billingGroups;
 
         /// <summary>
-        /// A list of all billing groups belonging to the organization.
+        /// A list of all billing groups belonging to the organization
         /// </summary>
         public InputList<Inputs.GetOrganizationBillingGroupListBillingGroupInputArgs> BillingGroups
         {
@@ -148,7 +148,7 @@ namespace Pulumi.Aiven
     public sealed class GetOrganizationBillingGroupListResult
     {
         /// <summary>
-        /// A list of all billing groups belonging to the organization.
+        /// A list of all billing groups belonging to the organization
         /// </summary>
         public readonly ImmutableArray<Outputs.GetOrganizationBillingGroupListBillingGroupResult> BillingGroups;
         /// <summary>

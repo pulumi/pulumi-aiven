@@ -19,7 +19,7 @@ namespace Pulumi.Aiven.Inputs
         public Input<bool>? Jolokia { get; set; }
 
         /// <summary>
-        /// Enable kafka_connect.
+        /// Enable `KafkaConnect`.
         /// </summary>
         [Input("kafkaConnect")]
         public Input<bool>? KafkaConnect { get; set; }

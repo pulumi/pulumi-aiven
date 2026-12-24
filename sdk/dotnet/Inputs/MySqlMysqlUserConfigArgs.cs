@@ -53,7 +53,7 @@ namespace Pulumi.Aiven.Inputs
         public Input<int>? BackupMinute { get; set; }
 
         /// <summary>
-        /// Warning: reducing this value can make a large batch of binary logs eligible for purge at once. Depending on the volume, this can sometimes stall the MySQL commit path and block writes until the purge completes. To stay on the safe side, prefer lowering the value gradually in small decrements during a low-traffic window rather than dropping it drastically in one step. Example: `600`.
+        /// By default, the longest retention you can set is 86400 seconds (24 hours). To keep binary logs for longer, up to 1814400 seconds (21 days), contact Aiven support. If the service has enough disk space for the additional binary logs, Aiven raises the limit for the whole project. Warning: reducing this value can make a large batch of binary logs eligible for purge at once. Depending on the volume, this can sometimes stall the MySQL commit path and block writes until the purge completes. To stay on the safe side, prefer lowering the value gradually in small decrements during a low-traffic window rather than dropping it drastically in one step. Example: `600`.
         /// </summary>
         [Input("binlogRetentionPeriod")]
         public Input<int>? BinlogRetentionPeriod { get; set; }
@@ -102,7 +102,7 @@ namespace Pulumi.Aiven.Inputs
         public Input<Inputs.MySqlMysqlUserConfigMigrationArgs>? Migration { get; set; }
 
         /// <summary>
-        /// mysql.conf configuration values
+        /// `mysql.conf` configuration values
         /// </summary>
         [Input("mysql")]
         public Input<Inputs.MySqlMysqlUserConfigMysqlArgs>? Mysql { get; set; }

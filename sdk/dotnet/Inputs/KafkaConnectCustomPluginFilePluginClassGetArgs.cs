@@ -43,13 +43,13 @@ namespace Pulumi.Aiven.Inputs
         public Input<string>? DocUrl { get; set; }
 
         /// <summary>
-        /// Fully qualified connector class name. Immutable after creation.
+        /// Fully qualified plugin class name. Immutable after creation.
         /// </summary>
         [Input("pluginClass")]
         public Input<string>? PluginClass { get; set; }
 
         /// <summary>
-        /// Type of plugin class: source, sink, transformation. The possible values are `Sink`, `Source` and `Transformation`.
+        /// Type of plugin class: source, sink, transformation, predicate, converter, `HeaderConverter`. The possible values are `Converter`, `HeaderConverter`, `Predicate`, `Sink`, `Source` and `Transformation`.
         /// </summary>
         [Input("pluginClassType")]
         public Input<string>? PluginClassType { get; set; }

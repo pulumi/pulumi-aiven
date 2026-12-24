@@ -18,14 +18,14 @@ public final class KafkaConnectCustomPluginFileArgs extends com.pulumi.resources
     public static final KafkaConnectCustomPluginFileArgs Empty = new KafkaConnectCustomPluginFileArgs();
 
     /**
-     * MIME type of the plugin file being uploaded. Use &#39;application/java-archive&#39; for a single JAR file or &#39;application/zip&#39; for a ZIP plugin bundle. Defaults to &#39;application/java-archive&#39; when omitted. The possible values are `application/java-archive` and `application/zip`. Changing this property forces recreation of the resource.
+     * MIME type of the plugin file being uploaded. Use `application/java-archive` for a single JAR file or `application/zip` for a ZIP plugin bundle. Defaults to `application/java-archive` when omitted. The possible values are `application/java-archive` and `application/zip`. Changing this property forces recreation of the resource.
      * 
      */
     @Import(name="contentType")
     private @Nullable Output<String> contentType;
 
     /**
-     * @return MIME type of the plugin file being uploaded. Use &#39;application/java-archive&#39; for a single JAR file or &#39;application/zip&#39; for a ZIP plugin bundle. Defaults to &#39;application/java-archive&#39; when omitted. The possible values are `application/java-archive` and `application/zip`. Changing this property forces recreation of the resource.
+     * @return MIME type of the plugin file being uploaded. Use `application/java-archive` for a single JAR file or `application/zip` for a ZIP plugin bundle. Defaults to `application/java-archive` when omitted. The possible values are `application/java-archive` and `application/zip`. Changing this property forces recreation of the resource.
      * 
      */
     public Optional<Output<String>> contentType() {
@@ -63,14 +63,14 @@ public final class KafkaConnectCustomPluginFileArgs extends com.pulumi.resources
     }
 
     /**
-     * User-provided name identifying this custom plugin (e.g. &#39;my-custom-connectors&#39;). Length must be between `1` and `64`. Changing this property forces recreation of the resource.
+     * User-provided name identifying this custom plugin (e.g. `my-custom-connectors`). Length must be between `1` and `64`. Changing this property forces recreation of the resource.
      * 
      */
     @Import(name="pluginName", required=true)
     private Output<String> pluginName;
 
     /**
-     * @return User-provided name identifying this custom plugin (e.g. &#39;my-custom-connectors&#39;). Length must be between `1` and `64`. Changing this property forces recreation of the resource.
+     * @return User-provided name identifying this custom plugin (e.g. `my-custom-connectors`). Length must be between `1` and `64`. Changing this property forces recreation of the resource.
      * 
      */
     public Output<String> pluginName() {
@@ -78,14 +78,14 @@ public final class KafkaConnectCustomPluginFileArgs extends com.pulumi.resources
     }
 
     /**
-     * User-provided version string for this plugin upload. Must be a valid PEP 440 version (e.g. &#39;2.7.14&#39;, &#39;1.0.0a1&#39;, &#39;2.7.14.dev0&#39;). Length must be between `1` and `32`. Changing this property forces recreation of the resource.
+     * User-provided version string for this plugin upload. Must be a valid PEP 440 version (e.g. `2.7.14`, `1.0.0a1`, `2.7.14.dev0`). Length must be between `1` and `32`. Changing this property forces recreation of the resource.
      * 
      */
     @Import(name="pluginVersion", required=true)
     private Output<String> pluginVersion;
 
     /**
-     * @return User-provided version string for this plugin upload. Must be a valid PEP 440 version (e.g. &#39;2.7.14&#39;, &#39;1.0.0a1&#39;, &#39;2.7.14.dev0&#39;). Length must be between `1` and `32`. Changing this property forces recreation of the resource.
+     * @return User-provided version string for this plugin upload. Must be a valid PEP 440 version (e.g. `2.7.14`, `1.0.0a1`, `2.7.14.dev0`). Length must be between `1` and `32`. Changing this property forces recreation of the resource.
      * 
      */
     public Output<String> pluginVersion() {
@@ -161,7 +161,7 @@ public final class KafkaConnectCustomPluginFileArgs extends com.pulumi.resources
         }
 
         /**
-         * @param contentType MIME type of the plugin file being uploaded. Use &#39;application/java-archive&#39; for a single JAR file or &#39;application/zip&#39; for a ZIP plugin bundle. Defaults to &#39;application/java-archive&#39; when omitted. The possible values are `application/java-archive` and `application/zip`. Changing this property forces recreation of the resource.
+         * @param contentType MIME type of the plugin file being uploaded. Use `application/java-archive` for a single JAR file or `application/zip` for a ZIP plugin bundle. Defaults to `application/java-archive` when omitted. The possible values are `application/java-archive` and `application/zip`. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -172,7 +172,7 @@ public final class KafkaConnectCustomPluginFileArgs extends com.pulumi.resources
         }
 
         /**
-         * @param contentType MIME type of the plugin file being uploaded. Use &#39;application/java-archive&#39; for a single JAR file or &#39;application/zip&#39; for a ZIP plugin bundle. Defaults to &#39;application/java-archive&#39; when omitted. The possible values are `application/java-archive` and `application/zip`. Changing this property forces recreation of the resource.
+         * @param contentType MIME type of the plugin file being uploaded. Use `application/java-archive` for a single JAR file or `application/zip` for a ZIP plugin bundle. Defaults to `application/java-archive` when omitted. The possible values are `application/java-archive` and `application/zip`. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -224,7 +224,7 @@ public final class KafkaConnectCustomPluginFileArgs extends com.pulumi.resources
         }
 
         /**
-         * @param pluginName User-provided name identifying this custom plugin (e.g. &#39;my-custom-connectors&#39;). Length must be between `1` and `64`. Changing this property forces recreation of the resource.
+         * @param pluginName User-provided name identifying this custom plugin (e.g. `my-custom-connectors`). Length must be between `1` and `64`. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -235,7 +235,7 @@ public final class KafkaConnectCustomPluginFileArgs extends com.pulumi.resources
         }
 
         /**
-         * @param pluginName User-provided name identifying this custom plugin (e.g. &#39;my-custom-connectors&#39;). Length must be between `1` and `64`. Changing this property forces recreation of the resource.
+         * @param pluginName User-provided name identifying this custom plugin (e.g. `my-custom-connectors`). Length must be between `1` and `64`. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -245,7 +245,7 @@ public final class KafkaConnectCustomPluginFileArgs extends com.pulumi.resources
         }
 
         /**
-         * @param pluginVersion User-provided version string for this plugin upload. Must be a valid PEP 440 version (e.g. &#39;2.7.14&#39;, &#39;1.0.0a1&#39;, &#39;2.7.14.dev0&#39;). Length must be between `1` and `32`. Changing this property forces recreation of the resource.
+         * @param pluginVersion User-provided version string for this plugin upload. Must be a valid PEP 440 version (e.g. `2.7.14`, `1.0.0a1`, `2.7.14.dev0`). Length must be between `1` and `32`. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -256,7 +256,7 @@ public final class KafkaConnectCustomPluginFileArgs extends com.pulumi.resources
         }
 
         /**
-         * @param pluginVersion User-provided version string for this plugin upload. Must be a valid PEP 440 version (e.g. &#39;2.7.14&#39;, &#39;1.0.0a1&#39;, &#39;2.7.14.dev0&#39;). Length must be between `1` and `32`. Changing this property forces recreation of the resource.
+         * @param pluginVersion User-provided version string for this plugin upload. Must be a valid PEP 440 version (e.g. `2.7.14`, `1.0.0a1`, `2.7.14.dev0`). Length must be between `1` and `32`. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 

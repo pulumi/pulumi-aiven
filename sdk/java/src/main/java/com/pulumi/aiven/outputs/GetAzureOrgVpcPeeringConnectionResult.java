@@ -34,12 +34,12 @@ public final class GetAzureOrgVpcPeeringConnectionResult {
      */
     private String organizationVpcId;
     /**
-     * @return The ID of the Azure app that is allowed to create a peering to the Azure Virtual Network (VNet) in UUID4 format.
+     * @return Azure app registration id in UUID4 form that is allowed to create a peering to the peer vnet.
      * 
      */
     private String peerAzureAppId;
     /**
-     * @return The Azure tenant ID in UUID4 format.
+     * @return Azure tenant id in UUID4 form.
      * 
      */
     private String peerAzureTenantId;
@@ -95,14 +95,14 @@ public final class GetAzureOrgVpcPeeringConnectionResult {
         return this.organizationVpcId;
     }
     /**
-     * @return The ID of the Azure app that is allowed to create a peering to the Azure Virtual Network (VNet) in UUID4 format.
+     * @return Azure app registration id in UUID4 form that is allowed to create a peering to the peer vnet.
      * 
      */
     public String peerAzureAppId() {
         return this.peerAzureAppId;
     }
     /**
-     * @return The Azure tenant ID in UUID4 format.
+     * @return Azure tenant id in UUID4 form.
      * 
      */
     public String peerAzureTenantId() {

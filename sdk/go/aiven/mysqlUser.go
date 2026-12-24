@@ -12,7 +12,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// Creates and manages an Aiven for MySQL® service user. If this resource is missing (for example, after a service power off), it's removed from the state and a new create plan is generated.
+// Creates and manages an Aiven for MySQL® service user. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
 //
 // ## Example Usage
 //
@@ -62,6 +62,8 @@ import (
 // ```sh
 // $ pulumi import aiven:index/mysqlUser:MysqlUser example PROJECT/SERVICE_NAME/USERNAME
 // ```
+//
+// With Terraform 1.12 or later, you can also import using resource identity:
 type MysqlUser struct {
 	pulumi.CustomResourceState
 
@@ -69,13 +71,13 @@ type MysqlUser struct {
 	AccessCert pulumi.StringOutput `pulumi:"accessCert"`
 	// Access key for TLS client authentication.
 	AccessKey pulumi.StringOutput `pulumi:"accessKey"`
-	// Service specific authentication details. Currently only used for MySQL where accepted options are 'mysql_native_password' and 'caching_sha2_password', latter being default when this is not explicitly set. The possible values are `cachingSha2Password` and `mysqlNativePassword`.
+	// Service specific authentication details. Currently only used for MySQL where accepted options are `mysqlNativePassword` and `cachingSha2Password`, latter being default when this is not explicitly set. The possible values are `cachingSha2Password` and `mysqlNativePassword`.
 	Authentication pulumi.StringOutput `pulumi:"authentication"`
 	// MySQL grants for the service user. Changing this property forces recreation of the resource.
 	MysqlGrants pulumi.StringArrayOutput `pulumi:"mysqlGrants"`
 	// The password of the service user (auto-generated if not provided). The field conflicts with `passwordWo`. Length must be between `8` and `256`.
 	Password pulumi.StringOutput `pulumi:"password"`
-	// The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. 'unknown' is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
+	// The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. `unknown` is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
 	PasswordEncryptionType pulumi.StringOutput `pulumi:"passwordEncryptionType"`
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// The password of the service user (write-only, not stored in state). The field is required with `passwordWoVersion`. The field conflicts with `password`. Length must be between `8` and `256`.
@@ -149,13 +151,13 @@ type mysqlUserState struct {
 	AccessCert *string `pulumi:"accessCert"`
 	// Access key for TLS client authentication.
 	AccessKey *string `pulumi:"accessKey"`
-	// Service specific authentication details. Currently only used for MySQL where accepted options are 'mysql_native_password' and 'caching_sha2_password', latter being default when this is not explicitly set. The possible values are `cachingSha2Password` and `mysqlNativePassword`.
+	// Service specific authentication details. Currently only used for MySQL where accepted options are `mysqlNativePassword` and `cachingSha2Password`, latter being default when this is not explicitly set. The possible values are `cachingSha2Password` and `mysqlNativePassword`.
 	Authentication *string `pulumi:"authentication"`
 	// MySQL grants for the service user. Changing this property forces recreation of the resource.
 	MysqlGrants []string `pulumi:"mysqlGrants"`
 	// The password of the service user (auto-generated if not provided). The field conflicts with `passwordWo`. Length must be between `8` and `256`.
 	Password *string `pulumi:"password"`
-	// The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. 'unknown' is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
+	// The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. `unknown` is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
 	PasswordEncryptionType *string `pulumi:"passwordEncryptionType"`
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// The password of the service user (write-only, not stored in state). The field is required with `passwordWoVersion`. The field conflicts with `password`. Length must be between `8` and `256`.
@@ -178,13 +180,13 @@ type MysqlUserState struct {
 	AccessCert pulumi.StringPtrInput
 	// Access key for TLS client authentication.
 	AccessKey pulumi.StringPtrInput
-	// Service specific authentication details. Currently only used for MySQL where accepted options are 'mysql_native_password' and 'caching_sha2_password', latter being default when this is not explicitly set. The possible values are `cachingSha2Password` and `mysqlNativePassword`.
+	// Service specific authentication details. Currently only used for MySQL where accepted options are `mysqlNativePassword` and `cachingSha2Password`, latter being default when this is not explicitly set. The possible values are `cachingSha2Password` and `mysqlNativePassword`.
 	Authentication pulumi.StringPtrInput
 	// MySQL grants for the service user. Changing this property forces recreation of the resource.
 	MysqlGrants pulumi.StringArrayInput
 	// The password of the service user (auto-generated if not provided). The field conflicts with `passwordWo`. Length must be between `8` and `256`.
 	Password pulumi.StringPtrInput
-	// The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. 'unknown' is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
+	// The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. `unknown` is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
 	PasswordEncryptionType pulumi.StringPtrInput
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// The password of the service user (write-only, not stored in state). The field is required with `passwordWoVersion`. The field conflicts with `password`. Length must be between `8` and `256`.
@@ -213,7 +215,7 @@ func MysqlUserExists(ctx *pulumi.Context,
 }
 
 type mysqlUserArgs struct {
-	// Service specific authentication details. Currently only used for MySQL where accepted options are 'mysql_native_password' and 'caching_sha2_password', latter being default when this is not explicitly set. The possible values are `cachingSha2Password` and `mysqlNativePassword`.
+	// Service specific authentication details. Currently only used for MySQL where accepted options are `mysqlNativePassword` and `cachingSha2Password`, latter being default when this is not explicitly set. The possible values are `cachingSha2Password` and `mysqlNativePassword`.
 	Authentication *string `pulumi:"authentication"`
 	// MySQL grants for the service user. Changing this property forces recreation of the resource.
 	MysqlGrants []string `pulumi:"mysqlGrants"`
@@ -235,7 +237,7 @@ type mysqlUserArgs struct {
 
 // The set of arguments for constructing a MysqlUser resource.
 type MysqlUserArgs struct {
-	// Service specific authentication details. Currently only used for MySQL where accepted options are 'mysql_native_password' and 'caching_sha2_password', latter being default when this is not explicitly set. The possible values are `cachingSha2Password` and `mysqlNativePassword`.
+	// Service specific authentication details. Currently only used for MySQL where accepted options are `mysqlNativePassword` and `cachingSha2Password`, latter being default when this is not explicitly set. The possible values are `cachingSha2Password` and `mysqlNativePassword`.
 	Authentication pulumi.StringPtrInput
 	// MySQL grants for the service user. Changing this property forces recreation of the resource.
 	MysqlGrants pulumi.StringArrayInput
@@ -352,7 +354,7 @@ func (o MysqlUserOutput) AccessKey() pulumi.StringOutput {
 	return o.ApplyT(func(v *MysqlUser) pulumi.StringOutput { return v.AccessKey }).(pulumi.StringOutput)
 }
 
-// Service specific authentication details. Currently only used for MySQL where accepted options are 'mysql_native_password' and 'caching_sha2_password', latter being default when this is not explicitly set. The possible values are `cachingSha2Password` and `mysqlNativePassword`.
+// Service specific authentication details. Currently only used for MySQL where accepted options are `mysqlNativePassword` and `cachingSha2Password`, latter being default when this is not explicitly set. The possible values are `cachingSha2Password` and `mysqlNativePassword`.
 func (o MysqlUserOutput) Authentication() pulumi.StringOutput {
 	return o.ApplyT(func(v *MysqlUser) pulumi.StringOutput { return v.Authentication }).(pulumi.StringOutput)
 }
@@ -367,7 +369,7 @@ func (o MysqlUserOutput) Password() pulumi.StringOutput {
 	return o.ApplyT(func(v *MysqlUser) pulumi.StringOutput { return v.Password }).(pulumi.StringOutput)
 }
 
-// The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. 'unknown' is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
+// The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. `unknown` is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
 func (o MysqlUserOutput) PasswordEncryptionType() pulumi.StringOutput {
 	return o.ApplyT(func(v *MysqlUser) pulumi.StringOutput { return v.PasswordEncryptionType }).(pulumi.StringOutput)
 }

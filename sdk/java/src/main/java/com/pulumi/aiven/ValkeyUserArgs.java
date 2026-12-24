@@ -164,6 +164,21 @@ public final class ValkeyUserArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * Database ids the user can access. Requires Valkey `9.1` or later. Leave empty to grant all databases, or set the only item to `alldbs` to grant all databases or `resetdbs` to grant none.
+     * 
+     */
+    @Import(name="valkeyAclDatabases")
+    private @Nullable Output<List<String>> valkeyAclDatabases;
+
+    /**
+     * @return Database ids the user can access. Requires Valkey `9.1` or later. Leave empty to grant all databases, or set the only item to `alldbs` to grant all databases or `resetdbs` to grant none.
+     * 
+     */
+    public Optional<Output<List<String>>> valkeyAclDatabases() {
+        return Optional.ofNullable(this.valkeyAclDatabases);
+    }
+
+    /**
      * Key access rules. Entries are defined as standard glob patterns. The field is required with `valkeyAclCategories` and `valkeyAclCommands`.
      * 
      */
@@ -191,6 +206,7 @@ public final class ValkeyUserArgs extends com.pulumi.resources.ResourceArgs {
         this.valkeyAclCategories = $.valkeyAclCategories;
         this.valkeyAclChannels = $.valkeyAclChannels;
         this.valkeyAclCommands = $.valkeyAclCommands;
+        this.valkeyAclDatabases = $.valkeyAclDatabases;
         this.valkeyAclKeys = $.valkeyAclKeys;
     }
 
@@ -440,6 +456,37 @@ public final class ValkeyUserArgs extends com.pulumi.resources.ResourceArgs {
          */
         public Builder valkeyAclCommands(String... valkeyAclCommands) {
             return valkeyAclCommands(List.of(valkeyAclCommands));
+        }
+
+        /**
+         * @param valkeyAclDatabases Database ids the user can access. Requires Valkey `9.1` or later. Leave empty to grant all databases, or set the only item to `alldbs` to grant all databases or `resetdbs` to grant none.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder valkeyAclDatabases(@Nullable Output<List<String>> valkeyAclDatabases) {
+            $.valkeyAclDatabases = valkeyAclDatabases;
+            return this;
+        }
+
+        /**
+         * @param valkeyAclDatabases Database ids the user can access. Requires Valkey `9.1` or later. Leave empty to grant all databases, or set the only item to `alldbs` to grant all databases or `resetdbs` to grant none.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder valkeyAclDatabases(List<String> valkeyAclDatabases) {
+            return valkeyAclDatabases(Output.of(valkeyAclDatabases));
+        }
+
+        /**
+         * @param valkeyAclDatabases Database ids the user can access. Requires Valkey `9.1` or later. Leave empty to grant all databases, or set the only item to `alldbs` to grant all databases or `resetdbs` to grant none.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder valkeyAclDatabases(String... valkeyAclDatabases) {
+            return valkeyAclDatabases(List.of(valkeyAclDatabases));
         }
 
         /**

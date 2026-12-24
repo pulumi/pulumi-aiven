@@ -3,11 +3,16 @@
 
 package com.pulumi.aiven.inputs;
 
+import com.pulumi.aiven.inputs.GetKafkaSchemaReferenceArgs;
+import com.pulumi.aiven.inputs.GetKafkaSchemaTimeoutsArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
+import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
+import javax.annotation.Nullable;
 
 
 public final class GetKafkaSchemaArgs extends com.pulumi.resources.InvokeArgs {
@@ -15,14 +20,14 @@ public final class GetKafkaSchemaArgs extends com.pulumi.resources.InvokeArgs {
     public static final GetKafkaSchemaArgs Empty = new GetKafkaSchemaArgs();
 
     /**
-     * The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+     * Project name.
      * 
      */
     @Import(name="project", required=true)
     private Output<String> project;
 
     /**
-     * @return The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+     * @return Project name.
      * 
      */
     public Output<String> project() {
@@ -30,14 +35,29 @@ public final class GetKafkaSchemaArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+     * Schema references
+     * 
+     */
+    @Import(name="references")
+    private @Nullable Output<List<GetKafkaSchemaReferenceArgs>> references;
+
+    /**
+     * @return Schema references
+     * 
+     */
+    public Optional<Output<List<GetKafkaSchemaReferenceArgs>>> references() {
+        return Optional.ofNullable(this.references);
+    }
+
+    /**
+     * Service name.
      * 
      */
     @Import(name="serviceName", required=true)
     private Output<String> serviceName;
 
     /**
-     * @return The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+     * @return Service name.
      * 
      */
     public Output<String> serviceName() {
@@ -45,26 +65,35 @@ public final class GetKafkaSchemaArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * The Kafka Schema Subject name. Changing this property forces recreation of the resource.
+     * Subject name.
      * 
      */
     @Import(name="subjectName", required=true)
     private Output<String> subjectName;
 
     /**
-     * @return The Kafka Schema Subject name. Changing this property forces recreation of the resource.
+     * @return Subject name.
      * 
      */
     public Output<String> subjectName() {
         return this.subjectName;
     }
 
+    @Import(name="timeouts")
+    private @Nullable Output<GetKafkaSchemaTimeoutsArgs> timeouts;
+
+    public Optional<Output<GetKafkaSchemaTimeoutsArgs>> timeouts() {
+        return Optional.ofNullable(this.timeouts);
+    }
+
     private GetKafkaSchemaArgs() {}
 
     private GetKafkaSchemaArgs(GetKafkaSchemaArgs $) {
         this.project = $.project;
+        this.references = $.references;
         this.serviceName = $.serviceName;
         this.subjectName = $.subjectName;
+        this.timeouts = $.timeouts;
     }
 
     public static Builder builder() {
@@ -86,7 +115,7 @@ public final class GetKafkaSchemaArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param project The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+         * @param project Project name.
          * 
          * @return builder
          * 
@@ -97,7 +126,7 @@ public final class GetKafkaSchemaArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param project The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+         * @param project Project name.
          * 
          * @return builder
          * 
@@ -107,7 +136,38 @@ public final class GetKafkaSchemaArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param serviceName The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+         * @param references Schema references
+         * 
+         * @return builder
+         * 
+         */
+        public Builder references(@Nullable Output<List<GetKafkaSchemaReferenceArgs>> references) {
+            $.references = references;
+            return this;
+        }
+
+        /**
+         * @param references Schema references
+         * 
+         * @return builder
+         * 
+         */
+        public Builder references(List<GetKafkaSchemaReferenceArgs> references) {
+            return references(Output.of(references));
+        }
+
+        /**
+         * @param references Schema references
+         * 
+         * @return builder
+         * 
+         */
+        public Builder references(GetKafkaSchemaReferenceArgs... references) {
+            return references(List.of(references));
+        }
+
+        /**
+         * @param serviceName Service name.
          * 
          * @return builder
          * 
@@ -118,7 +178,7 @@ public final class GetKafkaSchemaArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param serviceName The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+         * @param serviceName Service name.
          * 
          * @return builder
          * 
@@ -128,7 +188,7 @@ public final class GetKafkaSchemaArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param subjectName The Kafka Schema Subject name. Changing this property forces recreation of the resource.
+         * @param subjectName Subject name.
          * 
          * @return builder
          * 
@@ -139,13 +199,22 @@ public final class GetKafkaSchemaArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param subjectName The Kafka Schema Subject name. Changing this property forces recreation of the resource.
+         * @param subjectName Subject name.
          * 
          * @return builder
          * 
          */
         public Builder subjectName(String subjectName) {
             return subjectName(Output.of(subjectName));
+        }
+
+        public Builder timeouts(@Nullable Output<GetKafkaSchemaTimeoutsArgs> timeouts) {
+            $.timeouts = timeouts;
+            return this;
+        }
+
+        public Builder timeouts(GetKafkaSchemaTimeoutsArgs timeouts) {
+            return timeouts(Output.of(timeouts));
         }
 
         public GetKafkaSchemaArgs build() {

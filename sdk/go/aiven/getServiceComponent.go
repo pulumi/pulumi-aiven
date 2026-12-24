@@ -58,7 +58,7 @@ func GetServiceComponent(ctx *pulumi.Context, args *GetServiceComponentArgs, opt
 type GetServiceComponentArgs struct {
 	// Service component name
 	Component string `pulumi:"component"`
-	// Kafka authentication method. This is a value specific to the 'kafka' service component. The possible values are `certificate` and `sasl`.
+	// Kafka authentication method. This is a value specific to the `kafka` service component. The possible values are `certificate` and `sasl`.
 	KafkaAuthenticationMethod *string `pulumi:"kafkaAuthenticationMethod"`
 	// Kafka certificate used. The possible values are `letsencrypt` and `projectCa`.
 	KafkaSslCa *string `pulumi:"kafkaSslCa"`
@@ -72,7 +72,7 @@ type GetServiceComponentArgs struct {
 	ServiceName *string `pulumi:"serviceName"`
 	// Whether the endpoint is encrypted or accepts plaintext. By default endpoints are always encrypted and this property is only included for service components that may disable encryption
 	Ssl *bool `pulumi:"ssl"`
-	// DNS usage name. The possible values are `disasterRecovery`, `haReplica`, `primary` and `replica`.
+	// DNS usage name. The possible values are `disasterRecovery`, `haReplica`, `node`, `primary`, `replica` and `shard`.
 	Usage *string `pulumi:"usage"`
 }
 
@@ -84,7 +84,7 @@ type GetServiceComponentResult struct {
 	Host string `pulumi:"host"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// Kafka authentication method. This is a value specific to the 'kafka' service component. The possible values are `certificate` and `sasl`.
+	// Kafka authentication method. This is a value specific to the `kafka` service component. The possible values are `certificate` and `sasl`.
 	KafkaAuthenticationMethod *string `pulumi:"kafkaAuthenticationMethod"`
 	// Kafka certificate used. The possible values are `letsencrypt` and `projectCa`.
 	KafkaSslCa string `pulumi:"kafkaSslCa"`
@@ -100,7 +100,7 @@ type GetServiceComponentResult struct {
 	ServiceName *string `pulumi:"serviceName"`
 	// Whether the endpoint is encrypted or accepts plaintext. By default endpoints are always encrypted and this property is only included for service components that may disable encryption
 	Ssl *bool `pulumi:"ssl"`
-	// DNS usage name. The possible values are `disasterRecovery`, `haReplica`, `primary` and `replica`.
+	// DNS usage name. The possible values are `disasterRecovery`, `haReplica`, `node`, `primary`, `replica` and `shard`.
 	Usage *string `pulumi:"usage"`
 }
 
@@ -113,7 +113,7 @@ func GetServiceComponentOutput(ctx *pulumi.Context, args GetServiceComponentOutp
 type GetServiceComponentOutputArgs struct {
 	// Service component name
 	Component pulumi.StringInput `pulumi:"component"`
-	// Kafka authentication method. This is a value specific to the 'kafka' service component. The possible values are `certificate` and `sasl`.
+	// Kafka authentication method. This is a value specific to the `kafka` service component. The possible values are `certificate` and `sasl`.
 	KafkaAuthenticationMethod pulumi.StringPtrInput `pulumi:"kafkaAuthenticationMethod"`
 	// Kafka certificate used. The possible values are `letsencrypt` and `projectCa`.
 	KafkaSslCa pulumi.StringPtrInput `pulumi:"kafkaSslCa"`
@@ -127,7 +127,7 @@ type GetServiceComponentOutputArgs struct {
 	ServiceName pulumi.StringPtrInput `pulumi:"serviceName"`
 	// Whether the endpoint is encrypted or accepts plaintext. By default endpoints are always encrypted and this property is only included for service components that may disable encryption
 	Ssl pulumi.BoolPtrInput `pulumi:"ssl"`
-	// DNS usage name. The possible values are `disasterRecovery`, `haReplica`, `primary` and `replica`.
+	// DNS usage name. The possible values are `disasterRecovery`, `haReplica`, `node`, `primary`, `replica` and `shard`.
 	Usage pulumi.StringPtrInput `pulumi:"usage"`
 }
 
@@ -165,7 +165,7 @@ func (o GetServiceComponentResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceComponentResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Kafka authentication method. This is a value specific to the 'kafka' service component. The possible values are `certificate` and `sasl`.
+// Kafka authentication method. This is a value specific to the `kafka` service component. The possible values are `certificate` and `sasl`.
 func (o GetServiceComponentResultOutput) KafkaAuthenticationMethod() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetServiceComponentResult) *string { return v.KafkaAuthenticationMethod }).(pulumi.StringPtrOutput)
 }
@@ -205,7 +205,7 @@ func (o GetServiceComponentResultOutput) Ssl() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GetServiceComponentResult) *bool { return v.Ssl }).(pulumi.BoolPtrOutput)
 }
 
-// DNS usage name. The possible values are `disasterRecovery`, `haReplica`, `primary` and `replica`.
+// DNS usage name. The possible values are `disasterRecovery`, `haReplica`, `node`, `primary`, `replica` and `shard`.
 func (o GetServiceComponentResultOutput) Usage() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetServiceComponentResult) *string { return v.Usage }).(pulumi.StringPtrOutput)
 }

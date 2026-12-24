@@ -34,14 +34,14 @@ public final class GetServiceListPlainArgs extends com.pulumi.resources.InvokeAr
     }
 
     /**
-     * List of services under the project.
+     * List of services under the project
      * 
      */
     @Import(name="services")
     private @Nullable List<GetServiceListService> services;
 
     /**
-     * @return List of services under the project.
+     * @return List of services under the project
      * 
      */
     public Optional<List<GetServiceListService>> services() {
@@ -93,7 +93,7 @@ public final class GetServiceListPlainArgs extends com.pulumi.resources.InvokeAr
         }
 
         /**
-         * @param services List of services under the project.
+         * @param services List of services under the project
          * 
          * @return builder
          * 
@@ -104,7 +104,7 @@ public final class GetServiceListPlainArgs extends com.pulumi.resources.InvokeAr
         }
 
         /**
-         * @param services List of services under the project.
+         * @param services List of services under the project
          * 
          * @return builder
          * 

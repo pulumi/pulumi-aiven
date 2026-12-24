@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetOpensearchSecurityPluginConfigResult {
     /**
-     * @return security plugin admin defined.
+     * @return Security plugin admin defined.
      * 
      */
     private Boolean adminEnabled;
@@ -53,7 +53,7 @@ public final class GetOpensearchSecurityPluginConfigResult {
 
     private GetOpensearchSecurityPluginConfigResult() {}
     /**
-     * @return security plugin admin defined.
+     * @return Security plugin admin defined.
      * 
      */
     public Boolean adminEnabled() {

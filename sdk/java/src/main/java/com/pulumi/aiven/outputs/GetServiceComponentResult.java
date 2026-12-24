@@ -30,7 +30,7 @@ public final class GetServiceComponentResult {
      */
     private String id;
     /**
-     * @return Kafka authentication method. This is a value specific to the &#39;kafka&#39; service component. The possible values are `certificate` and `sasl`.
+     * @return Kafka authentication method. This is a value specific to the `kafka` service component. The possible values are `certificate` and `sasl`.
      * 
      */
     private @Nullable String kafkaAuthenticationMethod;
@@ -70,7 +70,7 @@ public final class GetServiceComponentResult {
      */
     private @Nullable Boolean ssl;
     /**
-     * @return DNS usage name. The possible values are `disasterRecovery`, `haReplica`, `primary` and `replica`.
+     * @return DNS usage name. The possible values are `disasterRecovery`, `haReplica`, `node`, `primary`, `replica` and `shard`.
      * 
      */
     private @Nullable String usage;
@@ -98,7 +98,7 @@ public final class GetServiceComponentResult {
         return this.id;
     }
     /**
-     * @return Kafka authentication method. This is a value specific to the &#39;kafka&#39; service component. The possible values are `certificate` and `sasl`.
+     * @return Kafka authentication method. This is a value specific to the `kafka` service component. The possible values are `certificate` and `sasl`.
      * 
      */
     public Optional<String> kafkaAuthenticationMethod() {
@@ -154,7 +154,7 @@ public final class GetServiceComponentResult {
         return Optional.ofNullable(this.ssl);
     }
     /**
-     * @return DNS usage name. The possible values are `disasterRecovery`, `haReplica`, `primary` and `replica`.
+     * @return DNS usage name. The possible values are `disasterRecovery`, `haReplica`, `node`, `primary`, `replica` and `shard`.
      * 
      */
     public Optional<String> usage() {

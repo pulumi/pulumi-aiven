@@ -17,14 +17,14 @@ public final class ServiceIntegrationEndpointExternalAzureBlobStorageUserConfigA
     public static final ServiceIntegrationEndpointExternalAzureBlobStorageUserConfigArgs Empty = new ServiceIntegrationEndpointExternalAzureBlobStorageUserConfigArgs();
 
     /**
-     * Blob path. Example: `path/to/blob/file.csv`.
+     * Blob path. Maximum length: `1024`. Example: `path/to/blob/file.csv`.
      * 
      */
     @Import(name="blobPath")
     private @Nullable Output<String> blobPath;
 
     /**
-     * @return Blob path. Example: `path/to/blob/file.csv`.
+     * @return Blob path. Maximum length: `1024`. Example: `path/to/blob/file.csv`.
      * 
      */
     public Optional<Output<String>> blobPath() {
@@ -32,14 +32,14 @@ public final class ServiceIntegrationEndpointExternalAzureBlobStorageUserConfigA
     }
 
     /**
-     * Azure Blob Storage connection string. Example: `AccountName=IDENT;AccountKey=SECRET`.
+     * Azure Blob Storage connection string. Maximum length: `4096`. Must match pattern: `^([a-zA-Z0-9]+)=([^;]+)(?:;([a-zA-Z0-9]+)=([^;]+))*(;)?$`. Example: `AccountName=IDENT;AccountKey=SECRET`.
      * 
      */
     @Import(name="connectionString", required=true)
     private Output<String> connectionString;
 
     /**
-     * @return Azure Blob Storage connection string. Example: `AccountName=IDENT;AccountKey=SECRET`.
+     * @return Azure Blob Storage connection string. Maximum length: `4096`. Must match pattern: `^([a-zA-Z0-9]+)=([^;]+)(?:;([a-zA-Z0-9]+)=([^;]+))*(;)?$`. Example: `AccountName=IDENT;AccountKey=SECRET`.
      * 
      */
     public Output<String> connectionString() {
@@ -47,14 +47,14 @@ public final class ServiceIntegrationEndpointExternalAzureBlobStorageUserConfigA
     }
 
     /**
-     * Container. Example: `container-dev`.
+     * Container. Maximum length: `256`. Example: `container-dev`.
      * 
      */
     @Import(name="container", required=true)
     private Output<String> container;
 
     /**
-     * @return Container. Example: `container-dev`.
+     * @return Container. Maximum length: `256`. Example: `container-dev`.
      * 
      */
     public Output<String> container() {
@@ -88,7 +88,7 @@ public final class ServiceIntegrationEndpointExternalAzureBlobStorageUserConfigA
         }
 
         /**
-         * @param blobPath Blob path. Example: `path/to/blob/file.csv`.
+         * @param blobPath Blob path. Maximum length: `1024`. Example: `path/to/blob/file.csv`.
          * 
          * @return builder
          * 
@@ -99,7 +99,7 @@ public final class ServiceIntegrationEndpointExternalAzureBlobStorageUserConfigA
         }
 
         /**
-         * @param blobPath Blob path. Example: `path/to/blob/file.csv`.
+         * @param blobPath Blob path. Maximum length: `1024`. Example: `path/to/blob/file.csv`.
          * 
          * @return builder
          * 
@@ -109,7 +109,7 @@ public final class ServiceIntegrationEndpointExternalAzureBlobStorageUserConfigA
         }
 
         /**
-         * @param connectionString Azure Blob Storage connection string. Example: `AccountName=IDENT;AccountKey=SECRET`.
+         * @param connectionString Azure Blob Storage connection string. Maximum length: `4096`. Must match pattern: `^([a-zA-Z0-9]+)=([^;]+)(?:;([a-zA-Z0-9]+)=([^;]+))*(;)?$`. Example: `AccountName=IDENT;AccountKey=SECRET`.
          * 
          * @return builder
          * 
@@ -120,7 +120,7 @@ public final class ServiceIntegrationEndpointExternalAzureBlobStorageUserConfigA
         }
 
         /**
-         * @param connectionString Azure Blob Storage connection string. Example: `AccountName=IDENT;AccountKey=SECRET`.
+         * @param connectionString Azure Blob Storage connection string. Maximum length: `4096`. Must match pattern: `^([a-zA-Z0-9]+)=([^;]+)(?:;([a-zA-Z0-9]+)=([^;]+))*(;)?$`. Example: `AccountName=IDENT;AccountKey=SECRET`.
          * 
          * @return builder
          * 
@@ -130,7 +130,7 @@ public final class ServiceIntegrationEndpointExternalAzureBlobStorageUserConfigA
         }
 
         /**
-         * @param container Container. Example: `container-dev`.
+         * @param container Container. Maximum length: `256`. Example: `container-dev`.
          * 
          * @return builder
          * 
@@ -141,7 +141,7 @@ public final class ServiceIntegrationEndpointExternalAzureBlobStorageUserConfigA
         }
 
         /**
-         * @param container Container. Example: `container-dev`.
+         * @param container Container. Maximum length: `256`. Example: `container-dev`.
          * 
          * @return builder
          * 

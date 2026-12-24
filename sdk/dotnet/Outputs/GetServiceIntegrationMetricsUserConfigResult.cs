@@ -16,15 +16,15 @@ namespace Pulumi.Aiven.Outputs
         /// <summary>
         /// Name of the database where to store metric datapoints. Only affects PostgreSQL destinations. Defaults to `Metrics`. Note that this must be the same for all metrics integrations that write data to the same PostgreSQL service.
         /// </summary>
-        public readonly string? Database;
+        public readonly string Database;
         /// <summary>
         /// Number of days to keep old metrics. Only affects PostgreSQL destinations. Set to 0 for no automatic cleanup. Defaults to 30 days.
         /// </summary>
-        public readonly int? RetentionDays;
+        public readonly int RetentionDays;
         /// <summary>
         /// Name of a user that can be used to read metrics. This will be used for Grafana integration (if enabled) to prevent Grafana users from making undesired changes. Only affects PostgreSQL destinations. Defaults to `MetricsReader`. Note that this must be the same for all metrics integrations that write data to the same PostgreSQL service.
         /// </summary>
-        public readonly string? RoUsername;
+        public readonly string RoUsername;
         /// <summary>
         /// Configuration options for metrics where source service is MySQL
         /// </summary>
@@ -32,19 +32,19 @@ namespace Pulumi.Aiven.Outputs
         /// <summary>
         /// Name of the user used to write metrics. Only affects PostgreSQL destinations. Defaults to `MetricsWriter`. Note that this must be the same for all metrics integrations that write data to the same PostgreSQL service.
         /// </summary>
-        public readonly string? Username;
+        public readonly string Username;
 
         [OutputConstructor]
         private GetServiceIntegrationMetricsUserConfigResult(
-            string? database,
+            string database,
 
-            int? retentionDays,
+            int retentionDays,
 
-            string? roUsername,
+            string roUsername,
 
             Outputs.GetServiceIntegrationMetricsUserConfigSourceMysqlResult? sourceMysql,
 
-            string? username)
+            string username)
         {
             Database = database;
             RetentionDays = retentionDays;

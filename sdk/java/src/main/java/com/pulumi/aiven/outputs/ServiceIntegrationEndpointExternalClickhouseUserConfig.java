@@ -12,50 +12,50 @@ import java.util.Objects;
 @CustomType
 public final class ServiceIntegrationEndpointExternalClickhouseUserConfig {
     /**
-     * @return Hostname or IP address of the server. Example: `my.server.com`.
+     * @return Hostname or IP address of the server. Maximum length: `255`. Example: `my.server.com`.
      * 
      */
     private String host;
     /**
-     * @return Password. Example: `jjKk45Nnd`.
+     * @return Password. Maximum length: `256`. Example: `jjKk45Nnd`.
      * 
      */
     private String password;
     /**
-     * @return Secure TCP server port. Example: `9440`.
+     * @return Secure TCP server port. Value must be between `1` and `65535`. Example: `9440`.
      * 
      */
     private Integer port;
     /**
-     * @return User name. Example: `default`.
+     * @return User name. Maximum length: `64`. Example: `default`.
      * 
      */
     private String username;
 
     private ServiceIntegrationEndpointExternalClickhouseUserConfig() {}
     /**
-     * @return Hostname or IP address of the server. Example: `my.server.com`.
+     * @return Hostname or IP address of the server. Maximum length: `255`. Example: `my.server.com`.
      * 
      */
     public String host() {
         return this.host;
     }
     /**
-     * @return Password. Example: `jjKk45Nnd`.
+     * @return Password. Maximum length: `256`. Example: `jjKk45Nnd`.
      * 
      */
     public String password() {
         return this.password;
     }
     /**
-     * @return Secure TCP server port. Example: `9440`.
+     * @return Secure TCP server port. Value must be between `1` and `65535`. Example: `9440`.
      * 
      */
     public Integer port() {
         return this.port;
     }
     /**
-     * @return User name. Example: `default`.
+     * @return User name. Maximum length: `64`. Example: `default`.
      * 
      */
     public String username() {

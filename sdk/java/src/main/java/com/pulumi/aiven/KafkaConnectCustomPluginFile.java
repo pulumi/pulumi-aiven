@@ -19,7 +19,7 @@ import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
- * Creates and manages an Aiven Kafka Connect custom plugin file at the organization level. The file is uploaded to the pre-signed URL the API returns, and the provider polls until the upload is verified. If this resource is missing (for example, after a service power off), it&#39;s removed from the state and a new create plan is generated.
+ * Creates and manages an Aiven Kafka Connect custom plugin file at the organization level. The file is uploaded to the pre-signed URL the API returns, and the provider polls until the upload is verified. If a refresh can&#39;t find this resource, it&#39;s removed from the state and a new create plan is generated.
  * 
  * &gt; **Beta resource in limited availability**
  * This feature is in the limited availability stage and may change without notice. To enable this feature, contact the [sales team](http://aiven.io/contact). Once it&#39;s enabled, set the `PROVIDER_AIVEN_ENABLE_BETA` environment variable to use the resource.
@@ -33,8 +33,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
- * import com.pulumi.aiven.Organization;
- * import com.pulumi.aiven.OrganizationArgs;
+ * import com.pulumi.aiven.AivenFunctions;
+ * import com.pulumi.aiven.inputs.GetOrganizationArgs;
  * import com.pulumi.aiven.KafkaConnectCustomPluginFile;
  * import com.pulumi.aiven.KafkaConnectCustomPluginFileArgs;
  * import java.util.ArrayList;
@@ -50,12 +50,12 @@ import javax.annotation.Nullable;
  *     }
  * 
  *     public static void stack(Context ctx) {
- *         var exampleOrganization = new Organization("exampleOrganization", OrganizationArgs.builder()
+ *         final var example = AivenFunctions.getOrganization(GetOrganizationArgs.builder()
  *             .name("Aiven Ltd")
  *             .build());
  * 
- *         var example = new KafkaConnectCustomPluginFile("example", KafkaConnectCustomPluginFileArgs.builder()
- *             .organizationId(exampleOrganization.id())
+ *         var exampleKafkaConnectCustomPluginFile = new KafkaConnectCustomPluginFile("exampleKafkaConnectCustomPluginFile", KafkaConnectCustomPluginFileArgs.builder()
+ *             .organizationId(example.id())
  *             .pluginName("my-custom-connectors")
  *             .pluginVersion("2.7.14")
  *             .serviceType("kafka_connect")
@@ -75,18 +75,20 @@ import javax.annotation.Nullable;
  * $ pulumi import aiven:index/kafkaConnectCustomPluginFile:KafkaConnectCustomPluginFile example ORGANIZATION_ID/PLUGIN_FILE_ID
  * ```
  * 
+ * With Terraform 1.12 or later, you can also import using resource identity:
+ * 
  */
 @ResourceType(type="aiven:index/kafkaConnectCustomPluginFile:KafkaConnectCustomPluginFile")
 public class KafkaConnectCustomPluginFile extends com.pulumi.resources.CustomResource {
     /**
-     * MIME type of the plugin file being uploaded. Use &#39;application/java-archive&#39; for a single JAR file or &#39;application/zip&#39; for a ZIP plugin bundle. Defaults to &#39;application/java-archive&#39; when omitted. The possible values are `application/java-archive` and `application/zip`. Changing this property forces recreation of the resource.
+     * MIME type of the plugin file being uploaded. Use `application/java-archive` for a single JAR file or `application/zip` for a ZIP plugin bundle. Defaults to `application/java-archive` when omitted. The possible values are `application/java-archive` and `application/zip`. Changing this property forces recreation of the resource.
      * 
      */
     @Export(name="contentType", refs={String.class}, tree="[0]")
     private Output<String> contentType;
 
     /**
-     * @return MIME type of the plugin file being uploaded. Use &#39;application/java-archive&#39; for a single JAR file or &#39;application/zip&#39; for a ZIP plugin bundle. Defaults to &#39;application/java-archive&#39; when omitted. The possible values are `application/java-archive` and `application/zip`. Changing this property forces recreation of the resource.
+     * @return MIME type of the plugin file being uploaded. Use `application/java-archive` for a single JAR file or `application/zip` for a ZIP plugin bundle. Defaults to `application/java-archive` when omitted. The possible values are `application/java-archive` and `application/zip`. Changing this property forces recreation of the resource.
      * 
      */
     public Output<String> contentType() {
@@ -191,14 +193,14 @@ public class KafkaConnectCustomPluginFile extends com.pulumi.resources.CustomRes
         return this.organizationId;
     }
     /**
-     * Plugin classes discovered within this JAR after successful verification. Empty until file*status is READY.
+     * Plugin classes discovered within this JAR after successful verification. Empty until `fileStatus` is READY
      * 
      */
     @Export(name="pluginClasses", refs={List.class,KafkaConnectCustomPluginFilePluginClass.class}, tree="[0,1]")
     private Output<List<KafkaConnectCustomPluginFilePluginClass>> pluginClasses;
 
     /**
-     * @return Plugin classes discovered within this JAR after successful verification. Empty until file*status is READY.
+     * @return Plugin classes discovered within this JAR after successful verification. Empty until `fileStatus` is READY
      * 
      */
     public Output<List<KafkaConnectCustomPluginFilePluginClass>> pluginClasses() {
@@ -233,28 +235,28 @@ public class KafkaConnectCustomPluginFile extends com.pulumi.resources.CustomRes
         return this.pluginId;
     }
     /**
-     * User-provided name identifying this custom plugin (e.g. &#39;my-custom-connectors&#39;). Length must be between `1` and `64`. Changing this property forces recreation of the resource.
+     * User-provided name identifying this custom plugin (e.g. `my-custom-connectors`). Length must be between `1` and `64`. Changing this property forces recreation of the resource.
      * 
      */
     @Export(name="pluginName", refs={String.class}, tree="[0]")
     private Output<String> pluginName;
 
     /**
-     * @return User-provided name identifying this custom plugin (e.g. &#39;my-custom-connectors&#39;). Length must be between `1` and `64`. Changing this property forces recreation of the resource.
+     * @return User-provided name identifying this custom plugin (e.g. `my-custom-connectors`). Length must be between `1` and `64`. Changing this property forces recreation of the resource.
      * 
      */
     public Output<String> pluginName() {
         return this.pluginName;
     }
     /**
-     * User-provided version string for this plugin upload. Must be a valid PEP 440 version (e.g. &#39;2.7.14&#39;, &#39;1.0.0a1&#39;, &#39;2.7.14.dev0&#39;). Length must be between `1` and `32`. Changing this property forces recreation of the resource.
+     * User-provided version string for this plugin upload. Must be a valid PEP 440 version (e.g. `2.7.14`, `1.0.0a1`, `2.7.14.dev0`). Length must be between `1` and `32`. Changing this property forces recreation of the resource.
      * 
      */
     @Export(name="pluginVersion", refs={String.class}, tree="[0]")
     private Output<String> pluginVersion;
 
     /**
-     * @return User-provided version string for this plugin upload. Must be a valid PEP 440 version (e.g. &#39;2.7.14&#39;, &#39;1.0.0a1&#39;, &#39;2.7.14.dev0&#39;). Length must be between `1` and `32`. Changing this property forces recreation of the resource.
+     * @return User-provided version string for this plugin upload. Must be a valid PEP 440 version (e.g. `2.7.14`, `1.0.0a1`, `2.7.14.dev0`). Length must be between `1` and `32`. Changing this property forces recreation of the resource.
      * 
      */
     public Output<String> pluginVersion() {
@@ -323,28 +325,28 @@ public class KafkaConnectCustomPluginFile extends com.pulumi.resources.CustomRes
         return this.updatedBy;
     }
     /**
-     * Machine-readable error code when fileStatus is FAILED.
+     * Machine-readable error code when `fileStatus` is FAILED.
      * 
      */
     @Export(name="verifyErrorCode", refs={Integer.class}, tree="[0]")
     private Output<Integer> verifyErrorCode;
 
     /**
-     * @return Machine-readable error code when fileStatus is FAILED.
+     * @return Machine-readable error code when `fileStatus` is FAILED.
      * 
      */
     public Output<Integer> verifyErrorCode() {
         return this.verifyErrorCode;
     }
     /**
-     * Human-readable error message when fileStatus is FAILED.
+     * Human-readable error message when `fileStatus` is FAILED.
      * 
      */
     @Export(name="verifyErrorMessage", refs={String.class}, tree="[0]")
     private Output<String> verifyErrorMessage;
 
     /**
-     * @return Human-readable error message when fileStatus is FAILED.
+     * @return Human-readable error message when `fileStatus` is FAILED.
      * 
      */
     public Output<String> verifyErrorMessage() {

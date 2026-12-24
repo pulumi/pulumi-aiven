@@ -4,195 +4,194 @@
 package com.pulumi.aiven.outputs;
 
 import com.pulumi.core.annotations.CustomType;
+import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Integer;
 import java.lang.String;
 import java.util.Objects;
-import java.util.Optional;
-import javax.annotation.Nullable;
 
 @CustomType
 public final class GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormaker {
     /**
-     * @return Enum: `earliest`, `latest`. Set where consumer starts to consume data. Value `earliest`: Start replication from the earliest offset. Value `latest`: Start replication from the latest offset. Default is `earliest`.
+     * @return Set where consumer starts to consume data. Value `earliest`: Start replication from the earliest offset. Value `latest`: Start replication from the latest offset. Default is `earliest`. The possible values are `earliest` and `latest`.
      * 
      */
-    private @Nullable String consumerAutoOffsetReset;
+    private String consumerAutoOffsetReset;
     /**
      * @return The maximum amount of data the server should return for a fetch request. Default is `52428800` (50MiB).
      * 
      */
-    private @Nullable Integer consumerFetchMaxBytes;
+    private Integer consumerFetchMaxBytes;
     /**
      * @return The maximum amount of time the server will block before answering the fetch request if there isn&#39;t sufficient data to immediately satisfy `consumerFetchMinBytes`. Default is `500`.
      * 
      */
-    private @Nullable Integer consumerFetchMaxWaitMs;
+    private Integer consumerFetchMaxWaitMs;
     /**
      * @return The minimum amount of data the server should return for a fetch request. Default is `1`. Example: `1024`.
      * 
      */
-    private @Nullable Integer consumerFetchMinBytes;
+    private Integer consumerFetchMinBytes;
     /**
      * @return The maximum amount of data per partition the server will return. Default is `1048576` (1MiB).
      * 
      */
-    private @Nullable Integer consumerMaxPartitionFetchBytes;
+    private Integer consumerMaxPartitionFetchBytes;
     /**
-     * @return Set consumer max.poll.records. Default is `500`.
+     * @return Set consumer `max.poll.records`. Default is `500`.
      * 
      */
-    private @Nullable Integer consumerMaxPollRecords;
+    private Integer consumerMaxPollRecords;
     /**
-     * @return The size of the TCP receive buffer (SO_RCVBUF) to use when reading data. Default is `65536` (64KiB). `-1` uses the OS default.
+     * @return The size of the TCP receive buffer (`SO_RCVBUF`) to use when reading data. Default is `65536` (64KiB). `-1` uses the OS default.
      * 
      */
-    private @Nullable Integer consumerReceiveBufferBytes;
+    private Integer consumerReceiveBufferBytes;
     /**
      * @return The maximum time the client will wait for a response to a request. Default is `30000` (30s).
      * 
      */
-    private @Nullable Integer consumerRequestTimeoutMs;
+    private Integer consumerRequestTimeoutMs;
     /**
      * @return The batch size in bytes producer will attempt to collect before publishing to broker. Default is `16384` (16KiB).
      * 
      */
-    private @Nullable Integer producerBatchSize;
+    private Integer producerBatchSize;
     /**
      * @return The amount of bytes producer can use for buffering data before publishing to broker. Default is `33554432` (32MiB).
      * 
      */
-    private @Nullable Integer producerBufferMemory;
+    private Integer producerBufferMemory;
     /**
-     * @return Enum: `gzip`, `lz4`, `none`, `snappy`, `zstd`. Specify the default compression type for producers. This configuration accepts the standard compression codecs (`gzip`, `snappy`, `lz4`, `zstd`). It additionally accepts `none` which is the default and equivalent to no compression.
+     * @return Specify the default compression type for producers. This configuration accepts the standard compression codecs (`gzip`, `snappy`, `lz4`, `zstd`). It additionally accepts `none` which is the default and equivalent to no compression. The possible values are `gzip`, `lz4`, `none`, `snappy` and `zstd`.
      * 
      */
-    private @Nullable String producerCompressionType;
+    private String producerCompressionType;
     /**
      * @return The linger time (ms) for waiting new data to arrive for publishing. Default is `0`. Example: `100`.
      * 
      */
-    private @Nullable Integer producerLingerMs;
+    private Integer producerLingerMs;
     /**
      * @return The maximum request size in bytes. Default is `1048576` (1MiB).
      * 
      */
-    private @Nullable Integer producerMaxRequestSize;
+    private Integer producerMaxRequestSize;
     /**
      * @return The maximum time the client will wait for a response to a request. Default is `30000` (30s).
      * 
      */
-    private @Nullable Integer producerRequestTimeoutMs;
+    private Integer producerRequestTimeoutMs;
     /**
-     * @return The size of the TCP send buffer (SO_SNDBUF) to use when sending data. Default is `131072` (128KiB). `-1` uses the OS default.
+     * @return The size of the TCP send buffer (`SO_SNDBUF`) to use when sending data. Default is `131072` (128KiB). `-1` uses the OS default.
      * 
      */
-    private @Nullable Integer producerSendBufferBytes;
+    private Integer producerSendBufferBytes;
 
     private GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormaker() {}
     /**
-     * @return Enum: `earliest`, `latest`. Set where consumer starts to consume data. Value `earliest`: Start replication from the earliest offset. Value `latest`: Start replication from the latest offset. Default is `earliest`.
+     * @return Set where consumer starts to consume data. Value `earliest`: Start replication from the earliest offset. Value `latest`: Start replication from the latest offset. Default is `earliest`. The possible values are `earliest` and `latest`.
      * 
      */
-    public Optional<String> consumerAutoOffsetReset() {
-        return Optional.ofNullable(this.consumerAutoOffsetReset);
+    public String consumerAutoOffsetReset() {
+        return this.consumerAutoOffsetReset;
     }
     /**
      * @return The maximum amount of data the server should return for a fetch request. Default is `52428800` (50MiB).
      * 
      */
-    public Optional<Integer> consumerFetchMaxBytes() {
-        return Optional.ofNullable(this.consumerFetchMaxBytes);
+    public Integer consumerFetchMaxBytes() {
+        return this.consumerFetchMaxBytes;
     }
     /**
      * @return The maximum amount of time the server will block before answering the fetch request if there isn&#39;t sufficient data to immediately satisfy `consumerFetchMinBytes`. Default is `500`.
      * 
      */
-    public Optional<Integer> consumerFetchMaxWaitMs() {
-        return Optional.ofNullable(this.consumerFetchMaxWaitMs);
+    public Integer consumerFetchMaxWaitMs() {
+        return this.consumerFetchMaxWaitMs;
     }
     /**
      * @return The minimum amount of data the server should return for a fetch request. Default is `1`. Example: `1024`.
      * 
      */
-    public Optional<Integer> consumerFetchMinBytes() {
-        return Optional.ofNullable(this.consumerFetchMinBytes);
+    public Integer consumerFetchMinBytes() {
+        return this.consumerFetchMinBytes;
     }
     /**
      * @return The maximum amount of data per partition the server will return. Default is `1048576` (1MiB).
      * 
      */
-    public Optional<Integer> consumerMaxPartitionFetchBytes() {
-        return Optional.ofNullable(this.consumerMaxPartitionFetchBytes);
+    public Integer consumerMaxPartitionFetchBytes() {
+        return this.consumerMaxPartitionFetchBytes;
     }
     /**
-     * @return Set consumer max.poll.records. Default is `500`.
+     * @return Set consumer `max.poll.records`. Default is `500`.
      * 
      */
-    public Optional<Integer> consumerMaxPollRecords() {
-        return Optional.ofNullable(this.consumerMaxPollRecords);
+    public Integer consumerMaxPollRecords() {
+        return this.consumerMaxPollRecords;
     }
     /**
-     * @return The size of the TCP receive buffer (SO_RCVBUF) to use when reading data. Default is `65536` (64KiB). `-1` uses the OS default.
+     * @return The size of the TCP receive buffer (`SO_RCVBUF`) to use when reading data. Default is `65536` (64KiB). `-1` uses the OS default.
      * 
      */
-    public Optional<Integer> consumerReceiveBufferBytes() {
-        return Optional.ofNullable(this.consumerReceiveBufferBytes);
+    public Integer consumerReceiveBufferBytes() {
+        return this.consumerReceiveBufferBytes;
     }
     /**
      * @return The maximum time the client will wait for a response to a request. Default is `30000` (30s).
      * 
      */
-    public Optional<Integer> consumerRequestTimeoutMs() {
-        return Optional.ofNullable(this.consumerRequestTimeoutMs);
+    public Integer consumerRequestTimeoutMs() {
+        return this.consumerRequestTimeoutMs;
     }
     /**
      * @return The batch size in bytes producer will attempt to collect before publishing to broker. Default is `16384` (16KiB).
      * 
      */
-    public Optional<Integer> producerBatchSize() {
-        return Optional.ofNullable(this.producerBatchSize);
+    public Integer producerBatchSize() {
+        return this.producerBatchSize;
     }
     /**
      * @return The amount of bytes producer can use for buffering data before publishing to broker. Default is `33554432` (32MiB).
      * 
      */
-    public Optional<Integer> producerBufferMemory() {
-        return Optional.ofNullable(this.producerBufferMemory);
+    public Integer producerBufferMemory() {
+        return this.producerBufferMemory;
     }
     /**
-     * @return Enum: `gzip`, `lz4`, `none`, `snappy`, `zstd`. Specify the default compression type for producers. This configuration accepts the standard compression codecs (`gzip`, `snappy`, `lz4`, `zstd`). It additionally accepts `none` which is the default and equivalent to no compression.
+     * @return Specify the default compression type for producers. This configuration accepts the standard compression codecs (`gzip`, `snappy`, `lz4`, `zstd`). It additionally accepts `none` which is the default and equivalent to no compression. The possible values are `gzip`, `lz4`, `none`, `snappy` and `zstd`.
      * 
      */
-    public Optional<String> producerCompressionType() {
-        return Optional.ofNullable(this.producerCompressionType);
+    public String producerCompressionType() {
+        return this.producerCompressionType;
     }
     /**
      * @return The linger time (ms) for waiting new data to arrive for publishing. Default is `0`. Example: `100`.
      * 
      */
-    public Optional<Integer> producerLingerMs() {
-        return Optional.ofNullable(this.producerLingerMs);
+    public Integer producerLingerMs() {
+        return this.producerLingerMs;
     }
     /**
      * @return The maximum request size in bytes. Default is `1048576` (1MiB).
      * 
      */
-    public Optional<Integer> producerMaxRequestSize() {
-        return Optional.ofNullable(this.producerMaxRequestSize);
+    public Integer producerMaxRequestSize() {
+        return this.producerMaxRequestSize;
     }
     /**
      * @return The maximum time the client will wait for a response to a request. Default is `30000` (30s).
      * 
      */
-    public Optional<Integer> producerRequestTimeoutMs() {
-        return Optional.ofNullable(this.producerRequestTimeoutMs);
+    public Integer producerRequestTimeoutMs() {
+        return this.producerRequestTimeoutMs;
     }
     /**
-     * @return The size of the TCP send buffer (SO_SNDBUF) to use when sending data. Default is `131072` (128KiB). `-1` uses the OS default.
+     * @return The size of the TCP send buffer (`SO_SNDBUF`) to use when sending data. Default is `131072` (128KiB). `-1` uses the OS default.
      * 
      */
-    public Optional<Integer> producerSendBufferBytes() {
-        return Optional.ofNullable(this.producerSendBufferBytes);
+    public Integer producerSendBufferBytes() {
+        return this.producerSendBufferBytes;
     }
 
     public static Builder builder() {
@@ -204,21 +203,21 @@ public final class GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormak
     }
     @CustomType.Builder
     public static final class Builder {
-        private @Nullable String consumerAutoOffsetReset;
-        private @Nullable Integer consumerFetchMaxBytes;
-        private @Nullable Integer consumerFetchMaxWaitMs;
-        private @Nullable Integer consumerFetchMinBytes;
-        private @Nullable Integer consumerMaxPartitionFetchBytes;
-        private @Nullable Integer consumerMaxPollRecords;
-        private @Nullable Integer consumerReceiveBufferBytes;
-        private @Nullable Integer consumerRequestTimeoutMs;
-        private @Nullable Integer producerBatchSize;
-        private @Nullable Integer producerBufferMemory;
-        private @Nullable String producerCompressionType;
-        private @Nullable Integer producerLingerMs;
-        private @Nullable Integer producerMaxRequestSize;
-        private @Nullable Integer producerRequestTimeoutMs;
-        private @Nullable Integer producerSendBufferBytes;
+        private String consumerAutoOffsetReset;
+        private Integer consumerFetchMaxBytes;
+        private Integer consumerFetchMaxWaitMs;
+        private Integer consumerFetchMinBytes;
+        private Integer consumerMaxPartitionFetchBytes;
+        private Integer consumerMaxPollRecords;
+        private Integer consumerReceiveBufferBytes;
+        private Integer consumerRequestTimeoutMs;
+        private Integer producerBatchSize;
+        private Integer producerBufferMemory;
+        private String producerCompressionType;
+        private Integer producerLingerMs;
+        private Integer producerMaxRequestSize;
+        private Integer producerRequestTimeoutMs;
+        private Integer producerSendBufferBytes;
         public Builder() {}
         public Builder(GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormaker defaults) {
     	      Objects.requireNonNull(defaults);
@@ -240,92 +239,122 @@ public final class GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormak
         }
 
         @CustomType.Setter
-        public Builder consumerAutoOffsetReset(@Nullable String consumerAutoOffsetReset) {
-
+        public Builder consumerAutoOffsetReset(String consumerAutoOffsetReset) {
+            if (consumerAutoOffsetReset == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormaker", "consumerAutoOffsetReset");
+            }
             this.consumerAutoOffsetReset = consumerAutoOffsetReset;
             return this;
         }
         @CustomType.Setter
-        public Builder consumerFetchMaxBytes(@Nullable Integer consumerFetchMaxBytes) {
-
+        public Builder consumerFetchMaxBytes(Integer consumerFetchMaxBytes) {
+            if (consumerFetchMaxBytes == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormaker", "consumerFetchMaxBytes");
+            }
             this.consumerFetchMaxBytes = consumerFetchMaxBytes;
             return this;
         }
         @CustomType.Setter
-        public Builder consumerFetchMaxWaitMs(@Nullable Integer consumerFetchMaxWaitMs) {
-
+        public Builder consumerFetchMaxWaitMs(Integer consumerFetchMaxWaitMs) {
+            if (consumerFetchMaxWaitMs == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormaker", "consumerFetchMaxWaitMs");
+            }
             this.consumerFetchMaxWaitMs = consumerFetchMaxWaitMs;
             return this;
         }
         @CustomType.Setter
-        public Builder consumerFetchMinBytes(@Nullable Integer consumerFetchMinBytes) {
-
+        public Builder consumerFetchMinBytes(Integer consumerFetchMinBytes) {
+            if (consumerFetchMinBytes == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormaker", "consumerFetchMinBytes");
+            }
             this.consumerFetchMinBytes = consumerFetchMinBytes;
             return this;
         }
         @CustomType.Setter
-        public Builder consumerMaxPartitionFetchBytes(@Nullable Integer consumerMaxPartitionFetchBytes) {
-
+        public Builder consumerMaxPartitionFetchBytes(Integer consumerMaxPartitionFetchBytes) {
+            if (consumerMaxPartitionFetchBytes == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormaker", "consumerMaxPartitionFetchBytes");
+            }
             this.consumerMaxPartitionFetchBytes = consumerMaxPartitionFetchBytes;
             return this;
         }
         @CustomType.Setter
-        public Builder consumerMaxPollRecords(@Nullable Integer consumerMaxPollRecords) {
-
+        public Builder consumerMaxPollRecords(Integer consumerMaxPollRecords) {
+            if (consumerMaxPollRecords == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormaker", "consumerMaxPollRecords");
+            }
             this.consumerMaxPollRecords = consumerMaxPollRecords;
             return this;
         }
         @CustomType.Setter
-        public Builder consumerReceiveBufferBytes(@Nullable Integer consumerReceiveBufferBytes) {
-
+        public Builder consumerReceiveBufferBytes(Integer consumerReceiveBufferBytes) {
+            if (consumerReceiveBufferBytes == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormaker", "consumerReceiveBufferBytes");
+            }
             this.consumerReceiveBufferBytes = consumerReceiveBufferBytes;
             return this;
         }
         @CustomType.Setter
-        public Builder consumerRequestTimeoutMs(@Nullable Integer consumerRequestTimeoutMs) {
-
+        public Builder consumerRequestTimeoutMs(Integer consumerRequestTimeoutMs) {
+            if (consumerRequestTimeoutMs == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormaker", "consumerRequestTimeoutMs");
+            }
             this.consumerRequestTimeoutMs = consumerRequestTimeoutMs;
             return this;
         }
         @CustomType.Setter
-        public Builder producerBatchSize(@Nullable Integer producerBatchSize) {
-
+        public Builder producerBatchSize(Integer producerBatchSize) {
+            if (producerBatchSize == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormaker", "producerBatchSize");
+            }
             this.producerBatchSize = producerBatchSize;
             return this;
         }
         @CustomType.Setter
-        public Builder producerBufferMemory(@Nullable Integer producerBufferMemory) {
-
+        public Builder producerBufferMemory(Integer producerBufferMemory) {
+            if (producerBufferMemory == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormaker", "producerBufferMemory");
+            }
             this.producerBufferMemory = producerBufferMemory;
             return this;
         }
         @CustomType.Setter
-        public Builder producerCompressionType(@Nullable String producerCompressionType) {
-
+        public Builder producerCompressionType(String producerCompressionType) {
+            if (producerCompressionType == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormaker", "producerCompressionType");
+            }
             this.producerCompressionType = producerCompressionType;
             return this;
         }
         @CustomType.Setter
-        public Builder producerLingerMs(@Nullable Integer producerLingerMs) {
-
+        public Builder producerLingerMs(Integer producerLingerMs) {
+            if (producerLingerMs == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormaker", "producerLingerMs");
+            }
             this.producerLingerMs = producerLingerMs;
             return this;
         }
         @CustomType.Setter
-        public Builder producerMaxRequestSize(@Nullable Integer producerMaxRequestSize) {
-
+        public Builder producerMaxRequestSize(Integer producerMaxRequestSize) {
+            if (producerMaxRequestSize == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormaker", "producerMaxRequestSize");
+            }
             this.producerMaxRequestSize = producerMaxRequestSize;
             return this;
         }
         @CustomType.Setter
-        public Builder producerRequestTimeoutMs(@Nullable Integer producerRequestTimeoutMs) {
-
+        public Builder producerRequestTimeoutMs(Integer producerRequestTimeoutMs) {
+            if (producerRequestTimeoutMs == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormaker", "producerRequestTimeoutMs");
+            }
             this.producerRequestTimeoutMs = producerRequestTimeoutMs;
             return this;
         }
         @CustomType.Setter
-        public Builder producerSendBufferBytes(@Nullable Integer producerSendBufferBytes) {
-
+        public Builder producerSendBufferBytes(Integer producerSendBufferBytes) {
+            if (producerSendBufferBytes == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormaker", "producerSendBufferBytes");
+            }
             this.producerSendBufferBytes = producerSendBufferBytes;
             return this;
         }

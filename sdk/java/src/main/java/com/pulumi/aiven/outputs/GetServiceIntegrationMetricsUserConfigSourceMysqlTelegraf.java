@@ -4,195 +4,194 @@
 package com.pulumi.aiven.outputs;
 
 import com.pulumi.core.annotations.CustomType;
+import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Boolean;
 import java.lang.Integer;
 import java.util.Objects;
-import java.util.Optional;
-import javax.annotation.Nullable;
 
 @CustomType
 public final class GetServiceIntegrationMetricsUserConfigSourceMysqlTelegraf {
     /**
-     * @return Gather metrics from PERFORMANCE_SCHEMA.EVENT_WAITS.
+     * @return Gather metrics from `PERFORMANCE_SCHEMA.EVENT_WAITS`.
      * 
      */
-    private @Nullable Boolean gatherEventWaits;
+    private Boolean gatherEventWaits;
     /**
-     * @return Gather metrics from PERFORMANCE_SCHEMA.FILE_SUMMARY_BY_EVENT_NAME.
+     * @return Gather metrics from `PERFORMANCE_SCHEMA.FILE_SUMMARY_BY_EVENT_NAME`.
      * 
      */
-    private @Nullable Boolean gatherFileEventsStats;
+    private Boolean gatherFileEventsStats;
     /**
-     * @return Gather metrics from PERFORMANCE_SCHEMA.TABLE_IO_WAITS_SUMMARY_BY_INDEX_USAGE.
+     * @return Gather metrics from `PERFORMANCE_SCHEMA.TABLE_IO_WAITS_SUMMARY_BY_INDEX_USAGE`.
      * 
      */
-    private @Nullable Boolean gatherIndexIoWaits;
+    private Boolean gatherIndexIoWaits;
     /**
-     * @return Gather autoIncrement columns and max values from information schema.
+     * @return Gather `autoIncrement` columns and max values from information schema.
      * 
      */
-    private @Nullable Boolean gatherInfoSchemaAutoInc;
+    private Boolean gatherInfoSchemaAutoInc;
     /**
-     * @return Gather metrics from INFORMATION_SCHEMA.INNODB_METRICS.
+     * @return Gather metrics from `INFORMATION_SCHEMA.INNODB_METRICS`.
      * 
      */
-    private @Nullable Boolean gatherInnodbMetrics;
+    private Boolean gatherInnodbMetrics;
     /**
-     * @return Gather metrics from PERFORMANCE_SCHEMA.EVENTS_STATEMENTS_SUMMARY_BY_DIGEST.
+     * @return Gather metrics from `PERFORMANCE_SCHEMA.EVENTS_STATEMENTS_SUMMARY_BY_DIGEST`.
      * 
      */
-    private @Nullable Boolean gatherPerfEventsStatements;
+    private Boolean gatherPerfEventsStatements;
     /**
-     * @return Gather thread state counts from INFORMATION_SCHEMA.PROCESSLIST.
+     * @return Gather thread state counts from `INFORMATION_SCHEMA.PROCESSLIST`.
      * 
      */
-    private @Nullable Boolean gatherProcessList;
+    private Boolean gatherProcessList;
     /**
      * @return Gather metrics from SHOW REPLICA STATUS command output.
      * 
      */
-    private @Nullable Boolean gatherReplicaStatus;
+    private Boolean gatherReplicaStatus;
     /**
      * @return Gather metrics from SHOW SLAVE STATUS command output.
      * 
      */
-    private @Nullable Boolean gatherSlaveStatus;
+    private Boolean gatherSlaveStatus;
     /**
-     * @return Gather metrics from PERFORMANCE_SCHEMA.TABLE_IO_WAITS_SUMMARY_BY_TABLE.
+     * @return Gather metrics from `PERFORMANCE_SCHEMA.TABLE_IO_WAITS_SUMMARY_BY_TABLE`.
      * 
      */
-    private @Nullable Boolean gatherTableIoWaits;
+    private Boolean gatherTableIoWaits;
     /**
-     * @return Gather metrics from PERFORMANCE_SCHEMA.TABLE_LOCK_WAITS.
+     * @return Gather metrics from `PERFORMANCE_SCHEMA.TABLE_LOCK_WAITS`.
      * 
      */
-    private @Nullable Boolean gatherTableLockWaits;
+    private Boolean gatherTableLockWaits;
     /**
-     * @return Gather metrics from INFORMATION_SCHEMA.TABLES.
+     * @return Gather metrics from `INFORMATION_SCHEMA.TABLES`.
      * 
      */
-    private @Nullable Boolean gatherTableSchema;
+    private Boolean gatherTableSchema;
     /**
-     * @return Truncates digest text from perfEventsStatements into this many characters. Example: `120`.
+     * @return Truncates digest text from `perfEventsStatements` into this many characters. Example: `120`.
      * 
      */
-    private @Nullable Integer perfEventsStatementsDigestTextLimit;
+    private Integer perfEventsStatementsDigestTextLimit;
     /**
-     * @return Limits metrics from perf_events_statements. Example: `250`.
+     * @return Limits metrics from `perfEventsStatements`. Example: `250`.
      * 
      */
-    private @Nullable Integer perfEventsStatementsLimit;
+    private Integer perfEventsStatementsLimit;
     /**
-     * @return Only include perfEventsStatements whose last seen is less than this many seconds. Example: `86400`.
+     * @return Only include `perfEventsStatements` whose last seen is less than this many seconds. Example: `86400`.
      * 
      */
-    private @Nullable Integer perfEventsStatementsTimeLimit;
+    private Integer perfEventsStatementsTimeLimit;
 
     private GetServiceIntegrationMetricsUserConfigSourceMysqlTelegraf() {}
     /**
-     * @return Gather metrics from PERFORMANCE_SCHEMA.EVENT_WAITS.
+     * @return Gather metrics from `PERFORMANCE_SCHEMA.EVENT_WAITS`.
      * 
      */
-    public Optional<Boolean> gatherEventWaits() {
-        return Optional.ofNullable(this.gatherEventWaits);
+    public Boolean gatherEventWaits() {
+        return this.gatherEventWaits;
     }
     /**
-     * @return Gather metrics from PERFORMANCE_SCHEMA.FILE_SUMMARY_BY_EVENT_NAME.
+     * @return Gather metrics from `PERFORMANCE_SCHEMA.FILE_SUMMARY_BY_EVENT_NAME`.
      * 
      */
-    public Optional<Boolean> gatherFileEventsStats() {
-        return Optional.ofNullable(this.gatherFileEventsStats);
+    public Boolean gatherFileEventsStats() {
+        return this.gatherFileEventsStats;
     }
     /**
-     * @return Gather metrics from PERFORMANCE_SCHEMA.TABLE_IO_WAITS_SUMMARY_BY_INDEX_USAGE.
+     * @return Gather metrics from `PERFORMANCE_SCHEMA.TABLE_IO_WAITS_SUMMARY_BY_INDEX_USAGE`.
      * 
      */
-    public Optional<Boolean> gatherIndexIoWaits() {
-        return Optional.ofNullable(this.gatherIndexIoWaits);
+    public Boolean gatherIndexIoWaits() {
+        return this.gatherIndexIoWaits;
     }
     /**
-     * @return Gather autoIncrement columns and max values from information schema.
+     * @return Gather `autoIncrement` columns and max values from information schema.
      * 
      */
-    public Optional<Boolean> gatherInfoSchemaAutoInc() {
-        return Optional.ofNullable(this.gatherInfoSchemaAutoInc);
+    public Boolean gatherInfoSchemaAutoInc() {
+        return this.gatherInfoSchemaAutoInc;
     }
     /**
-     * @return Gather metrics from INFORMATION_SCHEMA.INNODB_METRICS.
+     * @return Gather metrics from `INFORMATION_SCHEMA.INNODB_METRICS`.
      * 
      */
-    public Optional<Boolean> gatherInnodbMetrics() {
-        return Optional.ofNullable(this.gatherInnodbMetrics);
+    public Boolean gatherInnodbMetrics() {
+        return this.gatherInnodbMetrics;
     }
     /**
-     * @return Gather metrics from PERFORMANCE_SCHEMA.EVENTS_STATEMENTS_SUMMARY_BY_DIGEST.
+     * @return Gather metrics from `PERFORMANCE_SCHEMA.EVENTS_STATEMENTS_SUMMARY_BY_DIGEST`.
      * 
      */
-    public Optional<Boolean> gatherPerfEventsStatements() {
-        return Optional.ofNullable(this.gatherPerfEventsStatements);
+    public Boolean gatherPerfEventsStatements() {
+        return this.gatherPerfEventsStatements;
     }
     /**
-     * @return Gather thread state counts from INFORMATION_SCHEMA.PROCESSLIST.
+     * @return Gather thread state counts from `INFORMATION_SCHEMA.PROCESSLIST`.
      * 
      */
-    public Optional<Boolean> gatherProcessList() {
-        return Optional.ofNullable(this.gatherProcessList);
+    public Boolean gatherProcessList() {
+        return this.gatherProcessList;
     }
     /**
      * @return Gather metrics from SHOW REPLICA STATUS command output.
      * 
      */
-    public Optional<Boolean> gatherReplicaStatus() {
-        return Optional.ofNullable(this.gatherReplicaStatus);
+    public Boolean gatherReplicaStatus() {
+        return this.gatherReplicaStatus;
     }
     /**
      * @return Gather metrics from SHOW SLAVE STATUS command output.
      * 
      */
-    public Optional<Boolean> gatherSlaveStatus() {
-        return Optional.ofNullable(this.gatherSlaveStatus);
+    public Boolean gatherSlaveStatus() {
+        return this.gatherSlaveStatus;
     }
     /**
-     * @return Gather metrics from PERFORMANCE_SCHEMA.TABLE_IO_WAITS_SUMMARY_BY_TABLE.
+     * @return Gather metrics from `PERFORMANCE_SCHEMA.TABLE_IO_WAITS_SUMMARY_BY_TABLE`.
      * 
      */
-    public Optional<Boolean> gatherTableIoWaits() {
-        return Optional.ofNullable(this.gatherTableIoWaits);
+    public Boolean gatherTableIoWaits() {
+        return this.gatherTableIoWaits;
     }
     /**
-     * @return Gather metrics from PERFORMANCE_SCHEMA.TABLE_LOCK_WAITS.
+     * @return Gather metrics from `PERFORMANCE_SCHEMA.TABLE_LOCK_WAITS`.
      * 
      */
-    public Optional<Boolean> gatherTableLockWaits() {
-        return Optional.ofNullable(this.gatherTableLockWaits);
+    public Boolean gatherTableLockWaits() {
+        return this.gatherTableLockWaits;
     }
     /**
-     * @return Gather metrics from INFORMATION_SCHEMA.TABLES.
+     * @return Gather metrics from `INFORMATION_SCHEMA.TABLES`.
      * 
      */
-    public Optional<Boolean> gatherTableSchema() {
-        return Optional.ofNullable(this.gatherTableSchema);
+    public Boolean gatherTableSchema() {
+        return this.gatherTableSchema;
     }
     /**
-     * @return Truncates digest text from perfEventsStatements into this many characters. Example: `120`.
+     * @return Truncates digest text from `perfEventsStatements` into this many characters. Example: `120`.
      * 
      */
-    public Optional<Integer> perfEventsStatementsDigestTextLimit() {
-        return Optional.ofNullable(this.perfEventsStatementsDigestTextLimit);
+    public Integer perfEventsStatementsDigestTextLimit() {
+        return this.perfEventsStatementsDigestTextLimit;
     }
     /**
-     * @return Limits metrics from perf_events_statements. Example: `250`.
+     * @return Limits metrics from `perfEventsStatements`. Example: `250`.
      * 
      */
-    public Optional<Integer> perfEventsStatementsLimit() {
-        return Optional.ofNullable(this.perfEventsStatementsLimit);
+    public Integer perfEventsStatementsLimit() {
+        return this.perfEventsStatementsLimit;
     }
     /**
-     * @return Only include perfEventsStatements whose last seen is less than this many seconds. Example: `86400`.
+     * @return Only include `perfEventsStatements` whose last seen is less than this many seconds. Example: `86400`.
      * 
      */
-    public Optional<Integer> perfEventsStatementsTimeLimit() {
-        return Optional.ofNullable(this.perfEventsStatementsTimeLimit);
+    public Integer perfEventsStatementsTimeLimit() {
+        return this.perfEventsStatementsTimeLimit;
     }
 
     public static Builder builder() {
@@ -204,21 +203,21 @@ public final class GetServiceIntegrationMetricsUserConfigSourceMysqlTelegraf {
     }
     @CustomType.Builder
     public static final class Builder {
-        private @Nullable Boolean gatherEventWaits;
-        private @Nullable Boolean gatherFileEventsStats;
-        private @Nullable Boolean gatherIndexIoWaits;
-        private @Nullable Boolean gatherInfoSchemaAutoInc;
-        private @Nullable Boolean gatherInnodbMetrics;
-        private @Nullable Boolean gatherPerfEventsStatements;
-        private @Nullable Boolean gatherProcessList;
-        private @Nullable Boolean gatherReplicaStatus;
-        private @Nullable Boolean gatherSlaveStatus;
-        private @Nullable Boolean gatherTableIoWaits;
-        private @Nullable Boolean gatherTableLockWaits;
-        private @Nullable Boolean gatherTableSchema;
-        private @Nullable Integer perfEventsStatementsDigestTextLimit;
-        private @Nullable Integer perfEventsStatementsLimit;
-        private @Nullable Integer perfEventsStatementsTimeLimit;
+        private Boolean gatherEventWaits;
+        private Boolean gatherFileEventsStats;
+        private Boolean gatherIndexIoWaits;
+        private Boolean gatherInfoSchemaAutoInc;
+        private Boolean gatherInnodbMetrics;
+        private Boolean gatherPerfEventsStatements;
+        private Boolean gatherProcessList;
+        private Boolean gatherReplicaStatus;
+        private Boolean gatherSlaveStatus;
+        private Boolean gatherTableIoWaits;
+        private Boolean gatherTableLockWaits;
+        private Boolean gatherTableSchema;
+        private Integer perfEventsStatementsDigestTextLimit;
+        private Integer perfEventsStatementsLimit;
+        private Integer perfEventsStatementsTimeLimit;
         public Builder() {}
         public Builder(GetServiceIntegrationMetricsUserConfigSourceMysqlTelegraf defaults) {
     	      Objects.requireNonNull(defaults);
@@ -240,92 +239,122 @@ public final class GetServiceIntegrationMetricsUserConfigSourceMysqlTelegraf {
         }
 
         @CustomType.Setter
-        public Builder gatherEventWaits(@Nullable Boolean gatherEventWaits) {
-
+        public Builder gatherEventWaits(Boolean gatherEventWaits) {
+            if (gatherEventWaits == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationMetricsUserConfigSourceMysqlTelegraf", "gatherEventWaits");
+            }
             this.gatherEventWaits = gatherEventWaits;
             return this;
         }
         @CustomType.Setter
-        public Builder gatherFileEventsStats(@Nullable Boolean gatherFileEventsStats) {
-
+        public Builder gatherFileEventsStats(Boolean gatherFileEventsStats) {
+            if (gatherFileEventsStats == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationMetricsUserConfigSourceMysqlTelegraf", "gatherFileEventsStats");
+            }
             this.gatherFileEventsStats = gatherFileEventsStats;
             return this;
         }
         @CustomType.Setter
-        public Builder gatherIndexIoWaits(@Nullable Boolean gatherIndexIoWaits) {
-
+        public Builder gatherIndexIoWaits(Boolean gatherIndexIoWaits) {
+            if (gatherIndexIoWaits == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationMetricsUserConfigSourceMysqlTelegraf", "gatherIndexIoWaits");
+            }
             this.gatherIndexIoWaits = gatherIndexIoWaits;
             return this;
         }
         @CustomType.Setter
-        public Builder gatherInfoSchemaAutoInc(@Nullable Boolean gatherInfoSchemaAutoInc) {
-
+        public Builder gatherInfoSchemaAutoInc(Boolean gatherInfoSchemaAutoInc) {
+            if (gatherInfoSchemaAutoInc == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationMetricsUserConfigSourceMysqlTelegraf", "gatherInfoSchemaAutoInc");
+            }
             this.gatherInfoSchemaAutoInc = gatherInfoSchemaAutoInc;
             return this;
         }
         @CustomType.Setter
-        public Builder gatherInnodbMetrics(@Nullable Boolean gatherInnodbMetrics) {
-
+        public Builder gatherInnodbMetrics(Boolean gatherInnodbMetrics) {
+            if (gatherInnodbMetrics == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationMetricsUserConfigSourceMysqlTelegraf", "gatherInnodbMetrics");
+            }
             this.gatherInnodbMetrics = gatherInnodbMetrics;
             return this;
         }
         @CustomType.Setter
-        public Builder gatherPerfEventsStatements(@Nullable Boolean gatherPerfEventsStatements) {
-
+        public Builder gatherPerfEventsStatements(Boolean gatherPerfEventsStatements) {
+            if (gatherPerfEventsStatements == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationMetricsUserConfigSourceMysqlTelegraf", "gatherPerfEventsStatements");
+            }
             this.gatherPerfEventsStatements = gatherPerfEventsStatements;
             return this;
         }
         @CustomType.Setter
-        public Builder gatherProcessList(@Nullable Boolean gatherProcessList) {
-
+        public Builder gatherProcessList(Boolean gatherProcessList) {
+            if (gatherProcessList == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationMetricsUserConfigSourceMysqlTelegraf", "gatherProcessList");
+            }
             this.gatherProcessList = gatherProcessList;
             return this;
         }
         @CustomType.Setter
-        public Builder gatherReplicaStatus(@Nullable Boolean gatherReplicaStatus) {
-
+        public Builder gatherReplicaStatus(Boolean gatherReplicaStatus) {
+            if (gatherReplicaStatus == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationMetricsUserConfigSourceMysqlTelegraf", "gatherReplicaStatus");
+            }
             this.gatherReplicaStatus = gatherReplicaStatus;
             return this;
         }
         @CustomType.Setter
-        public Builder gatherSlaveStatus(@Nullable Boolean gatherSlaveStatus) {
-
+        public Builder gatherSlaveStatus(Boolean gatherSlaveStatus) {
+            if (gatherSlaveStatus == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationMetricsUserConfigSourceMysqlTelegraf", "gatherSlaveStatus");
+            }
             this.gatherSlaveStatus = gatherSlaveStatus;
             return this;
         }
         @CustomType.Setter
-        public Builder gatherTableIoWaits(@Nullable Boolean gatherTableIoWaits) {
-
+        public Builder gatherTableIoWaits(Boolean gatherTableIoWaits) {
+            if (gatherTableIoWaits == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationMetricsUserConfigSourceMysqlTelegraf", "gatherTableIoWaits");
+            }
             this.gatherTableIoWaits = gatherTableIoWaits;
             return this;
         }
         @CustomType.Setter
-        public Builder gatherTableLockWaits(@Nullable Boolean gatherTableLockWaits) {
-
+        public Builder gatherTableLockWaits(Boolean gatherTableLockWaits) {
+            if (gatherTableLockWaits == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationMetricsUserConfigSourceMysqlTelegraf", "gatherTableLockWaits");
+            }
             this.gatherTableLockWaits = gatherTableLockWaits;
             return this;
         }
         @CustomType.Setter
-        public Builder gatherTableSchema(@Nullable Boolean gatherTableSchema) {
-
+        public Builder gatherTableSchema(Boolean gatherTableSchema) {
+            if (gatherTableSchema == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationMetricsUserConfigSourceMysqlTelegraf", "gatherTableSchema");
+            }
             this.gatherTableSchema = gatherTableSchema;
             return this;
         }
         @CustomType.Setter
-        public Builder perfEventsStatementsDigestTextLimit(@Nullable Integer perfEventsStatementsDigestTextLimit) {
-
+        public Builder perfEventsStatementsDigestTextLimit(Integer perfEventsStatementsDigestTextLimit) {
+            if (perfEventsStatementsDigestTextLimit == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationMetricsUserConfigSourceMysqlTelegraf", "perfEventsStatementsDigestTextLimit");
+            }
             this.perfEventsStatementsDigestTextLimit = perfEventsStatementsDigestTextLimit;
             return this;
         }
         @CustomType.Setter
-        public Builder perfEventsStatementsLimit(@Nullable Integer perfEventsStatementsLimit) {
-
+        public Builder perfEventsStatementsLimit(Integer perfEventsStatementsLimit) {
+            if (perfEventsStatementsLimit == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationMetricsUserConfigSourceMysqlTelegraf", "perfEventsStatementsLimit");
+            }
             this.perfEventsStatementsLimit = perfEventsStatementsLimit;
             return this;
         }
         @CustomType.Setter
-        public Builder perfEventsStatementsTimeLimit(@Nullable Integer perfEventsStatementsTimeLimit) {
-
+        public Builder perfEventsStatementsTimeLimit(Integer perfEventsStatementsTimeLimit) {
+            if (perfEventsStatementsTimeLimit == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationMetricsUserConfigSourceMysqlTelegraf", "perfEventsStatementsTimeLimit");
+            }
             this.perfEventsStatementsTimeLimit = perfEventsStatementsTimeLimit;
             return this;
         }

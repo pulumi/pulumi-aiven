@@ -14,11 +14,11 @@ namespace Pulumi.Aiven.Outputs
     public sealed class ServiceIntegrationEndpointAutoscalerUserConfigAutoscaling
     {
         /// <summary>
-        /// The maximum total disk size (in gb) to allow autoscaler to scale up to. Example: `300`.
+        /// The maximum total disk size (in gb) to allow autoscaler to scale up to. Value must be between `50` and `9007199254740991`. Example: `300`.
         /// </summary>
         public readonly int CapGb;
         /// <summary>
-        /// Enum: `AutoscaleDisk`. Type of autoscale event.
+        /// Type of autoscale event. The possible values are `AutoscaleCpuFraction` and `AutoscaleDisk`.
         /// </summary>
         public readonly string Type;
 

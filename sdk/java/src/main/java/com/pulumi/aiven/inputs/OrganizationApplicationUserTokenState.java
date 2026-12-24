@@ -35,14 +35,14 @@ public final class OrganizationApplicationUserTokenState extends com.pulumi.reso
     }
 
     /**
-     * True for tokens explicitly created via the accessTokens API, false for tokens created via login.
+     * True for tokens explicitly created via the `accessTokens` API, false for tokens created via login.
      * 
      */
     @Import(name="createdManually")
     private @Nullable Output<Boolean> createdManually;
 
     /**
-     * @return True for tokens explicitly created via the accessTokens API, false for tokens created via login.
+     * @return True for tokens explicitly created via the `accessTokens` API, false for tokens created via login.
      * 
      */
     public Optional<Output<Boolean>> createdManually() {
@@ -50,14 +50,14 @@ public final class OrganizationApplicationUserTokenState extends com.pulumi.reso
     }
 
     /**
-     * true if API request was made with this access token.
+     * True if API request was made with this access token.
      * 
      */
     @Import(name="currentlyActive")
     private @Nullable Output<Boolean> currentlyActive;
 
     /**
-     * @return true if API request was made with this access token.
+     * @return True if API request was made with this access token.
      * 
      */
     public Optional<Output<Boolean>> currentlyActive() {
@@ -95,14 +95,14 @@ public final class OrganizationApplicationUserTokenState extends com.pulumi.reso
     }
 
     /**
-     * Extend token expiration time when token is used. Only applicable if max*age*seconds is specified. The default value is `false`. Changing this property forces recreation of the resource.
+     * Extend token expiration time when token is used. Only applicable if `maxAgeSeconds` is specified. The default value is `false`. Changing this property forces recreation of the resource.
      * 
      */
     @Import(name="extendWhenUsed")
     private @Nullable Output<Boolean> extendWhenUsed;
 
     /**
-     * @return Extend token expiration time when token is used. Only applicable if max*age*seconds is specified. The default value is `false`. Changing this property forces recreation of the resource.
+     * @return Extend token expiration time when token is used. Only applicable if `maxAgeSeconds` is specified. The default value is `false`. Changing this property forces recreation of the resource.
      * 
      */
     public Optional<Output<Boolean>> extendWhenUsed() {
@@ -200,14 +200,14 @@ public final class OrganizationApplicationUserTokenState extends com.pulumi.reso
     }
 
     /**
-     * Time the token remains valid since creation (or since last use if extend*when*used is true). Value must be between `600` and `315360000`. Changing this property forces recreation of the resource.
+     * Time the token remains valid since creation (or since last use if `extendWhenUsed` is true). Value must be between `600` and `315360000`. Changing this property forces recreation of the resource.
      * 
      */
     @Import(name="maxAgeSeconds")
     private @Nullable Output<Integer> maxAgeSeconds;
 
     /**
-     * @return Time the token remains valid since creation (or since last use if extend*when*used is true). Value must be between `600` and `315360000`. Changing this property forces recreation of the resource.
+     * @return Time the token remains valid since creation (or since last use if `extendWhenUsed` is true). Value must be between `600` and `315360000`. Changing this property forces recreation of the resource.
      * 
      */
     public Optional<Output<Integer>> maxAgeSeconds() {
@@ -344,7 +344,7 @@ public final class OrganizationApplicationUserTokenState extends com.pulumi.reso
         }
 
         /**
-         * @param createdManually True for tokens explicitly created via the accessTokens API, false for tokens created via login.
+         * @param createdManually True for tokens explicitly created via the `accessTokens` API, false for tokens created via login.
          * 
          * @return builder
          * 
@@ -355,7 +355,7 @@ public final class OrganizationApplicationUserTokenState extends com.pulumi.reso
         }
 
         /**
-         * @param createdManually True for tokens explicitly created via the accessTokens API, false for tokens created via login.
+         * @param createdManually True for tokens explicitly created via the `accessTokens` API, false for tokens created via login.
          * 
          * @return builder
          * 
@@ -365,7 +365,7 @@ public final class OrganizationApplicationUserTokenState extends com.pulumi.reso
         }
 
         /**
-         * @param currentlyActive true if API request was made with this access token.
+         * @param currentlyActive True if API request was made with this access token.
          * 
          * @return builder
          * 
@@ -376,7 +376,7 @@ public final class OrganizationApplicationUserTokenState extends com.pulumi.reso
         }
 
         /**
-         * @param currentlyActive true if API request was made with this access token.
+         * @param currentlyActive True if API request was made with this access token.
          * 
          * @return builder
          * 
@@ -428,7 +428,7 @@ public final class OrganizationApplicationUserTokenState extends com.pulumi.reso
         }
 
         /**
-         * @param extendWhenUsed Extend token expiration time when token is used. Only applicable if max*age*seconds is specified. The default value is `false`. Changing this property forces recreation of the resource.
+         * @param extendWhenUsed Extend token expiration time when token is used. Only applicable if `maxAgeSeconds` is specified. The default value is `false`. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -439,7 +439,7 @@ public final class OrganizationApplicationUserTokenState extends com.pulumi.reso
         }
 
         /**
-         * @param extendWhenUsed Extend token expiration time when token is used. Only applicable if max*age*seconds is specified. The default value is `false`. Changing this property forces recreation of the resource.
+         * @param extendWhenUsed Extend token expiration time when token is used. Only applicable if `maxAgeSeconds` is specified. The default value is `false`. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -585,7 +585,7 @@ public final class OrganizationApplicationUserTokenState extends com.pulumi.reso
         }
 
         /**
-         * @param maxAgeSeconds Time the token remains valid since creation (or since last use if extend*when*used is true). Value must be between `600` and `315360000`. Changing this property forces recreation of the resource.
+         * @param maxAgeSeconds Time the token remains valid since creation (or since last use if `extendWhenUsed` is true). Value must be between `600` and `315360000`. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -596,7 +596,7 @@ public final class OrganizationApplicationUserTokenState extends com.pulumi.reso
         }
 
         /**
-         * @param maxAgeSeconds Time the token remains valid since creation (or since last use if extend*when*used is true). Value must be between `600` and `315360000`. Changing this property forces recreation of the resource.
+         * @param maxAgeSeconds Time the token remains valid since creation (or since last use if `extendWhenUsed` is true). Value must be between `600` and `315360000`. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 

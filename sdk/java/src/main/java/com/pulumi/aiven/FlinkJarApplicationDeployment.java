@@ -19,7 +19,7 @@ import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
- * Creates and manages the deployment of an [Aiven for Apache Flink® jar application](https://aiven.io/docs/products/flink/howto/create-jar-application). If this resource is missing (for example, after a service power off), it&#39;s removed from the state and a new create plan is generated.
+ * Creates and manages the deployment of an [Aiven for Apache Flink® jar application](https://aiven.io/docs/products/flink/howto/create-jar-application). If a refresh can&#39;t find this resource, it&#39;s removed from the state and a new create plan is generated.
  * 
  * &gt; **Beta resource in limited availability**
  * This feature is in the limited availability stage and may change without notice. To enable this feature, contact the [sales team](http://aiven.io/contact). Once it&#39;s enabled, set the `PROVIDER_AIVEN_ENABLE_BETA` environment variable to use the resource.
@@ -96,18 +96,20 @@ import javax.annotation.Nullable;
  * $ pulumi import aiven:index/flinkJarApplicationDeployment:FlinkJarApplicationDeployment example PROJECT/SERVICE_NAME/APPLICATION_ID/DEPLOYMENT_ID
  * ```
  * 
+ * With Terraform 1.12 or later, you can also import using resource identity:
+ * 
  */
 @ResourceType(type="aiven:index/flinkJarApplicationDeployment:FlinkJarApplicationDeployment")
 public class FlinkJarApplicationDeployment extends com.pulumi.resources.CustomResource {
     /**
-     * Application Id. Changing this property forces recreation of the resource.
+     * Application Id. Must be a valid UUID. Changing this property forces recreation of the resource.
      * 
      */
     @Export(name="applicationId", refs={String.class}, tree="[0]")
     private Output<String> applicationId;
 
     /**
-     * @return Application Id. Changing this property forces recreation of the resource.
+     * @return Application Id. Must be a valid UUID. Changing this property forces recreation of the resource.
      * 
      */
     public Output<String> applicationId() {
@@ -212,14 +214,14 @@ public class FlinkJarApplicationDeployment extends com.pulumi.resources.CustomRe
         return this.lastSavepoint;
     }
     /**
-     * Reading of Flink parallel execution documentation is recommended before setting this value to other than 1. Please do not set this value higher than (total number of nodes x number*of*task_slots), or every new job created will fail. Value must be between `1` and `128`. Changing this property forces recreation of the resource.
+     * Reading of Flink parallel execution documentation is recommended before setting this value to other than 1. Please do not set this value higher than (total number of nodes x `numberOfTaskSlots`), or every new job created will fail. Value must be between `1` and `128`. Changing this property forces recreation of the resource.
      * 
      */
     @Export(name="parallelism", refs={Integer.class}, tree="[0]")
     private Output<Integer> parallelism;
 
     /**
-     * @return Reading of Flink parallel execution documentation is recommended before setting this value to other than 1. Please do not set this value higher than (total number of nodes x number*of*task_slots), or every new job created will fail. Value must be between `1` and `128`. Changing this property forces recreation of the resource.
+     * @return Reading of Flink parallel execution documentation is recommended before setting this value to other than 1. Please do not set this value higher than (total number of nodes x `numberOfTaskSlots`), or every new job created will fail. Value must be between `1` and `128`. Changing this property forces recreation of the resource.
      * 
      */
     public Output<Integer> parallelism() {
@@ -316,14 +318,14 @@ public class FlinkJarApplicationDeployment extends com.pulumi.resources.CustomRe
         return Codegen.optional(this.timeouts);
     }
     /**
-     * ApplicationVersion ID. Length must be exactly `36`. Changing this property forces recreation of the resource.
+     * ApplicationVersion ID. Must be a valid UUID. Changing this property forces recreation of the resource.
      * 
      */
     @Export(name="versionId", refs={String.class}, tree="[0]")
     private Output<String> versionId;
 
     /**
-     * @return ApplicationVersion ID. Length must be exactly `36`. Changing this property forces recreation of the resource.
+     * @return ApplicationVersion ID. Must be a valid UUID. Changing this property forces recreation of the resource.
      * 
      */
     public Output<String> versionId() {

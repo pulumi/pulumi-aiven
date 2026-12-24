@@ -36,7 +36,7 @@ class ProjectArgs:
 
         :param pulumi.Input[_builtins.str] project: The name of the project. Names must be globally unique among all Aiven customers and cannot be changed later without destroying and re-creating the project, including all sub-resources.
         :param pulumi.Input[_builtins.str] account_id: Link a project to an existing account using its account ID. This field is deprecated. Use `parent_id` instead. To set up proper dependencies please refer to this variable as a reference.
-        :param pulumi.Input[_builtins.bool] add_account_owners_admin_access: If parent_id is set, grant account owner team admin access to the new project. The default value is `true`.
+        :param pulumi.Input[_builtins.bool] add_account_owners_admin_access: If `parent_id` is set, grant account owner team admin access to the new project. The default value is `true`.
         :param pulumi.Input[_builtins.str] billing_group: The ID of the billing group this project is assigned to. To set up proper dependencies please refer to this variable as a reference.
         :param pulumi.Input[_builtins.str] copy_from_project: The name of the project to copy billing information, technical contacts, and some other project attributes from. This is most useful to set up the same billing method when you use bank transfers to pay invoices for other projects. You can only do this when creating a project. You can't set the billing over the API for an existing. To set up proper dependencies please refer to this variable as a reference.
         :param pulumi.Input[_builtins.str] default_cloud: Default cloud provider and region where services are hosted. This can be changed after the project is created and will not affect existing services.
@@ -104,7 +104,7 @@ class ProjectArgs:
     @_utilities.deprecated("""This field is deprecated and will be removed in the next major release. Currently, it will always be set to true, regardless of the value set in the manifest.""")
     def add_account_owners_admin_access(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        If parent_id is set, grant account owner team admin access to the new project. The default value is `true`.
+        If `parent_id` is set, grant account owner team admin access to the new project. The default value is `true`.
         """
         return pulumi.get(self, "add_account_owners_admin_access")
 
@@ -219,7 +219,7 @@ class _ProjectState:
         Input properties used for looking up and filtering Project resources.
 
         :param pulumi.Input[_builtins.str] account_id: Link a project to an existing account using its account ID. This field is deprecated. Use `parent_id` instead. To set up proper dependencies please refer to this variable as a reference.
-        :param pulumi.Input[_builtins.bool] add_account_owners_admin_access: If parent_id is set, grant account owner team admin access to the new project. The default value is `true`.
+        :param pulumi.Input[_builtins.bool] add_account_owners_admin_access: If `parent_id` is set, grant account owner team admin access to the new project. The default value is `true`.
         :param pulumi.Input[_builtins.str] available_credits: The number of trial or promotional credits remaining for this project.
         :param pulumi.Input[_builtins.str] billing_group: The ID of the billing group this project is assigned to. To set up proper dependencies please refer to this variable as a reference.
         :param pulumi.Input[_builtins.str] ca_cert: The CA certificate for the project. This is required for configuring clients that connect to certain services like Kafka.
@@ -295,7 +295,7 @@ class _ProjectState:
     @_utilities.deprecated("""This field is deprecated and will be removed in the next major release. Currently, it will always be set to true, regardless of the value set in the manifest.""")
     def add_account_owners_admin_access(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        If parent_id is set, grant account owner team admin access to the new project. The default value is `true`.
+        If `parent_id` is set, grant account owner team admin access to the new project. The default value is `true`.
         """
         return pulumi.get(self, "add_account_owners_admin_access")
 
@@ -481,7 +481,7 @@ class Project(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] account_id: Link a project to an existing account using its account ID. This field is deprecated. Use `parent_id` instead. To set up proper dependencies please refer to this variable as a reference.
-        :param pulumi.Input[_builtins.bool] add_account_owners_admin_access: If parent_id is set, grant account owner team admin access to the new project. The default value is `true`.
+        :param pulumi.Input[_builtins.bool] add_account_owners_admin_access: If `parent_id` is set, grant account owner team admin access to the new project. The default value is `true`.
         :param pulumi.Input[_builtins.str] billing_group: The ID of the billing group this project is assigned to. To set up proper dependencies please refer to this variable as a reference.
         :param pulumi.Input[_builtins.str] copy_from_project: The name of the project to copy billing information, technical contacts, and some other project attributes from. This is most useful to set up the same billing method when you use bank transfers to pay invoices for other projects. You can only do this when creating a project. You can't set the billing over the API for an existing. To set up proper dependencies please refer to this variable as a reference.
         :param pulumi.Input[_builtins.str] default_cloud: Default cloud provider and region where services are hosted. This can be changed after the project is created and will not affect existing services.
@@ -591,7 +591,7 @@ class Project(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] account_id: Link a project to an existing account using its account ID. This field is deprecated. Use `parent_id` instead. To set up proper dependencies please refer to this variable as a reference.
-        :param pulumi.Input[_builtins.bool] add_account_owners_admin_access: If parent_id is set, grant account owner team admin access to the new project. The default value is `true`.
+        :param pulumi.Input[_builtins.bool] add_account_owners_admin_access: If `parent_id` is set, grant account owner team admin access to the new project. The default value is `true`.
         :param pulumi.Input[_builtins.str] available_credits: The number of trial or promotional credits remaining for this project.
         :param pulumi.Input[_builtins.str] billing_group: The ID of the billing group this project is assigned to. To set up proper dependencies please refer to this variable as a reference.
         :param pulumi.Input[_builtins.str] ca_cert: The CA certificate for the project. This is required for configuring clients that connect to certain services like Kafka.
@@ -673,7 +673,7 @@ class Project(pulumi.CustomResource):
     @_utilities.deprecated("""This field is deprecated and will be removed in the next major release. Currently, it will always be set to true, regardless of the value set in the manifest.""")
     def add_account_owners_admin_access(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        If parent_id is set, grant account owner team admin access to the new project. The default value is `true`.
+        If `parent_id` is set, grant account owner team admin access to the new project. The default value is `true`.
         """
         return pulumi.get(self, "add_account_owners_admin_access")
 

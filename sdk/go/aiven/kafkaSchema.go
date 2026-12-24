@@ -12,7 +12,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// The Kafka Schema resource allows the creation and management of Aiven Kafka Schemas. Schemas with references are hard deleted, while schemas without references are only soft deleted.
+// The Kafka Schema resource allows the creation and management of Aiven Kafka Schemas. Schemas with references are hard deleted, while schemas without references are only soft deleted. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
 //
 // ## Example Usage
 //
@@ -21,6 +21,8 @@ import (
 //
 // import (
 //
+//	"encoding/json"
+//
 //	"github.com/pulumi/pulumi-aiven/sdk/v6/go/aiven"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
@@ -28,29 +30,37 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := aiven.NewKafkaSchema(ctx, "kafka-schema1", &aiven.KafkaSchemaArgs{
-//				Project:            pulumi.Any(kafka_schemas_project1.Project),
-//				ServiceName:        pulumi.Any(kafka_service1.ServiceName),
-//				SubjectName:        pulumi.String("kafka-schema1"),
-//				CompatibilityLevel: pulumi.String("FORWARD"),
-//				Schema: pulumi.String(`    {
-//	      \"doc\": \"example\",
-//	      \"fields\": [
-//	        {
-//	          \"default\": 5,
-//	          \"doc\": \"my test number\",
-//	          \"name\": \"test\",
-//	          \"namespace\": \"test\",
-//	          \"type\": \"int\"
-//	        }
-//	      ],
-//	      \"name\": \"example\",
-//	      \"namespace\": \"example\",
-//	      \"type\": \"record\"
-//	    }
-//
-// `),
-//
+//			exampleKafka, err := aiven.NewKafka(ctx, "example_kafka", &aiven.KafkaArgs{
+//				KafkaUserConfig: &aiven.KafkaKafkaUserConfigArgs{
+//					SchemaRegistry: pulumi.Bool(true),
+//				},
+//				Project:     pulumi.String("my-project"),
+//				Plan:        pulumi.String("business-4"),
+//				ServiceName: pulumi.String("example-kafka"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			tmpJSON0, err := json.Marshal(map[string]interface{}{
+//				"fields": []map[string]string{
+//					{
+//						"name": "id",
+//						"type": "string",
+//					},
+//				},
+//				"name": "Order",
+//				"type": "record",
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			json0 := string(tmpJSON0)
+//			_, err = aiven.NewKafkaSchema(ctx, "example", &aiven.KafkaSchemaArgs{
+//				Project:            exampleKafka.Project,
+//				ServiceName:        exampleKafka.ServiceName,
+//				SubjectName:        pulumi.String("my-topic-value"),
+//				CompatibilityLevel: pulumi.String("FULL"),
+//				Schema:             pulumi.String(json0),
 //			})
 //			if err != nil {
 //				return err
@@ -64,26 +74,29 @@ import (
 // ## Import
 //
 // ```sh
-// $ pulumi import aiven:index/kafkaSchema:KafkaSchema kafka-schema1 project/service_name/subject_name
+// $ pulumi import aiven:index/kafkaSchema:KafkaSchema example PROJECT/SERVICE_NAME/SUBJECT_NAME
 // ```
+//
+// With Terraform 1.12 or later, you can also import using resource identity:
 type KafkaSchema struct {
 	pulumi.CustomResourceState
 
-	// Kafka Schemas compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
-	CompatibilityLevel pulumi.StringPtrOutput `pulumi:"compatibilityLevel"`
-	// The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+	// Compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
+	CompatibilityLevel pulumi.StringOutput `pulumi:"compatibilityLevel"`
+	// Project name. Changing this property forces recreation of the resource.
 	Project pulumi.StringOutput `pulumi:"project"`
-	// Schema references.
+	// Schema references
 	References KafkaSchemaReferenceArrayOutput `pulumi:"references"`
-	// Kafka Schema configuration. Should be a valid Avro, JSON, or Protobuf schema, depending on the schema type.
+	// Kafka Schema configuration. Should be a valid Avro, JSON, or Protobuf schema, depending on the schema type. Maximum length: `1048576`.
 	Schema pulumi.StringOutput `pulumi:"schema"`
-	// Kafka Schema configuration type. Defaults to AVRO. The possible values are `AVRO`, `JSON` and `PROTOBUF`.
-	SchemaType pulumi.StringPtrOutput `pulumi:"schemaType"`
-	// The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+	// Schema type, `AVRO` by default. Changing it forces recreation of the resource; removing it keeps the current type. The possible values are `AVRO`, `JSON` and `PROTOBUF`.
+	SchemaType pulumi.StringOutput `pulumi:"schemaType"`
+	// Service name. Changing this property forces recreation of the resource.
 	ServiceName pulumi.StringOutput `pulumi:"serviceName"`
-	// The Kafka Schema Subject name. Changing this property forces recreation of the resource.
-	SubjectName pulumi.StringOutput `pulumi:"subjectName"`
-	// Kafka Schema configuration version.
+	// Subject name. Changing this property forces recreation of the resource.
+	SubjectName pulumi.StringOutput          `pulumi:"subjectName"`
+	Timeouts    KafkaSchemaTimeoutsPtrOutput `pulumi:"timeouts"`
+	// Version.
 	Version pulumi.IntOutput `pulumi:"version"`
 }
 
@@ -129,40 +142,42 @@ func GetKafkaSchema(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering KafkaSchema resources.
 type kafkaSchemaState struct {
-	// Kafka Schemas compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
+	// Compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
 	CompatibilityLevel *string `pulumi:"compatibilityLevel"`
-	// The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+	// Project name. Changing this property forces recreation of the resource.
 	Project *string `pulumi:"project"`
-	// Schema references.
+	// Schema references
 	References []KafkaSchemaReference `pulumi:"references"`
-	// Kafka Schema configuration. Should be a valid Avro, JSON, or Protobuf schema, depending on the schema type.
+	// Kafka Schema configuration. Should be a valid Avro, JSON, or Protobuf schema, depending on the schema type. Maximum length: `1048576`.
 	Schema *string `pulumi:"schema"`
-	// Kafka Schema configuration type. Defaults to AVRO. The possible values are `AVRO`, `JSON` and `PROTOBUF`.
+	// Schema type, `AVRO` by default. Changing it forces recreation of the resource; removing it keeps the current type. The possible values are `AVRO`, `JSON` and `PROTOBUF`.
 	SchemaType *string `pulumi:"schemaType"`
-	// The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+	// Service name. Changing this property forces recreation of the resource.
 	ServiceName *string `pulumi:"serviceName"`
-	// The Kafka Schema Subject name. Changing this property forces recreation of the resource.
-	SubjectName *string `pulumi:"subjectName"`
-	// Kafka Schema configuration version.
+	// Subject name. Changing this property forces recreation of the resource.
+	SubjectName *string              `pulumi:"subjectName"`
+	Timeouts    *KafkaSchemaTimeouts `pulumi:"timeouts"`
+	// Version.
 	Version *int `pulumi:"version"`
 }
 
 type KafkaSchemaState struct {
-	// Kafka Schemas compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
+	// Compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
 	CompatibilityLevel pulumi.StringPtrInput
-	// The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+	// Project name. Changing this property forces recreation of the resource.
 	Project pulumi.StringPtrInput
-	// Schema references.
+	// Schema references
 	References KafkaSchemaReferenceArrayInput
-	// Kafka Schema configuration. Should be a valid Avro, JSON, or Protobuf schema, depending on the schema type.
+	// Kafka Schema configuration. Should be a valid Avro, JSON, or Protobuf schema, depending on the schema type. Maximum length: `1048576`.
 	Schema pulumi.StringPtrInput
-	// Kafka Schema configuration type. Defaults to AVRO. The possible values are `AVRO`, `JSON` and `PROTOBUF`.
+	// Schema type, `AVRO` by default. Changing it forces recreation of the resource; removing it keeps the current type. The possible values are `AVRO`, `JSON` and `PROTOBUF`.
 	SchemaType pulumi.StringPtrInput
-	// The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+	// Service name. Changing this property forces recreation of the resource.
 	ServiceName pulumi.StringPtrInput
-	// The Kafka Schema Subject name. Changing this property forces recreation of the resource.
+	// Subject name. Changing this property forces recreation of the resource.
 	SubjectName pulumi.StringPtrInput
-	// Kafka Schema configuration version.
+	Timeouts    KafkaSchemaTimeoutsPtrInput
+	// Version.
 	Version pulumi.IntPtrInput
 }
 
@@ -177,38 +192,40 @@ func KafkaSchemaExists(ctx *pulumi.Context,
 }
 
 type kafkaSchemaArgs struct {
-	// Kafka Schemas compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
+	// Compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
 	CompatibilityLevel *string `pulumi:"compatibilityLevel"`
-	// The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+	// Project name. Changing this property forces recreation of the resource.
 	Project string `pulumi:"project"`
-	// Schema references.
+	// Schema references
 	References []KafkaSchemaReference `pulumi:"references"`
-	// Kafka Schema configuration. Should be a valid Avro, JSON, or Protobuf schema, depending on the schema type.
+	// Kafka Schema configuration. Should be a valid Avro, JSON, or Protobuf schema, depending on the schema type. Maximum length: `1048576`.
 	Schema string `pulumi:"schema"`
-	// Kafka Schema configuration type. Defaults to AVRO. The possible values are `AVRO`, `JSON` and `PROTOBUF`.
+	// Schema type, `AVRO` by default. Changing it forces recreation of the resource; removing it keeps the current type. The possible values are `AVRO`, `JSON` and `PROTOBUF`.
 	SchemaType *string `pulumi:"schemaType"`
-	// The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+	// Service name. Changing this property forces recreation of the resource.
 	ServiceName string `pulumi:"serviceName"`
-	// The Kafka Schema Subject name. Changing this property forces recreation of the resource.
-	SubjectName string `pulumi:"subjectName"`
+	// Subject name. Changing this property forces recreation of the resource.
+	SubjectName string               `pulumi:"subjectName"`
+	Timeouts    *KafkaSchemaTimeouts `pulumi:"timeouts"`
 }
 
 // The set of arguments for constructing a KafkaSchema resource.
 type KafkaSchemaArgs struct {
-	// Kafka Schemas compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
+	// Compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
 	CompatibilityLevel pulumi.StringPtrInput
-	// The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+	// Project name. Changing this property forces recreation of the resource.
 	Project pulumi.StringInput
-	// Schema references.
+	// Schema references
 	References KafkaSchemaReferenceArrayInput
-	// Kafka Schema configuration. Should be a valid Avro, JSON, or Protobuf schema, depending on the schema type.
+	// Kafka Schema configuration. Should be a valid Avro, JSON, or Protobuf schema, depending on the schema type. Maximum length: `1048576`.
 	Schema pulumi.StringInput
-	// Kafka Schema configuration type. Defaults to AVRO. The possible values are `AVRO`, `JSON` and `PROTOBUF`.
+	// Schema type, `AVRO` by default. Changing it forces recreation of the resource; removing it keeps the current type. The possible values are `AVRO`, `JSON` and `PROTOBUF`.
 	SchemaType pulumi.StringPtrInput
-	// The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+	// Service name. Changing this property forces recreation of the resource.
 	ServiceName pulumi.StringInput
-	// The Kafka Schema Subject name. Changing this property forces recreation of the resource.
+	// Subject name. Changing this property forces recreation of the resource.
 	SubjectName pulumi.StringInput
+	Timeouts    KafkaSchemaTimeoutsPtrInput
 }
 
 func (KafkaSchemaArgs) ElementType() reflect.Type {
@@ -298,42 +315,46 @@ func (o KafkaSchemaOutput) ToKafkaSchemaOutputWithContext(ctx context.Context) K
 	return o
 }
 
-// Kafka Schemas compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
-func (o KafkaSchemaOutput) CompatibilityLevel() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *KafkaSchema) pulumi.StringPtrOutput { return v.CompatibilityLevel }).(pulumi.StringPtrOutput)
+// Compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
+func (o KafkaSchemaOutput) CompatibilityLevel() pulumi.StringOutput {
+	return o.ApplyT(func(v *KafkaSchema) pulumi.StringOutput { return v.CompatibilityLevel }).(pulumi.StringOutput)
 }
 
-// The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+// Project name. Changing this property forces recreation of the resource.
 func (o KafkaSchemaOutput) Project() pulumi.StringOutput {
 	return o.ApplyT(func(v *KafkaSchema) pulumi.StringOutput { return v.Project }).(pulumi.StringOutput)
 }
 
-// Schema references.
+// Schema references
 func (o KafkaSchemaOutput) References() KafkaSchemaReferenceArrayOutput {
 	return o.ApplyT(func(v *KafkaSchema) KafkaSchemaReferenceArrayOutput { return v.References }).(KafkaSchemaReferenceArrayOutput)
 }
 
-// Kafka Schema configuration. Should be a valid Avro, JSON, or Protobuf schema, depending on the schema type.
+// Kafka Schema configuration. Should be a valid Avro, JSON, or Protobuf schema, depending on the schema type. Maximum length: `1048576`.
 func (o KafkaSchemaOutput) Schema() pulumi.StringOutput {
 	return o.ApplyT(func(v *KafkaSchema) pulumi.StringOutput { return v.Schema }).(pulumi.StringOutput)
 }
 
-// Kafka Schema configuration type. Defaults to AVRO. The possible values are `AVRO`, `JSON` and `PROTOBUF`.
-func (o KafkaSchemaOutput) SchemaType() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *KafkaSchema) pulumi.StringPtrOutput { return v.SchemaType }).(pulumi.StringPtrOutput)
+// Schema type, `AVRO` by default. Changing it forces recreation of the resource; removing it keeps the current type. The possible values are `AVRO`, `JSON` and `PROTOBUF`.
+func (o KafkaSchemaOutput) SchemaType() pulumi.StringOutput {
+	return o.ApplyT(func(v *KafkaSchema) pulumi.StringOutput { return v.SchemaType }).(pulumi.StringOutput)
 }
 
-// The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+// Service name. Changing this property forces recreation of the resource.
 func (o KafkaSchemaOutput) ServiceName() pulumi.StringOutput {
 	return o.ApplyT(func(v *KafkaSchema) pulumi.StringOutput { return v.ServiceName }).(pulumi.StringOutput)
 }
 
-// The Kafka Schema Subject name. Changing this property forces recreation of the resource.
+// Subject name. Changing this property forces recreation of the resource.
 func (o KafkaSchemaOutput) SubjectName() pulumi.StringOutput {
 	return o.ApplyT(func(v *KafkaSchema) pulumi.StringOutput { return v.SubjectName }).(pulumi.StringOutput)
 }
 
-// Kafka Schema configuration version.
+func (o KafkaSchemaOutput) Timeouts() KafkaSchemaTimeoutsPtrOutput {
+	return o.ApplyT(func(v *KafkaSchema) KafkaSchemaTimeoutsPtrOutput { return v.Timeouts }).(KafkaSchemaTimeoutsPtrOutput)
+}
+
+// Version.
 func (o KafkaSchemaOutput) Version() pulumi.IntOutput {
 	return o.ApplyT(func(v *KafkaSchema) pulumi.IntOutput { return v.Version }).(pulumi.IntOutput)
 }

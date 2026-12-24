@@ -13,17 +13,17 @@ import javax.annotation.Nullable;
 @CustomType
 public final class OpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTask {
     /**
-     * @return The maximum number of search tasks to cancel in a single iteration of the observer thread. Default is 5.0.
+     * @return The maximum number of search tasks to cancel in a single iteration of the observer thread. Default is `5.0`.
      * 
      */
     private @Nullable Double cancellationBurst;
     /**
-     * @return The maximum number of search tasks to cancel per millisecond of elapsed time. Default is 0.003.
+     * @return The maximum number of search tasks to cancel per millisecond of elapsed time. Default is `0.003`.
      * 
      */
     private @Nullable Double cancellationRate;
     /**
-     * @return The maximum number of search tasks to cancel, as a percentage of successful search task completions. Default is 0.1.
+     * @return The maximum number of search tasks to cancel, as a percentage of successful search task completions. Default is `0.1`.
      * 
      */
     private @Nullable Double cancellationRatio;
@@ -43,38 +43,38 @@ public final class OpenSearchOpensearchUserConfigOpensearchSearchBackpressureSea
      */
     private @Nullable Integer heapMovingAverageWindowSize;
     /**
-     * @return The heap usage threshold (as a percentage) required for an individual parent task before it is considered for cancellation. Default is 0.2.
+     * @return The heap usage threshold (as a percentage) required for an individual parent task before it is considered for cancellation. Default is `0.2`.
      * 
      */
     private @Nullable Double heapPercentThreshold;
     /**
-     * @return The heap usage variance required for an individual parent task before it is considered for cancellation. A task is considered for cancellation when taskHeapUsage is greater than or equal to heapUsageMovingAverage * variance. Default is 2.0.
+     * @return The heap usage variance required for an individual parent task before it is considered for cancellation. A task is considered for cancellation when taskHeapUsage is greater than or equal to heapUsageMovingAverage `*` variance. Default is `2.0`.
      * 
      */
     private @Nullable Double heapVariance;
     /**
-     * @return The heap usage threshold (as a percentage) required for the sum of heap usages of all search tasks before cancellation is applied. Default is 0.5.
+     * @return The heap usage threshold (as a percentage) required for the sum of heap usages of all search tasks before cancellation is applied. Default is `0.5`.
      * 
      */
     private @Nullable Double totalHeapPercentThreshold;
 
     private OpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTask() {}
     /**
-     * @return The maximum number of search tasks to cancel in a single iteration of the observer thread. Default is 5.0.
+     * @return The maximum number of search tasks to cancel in a single iteration of the observer thread. Default is `5.0`.
      * 
      */
     public Optional<Double> cancellationBurst() {
         return Optional.ofNullable(this.cancellationBurst);
     }
     /**
-     * @return The maximum number of search tasks to cancel per millisecond of elapsed time. Default is 0.003.
+     * @return The maximum number of search tasks to cancel per millisecond of elapsed time. Default is `0.003`.
      * 
      */
     public Optional<Double> cancellationRate() {
         return Optional.ofNullable(this.cancellationRate);
     }
     /**
-     * @return The maximum number of search tasks to cancel, as a percentage of successful search task completions. Default is 0.1.
+     * @return The maximum number of search tasks to cancel, as a percentage of successful search task completions. Default is `0.1`.
      * 
      */
     public Optional<Double> cancellationRatio() {
@@ -102,21 +102,21 @@ public final class OpenSearchOpensearchUserConfigOpensearchSearchBackpressureSea
         return Optional.ofNullable(this.heapMovingAverageWindowSize);
     }
     /**
-     * @return The heap usage threshold (as a percentage) required for an individual parent task before it is considered for cancellation. Default is 0.2.
+     * @return The heap usage threshold (as a percentage) required for an individual parent task before it is considered for cancellation. Default is `0.2`.
      * 
      */
     public Optional<Double> heapPercentThreshold() {
         return Optional.ofNullable(this.heapPercentThreshold);
     }
     /**
-     * @return The heap usage variance required for an individual parent task before it is considered for cancellation. A task is considered for cancellation when taskHeapUsage is greater than or equal to heapUsageMovingAverage * variance. Default is 2.0.
+     * @return The heap usage variance required for an individual parent task before it is considered for cancellation. A task is considered for cancellation when taskHeapUsage is greater than or equal to heapUsageMovingAverage `*` variance. Default is `2.0`.
      * 
      */
     public Optional<Double> heapVariance() {
         return Optional.ofNullable(this.heapVariance);
     }
     /**
-     * @return The heap usage threshold (as a percentage) required for the sum of heap usages of all search tasks before cancellation is applied. Default is 0.5.
+     * @return The heap usage threshold (as a percentage) required for the sum of heap usages of all search tasks before cancellation is applied. Default is `0.5`.
      * 
      */
     public Optional<Double> totalHeapPercentThreshold() {

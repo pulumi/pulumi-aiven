@@ -26,7 +26,7 @@ namespace Pulumi.Aiven.Outputs
         /// </summary>
         public readonly Outputs.OpenSearchOpensearchUserConfigOpensearchAuthFailureListeners? AuthFailureListeners;
         /// <summary>
-        /// Defines a limit of how much total remote data can be referenced as a ratio of the size of the disk reserved for the file cache. This is designed to be a safeguard to prevent oversubscribing a cluster. Defaults to 0.
+        /// Defines a limit of how much total remote data can be referenced as a ratio of the size of the disk reserved for the file cache. This is designed to be a safeguard to prevent oversubscribing a cluster. Must be at least 1. When unset, the OpenSearch default applies. Example: `5`.
         /// </summary>
         public readonly double? ClusterFilecacheRemoteDataRatio;
         /// <summary>
@@ -39,7 +39,7 @@ namespace Pulumi.Aiven.Outputs
         /// </summary>
         public readonly bool? ClusterRoutingAllocationBalancePreferPrimary;
         /// <summary>
-        /// How many concurrent incoming/outgoing shard recoveries (normally replicas) are allowed to happen on a node. Defaults to node cpu count * 2.
+        /// How many concurrent incoming/outgoing shard recoveries (normally replicas) are allowed to happen on a node. Defaults to node cpu count `*` 2.
         /// </summary>
         public readonly int? ClusterRoutingAllocationNodeConcurrentRecoveries;
         public readonly Outputs.OpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlog? ClusterSearchRequestSlowlog;
@@ -64,7 +64,7 @@ namespace Pulumi.Aiven.Outputs
         /// </summary>
         public readonly bool? EnableRemoteBackedStorage;
         /// <summary>
-        /// Enable searchable snapshots.
+        /// (DEPRECATED) Enable searchable snapshots.
         /// </summary>
         public readonly bool? EnableSearchableSnapshots;
         /// <summary>
@@ -96,11 +96,11 @@ namespace Pulumi.Aiven.Outputs
         /// </summary>
         public readonly int? IndicesMemoryIndexBufferSize;
         /// <summary>
-        /// Absolute value. Default is unbound. Doesn't work without indices.memory.index*buffer*size. Maximum amount of heap used for query cache, an absolute indices.memory.index*buffer*size maximum hard limit.
+        /// Absolute value. Default is unbound. Doesn't work without `indices.memory.index_buffer_size`. Maximum amount of heap used for query cache, an absolute `indices.memory.index_buffer_size` maximum hard limit.
         /// </summary>
         public readonly int? IndicesMemoryMaxIndexBufferSize;
         /// <summary>
-        /// Absolute value. Default is 48mb. Doesn't work without indices.memory.index*buffer*size. Minimum amount of heap used for query cache, an absolute indices.memory.index*buffer*size minimal hard limit.
+        /// Absolute value. Default is 48mb. Doesn't work without `indices.memory.index_buffer_size`. Minimum amount of heap used for query cache, an absolute `indices.memory.index_buffer_size` minimal hard limit.
         /// </summary>
         public readonly int? IndicesMemoryMinIndexBufferSize;
         /// <summary>
@@ -164,7 +164,7 @@ namespace Pulumi.Aiven.Outputs
         /// </summary>
         public readonly int? KnnMemoryCircuitBreakerLimit;
         /// <summary>
-        /// When set to true, the setting allows admins to control access and permissions to the connector API using backend_roles. Defaults to false.
+        /// When set to true, the setting allows admins to control access and permissions to the connector API using `BackendRoles`. Defaults to false.
         /// </summary>
         public readonly bool? MlCommonsConnectorAccessControlEnabled;
         /// <summary>
@@ -200,7 +200,7 @@ namespace Pulumi.Aiven.Outputs
         /// </summary>
         public readonly string? NodeSearchCacheSize;
         /// <summary>
-        /// Compatibility mode sets OpenSearch to report its version as 7.10 so clients continue to work. Default is false. Deprecated and ignored for service version 3.3 and higher.
+        /// Compatibility mode sets OpenSearch to report its version as `7.10` so clients continue to work. Default is false. Deprecated and ignored for service version `3.3` and higher.
         /// </summary>
         public readonly bool? OverrideMainResponseVersion;
         /// <summary>
@@ -220,6 +220,14 @@ namespace Pulumi.Aiven.Outputs
         /// Search Backpressure Settings
         /// </summary>
         public readonly Outputs.OpenSearchOpensearchUserConfigOpensearchSearchBackpressure? SearchBackpressure;
+        /// <summary>
+        /// Hard limit for search requests. When it is reached, the search task is cancelled and the request fails. OpenSearch default value is used when this is not defined. Example: `5m`.
+        /// </summary>
+        public readonly string? SearchCancelAfterTimeInterval;
+        /// <summary>
+        /// Soft timeout for search requests that don't set their own timeout. When it is reached, the search returns partial results with `timed_out: true`, and the search task keeps running unless it is cancelled. OpenSearch default value is used when this is not defined. Example: `30s`.
+        /// </summary>
+        public readonly string? SearchDefaultSearchTimeout;
         public readonly Outputs.OpenSearchOpensearchUserConfigOpensearchSearchInsightsTopQueries? SearchInsightsTopQueries;
         /// <summary>
         /// Maximum number of aggregation buckets allowed in a single response. OpenSearch default value is used when this is not defined. Example: `10000`.
@@ -388,6 +396,10 @@ namespace Pulumi.Aiven.Outputs
 
             Outputs.OpenSearchOpensearchUserConfigOpensearchSearchBackpressure? searchBackpressure,
 
+            string? searchCancelAfterTimeInterval,
+
+            string? searchDefaultSearchTimeout,
+
             Outputs.OpenSearchOpensearchUserConfigOpensearchSearchInsightsTopQueries? searchInsightsTopQueries,
 
             int? searchMaxBuckets,
@@ -472,6 +484,8 @@ namespace Pulumi.Aiven.Outputs
             RemoteStore = remoteStore;
             ScriptMaxCompilationsRate = scriptMaxCompilationsRate;
             SearchBackpressure = searchBackpressure;
+            SearchCancelAfterTimeInterval = searchCancelAfterTimeInterval;
+            SearchDefaultSearchTimeout = searchDefaultSearchTimeout;
             SearchInsightsTopQueries = searchInsightsTopQueries;
             SearchMaxBuckets = searchMaxBuckets;
             Segrep = segrep;

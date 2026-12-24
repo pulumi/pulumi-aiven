@@ -120,7 +120,7 @@ class GetOrganizationProjectResult:
     @pulumi.getter
     def tags(self) -> Optional[Sequence['outputs.GetOrganizationProjectTagResult']]:
         """
-        Tags are key-value pairs that allow you to categorize projects.
+        Tags are key-value pairs that allow you to categorize projects
         """
         return pulumi.get(self, "tags")
 
@@ -171,13 +171,13 @@ def get_organization_project(organization_id: Optional[_builtins.str] = None,
     import pulumi_aiven as aiven
 
     example = aiven.get_organization_project(organization_id="org1234abcd",
-        project_id="project-1")
+        project_id="my-project")
     ```
 
 
     :param _builtins.str organization_id: ID of an organization.
     :param _builtins.str project_id: The name of the project. Names must be globally unique among all Aiven customers. Names must begin with a letter (a-z), and consist of letters, numbers, and dashes. It's recommended to use a random string or your organization name as a prefix or suffix. Changing this property forces recreation of the resource.
-    :param Sequence[Union['GetOrganizationProjectTagArgs', 'GetOrganizationProjectTagArgsDict', 'outputs.GetOrganizationProjectTagResult']] tags: Tags are key-value pairs that allow you to categorize projects.
+    :param Sequence[Union['GetOrganizationProjectTagArgs', 'GetOrganizationProjectTagArgsDict', 'outputs.GetOrganizationProjectTagResult']] tags: Tags are key-value pairs that allow you to categorize projects
     """
     __args__ = dict()
     __args__['organizationId'] = organization_id
@@ -213,13 +213,13 @@ def get_organization_project_output(organization_id: pulumi.Input[Optional[_buil
     import pulumi_aiven as aiven
 
     example = aiven.get_organization_project(organization_id="org1234abcd",
-        project_id="project-1")
+        project_id="my-project")
     ```
 
 
     :param _builtins.str organization_id: ID of an organization.
     :param _builtins.str project_id: The name of the project. Names must be globally unique among all Aiven customers. Names must begin with a letter (a-z), and consist of letters, numbers, and dashes. It's recommended to use a random string or your organization name as a prefix or suffix. Changing this property forces recreation of the resource.
-    :param Sequence[Union['GetOrganizationProjectTagArgs', 'GetOrganizationProjectTagArgsDict', 'outputs.GetOrganizationProjectTagResult']] tags: Tags are key-value pairs that allow you to categorize projects.
+    :param Sequence[Union['GetOrganizationProjectTagArgs', 'GetOrganizationProjectTagArgsDict', 'outputs.GetOrganizationProjectTagResult']] tags: Tags are key-value pairs that allow you to categorize projects
     """
     __args__ = dict()
     __args__['organizationId'] = organization_id

@@ -18,8 +18,10 @@ import * as utilities from "./utilities";
  * import * as pulumi from "@pulumi/pulumi";
  * import * as aiven from "@pulumi/aiven";
  *
- * const exampleOrganization = new aiven.Organization("example", {name: "Aiven Ltd"});
- * const example = new aiven.GovernanceAccess("example", {
+ * const example = aiven.getOrganization({
+ *     name: "Aiven Ltd",
+ * });
+ * const exampleGovernanceAccess = new aiven.GovernanceAccess("example", {
  *     accessData: {
  *         acls: [{
  *             operation: "Write",
@@ -32,7 +34,7 @@ import * as utilities from "./utilities";
  *         serviceName: "service-1",
  *         username: "api3",
  *     },
- *     organizationId: exampleOrganization.id,
+ *     organizationId: example.then(example => example.id),
  *     accessName: "My Access",
  *     accessType: "KAFKA",
  *     ownerUserGroupId: "ug22ba494e096",
@@ -44,6 +46,8 @@ import * as utilities from "./utilities";
  * ```sh
  * $ pulumi import aiven:index/governanceAccess:GovernanceAccess example ORGANIZATION_ID/ACCESS_ID
  * ```
+ *
+ * With Terraform 1.12 or later, you can also import using resource identity:
  */
 export class GovernanceAccess extends pulumi.CustomResource {
     /**
@@ -85,7 +89,7 @@ export class GovernanceAccess extends pulumi.CustomResource {
     }
 
     /**
-     * access type specific data. Changing this property forces recreation of the resource.
+     * Access type specific data. Changing this property forces recreation of the resource
      */
     declare public readonly accessData: pulumi.Output<outputs.GovernanceAccessAccessData>;
     /**
@@ -162,7 +166,7 @@ export class GovernanceAccess extends pulumi.CustomResource {
  */
 export interface GovernanceAccessState {
     /**
-     * access type specific data. Changing this property forces recreation of the resource.
+     * Access type specific data. Changing this property forces recreation of the resource
      */
     accessData?: pulumi.Input<inputs.GovernanceAccessAccessData | undefined>;
     /**
@@ -193,7 +197,7 @@ export interface GovernanceAccessState {
  */
 export interface GovernanceAccessArgs {
     /**
-     * access type specific data. Changing this property forces recreation of the resource.
+     * Access type specific data. Changing this property forces recreation of the resource
      */
     accessData: pulumi.Input<inputs.GovernanceAccessAccessData>;
     /**

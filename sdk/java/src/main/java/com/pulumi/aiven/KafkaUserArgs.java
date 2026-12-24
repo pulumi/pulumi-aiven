@@ -103,14 +103,14 @@ public final class KafkaUserArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Account username. Maximum length: `64`. Changing this property forces recreation of the resource.
+     * Service username. Maximum length: `64`. Changing this property forces recreation of the resource.
      * 
      */
     @Import(name="username", required=true)
     private Output<String> username;
 
     /**
-     * @return Account username. Maximum length: `64`. Changing this property forces recreation of the resource.
+     * @return Service username. Maximum length: `64`. Changing this property forces recreation of the resource.
      * 
      */
     public Output<String> username() {
@@ -264,7 +264,7 @@ public final class KafkaUserArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param username Account username. Maximum length: `64`. Changing this property forces recreation of the resource.
+         * @param username Service username. Maximum length: `64`. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -275,7 +275,7 @@ public final class KafkaUserArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param username Account username. Maximum length: `64`. Changing this property forces recreation of the resource.
+         * @param username Service username. Maximum length: `64`. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 

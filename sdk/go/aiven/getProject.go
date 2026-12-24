@@ -58,7 +58,7 @@ type LookupProjectArgs struct {
 type LookupProjectResult struct {
 	// Link a project to an existing account using its account ID. This field is deprecated. Use `parentId` instead. To set up proper dependencies please refer to this variable as a reference.
 	AccountId string `pulumi:"accountId"`
-	// If parentId is set, grant account owner team admin access to the new project. The default value is `true`.
+	// If `parentId` is set, grant account owner team admin access to the new project. The default value is `true`.
 	AddAccountOwnersAdminAccess bool `pulumi:"addAccountOwnersAdminAccess"`
 	// The number of trial or promotional credits remaining for this project.
 	AvailableCredits string `pulumi:"availableCredits"`
@@ -123,7 +123,7 @@ func (o LookupProjectResultOutput) AccountId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupProjectResult) string { return v.AccountId }).(pulumi.StringOutput)
 }
 
-// If parentId is set, grant account owner team admin access to the new project. The default value is `true`.
+// If `parentId` is set, grant account owner team admin access to the new project. The default value is `true`.
 func (o LookupProjectResultOutput) AddAccountOwnersAdminAccess() pulumi.BoolOutput {
 	return o.ApplyT(func(v LookupProjectResult) bool { return v.AddAccountOwnersAdminAccess }).(pulumi.BoolOutput)
 }

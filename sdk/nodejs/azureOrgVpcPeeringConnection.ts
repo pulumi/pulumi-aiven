@@ -7,7 +7,7 @@ import * as outputs from "./types/output";
 import * as utilities from "./utilities";
 
 /**
- * Creates and manages an Azure VPC peering connection with an Aiven VPC. If this resource is missing (for example, after a service power off), it's removed from the state and a new create plan is generated.
+ * Creates and manages an Azure VPC peering connection with an Aiven VPC. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
  *
  * ## Example Usage
  *
@@ -15,20 +15,22 @@ import * as utilities from "./utilities";
  * import * as pulumi from "@pulumi/pulumi";
  * import * as aiven from "@pulumi/aiven";
  *
- * const exampleOrganization = new aiven.Organization("example", {name: "Aiven Ltd"});
+ * const example = aiven.getOrganization({
+ *     name: "Aiven Ltd",
+ * });
  * const exampleOrganizationVpc = new aiven.OrganizationVpc("example", {
- *     organizationId: exampleOrganization.id,
+ *     organizationId: example.then(example => example.id),
  *     cloudName: "aws-eu-west-1",
  *     networkCidr: "10.0.0.0/24",
  * });
- * const example = new aiven.AzureOrgVpcPeeringConnection("example", {
- *     organizationId: exampleOrganization.id,
+ * const exampleAzureOrgVpcPeeringConnection = new aiven.AzureOrgVpcPeeringConnection("example", {
+ *     organizationId: example.then(example => example.id),
  *     organizationVpcId: exampleOrganizationVpc.organizationVpcId,
- *     azureSubscriptionId: "12345678-1234-1234-1234-123456789012",
+ *     azureSubscriptionId: "1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d",
  *     vnetName: "my-vnet",
  *     peerResourceGroup: "my-resource-group",
- *     peerAzureAppId: "87654321-4321-4321-4321-210987654321",
- *     peerAzureTenantId: "11111111-2222-3333-4444-555555555555",
+ *     peerAzureAppId: "1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d",
+ *     peerAzureTenantId: "1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d",
  * });
  * ```
  *
@@ -37,6 +39,8 @@ import * as utilities from "./utilities";
  * ```sh
  * $ pulumi import aiven:index/azureOrgVpcPeeringConnection:AzureOrgVpcPeeringConnection example ORGANIZATION_ID/ORGANIZATION_VPC_ID/AZURE_SUBSCRIPTION_ID/VNET_NAME/PEER_RESOURCE_GROUP
  * ```
+ *
+ * With Terraform 1.12 or later, you can also import using resource identity:
  */
 export class AzureOrgVpcPeeringConnection extends pulumi.CustomResource {
     /**
@@ -78,7 +82,7 @@ export class AzureOrgVpcPeeringConnection extends pulumi.CustomResource {
     }
 
     /**
-     * The ID of the Azure subscription in UUID4 format. Maximum length: `1024`. Changing this property forces recreation of the resource.
+     * The ID of the Azure subscription in UUID4 format. Changing this property forces recreation of the resource.
      */
     declare public readonly azureSubscriptionId: pulumi.Output<string>;
     /**
@@ -86,15 +90,15 @@ export class AzureOrgVpcPeeringConnection extends pulumi.CustomResource {
      */
     declare public readonly organizationId: pulumi.Output<string>;
     /**
-     * Organization VPC ID. Changing this property forces recreation of the resource.
+     * Organization VPC ID. Must be a valid UUID. Changing this property forces recreation of the resource.
      */
     declare public readonly organizationVpcId: pulumi.Output<string>;
     /**
-     * The ID of the Azure app that is allowed to create a peering to the Azure Virtual Network (VNet) in UUID4 format. Maximum length: `1024`. Changing this property forces recreation of the resource.
+     * Azure app registration id in UUID4 form that is allowed to create a peering to the peer vnet. Changing this property forces recreation of the resource.
      */
     declare public readonly peerAzureAppId: pulumi.Output<string>;
     /**
-     * The Azure tenant ID in UUID4 format. Maximum length: `1024`. Changing this property forces recreation of the resource.
+     * Azure tenant id in UUID4 form. Changing this property forces recreation of the resource.
      */
     declare public readonly peerAzureTenantId: pulumi.Output<string>;
     /**
@@ -182,7 +186,7 @@ export class AzureOrgVpcPeeringConnection extends pulumi.CustomResource {
  */
 export interface AzureOrgVpcPeeringConnectionState {
     /**
-     * The ID of the Azure subscription in UUID4 format. Maximum length: `1024`. Changing this property forces recreation of the resource.
+     * The ID of the Azure subscription in UUID4 format. Changing this property forces recreation of the resource.
      */
     azureSubscriptionId?: pulumi.Input<string | undefined>;
     /**
@@ -190,15 +194,15 @@ export interface AzureOrgVpcPeeringConnectionState {
      */
     organizationId?: pulumi.Input<string | undefined>;
     /**
-     * Organization VPC ID. Changing this property forces recreation of the resource.
+     * Organization VPC ID. Must be a valid UUID. Changing this property forces recreation of the resource.
      */
     organizationVpcId?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the Azure app that is allowed to create a peering to the Azure Virtual Network (VNet) in UUID4 format. Maximum length: `1024`. Changing this property forces recreation of the resource.
+     * Azure app registration id in UUID4 form that is allowed to create a peering to the peer vnet. Changing this property forces recreation of the resource.
      */
     peerAzureAppId?: pulumi.Input<string | undefined>;
     /**
-     * The Azure tenant ID in UUID4 format. Maximum length: `1024`. Changing this property forces recreation of the resource.
+     * Azure tenant id in UUID4 form. Changing this property forces recreation of the resource.
      */
     peerAzureTenantId?: pulumi.Input<string | undefined>;
     /**
@@ -225,7 +229,7 @@ export interface AzureOrgVpcPeeringConnectionState {
  */
 export interface AzureOrgVpcPeeringConnectionArgs {
     /**
-     * The ID of the Azure subscription in UUID4 format. Maximum length: `1024`. Changing this property forces recreation of the resource.
+     * The ID of the Azure subscription in UUID4 format. Changing this property forces recreation of the resource.
      */
     azureSubscriptionId: pulumi.Input<string>;
     /**
@@ -233,15 +237,15 @@ export interface AzureOrgVpcPeeringConnectionArgs {
      */
     organizationId: pulumi.Input<string>;
     /**
-     * Organization VPC ID. Changing this property forces recreation of the resource.
+     * Organization VPC ID. Must be a valid UUID. Changing this property forces recreation of the resource.
      */
     organizationVpcId: pulumi.Input<string>;
     /**
-     * The ID of the Azure app that is allowed to create a peering to the Azure Virtual Network (VNet) in UUID4 format. Maximum length: `1024`. Changing this property forces recreation of the resource.
+     * Azure app registration id in UUID4 form that is allowed to create a peering to the peer vnet. Changing this property forces recreation of the resource.
      */
     peerAzureAppId: pulumi.Input<string>;
     /**
-     * The Azure tenant ID in UUID4 format. Maximum length: `1024`. Changing this property forces recreation of the resource.
+     * Azure tenant id in UUID4 form. Changing this property forces recreation of the resource.
      */
     peerAzureTenantId: pulumi.Input<string>;
     /**

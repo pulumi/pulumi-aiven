@@ -7,8 +7,6 @@ import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
 import java.util.Objects;
-import java.util.Optional;
-import javax.annotation.Nullable;
 
 @CustomType
 public final class GetServiceIntegrationEndpointExternalAwsCloudwatchLogsUserConfig {
@@ -21,7 +19,7 @@ public final class GetServiceIntegrationEndpointExternalAwsCloudwatchLogsUserCon
      * @return AWS CloudWatch log group name. Example: `my-log-group`.
      * 
      */
-    private @Nullable String logGroupName;
+    private String logGroupName;
     /**
      * @return AWS region. Example: `us-east-1`.
      * 
@@ -45,8 +43,8 @@ public final class GetServiceIntegrationEndpointExternalAwsCloudwatchLogsUserCon
      * @return AWS CloudWatch log group name. Example: `my-log-group`.
      * 
      */
-    public Optional<String> logGroupName() {
-        return Optional.ofNullable(this.logGroupName);
+    public String logGroupName() {
+        return this.logGroupName;
     }
     /**
      * @return AWS region. Example: `us-east-1`.
@@ -73,7 +71,7 @@ public final class GetServiceIntegrationEndpointExternalAwsCloudwatchLogsUserCon
     @CustomType.Builder
     public static final class Builder {
         private String accessKey;
-        private @Nullable String logGroupName;
+        private String logGroupName;
         private String region;
         private String secretKey;
         public Builder() {}
@@ -94,8 +92,10 @@ public final class GetServiceIntegrationEndpointExternalAwsCloudwatchLogsUserCon
             return this;
         }
         @CustomType.Setter
-        public Builder logGroupName(@Nullable String logGroupName) {
-
+        public Builder logGroupName(String logGroupName) {
+            if (logGroupName == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationEndpointExternalAwsCloudwatchLogsUserConfig", "logGroupName");
+            }
             this.logGroupName = logGroupName;
             return this;
         }

@@ -16,7 +16,7 @@ import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
- * Creates and manages an Azure VPC peering connection with an Aiven VPC. If this resource is missing (for example, after a service power off), it&#39;s removed from the state and a new create plan is generated.
+ * Creates and manages an Azure VPC peering connection with an Aiven VPC. If a refresh can&#39;t find this resource, it&#39;s removed from the state and a new create plan is generated.
  * 
  * ## Example Usage
  * 
@@ -27,8 +27,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
- * import com.pulumi.aiven.Organization;
- * import com.pulumi.aiven.OrganizationArgs;
+ * import com.pulumi.aiven.AivenFunctions;
+ * import com.pulumi.aiven.inputs.GetOrganizationArgs;
  * import com.pulumi.aiven.OrganizationVpc;
  * import com.pulumi.aiven.OrganizationVpcArgs;
  * import com.pulumi.aiven.AzureOrgVpcPeeringConnection;
@@ -46,24 +46,24 @@ import javax.annotation.Nullable;
  *     }
  * 
  *     public static void stack(Context ctx) {
- *         var exampleOrganization = new Organization("exampleOrganization", OrganizationArgs.builder()
+ *         final var example = AivenFunctions.getOrganization(GetOrganizationArgs.builder()
  *             .name("Aiven Ltd")
  *             .build());
  * 
  *         var exampleOrganizationVpc = new OrganizationVpc("exampleOrganizationVpc", OrganizationVpcArgs.builder()
- *             .organizationId(exampleOrganization.id())
+ *             .organizationId(example.id())
  *             .cloudName("aws-eu-west-1")
  *             .networkCidr("10.0.0.0/24")
  *             .build());
  * 
- *         var example = new AzureOrgVpcPeeringConnection("example", AzureOrgVpcPeeringConnectionArgs.builder()
- *             .organizationId(exampleOrganization.id())
+ *         var exampleAzureOrgVpcPeeringConnection = new AzureOrgVpcPeeringConnection("exampleAzureOrgVpcPeeringConnection", AzureOrgVpcPeeringConnectionArgs.builder()
+ *             .organizationId(example.id())
  *             .organizationVpcId(exampleOrganizationVpc.organizationVpcId())
- *             .azureSubscriptionId("12345678-1234-1234-1234-123456789012")
+ *             .azureSubscriptionId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
  *             .vnetName("my-vnet")
  *             .peerResourceGroup("my-resource-group")
- *             .peerAzureAppId("87654321-4321-4321-4321-210987654321")
- *             .peerAzureTenantId("11111111-2222-3333-4444-555555555555")
+ *             .peerAzureAppId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
+ *             .peerAzureTenantId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
  *             .build());
  * 
  *     }
@@ -77,18 +77,20 @@ import javax.annotation.Nullable;
  * $ pulumi import aiven:index/azureOrgVpcPeeringConnection:AzureOrgVpcPeeringConnection example ORGANIZATION_ID/ORGANIZATION_VPC_ID/AZURE_SUBSCRIPTION_ID/VNET_NAME/PEER_RESOURCE_GROUP
  * ```
  * 
+ * With Terraform 1.12 or later, you can also import using resource identity:
+ * 
  */
 @ResourceType(type="aiven:index/azureOrgVpcPeeringConnection:AzureOrgVpcPeeringConnection")
 public class AzureOrgVpcPeeringConnection extends com.pulumi.resources.CustomResource {
     /**
-     * The ID of the Azure subscription in UUID4 format. Maximum length: `1024`. Changing this property forces recreation of the resource.
+     * The ID of the Azure subscription in UUID4 format. Changing this property forces recreation of the resource.
      * 
      */
     @Export(name="azureSubscriptionId", refs={String.class}, tree="[0]")
     private Output<String> azureSubscriptionId;
 
     /**
-     * @return The ID of the Azure subscription in UUID4 format. Maximum length: `1024`. Changing this property forces recreation of the resource.
+     * @return The ID of the Azure subscription in UUID4 format. Changing this property forces recreation of the resource.
      * 
      */
     public Output<String> azureSubscriptionId() {
@@ -109,42 +111,42 @@ public class AzureOrgVpcPeeringConnection extends com.pulumi.resources.CustomRes
         return this.organizationId;
     }
     /**
-     * Organization VPC ID. Changing this property forces recreation of the resource.
+     * Organization VPC ID. Must be a valid UUID. Changing this property forces recreation of the resource.
      * 
      */
     @Export(name="organizationVpcId", refs={String.class}, tree="[0]")
     private Output<String> organizationVpcId;
 
     /**
-     * @return Organization VPC ID. Changing this property forces recreation of the resource.
+     * @return Organization VPC ID. Must be a valid UUID. Changing this property forces recreation of the resource.
      * 
      */
     public Output<String> organizationVpcId() {
         return this.organizationVpcId;
     }
     /**
-     * The ID of the Azure app that is allowed to create a peering to the Azure Virtual Network (VNet) in UUID4 format. Maximum length: `1024`. Changing this property forces recreation of the resource.
+     * Azure app registration id in UUID4 form that is allowed to create a peering to the peer vnet. Changing this property forces recreation of the resource.
      * 
      */
     @Export(name="peerAzureAppId", refs={String.class}, tree="[0]")
     private Output<String> peerAzureAppId;
 
     /**
-     * @return The ID of the Azure app that is allowed to create a peering to the Azure Virtual Network (VNet) in UUID4 format. Maximum length: `1024`. Changing this property forces recreation of the resource.
+     * @return Azure app registration id in UUID4 form that is allowed to create a peering to the peer vnet. Changing this property forces recreation of the resource.
      * 
      */
     public Output<String> peerAzureAppId() {
         return this.peerAzureAppId;
     }
     /**
-     * The Azure tenant ID in UUID4 format. Maximum length: `1024`. Changing this property forces recreation of the resource.
+     * Azure tenant id in UUID4 form. Changing this property forces recreation of the resource.
      * 
      */
     @Export(name="peerAzureTenantId", refs={String.class}, tree="[0]")
     private Output<String> peerAzureTenantId;
 
     /**
-     * @return The Azure tenant ID in UUID4 format. Maximum length: `1024`. Changing this property forces recreation of the resource.
+     * @return Azure tenant id in UUID4 form. Changing this property forces recreation of the resource.
      * 
      */
     public Output<String> peerAzureTenantId() {

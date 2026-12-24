@@ -11,38 +11,38 @@ import java.util.Objects;
 @CustomType
 public final class ServiceIntegrationEndpointExternalAwsS3UserConfig {
     /**
-     * @return Access Key Id. Example: `AAAAAAAAAAAAAAAAAAA`.
+     * @return Access Key Id. Maximum length: `128`. Must match pattern: `^[A-Z0-9]+$`. Example: `AAAAAAAAAAAAAAAAAAA`.
      * 
      */
     private String accessKeyId;
     /**
-     * @return Secret Access Key. Example: `AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA`.
+     * @return Secret Access Key. Maximum length: `128`. Must match pattern: `^[A-Za-z0-9/+=]+$`. Example: `AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA`.
      * 
      */
     private String secretAccessKey;
     /**
-     * @return S3-compatible bucket URL. Example: `https://mybucket.s3-myregion.amazonaws.com/mydataset/`.
+     * @return S3-compatible bucket URL. Maximum length: `2048`. Example: `https://mybucket.s3-myregion.amazonaws.com/mydataset/`.
      * 
      */
     private String url;
 
     private ServiceIntegrationEndpointExternalAwsS3UserConfig() {}
     /**
-     * @return Access Key Id. Example: `AAAAAAAAAAAAAAAAAAA`.
+     * @return Access Key Id. Maximum length: `128`. Must match pattern: `^[A-Z0-9]+$`. Example: `AAAAAAAAAAAAAAAAAAA`.
      * 
      */
     public String accessKeyId() {
         return this.accessKeyId;
     }
     /**
-     * @return Secret Access Key. Example: `AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA`.
+     * @return Secret Access Key. Maximum length: `128`. Must match pattern: `^[A-Za-z0-9/+=]+$`. Example: `AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA`.
      * 
      */
     public String secretAccessKey() {
         return this.secretAccessKey;
     }
     /**
-     * @return S3-compatible bucket URL. Example: `https://mybucket.s3-myregion.amazonaws.com/mydataset/`.
+     * @return S3-compatible bucket URL. Maximum length: `2048`. Example: `https://mybucket.s3-myregion.amazonaws.com/mydataset/`.
      * 
      */
     public String url() {

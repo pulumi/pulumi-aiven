@@ -315,14 +315,14 @@ public final class ValkeyValkeyUserConfigArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * Enum: `allchannels`, `resetchannels`. Determines default pub/sub channels&#39; ACL for new users if ACL is not supplied. When this option is not defined, allChannels is assumed to keep backward compatibility. This option doesn&#39;t affect Valkey configuration acl-pubsub-default.
+     * Enum: `allchannels`, `resetchannels`. Determines default pub/sub channels&#39; ACL for new users if ACL is not supplied. When this option is not defined, `allChannels` is assumed to keep backward compatibility. This option doesn&#39;t affect Valkey configuration acl-pubsub-default.
      * 
      */
     @Import(name="valkeyAclChannelsDefault")
     private @Nullable Output<String> valkeyAclChannelsDefault;
 
     /**
-     * @return Enum: `allchannels`, `resetchannels`. Determines default pub/sub channels&#39; ACL for new users if ACL is not supplied. When this option is not defined, allChannels is assumed to keep backward compatibility. This option doesn&#39;t affect Valkey configuration acl-pubsub-default.
+     * @return Enum: `allchannels`, `resetchannels`. Determines default pub/sub channels&#39; ACL for new users if ACL is not supplied. When this option is not defined, `allChannels` is assumed to keep backward compatibility. This option doesn&#39;t affect Valkey configuration acl-pubsub-default.
      * 
      */
     public Optional<Output<String>> valkeyAclChannelsDefault() {
@@ -390,14 +390,59 @@ public final class ValkeyValkeyUserConfigArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * Set Valkey IO thread count. Changing this will cause a restart of the Valkey service. Example: `1`.
+     * Percentage of key accesses sampled for hot key detection. Lower values reduce overhead at the cost of accuracy. Only takes effect when `valkeyHotkeysTopK` is above 0. Defaults to 1. Requires Valkey `9.2` or later.
+     * 
+     */
+    @Import(name="valkeyHotkeysSamplingPercentage")
+    private @Nullable Output<Integer> valkeyHotkeysSamplingPercentage;
+
+    /**
+     * @return Percentage of key accesses sampled for hot key detection. Lower values reduce overhead at the cost of accuracy. Only takes effect when `valkeyHotkeysTopK` is above 0. Defaults to 1. Requires Valkey `9.2` or later.
+     * 
+     */
+    public Optional<Output<Integer>> valkeyHotkeysSamplingPercentage() {
+        return Optional.ofNullable(this.valkeyHotkeysSamplingPercentage);
+    }
+
+    /**
+     * Number of hottest keys to track and report with the HOTKEYS GET command. 0 disables hot key detection. Requires Valkey `9.2` or later.
+     * 
+     */
+    @Import(name="valkeyHotkeysTopK")
+    private @Nullable Output<Integer> valkeyHotkeysTopK;
+
+    /**
+     * @return Number of hottest keys to track and report with the HOTKEYS GET command. 0 disables hot key detection. Requires Valkey `9.2` or later.
+     * 
+     */
+    public Optional<Output<Integer>> valkeyHotkeysTopK() {
+        return Optional.ofNullable(this.valkeyHotkeysTopK);
+    }
+
+    /**
+     * Length of the hot key reporting window in seconds. HOTKEYS GET reports the last completed window. Only takes effect when `valkeyHotkeysTopK` is above 0. Defaults to 1. Requires Valkey `9.2` or later.
+     * 
+     */
+    @Import(name="valkeyHotkeysWindowSeconds")
+    private @Nullable Output<Integer> valkeyHotkeysWindowSeconds;
+
+    /**
+     * @return Length of the hot key reporting window in seconds. HOTKEYS GET reports the last completed window. Only takes effect when `valkeyHotkeysTopK` is above 0. Defaults to 1. Requires Valkey `9.2` or later.
+     * 
+     */
+    public Optional<Output<Integer>> valkeyHotkeysWindowSeconds() {
+        return Optional.ofNullable(this.valkeyHotkeysWindowSeconds);
+    }
+
+    /**
+     * Set Valkey IO thread count. On Valkey `9.0` and later, changes are applied without a restart. On Valkey `8.1`, changing this replaces the service nodes. Example: `1`.
      * 
      */
     @Import(name="valkeyIoThreads")
     private @Nullable Output<Integer> valkeyIoThreads;
 
     /**
-     * @return Set Valkey IO thread count. Changing this will cause a restart of the Valkey service. Example: `1`.
+     * @return Set Valkey IO thread count. On Valkey `9.0` and later, changes are applied without a restart. On Valkey `8.1`, changing this replaces the service nodes. Example: `1`.
      * 
      */
     public Optional<Output<Integer>> valkeyIoThreads() {
@@ -447,6 +492,21 @@ public final class ValkeyValkeyUserConfigArgs extends com.pulumi.resources.Resou
      */
     public Optional<Output<String>> valkeyMaxmemoryPolicy() {
         return Optional.ofNullable(this.valkeyMaxmemoryPolicy);
+    }
+
+    /**
+     * Modules loaded by the service. `json` is available on all versions, `bloom` and `search` require Valkey 9 or later. Removing a module that still holds data is rejected. Changing the list replaces the service nodes.
+     * 
+     */
+    @Import(name="valkeyModulesEnableds")
+    private @Nullable Output<List<String>> valkeyModulesEnableds;
+
+    /**
+     * @return Modules loaded by the service. `json` is available on all versions, `bloom` and `search` require Valkey 9 or later. Removing a module that still holds data is rejected. Changing the list replaces the service nodes.
+     * 
+     */
+    public Optional<Output<List<String>>> valkeyModulesEnableds() {
+        return Optional.ofNullable(this.valkeyModulesEnableds);
     }
 
     /**
@@ -540,14 +600,14 @@ public final class ValkeyValkeyUserConfigArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * Enum: `8.1`, `9.0`, `9.1`, and newer. Valkey major version.
+     * Enum: `8.1`, `9.0`, `9.1`, `9.2`, and newer. Valkey major version.
      * 
      */
     @Import(name="valkeyVersion")
     private @Nullable Output<String> valkeyVersion;
 
     /**
-     * @return Enum: `8.1`, `9.0`, `9.1`, and newer. Valkey major version.
+     * @return Enum: `8.1`, `9.0`, `9.1`, `9.2`, and newer. Valkey major version.
      * 
      */
     public Optional<Output<String>> valkeyVersion() {
@@ -581,10 +641,14 @@ public final class ValkeyValkeyUserConfigArgs extends com.pulumi.resources.Resou
         this.valkeyActiveDefragThresholdLower = $.valkeyActiveDefragThresholdLower;
         this.valkeyActiveExpireEffort = $.valkeyActiveExpireEffort;
         this.valkeyActivedefrag = $.valkeyActivedefrag;
+        this.valkeyHotkeysSamplingPercentage = $.valkeyHotkeysSamplingPercentage;
+        this.valkeyHotkeysTopK = $.valkeyHotkeysTopK;
+        this.valkeyHotkeysWindowSeconds = $.valkeyHotkeysWindowSeconds;
         this.valkeyIoThreads = $.valkeyIoThreads;
         this.valkeyLfuDecayTime = $.valkeyLfuDecayTime;
         this.valkeyLfuLogFactor = $.valkeyLfuLogFactor;
         this.valkeyMaxmemoryPolicy = $.valkeyMaxmemoryPolicy;
+        this.valkeyModulesEnableds = $.valkeyModulesEnableds;
         this.valkeyNotifyKeyspaceEvents = $.valkeyNotifyKeyspaceEvents;
         this.valkeyNumberOfDatabases = $.valkeyNumberOfDatabases;
         this.valkeyPersistence = $.valkeyPersistence;
@@ -1051,7 +1115,7 @@ public final class ValkeyValkeyUserConfigArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param valkeyAclChannelsDefault Enum: `allchannels`, `resetchannels`. Determines default pub/sub channels&#39; ACL for new users if ACL is not supplied. When this option is not defined, allChannels is assumed to keep backward compatibility. This option doesn&#39;t affect Valkey configuration acl-pubsub-default.
+         * @param valkeyAclChannelsDefault Enum: `allchannels`, `resetchannels`. Determines default pub/sub channels&#39; ACL for new users if ACL is not supplied. When this option is not defined, `allChannels` is assumed to keep backward compatibility. This option doesn&#39;t affect Valkey configuration acl-pubsub-default.
          * 
          * @return builder
          * 
@@ -1062,7 +1126,7 @@ public final class ValkeyValkeyUserConfigArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param valkeyAclChannelsDefault Enum: `allchannels`, `resetchannels`. Determines default pub/sub channels&#39; ACL for new users if ACL is not supplied. When this option is not defined, allChannels is assumed to keep backward compatibility. This option doesn&#39;t affect Valkey configuration acl-pubsub-default.
+         * @param valkeyAclChannelsDefault Enum: `allchannels`, `resetchannels`. Determines default pub/sub channels&#39; ACL for new users if ACL is not supplied. When this option is not defined, `allChannels` is assumed to keep backward compatibility. This option doesn&#39;t affect Valkey configuration acl-pubsub-default.
          * 
          * @return builder
          * 
@@ -1156,7 +1220,70 @@ public final class ValkeyValkeyUserConfigArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param valkeyIoThreads Set Valkey IO thread count. Changing this will cause a restart of the Valkey service. Example: `1`.
+         * @param valkeyHotkeysSamplingPercentage Percentage of key accesses sampled for hot key detection. Lower values reduce overhead at the cost of accuracy. Only takes effect when `valkeyHotkeysTopK` is above 0. Defaults to 1. Requires Valkey `9.2` or later.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder valkeyHotkeysSamplingPercentage(@Nullable Output<Integer> valkeyHotkeysSamplingPercentage) {
+            $.valkeyHotkeysSamplingPercentage = valkeyHotkeysSamplingPercentage;
+            return this;
+        }
+
+        /**
+         * @param valkeyHotkeysSamplingPercentage Percentage of key accesses sampled for hot key detection. Lower values reduce overhead at the cost of accuracy. Only takes effect when `valkeyHotkeysTopK` is above 0. Defaults to 1. Requires Valkey `9.2` or later.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder valkeyHotkeysSamplingPercentage(Integer valkeyHotkeysSamplingPercentage) {
+            return valkeyHotkeysSamplingPercentage(Output.of(valkeyHotkeysSamplingPercentage));
+        }
+
+        /**
+         * @param valkeyHotkeysTopK Number of hottest keys to track and report with the HOTKEYS GET command. 0 disables hot key detection. Requires Valkey `9.2` or later.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder valkeyHotkeysTopK(@Nullable Output<Integer> valkeyHotkeysTopK) {
+            $.valkeyHotkeysTopK = valkeyHotkeysTopK;
+            return this;
+        }
+
+        /**
+         * @param valkeyHotkeysTopK Number of hottest keys to track and report with the HOTKEYS GET command. 0 disables hot key detection. Requires Valkey `9.2` or later.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder valkeyHotkeysTopK(Integer valkeyHotkeysTopK) {
+            return valkeyHotkeysTopK(Output.of(valkeyHotkeysTopK));
+        }
+
+        /**
+         * @param valkeyHotkeysWindowSeconds Length of the hot key reporting window in seconds. HOTKEYS GET reports the last completed window. Only takes effect when `valkeyHotkeysTopK` is above 0. Defaults to 1. Requires Valkey `9.2` or later.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder valkeyHotkeysWindowSeconds(@Nullable Output<Integer> valkeyHotkeysWindowSeconds) {
+            $.valkeyHotkeysWindowSeconds = valkeyHotkeysWindowSeconds;
+            return this;
+        }
+
+        /**
+         * @param valkeyHotkeysWindowSeconds Length of the hot key reporting window in seconds. HOTKEYS GET reports the last completed window. Only takes effect when `valkeyHotkeysTopK` is above 0. Defaults to 1. Requires Valkey `9.2` or later.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder valkeyHotkeysWindowSeconds(Integer valkeyHotkeysWindowSeconds) {
+            return valkeyHotkeysWindowSeconds(Output.of(valkeyHotkeysWindowSeconds));
+        }
+
+        /**
+         * @param valkeyIoThreads Set Valkey IO thread count. On Valkey `9.0` and later, changes are applied without a restart. On Valkey `8.1`, changing this replaces the service nodes. Example: `1`.
          * 
          * @return builder
          * 
@@ -1167,7 +1294,7 @@ public final class ValkeyValkeyUserConfigArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param valkeyIoThreads Set Valkey IO thread count. Changing this will cause a restart of the Valkey service. Example: `1`.
+         * @param valkeyIoThreads Set Valkey IO thread count. On Valkey `9.0` and later, changes are applied without a restart. On Valkey `8.1`, changing this replaces the service nodes. Example: `1`.
          * 
          * @return builder
          * 
@@ -1237,6 +1364,37 @@ public final class ValkeyValkeyUserConfigArgs extends com.pulumi.resources.Resou
          */
         public Builder valkeyMaxmemoryPolicy(String valkeyMaxmemoryPolicy) {
             return valkeyMaxmemoryPolicy(Output.of(valkeyMaxmemoryPolicy));
+        }
+
+        /**
+         * @param valkeyModulesEnableds Modules loaded by the service. `json` is available on all versions, `bloom` and `search` require Valkey 9 or later. Removing a module that still holds data is rejected. Changing the list replaces the service nodes.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder valkeyModulesEnableds(@Nullable Output<List<String>> valkeyModulesEnableds) {
+            $.valkeyModulesEnableds = valkeyModulesEnableds;
+            return this;
+        }
+
+        /**
+         * @param valkeyModulesEnableds Modules loaded by the service. `json` is available on all versions, `bloom` and `search` require Valkey 9 or later. Removing a module that still holds data is rejected. Changing the list replaces the service nodes.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder valkeyModulesEnableds(List<String> valkeyModulesEnableds) {
+            return valkeyModulesEnableds(Output.of(valkeyModulesEnableds));
+        }
+
+        /**
+         * @param valkeyModulesEnableds Modules loaded by the service. `json` is available on all versions, `bloom` and `search` require Valkey 9 or later. Removing a module that still holds data is rejected. Changing the list replaces the service nodes.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder valkeyModulesEnableds(String... valkeyModulesEnableds) {
+            return valkeyModulesEnableds(List.of(valkeyModulesEnableds));
         }
 
         /**
@@ -1366,7 +1524,7 @@ public final class ValkeyValkeyUserConfigArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param valkeyVersion Enum: `8.1`, `9.0`, `9.1`, and newer. Valkey major version.
+         * @param valkeyVersion Enum: `8.1`, `9.0`, `9.1`, `9.2`, and newer. Valkey major version.
          * 
          * @return builder
          * 
@@ -1377,7 +1535,7 @@ public final class ValkeyValkeyUserConfigArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param valkeyVersion Enum: `8.1`, `9.0`, `9.1`, and newer. Valkey major version.
+         * @param valkeyVersion Enum: `8.1`, `9.0`, `9.1`, `9.2`, and newer. Valkey major version.
          * 
          * @return builder
          * 

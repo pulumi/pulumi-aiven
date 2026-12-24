@@ -107,14 +107,29 @@ public final class KafkaMirrorMakerKafkaMirrormakerUserConfigArgs extends com.pu
     }
 
     /**
-     * List of preferred zone IDs for service node placement. Nodes will be placed in these zones when available. If a specified zone is unavailable (e.g., due to capacity constraints), nodes will be placed in other available zones to maintain the configured number of zones for availability. Invalid zone IDs are rejected at configuration time. Zone IDs are cloud-specific: AWS uses zone IDs like `euc1-az1`, GCP uses zone names like `europe-west1-a`, and Azure uses `location/zone` format like `germanywestcentral/1`. If single*zone is enabled with an availability*zone, that setting takes precedence over preferred_zones. Changes take effect on next node recreation (e.g., maintenance or plan change). For eligible plans, nodes outside preferred zones are automatically rebalanced once per day.
+     * Enum: `3.9`, `4.2`, `4.3`, and newer. Kafka MirrorMaker major version.
+     * 
+     */
+    @Import(name="kafkaMirrormakerVersion")
+    private @Nullable Output<String> kafkaMirrormakerVersion;
+
+    /**
+     * @return Enum: `3.9`, `4.2`, `4.3`, and newer. Kafka MirrorMaker major version.
+     * 
+     */
+    public Optional<Output<String>> kafkaMirrormakerVersion() {
+        return Optional.ofNullable(this.kafkaMirrormakerVersion);
+    }
+
+    /**
+     * List of preferred zone IDs for service node placement. Nodes will be placed in these zones when available. If a specified zone is unavailable (e.g., due to capacity constraints), nodes will be placed in other available zones to maintain the configured number of zones for availability. Invalid zone IDs are rejected at configuration time. Zone IDs are cloud-specific: AWS uses zone IDs like `euc1-az1`, GCP uses zone names like `europe-west1-a`, and Azure uses `location/zone` format like `germanywestcentral/1`. If `singleZone` is enabled with an `availabilityZone`, that setting takes precedence over `preferredZones`. Changes take effect on next node recreation (e.g., maintenance or plan change). For eligible plans, nodes outside preferred zones are automatically rebalanced once per day.
      * 
      */
     @Import(name="preferredZones")
     private @Nullable Output<List<String>> preferredZones;
 
     /**
-     * @return List of preferred zone IDs for service node placement. Nodes will be placed in these zones when available. If a specified zone is unavailable (e.g., due to capacity constraints), nodes will be placed in other available zones to maintain the configured number of zones for availability. Invalid zone IDs are rejected at configuration time. Zone IDs are cloud-specific: AWS uses zone IDs like `euc1-az1`, GCP uses zone names like `europe-west1-a`, and Azure uses `location/zone` format like `germanywestcentral/1`. If single*zone is enabled with an availability*zone, that setting takes precedence over preferred_zones. Changes take effect on next node recreation (e.g., maintenance or plan change). For eligible plans, nodes outside preferred zones are automatically rebalanced once per day.
+     * @return List of preferred zone IDs for service node placement. Nodes will be placed in these zones when available. If a specified zone is unavailable (e.g., due to capacity constraints), nodes will be placed in other available zones to maintain the configured number of zones for availability. Invalid zone IDs are rejected at configuration time. Zone IDs are cloud-specific: AWS uses zone IDs like `euc1-az1`, GCP uses zone names like `europe-west1-a`, and Azure uses `location/zone` format like `germanywestcentral/1`. If `singleZone` is enabled with an `availabilityZone`, that setting takes precedence over `preferredZones`. Changes take effect on next node recreation (e.g., maintenance or plan change). For eligible plans, nodes outside preferred zones are automatically rebalanced once per day.
      * 
      */
     public Optional<Output<List<String>>> preferredZones() {
@@ -174,6 +189,7 @@ public final class KafkaMirrorMakerKafkaMirrormakerUserConfigArgs extends com.pu
         this.ipFilterStrings = $.ipFilterStrings;
         this.ipFilters = $.ipFilters;
         this.kafkaMirrormaker = $.kafkaMirrormaker;
+        this.kafkaMirrormakerVersion = $.kafkaMirrormakerVersion;
         this.preferredZones = $.preferredZones;
         this.saslOauthbearerAllowedUrls = $.saslOauthbearerAllowedUrls;
         this.serviceLog = $.serviceLog;
@@ -349,7 +365,28 @@ public final class KafkaMirrorMakerKafkaMirrormakerUserConfigArgs extends com.pu
         }
 
         /**
-         * @param preferredZones List of preferred zone IDs for service node placement. Nodes will be placed in these zones when available. If a specified zone is unavailable (e.g., due to capacity constraints), nodes will be placed in other available zones to maintain the configured number of zones for availability. Invalid zone IDs are rejected at configuration time. Zone IDs are cloud-specific: AWS uses zone IDs like `euc1-az1`, GCP uses zone names like `europe-west1-a`, and Azure uses `location/zone` format like `germanywestcentral/1`. If single*zone is enabled with an availability*zone, that setting takes precedence over preferred_zones. Changes take effect on next node recreation (e.g., maintenance or plan change). For eligible plans, nodes outside preferred zones are automatically rebalanced once per day.
+         * @param kafkaMirrormakerVersion Enum: `3.9`, `4.2`, `4.3`, and newer. Kafka MirrorMaker major version.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder kafkaMirrormakerVersion(@Nullable Output<String> kafkaMirrormakerVersion) {
+            $.kafkaMirrormakerVersion = kafkaMirrormakerVersion;
+            return this;
+        }
+
+        /**
+         * @param kafkaMirrormakerVersion Enum: `3.9`, `4.2`, `4.3`, and newer. Kafka MirrorMaker major version.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder kafkaMirrormakerVersion(String kafkaMirrormakerVersion) {
+            return kafkaMirrormakerVersion(Output.of(kafkaMirrormakerVersion));
+        }
+
+        /**
+         * @param preferredZones List of preferred zone IDs for service node placement. Nodes will be placed in these zones when available. If a specified zone is unavailable (e.g., due to capacity constraints), nodes will be placed in other available zones to maintain the configured number of zones for availability. Invalid zone IDs are rejected at configuration time. Zone IDs are cloud-specific: AWS uses zone IDs like `euc1-az1`, GCP uses zone names like `europe-west1-a`, and Azure uses `location/zone` format like `germanywestcentral/1`. If `singleZone` is enabled with an `availabilityZone`, that setting takes precedence over `preferredZones`. Changes take effect on next node recreation (e.g., maintenance or plan change). For eligible plans, nodes outside preferred zones are automatically rebalanced once per day.
          * 
          * @return builder
          * 
@@ -360,7 +397,7 @@ public final class KafkaMirrorMakerKafkaMirrormakerUserConfigArgs extends com.pu
         }
 
         /**
-         * @param preferredZones List of preferred zone IDs for service node placement. Nodes will be placed in these zones when available. If a specified zone is unavailable (e.g., due to capacity constraints), nodes will be placed in other available zones to maintain the configured number of zones for availability. Invalid zone IDs are rejected at configuration time. Zone IDs are cloud-specific: AWS uses zone IDs like `euc1-az1`, GCP uses zone names like `europe-west1-a`, and Azure uses `location/zone` format like `germanywestcentral/1`. If single*zone is enabled with an availability*zone, that setting takes precedence over preferred_zones. Changes take effect on next node recreation (e.g., maintenance or plan change). For eligible plans, nodes outside preferred zones are automatically rebalanced once per day.
+         * @param preferredZones List of preferred zone IDs for service node placement. Nodes will be placed in these zones when available. If a specified zone is unavailable (e.g., due to capacity constraints), nodes will be placed in other available zones to maintain the configured number of zones for availability. Invalid zone IDs are rejected at configuration time. Zone IDs are cloud-specific: AWS uses zone IDs like `euc1-az1`, GCP uses zone names like `europe-west1-a`, and Azure uses `location/zone` format like `germanywestcentral/1`. If `singleZone` is enabled with an `availabilityZone`, that setting takes precedence over `preferredZones`. Changes take effect on next node recreation (e.g., maintenance or plan change). For eligible plans, nodes outside preferred zones are automatically rebalanced once per day.
          * 
          * @return builder
          * 
@@ -370,7 +407,7 @@ public final class KafkaMirrorMakerKafkaMirrormakerUserConfigArgs extends com.pu
         }
 
         /**
-         * @param preferredZones List of preferred zone IDs for service node placement. Nodes will be placed in these zones when available. If a specified zone is unavailable (e.g., due to capacity constraints), nodes will be placed in other available zones to maintain the configured number of zones for availability. Invalid zone IDs are rejected at configuration time. Zone IDs are cloud-specific: AWS uses zone IDs like `euc1-az1`, GCP uses zone names like `europe-west1-a`, and Azure uses `location/zone` format like `germanywestcentral/1`. If single*zone is enabled with an availability*zone, that setting takes precedence over preferred_zones. Changes take effect on next node recreation (e.g., maintenance or plan change). For eligible plans, nodes outside preferred zones are automatically rebalanced once per day.
+         * @param preferredZones List of preferred zone IDs for service node placement. Nodes will be placed in these zones when available. If a specified zone is unavailable (e.g., due to capacity constraints), nodes will be placed in other available zones to maintain the configured number of zones for availability. Invalid zone IDs are rejected at configuration time. Zone IDs are cloud-specific: AWS uses zone IDs like `euc1-az1`, GCP uses zone names like `europe-west1-a`, and Azure uses `location/zone` format like `germanywestcentral/1`. If `singleZone` is enabled with an `availabilityZone`, that setting takes precedence over `preferredZones`. Changes take effect on next node recreation (e.g., maintenance or plan change). For eligible plans, nodes outside preferred zones are automatically rebalanced once per day.
          * 
          * @return builder
          * 

@@ -70,7 +70,7 @@ class GetKafkaTopicResult:
     @pulumi.getter
     def configs(self) -> Optional[Sequence['outputs.GetKafkaTopicConfigResult']]:
         """
-        [Advanced parameters](https://aiven.io/docs/products/kafka/reference/advanced-params) to configure topics. Removing the block won't reset the topic configuration to default values. Instead, the topic will retain its last known configuration.
+        [Advanced parameters](https://aiven.io/docs/products/kafka/reference/advanced-params) to configure topics. Removing the block won't reset the topic configuration to default values. Instead, the topic will retain its last known configuration
         """
         return pulumi.get(self, "configs")
 
@@ -126,7 +126,7 @@ class GetKafkaTopicResult:
     @pulumi.getter
     def tags(self) -> Optional[Sequence['outputs.GetKafkaTopicTagResult']]:
         """
-        Topic tags.
+        Topic tags
         """
         return pulumi.get(self, "tags")
 
@@ -135,7 +135,7 @@ class GetKafkaTopicResult:
     @_utilities.deprecated("""Instead, use [`prevent_destroy`](https://developer.hashicorp.com/terraform/tutorials/state/resource-lifecycle#prevent-resource-deletion)""")
     def termination_protection(self) -> _builtins.bool:
         """
-        Client-side deletion protection that prevents the resource from being deleted by Terraform. **Resource can still be deleted in the Aiven Console**. The default value is `false`. **Deprecated**: Instead, use `prevent_destroy`
+        Client-side deletion protection that prevents the resource from being deleted by Terraform. **Resource can still be deleted in the Aiven Console**. The default value is `false`. **Deprecated**: Instead, use `prevent_destroy`.
         """
         return pulumi.get(self, "termination_protection")
 
@@ -203,10 +203,10 @@ def get_kafka_topic(configs: Optional[Sequence[Union['GetKafkaTopicConfigArgs', 
     ```
 
 
-    :param Sequence[Union['GetKafkaTopicConfigArgs', 'GetKafkaTopicConfigArgsDict', 'outputs.GetKafkaTopicConfigResult']] configs: [Advanced parameters](https://aiven.io/docs/products/kafka/reference/advanced-params) to configure topics. Removing the block won't reset the topic configuration to default values. Instead, the topic will retain its last known configuration.
+    :param Sequence[Union['GetKafkaTopicConfigArgs', 'GetKafkaTopicConfigArgsDict', 'outputs.GetKafkaTopicConfigResult']] configs: [Advanced parameters](https://aiven.io/docs/products/kafka/reference/advanced-params) to configure topics. Removing the block won't reset the topic configuration to default values. Instead, the topic will retain its last known configuration
     :param _builtins.str project: Project name.
     :param _builtins.str service_name: Service name.
-    :param Sequence[Union['GetKafkaTopicTagArgs', 'GetKafkaTopicTagArgsDict', 'outputs.GetKafkaTopicTagResult']] tags: Topic tags.
+    :param Sequence[Union['GetKafkaTopicTagArgs', 'GetKafkaTopicTagArgsDict', 'outputs.GetKafkaTopicTagResult']] tags: Topic tags
     :param _builtins.str topic_name: Kafka topic name.
     """
     __args__ = dict()
@@ -254,10 +254,10 @@ def get_kafka_topic_output(configs: pulumi.Input[Optional[Sequence[pulumi.Input[
     ```
 
 
-    :param Sequence[Union['GetKafkaTopicConfigArgs', 'GetKafkaTopicConfigArgsDict', 'outputs.GetKafkaTopicConfigResult']] configs: [Advanced parameters](https://aiven.io/docs/products/kafka/reference/advanced-params) to configure topics. Removing the block won't reset the topic configuration to default values. Instead, the topic will retain its last known configuration.
+    :param Sequence[Union['GetKafkaTopicConfigArgs', 'GetKafkaTopicConfigArgsDict', 'outputs.GetKafkaTopicConfigResult']] configs: [Advanced parameters](https://aiven.io/docs/products/kafka/reference/advanced-params) to configure topics. Removing the block won't reset the topic configuration to default values. Instead, the topic will retain its last known configuration
     :param _builtins.str project: Project name.
     :param _builtins.str service_name: Service name.
-    :param Sequence[Union['GetKafkaTopicTagArgs', 'GetKafkaTopicTagArgsDict', 'outputs.GetKafkaTopicTagResult']] tags: Topic tags.
+    :param Sequence[Union['GetKafkaTopicTagArgs', 'GetKafkaTopicTagArgsDict', 'outputs.GetKafkaTopicTagResult']] tags: Topic tags
     :param _builtins.str topic_name: Kafka topic name.
     """
     __args__ = dict()

@@ -13,7 +13,7 @@ namespace Pulumi.Aiven.Inputs
     public sealed class ServiceIntegrationDatadogUserConfigRedisGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Enable CommandStats option in the agent's configuration. Default: `False`.
+        /// Enable `CommandStats` option in the agent's configuration. The default value is `False`.
         /// </summary>
         [Input("commandStatsEnabled")]
         public Input<bool>? CommandStatsEnabled { get; set; }

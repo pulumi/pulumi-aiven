@@ -17,14 +17,14 @@ public final class ServiceIntegrationExternalAwsCloudwatchLogsUserConfigArgs ext
     public static final ServiceIntegrationExternalAwsCloudwatchLogsUserConfigArgs Empty = new ServiceIntegrationExternalAwsCloudwatchLogsUserConfigArgs();
 
     /**
-     * The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent.
+     * The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent. The possible values are `HOSTNAME`, `PRIORITY`, `REALTIME_TIMESTAMP`, `SYSTEMD_UNIT` and `serviceName`.
      * 
      */
     @Import(name="selectedLogFields")
     private @Nullable Output<List<String>> selectedLogFields;
 
     /**
-     * @return The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent.
+     * @return The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent. The possible values are `HOSTNAME`, `PRIORITY`, `REALTIME_TIMESTAMP`, `SYSTEMD_UNIT` and `serviceName`.
      * 
      */
     public Optional<Output<List<String>>> selectedLogFields() {
@@ -56,7 +56,7 @@ public final class ServiceIntegrationExternalAwsCloudwatchLogsUserConfigArgs ext
         }
 
         /**
-         * @param selectedLogFields The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent.
+         * @param selectedLogFields The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent. The possible values are `HOSTNAME`, `PRIORITY`, `REALTIME_TIMESTAMP`, `SYSTEMD_UNIT` and `serviceName`.
          * 
          * @return builder
          * 
@@ -67,7 +67,7 @@ public final class ServiceIntegrationExternalAwsCloudwatchLogsUserConfigArgs ext
         }
 
         /**
-         * @param selectedLogFields The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent.
+         * @param selectedLogFields The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent. The possible values are `HOSTNAME`, `PRIORITY`, `REALTIME_TIMESTAMP`, `SYSTEMD_UNIT` and `serviceName`.
          * 
          * @return builder
          * 
@@ -77,7 +77,7 @@ public final class ServiceIntegrationExternalAwsCloudwatchLogsUserConfigArgs ext
         }
 
         /**
-         * @param selectedLogFields The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent.
+         * @param selectedLogFields The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent. The possible values are `HOSTNAME`, `PRIORITY`, `REALTIME_TIMESTAMP`, `SYSTEMD_UNIT` and `serviceName`.
          * 
          * @return builder
          * 

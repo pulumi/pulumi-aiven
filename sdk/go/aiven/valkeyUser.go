@@ -12,7 +12,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// Creates and manages an [Aiven for Valkey™](https://aiven.io/docs/products/valkey) service user. If this resource is missing (for example, after a service power off), it's removed from the state and a new create plan is generated.
+// Creates and manages an [Aiven for Valkey™](https://aiven.io/docs/products/valkey) service user. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
 //
 // ## Example Usage
 //
@@ -56,6 +56,9 @@ import (
 //					pulumi.String("-flushall"),
 //					pulumi.String("-flushdb"),
 //				},
+//				ValkeyAclDatabases: pulumi.StringArray{
+//					pulumi.String("0"),
+//				},
 //				ValkeyAclKeys: pulumi.StringArray{
 //					pulumi.String("session:*"),
 //				},
@@ -74,12 +77,14 @@ import (
 // ```sh
 // $ pulumi import aiven:index/valkeyUser:ValkeyUser example PROJECT/SERVICE_NAME/USERNAME
 // ```
+//
+// With Terraform 1.12 or later, you can also import using resource identity:
 type ValkeyUser struct {
 	pulumi.CustomResourceState
 
 	// The password of the service user (auto-generated if not provided). The field conflicts with `passwordWo`. Length must be between `8` and `256`.
 	Password pulumi.StringOutput `pulumi:"password"`
-	// The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. 'unknown' is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
+	// The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. `unknown` is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
 	PasswordEncryptionType pulumi.StringOutput `pulumi:"passwordEncryptionType"`
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// The password of the service user (write-only, not stored in state). The field is required with `passwordWoVersion`. The field conflicts with `password`. Length must be between `8` and `256`.
@@ -101,6 +106,8 @@ type ValkeyUser struct {
 	ValkeyAclChannels pulumi.StringArrayOutput `pulumi:"valkeyAclChannels"`
 	// Defines rules for individual commands. To allow a command use the prefix `+` and to disallow use `-`. The field is required with `valkeyAclCategories` and `valkeyAclKeys`.
 	ValkeyAclCommands pulumi.StringArrayOutput `pulumi:"valkeyAclCommands"`
+	// Database ids the user can access. Requires Valkey `9.1` or later. Leave empty to grant all databases, or set the only item to `alldbs` to grant all databases or `resetdbs` to grant none.
+	ValkeyAclDatabases pulumi.StringArrayOutput `pulumi:"valkeyAclDatabases"`
 	// Key access rules. Entries are defined as standard glob patterns. The field is required with `valkeyAclCategories` and `valkeyAclCommands`.
 	ValkeyAclKeys pulumi.StringArrayOutput `pulumi:"valkeyAclKeys"`
 }
@@ -157,7 +164,7 @@ func GetValkeyUser(ctx *pulumi.Context,
 type valkeyUserState struct {
 	// The password of the service user (auto-generated if not provided). The field conflicts with `passwordWo`. Length must be between `8` and `256`.
 	Password *string `pulumi:"password"`
-	// The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. 'unknown' is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
+	// The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. `unknown` is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
 	PasswordEncryptionType *string `pulumi:"passwordEncryptionType"`
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// The password of the service user (write-only, not stored in state). The field is required with `passwordWoVersion`. The field conflicts with `password`. Length must be between `8` and `256`.
@@ -179,6 +186,8 @@ type valkeyUserState struct {
 	ValkeyAclChannels []string `pulumi:"valkeyAclChannels"`
 	// Defines rules for individual commands. To allow a command use the prefix `+` and to disallow use `-`. The field is required with `valkeyAclCategories` and `valkeyAclKeys`.
 	ValkeyAclCommands []string `pulumi:"valkeyAclCommands"`
+	// Database ids the user can access. Requires Valkey `9.1` or later. Leave empty to grant all databases, or set the only item to `alldbs` to grant all databases or `resetdbs` to grant none.
+	ValkeyAclDatabases []string `pulumi:"valkeyAclDatabases"`
 	// Key access rules. Entries are defined as standard glob patterns. The field is required with `valkeyAclCategories` and `valkeyAclCommands`.
 	ValkeyAclKeys []string `pulumi:"valkeyAclKeys"`
 }
@@ -186,7 +195,7 @@ type valkeyUserState struct {
 type ValkeyUserState struct {
 	// The password of the service user (auto-generated if not provided). The field conflicts with `passwordWo`. Length must be between `8` and `256`.
 	Password pulumi.StringPtrInput
-	// The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. 'unknown' is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
+	// The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. `unknown` is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
 	PasswordEncryptionType pulumi.StringPtrInput
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// The password of the service user (write-only, not stored in state). The field is required with `passwordWoVersion`. The field conflicts with `password`. Length must be between `8` and `256`.
@@ -208,6 +217,8 @@ type ValkeyUserState struct {
 	ValkeyAclChannels pulumi.StringArrayInput
 	// Defines rules for individual commands. To allow a command use the prefix `+` and to disallow use `-`. The field is required with `valkeyAclCategories` and `valkeyAclKeys`.
 	ValkeyAclCommands pulumi.StringArrayInput
+	// Database ids the user can access. Requires Valkey `9.1` or later. Leave empty to grant all databases, or set the only item to `alldbs` to grant all databases or `resetdbs` to grant none.
+	ValkeyAclDatabases pulumi.StringArrayInput
 	// Key access rules. Entries are defined as standard glob patterns. The field is required with `valkeyAclCategories` and `valkeyAclCommands`.
 	ValkeyAclKeys pulumi.StringArrayInput
 }
@@ -243,6 +254,8 @@ type valkeyUserArgs struct {
 	ValkeyAclChannels []string `pulumi:"valkeyAclChannels"`
 	// Defines rules for individual commands. To allow a command use the prefix `+` and to disallow use `-`. The field is required with `valkeyAclCategories` and `valkeyAclKeys`.
 	ValkeyAclCommands []string `pulumi:"valkeyAclCommands"`
+	// Database ids the user can access. Requires Valkey `9.1` or later. Leave empty to grant all databases, or set the only item to `alldbs` to grant all databases or `resetdbs` to grant none.
+	ValkeyAclDatabases []string `pulumi:"valkeyAclDatabases"`
 	// Key access rules. Entries are defined as standard glob patterns. The field is required with `valkeyAclCategories` and `valkeyAclCommands`.
 	ValkeyAclKeys []string `pulumi:"valkeyAclKeys"`
 }
@@ -269,6 +282,8 @@ type ValkeyUserArgs struct {
 	ValkeyAclChannels pulumi.StringArrayInput
 	// Defines rules for individual commands. To allow a command use the prefix `+` and to disallow use `-`. The field is required with `valkeyAclCategories` and `valkeyAclKeys`.
 	ValkeyAclCommands pulumi.StringArrayInput
+	// Database ids the user can access. Requires Valkey `9.1` or later. Leave empty to grant all databases, or set the only item to `alldbs` to grant all databases or `resetdbs` to grant none.
+	ValkeyAclDatabases pulumi.StringArrayInput
 	// Key access rules. Entries are defined as standard glob patterns. The field is required with `valkeyAclCategories` and `valkeyAclCommands`.
 	ValkeyAclKeys pulumi.StringArrayInput
 }
@@ -365,7 +380,7 @@ func (o ValkeyUserOutput) Password() pulumi.StringOutput {
 	return o.ApplyT(func(v *ValkeyUser) pulumi.StringOutput { return v.Password }).(pulumi.StringOutput)
 }
 
-// The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. 'unknown' is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
+// The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. `unknown` is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
 func (o ValkeyUserOutput) PasswordEncryptionType() pulumi.StringOutput {
 	return o.ApplyT(func(v *ValkeyUser) pulumi.StringOutput { return v.PasswordEncryptionType }).(pulumi.StringOutput)
 }
@@ -418,6 +433,11 @@ func (o ValkeyUserOutput) ValkeyAclChannels() pulumi.StringArrayOutput {
 // Defines rules for individual commands. To allow a command use the prefix `+` and to disallow use `-`. The field is required with `valkeyAclCategories` and `valkeyAclKeys`.
 func (o ValkeyUserOutput) ValkeyAclCommands() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *ValkeyUser) pulumi.StringArrayOutput { return v.ValkeyAclCommands }).(pulumi.StringArrayOutput)
+}
+
+// Database ids the user can access. Requires Valkey `9.1` or later. Leave empty to grant all databases, or set the only item to `alldbs` to grant all databases or `resetdbs` to grant none.
+func (o ValkeyUserOutput) ValkeyAclDatabases() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *ValkeyUser) pulumi.StringArrayOutput { return v.ValkeyAclDatabases }).(pulumi.StringArrayOutput)
 }
 
 // Key access rules. Entries are defined as standard glob patterns. The field is required with `valkeyAclCategories` and `valkeyAclCommands`.

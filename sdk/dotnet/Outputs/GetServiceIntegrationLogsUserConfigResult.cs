@@ -14,23 +14,23 @@ namespace Pulumi.Aiven.Outputs
     public sealed class GetServiceIntegrationLogsUserConfigResult
     {
         /// <summary>
-        /// Elasticsearch index retention limit. Default: `3`.
+        /// Elasticsearch index retention limit. The default value is `3`.
         /// </summary>
-        public readonly int? ElasticsearchIndexDaysMax;
+        public readonly int ElasticsearchIndexDaysMax;
         /// <summary>
-        /// Elasticsearch index prefix. Default: `Logs`.
+        /// Elasticsearch index prefix. The default value is `Logs`.
         /// </summary>
-        public readonly string? ElasticsearchIndexPrefix;
+        public readonly string ElasticsearchIndexPrefix;
         /// <summary>
-        /// The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent.
+        /// The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent. The possible values are `HOSTNAME`, `PRIORITY`, `REALTIME_TIMESTAMP`, `SYSTEMD_UNIT` and `ServiceName`.
         /// </summary>
         public readonly ImmutableArray<string> SelectedLogFields;
 
         [OutputConstructor]
         private GetServiceIntegrationLogsUserConfigResult(
-            int? elasticsearchIndexDaysMax,
+            int elasticsearchIndexDaysMax,
 
-            string? elasticsearchIndexPrefix,
+            string elasticsearchIndexPrefix,
 
             ImmutableArray<string> selectedLogFields)
         {

@@ -52,7 +52,7 @@ public final class GetOrganizationProjectResult {
      */
     private String projectId;
     /**
-     * @return Tags are key-value pairs that allow you to categorize projects.
+     * @return Tags are key-value pairs that allow you to categorize projects
      * 
      */
     private @Nullable List<GetOrganizationProjectTag> tags;
@@ -114,7 +114,7 @@ public final class GetOrganizationProjectResult {
         return this.projectId;
     }
     /**
-     * @return Tags are key-value pairs that allow you to categorize projects.
+     * @return Tags are key-value pairs that allow you to categorize projects
      * 
      */
     public List<GetOrganizationProjectTag> tags() {

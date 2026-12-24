@@ -105,7 +105,7 @@ class GetMirrorMakerReplicationFlowResult:
     @pulumi.getter(name="disklessAzEnabled")
     def diskless_az_enabled(self) -> _builtins.bool:
         """
-        Adds a diskless_az= hint to the replication flow's Kafka client.id so that diskless Kafka clusters serve the flow from brokers in the same availability zone.
+        Adds a `diskless_az=` hint to the replication flow's Kafka `client.id` so that diskless Kafka clusters serve the flow from brokers in the same availability zone.
         """
         return pulumi.get(self, "diskless_az_enabled")
 

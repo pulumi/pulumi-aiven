@@ -86,7 +86,7 @@ class GetProjectResult:
     @pulumi.getter(name="addAccountOwnersAdminAccess")
     def add_account_owners_admin_access(self) -> _builtins.bool:
         """
-        If parent_id is set, grant account owner team admin access to the new project. The default value is `true`.
+        If `parent_id` is set, grant account owner team admin access to the new project. The default value is `true`.
         """
         return pulumi.get(self, "add_account_owners_admin_access")
 

@@ -20,7 +20,7 @@ public final class PgPgUserConfigPgaudit {
      */
     private @Nullable Boolean featureEnabled;
     /**
-     * @return Specifies that session logging should be enabled in the case where all relations in a statement are in pg_catalog. Default: `true`.
+     * @return Specifies that session logging should be enabled in the case where all relations in a statement are in `pgCatalog`. Default: `true`.
      * 
      */
     private @Nullable Boolean logCatalog;
@@ -35,7 +35,7 @@ public final class PgPgUserConfigPgaudit {
      */
     private @Nullable String logLevel;
     /**
-     * @return Crop parameters representation and whole statements if they exceed this threshold. A (default) value of -1 disable the truncation. Default: `-1`.
+     * @return Crop parameters representation and whole statements if they exceed this threshold. A (default) value of `-1` disable the truncation. Default: `-1`.
      * 
      */
     private @Nullable Integer logMaxStringLength;
@@ -50,7 +50,7 @@ public final class PgPgUserConfigPgaudit {
      */
     private @Nullable Boolean logParameter;
     /**
-     * @return Specifies that parameter values longer than this setting (in bytes) should not be logged, but replaced with &#92;n&#92;n. Default: `0`.
+     * @return Specifies that parameter values longer than this setting (in bytes) should not be logged, but replaced with `&lt;long param suppressed&gt;`. Default: `0`.
      * 
      */
     private @Nullable Integer logParameterMaxSize;
@@ -94,7 +94,7 @@ public final class PgPgUserConfigPgaudit {
         return Optional.ofNullable(this.featureEnabled);
     }
     /**
-     * @return Specifies that session logging should be enabled in the case where all relations in a statement are in pg_catalog. Default: `true`.
+     * @return Specifies that session logging should be enabled in the case where all relations in a statement are in `pgCatalog`. Default: `true`.
      * 
      */
     public Optional<Boolean> logCatalog() {
@@ -115,7 +115,7 @@ public final class PgPgUserConfigPgaudit {
         return Optional.ofNullable(this.logLevel);
     }
     /**
-     * @return Crop parameters representation and whole statements if they exceed this threshold. A (default) value of -1 disable the truncation. Default: `-1`.
+     * @return Crop parameters representation and whole statements if they exceed this threshold. A (default) value of `-1` disable the truncation. Default: `-1`.
      * 
      */
     public Optional<Integer> logMaxStringLength() {
@@ -136,7 +136,7 @@ public final class PgPgUserConfigPgaudit {
         return Optional.ofNullable(this.logParameter);
     }
     /**
-     * @return Specifies that parameter values longer than this setting (in bytes) should not be logged, but replaced with &#92;n&#92;n. Default: `0`.
+     * @return Specifies that parameter values longer than this setting (in bytes) should not be logged, but replaced with `&lt;long param suppressed&gt;`. Default: `0`.
      * 
      */
     public Optional<Integer> logParameterMaxSize() {

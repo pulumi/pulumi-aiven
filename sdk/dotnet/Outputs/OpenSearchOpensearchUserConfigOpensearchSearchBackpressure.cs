@@ -14,7 +14,7 @@ namespace Pulumi.Aiven.Outputs
     public sealed class OpenSearchOpensearchUserConfigOpensearchSearchBackpressure
     {
         /// <summary>
-        /// Enum: `Disabled`, `Enforced`, `MonitorOnly`. The search backpressure mode. Valid values are monitor*only, enforced, or disabled. Default is monitor*only.
+        /// Enum: `Disabled`, `Enforced`, `MonitorOnly`. The search backpressure mode. Valid values are `MonitorOnly`, enforced, or disabled. Default is `MonitorOnly`.
         /// </summary>
         public readonly string? Mode;
         /// <summary>

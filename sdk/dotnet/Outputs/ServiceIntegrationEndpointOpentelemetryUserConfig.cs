@@ -18,15 +18,15 @@ namespace Pulumi.Aiven.Outputs
         /// </summary>
         public readonly ImmutableDictionary<string, string>? Attributes;
         /// <summary>
-        /// Enum: `Gzip`, `None`. Payload compression.
+        /// Payload compression. The possible values are `Gzip` and `None`.
         /// </summary>
         public readonly string Compression;
         /// <summary>
-        /// Enum: `Json`, `Protobuf`. Encoding used for exported metrics. Leave unset to use telegraf's default.
+        /// Encoding used for exported metrics. Leave unset to use telegraf's default. The possible values are `Json` and `Protobuf`.
         /// </summary>
         public readonly string? EncodingType;
         /// <summary>
-        /// If set, only these measurements are sent to this endpoint; everything else is dropped for this destination only, leaving every other destination (other integrations, Prometheus, etc.) unaffected. Matched after bucketing and any OverrideMeasurements rename, i.e. against the final measurement name as it will appear at the destination (e.g. `Kafka`, or `do.databases.kafka` if renamed). Leave unset to export every measurement, same as today. Telegraf's underlying namepass filter treats an empty list the same as unset (both export everything), so an empty list isn't accepted here -- it wouldn't do what it looks like it does.
+        /// If set, only these measurements are sent to this endpoint; everything else is dropped for this destination only, leaving every other destination (other integrations, Prometheus, etc.) unaffected. Matched after bucketing and any `OverrideMeasurements` rename, i.e. against the final measurement name as it will appear at the destination (e.g. `Kafka`, or `do.databases.kafka` if renamed). Leave unset to export every measurement, same as today. Telegraf's underlying namepass filter treats an empty list the same as unset (both export everything), so an empty list isn't accepted here -- it wouldn't do what it looks like it does.
         /// </summary>
         public readonly ImmutableArray<string> FilterMeasurements;
         /// <summary>
@@ -38,11 +38,11 @@ namespace Pulumi.Aiven.Outputs
         /// </summary>
         public readonly ImmutableDictionary<string, string>? OverrideMeasurements;
         /// <summary>
-        /// Either a bare `host:port` (OTLP/gRPC, no URL scheme) or an `http://`/`https://` URL (OTLP/HTTP). Example: `otel-collector.example.avns.net:4317`.
+        /// Either a bare `host:port` (OTLP/gRPC, no URL scheme) or an `http://`/`https://` URL (OTLP/HTTP). Maximum length: `2048`. Example: `otel-collector.example.avns.net:4317`.
         /// </summary>
         public readonly string ServiceAddress;
         /// <summary>
-        /// Connection timeout in seconds. Example: `10`.
+        /// Connection timeout in seconds. Value must be between `1` and `30`. Example: `10`.
         /// </summary>
         public readonly int Timeout;
 

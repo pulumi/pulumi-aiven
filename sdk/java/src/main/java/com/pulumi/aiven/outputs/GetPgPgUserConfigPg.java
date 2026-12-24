@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetPgPgUserConfigPg {
     /**
-     * @return Specifies a fraction of the table size to add to autovacuumAnalyzeThreshold when deciding whether to trigger an ANALYZE (e.g. `0.2` for 20% of the table size). The default is `0.2`.
+     * @return Specifies a fraction of the table size to add to `autovacuumAnalyzeThreshold` when deciding whether to trigger an ANALYZE (e.g. `0.2` for 20% of the table size). The default is `0.2`.
      * 
      */
     private @Nullable Double autovacuumAnalyzeScaleFactor;
@@ -25,7 +25,7 @@ public final class GetPgPgUserConfigPg {
      */
     private @Nullable Integer autovacuumAnalyzeThreshold;
     /**
-     * @return Specifies the maximum age (in transactions) that a table&#39;s pg_class.relfrozenxid field can attain before a VACUUM operation is forced to prevent transaction ID wraparound within the table. The system launches autovacuum processes to prevent wraparound even when autovacuum is otherwise disabled. Changing this parameter causes a service restart.
+     * @return Specifies the maximum age (in transactions) that a table&#39;s `pg_class.relfrozenxid` field can attain before a VACUUM operation is forced to prevent transaction ID wraparound within the table. The system launches autovacuum processes to prevent wraparound even when autovacuum is otherwise disabled. Changing this parameter causes a service restart.
      * 
      */
     private @Nullable Integer autovacuumFreezeMaxAge;
@@ -40,17 +40,17 @@ public final class GetPgPgUserConfigPg {
      */
     private @Nullable Integer autovacuumNaptime;
     /**
-     * @return Specifies the cost delay value that will be used in automatic VACUUM operations. If `-1` is specified, the regular vacuumCostDelay value will be used. The default is `2` (upstream default).
+     * @return Specifies the cost delay value that will be used in automatic VACUUM operations. If `-1` is specified, the regular `vacuumCostDelay` value will be used. The default is `2` (upstream default).
      * 
      */
     private @Nullable Integer autovacuumVacuumCostDelay;
     /**
-     * @return Specifies the cost limit value that will be used in automatic VACUUM operations. If `-1` is specified, the regular vacuumCostLimit value will be used. The default is `-1` (upstream default).
+     * @return Specifies the cost limit value that will be used in automatic VACUUM operations. If `-1` is specified, the regular `vacuumCostLimit` value will be used. The default is `-1` (upstream default).
      * 
      */
     private @Nullable Integer autovacuumVacuumCostLimit;
     /**
-     * @return Specifies a fraction of the table size to add to autovacuumVacuumThreshold when deciding whether to trigger a VACUUM (e.g. `0.2` for 20% of the table size). The default is `0.2`.
+     * @return Specifies a fraction of the table size to add to `autovacuumVacuumThreshold` when deciding whether to trigger a VACUUM (e.g. `0.2` for 20% of the table size). The default is `0.2`.
      * 
      */
     private @Nullable Double autovacuumVacuumScaleFactor;
@@ -65,7 +65,7 @@ public final class GetPgPgUserConfigPg {
      */
     private @Nullable Integer bgwriterDelay;
     /**
-     * @return Whenever more than bgwriterFlushAfter bytes have been written by the background writer, attempt to force the OS to issue these writes to the underlying storage. Specified in kilobytes. Setting of 0 disables forced writeback. The default is `512`. Example: `512`.
+     * @return Whenever more than `bgwriterFlushAfter` bytes have been written by the background writer, attempt to force the OS to issue these writes to the underlying storage. Specified in kilobytes. Setting of 0 disables forced writeback. The default is `512`. Example: `512`.
      * 
      */
     private @Nullable Integer bgwriterFlushAfter;
@@ -75,7 +75,7 @@ public final class GetPgPgUserConfigPg {
      */
     private @Nullable Integer bgwriterLruMaxpages;
     /**
-     * @return The average recent need for new buffers is multiplied by bgwriterLruMultiplier to arrive at an estimate of the number that will be needed during the next round, (up to bgwriter_lru_maxpages). 1.0 represents a “just in time” policy of writing exactly the number of buffers predicted to be needed. Larger values provide some cushion against spikes in demand, while smaller values intentionally leave writes to be done by server processes. The default is `2.0`. Example: `2`.
+     * @return The average recent need for new buffers is multiplied by `bgwriterLruMultiplier` to arrive at an estimate of the number that will be needed during the next round, (up to `bgwriterLruMaxpages`). `1.0` represents a “just in time” policy of writing exactly the number of buffers predicted to be needed. Larger values provide some cushion against spikes in demand, while smaller values intentionally leave writes to be done by server processes. The default is `2.0`. Example: `2`.
      * 
      */
     private @Nullable Double bgwriterLruMultiplier;
@@ -100,7 +100,7 @@ public final class GetPgPgUserConfigPg {
      */
     private @Nullable Integer ioCombineLimit;
     /**
-     * @return EXPERIMENTAL: Controls the largest I/O size in operations that combine I/O in 8kB units, and silently limits the user-settable parameter io_combine_limit. Version 18 and up only. Changing this parameter causes a service restart. Default: `16`.
+     * @return EXPERIMENTAL: Controls the largest I/O size in operations that combine I/O in 8kB units, and silently limits the user-settable parameter `ioCombineLimit`. Version 18 and up only. Changing this parameter causes a service restart. Default: `16`.
      * 
      */
     private @Nullable Integer ioMaxCombineLimit;
@@ -115,7 +115,7 @@ public final class GetPgPgUserConfigPg {
      */
     private @Nullable String ioMethod;
     /**
-     * @return EXPERIMENTAL: Number of IO worker processes, for io_method=worker. Version 18 and up only.
+     * @return EXPERIMENTAL: Number of IO worker processes, for `io_method=worker`. Version 18 and up only.
      * 
      */
     private @Nullable Integer ioWorkers;
@@ -140,12 +140,12 @@ public final class GetPgPgUserConfigPg {
      */
     private @Nullable String logLinePrefix;
     /**
-     * @return Log statements that take more than this number of milliseconds to run, -1 disables.
+     * @return Log statements that take more than this number of milliseconds to run, `-1` disables.
      * 
      */
     private @Nullable Integer logMinDurationStatement;
     /**
-     * @return Log statements for each temporary file created larger than this number of kilobytes, -1 disables.
+     * @return Log statements for each temporary file created larger than this number of kilobytes, `-1` disables.
      * 
      */
     private @Nullable Integer logTempFiles;
@@ -165,7 +165,7 @@ public final class GetPgPgUserConfigPg {
      */
     private @Nullable Integer maxLocksPerTransaction;
     /**
-     * @return PostgreSQL maximum logical replication workers (taken from the pool defined by max_worker_processes). The default is `4` (upstream default). Changing this parameter causes a service restart.
+     * @return PostgreSQL maximum logical replication workers (taken from the pool defined by `maxWorkerProcesses`). The default is `4` (upstream default). Changing this parameter causes a service restart.
      * 
      */
     private @Nullable Integer maxLogicalReplicationWorkers;
@@ -195,7 +195,7 @@ public final class GetPgPgUserConfigPg {
      */
     private @Nullable Integer maxReplicationSlots;
     /**
-     * @return PostgreSQL maximum WAL size (MB) reserved for replication slots. If `-1` is specified, replication slots may retain an unlimited amount of WAL files. The default is `-1` (upstream default). walKeepSize minimum WAL size setting takes precedence over this.
+     * @return PostgreSQL maximum WAL size (MB) reserved for replication slots. If `-1` is specified, replication slots may retain an unlimited amount of WAL files. The default is `-1` (upstream default). `walKeepSize` minimum WAL size setting takes precedence over this.
      * 
      */
     private @Nullable Integer maxSlotWalKeepSize;
@@ -235,12 +235,12 @@ public final class GetPgPgUserConfigPg {
      */
     private @Nullable String passwordEncryption;
     /**
-     * @return Sets the time interval in seconds to run pg_partman&#39;s scheduled tasks. The default is `3600`. Example: `3600`.
+     * @return Sets the time interval in seconds to run `pgPartman`&#39;s scheduled tasks. The default is `3600`. Example: `3600`.
      * 
      */
     private @Nullable Integer pgPartmanBgwDotInterval;
     /**
-     * @return Controls which role to use for pg_partman&#39;s scheduled background tasks. Example: `myrolename`.
+     * @return Controls which role to use for `pgPartman`&#39;s scheduled background tasks. Example: `myrolename`.
      * 
      */
     private @Nullable String pgPartmanBgwDotRole;
@@ -270,7 +270,7 @@ public final class GetPgPgUserConfigPg {
      */
     private @Nullable String synchronousCommit;
     /**
-     * @return PostgreSQL temporary file limit in KiB, -1 for unlimited.
+     * @return PostgreSQL temporary file limit in KiB, `-1` for unlimited.
      * 
      */
     private @Nullable Integer tempFileLimit;
@@ -312,7 +312,7 @@ public final class GetPgPgUserConfigPg {
 
     private GetPgPgUserConfigPg() {}
     /**
-     * @return Specifies a fraction of the table size to add to autovacuumAnalyzeThreshold when deciding whether to trigger an ANALYZE (e.g. `0.2` for 20% of the table size). The default is `0.2`.
+     * @return Specifies a fraction of the table size to add to `autovacuumAnalyzeThreshold` when deciding whether to trigger an ANALYZE (e.g. `0.2` for 20% of the table size). The default is `0.2`.
      * 
      */
     public Optional<Double> autovacuumAnalyzeScaleFactor() {
@@ -326,7 +326,7 @@ public final class GetPgPgUserConfigPg {
         return Optional.ofNullable(this.autovacuumAnalyzeThreshold);
     }
     /**
-     * @return Specifies the maximum age (in transactions) that a table&#39;s pg_class.relfrozenxid field can attain before a VACUUM operation is forced to prevent transaction ID wraparound within the table. The system launches autovacuum processes to prevent wraparound even when autovacuum is otherwise disabled. Changing this parameter causes a service restart.
+     * @return Specifies the maximum age (in transactions) that a table&#39;s `pg_class.relfrozenxid` field can attain before a VACUUM operation is forced to prevent transaction ID wraparound within the table. The system launches autovacuum processes to prevent wraparound even when autovacuum is otherwise disabled. Changing this parameter causes a service restart.
      * 
      */
     public Optional<Integer> autovacuumFreezeMaxAge() {
@@ -347,21 +347,21 @@ public final class GetPgPgUserConfigPg {
         return Optional.ofNullable(this.autovacuumNaptime);
     }
     /**
-     * @return Specifies the cost delay value that will be used in automatic VACUUM operations. If `-1` is specified, the regular vacuumCostDelay value will be used. The default is `2` (upstream default).
+     * @return Specifies the cost delay value that will be used in automatic VACUUM operations. If `-1` is specified, the regular `vacuumCostDelay` value will be used. The default is `2` (upstream default).
      * 
      */
     public Optional<Integer> autovacuumVacuumCostDelay() {
         return Optional.ofNullable(this.autovacuumVacuumCostDelay);
     }
     /**
-     * @return Specifies the cost limit value that will be used in automatic VACUUM operations. If `-1` is specified, the regular vacuumCostLimit value will be used. The default is `-1` (upstream default).
+     * @return Specifies the cost limit value that will be used in automatic VACUUM operations. If `-1` is specified, the regular `vacuumCostLimit` value will be used. The default is `-1` (upstream default).
      * 
      */
     public Optional<Integer> autovacuumVacuumCostLimit() {
         return Optional.ofNullable(this.autovacuumVacuumCostLimit);
     }
     /**
-     * @return Specifies a fraction of the table size to add to autovacuumVacuumThreshold when deciding whether to trigger a VACUUM (e.g. `0.2` for 20% of the table size). The default is `0.2`.
+     * @return Specifies a fraction of the table size to add to `autovacuumVacuumThreshold` when deciding whether to trigger a VACUUM (e.g. `0.2` for 20% of the table size). The default is `0.2`.
      * 
      */
     public Optional<Double> autovacuumVacuumScaleFactor() {
@@ -382,7 +382,7 @@ public final class GetPgPgUserConfigPg {
         return Optional.ofNullable(this.bgwriterDelay);
     }
     /**
-     * @return Whenever more than bgwriterFlushAfter bytes have been written by the background writer, attempt to force the OS to issue these writes to the underlying storage. Specified in kilobytes. Setting of 0 disables forced writeback. The default is `512`. Example: `512`.
+     * @return Whenever more than `bgwriterFlushAfter` bytes have been written by the background writer, attempt to force the OS to issue these writes to the underlying storage. Specified in kilobytes. Setting of 0 disables forced writeback. The default is `512`. Example: `512`.
      * 
      */
     public Optional<Integer> bgwriterFlushAfter() {
@@ -396,7 +396,7 @@ public final class GetPgPgUserConfigPg {
         return Optional.ofNullable(this.bgwriterLruMaxpages);
     }
     /**
-     * @return The average recent need for new buffers is multiplied by bgwriterLruMultiplier to arrive at an estimate of the number that will be needed during the next round, (up to bgwriter_lru_maxpages). 1.0 represents a “just in time” policy of writing exactly the number of buffers predicted to be needed. Larger values provide some cushion against spikes in demand, while smaller values intentionally leave writes to be done by server processes. The default is `2.0`. Example: `2`.
+     * @return The average recent need for new buffers is multiplied by `bgwriterLruMultiplier` to arrive at an estimate of the number that will be needed during the next round, (up to `bgwriterLruMaxpages`). `1.0` represents a “just in time” policy of writing exactly the number of buffers predicted to be needed. Larger values provide some cushion against spikes in demand, while smaller values intentionally leave writes to be done by server processes. The default is `2.0`. Example: `2`.
      * 
      */
     public Optional<Double> bgwriterLruMultiplier() {
@@ -431,7 +431,7 @@ public final class GetPgPgUserConfigPg {
         return Optional.ofNullable(this.ioCombineLimit);
     }
     /**
-     * @return EXPERIMENTAL: Controls the largest I/O size in operations that combine I/O in 8kB units, and silently limits the user-settable parameter io_combine_limit. Version 18 and up only. Changing this parameter causes a service restart. Default: `16`.
+     * @return EXPERIMENTAL: Controls the largest I/O size in operations that combine I/O in 8kB units, and silently limits the user-settable parameter `ioCombineLimit`. Version 18 and up only. Changing this parameter causes a service restart. Default: `16`.
      * 
      */
     public Optional<Integer> ioMaxCombineLimit() {
@@ -452,7 +452,7 @@ public final class GetPgPgUserConfigPg {
         return Optional.ofNullable(this.ioMethod);
     }
     /**
-     * @return EXPERIMENTAL: Number of IO worker processes, for io_method=worker. Version 18 and up only.
+     * @return EXPERIMENTAL: Number of IO worker processes, for `io_method=worker`. Version 18 and up only.
      * 
      */
     public Optional<Integer> ioWorkers() {
@@ -487,14 +487,14 @@ public final class GetPgPgUserConfigPg {
         return Optional.ofNullable(this.logLinePrefix);
     }
     /**
-     * @return Log statements that take more than this number of milliseconds to run, -1 disables.
+     * @return Log statements that take more than this number of milliseconds to run, `-1` disables.
      * 
      */
     public Optional<Integer> logMinDurationStatement() {
         return Optional.ofNullable(this.logMinDurationStatement);
     }
     /**
-     * @return Log statements for each temporary file created larger than this number of kilobytes, -1 disables.
+     * @return Log statements for each temporary file created larger than this number of kilobytes, `-1` disables.
      * 
      */
     public Optional<Integer> logTempFiles() {
@@ -522,7 +522,7 @@ public final class GetPgPgUserConfigPg {
         return Optional.ofNullable(this.maxLocksPerTransaction);
     }
     /**
-     * @return PostgreSQL maximum logical replication workers (taken from the pool defined by max_worker_processes). The default is `4` (upstream default). Changing this parameter causes a service restart.
+     * @return PostgreSQL maximum logical replication workers (taken from the pool defined by `maxWorkerProcesses`). The default is `4` (upstream default). Changing this parameter causes a service restart.
      * 
      */
     public Optional<Integer> maxLogicalReplicationWorkers() {
@@ -564,7 +564,7 @@ public final class GetPgPgUserConfigPg {
         return Optional.ofNullable(this.maxReplicationSlots);
     }
     /**
-     * @return PostgreSQL maximum WAL size (MB) reserved for replication slots. If `-1` is specified, replication slots may retain an unlimited amount of WAL files. The default is `-1` (upstream default). walKeepSize minimum WAL size setting takes precedence over this.
+     * @return PostgreSQL maximum WAL size (MB) reserved for replication slots. If `-1` is specified, replication slots may retain an unlimited amount of WAL files. The default is `-1` (upstream default). `walKeepSize` minimum WAL size setting takes precedence over this.
      * 
      */
     public Optional<Integer> maxSlotWalKeepSize() {
@@ -620,14 +620,14 @@ public final class GetPgPgUserConfigPg {
         return Optional.ofNullable(this.passwordEncryption);
     }
     /**
-     * @return Sets the time interval in seconds to run pg_partman&#39;s scheduled tasks. The default is `3600`. Example: `3600`.
+     * @return Sets the time interval in seconds to run `pgPartman`&#39;s scheduled tasks. The default is `3600`. Example: `3600`.
      * 
      */
     public Optional<Integer> pgPartmanBgwDotInterval() {
         return Optional.ofNullable(this.pgPartmanBgwDotInterval);
     }
     /**
-     * @return Controls which role to use for pg_partman&#39;s scheduled background tasks. Example: `myrolename`.
+     * @return Controls which role to use for `pgPartman`&#39;s scheduled background tasks. Example: `myrolename`.
      * 
      */
     public Optional<String> pgPartmanBgwDotRole() {
@@ -669,7 +669,7 @@ public final class GetPgPgUserConfigPg {
         return Optional.ofNullable(this.synchronousCommit);
     }
     /**
-     * @return PostgreSQL temporary file limit in KiB, -1 for unlimited.
+     * @return PostgreSQL temporary file limit in KiB, `-1` for unlimited.
      * 
      */
     public Optional<Integer> tempFileLimit() {

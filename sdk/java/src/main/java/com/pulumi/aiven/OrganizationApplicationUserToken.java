@@ -75,6 +75,8 @@ import javax.annotation.Nullable;
  * $ pulumi import aiven:index/organizationApplicationUserToken:OrganizationApplicationUserToken example ORGANIZATION_ID/USER_ID/TOKEN_PREFIX
  * ```
  * 
+ * With Terraform 1.12 or later, you can also import using resource identity:
+ * 
  */
 @ResourceType(type="aiven:index/organizationApplicationUserToken:OrganizationApplicationUserToken")
 public class OrganizationApplicationUserToken extends com.pulumi.resources.CustomResource {
@@ -93,28 +95,28 @@ public class OrganizationApplicationUserToken extends com.pulumi.resources.Custo
         return this.createTime;
     }
     /**
-     * True for tokens explicitly created via the accessTokens API, false for tokens created via login.
+     * True for tokens explicitly created via the `accessTokens` API, false for tokens created via login.
      * 
      */
     @Export(name="createdManually", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> createdManually;
 
     /**
-     * @return True for tokens explicitly created via the accessTokens API, false for tokens created via login.
+     * @return True for tokens explicitly created via the `accessTokens` API, false for tokens created via login.
      * 
      */
     public Output<Boolean> createdManually() {
         return this.createdManually;
     }
     /**
-     * true if API request was made with this access token.
+     * True if API request was made with this access token.
      * 
      */
     @Export(name="currentlyActive", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> currentlyActive;
 
     /**
-     * @return true if API request was made with this access token.
+     * @return True if API request was made with this access token.
      * 
      */
     public Output<Boolean> currentlyActive() {
@@ -149,14 +151,14 @@ public class OrganizationApplicationUserToken extends com.pulumi.resources.Custo
         return this.expiryTime;
     }
     /**
-     * Extend token expiration time when token is used. Only applicable if max*age*seconds is specified. The default value is `false`. Changing this property forces recreation of the resource.
+     * Extend token expiration time when token is used. Only applicable if `maxAgeSeconds` is specified. The default value is `false`. Changing this property forces recreation of the resource.
      * 
      */
     @Export(name="extendWhenUsed", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> extendWhenUsed;
 
     /**
-     * @return Extend token expiration time when token is used. Only applicable if max*age*seconds is specified. The default value is `false`. Changing this property forces recreation of the resource.
+     * @return Extend token expiration time when token is used. Only applicable if `maxAgeSeconds` is specified. The default value is `false`. Changing this property forces recreation of the resource.
      * 
      */
     public Output<Boolean> extendWhenUsed() {
@@ -247,14 +249,14 @@ public class OrganizationApplicationUserToken extends com.pulumi.resources.Custo
         return this.lastUserAgentHumanReadable;
     }
     /**
-     * Time the token remains valid since creation (or since last use if extend*when*used is true). Value must be between `600` and `315360000`. Changing this property forces recreation of the resource.
+     * Time the token remains valid since creation (or since last use if `extendWhenUsed` is true). Value must be between `600` and `315360000`. Changing this property forces recreation of the resource.
      * 
      */
     @Export(name="maxAgeSeconds", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> maxAgeSeconds;
 
     /**
-     * @return Time the token remains valid since creation (or since last use if extend*when*used is true). Value must be between `600` and `315360000`. Changing this property forces recreation of the resource.
+     * @return Time the token remains valid since creation (or since last use if `extendWhenUsed` is true). Value must be between `600` and `315360000`. Changing this property forces recreation of the resource.
      * 
      */
     public Output<Optional<Integer>> maxAgeSeconds() {

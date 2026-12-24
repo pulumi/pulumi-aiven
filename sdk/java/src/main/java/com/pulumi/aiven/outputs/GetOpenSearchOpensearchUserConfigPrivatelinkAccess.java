@@ -17,7 +17,7 @@ public final class GetOpenSearchOpensearchUserConfigPrivatelinkAccess {
      */
     private @Nullable Boolean opensearch;
     /**
-     * @return Enable opensearch_dashboards.
+     * @return Enable `opensearchDashboards`.
      * 
      */
     private @Nullable Boolean opensearchDashboards;
@@ -36,7 +36,7 @@ public final class GetOpenSearchOpensearchUserConfigPrivatelinkAccess {
         return Optional.ofNullable(this.opensearch);
     }
     /**
-     * @return Enable opensearch_dashboards.
+     * @return Enable `opensearchDashboards`.
      * 
      */
     public Optional<Boolean> opensearchDashboards() {

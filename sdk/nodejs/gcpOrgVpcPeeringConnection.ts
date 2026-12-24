@@ -7,7 +7,7 @@ import * as outputs from "./types/output";
 import * as utilities from "./utilities";
 
 /**
- * Creates and manages a Google Cloud VPC peering connection. If this resource is missing (for example, after a service power off), it's removed from the state and a new create plan is generated.
+ * Creates and manages a Google Cloud VPC peering connection. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
  *
  * ## Example Usage
  *
@@ -15,14 +15,16 @@ import * as utilities from "./utilities";
  * import * as pulumi from "@pulumi/pulumi";
  * import * as aiven from "@pulumi/aiven";
  *
- * const exampleOrganization = new aiven.Organization("example", {name: "Aiven Ltd"});
+ * const example = aiven.getOrganization({
+ *     name: "Aiven Ltd",
+ * });
  * const exampleOrganizationVpc = new aiven.OrganizationVpc("example", {
- *     organizationId: exampleOrganization.id,
+ *     organizationId: example.then(example => example.id),
  *     cloudName: "aws-eu-west-1",
  *     networkCidr: "10.0.0.0/24",
  * });
- * const example = new aiven.GcpOrgVpcPeeringConnection("example", {
- *     organizationId: exampleOrganization.id,
+ * const exampleGcpOrgVpcPeeringConnection = new aiven.GcpOrgVpcPeeringConnection("example", {
+ *     organizationId: example.then(example => example.id),
  *     organizationVpcId: exampleOrganizationVpc.organizationVpcId,
  *     gcpProjectId: "my-gcp-project",
  *     peerVpc: "my-vpc",
@@ -34,6 +36,8 @@ import * as utilities from "./utilities";
  * ```sh
  * $ pulumi import aiven:index/gcpOrgVpcPeeringConnection:GcpOrgVpcPeeringConnection example ORGANIZATION_ID/ORGANIZATION_VPC_ID/GCP_PROJECT_ID/PEER_VPC
  * ```
+ *
+ * With Terraform 1.12 or later, you can also import using resource identity:
  */
 export class GcpOrgVpcPeeringConnection extends pulumi.CustomResource {
     /**
@@ -83,7 +87,7 @@ export class GcpOrgVpcPeeringConnection extends pulumi.CustomResource {
      */
     declare public readonly organizationId: pulumi.Output<string>;
     /**
-     * Organization VPC ID. Changing this property forces recreation of the resource.
+     * Organization VPC ID. Must be a valid UUID. Changing this property forces recreation of the resource.
      */
     declare public readonly organizationVpcId: pulumi.Output<string>;
     /**
@@ -160,7 +164,7 @@ export interface GcpOrgVpcPeeringConnectionState {
      */
     organizationId?: pulumi.Input<string | undefined>;
     /**
-     * Organization VPC ID. Changing this property forces recreation of the resource.
+     * Organization VPC ID. Must be a valid UUID. Changing this property forces recreation of the resource.
      */
     organizationVpcId?: pulumi.Input<string | undefined>;
     /**
@@ -191,7 +195,7 @@ export interface GcpOrgVpcPeeringConnectionArgs {
      */
     organizationId: pulumi.Input<string>;
     /**
-     * Organization VPC ID. Changing this property forces recreation of the resource.
+     * Organization VPC ID. Must be a valid UUID. Changing this property forces recreation of the resource.
      */
     organizationVpcId: pulumi.Input<string>;
     /**

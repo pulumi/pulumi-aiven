@@ -17,7 +17,7 @@ import * as utilities from "./utilities";
  *
  * const example = aiven.getGcpOrgVpcPeeringConnection({
  *     organizationId: "org1a23f456789",
- *     organizationVpcId: "1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d",
+ *     organizationVpcId: "1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d",
  *     gcpProjectId: "my-gcp-project",
  *     peerVpc: "my-vpc",
  * });
@@ -102,7 +102,7 @@ export interface GetGcpOrgVpcPeeringConnectionResult {
  *
  * const example = aiven.getGcpOrgVpcPeeringConnection({
  *     organizationId: "org1a23f456789",
- *     organizationVpcId: "1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d",
+ *     organizationVpcId: "1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d",
  *     gcpProjectId: "my-gcp-project",
  *     peerVpc: "my-vpc",
  * });

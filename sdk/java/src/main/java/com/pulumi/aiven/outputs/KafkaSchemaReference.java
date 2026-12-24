@@ -12,12 +12,12 @@ import java.util.Objects;
 @CustomType
 public final class KafkaSchemaReference {
     /**
-     * @return The name used to reference the provided subject and version. Maximum length: `1024`.
+     * @return The name used to reference the provided subject and version. Length must be between `1` and `1024`.
      * 
      */
     private String name;
     /**
-     * @return Subject. Maximum length: `1024`.
+     * @return Subject. Length must be between `1` and `1024`.
      * 
      */
     private String subject;
@@ -29,14 +29,14 @@ public final class KafkaSchemaReference {
 
     private KafkaSchemaReference() {}
     /**
-     * @return The name used to reference the provided subject and version. Maximum length: `1024`.
+     * @return The name used to reference the provided subject and version. Length must be between `1` and `1024`.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return Subject. Maximum length: `1024`.
+     * @return Subject. Length must be between `1` and `1024`.
      * 
      */
     public String subject() {

@@ -13,32 +13,32 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ServiceIntegrationEndpointExternalKafkaUserConfig {
     /**
-     * @return Bootstrap servers. Example: `10.0.0.1:9092,10.0.0.2:9092`.
+     * @return Bootstrap servers. Length must be between `3` and `256`. Example: `10.0.0.1:9092,10.0.0.2:9092`.
      * 
      */
     private String bootstrapServers;
     /**
-     * @return Enum: `PLAIN`, `SCRAM-SHA-256`, `SCRAM-SHA-512`. SASL mechanism used for connections to the Kafka server.
+     * @return SASL mechanism used for connections to the Kafka server. The possible values are `PLAIN`, `SCRAM-SHA-256` and `SCRAM-SHA-512`.
      * 
      */
     private @Nullable String saslMechanism;
     /**
-     * @return Password for SASL PLAIN mechanism in the Kafka server. Example: `admin`.
+     * @return Password for SASL PLAIN mechanism in the Kafka server. Length must be between `1` and `256`. Example: `admin`.
      * 
      */
     private @Nullable String saslPlainPassword;
     /**
-     * @return Username for SASL PLAIN mechanism in the Kafka server. Example: `admin`.
+     * @return Username for SASL PLAIN mechanism in the Kafka server. Length must be between `1` and `256`. Example: `admin`.
      * 
      */
     private @Nullable String saslPlainUsername;
     /**
-     * @return Enum: `PLAINTEXT`, `SASL_PLAINTEXT`, `SASL_SSL`, `SSL`. Security protocol.
+     * @return Security protocol. The possible values are `PLAINTEXT`, `SASL_PLAINTEXT`, `SASL_SSL` and `SSL`.
      * 
      */
     private String securityProtocol;
     /**
-     * @return PEM-encoded CA certificate. Example: `-----BEGIN CERTIFICATE-----
+     * @return PEM-encoded CA certificate. Maximum length: `16384`. Example: `-----BEGIN CERTIFICATE-----
      * ...
      * -----END CERTIFICATE-----
      * `.
@@ -46,7 +46,7 @@ public final class ServiceIntegrationEndpointExternalKafkaUserConfig {
      */
     private @Nullable String sslCaCert;
     /**
-     * @return PEM-encoded client certificate. Example: `-----BEGIN CERTIFICATE-----
+     * @return PEM-encoded client certificate. Maximum length: `16384`. Example: `-----BEGIN CERTIFICATE-----
      * ...
      * -----END CERTIFICATE-----
      * `.
@@ -54,7 +54,7 @@ public final class ServiceIntegrationEndpointExternalKafkaUserConfig {
      */
     private @Nullable String sslClientCert;
     /**
-     * @return PEM-encoded client key. Example: `-----BEGIN PRIVATE KEY-----
+     * @return PEM-encoded client key. Maximum length: `16384`. Example: `-----BEGIN PRIVATE KEY-----
      * ...
      * -----END PRIVATE KEY-----
      * `.
@@ -62,49 +62,49 @@ public final class ServiceIntegrationEndpointExternalKafkaUserConfig {
      */
     private @Nullable String sslClientKey;
     /**
-     * @return Enum: `https`. The endpoint identification algorithm to validate server hostname using server certificate.
+     * @return The endpoint identification algorithm to validate server hostname using server certificate. The possible value is `https`.
      * 
      */
     private @Nullable String sslEndpointIdentificationAlgorithm;
 
     private ServiceIntegrationEndpointExternalKafkaUserConfig() {}
     /**
-     * @return Bootstrap servers. Example: `10.0.0.1:9092,10.0.0.2:9092`.
+     * @return Bootstrap servers. Length must be between `3` and `256`. Example: `10.0.0.1:9092,10.0.0.2:9092`.
      * 
      */
     public String bootstrapServers() {
         return this.bootstrapServers;
     }
     /**
-     * @return Enum: `PLAIN`, `SCRAM-SHA-256`, `SCRAM-SHA-512`. SASL mechanism used for connections to the Kafka server.
+     * @return SASL mechanism used for connections to the Kafka server. The possible values are `PLAIN`, `SCRAM-SHA-256` and `SCRAM-SHA-512`.
      * 
      */
     public Optional<String> saslMechanism() {
         return Optional.ofNullable(this.saslMechanism);
     }
     /**
-     * @return Password for SASL PLAIN mechanism in the Kafka server. Example: `admin`.
+     * @return Password for SASL PLAIN mechanism in the Kafka server. Length must be between `1` and `256`. Example: `admin`.
      * 
      */
     public Optional<String> saslPlainPassword() {
         return Optional.ofNullable(this.saslPlainPassword);
     }
     /**
-     * @return Username for SASL PLAIN mechanism in the Kafka server. Example: `admin`.
+     * @return Username for SASL PLAIN mechanism in the Kafka server. Length must be between `1` and `256`. Example: `admin`.
      * 
      */
     public Optional<String> saslPlainUsername() {
         return Optional.ofNullable(this.saslPlainUsername);
     }
     /**
-     * @return Enum: `PLAINTEXT`, `SASL_PLAINTEXT`, `SASL_SSL`, `SSL`. Security protocol.
+     * @return Security protocol. The possible values are `PLAINTEXT`, `SASL_PLAINTEXT`, `SASL_SSL` and `SSL`.
      * 
      */
     public String securityProtocol() {
         return this.securityProtocol;
     }
     /**
-     * @return PEM-encoded CA certificate. Example: `-----BEGIN CERTIFICATE-----
+     * @return PEM-encoded CA certificate. Maximum length: `16384`. Example: `-----BEGIN CERTIFICATE-----
      * ...
      * -----END CERTIFICATE-----
      * `.
@@ -114,7 +114,7 @@ public final class ServiceIntegrationEndpointExternalKafkaUserConfig {
         return Optional.ofNullable(this.sslCaCert);
     }
     /**
-     * @return PEM-encoded client certificate. Example: `-----BEGIN CERTIFICATE-----
+     * @return PEM-encoded client certificate. Maximum length: `16384`. Example: `-----BEGIN CERTIFICATE-----
      * ...
      * -----END CERTIFICATE-----
      * `.
@@ -124,7 +124,7 @@ public final class ServiceIntegrationEndpointExternalKafkaUserConfig {
         return Optional.ofNullable(this.sslClientCert);
     }
     /**
-     * @return PEM-encoded client key. Example: `-----BEGIN PRIVATE KEY-----
+     * @return PEM-encoded client key. Maximum length: `16384`. Example: `-----BEGIN PRIVATE KEY-----
      * ...
      * -----END PRIVATE KEY-----
      * `.
@@ -134,7 +134,7 @@ public final class ServiceIntegrationEndpointExternalKafkaUserConfig {
         return Optional.ofNullable(this.sslClientKey);
     }
     /**
-     * @return Enum: `https`. The endpoint identification algorithm to validate server hostname using server certificate.
+     * @return The endpoint identification algorithm to validate server hostname using server certificate. The possible value is `https`.
      * 
      */
     public Optional<String> sslEndpointIdentificationAlgorithm() {

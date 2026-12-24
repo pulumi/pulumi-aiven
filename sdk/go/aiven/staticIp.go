@@ -12,7 +12,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// The StaticIp resource allows the creation and deletion of static ips. Please note that once a static ip is in the 'assigned' state it is bound to the node it is assigned to and cannot be deleted or disassociated until the node is recycled. Plans that would delete static ips that are in the assigned state will be blocked.
+// The `StaticIp` resource allows the creation and deletion of static ips. Please note that once a static ip is in the `assigned` state it is bound to the node it is assigned to and cannot be deleted or disassociated until the node is recycled. Plans that would delete static ips that are in the assigned state will be blocked.
 //
 // ## Example Usage
 //
@@ -28,59 +28,8 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			exampleOrganization, err := aiven.NewOrganization(ctx, "example", &aiven.OrganizationArgs{
-//				Name: pulumi.String("Aiven Ltd"),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			exampleOrganizationAddress, err := aiven.NewOrganizationAddress(ctx, "example", &aiven.OrganizationAddressArgs{
-//				OrganizationId: exampleOrganization.ID(),
-//				AddressLines: pulumi.StringArray{
-//					pulumi.String("Street 1"),
-//					pulumi.String("Street 2"),
-//				},
-//				City:        pulumi.String("Helsinki"),
-//				CountryCode: pulumi.String("FI"),
-//				Name:        pulumi.String("Aiven Oy"),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			exampleOrganizationBillingGroup, err := aiven.NewOrganizationBillingGroup(ctx, "example", &aiven.OrganizationBillingGroupArgs{
-//				PaymentMethod: &aiven.OrganizationBillingGroupPaymentMethodArgs{
-//					PaymentMethodId:   pulumi.String("pm4b1ff1ceeaa"),
-//					PaymentMethodType: pulumi.String("credit_card"),
-//				},
-//				BillingContactEmails: aiven.OrganizationBillingGroupBillingContactEmailArray{
-//					&aiven.OrganizationBillingGroupBillingContactEmailArgs{
-//						Email: pulumi.String("jane@example.com"),
-//					},
-//				},
-//				BillingEmails: aiven.OrganizationBillingGroupBillingEmailArray{
-//					&aiven.OrganizationBillingGroupBillingEmailArgs{
-//						Email: pulumi.String("jane@example.com"),
-//					},
-//				},
-//				OrganizationId:    exampleOrganization.ID(),
-//				BillingAddressId:  exampleOrganizationAddress.AddressId,
-//				ShippingAddressId: exampleOrganizationAddress.AddressId,
-//				BillingGroupName:  pulumi.String("Default billing group for the organization"),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			exampleOrganizationProject, err := aiven.NewOrganizationProject(ctx, "example", &aiven.OrganizationProjectArgs{
-//				OrganizationId: exampleOrganization.ID(),
-//				ProjectId:      pulumi.String("project-1"),
-//				BillingGroupId: exampleOrganizationBillingGroup.BillingGroupId,
-//				ParentId:       exampleOrganization.ID(),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			_, err = aiven.NewStaticIp(ctx, "example", &aiven.StaticIpArgs{
-//				Project:               exampleOrganizationProject.ProjectId,
+//			_, err := aiven.NewStaticIp(ctx, "example", &aiven.StaticIpArgs{
+//				Project:               pulumi.String("my-project"),
 //				CloudName:             pulumi.String("aws-eu-central-1"),
 //				TerminationProtection: pulumi.Bool(false),
 //			})
@@ -98,6 +47,8 @@ import (
 // ```sh
 // $ pulumi import aiven:index/staticIp:StaticIp example PROJECT/STATIC_IP_ADDRESS_ID
 // ```
+//
+// With Terraform 1.12 or later, you can also import using resource identity:
 type StaticIp struct {
 	pulumi.CustomResourceState
 

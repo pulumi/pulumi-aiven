@@ -55,7 +55,7 @@ public final class GetKafkaKafkaUserConfig {
      */
     private @Nullable Integer backupRetentionDays;
     /**
-     * @return Serve the web frontend using a custom CNAME pointing to the Aiven DNS name. When you set a custom domain for a service deployed in a VPC, the service certificate is only created for the public-* hostname and the custom domain. Example: `grafana.example.org`.
+     * @return Serve the web frontend using a custom CNAME pointing to the Aiven DNS name. When you set a custom domain for a service deployed in a VPC, the service certificate is only created for the `public-*` hostname and the custom domain. Example: `grafana.example.org`.
      * 
      */
     private @Nullable String customDomain;
@@ -70,7 +70,7 @@ public final class GetKafkaKafkaUserConfig {
      */
     private @Nullable GetKafkaKafkaUserConfigFollowerFetching followerFetching;
     /**
-     * @return Allow-list of HTTPS URLs used to validate GCP credentialSource requests for Kafka Connect.
+     * @return Allow-list of HTTPS URLs used to validate GCP `credentialSource` requests for Kafka Connect.
      * 
      */
     private @Nullable List<String> gcpAuthAllowedUrls;
@@ -123,12 +123,12 @@ public final class GetKafkaKafkaUserConfig {
      */
     private @Nullable List<GetKafkaKafkaUserConfigKafkaConnectPluginVersion> kafkaConnectPluginVersions;
     /**
-     * @return Configure external secret providers in order to reference external secrets in connector configuration. Currently Hashicorp Vault (provider: vault, auth_method: token) and AWS Secrets Manager (provider: aws, auth_method: credentials) are supported. Secrets can be referenced in connector config with ${&lt;provider_name&gt;:&lt;secret_path&gt;:&lt;key_name&gt;}
+     * @return Configure external secret providers in order to reference external secrets in connector configuration. Currently Hashicorp Vault (provider: vault, `authMethod`: token) and AWS Secrets Manager (provider: aws, `authMethod`: credentials) are supported. Secrets can be referenced in connector config with `${&lt;provider_name&gt;:&lt;secret_path&gt;:&lt;key_name&gt;}`
      * 
      */
     private @Nullable List<GetKafkaKafkaUserConfigKafkaConnectSecretProvider> kafkaConnectSecretProviders;
     /**
-     * @return Kafka Diskless configuration values
+     * @return When omitted on a new Inkless service, Diskless is enabled by default if the plan, project, cloud, Kafka version and node quota allow it. Set `enabled` explicitly to override
      * 
      */
     private @Nullable GetKafkaKafkaUserConfigKafkaDiskless kafkaDiskless;
@@ -173,7 +173,7 @@ public final class GetKafkaKafkaUserConfig {
      */
     private @Nullable Boolean letsencryptSaslPrivatelink;
     /**
-     * @return List of preferred zone IDs for service node placement. Nodes will be placed in these zones when available. If a specified zone is unavailable (e.g., due to capacity constraints), nodes will be placed in other available zones to maintain the configured number of zones for availability. Invalid zone IDs are rejected at configuration time. Zone IDs are cloud-specific: AWS uses zone IDs like `euc1-az1`, GCP uses zone names like `europe-west1-a`, and Azure uses `location/zone` format like `germanywestcentral/1`. If singleZone is enabled with an availability_zone, that setting takes precedence over preferred_zones. Changes take effect on next node recreation (e.g., maintenance or plan change). For eligible plans, nodes outside preferred zones are automatically rebalanced once per day.
+     * @return List of preferred zone IDs for service node placement. Nodes will be placed in these zones when available. If a specified zone is unavailable (e.g., due to capacity constraints), nodes will be placed in other available zones to maintain the configured number of zones for availability. Invalid zone IDs are rejected at configuration time. Zone IDs are cloud-specific: AWS uses zone IDs like `euc1-az1`, GCP uses zone names like `europe-west1-a`, and Azure uses `location/zone` format like `germanywestcentral/1`. If `singleZone` is enabled with an `availabilityZone`, that setting takes precedence over `preferredZones`. Changes take effect on next node recreation (e.g., maintenance or plan change). For eligible plans, nodes outside preferred zones are automatically rebalanced once per day.
      * 
      */
     private @Nullable List<String> preferredZones;
@@ -261,7 +261,7 @@ public final class GetKafkaKafkaUserConfig {
         return Optional.ofNullable(this.backupRetentionDays);
     }
     /**
-     * @return Serve the web frontend using a custom CNAME pointing to the Aiven DNS name. When you set a custom domain for a service deployed in a VPC, the service certificate is only created for the public-* hostname and the custom domain. Example: `grafana.example.org`.
+     * @return Serve the web frontend using a custom CNAME pointing to the Aiven DNS name. When you set a custom domain for a service deployed in a VPC, the service certificate is only created for the `public-*` hostname and the custom domain. Example: `grafana.example.org`.
      * 
      */
     public Optional<String> customDomain() {
@@ -282,7 +282,7 @@ public final class GetKafkaKafkaUserConfig {
         return Optional.ofNullable(this.followerFetching);
     }
     /**
-     * @return Allow-list of HTTPS URLs used to validate GCP credentialSource requests for Kafka Connect.
+     * @return Allow-list of HTTPS URLs used to validate GCP `credentialSource` requests for Kafka Connect.
      * 
      */
     public List<String> gcpAuthAllowedUrls() {
@@ -355,14 +355,14 @@ public final class GetKafkaKafkaUserConfig {
         return this.kafkaConnectPluginVersions == null ? List.of() : this.kafkaConnectPluginVersions;
     }
     /**
-     * @return Configure external secret providers in order to reference external secrets in connector configuration. Currently Hashicorp Vault (provider: vault, auth_method: token) and AWS Secrets Manager (provider: aws, auth_method: credentials) are supported. Secrets can be referenced in connector config with ${&lt;provider_name&gt;:&lt;secret_path&gt;:&lt;key_name&gt;}
+     * @return Configure external secret providers in order to reference external secrets in connector configuration. Currently Hashicorp Vault (provider: vault, `authMethod`: token) and AWS Secrets Manager (provider: aws, `authMethod`: credentials) are supported. Secrets can be referenced in connector config with `${&lt;provider_name&gt;:&lt;secret_path&gt;:&lt;key_name&gt;}`
      * 
      */
     public List<GetKafkaKafkaUserConfigKafkaConnectSecretProvider> kafkaConnectSecretProviders() {
         return this.kafkaConnectSecretProviders == null ? List.of() : this.kafkaConnectSecretProviders;
     }
     /**
-     * @return Kafka Diskless configuration values
+     * @return When omitted on a new Inkless service, Diskless is enabled by default if the plan, project, cloud, Kafka version and node quota allow it. Set `enabled` explicitly to override
      * 
      */
     public Optional<GetKafkaKafkaUserConfigKafkaDiskless> kafkaDiskless() {
@@ -425,7 +425,7 @@ public final class GetKafkaKafkaUserConfig {
         return Optional.ofNullable(this.letsencryptSaslPrivatelink);
     }
     /**
-     * @return List of preferred zone IDs for service node placement. Nodes will be placed in these zones when available. If a specified zone is unavailable (e.g., due to capacity constraints), nodes will be placed in other available zones to maintain the configured number of zones for availability. Invalid zone IDs are rejected at configuration time. Zone IDs are cloud-specific: AWS uses zone IDs like `euc1-az1`, GCP uses zone names like `europe-west1-a`, and Azure uses `location/zone` format like `germanywestcentral/1`. If singleZone is enabled with an availability_zone, that setting takes precedence over preferred_zones. Changes take effect on next node recreation (e.g., maintenance or plan change). For eligible plans, nodes outside preferred zones are automatically rebalanced once per day.
+     * @return List of preferred zone IDs for service node placement. Nodes will be placed in these zones when available. If a specified zone is unavailable (e.g., due to capacity constraints), nodes will be placed in other available zones to maintain the configured number of zones for availability. Invalid zone IDs are rejected at configuration time. Zone IDs are cloud-specific: AWS uses zone IDs like `euc1-az1`, GCP uses zone names like `europe-west1-a`, and Azure uses `location/zone` format like `germanywestcentral/1`. If `singleZone` is enabled with an `availabilityZone`, that setting takes precedence over `preferredZones`. Changes take effect on next node recreation (e.g., maintenance or plan change). For eligible plans, nodes outside preferred zones are automatically rebalanced once per day.
      * 
      */
     public List<String> preferredZones() {

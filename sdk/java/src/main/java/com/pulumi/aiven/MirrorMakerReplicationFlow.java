@@ -19,7 +19,7 @@ import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
- * Creates and manages an [Aiven for Apache Kafka® MirrorMaker 2](https://aiven.io/docs/products/kafka/kafka-mirrormaker) replication flow. If this resource is missing (for example, after a service power off), it&#39;s removed from the state and a new create plan is generated.
+ * Creates and manages an [Aiven for Apache Kafka® MirrorMaker 2](https://aiven.io/docs/products/kafka/kafka-mirrormaker) replication flow. If a refresh can&#39;t find this resource, it&#39;s removed from the state and a new create plan is generated.
  * 
  * ## Example Usage
  * 
@@ -95,6 +95,8 @@ import javax.annotation.Nullable;
  * $ pulumi import aiven:index/mirrorMakerReplicationFlow:MirrorMakerReplicationFlow example PROJECT/SERVICE_NAME/SOURCE_CLUSTER/TARGET_CLUSTER
  * ```
  * 
+ * With Terraform 1.12 or later, you can also import using resource identity:
+ * 
  */
 @ResourceType(type="aiven:index/mirrorMakerReplicationFlow:MirrorMakerReplicationFlow")
 public class MirrorMakerReplicationFlow extends com.pulumi.resources.CustomResource {
@@ -113,14 +115,14 @@ public class MirrorMakerReplicationFlow extends com.pulumi.resources.CustomResou
         return Codegen.optional(this.configPropertiesExcludes);
     }
     /**
-     * Adds a diskless_az= hint to the replication flow&#39;s Kafka client.id so that diskless Kafka clusters serve the flow from brokers in the same availability zone.
+     * Adds a `diskless_az=` hint to the replication flow&#39;s Kafka `client.id` so that diskless Kafka clusters serve the flow from brokers in the same availability zone.
      * 
      */
     @Export(name="disklessAzEnabled", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> disklessAzEnabled;
 
     /**
-     * @return Adds a diskless_az= hint to the replication flow&#39;s Kafka client.id so that diskless Kafka clusters serve the flow from brokers in the same availability zone.
+     * @return Adds a `diskless_az=` hint to the replication flow&#39;s Kafka `client.id` so that diskless Kafka clusters serve the flow from brokers in the same availability zone.
      * 
      */
     public Output<Boolean> disklessAzEnabled() {

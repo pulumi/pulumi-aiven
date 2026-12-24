@@ -41,14 +41,14 @@ public final class GetOrganizationUserGroupListPlainArgs extends com.pulumi.reso
     }
 
     /**
-     * User Groups.
+     * User Groups
      * 
      */
     @Import(name="userGroups")
     private @Nullable List<GetOrganizationUserGroupListUserGroup> userGroups;
 
     /**
-     * @return User Groups.
+     * @return User Groups
      * 
      */
     public Optional<List<GetOrganizationUserGroupListUserGroup>> userGroups() {
@@ -98,7 +98,7 @@ public final class GetOrganizationUserGroupListPlainArgs extends com.pulumi.reso
         }
 
         /**
-         * @param userGroups User Groups.
+         * @param userGroups User Groups
          * 
          * @return builder
          * 
@@ -109,7 +109,7 @@ public final class GetOrganizationUserGroupListPlainArgs extends com.pulumi.reso
         }
 
         /**
-         * @param userGroups User Groups.
+         * @param userGroups User Groups
          * 
          * @return builder
          * 

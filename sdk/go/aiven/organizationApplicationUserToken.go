@@ -63,20 +63,22 @@ import (
 // ```sh
 // $ pulumi import aiven:index/organizationApplicationUserToken:OrganizationApplicationUserToken example ORGANIZATION_ID/USER_ID/TOKEN_PREFIX
 // ```
+//
+// With Terraform 1.12 or later, you can also import using resource identity:
 type OrganizationApplicationUserToken struct {
 	pulumi.CustomResourceState
 
 	// Create Time.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
-	// True for tokens explicitly created via the accessTokens API, false for tokens created via login.
+	// True for tokens explicitly created via the `accessTokens` API, false for tokens created via login.
 	CreatedManually pulumi.BoolOutput `pulumi:"createdManually"`
-	// true if API request was made with this access token.
+	// True if API request was made with this access token.
 	CurrentlyActive pulumi.BoolOutput `pulumi:"currentlyActive"`
 	// Description. Maximum length: `1000`. Changing this property forces recreation of the resource.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
 	// Timestamp when the access token will expire unless extended, if ever.
 	ExpiryTime pulumi.StringOutput `pulumi:"expiryTime"`
-	// Extend token expiration time when token is used. Only applicable if max*age*seconds is specified. The default value is `false`. Changing this property forces recreation of the resource.
+	// Extend token expiration time when token is used. Only applicable if `maxAgeSeconds` is specified. The default value is `false`. Changing this property forces recreation of the resource.
 	ExtendWhenUsed pulumi.BoolOutput `pulumi:"extendWhenUsed"`
 	// Full Token.
 	FullToken pulumi.StringOutput `pulumi:"fullToken"`
@@ -90,7 +92,7 @@ type OrganizationApplicationUserToken struct {
 	LastUserAgent pulumi.StringOutput `pulumi:"lastUserAgent"`
 	// Human readable user agent string of the client that last used the token in case user agent is known.
 	LastUserAgentHumanReadable pulumi.StringOutput `pulumi:"lastUserAgentHumanReadable"`
-	// Time the token remains valid since creation (or since last use if extend*when*used is true). Value must be between `600` and `315360000`. Changing this property forces recreation of the resource.
+	// Time the token remains valid since creation (or since last use if `extendWhenUsed` is true). Value must be between `600` and `315360000`. Changing this property forces recreation of the resource.
 	MaxAgeSeconds pulumi.IntPtrOutput `pulumi:"maxAgeSeconds"`
 	// ID of an organization. Changing this property forces recreation of the resource.
 	OrganizationId pulumi.StringOutput `pulumi:"organizationId"`
@@ -145,15 +147,15 @@ func GetOrganizationApplicationUserToken(ctx *pulumi.Context,
 type organizationApplicationUserTokenState struct {
 	// Create Time.
 	CreateTime *string `pulumi:"createTime"`
-	// True for tokens explicitly created via the accessTokens API, false for tokens created via login.
+	// True for tokens explicitly created via the `accessTokens` API, false for tokens created via login.
 	CreatedManually *bool `pulumi:"createdManually"`
-	// true if API request was made with this access token.
+	// True if API request was made with this access token.
 	CurrentlyActive *bool `pulumi:"currentlyActive"`
 	// Description. Maximum length: `1000`. Changing this property forces recreation of the resource.
 	Description *string `pulumi:"description"`
 	// Timestamp when the access token will expire unless extended, if ever.
 	ExpiryTime *string `pulumi:"expiryTime"`
-	// Extend token expiration time when token is used. Only applicable if max*age*seconds is specified. The default value is `false`. Changing this property forces recreation of the resource.
+	// Extend token expiration time when token is used. Only applicable if `maxAgeSeconds` is specified. The default value is `false`. Changing this property forces recreation of the resource.
 	ExtendWhenUsed *bool `pulumi:"extendWhenUsed"`
 	// Full Token.
 	FullToken *string `pulumi:"fullToken"`
@@ -167,7 +169,7 @@ type organizationApplicationUserTokenState struct {
 	LastUserAgent *string `pulumi:"lastUserAgent"`
 	// Human readable user agent string of the client that last used the token in case user agent is known.
 	LastUserAgentHumanReadable *string `pulumi:"lastUserAgentHumanReadable"`
-	// Time the token remains valid since creation (or since last use if extend*when*used is true). Value must be between `600` and `315360000`. Changing this property forces recreation of the resource.
+	// Time the token remains valid since creation (or since last use if `extendWhenUsed` is true). Value must be between `600` and `315360000`. Changing this property forces recreation of the resource.
 	MaxAgeSeconds *int `pulumi:"maxAgeSeconds"`
 	// ID of an organization. Changing this property forces recreation of the resource.
 	OrganizationId *string `pulumi:"organizationId"`
@@ -183,15 +185,15 @@ type organizationApplicationUserTokenState struct {
 type OrganizationApplicationUserTokenState struct {
 	// Create Time.
 	CreateTime pulumi.StringPtrInput
-	// True for tokens explicitly created via the accessTokens API, false for tokens created via login.
+	// True for tokens explicitly created via the `accessTokens` API, false for tokens created via login.
 	CreatedManually pulumi.BoolPtrInput
-	// true if API request was made with this access token.
+	// True if API request was made with this access token.
 	CurrentlyActive pulumi.BoolPtrInput
 	// Description. Maximum length: `1000`. Changing this property forces recreation of the resource.
 	Description pulumi.StringPtrInput
 	// Timestamp when the access token will expire unless extended, if ever.
 	ExpiryTime pulumi.StringPtrInput
-	// Extend token expiration time when token is used. Only applicable if max*age*seconds is specified. The default value is `false`. Changing this property forces recreation of the resource.
+	// Extend token expiration time when token is used. Only applicable if `maxAgeSeconds` is specified. The default value is `false`. Changing this property forces recreation of the resource.
 	ExtendWhenUsed pulumi.BoolPtrInput
 	// Full Token.
 	FullToken pulumi.StringPtrInput
@@ -205,7 +207,7 @@ type OrganizationApplicationUserTokenState struct {
 	LastUserAgent pulumi.StringPtrInput
 	// Human readable user agent string of the client that last used the token in case user agent is known.
 	LastUserAgentHumanReadable pulumi.StringPtrInput
-	// Time the token remains valid since creation (or since last use if extend*when*used is true). Value must be between `600` and `315360000`. Changing this property forces recreation of the resource.
+	// Time the token remains valid since creation (or since last use if `extendWhenUsed` is true). Value must be between `600` and `315360000`. Changing this property forces recreation of the resource.
 	MaxAgeSeconds pulumi.IntPtrInput
 	// ID of an organization. Changing this property forces recreation of the resource.
 	OrganizationId pulumi.StringPtrInput
@@ -231,11 +233,11 @@ func OrganizationApplicationUserTokenExists(ctx *pulumi.Context,
 type organizationApplicationUserTokenArgs struct {
 	// Description. Maximum length: `1000`. Changing this property forces recreation of the resource.
 	Description *string `pulumi:"description"`
-	// Extend token expiration time when token is used. Only applicable if max*age*seconds is specified. The default value is `false`. Changing this property forces recreation of the resource.
+	// Extend token expiration time when token is used. Only applicable if `maxAgeSeconds` is specified. The default value is `false`. Changing this property forces recreation of the resource.
 	ExtendWhenUsed *bool `pulumi:"extendWhenUsed"`
 	// List of allowed IP ranges. Changing this property forces recreation of the resource.
 	IpAllowlists []string `pulumi:"ipAllowlists"`
-	// Time the token remains valid since creation (or since last use if extend*when*used is true). Value must be between `600` and `315360000`. Changing this property forces recreation of the resource.
+	// Time the token remains valid since creation (or since last use if `extendWhenUsed` is true). Value must be between `600` and `315360000`. Changing this property forces recreation of the resource.
 	MaxAgeSeconds *int `pulumi:"maxAgeSeconds"`
 	// ID of an organization. Changing this property forces recreation of the resource.
 	OrganizationId string `pulumi:"organizationId"`
@@ -250,11 +252,11 @@ type organizationApplicationUserTokenArgs struct {
 type OrganizationApplicationUserTokenArgs struct {
 	// Description. Maximum length: `1000`. Changing this property forces recreation of the resource.
 	Description pulumi.StringPtrInput
-	// Extend token expiration time when token is used. Only applicable if max*age*seconds is specified. The default value is `false`. Changing this property forces recreation of the resource.
+	// Extend token expiration time when token is used. Only applicable if `maxAgeSeconds` is specified. The default value is `false`. Changing this property forces recreation of the resource.
 	ExtendWhenUsed pulumi.BoolPtrInput
 	// List of allowed IP ranges. Changing this property forces recreation of the resource.
 	IpAllowlists pulumi.StringArrayInput
-	// Time the token remains valid since creation (or since last use if extend*when*used is true). Value must be between `600` and `315360000`. Changing this property forces recreation of the resource.
+	// Time the token remains valid since creation (or since last use if `extendWhenUsed` is true). Value must be between `600` and `315360000`. Changing this property forces recreation of the resource.
 	MaxAgeSeconds pulumi.IntPtrInput
 	// ID of an organization. Changing this property forces recreation of the resource.
 	OrganizationId pulumi.StringInput
@@ -357,12 +359,12 @@ func (o OrganizationApplicationUserTokenOutput) CreateTime() pulumi.StringOutput
 	return o.ApplyT(func(v *OrganizationApplicationUserToken) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// True for tokens explicitly created via the accessTokens API, false for tokens created via login.
+// True for tokens explicitly created via the `accessTokens` API, false for tokens created via login.
 func (o OrganizationApplicationUserTokenOutput) CreatedManually() pulumi.BoolOutput {
 	return o.ApplyT(func(v *OrganizationApplicationUserToken) pulumi.BoolOutput { return v.CreatedManually }).(pulumi.BoolOutput)
 }
 
-// true if API request was made with this access token.
+// True if API request was made with this access token.
 func (o OrganizationApplicationUserTokenOutput) CurrentlyActive() pulumi.BoolOutput {
 	return o.ApplyT(func(v *OrganizationApplicationUserToken) pulumi.BoolOutput { return v.CurrentlyActive }).(pulumi.BoolOutput)
 }
@@ -377,7 +379,7 @@ func (o OrganizationApplicationUserTokenOutput) ExpiryTime() pulumi.StringOutput
 	return o.ApplyT(func(v *OrganizationApplicationUserToken) pulumi.StringOutput { return v.ExpiryTime }).(pulumi.StringOutput)
 }
 
-// Extend token expiration time when token is used. Only applicable if max*age*seconds is specified. The default value is `false`. Changing this property forces recreation of the resource.
+// Extend token expiration time when token is used. Only applicable if `maxAgeSeconds` is specified. The default value is `false`. Changing this property forces recreation of the resource.
 func (o OrganizationApplicationUserTokenOutput) ExtendWhenUsed() pulumi.BoolOutput {
 	return o.ApplyT(func(v *OrganizationApplicationUserToken) pulumi.BoolOutput { return v.ExtendWhenUsed }).(pulumi.BoolOutput)
 }
@@ -412,7 +414,7 @@ func (o OrganizationApplicationUserTokenOutput) LastUserAgentHumanReadable() pul
 	return o.ApplyT(func(v *OrganizationApplicationUserToken) pulumi.StringOutput { return v.LastUserAgentHumanReadable }).(pulumi.StringOutput)
 }
 
-// Time the token remains valid since creation (or since last use if extend*when*used is true). Value must be between `600` and `315360000`. Changing this property forces recreation of the resource.
+// Time the token remains valid since creation (or since last use if `extendWhenUsed` is true). Value must be between `600` and `315360000`. Changing this property forces recreation of the resource.
 func (o OrganizationApplicationUserTokenOutput) MaxAgeSeconds() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *OrganizationApplicationUserToken) pulumi.IntPtrOutput { return v.MaxAgeSeconds }).(pulumi.IntPtrOutput)
 }

@@ -12,14 +12,14 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetClickhouseClickhouseUserConfigServerSettings {
     /**
-     * @return Fraction of total server memory allocated to the vector similarity index cache. 0 disables the cache. Default is 0.07 (7% of server memory). Only effective on ClickHouse 25.8+. Default: `0.07`.
+     * @return Fraction of total server memory allocated to the vector similarity index cache. 0 disables the cache. Default is `0.07` (7% of server memory). Only effective on ClickHouse 25.8+. Default: `0.07`.
      * 
      */
     private @Nullable Double vectorSimilarityIndexCacheSize;
 
     private GetClickhouseClickhouseUserConfigServerSettings() {}
     /**
-     * @return Fraction of total server memory allocated to the vector similarity index cache. 0 disables the cache. Default is 0.07 (7% of server memory). Only effective on ClickHouse 25.8+. Default: `0.07`.
+     * @return Fraction of total server memory allocated to the vector similarity index cache. 0 disables the cache. Default is `0.07` (7% of server memory). Only effective on ClickHouse 25.8+. Default: `0.07`.
      * 
      */
     public Optional<Double> vectorSimilarityIndexCacheSize() {

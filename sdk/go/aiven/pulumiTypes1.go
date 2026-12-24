@@ -13,1812 +13,6 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
-type GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThreshold struct {
-	// Debug threshold for total request took time. The value should be in the form count and unit, where unit one of (s,m,h,d,nanos,ms,micros) or -1. Default is -1.
-	Debug *string `pulumi:"debug"`
-	// Info threshold for total request took time. The value should be in the form count and unit, where unit one of (s,m,h,d,nanos,ms,micros) or -1. Default is -1.
-	Info *string `pulumi:"info"`
-	// Trace threshold for total request took time. The value should be in the form count and unit, where unit one of (s,m,h,d,nanos,ms,micros) or -1. Default is -1.
-	Trace *string `pulumi:"trace"`
-	// Warning threshold for total request took time. The value should be in the form count and unit, where unit one of (s,m,h,d,nanos,ms,micros) or -1. Default is -1.
-	Warn *string `pulumi:"warn"`
-}
-
-// GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdInput is an input type that accepts GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdArgs and GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdOutput values.
-// You can construct a concrete instance of `GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdInput` via:
-//
-//	GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdArgs{...}
-type GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdInput interface {
-	pulumi.Input
-
-	ToGetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdOutput() GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdOutput
-	ToGetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdOutputWithContext(context.Context) GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdOutput
-}
-
-type GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdArgs struct {
-	// Debug threshold for total request took time. The value should be in the form count and unit, where unit one of (s,m,h,d,nanos,ms,micros) or -1. Default is -1.
-	Debug pulumi.StringPtrInput `pulumi:"debug"`
-	// Info threshold for total request took time. The value should be in the form count and unit, where unit one of (s,m,h,d,nanos,ms,micros) or -1. Default is -1.
-	Info pulumi.StringPtrInput `pulumi:"info"`
-	// Trace threshold for total request took time. The value should be in the form count and unit, where unit one of (s,m,h,d,nanos,ms,micros) or -1. Default is -1.
-	Trace pulumi.StringPtrInput `pulumi:"trace"`
-	// Warning threshold for total request took time. The value should be in the form count and unit, where unit one of (s,m,h,d,nanos,ms,micros) or -1. Default is -1.
-	Warn pulumi.StringPtrInput `pulumi:"warn"`
-}
-
-func (GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThreshold)(nil)).Elem()
-}
-
-func (i GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdArgs) ToGetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdOutput() GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdOutput {
-	return i.ToGetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdOutputWithContext(context.Background())
-}
-
-func (i GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdArgs) ToGetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdOutputWithContext(ctx context.Context) GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdOutput)
-}
-
-func (i GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdArgs) ToGetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdPtrOutput() GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdPtrOutput {
-	return i.ToGetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdPtrOutputWithContext(context.Background())
-}
-
-func (i GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdArgs) ToGetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdPtrOutputWithContext(ctx context.Context) GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdOutput).ToGetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdPtrOutputWithContext(ctx)
-}
-
-// GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdPtrInput is an input type that accepts GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdArgs, GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdPtr and GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdPtrOutput values.
-// You can construct a concrete instance of `GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdPtrInput` via:
-//
-//	        GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdArgs{...}
-//
-//	or:
-//
-//	        nil
-type GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdPtrInput interface {
-	pulumi.Input
-
-	ToGetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdPtrOutput() GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdPtrOutput
-	ToGetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdPtrOutputWithContext(context.Context) GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdPtrOutput
-}
-
-type getOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdPtrType GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdArgs
-
-func GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdPtr(v *GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdArgs) GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdPtrInput {
-	return (*getOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdPtrType)(v)
-}
-
-func (*getOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThreshold)(nil)).Elem()
-}
-
-func (i *getOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdPtrType) ToGetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdPtrOutput() GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdPtrOutput {
-	return i.ToGetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdPtrOutputWithContext(context.Background())
-}
-
-func (i *getOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdPtrType) ToGetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdPtrOutputWithContext(ctx context.Context) GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdPtrOutput)
-}
-
-type GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdOutput struct{ *pulumi.OutputState }
-
-func (GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThreshold)(nil)).Elem()
-}
-
-func (o GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdOutput) ToGetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdOutput() GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdOutput {
-	return o
-}
-
-func (o GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdOutput) ToGetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdOutputWithContext(ctx context.Context) GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdOutput {
-	return o
-}
-
-func (o GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdOutput) ToGetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdPtrOutput() GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdPtrOutput {
-	return o.ToGetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdPtrOutputWithContext(context.Background())
-}
-
-func (o GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdOutput) ToGetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdPtrOutputWithContext(ctx context.Context) GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThreshold) *GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThreshold {
-		return &v
-	}).(GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdPtrOutput)
-}
-
-// Debug threshold for total request took time. The value should be in the form count and unit, where unit one of (s,m,h,d,nanos,ms,micros) or -1. Default is -1.
-func (o GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdOutput) Debug() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThreshold) *string {
-		return v.Debug
-	}).(pulumi.StringPtrOutput)
-}
-
-// Info threshold for total request took time. The value should be in the form count and unit, where unit one of (s,m,h,d,nanos,ms,micros) or -1. Default is -1.
-func (o GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdOutput) Info() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThreshold) *string {
-		return v.Info
-	}).(pulumi.StringPtrOutput)
-}
-
-// Trace threshold for total request took time. The value should be in the form count and unit, where unit one of (s,m,h,d,nanos,ms,micros) or -1. Default is -1.
-func (o GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdOutput) Trace() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThreshold) *string {
-		return v.Trace
-	}).(pulumi.StringPtrOutput)
-}
-
-// Warning threshold for total request took time. The value should be in the form count and unit, where unit one of (s,m,h,d,nanos,ms,micros) or -1. Default is -1.
-func (o GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdOutput) Warn() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThreshold) *string {
-		return v.Warn
-	}).(pulumi.StringPtrOutput)
-}
-
-type GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdPtrOutput struct{ *pulumi.OutputState }
-
-func (GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThreshold)(nil)).Elem()
-}
-
-func (o GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdPtrOutput) ToGetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdPtrOutput() GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdPtrOutput {
-	return o
-}
-
-func (o GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdPtrOutput) ToGetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdPtrOutputWithContext(ctx context.Context) GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdPtrOutput {
-	return o
-}
-
-func (o GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdPtrOutput) Elem() GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdOutput {
-	return o.ApplyT(func(v *GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThreshold) GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThreshold {
-		if v != nil {
-			return *v
-		}
-		var ret GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThreshold
-		return ret
-	}).(GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdOutput)
-}
-
-// Debug threshold for total request took time. The value should be in the form count and unit, where unit one of (s,m,h,d,nanos,ms,micros) or -1. Default is -1.
-func (o GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdPtrOutput) Debug() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThreshold) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Debug
-	}).(pulumi.StringPtrOutput)
-}
-
-// Info threshold for total request took time. The value should be in the form count and unit, where unit one of (s,m,h,d,nanos,ms,micros) or -1. Default is -1.
-func (o GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdPtrOutput) Info() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThreshold) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Info
-	}).(pulumi.StringPtrOutput)
-}
-
-// Trace threshold for total request took time. The value should be in the form count and unit, where unit one of (s,m,h,d,nanos,ms,micros) or -1. Default is -1.
-func (o GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdPtrOutput) Trace() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThreshold) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Trace
-	}).(pulumi.StringPtrOutput)
-}
-
-// Warning threshold for total request took time. The value should be in the form count and unit, where unit one of (s,m,h,d,nanos,ms,micros) or -1. Default is -1.
-func (o GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdPtrOutput) Warn() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThreshold) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Warn
-	}).(pulumi.StringPtrOutput)
-}
-
-type GetOpenSearchOpensearchUserConfigOpensearchDashboards struct {
-	// Enable or disable OpenSearch Dashboards. Default: `true`.
-	Enabled *bool `pulumi:"enabled"`
-	// Limits the maximum amount of memory (in MiB) the OpenSearch Dashboards process can use. This sets the maxOldSpaceSize option of the nodejs running the OpenSearch Dashboards. Note: the memory reserved by OpenSearch Dashboards is not available for OpenSearch. Default: `128`.
-	MaxOldSpaceSize *int `pulumi:"maxOldSpaceSize"`
-	// Enable or disable multiple data sources in OpenSearch Dashboards. Default: `true`.
-	MultipleDataSourceEnabled *bool `pulumi:"multipleDataSourceEnabled"`
-	// Timeout in milliseconds for requests made by OpenSearch Dashboards towards OpenSearch. Default: `30000`.
-	OpensearchRequestTimeout *int `pulumi:"opensearchRequestTimeout"`
-	// Determines whether the session TTL resets (is “kept alive”) on each user activity. Optional. Default is true. Default: `true`.
-	SessionKeepalive *bool `pulumi:"sessionKeepalive"`
-	// Defines the time-to-live (TTL) for user sessions. The value should be a time value with unit, e.g. 1m, 5s, 1h, 3d, 100ms. Default is 1 hour. Default: `1h`.
-	SessionTtl *string `pulumi:"sessionTtl"`
-}
-
-// GetOpenSearchOpensearchUserConfigOpensearchDashboardsInput is an input type that accepts GetOpenSearchOpensearchUserConfigOpensearchDashboardsArgs and GetOpenSearchOpensearchUserConfigOpensearchDashboardsOutput values.
-// You can construct a concrete instance of `GetOpenSearchOpensearchUserConfigOpensearchDashboardsInput` via:
-//
-//	GetOpenSearchOpensearchUserConfigOpensearchDashboardsArgs{...}
-type GetOpenSearchOpensearchUserConfigOpensearchDashboardsInput interface {
-	pulumi.Input
-
-	ToGetOpenSearchOpensearchUserConfigOpensearchDashboardsOutput() GetOpenSearchOpensearchUserConfigOpensearchDashboardsOutput
-	ToGetOpenSearchOpensearchUserConfigOpensearchDashboardsOutputWithContext(context.Context) GetOpenSearchOpensearchUserConfigOpensearchDashboardsOutput
-}
-
-type GetOpenSearchOpensearchUserConfigOpensearchDashboardsArgs struct {
-	// Enable or disable OpenSearch Dashboards. Default: `true`.
-	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
-	// Limits the maximum amount of memory (in MiB) the OpenSearch Dashboards process can use. This sets the maxOldSpaceSize option of the nodejs running the OpenSearch Dashboards. Note: the memory reserved by OpenSearch Dashboards is not available for OpenSearch. Default: `128`.
-	MaxOldSpaceSize pulumi.IntPtrInput `pulumi:"maxOldSpaceSize"`
-	// Enable or disable multiple data sources in OpenSearch Dashboards. Default: `true`.
-	MultipleDataSourceEnabled pulumi.BoolPtrInput `pulumi:"multipleDataSourceEnabled"`
-	// Timeout in milliseconds for requests made by OpenSearch Dashboards towards OpenSearch. Default: `30000`.
-	OpensearchRequestTimeout pulumi.IntPtrInput `pulumi:"opensearchRequestTimeout"`
-	// Determines whether the session TTL resets (is “kept alive”) on each user activity. Optional. Default is true. Default: `true`.
-	SessionKeepalive pulumi.BoolPtrInput `pulumi:"sessionKeepalive"`
-	// Defines the time-to-live (TTL) for user sessions. The value should be a time value with unit, e.g. 1m, 5s, 1h, 3d, 100ms. Default is 1 hour. Default: `1h`.
-	SessionTtl pulumi.StringPtrInput `pulumi:"sessionTtl"`
-}
-
-func (GetOpenSearchOpensearchUserConfigOpensearchDashboardsArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetOpenSearchOpensearchUserConfigOpensearchDashboards)(nil)).Elem()
-}
-
-func (i GetOpenSearchOpensearchUserConfigOpensearchDashboardsArgs) ToGetOpenSearchOpensearchUserConfigOpensearchDashboardsOutput() GetOpenSearchOpensearchUserConfigOpensearchDashboardsOutput {
-	return i.ToGetOpenSearchOpensearchUserConfigOpensearchDashboardsOutputWithContext(context.Background())
-}
-
-func (i GetOpenSearchOpensearchUserConfigOpensearchDashboardsArgs) ToGetOpenSearchOpensearchUserConfigOpensearchDashboardsOutputWithContext(ctx context.Context) GetOpenSearchOpensearchUserConfigOpensearchDashboardsOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetOpenSearchOpensearchUserConfigOpensearchDashboardsOutput)
-}
-
-func (i GetOpenSearchOpensearchUserConfigOpensearchDashboardsArgs) ToGetOpenSearchOpensearchUserConfigOpensearchDashboardsPtrOutput() GetOpenSearchOpensearchUserConfigOpensearchDashboardsPtrOutput {
-	return i.ToGetOpenSearchOpensearchUserConfigOpensearchDashboardsPtrOutputWithContext(context.Background())
-}
-
-func (i GetOpenSearchOpensearchUserConfigOpensearchDashboardsArgs) ToGetOpenSearchOpensearchUserConfigOpensearchDashboardsPtrOutputWithContext(ctx context.Context) GetOpenSearchOpensearchUserConfigOpensearchDashboardsPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetOpenSearchOpensearchUserConfigOpensearchDashboardsOutput).ToGetOpenSearchOpensearchUserConfigOpensearchDashboardsPtrOutputWithContext(ctx)
-}
-
-// GetOpenSearchOpensearchUserConfigOpensearchDashboardsPtrInput is an input type that accepts GetOpenSearchOpensearchUserConfigOpensearchDashboardsArgs, GetOpenSearchOpensearchUserConfigOpensearchDashboardsPtr and GetOpenSearchOpensearchUserConfigOpensearchDashboardsPtrOutput values.
-// You can construct a concrete instance of `GetOpenSearchOpensearchUserConfigOpensearchDashboardsPtrInput` via:
-//
-//	        GetOpenSearchOpensearchUserConfigOpensearchDashboardsArgs{...}
-//
-//	or:
-//
-//	        nil
-type GetOpenSearchOpensearchUserConfigOpensearchDashboardsPtrInput interface {
-	pulumi.Input
-
-	ToGetOpenSearchOpensearchUserConfigOpensearchDashboardsPtrOutput() GetOpenSearchOpensearchUserConfigOpensearchDashboardsPtrOutput
-	ToGetOpenSearchOpensearchUserConfigOpensearchDashboardsPtrOutputWithContext(context.Context) GetOpenSearchOpensearchUserConfigOpensearchDashboardsPtrOutput
-}
-
-type getOpenSearchOpensearchUserConfigOpensearchDashboardsPtrType GetOpenSearchOpensearchUserConfigOpensearchDashboardsArgs
-
-func GetOpenSearchOpensearchUserConfigOpensearchDashboardsPtr(v *GetOpenSearchOpensearchUserConfigOpensearchDashboardsArgs) GetOpenSearchOpensearchUserConfigOpensearchDashboardsPtrInput {
-	return (*getOpenSearchOpensearchUserConfigOpensearchDashboardsPtrType)(v)
-}
-
-func (*getOpenSearchOpensearchUserConfigOpensearchDashboardsPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**GetOpenSearchOpensearchUserConfigOpensearchDashboards)(nil)).Elem()
-}
-
-func (i *getOpenSearchOpensearchUserConfigOpensearchDashboardsPtrType) ToGetOpenSearchOpensearchUserConfigOpensearchDashboardsPtrOutput() GetOpenSearchOpensearchUserConfigOpensearchDashboardsPtrOutput {
-	return i.ToGetOpenSearchOpensearchUserConfigOpensearchDashboardsPtrOutputWithContext(context.Background())
-}
-
-func (i *getOpenSearchOpensearchUserConfigOpensearchDashboardsPtrType) ToGetOpenSearchOpensearchUserConfigOpensearchDashboardsPtrOutputWithContext(ctx context.Context) GetOpenSearchOpensearchUserConfigOpensearchDashboardsPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetOpenSearchOpensearchUserConfigOpensearchDashboardsPtrOutput)
-}
-
-type GetOpenSearchOpensearchUserConfigOpensearchDashboardsOutput struct{ *pulumi.OutputState }
-
-func (GetOpenSearchOpensearchUserConfigOpensearchDashboardsOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetOpenSearchOpensearchUserConfigOpensearchDashboards)(nil)).Elem()
-}
-
-func (o GetOpenSearchOpensearchUserConfigOpensearchDashboardsOutput) ToGetOpenSearchOpensearchUserConfigOpensearchDashboardsOutput() GetOpenSearchOpensearchUserConfigOpensearchDashboardsOutput {
-	return o
-}
-
-func (o GetOpenSearchOpensearchUserConfigOpensearchDashboardsOutput) ToGetOpenSearchOpensearchUserConfigOpensearchDashboardsOutputWithContext(ctx context.Context) GetOpenSearchOpensearchUserConfigOpensearchDashboardsOutput {
-	return o
-}
-
-func (o GetOpenSearchOpensearchUserConfigOpensearchDashboardsOutput) ToGetOpenSearchOpensearchUserConfigOpensearchDashboardsPtrOutput() GetOpenSearchOpensearchUserConfigOpensearchDashboardsPtrOutput {
-	return o.ToGetOpenSearchOpensearchUserConfigOpensearchDashboardsPtrOutputWithContext(context.Background())
-}
-
-func (o GetOpenSearchOpensearchUserConfigOpensearchDashboardsOutput) ToGetOpenSearchOpensearchUserConfigOpensearchDashboardsPtrOutputWithContext(ctx context.Context) GetOpenSearchOpensearchUserConfigOpensearchDashboardsPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetOpenSearchOpensearchUserConfigOpensearchDashboards) *GetOpenSearchOpensearchUserConfigOpensearchDashboards {
-		return &v
-	}).(GetOpenSearchOpensearchUserConfigOpensearchDashboardsPtrOutput)
-}
-
-// Enable or disable OpenSearch Dashboards. Default: `true`.
-func (o GetOpenSearchOpensearchUserConfigOpensearchDashboardsOutput) Enabled() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v GetOpenSearchOpensearchUserConfigOpensearchDashboards) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
-}
-
-// Limits the maximum amount of memory (in MiB) the OpenSearch Dashboards process can use. This sets the maxOldSpaceSize option of the nodejs running the OpenSearch Dashboards. Note: the memory reserved by OpenSearch Dashboards is not available for OpenSearch. Default: `128`.
-func (o GetOpenSearchOpensearchUserConfigOpensearchDashboardsOutput) MaxOldSpaceSize() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v GetOpenSearchOpensearchUserConfigOpensearchDashboards) *int { return v.MaxOldSpaceSize }).(pulumi.IntPtrOutput)
-}
-
-// Enable or disable multiple data sources in OpenSearch Dashboards. Default: `true`.
-func (o GetOpenSearchOpensearchUserConfigOpensearchDashboardsOutput) MultipleDataSourceEnabled() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v GetOpenSearchOpensearchUserConfigOpensearchDashboards) *bool {
-		return v.MultipleDataSourceEnabled
-	}).(pulumi.BoolPtrOutput)
-}
-
-// Timeout in milliseconds for requests made by OpenSearch Dashboards towards OpenSearch. Default: `30000`.
-func (o GetOpenSearchOpensearchUserConfigOpensearchDashboardsOutput) OpensearchRequestTimeout() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v GetOpenSearchOpensearchUserConfigOpensearchDashboards) *int { return v.OpensearchRequestTimeout }).(pulumi.IntPtrOutput)
-}
-
-// Determines whether the session TTL resets (is “kept alive”) on each user activity. Optional. Default is true. Default: `true`.
-func (o GetOpenSearchOpensearchUserConfigOpensearchDashboardsOutput) SessionKeepalive() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v GetOpenSearchOpensearchUserConfigOpensearchDashboards) *bool { return v.SessionKeepalive }).(pulumi.BoolPtrOutput)
-}
-
-// Defines the time-to-live (TTL) for user sessions. The value should be a time value with unit, e.g. 1m, 5s, 1h, 3d, 100ms. Default is 1 hour. Default: `1h`.
-func (o GetOpenSearchOpensearchUserConfigOpensearchDashboardsOutput) SessionTtl() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetOpenSearchOpensearchUserConfigOpensearchDashboards) *string { return v.SessionTtl }).(pulumi.StringPtrOutput)
-}
-
-type GetOpenSearchOpensearchUserConfigOpensearchDashboardsPtrOutput struct{ *pulumi.OutputState }
-
-func (GetOpenSearchOpensearchUserConfigOpensearchDashboardsPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**GetOpenSearchOpensearchUserConfigOpensearchDashboards)(nil)).Elem()
-}
-
-func (o GetOpenSearchOpensearchUserConfigOpensearchDashboardsPtrOutput) ToGetOpenSearchOpensearchUserConfigOpensearchDashboardsPtrOutput() GetOpenSearchOpensearchUserConfigOpensearchDashboardsPtrOutput {
-	return o
-}
-
-func (o GetOpenSearchOpensearchUserConfigOpensearchDashboardsPtrOutput) ToGetOpenSearchOpensearchUserConfigOpensearchDashboardsPtrOutputWithContext(ctx context.Context) GetOpenSearchOpensearchUserConfigOpensearchDashboardsPtrOutput {
-	return o
-}
-
-func (o GetOpenSearchOpensearchUserConfigOpensearchDashboardsPtrOutput) Elem() GetOpenSearchOpensearchUserConfigOpensearchDashboardsOutput {
-	return o.ApplyT(func(v *GetOpenSearchOpensearchUserConfigOpensearchDashboards) GetOpenSearchOpensearchUserConfigOpensearchDashboards {
-		if v != nil {
-			return *v
-		}
-		var ret GetOpenSearchOpensearchUserConfigOpensearchDashboards
-		return ret
-	}).(GetOpenSearchOpensearchUserConfigOpensearchDashboardsOutput)
-}
-
-// Enable or disable OpenSearch Dashboards. Default: `true`.
-func (o GetOpenSearchOpensearchUserConfigOpensearchDashboardsPtrOutput) Enabled() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v *GetOpenSearchOpensearchUserConfigOpensearchDashboards) *bool {
-		if v == nil {
-			return nil
-		}
-		return v.Enabled
-	}).(pulumi.BoolPtrOutput)
-}
-
-// Limits the maximum amount of memory (in MiB) the OpenSearch Dashboards process can use. This sets the maxOldSpaceSize option of the nodejs running the OpenSearch Dashboards. Note: the memory reserved by OpenSearch Dashboards is not available for OpenSearch. Default: `128`.
-func (o GetOpenSearchOpensearchUserConfigOpensearchDashboardsPtrOutput) MaxOldSpaceSize() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *GetOpenSearchOpensearchUserConfigOpensearchDashboards) *int {
-		if v == nil {
-			return nil
-		}
-		return v.MaxOldSpaceSize
-	}).(pulumi.IntPtrOutput)
-}
-
-// Enable or disable multiple data sources in OpenSearch Dashboards. Default: `true`.
-func (o GetOpenSearchOpensearchUserConfigOpensearchDashboardsPtrOutput) MultipleDataSourceEnabled() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v *GetOpenSearchOpensearchUserConfigOpensearchDashboards) *bool {
-		if v == nil {
-			return nil
-		}
-		return v.MultipleDataSourceEnabled
-	}).(pulumi.BoolPtrOutput)
-}
-
-// Timeout in milliseconds for requests made by OpenSearch Dashboards towards OpenSearch. Default: `30000`.
-func (o GetOpenSearchOpensearchUserConfigOpensearchDashboardsPtrOutput) OpensearchRequestTimeout() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *GetOpenSearchOpensearchUserConfigOpensearchDashboards) *int {
-		if v == nil {
-			return nil
-		}
-		return v.OpensearchRequestTimeout
-	}).(pulumi.IntPtrOutput)
-}
-
-// Determines whether the session TTL resets (is “kept alive”) on each user activity. Optional. Default is true. Default: `true`.
-func (o GetOpenSearchOpensearchUserConfigOpensearchDashboardsPtrOutput) SessionKeepalive() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v *GetOpenSearchOpensearchUserConfigOpensearchDashboards) *bool {
-		if v == nil {
-			return nil
-		}
-		return v.SessionKeepalive
-	}).(pulumi.BoolPtrOutput)
-}
-
-// Defines the time-to-live (TTL) for user sessions. The value should be a time value with unit, e.g. 1m, 5s, 1h, 3d, 100ms. Default is 1 hour. Default: `1h`.
-func (o GetOpenSearchOpensearchUserConfigOpensearchDashboardsPtrOutput) SessionTtl() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *GetOpenSearchOpensearchUserConfigOpensearchDashboards) *string {
-		if v == nil {
-			return nil
-		}
-		return v.SessionTtl
-	}).(pulumi.StringPtrOutput)
-}
-
-type GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarks struct {
-	// The flood stage watermark for disk usage. Example: `95`.
-	FloodStage int `pulumi:"floodStage"`
-	// The high watermark for disk usage. Example: `90`.
-	High int `pulumi:"high"`
-	// The low watermark for disk usage. Example: `85`.
-	Low int `pulumi:"low"`
-}
-
-// GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksInput is an input type that accepts GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksArgs and GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksOutput values.
-// You can construct a concrete instance of `GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksInput` via:
-//
-//	GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksArgs{...}
-type GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksInput interface {
-	pulumi.Input
-
-	ToGetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksOutput() GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksOutput
-	ToGetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksOutputWithContext(context.Context) GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksOutput
-}
-
-type GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksArgs struct {
-	// The flood stage watermark for disk usage. Example: `95`.
-	FloodStage pulumi.IntInput `pulumi:"floodStage"`
-	// The high watermark for disk usage. Example: `90`.
-	High pulumi.IntInput `pulumi:"high"`
-	// The low watermark for disk usage. Example: `85`.
-	Low pulumi.IntInput `pulumi:"low"`
-}
-
-func (GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarks)(nil)).Elem()
-}
-
-func (i GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksArgs) ToGetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksOutput() GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksOutput {
-	return i.ToGetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksOutputWithContext(context.Background())
-}
-
-func (i GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksArgs) ToGetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksOutputWithContext(ctx context.Context) GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksOutput)
-}
-
-func (i GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksArgs) ToGetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksPtrOutput() GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksPtrOutput {
-	return i.ToGetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksPtrOutputWithContext(context.Background())
-}
-
-func (i GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksArgs) ToGetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksPtrOutputWithContext(ctx context.Context) GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksOutput).ToGetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksPtrOutputWithContext(ctx)
-}
-
-// GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksPtrInput is an input type that accepts GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksArgs, GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksPtr and GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksPtrOutput values.
-// You can construct a concrete instance of `GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksPtrInput` via:
-//
-//	        GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksArgs{...}
-//
-//	or:
-//
-//	        nil
-type GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksPtrInput interface {
-	pulumi.Input
-
-	ToGetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksPtrOutput() GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksPtrOutput
-	ToGetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksPtrOutputWithContext(context.Context) GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksPtrOutput
-}
-
-type getOpenSearchOpensearchUserConfigOpensearchDiskWatermarksPtrType GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksArgs
-
-func GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksPtr(v *GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksArgs) GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksPtrInput {
-	return (*getOpenSearchOpensearchUserConfigOpensearchDiskWatermarksPtrType)(v)
-}
-
-func (*getOpenSearchOpensearchUserConfigOpensearchDiskWatermarksPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarks)(nil)).Elem()
-}
-
-func (i *getOpenSearchOpensearchUserConfigOpensearchDiskWatermarksPtrType) ToGetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksPtrOutput() GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksPtrOutput {
-	return i.ToGetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksPtrOutputWithContext(context.Background())
-}
-
-func (i *getOpenSearchOpensearchUserConfigOpensearchDiskWatermarksPtrType) ToGetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksPtrOutputWithContext(ctx context.Context) GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksPtrOutput)
-}
-
-type GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksOutput struct{ *pulumi.OutputState }
-
-func (GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarks)(nil)).Elem()
-}
-
-func (o GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksOutput) ToGetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksOutput() GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksOutput {
-	return o
-}
-
-func (o GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksOutput) ToGetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksOutputWithContext(ctx context.Context) GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksOutput {
-	return o
-}
-
-func (o GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksOutput) ToGetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksPtrOutput() GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksPtrOutput {
-	return o.ToGetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksPtrOutputWithContext(context.Background())
-}
-
-func (o GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksOutput) ToGetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksPtrOutputWithContext(ctx context.Context) GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarks) *GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarks {
-		return &v
-	}).(GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksPtrOutput)
-}
-
-// The flood stage watermark for disk usage. Example: `95`.
-func (o GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksOutput) FloodStage() pulumi.IntOutput {
-	return o.ApplyT(func(v GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarks) int { return v.FloodStage }).(pulumi.IntOutput)
-}
-
-// The high watermark for disk usage. Example: `90`.
-func (o GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksOutput) High() pulumi.IntOutput {
-	return o.ApplyT(func(v GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarks) int { return v.High }).(pulumi.IntOutput)
-}
-
-// The low watermark for disk usage. Example: `85`.
-func (o GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksOutput) Low() pulumi.IntOutput {
-	return o.ApplyT(func(v GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarks) int { return v.Low }).(pulumi.IntOutput)
-}
-
-type GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksPtrOutput struct{ *pulumi.OutputState }
-
-func (GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarks)(nil)).Elem()
-}
-
-func (o GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksPtrOutput) ToGetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksPtrOutput() GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksPtrOutput {
-	return o
-}
-
-func (o GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksPtrOutput) ToGetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksPtrOutputWithContext(ctx context.Context) GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksPtrOutput {
-	return o
-}
-
-func (o GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksPtrOutput) Elem() GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksOutput {
-	return o.ApplyT(func(v *GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarks) GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarks {
-		if v != nil {
-			return *v
-		}
-		var ret GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarks
-		return ret
-	}).(GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksOutput)
-}
-
-// The flood stage watermark for disk usage. Example: `95`.
-func (o GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksPtrOutput) FloodStage() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarks) *int {
-		if v == nil {
-			return nil
-		}
-		return &v.FloodStage
-	}).(pulumi.IntPtrOutput)
-}
-
-// The high watermark for disk usage. Example: `90`.
-func (o GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksPtrOutput) High() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarks) *int {
-		if v == nil {
-			return nil
-		}
-		return &v.High
-	}).(pulumi.IntPtrOutput)
-}
-
-// The low watermark for disk usage. Example: `85`.
-func (o GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksPtrOutput) Low() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarks) *int {
-		if v == nil {
-			return nil
-		}
-		return &v.Low
-	}).(pulumi.IntPtrOutput)
-}
-
-type GetOpenSearchOpensearchUserConfigOpensearchRemoteStore struct {
-	// The variance factor that is used together with the moving average to calculate the dynamic bytes lag threshold for activating remote segment backpressure. Defaults to 10.
-	SegmentPressureBytesLagVarianceFactor *float64 `pulumi:"segmentPressureBytesLagVarianceFactor"`
-	// The minimum consecutive failure count for activating remote segment backpressure. Defaults to 5.
-	SegmentPressureConsecutiveFailuresLimit *int `pulumi:"segmentPressureConsecutiveFailuresLimit"`
-	// Enables remote segment backpressure. Default is `true`.
-	SegmentPressureEnabled *bool `pulumi:"segmentPressureEnabled"`
-	// The variance factor that is used together with the moving average to calculate the dynamic time lag threshold for activating remote segment backpressure. Defaults to 10.
-	SegmentPressureTimeLagVarianceFactor *float64 `pulumi:"segmentPressureTimeLagVarianceFactor"`
-}
-
-// GetOpenSearchOpensearchUserConfigOpensearchRemoteStoreInput is an input type that accepts GetOpenSearchOpensearchUserConfigOpensearchRemoteStoreArgs and GetOpenSearchOpensearchUserConfigOpensearchRemoteStoreOutput values.
-// You can construct a concrete instance of `GetOpenSearchOpensearchUserConfigOpensearchRemoteStoreInput` via:
-//
-//	GetOpenSearchOpensearchUserConfigOpensearchRemoteStoreArgs{...}
-type GetOpenSearchOpensearchUserConfigOpensearchRemoteStoreInput interface {
-	pulumi.Input
-
-	ToGetOpenSearchOpensearchUserConfigOpensearchRemoteStoreOutput() GetOpenSearchOpensearchUserConfigOpensearchRemoteStoreOutput
-	ToGetOpenSearchOpensearchUserConfigOpensearchRemoteStoreOutputWithContext(context.Context) GetOpenSearchOpensearchUserConfigOpensearchRemoteStoreOutput
-}
-
-type GetOpenSearchOpensearchUserConfigOpensearchRemoteStoreArgs struct {
-	// The variance factor that is used together with the moving average to calculate the dynamic bytes lag threshold for activating remote segment backpressure. Defaults to 10.
-	SegmentPressureBytesLagVarianceFactor pulumi.Float64PtrInput `pulumi:"segmentPressureBytesLagVarianceFactor"`
-	// The minimum consecutive failure count for activating remote segment backpressure. Defaults to 5.
-	SegmentPressureConsecutiveFailuresLimit pulumi.IntPtrInput `pulumi:"segmentPressureConsecutiveFailuresLimit"`
-	// Enables remote segment backpressure. Default is `true`.
-	SegmentPressureEnabled pulumi.BoolPtrInput `pulumi:"segmentPressureEnabled"`
-	// The variance factor that is used together with the moving average to calculate the dynamic time lag threshold for activating remote segment backpressure. Defaults to 10.
-	SegmentPressureTimeLagVarianceFactor pulumi.Float64PtrInput `pulumi:"segmentPressureTimeLagVarianceFactor"`
-}
-
-func (GetOpenSearchOpensearchUserConfigOpensearchRemoteStoreArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetOpenSearchOpensearchUserConfigOpensearchRemoteStore)(nil)).Elem()
-}
-
-func (i GetOpenSearchOpensearchUserConfigOpensearchRemoteStoreArgs) ToGetOpenSearchOpensearchUserConfigOpensearchRemoteStoreOutput() GetOpenSearchOpensearchUserConfigOpensearchRemoteStoreOutput {
-	return i.ToGetOpenSearchOpensearchUserConfigOpensearchRemoteStoreOutputWithContext(context.Background())
-}
-
-func (i GetOpenSearchOpensearchUserConfigOpensearchRemoteStoreArgs) ToGetOpenSearchOpensearchUserConfigOpensearchRemoteStoreOutputWithContext(ctx context.Context) GetOpenSearchOpensearchUserConfigOpensearchRemoteStoreOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetOpenSearchOpensearchUserConfigOpensearchRemoteStoreOutput)
-}
-
-func (i GetOpenSearchOpensearchUserConfigOpensearchRemoteStoreArgs) ToGetOpenSearchOpensearchUserConfigOpensearchRemoteStorePtrOutput() GetOpenSearchOpensearchUserConfigOpensearchRemoteStorePtrOutput {
-	return i.ToGetOpenSearchOpensearchUserConfigOpensearchRemoteStorePtrOutputWithContext(context.Background())
-}
-
-func (i GetOpenSearchOpensearchUserConfigOpensearchRemoteStoreArgs) ToGetOpenSearchOpensearchUserConfigOpensearchRemoteStorePtrOutputWithContext(ctx context.Context) GetOpenSearchOpensearchUserConfigOpensearchRemoteStorePtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetOpenSearchOpensearchUserConfigOpensearchRemoteStoreOutput).ToGetOpenSearchOpensearchUserConfigOpensearchRemoteStorePtrOutputWithContext(ctx)
-}
-
-// GetOpenSearchOpensearchUserConfigOpensearchRemoteStorePtrInput is an input type that accepts GetOpenSearchOpensearchUserConfigOpensearchRemoteStoreArgs, GetOpenSearchOpensearchUserConfigOpensearchRemoteStorePtr and GetOpenSearchOpensearchUserConfigOpensearchRemoteStorePtrOutput values.
-// You can construct a concrete instance of `GetOpenSearchOpensearchUserConfigOpensearchRemoteStorePtrInput` via:
-//
-//	        GetOpenSearchOpensearchUserConfigOpensearchRemoteStoreArgs{...}
-//
-//	or:
-//
-//	        nil
-type GetOpenSearchOpensearchUserConfigOpensearchRemoteStorePtrInput interface {
-	pulumi.Input
-
-	ToGetOpenSearchOpensearchUserConfigOpensearchRemoteStorePtrOutput() GetOpenSearchOpensearchUserConfigOpensearchRemoteStorePtrOutput
-	ToGetOpenSearchOpensearchUserConfigOpensearchRemoteStorePtrOutputWithContext(context.Context) GetOpenSearchOpensearchUserConfigOpensearchRemoteStorePtrOutput
-}
-
-type getOpenSearchOpensearchUserConfigOpensearchRemoteStorePtrType GetOpenSearchOpensearchUserConfigOpensearchRemoteStoreArgs
-
-func GetOpenSearchOpensearchUserConfigOpensearchRemoteStorePtr(v *GetOpenSearchOpensearchUserConfigOpensearchRemoteStoreArgs) GetOpenSearchOpensearchUserConfigOpensearchRemoteStorePtrInput {
-	return (*getOpenSearchOpensearchUserConfigOpensearchRemoteStorePtrType)(v)
-}
-
-func (*getOpenSearchOpensearchUserConfigOpensearchRemoteStorePtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**GetOpenSearchOpensearchUserConfigOpensearchRemoteStore)(nil)).Elem()
-}
-
-func (i *getOpenSearchOpensearchUserConfigOpensearchRemoteStorePtrType) ToGetOpenSearchOpensearchUserConfigOpensearchRemoteStorePtrOutput() GetOpenSearchOpensearchUserConfigOpensearchRemoteStorePtrOutput {
-	return i.ToGetOpenSearchOpensearchUserConfigOpensearchRemoteStorePtrOutputWithContext(context.Background())
-}
-
-func (i *getOpenSearchOpensearchUserConfigOpensearchRemoteStorePtrType) ToGetOpenSearchOpensearchUserConfigOpensearchRemoteStorePtrOutputWithContext(ctx context.Context) GetOpenSearchOpensearchUserConfigOpensearchRemoteStorePtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetOpenSearchOpensearchUserConfigOpensearchRemoteStorePtrOutput)
-}
-
-type GetOpenSearchOpensearchUserConfigOpensearchRemoteStoreOutput struct{ *pulumi.OutputState }
-
-func (GetOpenSearchOpensearchUserConfigOpensearchRemoteStoreOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetOpenSearchOpensearchUserConfigOpensearchRemoteStore)(nil)).Elem()
-}
-
-func (o GetOpenSearchOpensearchUserConfigOpensearchRemoteStoreOutput) ToGetOpenSearchOpensearchUserConfigOpensearchRemoteStoreOutput() GetOpenSearchOpensearchUserConfigOpensearchRemoteStoreOutput {
-	return o
-}
-
-func (o GetOpenSearchOpensearchUserConfigOpensearchRemoteStoreOutput) ToGetOpenSearchOpensearchUserConfigOpensearchRemoteStoreOutputWithContext(ctx context.Context) GetOpenSearchOpensearchUserConfigOpensearchRemoteStoreOutput {
-	return o
-}
-
-func (o GetOpenSearchOpensearchUserConfigOpensearchRemoteStoreOutput) ToGetOpenSearchOpensearchUserConfigOpensearchRemoteStorePtrOutput() GetOpenSearchOpensearchUserConfigOpensearchRemoteStorePtrOutput {
-	return o.ToGetOpenSearchOpensearchUserConfigOpensearchRemoteStorePtrOutputWithContext(context.Background())
-}
-
-func (o GetOpenSearchOpensearchUserConfigOpensearchRemoteStoreOutput) ToGetOpenSearchOpensearchUserConfigOpensearchRemoteStorePtrOutputWithContext(ctx context.Context) GetOpenSearchOpensearchUserConfigOpensearchRemoteStorePtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetOpenSearchOpensearchUserConfigOpensearchRemoteStore) *GetOpenSearchOpensearchUserConfigOpensearchRemoteStore {
-		return &v
-	}).(GetOpenSearchOpensearchUserConfigOpensearchRemoteStorePtrOutput)
-}
-
-// The variance factor that is used together with the moving average to calculate the dynamic bytes lag threshold for activating remote segment backpressure. Defaults to 10.
-func (o GetOpenSearchOpensearchUserConfigOpensearchRemoteStoreOutput) SegmentPressureBytesLagVarianceFactor() pulumi.Float64PtrOutput {
-	return o.ApplyT(func(v GetOpenSearchOpensearchUserConfigOpensearchRemoteStore) *float64 {
-		return v.SegmentPressureBytesLagVarianceFactor
-	}).(pulumi.Float64PtrOutput)
-}
-
-// The minimum consecutive failure count for activating remote segment backpressure. Defaults to 5.
-func (o GetOpenSearchOpensearchUserConfigOpensearchRemoteStoreOutput) SegmentPressureConsecutiveFailuresLimit() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v GetOpenSearchOpensearchUserConfigOpensearchRemoteStore) *int {
-		return v.SegmentPressureConsecutiveFailuresLimit
-	}).(pulumi.IntPtrOutput)
-}
-
-// Enables remote segment backpressure. Default is `true`.
-func (o GetOpenSearchOpensearchUserConfigOpensearchRemoteStoreOutput) SegmentPressureEnabled() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v GetOpenSearchOpensearchUserConfigOpensearchRemoteStore) *bool { return v.SegmentPressureEnabled }).(pulumi.BoolPtrOutput)
-}
-
-// The variance factor that is used together with the moving average to calculate the dynamic time lag threshold for activating remote segment backpressure. Defaults to 10.
-func (o GetOpenSearchOpensearchUserConfigOpensearchRemoteStoreOutput) SegmentPressureTimeLagVarianceFactor() pulumi.Float64PtrOutput {
-	return o.ApplyT(func(v GetOpenSearchOpensearchUserConfigOpensearchRemoteStore) *float64 {
-		return v.SegmentPressureTimeLagVarianceFactor
-	}).(pulumi.Float64PtrOutput)
-}
-
-type GetOpenSearchOpensearchUserConfigOpensearchRemoteStorePtrOutput struct{ *pulumi.OutputState }
-
-func (GetOpenSearchOpensearchUserConfigOpensearchRemoteStorePtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**GetOpenSearchOpensearchUserConfigOpensearchRemoteStore)(nil)).Elem()
-}
-
-func (o GetOpenSearchOpensearchUserConfigOpensearchRemoteStorePtrOutput) ToGetOpenSearchOpensearchUserConfigOpensearchRemoteStorePtrOutput() GetOpenSearchOpensearchUserConfigOpensearchRemoteStorePtrOutput {
-	return o
-}
-
-func (o GetOpenSearchOpensearchUserConfigOpensearchRemoteStorePtrOutput) ToGetOpenSearchOpensearchUserConfigOpensearchRemoteStorePtrOutputWithContext(ctx context.Context) GetOpenSearchOpensearchUserConfigOpensearchRemoteStorePtrOutput {
-	return o
-}
-
-func (o GetOpenSearchOpensearchUserConfigOpensearchRemoteStorePtrOutput) Elem() GetOpenSearchOpensearchUserConfigOpensearchRemoteStoreOutput {
-	return o.ApplyT(func(v *GetOpenSearchOpensearchUserConfigOpensearchRemoteStore) GetOpenSearchOpensearchUserConfigOpensearchRemoteStore {
-		if v != nil {
-			return *v
-		}
-		var ret GetOpenSearchOpensearchUserConfigOpensearchRemoteStore
-		return ret
-	}).(GetOpenSearchOpensearchUserConfigOpensearchRemoteStoreOutput)
-}
-
-// The variance factor that is used together with the moving average to calculate the dynamic bytes lag threshold for activating remote segment backpressure. Defaults to 10.
-func (o GetOpenSearchOpensearchUserConfigOpensearchRemoteStorePtrOutput) SegmentPressureBytesLagVarianceFactor() pulumi.Float64PtrOutput {
-	return o.ApplyT(func(v *GetOpenSearchOpensearchUserConfigOpensearchRemoteStore) *float64 {
-		if v == nil {
-			return nil
-		}
-		return v.SegmentPressureBytesLagVarianceFactor
-	}).(pulumi.Float64PtrOutput)
-}
-
-// The minimum consecutive failure count for activating remote segment backpressure. Defaults to 5.
-func (o GetOpenSearchOpensearchUserConfigOpensearchRemoteStorePtrOutput) SegmentPressureConsecutiveFailuresLimit() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *GetOpenSearchOpensearchUserConfigOpensearchRemoteStore) *int {
-		if v == nil {
-			return nil
-		}
-		return v.SegmentPressureConsecutiveFailuresLimit
-	}).(pulumi.IntPtrOutput)
-}
-
-// Enables remote segment backpressure. Default is `true`.
-func (o GetOpenSearchOpensearchUserConfigOpensearchRemoteStorePtrOutput) SegmentPressureEnabled() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v *GetOpenSearchOpensearchUserConfigOpensearchRemoteStore) *bool {
-		if v == nil {
-			return nil
-		}
-		return v.SegmentPressureEnabled
-	}).(pulumi.BoolPtrOutput)
-}
-
-// The variance factor that is used together with the moving average to calculate the dynamic time lag threshold for activating remote segment backpressure. Defaults to 10.
-func (o GetOpenSearchOpensearchUserConfigOpensearchRemoteStorePtrOutput) SegmentPressureTimeLagVarianceFactor() pulumi.Float64PtrOutput {
-	return o.ApplyT(func(v *GetOpenSearchOpensearchUserConfigOpensearchRemoteStore) *float64 {
-		if v == nil {
-			return nil
-		}
-		return v.SegmentPressureTimeLagVarianceFactor
-	}).(pulumi.Float64PtrOutput)
-}
-
-type GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressure struct {
-	// Enum: `disabled`, `enforced`, `monitorOnly`. The search backpressure mode. Valid values are monitor_only, enforced, or disabled. Default is monitor_only.
-	Mode *string `pulumi:"mode"`
-	// Node duress settings
-	NodeDuress *GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuress `pulumi:"nodeDuress"`
-	// Search shard settings
-	SearchShardTask *GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTask `pulumi:"searchShardTask"`
-	// Search task settings
-	SearchTask *GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTask `pulumi:"searchTask"`
-}
-
-// GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureInput is an input type that accepts GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureArgs and GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureOutput values.
-// You can construct a concrete instance of `GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureInput` via:
-//
-//	GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureArgs{...}
-type GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureInput interface {
-	pulumi.Input
-
-	ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureOutput() GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureOutput
-	ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureOutputWithContext(context.Context) GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureOutput
-}
-
-type GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureArgs struct {
-	// Enum: `disabled`, `enforced`, `monitorOnly`. The search backpressure mode. Valid values are monitor_only, enforced, or disabled. Default is monitor_only.
-	Mode pulumi.StringPtrInput `pulumi:"mode"`
-	// Node duress settings
-	NodeDuress GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressPtrInput `pulumi:"nodeDuress"`
-	// Search shard settings
-	SearchShardTask GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskPtrInput `pulumi:"searchShardTask"`
-	// Search task settings
-	SearchTask GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskPtrInput `pulumi:"searchTask"`
-}
-
-func (GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressure)(nil)).Elem()
-}
-
-func (i GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureArgs) ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureOutput() GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureOutput {
-	return i.ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureOutputWithContext(context.Background())
-}
-
-func (i GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureArgs) ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureOutputWithContext(ctx context.Context) GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureOutput)
-}
-
-func (i GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureArgs) ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressurePtrOutput() GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressurePtrOutput {
-	return i.ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressurePtrOutputWithContext(context.Background())
-}
-
-func (i GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureArgs) ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressurePtrOutputWithContext(ctx context.Context) GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressurePtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureOutput).ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressurePtrOutputWithContext(ctx)
-}
-
-// GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressurePtrInput is an input type that accepts GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureArgs, GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressurePtr and GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressurePtrOutput values.
-// You can construct a concrete instance of `GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressurePtrInput` via:
-//
-//	        GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureArgs{...}
-//
-//	or:
-//
-//	        nil
-type GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressurePtrInput interface {
-	pulumi.Input
-
-	ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressurePtrOutput() GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressurePtrOutput
-	ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressurePtrOutputWithContext(context.Context) GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressurePtrOutput
-}
-
-type getOpenSearchOpensearchUserConfigOpensearchSearchBackpressurePtrType GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureArgs
-
-func GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressurePtr(v *GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureArgs) GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressurePtrInput {
-	return (*getOpenSearchOpensearchUserConfigOpensearchSearchBackpressurePtrType)(v)
-}
-
-func (*getOpenSearchOpensearchUserConfigOpensearchSearchBackpressurePtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressure)(nil)).Elem()
-}
-
-func (i *getOpenSearchOpensearchUserConfigOpensearchSearchBackpressurePtrType) ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressurePtrOutput() GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressurePtrOutput {
-	return i.ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressurePtrOutputWithContext(context.Background())
-}
-
-func (i *getOpenSearchOpensearchUserConfigOpensearchSearchBackpressurePtrType) ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressurePtrOutputWithContext(ctx context.Context) GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressurePtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressurePtrOutput)
-}
-
-type GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureOutput struct{ *pulumi.OutputState }
-
-func (GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressure)(nil)).Elem()
-}
-
-func (o GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureOutput) ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureOutput() GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureOutput {
-	return o
-}
-
-func (o GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureOutput) ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureOutputWithContext(ctx context.Context) GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureOutput {
-	return o
-}
-
-func (o GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureOutput) ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressurePtrOutput() GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressurePtrOutput {
-	return o.ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressurePtrOutputWithContext(context.Background())
-}
-
-func (o GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureOutput) ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressurePtrOutputWithContext(ctx context.Context) GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressurePtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressure) *GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressure {
-		return &v
-	}).(GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressurePtrOutput)
-}
-
-// Enum: `disabled`, `enforced`, `monitorOnly`. The search backpressure mode. Valid values are monitor_only, enforced, or disabled. Default is monitor_only.
-func (o GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureOutput) Mode() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressure) *string { return v.Mode }).(pulumi.StringPtrOutput)
-}
-
-// Node duress settings
-func (o GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureOutput) NodeDuress() GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressPtrOutput {
-	return o.ApplyT(func(v GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressure) *GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuress {
-		return v.NodeDuress
-	}).(GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressPtrOutput)
-}
-
-// Search shard settings
-func (o GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureOutput) SearchShardTask() GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskPtrOutput {
-	return o.ApplyT(func(v GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressure) *GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTask {
-		return v.SearchShardTask
-	}).(GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskPtrOutput)
-}
-
-// Search task settings
-func (o GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureOutput) SearchTask() GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskPtrOutput {
-	return o.ApplyT(func(v GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressure) *GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTask {
-		return v.SearchTask
-	}).(GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskPtrOutput)
-}
-
-type GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressurePtrOutput struct{ *pulumi.OutputState }
-
-func (GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressurePtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressure)(nil)).Elem()
-}
-
-func (o GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressurePtrOutput) ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressurePtrOutput() GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressurePtrOutput {
-	return o
-}
-
-func (o GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressurePtrOutput) ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressurePtrOutputWithContext(ctx context.Context) GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressurePtrOutput {
-	return o
-}
-
-func (o GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressurePtrOutput) Elem() GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureOutput {
-	return o.ApplyT(func(v *GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressure) GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressure {
-		if v != nil {
-			return *v
-		}
-		var ret GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressure
-		return ret
-	}).(GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureOutput)
-}
-
-// Enum: `disabled`, `enforced`, `monitorOnly`. The search backpressure mode. Valid values are monitor_only, enforced, or disabled. Default is monitor_only.
-func (o GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressurePtrOutput) Mode() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressure) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Mode
-	}).(pulumi.StringPtrOutput)
-}
-
-// Node duress settings
-func (o GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressurePtrOutput) NodeDuress() GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressPtrOutput {
-	return o.ApplyT(func(v *GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressure) *GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuress {
-		if v == nil {
-			return nil
-		}
-		return v.NodeDuress
-	}).(GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressPtrOutput)
-}
-
-// Search shard settings
-func (o GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressurePtrOutput) SearchShardTask() GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskPtrOutput {
-	return o.ApplyT(func(v *GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressure) *GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTask {
-		if v == nil {
-			return nil
-		}
-		return v.SearchShardTask
-	}).(GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskPtrOutput)
-}
-
-// Search task settings
-func (o GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressurePtrOutput) SearchTask() GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskPtrOutput {
-	return o.ApplyT(func(v *GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressure) *GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTask {
-		if v == nil {
-			return nil
-		}
-		return v.SearchTask
-	}).(GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskPtrOutput)
-}
-
-type GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuress struct {
-	// The CPU usage threshold (as a percentage) required for a node to be considered to be under duress. Default is 0.9.
-	CpuThreshold *float64 `pulumi:"cpuThreshold"`
-	// The heap usage threshold (as a percentage) required for a node to be considered to be under duress. Default is 0.7.
-	HeapThreshold *float64 `pulumi:"heapThreshold"`
-	// The number of successive limit breaches after which the node is considered to be under duress. Default is 3.
-	NumSuccessiveBreaches *int `pulumi:"numSuccessiveBreaches"`
-}
-
-// GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressInput is an input type that accepts GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressArgs and GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressOutput values.
-// You can construct a concrete instance of `GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressInput` via:
-//
-//	GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressArgs{...}
-type GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressInput interface {
-	pulumi.Input
-
-	ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressOutput() GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressOutput
-	ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressOutputWithContext(context.Context) GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressOutput
-}
-
-type GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressArgs struct {
-	// The CPU usage threshold (as a percentage) required for a node to be considered to be under duress. Default is 0.9.
-	CpuThreshold pulumi.Float64PtrInput `pulumi:"cpuThreshold"`
-	// The heap usage threshold (as a percentage) required for a node to be considered to be under duress. Default is 0.7.
-	HeapThreshold pulumi.Float64PtrInput `pulumi:"heapThreshold"`
-	// The number of successive limit breaches after which the node is considered to be under duress. Default is 3.
-	NumSuccessiveBreaches pulumi.IntPtrInput `pulumi:"numSuccessiveBreaches"`
-}
-
-func (GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuress)(nil)).Elem()
-}
-
-func (i GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressArgs) ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressOutput() GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressOutput {
-	return i.ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressOutputWithContext(context.Background())
-}
-
-func (i GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressArgs) ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressOutputWithContext(ctx context.Context) GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressOutput)
-}
-
-func (i GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressArgs) ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressPtrOutput() GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressPtrOutput {
-	return i.ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressPtrOutputWithContext(context.Background())
-}
-
-func (i GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressArgs) ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressPtrOutputWithContext(ctx context.Context) GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressOutput).ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressPtrOutputWithContext(ctx)
-}
-
-// GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressPtrInput is an input type that accepts GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressArgs, GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressPtr and GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressPtrOutput values.
-// You can construct a concrete instance of `GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressPtrInput` via:
-//
-//	        GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressArgs{...}
-//
-//	or:
-//
-//	        nil
-type GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressPtrInput interface {
-	pulumi.Input
-
-	ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressPtrOutput() GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressPtrOutput
-	ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressPtrOutputWithContext(context.Context) GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressPtrOutput
-}
-
-type getOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressPtrType GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressArgs
-
-func GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressPtr(v *GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressArgs) GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressPtrInput {
-	return (*getOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressPtrType)(v)
-}
-
-func (*getOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuress)(nil)).Elem()
-}
-
-func (i *getOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressPtrType) ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressPtrOutput() GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressPtrOutput {
-	return i.ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressPtrOutputWithContext(context.Background())
-}
-
-func (i *getOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressPtrType) ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressPtrOutputWithContext(ctx context.Context) GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressPtrOutput)
-}
-
-type GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressOutput struct{ *pulumi.OutputState }
-
-func (GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuress)(nil)).Elem()
-}
-
-func (o GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressOutput) ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressOutput() GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressOutput {
-	return o
-}
-
-func (o GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressOutput) ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressOutputWithContext(ctx context.Context) GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressOutput {
-	return o
-}
-
-func (o GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressOutput) ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressPtrOutput() GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressPtrOutput {
-	return o.ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressPtrOutputWithContext(context.Background())
-}
-
-func (o GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressOutput) ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressPtrOutputWithContext(ctx context.Context) GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuress) *GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuress {
-		return &v
-	}).(GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressPtrOutput)
-}
-
-// The CPU usage threshold (as a percentage) required for a node to be considered to be under duress. Default is 0.9.
-func (o GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressOutput) CpuThreshold() pulumi.Float64PtrOutput {
-	return o.ApplyT(func(v GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuress) *float64 {
-		return v.CpuThreshold
-	}).(pulumi.Float64PtrOutput)
-}
-
-// The heap usage threshold (as a percentage) required for a node to be considered to be under duress. Default is 0.7.
-func (o GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressOutput) HeapThreshold() pulumi.Float64PtrOutput {
-	return o.ApplyT(func(v GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuress) *float64 {
-		return v.HeapThreshold
-	}).(pulumi.Float64PtrOutput)
-}
-
-// The number of successive limit breaches after which the node is considered to be under duress. Default is 3.
-func (o GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressOutput) NumSuccessiveBreaches() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuress) *int {
-		return v.NumSuccessiveBreaches
-	}).(pulumi.IntPtrOutput)
-}
-
-type GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressPtrOutput struct{ *pulumi.OutputState }
-
-func (GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuress)(nil)).Elem()
-}
-
-func (o GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressPtrOutput) ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressPtrOutput() GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressPtrOutput {
-	return o
-}
-
-func (o GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressPtrOutput) ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressPtrOutputWithContext(ctx context.Context) GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressPtrOutput {
-	return o
-}
-
-func (o GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressPtrOutput) Elem() GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressOutput {
-	return o.ApplyT(func(v *GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuress) GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuress {
-		if v != nil {
-			return *v
-		}
-		var ret GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuress
-		return ret
-	}).(GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressOutput)
-}
-
-// The CPU usage threshold (as a percentage) required for a node to be considered to be under duress. Default is 0.9.
-func (o GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressPtrOutput) CpuThreshold() pulumi.Float64PtrOutput {
-	return o.ApplyT(func(v *GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuress) *float64 {
-		if v == nil {
-			return nil
-		}
-		return v.CpuThreshold
-	}).(pulumi.Float64PtrOutput)
-}
-
-// The heap usage threshold (as a percentage) required for a node to be considered to be under duress. Default is 0.7.
-func (o GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressPtrOutput) HeapThreshold() pulumi.Float64PtrOutput {
-	return o.ApplyT(func(v *GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuress) *float64 {
-		if v == nil {
-			return nil
-		}
-		return v.HeapThreshold
-	}).(pulumi.Float64PtrOutput)
-}
-
-// The number of successive limit breaches after which the node is considered to be under duress. Default is 3.
-func (o GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressPtrOutput) NumSuccessiveBreaches() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuress) *int {
-		if v == nil {
-			return nil
-		}
-		return v.NumSuccessiveBreaches
-	}).(pulumi.IntPtrOutput)
-}
-
-type GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTask struct {
-	// The maximum number of search tasks to cancel in a single iteration of the observer thread. Default is 10.0.
-	CancellationBurst *float64 `pulumi:"cancellationBurst"`
-	// The maximum number of tasks to cancel per millisecond of elapsed time. Default is 0.003.
-	CancellationRate *float64 `pulumi:"cancellationRate"`
-	// The maximum number of tasks to cancel, as a percentage of successful task completions. Default is 0.1.
-	CancellationRatio *float64 `pulumi:"cancellationRatio"`
-	// The CPU usage threshold (in milliseconds) required for a single search shard task before it is considered for cancellation. Default is 15000.
-	CpuTimeMillisThreshold *int `pulumi:"cpuTimeMillisThreshold"`
-	// The elapsed time threshold (in milliseconds) required for a single search shard task before it is considered for cancellation. Default is 30000.
-	ElapsedTimeMillisThreshold *int `pulumi:"elapsedTimeMillisThreshold"`
-	// The number of previously completed search shard tasks to consider when calculating the rolling average of heap usage. Default is 100.
-	HeapMovingAverageWindowSize *int `pulumi:"heapMovingAverageWindowSize"`
-	// The heap usage threshold (as a percentage) required for a single search shard task before it is considered for cancellation. Default is 0.5.
-	HeapPercentThreshold *float64 `pulumi:"heapPercentThreshold"`
-	// The minimum variance required for a single search shard task’s heap usage compared to the rolling average of previously completed tasks before it is considered for cancellation. Default is 2.0.
-	HeapVariance *float64 `pulumi:"heapVariance"`
-	// The heap usage threshold (as a percentage) required for the sum of heap usages of all search shard tasks before cancellation is applied. Default is 0.5.
-	TotalHeapPercentThreshold *float64 `pulumi:"totalHeapPercentThreshold"`
-}
-
-// GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskInput is an input type that accepts GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskArgs and GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskOutput values.
-// You can construct a concrete instance of `GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskInput` via:
-//
-//	GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskArgs{...}
-type GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskInput interface {
-	pulumi.Input
-
-	ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskOutput() GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskOutput
-	ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskOutputWithContext(context.Context) GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskOutput
-}
-
-type GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskArgs struct {
-	// The maximum number of search tasks to cancel in a single iteration of the observer thread. Default is 10.0.
-	CancellationBurst pulumi.Float64PtrInput `pulumi:"cancellationBurst"`
-	// The maximum number of tasks to cancel per millisecond of elapsed time. Default is 0.003.
-	CancellationRate pulumi.Float64PtrInput `pulumi:"cancellationRate"`
-	// The maximum number of tasks to cancel, as a percentage of successful task completions. Default is 0.1.
-	CancellationRatio pulumi.Float64PtrInput `pulumi:"cancellationRatio"`
-	// The CPU usage threshold (in milliseconds) required for a single search shard task before it is considered for cancellation. Default is 15000.
-	CpuTimeMillisThreshold pulumi.IntPtrInput `pulumi:"cpuTimeMillisThreshold"`
-	// The elapsed time threshold (in milliseconds) required for a single search shard task before it is considered for cancellation. Default is 30000.
-	ElapsedTimeMillisThreshold pulumi.IntPtrInput `pulumi:"elapsedTimeMillisThreshold"`
-	// The number of previously completed search shard tasks to consider when calculating the rolling average of heap usage. Default is 100.
-	HeapMovingAverageWindowSize pulumi.IntPtrInput `pulumi:"heapMovingAverageWindowSize"`
-	// The heap usage threshold (as a percentage) required for a single search shard task before it is considered for cancellation. Default is 0.5.
-	HeapPercentThreshold pulumi.Float64PtrInput `pulumi:"heapPercentThreshold"`
-	// The minimum variance required for a single search shard task’s heap usage compared to the rolling average of previously completed tasks before it is considered for cancellation. Default is 2.0.
-	HeapVariance pulumi.Float64PtrInput `pulumi:"heapVariance"`
-	// The heap usage threshold (as a percentage) required for the sum of heap usages of all search shard tasks before cancellation is applied. Default is 0.5.
-	TotalHeapPercentThreshold pulumi.Float64PtrInput `pulumi:"totalHeapPercentThreshold"`
-}
-
-func (GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTask)(nil)).Elem()
-}
-
-func (i GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskArgs) ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskOutput() GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskOutput {
-	return i.ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskOutputWithContext(context.Background())
-}
-
-func (i GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskArgs) ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskOutputWithContext(ctx context.Context) GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskOutput)
-}
-
-func (i GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskArgs) ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskPtrOutput() GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskPtrOutput {
-	return i.ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskPtrOutputWithContext(context.Background())
-}
-
-func (i GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskArgs) ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskPtrOutputWithContext(ctx context.Context) GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskOutput).ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskPtrOutputWithContext(ctx)
-}
-
-// GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskPtrInput is an input type that accepts GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskArgs, GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskPtr and GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskPtrOutput values.
-// You can construct a concrete instance of `GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskPtrInput` via:
-//
-//	        GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskArgs{...}
-//
-//	or:
-//
-//	        nil
-type GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskPtrInput interface {
-	pulumi.Input
-
-	ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskPtrOutput() GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskPtrOutput
-	ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskPtrOutputWithContext(context.Context) GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskPtrOutput
-}
-
-type getOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskPtrType GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskArgs
-
-func GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskPtr(v *GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskArgs) GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskPtrInput {
-	return (*getOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskPtrType)(v)
-}
-
-func (*getOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTask)(nil)).Elem()
-}
-
-func (i *getOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskPtrType) ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskPtrOutput() GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskPtrOutput {
-	return i.ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskPtrOutputWithContext(context.Background())
-}
-
-func (i *getOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskPtrType) ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskPtrOutputWithContext(ctx context.Context) GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskPtrOutput)
-}
-
-type GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskOutput struct{ *pulumi.OutputState }
-
-func (GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTask)(nil)).Elem()
-}
-
-func (o GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskOutput) ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskOutput() GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskOutput {
-	return o
-}
-
-func (o GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskOutput) ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskOutputWithContext(ctx context.Context) GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskOutput {
-	return o
-}
-
-func (o GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskOutput) ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskPtrOutput() GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskPtrOutput {
-	return o.ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskPtrOutputWithContext(context.Background())
-}
-
-func (o GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskOutput) ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskPtrOutputWithContext(ctx context.Context) GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTask) *GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTask {
-		return &v
-	}).(GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskPtrOutput)
-}
-
-// The maximum number of search tasks to cancel in a single iteration of the observer thread. Default is 10.0.
-func (o GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskOutput) CancellationBurst() pulumi.Float64PtrOutput {
-	return o.ApplyT(func(v GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTask) *float64 {
-		return v.CancellationBurst
-	}).(pulumi.Float64PtrOutput)
-}
-
-// The maximum number of tasks to cancel per millisecond of elapsed time. Default is 0.003.
-func (o GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskOutput) CancellationRate() pulumi.Float64PtrOutput {
-	return o.ApplyT(func(v GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTask) *float64 {
-		return v.CancellationRate
-	}).(pulumi.Float64PtrOutput)
-}
-
-// The maximum number of tasks to cancel, as a percentage of successful task completions. Default is 0.1.
-func (o GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskOutput) CancellationRatio() pulumi.Float64PtrOutput {
-	return o.ApplyT(func(v GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTask) *float64 {
-		return v.CancellationRatio
-	}).(pulumi.Float64PtrOutput)
-}
-
-// The CPU usage threshold (in milliseconds) required for a single search shard task before it is considered for cancellation. Default is 15000.
-func (o GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskOutput) CpuTimeMillisThreshold() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTask) *int {
-		return v.CpuTimeMillisThreshold
-	}).(pulumi.IntPtrOutput)
-}
-
-// The elapsed time threshold (in milliseconds) required for a single search shard task before it is considered for cancellation. Default is 30000.
-func (o GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskOutput) ElapsedTimeMillisThreshold() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTask) *int {
-		return v.ElapsedTimeMillisThreshold
-	}).(pulumi.IntPtrOutput)
-}
-
-// The number of previously completed search shard tasks to consider when calculating the rolling average of heap usage. Default is 100.
-func (o GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskOutput) HeapMovingAverageWindowSize() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTask) *int {
-		return v.HeapMovingAverageWindowSize
-	}).(pulumi.IntPtrOutput)
-}
-
-// The heap usage threshold (as a percentage) required for a single search shard task before it is considered for cancellation. Default is 0.5.
-func (o GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskOutput) HeapPercentThreshold() pulumi.Float64PtrOutput {
-	return o.ApplyT(func(v GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTask) *float64 {
-		return v.HeapPercentThreshold
-	}).(pulumi.Float64PtrOutput)
-}
-
-// The minimum variance required for a single search shard task’s heap usage compared to the rolling average of previously completed tasks before it is considered for cancellation. Default is 2.0.
-func (o GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskOutput) HeapVariance() pulumi.Float64PtrOutput {
-	return o.ApplyT(func(v GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTask) *float64 {
-		return v.HeapVariance
-	}).(pulumi.Float64PtrOutput)
-}
-
-// The heap usage threshold (as a percentage) required for the sum of heap usages of all search shard tasks before cancellation is applied. Default is 0.5.
-func (o GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskOutput) TotalHeapPercentThreshold() pulumi.Float64PtrOutput {
-	return o.ApplyT(func(v GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTask) *float64 {
-		return v.TotalHeapPercentThreshold
-	}).(pulumi.Float64PtrOutput)
-}
-
-type GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskPtrOutput struct{ *pulumi.OutputState }
-
-func (GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTask)(nil)).Elem()
-}
-
-func (o GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskPtrOutput) ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskPtrOutput() GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskPtrOutput {
-	return o
-}
-
-func (o GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskPtrOutput) ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskPtrOutputWithContext(ctx context.Context) GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskPtrOutput {
-	return o
-}
-
-func (o GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskPtrOutput) Elem() GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskOutput {
-	return o.ApplyT(func(v *GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTask) GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTask {
-		if v != nil {
-			return *v
-		}
-		var ret GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTask
-		return ret
-	}).(GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskOutput)
-}
-
-// The maximum number of search tasks to cancel in a single iteration of the observer thread. Default is 10.0.
-func (o GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskPtrOutput) CancellationBurst() pulumi.Float64PtrOutput {
-	return o.ApplyT(func(v *GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTask) *float64 {
-		if v == nil {
-			return nil
-		}
-		return v.CancellationBurst
-	}).(pulumi.Float64PtrOutput)
-}
-
-// The maximum number of tasks to cancel per millisecond of elapsed time. Default is 0.003.
-func (o GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskPtrOutput) CancellationRate() pulumi.Float64PtrOutput {
-	return o.ApplyT(func(v *GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTask) *float64 {
-		if v == nil {
-			return nil
-		}
-		return v.CancellationRate
-	}).(pulumi.Float64PtrOutput)
-}
-
-// The maximum number of tasks to cancel, as a percentage of successful task completions. Default is 0.1.
-func (o GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskPtrOutput) CancellationRatio() pulumi.Float64PtrOutput {
-	return o.ApplyT(func(v *GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTask) *float64 {
-		if v == nil {
-			return nil
-		}
-		return v.CancellationRatio
-	}).(pulumi.Float64PtrOutput)
-}
-
-// The CPU usage threshold (in milliseconds) required for a single search shard task before it is considered for cancellation. Default is 15000.
-func (o GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskPtrOutput) CpuTimeMillisThreshold() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTask) *int {
-		if v == nil {
-			return nil
-		}
-		return v.CpuTimeMillisThreshold
-	}).(pulumi.IntPtrOutput)
-}
-
-// The elapsed time threshold (in milliseconds) required for a single search shard task before it is considered for cancellation. Default is 30000.
-func (o GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskPtrOutput) ElapsedTimeMillisThreshold() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTask) *int {
-		if v == nil {
-			return nil
-		}
-		return v.ElapsedTimeMillisThreshold
-	}).(pulumi.IntPtrOutput)
-}
-
-// The number of previously completed search shard tasks to consider when calculating the rolling average of heap usage. Default is 100.
-func (o GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskPtrOutput) HeapMovingAverageWindowSize() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTask) *int {
-		if v == nil {
-			return nil
-		}
-		return v.HeapMovingAverageWindowSize
-	}).(pulumi.IntPtrOutput)
-}
-
-// The heap usage threshold (as a percentage) required for a single search shard task before it is considered for cancellation. Default is 0.5.
-func (o GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskPtrOutput) HeapPercentThreshold() pulumi.Float64PtrOutput {
-	return o.ApplyT(func(v *GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTask) *float64 {
-		if v == nil {
-			return nil
-		}
-		return v.HeapPercentThreshold
-	}).(pulumi.Float64PtrOutput)
-}
-
-// The minimum variance required for a single search shard task’s heap usage compared to the rolling average of previously completed tasks before it is considered for cancellation. Default is 2.0.
-func (o GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskPtrOutput) HeapVariance() pulumi.Float64PtrOutput {
-	return o.ApplyT(func(v *GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTask) *float64 {
-		if v == nil {
-			return nil
-		}
-		return v.HeapVariance
-	}).(pulumi.Float64PtrOutput)
-}
-
-// The heap usage threshold (as a percentage) required for the sum of heap usages of all search shard tasks before cancellation is applied. Default is 0.5.
-func (o GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskPtrOutput) TotalHeapPercentThreshold() pulumi.Float64PtrOutput {
-	return o.ApplyT(func(v *GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTask) *float64 {
-		if v == nil {
-			return nil
-		}
-		return v.TotalHeapPercentThreshold
-	}).(pulumi.Float64PtrOutput)
-}
-
-type GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTask struct {
-	// The maximum number of search tasks to cancel in a single iteration of the observer thread. Default is 5.0.
-	CancellationBurst *float64 `pulumi:"cancellationBurst"`
-	// The maximum number of search tasks to cancel per millisecond of elapsed time. Default is 0.003.
-	CancellationRate *float64 `pulumi:"cancellationRate"`
-	// The maximum number of search tasks to cancel, as a percentage of successful search task completions. Default is 0.1.
-	CancellationRatio *float64 `pulumi:"cancellationRatio"`
-	// The CPU usage threshold (in milliseconds) required for an individual parent task before it is considered for cancellation. Default is 30000.
-	CpuTimeMillisThreshold *int `pulumi:"cpuTimeMillisThreshold"`
-	// The elapsed time threshold (in milliseconds) required for an individual parent task before it is considered for cancellation. Default is 45000.
-	ElapsedTimeMillisThreshold *int `pulumi:"elapsedTimeMillisThreshold"`
-	// The window size used to calculate the rolling average of the heap usage for the completed parent tasks. Default is 10.
-	HeapMovingAverageWindowSize *int `pulumi:"heapMovingAverageWindowSize"`
-	// The heap usage threshold (as a percentage) required for an individual parent task before it is considered for cancellation. Default is 0.2.
-	HeapPercentThreshold *float64 `pulumi:"heapPercentThreshold"`
-	// The heap usage variance required for an individual parent task before it is considered for cancellation. A task is considered for cancellation when taskHeapUsage is greater than or equal to heapUsageMovingAverage * variance. Default is 2.0.
-	HeapVariance *float64 `pulumi:"heapVariance"`
-	// The heap usage threshold (as a percentage) required for the sum of heap usages of all search tasks before cancellation is applied. Default is 0.5.
-	TotalHeapPercentThreshold *float64 `pulumi:"totalHeapPercentThreshold"`
-}
-
-// GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskInput is an input type that accepts GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskArgs and GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskOutput values.
-// You can construct a concrete instance of `GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskInput` via:
-//
-//	GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskArgs{...}
-type GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskInput interface {
-	pulumi.Input
-
-	ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskOutput() GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskOutput
-	ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskOutputWithContext(context.Context) GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskOutput
-}
-
-type GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskArgs struct {
-	// The maximum number of search tasks to cancel in a single iteration of the observer thread. Default is 5.0.
-	CancellationBurst pulumi.Float64PtrInput `pulumi:"cancellationBurst"`
-	// The maximum number of search tasks to cancel per millisecond of elapsed time. Default is 0.003.
-	CancellationRate pulumi.Float64PtrInput `pulumi:"cancellationRate"`
-	// The maximum number of search tasks to cancel, as a percentage of successful search task completions. Default is 0.1.
-	CancellationRatio pulumi.Float64PtrInput `pulumi:"cancellationRatio"`
-	// The CPU usage threshold (in milliseconds) required for an individual parent task before it is considered for cancellation. Default is 30000.
-	CpuTimeMillisThreshold pulumi.IntPtrInput `pulumi:"cpuTimeMillisThreshold"`
-	// The elapsed time threshold (in milliseconds) required for an individual parent task before it is considered for cancellation. Default is 45000.
-	ElapsedTimeMillisThreshold pulumi.IntPtrInput `pulumi:"elapsedTimeMillisThreshold"`
-	// The window size used to calculate the rolling average of the heap usage for the completed parent tasks. Default is 10.
-	HeapMovingAverageWindowSize pulumi.IntPtrInput `pulumi:"heapMovingAverageWindowSize"`
-	// The heap usage threshold (as a percentage) required for an individual parent task before it is considered for cancellation. Default is 0.2.
-	HeapPercentThreshold pulumi.Float64PtrInput `pulumi:"heapPercentThreshold"`
-	// The heap usage variance required for an individual parent task before it is considered for cancellation. A task is considered for cancellation when taskHeapUsage is greater than or equal to heapUsageMovingAverage * variance. Default is 2.0.
-	HeapVariance pulumi.Float64PtrInput `pulumi:"heapVariance"`
-	// The heap usage threshold (as a percentage) required for the sum of heap usages of all search tasks before cancellation is applied. Default is 0.5.
-	TotalHeapPercentThreshold pulumi.Float64PtrInput `pulumi:"totalHeapPercentThreshold"`
-}
-
-func (GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTask)(nil)).Elem()
-}
-
-func (i GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskArgs) ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskOutput() GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskOutput {
-	return i.ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskOutputWithContext(context.Background())
-}
-
-func (i GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskArgs) ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskOutputWithContext(ctx context.Context) GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskOutput)
-}
-
-func (i GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskArgs) ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskPtrOutput() GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskPtrOutput {
-	return i.ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskPtrOutputWithContext(context.Background())
-}
-
-func (i GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskArgs) ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskPtrOutputWithContext(ctx context.Context) GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskOutput).ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskPtrOutputWithContext(ctx)
-}
-
-// GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskPtrInput is an input type that accepts GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskArgs, GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskPtr and GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskPtrOutput values.
-// You can construct a concrete instance of `GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskPtrInput` via:
-//
-//	        GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskArgs{...}
-//
-//	or:
-//
-//	        nil
-type GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskPtrInput interface {
-	pulumi.Input
-
-	ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskPtrOutput() GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskPtrOutput
-	ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskPtrOutputWithContext(context.Context) GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskPtrOutput
-}
-
-type getOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskPtrType GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskArgs
-
-func GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskPtr(v *GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskArgs) GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskPtrInput {
-	return (*getOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskPtrType)(v)
-}
-
-func (*getOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTask)(nil)).Elem()
-}
-
-func (i *getOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskPtrType) ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskPtrOutput() GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskPtrOutput {
-	return i.ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskPtrOutputWithContext(context.Background())
-}
-
-func (i *getOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskPtrType) ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskPtrOutputWithContext(ctx context.Context) GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskPtrOutput)
-}
-
-type GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskOutput struct{ *pulumi.OutputState }
-
-func (GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTask)(nil)).Elem()
-}
-
-func (o GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskOutput) ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskOutput() GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskOutput {
-	return o
-}
-
-func (o GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskOutput) ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskOutputWithContext(ctx context.Context) GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskOutput {
-	return o
-}
-
-func (o GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskOutput) ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskPtrOutput() GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskPtrOutput {
-	return o.ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskPtrOutputWithContext(context.Background())
-}
-
-func (o GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskOutput) ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskPtrOutputWithContext(ctx context.Context) GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTask) *GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTask {
-		return &v
-	}).(GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskPtrOutput)
-}
-
-// The maximum number of search tasks to cancel in a single iteration of the observer thread. Default is 5.0.
-func (o GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskOutput) CancellationBurst() pulumi.Float64PtrOutput {
-	return o.ApplyT(func(v GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTask) *float64 {
-		return v.CancellationBurst
-	}).(pulumi.Float64PtrOutput)
-}
-
-// The maximum number of search tasks to cancel per millisecond of elapsed time. Default is 0.003.
-func (o GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskOutput) CancellationRate() pulumi.Float64PtrOutput {
-	return o.ApplyT(func(v GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTask) *float64 {
-		return v.CancellationRate
-	}).(pulumi.Float64PtrOutput)
-}
-
-// The maximum number of search tasks to cancel, as a percentage of successful search task completions. Default is 0.1.
-func (o GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskOutput) CancellationRatio() pulumi.Float64PtrOutput {
-	return o.ApplyT(func(v GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTask) *float64 {
-		return v.CancellationRatio
-	}).(pulumi.Float64PtrOutput)
-}
-
-// The CPU usage threshold (in milliseconds) required for an individual parent task before it is considered for cancellation. Default is 30000.
-func (o GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskOutput) CpuTimeMillisThreshold() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTask) *int {
-		return v.CpuTimeMillisThreshold
-	}).(pulumi.IntPtrOutput)
-}
-
-// The elapsed time threshold (in milliseconds) required for an individual parent task before it is considered for cancellation. Default is 45000.
-func (o GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskOutput) ElapsedTimeMillisThreshold() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTask) *int {
-		return v.ElapsedTimeMillisThreshold
-	}).(pulumi.IntPtrOutput)
-}
-
-// The window size used to calculate the rolling average of the heap usage for the completed parent tasks. Default is 10.
-func (o GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskOutput) HeapMovingAverageWindowSize() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTask) *int {
-		return v.HeapMovingAverageWindowSize
-	}).(pulumi.IntPtrOutput)
-}
-
-// The heap usage threshold (as a percentage) required for an individual parent task before it is considered for cancellation. Default is 0.2.
-func (o GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskOutput) HeapPercentThreshold() pulumi.Float64PtrOutput {
-	return o.ApplyT(func(v GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTask) *float64 {
-		return v.HeapPercentThreshold
-	}).(pulumi.Float64PtrOutput)
-}
-
-// The heap usage variance required for an individual parent task before it is considered for cancellation. A task is considered for cancellation when taskHeapUsage is greater than or equal to heapUsageMovingAverage * variance. Default is 2.0.
-func (o GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskOutput) HeapVariance() pulumi.Float64PtrOutput {
-	return o.ApplyT(func(v GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTask) *float64 {
-		return v.HeapVariance
-	}).(pulumi.Float64PtrOutput)
-}
-
-// The heap usage threshold (as a percentage) required for the sum of heap usages of all search tasks before cancellation is applied. Default is 0.5.
-func (o GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskOutput) TotalHeapPercentThreshold() pulumi.Float64PtrOutput {
-	return o.ApplyT(func(v GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTask) *float64 {
-		return v.TotalHeapPercentThreshold
-	}).(pulumi.Float64PtrOutput)
-}
-
-type GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskPtrOutput struct{ *pulumi.OutputState }
-
-func (GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTask)(nil)).Elem()
-}
-
-func (o GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskPtrOutput) ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskPtrOutput() GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskPtrOutput {
-	return o
-}
-
-func (o GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskPtrOutput) ToGetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskPtrOutputWithContext(ctx context.Context) GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskPtrOutput {
-	return o
-}
-
-func (o GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskPtrOutput) Elem() GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskOutput {
-	return o.ApplyT(func(v *GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTask) GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTask {
-		if v != nil {
-			return *v
-		}
-		var ret GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTask
-		return ret
-	}).(GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskOutput)
-}
-
-// The maximum number of search tasks to cancel in a single iteration of the observer thread. Default is 5.0.
-func (o GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskPtrOutput) CancellationBurst() pulumi.Float64PtrOutput {
-	return o.ApplyT(func(v *GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTask) *float64 {
-		if v == nil {
-			return nil
-		}
-		return v.CancellationBurst
-	}).(pulumi.Float64PtrOutput)
-}
-
-// The maximum number of search tasks to cancel per millisecond of elapsed time. Default is 0.003.
-func (o GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskPtrOutput) CancellationRate() pulumi.Float64PtrOutput {
-	return o.ApplyT(func(v *GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTask) *float64 {
-		if v == nil {
-			return nil
-		}
-		return v.CancellationRate
-	}).(pulumi.Float64PtrOutput)
-}
-
-// The maximum number of search tasks to cancel, as a percentage of successful search task completions. Default is 0.1.
-func (o GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskPtrOutput) CancellationRatio() pulumi.Float64PtrOutput {
-	return o.ApplyT(func(v *GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTask) *float64 {
-		if v == nil {
-			return nil
-		}
-		return v.CancellationRatio
-	}).(pulumi.Float64PtrOutput)
-}
-
-// The CPU usage threshold (in milliseconds) required for an individual parent task before it is considered for cancellation. Default is 30000.
-func (o GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskPtrOutput) CpuTimeMillisThreshold() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTask) *int {
-		if v == nil {
-			return nil
-		}
-		return v.CpuTimeMillisThreshold
-	}).(pulumi.IntPtrOutput)
-}
-
-// The elapsed time threshold (in milliseconds) required for an individual parent task before it is considered for cancellation. Default is 45000.
-func (o GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskPtrOutput) ElapsedTimeMillisThreshold() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTask) *int {
-		if v == nil {
-			return nil
-		}
-		return v.ElapsedTimeMillisThreshold
-	}).(pulumi.IntPtrOutput)
-}
-
-// The window size used to calculate the rolling average of the heap usage for the completed parent tasks. Default is 10.
-func (o GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskPtrOutput) HeapMovingAverageWindowSize() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTask) *int {
-		if v == nil {
-			return nil
-		}
-		return v.HeapMovingAverageWindowSize
-	}).(pulumi.IntPtrOutput)
-}
-
-// The heap usage threshold (as a percentage) required for an individual parent task before it is considered for cancellation. Default is 0.2.
-func (o GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskPtrOutput) HeapPercentThreshold() pulumi.Float64PtrOutput {
-	return o.ApplyT(func(v *GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTask) *float64 {
-		if v == nil {
-			return nil
-		}
-		return v.HeapPercentThreshold
-	}).(pulumi.Float64PtrOutput)
-}
-
-// The heap usage variance required for an individual parent task before it is considered for cancellation. A task is considered for cancellation when taskHeapUsage is greater than or equal to heapUsageMovingAverage * variance. Default is 2.0.
-func (o GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskPtrOutput) HeapVariance() pulumi.Float64PtrOutput {
-	return o.ApplyT(func(v *GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTask) *float64 {
-		if v == nil {
-			return nil
-		}
-		return v.HeapVariance
-	}).(pulumi.Float64PtrOutput)
-}
-
-// The heap usage threshold (as a percentage) required for the sum of heap usages of all search tasks before cancellation is applied. Default is 0.5.
-func (o GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskPtrOutput) TotalHeapPercentThreshold() pulumi.Float64PtrOutput {
-	return o.ApplyT(func(v *GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTask) *float64 {
-		if v == nil {
-			return nil
-		}
-		return v.TotalHeapPercentThreshold
-	}).(pulumi.Float64PtrOutput)
-}
-
 type GetOpenSearchOpensearchUserConfigOpensearchSearchInsightsTopQueries struct {
 	// Top N queries monitoring by CPU
 	Cpu *GetOpenSearchOpensearchUserConfigOpensearchSearchInsightsTopQueriesCpu `pulumi:"cpu"`
@@ -2546,7 +740,7 @@ type GetOpenSearchOpensearchUserConfigOpensearchSegrep struct {
 	PressureEnabled *bool `pulumi:"pressureEnabled"`
 	// The maximum number of stale replica shards that can exist in a replication group. Once `segrep.pressure.replica.stale.limit` is breached, the segment replication backpressure mechanism is initiated. Default is .5, which is 50% of a replication group. Default: `0.5`.
 	PressureReplicaStaleLimit *float64 `pulumi:"pressureReplicaStaleLimit"`
-	// The maximum amount of time that a replica shard can take to copy from the primary shard. Once segrep.pressure.time.limit is breached along with segrep.pressure.checkpoint.limit, the segment replication backpressure mechanism is initiated. Default is 5 minutes. Default: `5m`.
+	// The maximum amount of time that a replica shard can take to copy from the primary shard. Once `segrep.pressure.time.limit` is breached along with `segrep.pressure.checkpoint.limit`, the segment replication backpressure mechanism is initiated. Default is 5 minutes. Default: `5m`.
 	PressureTimeLimit *string `pulumi:"pressureTimeLimit"`
 }
 
@@ -2568,7 +762,7 @@ type GetOpenSearchOpensearchUserConfigOpensearchSegrepArgs struct {
 	PressureEnabled pulumi.BoolPtrInput `pulumi:"pressureEnabled"`
 	// The maximum number of stale replica shards that can exist in a replication group. Once `segrep.pressure.replica.stale.limit` is breached, the segment replication backpressure mechanism is initiated. Default is .5, which is 50% of a replication group. Default: `0.5`.
 	PressureReplicaStaleLimit pulumi.Float64PtrInput `pulumi:"pressureReplicaStaleLimit"`
-	// The maximum amount of time that a replica shard can take to copy from the primary shard. Once segrep.pressure.time.limit is breached along with segrep.pressure.checkpoint.limit, the segment replication backpressure mechanism is initiated. Default is 5 minutes. Default: `5m`.
+	// The maximum amount of time that a replica shard can take to copy from the primary shard. Once `segrep.pressure.time.limit` is breached along with `segrep.pressure.checkpoint.limit`, the segment replication backpressure mechanism is initiated. Default is 5 minutes. Default: `5m`.
 	PressureTimeLimit pulumi.StringPtrInput `pulumi:"pressureTimeLimit"`
 }
 
@@ -2664,7 +858,7 @@ func (o GetOpenSearchOpensearchUserConfigOpensearchSegrepOutput) PressureReplica
 	return o.ApplyT(func(v GetOpenSearchOpensearchUserConfigOpensearchSegrep) *float64 { return v.PressureReplicaStaleLimit }).(pulumi.Float64PtrOutput)
 }
 
-// The maximum amount of time that a replica shard can take to copy from the primary shard. Once segrep.pressure.time.limit is breached along with segrep.pressure.checkpoint.limit, the segment replication backpressure mechanism is initiated. Default is 5 minutes. Default: `5m`.
+// The maximum amount of time that a replica shard can take to copy from the primary shard. Once `segrep.pressure.time.limit` is breached along with `segrep.pressure.checkpoint.limit`, the segment replication backpressure mechanism is initiated. Default is 5 minutes. Default: `5m`.
 func (o GetOpenSearchOpensearchUserConfigOpensearchSegrepOutput) PressureTimeLimit() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetOpenSearchOpensearchUserConfigOpensearchSegrep) *string { return v.PressureTimeLimit }).(pulumi.StringPtrOutput)
 }
@@ -2723,7 +917,7 @@ func (o GetOpenSearchOpensearchUserConfigOpensearchSegrepPtrOutput) PressureRepl
 	}).(pulumi.Float64PtrOutput)
 }
 
-// The maximum amount of time that a replica shard can take to copy from the primary shard. Once segrep.pressure.time.limit is breached along with segrep.pressure.checkpoint.limit, the segment replication backpressure mechanism is initiated. Default is 5 minutes. Default: `5m`.
+// The maximum amount of time that a replica shard can take to copy from the primary shard. Once `segrep.pressure.time.limit` is breached along with `segrep.pressure.checkpoint.limit`, the segment replication backpressure mechanism is initiated. Default is 5 minutes. Default: `5m`.
 func (o GetOpenSearchOpensearchUserConfigOpensearchSegrepPtrOutput) PressureTimeLimit() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *GetOpenSearchOpensearchUserConfigOpensearchSegrep) *string {
 		if v == nil {
@@ -2932,11 +1126,11 @@ func (o GetOpenSearchOpensearchUserConfigOpensearchShardIndexingPressurePtrOutpu
 }
 
 type GetOpenSearchOpensearchUserConfigOpensearchShardIndexingPressureOperatingFactor struct {
-	// Specify the lower occupancy limit of the allocated quota of memory for the shard. If the total memory usage of a shard is below this limit, shard indexing backpressure decreases the current allocated memory for that shard. Default is 0.75.
+	// Specify the lower occupancy limit of the allocated quota of memory for the shard. If the total memory usage of a shard is below this limit, shard indexing backpressure decreases the current allocated memory for that shard. Default is `0.75`.
 	Lower *float64 `pulumi:"lower"`
-	// Specify the optimal occupancy of the allocated quota of memory for the shard. If the total memory usage of a shard is at this level, shard indexing backpressure doesn’t change the current allocated memory for that shard. Default is 0.85.
+	// Specify the optimal occupancy of the allocated quota of memory for the shard. If the total memory usage of a shard is at this level, shard indexing backpressure doesn’t change the current allocated memory for that shard. Default is `0.85`.
 	Optimal *float64 `pulumi:"optimal"`
-	// Specify the upper occupancy limit of the allocated quota of memory for the shard. If the total memory usage of a shard is above this limit, shard indexing backpressure increases the current allocated memory for that shard. Default is 0.95.
+	// Specify the upper occupancy limit of the allocated quota of memory for the shard. If the total memory usage of a shard is above this limit, shard indexing backpressure increases the current allocated memory for that shard. Default is `0.95`.
 	Upper *float64 `pulumi:"upper"`
 }
 
@@ -2952,11 +1146,11 @@ type GetOpenSearchOpensearchUserConfigOpensearchShardIndexingPressureOperatingFa
 }
 
 type GetOpenSearchOpensearchUserConfigOpensearchShardIndexingPressureOperatingFactorArgs struct {
-	// Specify the lower occupancy limit of the allocated quota of memory for the shard. If the total memory usage of a shard is below this limit, shard indexing backpressure decreases the current allocated memory for that shard. Default is 0.75.
+	// Specify the lower occupancy limit of the allocated quota of memory for the shard. If the total memory usage of a shard is below this limit, shard indexing backpressure decreases the current allocated memory for that shard. Default is `0.75`.
 	Lower pulumi.Float64PtrInput `pulumi:"lower"`
-	// Specify the optimal occupancy of the allocated quota of memory for the shard. If the total memory usage of a shard is at this level, shard indexing backpressure doesn’t change the current allocated memory for that shard. Default is 0.85.
+	// Specify the optimal occupancy of the allocated quota of memory for the shard. If the total memory usage of a shard is at this level, shard indexing backpressure doesn’t change the current allocated memory for that shard. Default is `0.85`.
 	Optimal pulumi.Float64PtrInput `pulumi:"optimal"`
-	// Specify the upper occupancy limit of the allocated quota of memory for the shard. If the total memory usage of a shard is above this limit, shard indexing backpressure increases the current allocated memory for that shard. Default is 0.95.
+	// Specify the upper occupancy limit of the allocated quota of memory for the shard. If the total memory usage of a shard is above this limit, shard indexing backpressure increases the current allocated memory for that shard. Default is `0.95`.
 	Upper pulumi.Float64PtrInput `pulumi:"upper"`
 }
 
@@ -3037,21 +1231,21 @@ func (o GetOpenSearchOpensearchUserConfigOpensearchShardIndexingPressureOperatin
 	}).(GetOpenSearchOpensearchUserConfigOpensearchShardIndexingPressureOperatingFactorPtrOutput)
 }
 
-// Specify the lower occupancy limit of the allocated quota of memory for the shard. If the total memory usage of a shard is below this limit, shard indexing backpressure decreases the current allocated memory for that shard. Default is 0.75.
+// Specify the lower occupancy limit of the allocated quota of memory for the shard. If the total memory usage of a shard is below this limit, shard indexing backpressure decreases the current allocated memory for that shard. Default is `0.75`.
 func (o GetOpenSearchOpensearchUserConfigOpensearchShardIndexingPressureOperatingFactorOutput) Lower() pulumi.Float64PtrOutput {
 	return o.ApplyT(func(v GetOpenSearchOpensearchUserConfigOpensearchShardIndexingPressureOperatingFactor) *float64 {
 		return v.Lower
 	}).(pulumi.Float64PtrOutput)
 }
 
-// Specify the optimal occupancy of the allocated quota of memory for the shard. If the total memory usage of a shard is at this level, shard indexing backpressure doesn’t change the current allocated memory for that shard. Default is 0.85.
+// Specify the optimal occupancy of the allocated quota of memory for the shard. If the total memory usage of a shard is at this level, shard indexing backpressure doesn’t change the current allocated memory for that shard. Default is `0.85`.
 func (o GetOpenSearchOpensearchUserConfigOpensearchShardIndexingPressureOperatingFactorOutput) Optimal() pulumi.Float64PtrOutput {
 	return o.ApplyT(func(v GetOpenSearchOpensearchUserConfigOpensearchShardIndexingPressureOperatingFactor) *float64 {
 		return v.Optimal
 	}).(pulumi.Float64PtrOutput)
 }
 
-// Specify the upper occupancy limit of the allocated quota of memory for the shard. If the total memory usage of a shard is above this limit, shard indexing backpressure increases the current allocated memory for that shard. Default is 0.95.
+// Specify the upper occupancy limit of the allocated quota of memory for the shard. If the total memory usage of a shard is above this limit, shard indexing backpressure increases the current allocated memory for that shard. Default is `0.95`.
 func (o GetOpenSearchOpensearchUserConfigOpensearchShardIndexingPressureOperatingFactorOutput) Upper() pulumi.Float64PtrOutput {
 	return o.ApplyT(func(v GetOpenSearchOpensearchUserConfigOpensearchShardIndexingPressureOperatingFactor) *float64 {
 		return v.Upper
@@ -3082,7 +1276,7 @@ func (o GetOpenSearchOpensearchUserConfigOpensearchShardIndexingPressureOperatin
 	}).(GetOpenSearchOpensearchUserConfigOpensearchShardIndexingPressureOperatingFactorOutput)
 }
 
-// Specify the lower occupancy limit of the allocated quota of memory for the shard. If the total memory usage of a shard is below this limit, shard indexing backpressure decreases the current allocated memory for that shard. Default is 0.75.
+// Specify the lower occupancy limit of the allocated quota of memory for the shard. If the total memory usage of a shard is below this limit, shard indexing backpressure decreases the current allocated memory for that shard. Default is `0.75`.
 func (o GetOpenSearchOpensearchUserConfigOpensearchShardIndexingPressureOperatingFactorPtrOutput) Lower() pulumi.Float64PtrOutput {
 	return o.ApplyT(func(v *GetOpenSearchOpensearchUserConfigOpensearchShardIndexingPressureOperatingFactor) *float64 {
 		if v == nil {
@@ -3092,7 +1286,7 @@ func (o GetOpenSearchOpensearchUserConfigOpensearchShardIndexingPressureOperatin
 	}).(pulumi.Float64PtrOutput)
 }
 
-// Specify the optimal occupancy of the allocated quota of memory for the shard. If the total memory usage of a shard is at this level, shard indexing backpressure doesn’t change the current allocated memory for that shard. Default is 0.85.
+// Specify the optimal occupancy of the allocated quota of memory for the shard. If the total memory usage of a shard is at this level, shard indexing backpressure doesn’t change the current allocated memory for that shard. Default is `0.85`.
 func (o GetOpenSearchOpensearchUserConfigOpensearchShardIndexingPressureOperatingFactorPtrOutput) Optimal() pulumi.Float64PtrOutput {
 	return o.ApplyT(func(v *GetOpenSearchOpensearchUserConfigOpensearchShardIndexingPressureOperatingFactor) *float64 {
 		if v == nil {
@@ -3102,7 +1296,7 @@ func (o GetOpenSearchOpensearchUserConfigOpensearchShardIndexingPressureOperatin
 	}).(pulumi.Float64PtrOutput)
 }
 
-// Specify the upper occupancy limit of the allocated quota of memory for the shard. If the total memory usage of a shard is above this limit, shard indexing backpressure increases the current allocated memory for that shard. Default is 0.95.
+// Specify the upper occupancy limit of the allocated quota of memory for the shard. If the total memory usage of a shard is above this limit, shard indexing backpressure increases the current allocated memory for that shard. Default is `0.95`.
 func (o GetOpenSearchOpensearchUserConfigOpensearchShardIndexingPressureOperatingFactorPtrOutput) Upper() pulumi.Float64PtrOutput {
 	return o.ApplyT(func(v *GetOpenSearchOpensearchUserConfigOpensearchShardIndexingPressureOperatingFactor) *float64 {
 		if v == nil {
@@ -3265,7 +1459,7 @@ func (o GetOpenSearchOpensearchUserConfigOpensearchShardIndexingPressurePrimaryP
 }
 
 type GetOpenSearchOpensearchUserConfigOpensearchShardIndexingPressurePrimaryParameterNode struct {
-	// Define the percentage of the node-level memory threshold that acts as a soft indicator for strain on a node. Default is 0.7.
+	// Define the percentage of the node-level memory threshold that acts as a soft indicator for strain on a node. Default is `0.7`.
 	SoftLimit *float64 `pulumi:"softLimit"`
 }
 
@@ -3281,7 +1475,7 @@ type GetOpenSearchOpensearchUserConfigOpensearchShardIndexingPressurePrimaryPara
 }
 
 type GetOpenSearchOpensearchUserConfigOpensearchShardIndexingPressurePrimaryParameterNodeArgs struct {
-	// Define the percentage of the node-level memory threshold that acts as a soft indicator for strain on a node. Default is 0.7.
+	// Define the percentage of the node-level memory threshold that acts as a soft indicator for strain on a node. Default is `0.7`.
 	SoftLimit pulumi.Float64PtrInput `pulumi:"softLimit"`
 }
 
@@ -3362,7 +1556,7 @@ func (o GetOpenSearchOpensearchUserConfigOpensearchShardIndexingPressurePrimaryP
 	}).(GetOpenSearchOpensearchUserConfigOpensearchShardIndexingPressurePrimaryParameterNodePtrOutput)
 }
 
-// Define the percentage of the node-level memory threshold that acts as a soft indicator for strain on a node. Default is 0.7.
+// Define the percentage of the node-level memory threshold that acts as a soft indicator for strain on a node. Default is `0.7`.
 func (o GetOpenSearchOpensearchUserConfigOpensearchShardIndexingPressurePrimaryParameterNodeOutput) SoftLimit() pulumi.Float64PtrOutput {
 	return o.ApplyT(func(v GetOpenSearchOpensearchUserConfigOpensearchShardIndexingPressurePrimaryParameterNode) *float64 {
 		return v.SoftLimit
@@ -3393,7 +1587,7 @@ func (o GetOpenSearchOpensearchUserConfigOpensearchShardIndexingPressurePrimaryP
 	}).(GetOpenSearchOpensearchUserConfigOpensearchShardIndexingPressurePrimaryParameterNodeOutput)
 }
 
-// Define the percentage of the node-level memory threshold that acts as a soft indicator for strain on a node. Default is 0.7.
+// Define the percentage of the node-level memory threshold that acts as a soft indicator for strain on a node. Default is `0.7`.
 func (o GetOpenSearchOpensearchUserConfigOpensearchShardIndexingPressurePrimaryParameterNodePtrOutput) SoftLimit() pulumi.Float64PtrOutput {
 	return o.ApplyT(func(v *GetOpenSearchOpensearchUserConfigOpensearchShardIndexingPressurePrimaryParameterNode) *float64 {
 		if v == nil {
@@ -3404,7 +1598,7 @@ func (o GetOpenSearchOpensearchUserConfigOpensearchShardIndexingPressurePrimaryP
 }
 
 type GetOpenSearchOpensearchUserConfigOpensearchShardIndexingPressurePrimaryParameterShard struct {
-	// Specify the minimum assigned quota for a new shard in any role (coordinator, primary, or replica). Shard indexing backpressure increases or decreases this allocated quota based on the inflow of traffic for the shard. Default is 0.001.
+	// Specify the minimum assigned quota for a new shard in any role (coordinator, primary, or replica). Shard indexing backpressure increases or decreases this allocated quota based on the inflow of traffic for the shard. Default is `0.001`.
 	MinLimit *float64 `pulumi:"minLimit"`
 }
 
@@ -3420,7 +1614,7 @@ type GetOpenSearchOpensearchUserConfigOpensearchShardIndexingPressurePrimaryPara
 }
 
 type GetOpenSearchOpensearchUserConfigOpensearchShardIndexingPressurePrimaryParameterShardArgs struct {
-	// Specify the minimum assigned quota for a new shard in any role (coordinator, primary, or replica). Shard indexing backpressure increases or decreases this allocated quota based on the inflow of traffic for the shard. Default is 0.001.
+	// Specify the minimum assigned quota for a new shard in any role (coordinator, primary, or replica). Shard indexing backpressure increases or decreases this allocated quota based on the inflow of traffic for the shard. Default is `0.001`.
 	MinLimit pulumi.Float64PtrInput `pulumi:"minLimit"`
 }
 
@@ -3501,7 +1695,7 @@ func (o GetOpenSearchOpensearchUserConfigOpensearchShardIndexingPressurePrimaryP
 	}).(GetOpenSearchOpensearchUserConfigOpensearchShardIndexingPressurePrimaryParameterShardPtrOutput)
 }
 
-// Specify the minimum assigned quota for a new shard in any role (coordinator, primary, or replica). Shard indexing backpressure increases or decreases this allocated quota based on the inflow of traffic for the shard. Default is 0.001.
+// Specify the minimum assigned quota for a new shard in any role (coordinator, primary, or replica). Shard indexing backpressure increases or decreases this allocated quota based on the inflow of traffic for the shard. Default is `0.001`.
 func (o GetOpenSearchOpensearchUserConfigOpensearchShardIndexingPressurePrimaryParameterShardOutput) MinLimit() pulumi.Float64PtrOutput {
 	return o.ApplyT(func(v GetOpenSearchOpensearchUserConfigOpensearchShardIndexingPressurePrimaryParameterShard) *float64 {
 		return v.MinLimit
@@ -3532,7 +1726,7 @@ func (o GetOpenSearchOpensearchUserConfigOpensearchShardIndexingPressurePrimaryP
 	}).(GetOpenSearchOpensearchUserConfigOpensearchShardIndexingPressurePrimaryParameterShardOutput)
 }
 
-// Specify the minimum assigned quota for a new shard in any role (coordinator, primary, or replica). Shard indexing backpressure increases or decreases this allocated quota based on the inflow of traffic for the shard. Default is 0.001.
+// Specify the minimum assigned quota for a new shard in any role (coordinator, primary, or replica). Shard indexing backpressure increases or decreases this allocated quota based on the inflow of traffic for the shard. Default is `0.001`.
 func (o GetOpenSearchOpensearchUserConfigOpensearchShardIndexingPressurePrimaryParameterShardPtrOutput) MinLimit() pulumi.Float64PtrOutput {
 	return o.ApplyT(func(v *GetOpenSearchOpensearchUserConfigOpensearchShardIndexingPressurePrimaryParameterShard) *float64 {
 		if v == nil {
@@ -3545,7 +1739,7 @@ func (o GetOpenSearchOpensearchUserConfigOpensearchShardIndexingPressurePrimaryP
 type GetOpenSearchOpensearchUserConfigPrivateAccess struct {
 	// Allow clients to connect to opensearch with a DNS name that always resolves to the service's private IP addresses. Only available in certain network locations.
 	Opensearch *bool `pulumi:"opensearch"`
-	// Allow clients to connect to opensearchDashboards with a DNS name that always resolves to the service's private IP addresses. Only available in certain network locations.
+	// Allow clients to connect to `opensearchDashboards` with a DNS name that always resolves to the service's private IP addresses. Only available in certain network locations.
 	OpensearchDashboards *bool `pulumi:"opensearchDashboards"`
 	// Allow clients to connect to prometheus with a DNS name that always resolves to the service's private IP addresses. Only available in certain network locations.
 	Prometheus *bool `pulumi:"prometheus"`
@@ -3565,7 +1759,7 @@ type GetOpenSearchOpensearchUserConfigPrivateAccessInput interface {
 type GetOpenSearchOpensearchUserConfigPrivateAccessArgs struct {
 	// Allow clients to connect to opensearch with a DNS name that always resolves to the service's private IP addresses. Only available in certain network locations.
 	Opensearch pulumi.BoolPtrInput `pulumi:"opensearch"`
-	// Allow clients to connect to opensearchDashboards with a DNS name that always resolves to the service's private IP addresses. Only available in certain network locations.
+	// Allow clients to connect to `opensearchDashboards` with a DNS name that always resolves to the service's private IP addresses. Only available in certain network locations.
 	OpensearchDashboards pulumi.BoolPtrInput `pulumi:"opensearchDashboards"`
 	// Allow clients to connect to prometheus with a DNS name that always resolves to the service's private IP addresses. Only available in certain network locations.
 	Prometheus pulumi.BoolPtrInput `pulumi:"prometheus"`
@@ -3653,7 +1847,7 @@ func (o GetOpenSearchOpensearchUserConfigPrivateAccessOutput) Opensearch() pulum
 	return o.ApplyT(func(v GetOpenSearchOpensearchUserConfigPrivateAccess) *bool { return v.Opensearch }).(pulumi.BoolPtrOutput)
 }
 
-// Allow clients to connect to opensearchDashboards with a DNS name that always resolves to the service's private IP addresses. Only available in certain network locations.
+// Allow clients to connect to `opensearchDashboards` with a DNS name that always resolves to the service's private IP addresses. Only available in certain network locations.
 func (o GetOpenSearchOpensearchUserConfigPrivateAccessOutput) OpensearchDashboards() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GetOpenSearchOpensearchUserConfigPrivateAccess) *bool { return v.OpensearchDashboards }).(pulumi.BoolPtrOutput)
 }
@@ -3697,7 +1891,7 @@ func (o GetOpenSearchOpensearchUserConfigPrivateAccessPtrOutput) Opensearch() pu
 	}).(pulumi.BoolPtrOutput)
 }
 
-// Allow clients to connect to opensearchDashboards with a DNS name that always resolves to the service's private IP addresses. Only available in certain network locations.
+// Allow clients to connect to `opensearchDashboards` with a DNS name that always resolves to the service's private IP addresses. Only available in certain network locations.
 func (o GetOpenSearchOpensearchUserConfigPrivateAccessPtrOutput) OpensearchDashboards() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *GetOpenSearchOpensearchUserConfigPrivateAccess) *bool {
 		if v == nil {
@@ -3720,7 +1914,7 @@ func (o GetOpenSearchOpensearchUserConfigPrivateAccessPtrOutput) Prometheus() pu
 type GetOpenSearchOpensearchUserConfigPrivatelinkAccess struct {
 	// Enable opensearch.
 	Opensearch *bool `pulumi:"opensearch"`
-	// Enable opensearch_dashboards.
+	// Enable `opensearchDashboards`.
 	OpensearchDashboards *bool `pulumi:"opensearchDashboards"`
 	// Enable prometheus.
 	Prometheus *bool `pulumi:"prometheus"`
@@ -3740,7 +1934,7 @@ type GetOpenSearchOpensearchUserConfigPrivatelinkAccessInput interface {
 type GetOpenSearchOpensearchUserConfigPrivatelinkAccessArgs struct {
 	// Enable opensearch.
 	Opensearch pulumi.BoolPtrInput `pulumi:"opensearch"`
-	// Enable opensearch_dashboards.
+	// Enable `opensearchDashboards`.
 	OpensearchDashboards pulumi.BoolPtrInput `pulumi:"opensearchDashboards"`
 	// Enable prometheus.
 	Prometheus pulumi.BoolPtrInput `pulumi:"prometheus"`
@@ -3828,7 +2022,7 @@ func (o GetOpenSearchOpensearchUserConfigPrivatelinkAccessOutput) Opensearch() p
 	return o.ApplyT(func(v GetOpenSearchOpensearchUserConfigPrivatelinkAccess) *bool { return v.Opensearch }).(pulumi.BoolPtrOutput)
 }
 
-// Enable opensearch_dashboards.
+// Enable `opensearchDashboards`.
 func (o GetOpenSearchOpensearchUserConfigPrivatelinkAccessOutput) OpensearchDashboards() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GetOpenSearchOpensearchUserConfigPrivatelinkAccess) *bool { return v.OpensearchDashboards }).(pulumi.BoolPtrOutput)
 }
@@ -3872,7 +2066,7 @@ func (o GetOpenSearchOpensearchUserConfigPrivatelinkAccessPtrOutput) Opensearch(
 	}).(pulumi.BoolPtrOutput)
 }
 
-// Enable opensearch_dashboards.
+// Enable `opensearchDashboards`.
 func (o GetOpenSearchOpensearchUserConfigPrivatelinkAccessPtrOutput) OpensearchDashboards() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *GetOpenSearchOpensearchUserConfigPrivatelinkAccess) *bool {
 		if v == nil {
@@ -3895,7 +2089,7 @@ func (o GetOpenSearchOpensearchUserConfigPrivatelinkAccessPtrOutput) Prometheus(
 type GetOpenSearchOpensearchUserConfigPublicAccess struct {
 	// Allow clients to connect to opensearch from the public internet for service nodes that are in a project VPC or another type of private network.
 	Opensearch *bool `pulumi:"opensearch"`
-	// Allow clients to connect to opensearchDashboards from the public internet for service nodes that are in a project VPC or another type of private network.
+	// Allow clients to connect to `opensearchDashboards` from the public internet for service nodes that are in a project VPC or another type of private network.
 	OpensearchDashboards *bool `pulumi:"opensearchDashboards"`
 	// Allow clients to connect to prometheus from the public internet for service nodes that are in a project VPC or another type of private network.
 	Prometheus *bool `pulumi:"prometheus"`
@@ -3915,7 +2109,7 @@ type GetOpenSearchOpensearchUserConfigPublicAccessInput interface {
 type GetOpenSearchOpensearchUserConfigPublicAccessArgs struct {
 	// Allow clients to connect to opensearch from the public internet for service nodes that are in a project VPC or another type of private network.
 	Opensearch pulumi.BoolPtrInput `pulumi:"opensearch"`
-	// Allow clients to connect to opensearchDashboards from the public internet for service nodes that are in a project VPC or another type of private network.
+	// Allow clients to connect to `opensearchDashboards` from the public internet for service nodes that are in a project VPC or another type of private network.
 	OpensearchDashboards pulumi.BoolPtrInput `pulumi:"opensearchDashboards"`
 	// Allow clients to connect to prometheus from the public internet for service nodes that are in a project VPC or another type of private network.
 	Prometheus pulumi.BoolPtrInput `pulumi:"prometheus"`
@@ -4003,7 +2197,7 @@ func (o GetOpenSearchOpensearchUserConfigPublicAccessOutput) Opensearch() pulumi
 	return o.ApplyT(func(v GetOpenSearchOpensearchUserConfigPublicAccess) *bool { return v.Opensearch }).(pulumi.BoolPtrOutput)
 }
 
-// Allow clients to connect to opensearchDashboards from the public internet for service nodes that are in a project VPC or another type of private network.
+// Allow clients to connect to `opensearchDashboards` from the public internet for service nodes that are in a project VPC or another type of private network.
 func (o GetOpenSearchOpensearchUserConfigPublicAccessOutput) OpensearchDashboards() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GetOpenSearchOpensearchUserConfigPublicAccess) *bool { return v.OpensearchDashboards }).(pulumi.BoolPtrOutput)
 }
@@ -4047,7 +2241,7 @@ func (o GetOpenSearchOpensearchUserConfigPublicAccessPtrOutput) Opensearch() pul
 	}).(pulumi.BoolPtrOutput)
 }
 
-// Allow clients to connect to opensearchDashboards from the public internet for service nodes that are in a project VPC or another type of private network.
+// Allow clients to connect to `opensearchDashboards` from the public internet for service nodes that are in a project VPC or another type of private network.
 func (o GetOpenSearchOpensearchUserConfigPublicAccessPtrOutput) OpensearchDashboards() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *GetOpenSearchOpensearchUserConfigPublicAccess) *bool {
 		if v == nil {
@@ -5806,9 +4000,9 @@ func (o GetOrganizationBillingGroupBillingEmailArrayOutput) Index(i pulumi.IntIn
 type GetOrganizationBillingGroupListBillingGroup struct {
 	// Billing address ID.
 	BillingAddressId string `pulumi:"billingAddressId"`
-	// List of billing contact emails.
+	// List of billing contact emails
 	BillingContactEmails []GetOrganizationBillingGroupListBillingGroupBillingContactEmail `pulumi:"billingContactEmails"`
-	// List of billing contact emails.
+	// List of billing contact emails
 	BillingEmails []GetOrganizationBillingGroupListBillingGroupBillingEmail `pulumi:"billingEmails"`
 	// Billing group ID.
 	BillingGroupId string `pulumi:"billingGroupId"`
@@ -5820,7 +4014,7 @@ type GetOrganizationBillingGroupListBillingGroup struct {
 	CustomInvoiceText string `pulumi:"customInvoiceText"`
 	// Organization ID.
 	OrganizationId string `pulumi:"organizationId"`
-	// Payment method.
+	// Payment method
 	PaymentMethods []GetOrganizationBillingGroupListBillingGroupPaymentMethod `pulumi:"paymentMethods"`
 	// Shipping address ID.
 	ShippingAddressId string `pulumi:"shippingAddressId"`
@@ -5842,9 +4036,9 @@ type GetOrganizationBillingGroupListBillingGroupInput interface {
 type GetOrganizationBillingGroupListBillingGroupArgs struct {
 	// Billing address ID.
 	BillingAddressId pulumi.StringInput `pulumi:"billingAddressId"`
-	// List of billing contact emails.
+	// List of billing contact emails
 	BillingContactEmails GetOrganizationBillingGroupListBillingGroupBillingContactEmailArrayInput `pulumi:"billingContactEmails"`
-	// List of billing contact emails.
+	// List of billing contact emails
 	BillingEmails GetOrganizationBillingGroupListBillingGroupBillingEmailArrayInput `pulumi:"billingEmails"`
 	// Billing group ID.
 	BillingGroupId pulumi.StringInput `pulumi:"billingGroupId"`
@@ -5856,7 +4050,7 @@ type GetOrganizationBillingGroupListBillingGroupArgs struct {
 	CustomInvoiceText pulumi.StringInput `pulumi:"customInvoiceText"`
 	// Organization ID.
 	OrganizationId pulumi.StringInput `pulumi:"organizationId"`
-	// Payment method.
+	// Payment method
 	PaymentMethods GetOrganizationBillingGroupListBillingGroupPaymentMethodArrayInput `pulumi:"paymentMethods"`
 	// Shipping address ID.
 	ShippingAddressId pulumi.StringInput `pulumi:"shippingAddressId"`
@@ -5920,14 +4114,14 @@ func (o GetOrganizationBillingGroupListBillingGroupOutput) BillingAddressId() pu
 	return o.ApplyT(func(v GetOrganizationBillingGroupListBillingGroup) string { return v.BillingAddressId }).(pulumi.StringOutput)
 }
 
-// List of billing contact emails.
+// List of billing contact emails
 func (o GetOrganizationBillingGroupListBillingGroupOutput) BillingContactEmails() GetOrganizationBillingGroupListBillingGroupBillingContactEmailArrayOutput {
 	return o.ApplyT(func(v GetOrganizationBillingGroupListBillingGroup) []GetOrganizationBillingGroupListBillingGroupBillingContactEmail {
 		return v.BillingContactEmails
 	}).(GetOrganizationBillingGroupListBillingGroupBillingContactEmailArrayOutput)
 }
 
-// List of billing contact emails.
+// List of billing contact emails
 func (o GetOrganizationBillingGroupListBillingGroupOutput) BillingEmails() GetOrganizationBillingGroupListBillingGroupBillingEmailArrayOutput {
 	return o.ApplyT(func(v GetOrganizationBillingGroupListBillingGroup) []GetOrganizationBillingGroupListBillingGroupBillingEmail {
 		return v.BillingEmails
@@ -5959,7 +4153,7 @@ func (o GetOrganizationBillingGroupListBillingGroupOutput) OrganizationId() pulu
 	return o.ApplyT(func(v GetOrganizationBillingGroupListBillingGroup) string { return v.OrganizationId }).(pulumi.StringOutput)
 }
 
-// Payment method.
+// Payment method
 func (o GetOrganizationBillingGroupListBillingGroupOutput) PaymentMethods() GetOrganizationBillingGroupListBillingGroupPaymentMethodArrayOutput {
 	return o.ApplyT(func(v GetOrganizationBillingGroupListBillingGroup) []GetOrganizationBillingGroupListBillingGroupPaymentMethod {
 		return v.PaymentMethods
@@ -7592,7 +5786,7 @@ type GetOrganizationUserGroupMemberListMember struct {
 	LastActivityTime string `pulumi:"lastActivityTime"`
 	// User ID.
 	UserId string `pulumi:"userId"`
-	// OrganizationUserInfo.
+	// OrganizationUserInfo
 	UserInfos []GetOrganizationUserGroupMemberListMemberUserInfo `pulumi:"userInfos"`
 }
 
@@ -7612,7 +5806,7 @@ type GetOrganizationUserGroupMemberListMemberArgs struct {
 	LastActivityTime pulumi.StringInput `pulumi:"lastActivityTime"`
 	// User ID.
 	UserId pulumi.StringInput `pulumi:"userId"`
-	// OrganizationUserInfo.
+	// OrganizationUserInfo
 	UserInfos GetOrganizationUserGroupMemberListMemberUserInfoArrayInput `pulumi:"userInfos"`
 }
 
@@ -7677,7 +5871,7 @@ func (o GetOrganizationUserGroupMemberListMemberOutput) UserId() pulumi.StringOu
 	return o.ApplyT(func(v GetOrganizationUserGroupMemberListMember) string { return v.UserId }).(pulumi.StringOutput)
 }
 
-// OrganizationUserInfo.
+// OrganizationUserInfo
 func (o GetOrganizationUserGroupMemberListMemberOutput) UserInfos() GetOrganizationUserGroupMemberListMemberUserInfoArrayOutput {
 	return o.ApplyT(func(v GetOrganizationUserGroupMemberListMember) []GetOrganizationUserGroupMemberListMemberUserInfo {
 		return v.UserInfos
@@ -8309,9 +6503,11 @@ type GetOrganizationUserListUser struct {
 	JoinTime string `pulumi:"joinTime"`
 	// Last activity time.
 	LastActivityTime string `pulumi:"lastActivityTime"`
+	// An enumeration. The possible values are `active`, `deactivated` and `deleted`.
+	State string `pulumi:"state"`
 	// User ID.
 	UserId string `pulumi:"userId"`
-	// OrganizationUserInfo.
+	// OrganizationUserInfo
 	UserInfos []GetOrganizationUserListUserUserInfo `pulumi:"userInfos"`
 }
 
@@ -8333,9 +6529,11 @@ type GetOrganizationUserListUserArgs struct {
 	JoinTime pulumi.StringInput `pulumi:"joinTime"`
 	// Last activity time.
 	LastActivityTime pulumi.StringInput `pulumi:"lastActivityTime"`
+	// An enumeration. The possible values are `active`, `deactivated` and `deleted`.
+	State pulumi.StringInput `pulumi:"state"`
 	// User ID.
 	UserId pulumi.StringInput `pulumi:"userId"`
-	// OrganizationUserInfo.
+	// OrganizationUserInfo
 	UserInfos GetOrganizationUserListUserUserInfoArrayInput `pulumi:"userInfos"`
 }
 
@@ -8405,12 +6603,17 @@ func (o GetOrganizationUserListUserOutput) LastActivityTime() pulumi.StringOutpu
 	return o.ApplyT(func(v GetOrganizationUserListUser) string { return v.LastActivityTime }).(pulumi.StringOutput)
 }
 
+// An enumeration. The possible values are `active`, `deactivated` and `deleted`.
+func (o GetOrganizationUserListUserOutput) State() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOrganizationUserListUser) string { return v.State }).(pulumi.StringOutput)
+}
+
 // User ID.
 func (o GetOrganizationUserListUserOutput) UserId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOrganizationUserListUser) string { return v.UserId }).(pulumi.StringOutput)
 }
 
-// OrganizationUserInfo.
+// OrganizationUserInfo
 func (o GetOrganizationUserListUserOutput) UserInfos() GetOrganizationUserListUserUserInfoArrayOutput {
 	return o.ApplyT(func(v GetOrganizationUserListUser) []GetOrganizationUserListUserUserInfo { return v.UserInfos }).(GetOrganizationUserListUserUserInfoArrayOutput)
 }
@@ -9604,21 +7807,23 @@ type GetPgPgUserConfig struct {
 	Migration *GetPgPgUserConfigMigration `pulumi:"migration"`
 	// Number of nodes for the service. Example: `3`.
 	NodeCount *int `pulumi:"nodeCount"`
-	// postgresql.conf configuration values
+	// `postgresql.conf` configuration values
 	Pg *GetPgPgUserConfigPg `pulumi:"pg"`
-	// System-wide settings for the pgQualstats extension
+	// System-wide settings for the `pgCron` extension
+	PgCron *GetPgPgUserConfigPgCron `pulumi:"pgCron"`
+	// System-wide settings for the `pgQualstats` extension
 	//
 	// Deprecated: This property is deprecated.
 	PgQualstats *GetPgPgUserConfigPgQualstats `pulumi:"pgQualstats"`
-	// Should the service which is being forked be a read replica (deprecated, use readReplica service integration instead).
+	// Should the service which is being forked be a read replica (deprecated, use `readReplica` service integration instead).
 	PgReadReplica *bool `pulumi:"pgReadReplica"`
-	// Name of the PG Service from which to fork (deprecated, use service_to_fork_from). This has effect only when a new service is being created. Example: `anotherservicename`.
+	// Name of the PG Service from which to fork (deprecated, use `serviceToForkFrom`). This has effect only when a new service is being created. Example: `anotherservicename`.
 	PgServiceToForkFrom *string `pulumi:"pgServiceToForkFrom"`
-	// Enable the pgStatMonitor extension. Changing this parameter causes a service restart. When this extension is enabled, pgStatStatements results for utility commands are unreliable. Default: `false`.
+	// Enable the `pgStatMonitor` extension. Changing this parameter causes a service restart. When this extension is enabled, `pgStatStatements` results for utility commands are unreliable. Default: `false`.
 	PgStatMonitorEnable *bool `pulumi:"pgStatMonitorEnable"`
-	// Enable the pgStatPlans extension. Changing this parameter causes a service restart. Tracks execution plans for SQL queries. Default: `false`.
+	// Enable the `pgStatPlans` extension. Changing this parameter causes a service restart. Tracks execution plans for SQL queries. Default: `false`.
 	PgStatPlansEnable *bool `pulumi:"pgStatPlansEnable"`
-	// Enum: `10`, `11`, `12`, `13`, `14`, `15`, `16`, `17`, `18`, and newer. PostgreSQL major version.
+	// Enum: `10`, `11`, `12`, `13`, `14`, `15`, `16`, `17`, `18`, `19`, and newer. PostgreSQL major version.
 	PgVersion *string `pulumi:"pgVersion"`
 	// System-wide settings for the pgaudit extension
 	Pgaudit *GetPgPgUserConfigPgaudit `pulumi:"pgaudit"`
@@ -9640,12 +7845,12 @@ type GetPgPgUserConfig struct {
 	ServiceLog *bool `pulumi:"serviceLog"`
 	// Name of another service to fork from. This has effect only when a new service is being created. Example: `anotherservicename`.
 	ServiceToForkFrom *string `pulumi:"serviceToForkFrom"`
-	// Percentage of total RAM that the database server uses for shared memory buffers. Valid range is 20-60 (float), which corresponds to 20% - 60%. This setting adjusts the sharedBuffers configuration value. Changing this parameter causes a service restart. Example: `41.5`.
+	// Percentage of total RAM that the database server uses for shared memory buffers. Valid range is 20-60 (float), which corresponds to 20% - 60%. This setting adjusts the `sharedBuffers` configuration value. Changing this parameter causes a service restart. Example: `41.5`.
 	SharedBuffersPercentage *float64 `pulumi:"sharedBuffersPercentage"`
 	// Use static public IP addresses.
 	StaticIps         *bool                               `pulumi:"staticIps"`
 	SwitchoverWindows []GetPgPgUserConfigSwitchoverWindow `pulumi:"switchoverWindows"`
-	// Enum: `off`, `quorum`. Use synchronousCommit instead. Any change to this setting will automatically update synchronous_commit. Setting the value to quorum changes synchronousCommit to remote_write, while setting it to off changes synchronousCommit to off.
+	// Enum: `off`, `quorum`. Use `synchronousCommit` instead. Any change to this setting will automatically update `synchronousCommit`. Setting the value to quorum changes `synchronousCommit` to `remoteWrite`, while setting it to off changes `synchronousCommit` to off.
 	SynchronousReplication *string `pulumi:"synchronousReplication"`
 	// System-wide settings for the timescaledb extension
 	Timescaledb *GetPgPgUserConfigTimescaledb `pulumi:"timescaledb"`
@@ -9697,21 +7902,23 @@ type GetPgPgUserConfigArgs struct {
 	Migration GetPgPgUserConfigMigrationPtrInput `pulumi:"migration"`
 	// Number of nodes for the service. Example: `3`.
 	NodeCount pulumi.IntPtrInput `pulumi:"nodeCount"`
-	// postgresql.conf configuration values
+	// `postgresql.conf` configuration values
 	Pg GetPgPgUserConfigPgPtrInput `pulumi:"pg"`
-	// System-wide settings for the pgQualstats extension
+	// System-wide settings for the `pgCron` extension
+	PgCron GetPgPgUserConfigPgCronPtrInput `pulumi:"pgCron"`
+	// System-wide settings for the `pgQualstats` extension
 	//
 	// Deprecated: This property is deprecated.
 	PgQualstats GetPgPgUserConfigPgQualstatsPtrInput `pulumi:"pgQualstats"`
-	// Should the service which is being forked be a read replica (deprecated, use readReplica service integration instead).
+	// Should the service which is being forked be a read replica (deprecated, use `readReplica` service integration instead).
 	PgReadReplica pulumi.BoolPtrInput `pulumi:"pgReadReplica"`
-	// Name of the PG Service from which to fork (deprecated, use service_to_fork_from). This has effect only when a new service is being created. Example: `anotherservicename`.
+	// Name of the PG Service from which to fork (deprecated, use `serviceToForkFrom`). This has effect only when a new service is being created. Example: `anotherservicename`.
 	PgServiceToForkFrom pulumi.StringPtrInput `pulumi:"pgServiceToForkFrom"`
-	// Enable the pgStatMonitor extension. Changing this parameter causes a service restart. When this extension is enabled, pgStatStatements results for utility commands are unreliable. Default: `false`.
+	// Enable the `pgStatMonitor` extension. Changing this parameter causes a service restart. When this extension is enabled, `pgStatStatements` results for utility commands are unreliable. Default: `false`.
 	PgStatMonitorEnable pulumi.BoolPtrInput `pulumi:"pgStatMonitorEnable"`
-	// Enable the pgStatPlans extension. Changing this parameter causes a service restart. Tracks execution plans for SQL queries. Default: `false`.
+	// Enable the `pgStatPlans` extension. Changing this parameter causes a service restart. Tracks execution plans for SQL queries. Default: `false`.
 	PgStatPlansEnable pulumi.BoolPtrInput `pulumi:"pgStatPlansEnable"`
-	// Enum: `10`, `11`, `12`, `13`, `14`, `15`, `16`, `17`, `18`, and newer. PostgreSQL major version.
+	// Enum: `10`, `11`, `12`, `13`, `14`, `15`, `16`, `17`, `18`, `19`, and newer. PostgreSQL major version.
 	PgVersion pulumi.StringPtrInput `pulumi:"pgVersion"`
 	// System-wide settings for the pgaudit extension
 	Pgaudit GetPgPgUserConfigPgauditPtrInput `pulumi:"pgaudit"`
@@ -9733,12 +7940,12 @@ type GetPgPgUserConfigArgs struct {
 	ServiceLog pulumi.BoolPtrInput `pulumi:"serviceLog"`
 	// Name of another service to fork from. This has effect only when a new service is being created. Example: `anotherservicename`.
 	ServiceToForkFrom pulumi.StringPtrInput `pulumi:"serviceToForkFrom"`
-	// Percentage of total RAM that the database server uses for shared memory buffers. Valid range is 20-60 (float), which corresponds to 20% - 60%. This setting adjusts the sharedBuffers configuration value. Changing this parameter causes a service restart. Example: `41.5`.
+	// Percentage of total RAM that the database server uses for shared memory buffers. Valid range is 20-60 (float), which corresponds to 20% - 60%. This setting adjusts the `sharedBuffers` configuration value. Changing this parameter causes a service restart. Example: `41.5`.
 	SharedBuffersPercentage pulumi.Float64PtrInput `pulumi:"sharedBuffersPercentage"`
 	// Use static public IP addresses.
 	StaticIps         pulumi.BoolPtrInput                         `pulumi:"staticIps"`
 	SwitchoverWindows GetPgPgUserConfigSwitchoverWindowArrayInput `pulumi:"switchoverWindows"`
-	// Enum: `off`, `quorum`. Use synchronousCommit instead. Any change to this setting will automatically update synchronous_commit. Setting the value to quorum changes synchronousCommit to remote_write, while setting it to off changes synchronousCommit to off.
+	// Enum: `off`, `quorum`. Use `synchronousCommit` instead. Any change to this setting will automatically update `synchronousCommit`. Setting the value to quorum changes `synchronousCommit` to `remoteWrite`, while setting it to off changes `synchronousCommit` to off.
 	SynchronousReplication pulumi.StringPtrInput `pulumi:"synchronousReplication"`
 	// System-wide settings for the timescaledb extension
 	Timescaledb GetPgPgUserConfigTimescaledbPtrInput `pulumi:"timescaledb"`
@@ -9871,39 +8078,44 @@ func (o GetPgPgUserConfigOutput) NodeCount() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetPgPgUserConfig) *int { return v.NodeCount }).(pulumi.IntPtrOutput)
 }
 
-// postgresql.conf configuration values
+// `postgresql.conf` configuration values
 func (o GetPgPgUserConfigOutput) Pg() GetPgPgUserConfigPgPtrOutput {
 	return o.ApplyT(func(v GetPgPgUserConfig) *GetPgPgUserConfigPg { return v.Pg }).(GetPgPgUserConfigPgPtrOutput)
 }
 
-// System-wide settings for the pgQualstats extension
+// System-wide settings for the `pgCron` extension
+func (o GetPgPgUserConfigOutput) PgCron() GetPgPgUserConfigPgCronPtrOutput {
+	return o.ApplyT(func(v GetPgPgUserConfig) *GetPgPgUserConfigPgCron { return v.PgCron }).(GetPgPgUserConfigPgCronPtrOutput)
+}
+
+// System-wide settings for the `pgQualstats` extension
 //
 // Deprecated: This property is deprecated.
 func (o GetPgPgUserConfigOutput) PgQualstats() GetPgPgUserConfigPgQualstatsPtrOutput {
 	return o.ApplyT(func(v GetPgPgUserConfig) *GetPgPgUserConfigPgQualstats { return v.PgQualstats }).(GetPgPgUserConfigPgQualstatsPtrOutput)
 }
 
-// Should the service which is being forked be a read replica (deprecated, use readReplica service integration instead).
+// Should the service which is being forked be a read replica (deprecated, use `readReplica` service integration instead).
 func (o GetPgPgUserConfigOutput) PgReadReplica() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GetPgPgUserConfig) *bool { return v.PgReadReplica }).(pulumi.BoolPtrOutput)
 }
 
-// Name of the PG Service from which to fork (deprecated, use service_to_fork_from). This has effect only when a new service is being created. Example: `anotherservicename`.
+// Name of the PG Service from which to fork (deprecated, use `serviceToForkFrom`). This has effect only when a new service is being created. Example: `anotherservicename`.
 func (o GetPgPgUserConfigOutput) PgServiceToForkFrom() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetPgPgUserConfig) *string { return v.PgServiceToForkFrom }).(pulumi.StringPtrOutput)
 }
 
-// Enable the pgStatMonitor extension. Changing this parameter causes a service restart. When this extension is enabled, pgStatStatements results for utility commands are unreliable. Default: `false`.
+// Enable the `pgStatMonitor` extension. Changing this parameter causes a service restart. When this extension is enabled, `pgStatStatements` results for utility commands are unreliable. Default: `false`.
 func (o GetPgPgUserConfigOutput) PgStatMonitorEnable() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GetPgPgUserConfig) *bool { return v.PgStatMonitorEnable }).(pulumi.BoolPtrOutput)
 }
 
-// Enable the pgStatPlans extension. Changing this parameter causes a service restart. Tracks execution plans for SQL queries. Default: `false`.
+// Enable the `pgStatPlans` extension. Changing this parameter causes a service restart. Tracks execution plans for SQL queries. Default: `false`.
 func (o GetPgPgUserConfigOutput) PgStatPlansEnable() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GetPgPgUserConfig) *bool { return v.PgStatPlansEnable }).(pulumi.BoolPtrOutput)
 }
 
-// Enum: `10`, `11`, `12`, `13`, `14`, `15`, `16`, `17`, `18`, and newer. PostgreSQL major version.
+// Enum: `10`, `11`, `12`, `13`, `14`, `15`, `16`, `17`, `18`, `19`, and newer. PostgreSQL major version.
 func (o GetPgPgUserConfigOutput) PgVersion() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetPgPgUserConfig) *string { return v.PgVersion }).(pulumi.StringPtrOutput)
 }
@@ -9958,7 +8170,7 @@ func (o GetPgPgUserConfigOutput) ServiceToForkFrom() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetPgPgUserConfig) *string { return v.ServiceToForkFrom }).(pulumi.StringPtrOutput)
 }
 
-// Percentage of total RAM that the database server uses for shared memory buffers. Valid range is 20-60 (float), which corresponds to 20% - 60%. This setting adjusts the sharedBuffers configuration value. Changing this parameter causes a service restart. Example: `41.5`.
+// Percentage of total RAM that the database server uses for shared memory buffers. Valid range is 20-60 (float), which corresponds to 20% - 60%. This setting adjusts the `sharedBuffers` configuration value. Changing this parameter causes a service restart. Example: `41.5`.
 func (o GetPgPgUserConfigOutput) SharedBuffersPercentage() pulumi.Float64PtrOutput {
 	return o.ApplyT(func(v GetPgPgUserConfig) *float64 { return v.SharedBuffersPercentage }).(pulumi.Float64PtrOutput)
 }
@@ -9972,7 +8184,7 @@ func (o GetPgPgUserConfigOutput) SwitchoverWindows() GetPgPgUserConfigSwitchover
 	return o.ApplyT(func(v GetPgPgUserConfig) []GetPgPgUserConfigSwitchoverWindow { return v.SwitchoverWindows }).(GetPgPgUserConfigSwitchoverWindowArrayOutput)
 }
 
-// Enum: `off`, `quorum`. Use synchronousCommit instead. Any change to this setting will automatically update synchronous_commit. Setting the value to quorum changes synchronousCommit to remote_write, while setting it to off changes synchronousCommit to off.
+// Enum: `off`, `quorum`. Use `synchronousCommit` instead. Any change to this setting will automatically update `synchronousCommit`. Setting the value to quorum changes `synchronousCommit` to `remoteWrite`, while setting it to off changes `synchronousCommit` to off.
 func (o GetPgPgUserConfigOutput) SynchronousReplication() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetPgPgUserConfig) *string { return v.SynchronousReplication }).(pulumi.StringPtrOutput)
 }
@@ -10127,7 +8339,7 @@ type GetPgPgUserConfigMigration struct {
 	IgnoreDbs *string `pulumi:"ignoreDbs"`
 	// Comma-separated list of database roles, which should be ignored during migration (supported by PostgreSQL only at the moment). Example: `role1,role2`.
 	IgnoreRoles *string `pulumi:"ignoreRoles"`
-	// Enum: `dump`, `replication`. The migration method to be used (currently supported only by Redis, Dragonfly, MySQL and PostgreSQL service types).
+	// Enum: `dump`, `replication`. The migration method to be used (currently supported only by Redis, MySQL and PostgreSQL service types).
 	Method *string `pulumi:"method"`
 	// Password for authentication with the server where to migrate data from. Example: `jjKk45Nnd`.
 	Password *string `pulumi:"password"`
@@ -10159,7 +8371,7 @@ type GetPgPgUserConfigMigrationArgs struct {
 	IgnoreDbs pulumi.StringPtrInput `pulumi:"ignoreDbs"`
 	// Comma-separated list of database roles, which should be ignored during migration (supported by PostgreSQL only at the moment). Example: `role1,role2`.
 	IgnoreRoles pulumi.StringPtrInput `pulumi:"ignoreRoles"`
-	// Enum: `dump`, `replication`. The migration method to be used (currently supported only by Redis, Dragonfly, MySQL and PostgreSQL service types).
+	// Enum: `dump`, `replication`. The migration method to be used (currently supported only by Redis, MySQL and PostgreSQL service types).
 	Method pulumi.StringPtrInput `pulumi:"method"`
 	// Password for authentication with the server where to migrate data from. Example: `jjKk45Nnd`.
 	Password pulumi.StringPtrInput `pulumi:"password"`
@@ -10268,7 +8480,7 @@ func (o GetPgPgUserConfigMigrationOutput) IgnoreRoles() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetPgPgUserConfigMigration) *string { return v.IgnoreRoles }).(pulumi.StringPtrOutput)
 }
 
-// Enum: `dump`, `replication`. The migration method to be used (currently supported only by Redis, Dragonfly, MySQL and PostgreSQL service types).
+// Enum: `dump`, `replication`. The migration method to be used (currently supported only by Redis, MySQL and PostgreSQL service types).
 func (o GetPgPgUserConfigMigrationOutput) Method() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetPgPgUserConfigMigration) *string { return v.Method }).(pulumi.StringPtrOutput)
 }
@@ -10357,7 +8569,7 @@ func (o GetPgPgUserConfigMigrationPtrOutput) IgnoreRoles() pulumi.StringPtrOutpu
 	}).(pulumi.StringPtrOutput)
 }
 
-// Enum: `dump`, `replication`. The migration method to be used (currently supported only by Redis, Dragonfly, MySQL and PostgreSQL service types).
+// Enum: `dump`, `replication`. The migration method to be used (currently supported only by Redis, MySQL and PostgreSQL service types).
 func (o GetPgPgUserConfigMigrationPtrOutput) Method() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *GetPgPgUserConfigMigration) *string {
 		if v == nil {
@@ -10408,31 +8620,31 @@ func (o GetPgPgUserConfigMigrationPtrOutput) Username() pulumi.StringPtrOutput {
 }
 
 type GetPgPgUserConfigPg struct {
-	// Specifies a fraction of the table size to add to autovacuumAnalyzeThreshold when deciding whether to trigger an ANALYZE (e.g. `0.2` for 20% of the table size). The default is `0.2`.
+	// Specifies a fraction of the table size to add to `autovacuumAnalyzeThreshold` when deciding whether to trigger an ANALYZE (e.g. `0.2` for 20% of the table size). The default is `0.2`.
 	AutovacuumAnalyzeScaleFactor *float64 `pulumi:"autovacuumAnalyzeScaleFactor"`
 	// Specifies the minimum number of inserted, updated or deleted tuples needed to trigger an ANALYZE in any one table. The default is `50`.
 	AutovacuumAnalyzeThreshold *int `pulumi:"autovacuumAnalyzeThreshold"`
-	// Specifies the maximum age (in transactions) that a table's pg_class.relfrozenxid field can attain before a VACUUM operation is forced to prevent transaction ID wraparound within the table. The system launches autovacuum processes to prevent wraparound even when autovacuum is otherwise disabled. Changing this parameter causes a service restart.
+	// Specifies the maximum age (in transactions) that a table's `pg_class.relfrozenxid` field can attain before a VACUUM operation is forced to prevent transaction ID wraparound within the table. The system launches autovacuum processes to prevent wraparound even when autovacuum is otherwise disabled. Changing this parameter causes a service restart.
 	AutovacuumFreezeMaxAge *int `pulumi:"autovacuumFreezeMaxAge"`
 	// Specifies the maximum number of autovacuum processes (other than the autovacuum launcher) that may be running at any one time. The default is `3`. Changing this parameter causes a service restart.
 	AutovacuumMaxWorkers *int `pulumi:"autovacuumMaxWorkers"`
 	// Specifies the minimum delay between autovacuum runs on any given database. The delay is measured in seconds. The default is `60`.
 	AutovacuumNaptime *int `pulumi:"autovacuumNaptime"`
-	// Specifies the cost delay value that will be used in automatic VACUUM operations. If `-1` is specified, the regular vacuumCostDelay value will be used. The default is `2` (upstream default).
+	// Specifies the cost delay value that will be used in automatic VACUUM operations. If `-1` is specified, the regular `vacuumCostDelay` value will be used. The default is `2` (upstream default).
 	AutovacuumVacuumCostDelay *int `pulumi:"autovacuumVacuumCostDelay"`
-	// Specifies the cost limit value that will be used in automatic VACUUM operations. If `-1` is specified, the regular vacuumCostLimit value will be used. The default is `-1` (upstream default).
+	// Specifies the cost limit value that will be used in automatic VACUUM operations. If `-1` is specified, the regular `vacuumCostLimit` value will be used. The default is `-1` (upstream default).
 	AutovacuumVacuumCostLimit *int `pulumi:"autovacuumVacuumCostLimit"`
-	// Specifies a fraction of the table size to add to autovacuumVacuumThreshold when deciding whether to trigger a VACUUM (e.g. `0.2` for 20% of the table size). The default is `0.2`.
+	// Specifies a fraction of the table size to add to `autovacuumVacuumThreshold` when deciding whether to trigger a VACUUM (e.g. `0.2` for 20% of the table size). The default is `0.2`.
 	AutovacuumVacuumScaleFactor *float64 `pulumi:"autovacuumVacuumScaleFactor"`
 	// Specifies the minimum number of updated or deleted tuples needed to trigger a VACUUM in any one table. The default is `50`.
 	AutovacuumVacuumThreshold *int `pulumi:"autovacuumVacuumThreshold"`
 	// Specifies the delay between activity rounds for the background writer in milliseconds. The default is `200`. Example: `200`.
 	BgwriterDelay *int `pulumi:"bgwriterDelay"`
-	// Whenever more than bgwriterFlushAfter bytes have been written by the background writer, attempt to force the OS to issue these writes to the underlying storage. Specified in kilobytes. Setting of 0 disables forced writeback. The default is `512`. Example: `512`.
+	// Whenever more than `bgwriterFlushAfter` bytes have been written by the background writer, attempt to force the OS to issue these writes to the underlying storage. Specified in kilobytes. Setting of 0 disables forced writeback. The default is `512`. Example: `512`.
 	BgwriterFlushAfter *int `pulumi:"bgwriterFlushAfter"`
 	// In each round, no more than this many buffers will be written by the background writer. Setting this to zero disables background writing. The default is `100`. Example: `100`.
 	BgwriterLruMaxpages *int `pulumi:"bgwriterLruMaxpages"`
-	// The average recent need for new buffers is multiplied by bgwriterLruMultiplier to arrive at an estimate of the number that will be needed during the next round, (up to bgwriter_lru_maxpages). 1.0 represents a “just in time” policy of writing exactly the number of buffers predicted to be needed. Larger values provide some cushion against spikes in demand, while smaller values intentionally leave writes to be done by server processes. The default is `2.0`. Example: `2`.
+	// The average recent need for new buffers is multiplied by `bgwriterLruMultiplier` to arrive at an estimate of the number that will be needed during the next round, (up to `bgwriterLruMaxpages`). `1.0` represents a “just in time” policy of writing exactly the number of buffers predicted to be needed. Larger values provide some cushion against spikes in demand, while smaller values intentionally leave writes to be done by server processes. The default is `2.0`. Example: `2`.
 	BgwriterLruMultiplier *float64 `pulumi:"bgwriterLruMultiplier"`
 	// This is the amount of time, in milliseconds, to wait on a lock before checking to see if there is a deadlock condition. The default is `1000` (upstream default). Example: `1000`.
 	DeadlockTimeout *int `pulumi:"deadlockTimeout"`
@@ -10442,13 +8654,13 @@ type GetPgPgUserConfigPg struct {
 	IdleInTransactionSessionTimeout *int `pulumi:"idleInTransactionSessionTimeout"`
 	// EXPERIMENTAL: Controls the largest I/O size in operations that combine I/O in 8kB units. Version 17 and up only. Default: `16`.
 	IoCombineLimit *int `pulumi:"ioCombineLimit"`
-	// EXPERIMENTAL: Controls the largest I/O size in operations that combine I/O in 8kB units, and silently limits the user-settable parameter io_combine_limit. Version 18 and up only. Changing this parameter causes a service restart. Default: `16`.
+	// EXPERIMENTAL: Controls the largest I/O size in operations that combine I/O in 8kB units, and silently limits the user-settable parameter `ioCombineLimit`. Version 18 and up only. Changing this parameter causes a service restart. Default: `16`.
 	IoMaxCombineLimit *int `pulumi:"ioMaxCombineLimit"`
 	// EXPERIMENTAL: Controls the maximum number of I/O operations that one process can execute simultaneously. Version 18 and up only. Changing this parameter causes a service restart. Default: `-1`.
 	IoMaxConcurrency *int `pulumi:"ioMaxConcurrency"`
 	// Enum: `ioUring`, `sync`, `worker`. EXPERIMENTAL: Controls the maximum number of I/O operations that one process can execute simultaneously. Version 18 and up only. Changing this parameter causes a service restart. Default: `worker`.
 	IoMethod *string `pulumi:"ioMethod"`
-	// EXPERIMENTAL: Number of IO worker processes, for io_method=worker. Version 18 and up only.
+	// EXPERIMENTAL: Number of IO worker processes, for `io_method=worker`. Version 18 and up only.
 	IoWorkers *int `pulumi:"ioWorkers"`
 	// Controls system-wide use of Just-in-Time Compilation (JIT).
 	Jit *bool `pulumi:"jit"`
@@ -10458,9 +8670,9 @@ type GetPgPgUserConfigPg struct {
 	LogErrorVerbosity *string `pulumi:"logErrorVerbosity"`
 	// Enum: `'%m [%p] %q[user=%u,db=%d,app=%a] '`, `'%t [%p]: [%l-1] user=%u,db=%d,app=%a,client=%h '`, `'pid=%p,user=%u,db=%d,app=%a,client=%h '`, `'pid=%p,user=%u,db=%d,app=%a,client=%h,txid=%x,qid=%Q '`. Choose from one of the available log formats.
 	LogLinePrefix *string `pulumi:"logLinePrefix"`
-	// Log statements that take more than this number of milliseconds to run, -1 disables.
+	// Log statements that take more than this number of milliseconds to run, `-1` disables.
 	LogMinDurationStatement *int `pulumi:"logMinDurationStatement"`
-	// Log statements for each temporary file created larger than this number of kilobytes, -1 disables.
+	// Log statements for each temporary file created larger than this number of kilobytes, `-1` disables.
 	LogTempFiles *int `pulumi:"logTempFiles"`
 	// Sets the PostgreSQL maximum number of concurrent connections to the database server. For services with a read replica, first increase the read replica's value. After the change is applied to the replica, you can increase the primary service's value. Changing this parameter causes a service restart.
 	MaxConnections *int `pulumi:"maxConnections"`
@@ -10468,7 +8680,7 @@ type GetPgPgUserConfigPg struct {
 	MaxFilesPerProcess *int `pulumi:"maxFilesPerProcess"`
 	// PostgreSQL maximum locks per transaction. Changing this parameter causes a service restart.
 	MaxLocksPerTransaction *int `pulumi:"maxLocksPerTransaction"`
-	// PostgreSQL maximum logical replication workers (taken from the pool defined by max_worker_processes). The default is `4` (upstream default). Changing this parameter causes a service restart.
+	// PostgreSQL maximum logical replication workers (taken from the pool defined by `maxWorkerProcesses`). The default is `4` (upstream default). Changing this parameter causes a service restart.
 	MaxLogicalReplicationWorkers *int `pulumi:"maxLogicalReplicationWorkers"`
 	// Sets the maximum number of workers that the system can support for parallel queries. The default is `8` (upstream default).
 	MaxParallelWorkers *int `pulumi:"maxParallelWorkers"`
@@ -10480,7 +8692,7 @@ type GetPgPgUserConfigPg struct {
 	MaxPreparedTransactions *int `pulumi:"maxPreparedTransactions"`
 	// PostgreSQL maximum replication slots. The default is `20`. Changing this parameter causes a service restart.
 	MaxReplicationSlots *int `pulumi:"maxReplicationSlots"`
-	// PostgreSQL maximum WAL size (MB) reserved for replication slots. If `-1` is specified, replication slots may retain an unlimited amount of WAL files. The default is `-1` (upstream default). walKeepSize minimum WAL size setting takes precedence over this.
+	// PostgreSQL maximum WAL size (MB) reserved for replication slots. If `-1` is specified, replication slots may retain an unlimited amount of WAL files. The default is `-1` (upstream default). `walKeepSize` minimum WAL size setting takes precedence over this.
 	MaxSlotWalKeepSize *int `pulumi:"maxSlotWalKeepSize"`
 	// Maximum depth of the stack in bytes. The default is `2097152` (upstream default).
 	MaxStackDepth *int `pulumi:"maxStackDepth"`
@@ -10496,9 +8708,9 @@ type GetPgPgUserConfigPg struct {
 	MaxWorkerProcesses *int `pulumi:"maxWorkerProcesses"`
 	// Enum: `md5`, `scram-sha-256`. Chooses the algorithm for encrypting passwords.
 	PasswordEncryption *string `pulumi:"passwordEncryption"`
-	// Sets the time interval in seconds to run pg_partman's scheduled tasks. The default is `3600`. Example: `3600`.
+	// Sets the time interval in seconds to run `pgPartman`'s scheduled tasks. The default is `3600`. Example: `3600`.
 	PgPartmanBgwDotInterval *int `pulumi:"pgPartmanBgwDotInterval"`
-	// Controls which role to use for pg_partman's scheduled background tasks. Example: `myrolename`.
+	// Controls which role to use for `pgPartman`'s scheduled background tasks. Example: `myrolename`.
 	PgPartmanBgwDotRole *string `pulumi:"pgPartmanBgwDotRole"`
 	// Enables or disables query plan monitoring. Only available for PostgreSQL 13+.
 	PgStatMonitorDotPgsmEnableQueryPlan *bool `pulumi:"pgStatMonitorDotPgsmEnableQueryPlan"`
@@ -10510,7 +8722,7 @@ type GetPgPgUserConfigPg struct {
 	PgStatStatementsDotTrack *string `pulumi:"pgStatStatementsDotTrack"`
 	// Enum: `local`, `off`, `on`, `remoteApply`, `remoteWrite`. Sets the current transaction's synchronization level. The default is `off`. This setting takes precedence over `synchronousReplication`.
 	SynchronousCommit *string `pulumi:"synchronousCommit"`
-	// PostgreSQL temporary file limit in KiB, -1 for unlimited.
+	// PostgreSQL temporary file limit in KiB, `-1` for unlimited.
 	TempFileLimit *int `pulumi:"tempFileLimit"`
 	// PostgreSQL service timezone. Example: `Europe/Helsinki`.
 	Timezone *string `pulumi:"timezone"`
@@ -10540,31 +8752,31 @@ type GetPgPgUserConfigPgInput interface {
 }
 
 type GetPgPgUserConfigPgArgs struct {
-	// Specifies a fraction of the table size to add to autovacuumAnalyzeThreshold when deciding whether to trigger an ANALYZE (e.g. `0.2` for 20% of the table size). The default is `0.2`.
+	// Specifies a fraction of the table size to add to `autovacuumAnalyzeThreshold` when deciding whether to trigger an ANALYZE (e.g. `0.2` for 20% of the table size). The default is `0.2`.
 	AutovacuumAnalyzeScaleFactor pulumi.Float64PtrInput `pulumi:"autovacuumAnalyzeScaleFactor"`
 	// Specifies the minimum number of inserted, updated or deleted tuples needed to trigger an ANALYZE in any one table. The default is `50`.
 	AutovacuumAnalyzeThreshold pulumi.IntPtrInput `pulumi:"autovacuumAnalyzeThreshold"`
-	// Specifies the maximum age (in transactions) that a table's pg_class.relfrozenxid field can attain before a VACUUM operation is forced to prevent transaction ID wraparound within the table. The system launches autovacuum processes to prevent wraparound even when autovacuum is otherwise disabled. Changing this parameter causes a service restart.
+	// Specifies the maximum age (in transactions) that a table's `pg_class.relfrozenxid` field can attain before a VACUUM operation is forced to prevent transaction ID wraparound within the table. The system launches autovacuum processes to prevent wraparound even when autovacuum is otherwise disabled. Changing this parameter causes a service restart.
 	AutovacuumFreezeMaxAge pulumi.IntPtrInput `pulumi:"autovacuumFreezeMaxAge"`
 	// Specifies the maximum number of autovacuum processes (other than the autovacuum launcher) that may be running at any one time. The default is `3`. Changing this parameter causes a service restart.
 	AutovacuumMaxWorkers pulumi.IntPtrInput `pulumi:"autovacuumMaxWorkers"`
 	// Specifies the minimum delay between autovacuum runs on any given database. The delay is measured in seconds. The default is `60`.
 	AutovacuumNaptime pulumi.IntPtrInput `pulumi:"autovacuumNaptime"`
-	// Specifies the cost delay value that will be used in automatic VACUUM operations. If `-1` is specified, the regular vacuumCostDelay value will be used. The default is `2` (upstream default).
+	// Specifies the cost delay value that will be used in automatic VACUUM operations. If `-1` is specified, the regular `vacuumCostDelay` value will be used. The default is `2` (upstream default).
 	AutovacuumVacuumCostDelay pulumi.IntPtrInput `pulumi:"autovacuumVacuumCostDelay"`
-	// Specifies the cost limit value that will be used in automatic VACUUM operations. If `-1` is specified, the regular vacuumCostLimit value will be used. The default is `-1` (upstream default).
+	// Specifies the cost limit value that will be used in automatic VACUUM operations. If `-1` is specified, the regular `vacuumCostLimit` value will be used. The default is `-1` (upstream default).
 	AutovacuumVacuumCostLimit pulumi.IntPtrInput `pulumi:"autovacuumVacuumCostLimit"`
-	// Specifies a fraction of the table size to add to autovacuumVacuumThreshold when deciding whether to trigger a VACUUM (e.g. `0.2` for 20% of the table size). The default is `0.2`.
+	// Specifies a fraction of the table size to add to `autovacuumVacuumThreshold` when deciding whether to trigger a VACUUM (e.g. `0.2` for 20% of the table size). The default is `0.2`.
 	AutovacuumVacuumScaleFactor pulumi.Float64PtrInput `pulumi:"autovacuumVacuumScaleFactor"`
 	// Specifies the minimum number of updated or deleted tuples needed to trigger a VACUUM in any one table. The default is `50`.
 	AutovacuumVacuumThreshold pulumi.IntPtrInput `pulumi:"autovacuumVacuumThreshold"`
 	// Specifies the delay between activity rounds for the background writer in milliseconds. The default is `200`. Example: `200`.
 	BgwriterDelay pulumi.IntPtrInput `pulumi:"bgwriterDelay"`
-	// Whenever more than bgwriterFlushAfter bytes have been written by the background writer, attempt to force the OS to issue these writes to the underlying storage. Specified in kilobytes. Setting of 0 disables forced writeback. The default is `512`. Example: `512`.
+	// Whenever more than `bgwriterFlushAfter` bytes have been written by the background writer, attempt to force the OS to issue these writes to the underlying storage. Specified in kilobytes. Setting of 0 disables forced writeback. The default is `512`. Example: `512`.
 	BgwriterFlushAfter pulumi.IntPtrInput `pulumi:"bgwriterFlushAfter"`
 	// In each round, no more than this many buffers will be written by the background writer. Setting this to zero disables background writing. The default is `100`. Example: `100`.
 	BgwriterLruMaxpages pulumi.IntPtrInput `pulumi:"bgwriterLruMaxpages"`
-	// The average recent need for new buffers is multiplied by bgwriterLruMultiplier to arrive at an estimate of the number that will be needed during the next round, (up to bgwriter_lru_maxpages). 1.0 represents a “just in time” policy of writing exactly the number of buffers predicted to be needed. Larger values provide some cushion against spikes in demand, while smaller values intentionally leave writes to be done by server processes. The default is `2.0`. Example: `2`.
+	// The average recent need for new buffers is multiplied by `bgwriterLruMultiplier` to arrive at an estimate of the number that will be needed during the next round, (up to `bgwriterLruMaxpages`). `1.0` represents a “just in time” policy of writing exactly the number of buffers predicted to be needed. Larger values provide some cushion against spikes in demand, while smaller values intentionally leave writes to be done by server processes. The default is `2.0`. Example: `2`.
 	BgwriterLruMultiplier pulumi.Float64PtrInput `pulumi:"bgwriterLruMultiplier"`
 	// This is the amount of time, in milliseconds, to wait on a lock before checking to see if there is a deadlock condition. The default is `1000` (upstream default). Example: `1000`.
 	DeadlockTimeout pulumi.IntPtrInput `pulumi:"deadlockTimeout"`
@@ -10574,13 +8786,13 @@ type GetPgPgUserConfigPgArgs struct {
 	IdleInTransactionSessionTimeout pulumi.IntPtrInput `pulumi:"idleInTransactionSessionTimeout"`
 	// EXPERIMENTAL: Controls the largest I/O size in operations that combine I/O in 8kB units. Version 17 and up only. Default: `16`.
 	IoCombineLimit pulumi.IntPtrInput `pulumi:"ioCombineLimit"`
-	// EXPERIMENTAL: Controls the largest I/O size in operations that combine I/O in 8kB units, and silently limits the user-settable parameter io_combine_limit. Version 18 and up only. Changing this parameter causes a service restart. Default: `16`.
+	// EXPERIMENTAL: Controls the largest I/O size in operations that combine I/O in 8kB units, and silently limits the user-settable parameter `ioCombineLimit`. Version 18 and up only. Changing this parameter causes a service restart. Default: `16`.
 	IoMaxCombineLimit pulumi.IntPtrInput `pulumi:"ioMaxCombineLimit"`
 	// EXPERIMENTAL: Controls the maximum number of I/O operations that one process can execute simultaneously. Version 18 and up only. Changing this parameter causes a service restart. Default: `-1`.
 	IoMaxConcurrency pulumi.IntPtrInput `pulumi:"ioMaxConcurrency"`
 	// Enum: `ioUring`, `sync`, `worker`. EXPERIMENTAL: Controls the maximum number of I/O operations that one process can execute simultaneously. Version 18 and up only. Changing this parameter causes a service restart. Default: `worker`.
 	IoMethod pulumi.StringPtrInput `pulumi:"ioMethod"`
-	// EXPERIMENTAL: Number of IO worker processes, for io_method=worker. Version 18 and up only.
+	// EXPERIMENTAL: Number of IO worker processes, for `io_method=worker`. Version 18 and up only.
 	IoWorkers pulumi.IntPtrInput `pulumi:"ioWorkers"`
 	// Controls system-wide use of Just-in-Time Compilation (JIT).
 	Jit pulumi.BoolPtrInput `pulumi:"jit"`
@@ -10590,9 +8802,9 @@ type GetPgPgUserConfigPgArgs struct {
 	LogErrorVerbosity pulumi.StringPtrInput `pulumi:"logErrorVerbosity"`
 	// Enum: `'%m [%p] %q[user=%u,db=%d,app=%a] '`, `'%t [%p]: [%l-1] user=%u,db=%d,app=%a,client=%h '`, `'pid=%p,user=%u,db=%d,app=%a,client=%h '`, `'pid=%p,user=%u,db=%d,app=%a,client=%h,txid=%x,qid=%Q '`. Choose from one of the available log formats.
 	LogLinePrefix pulumi.StringPtrInput `pulumi:"logLinePrefix"`
-	// Log statements that take more than this number of milliseconds to run, -1 disables.
+	// Log statements that take more than this number of milliseconds to run, `-1` disables.
 	LogMinDurationStatement pulumi.IntPtrInput `pulumi:"logMinDurationStatement"`
-	// Log statements for each temporary file created larger than this number of kilobytes, -1 disables.
+	// Log statements for each temporary file created larger than this number of kilobytes, `-1` disables.
 	LogTempFiles pulumi.IntPtrInput `pulumi:"logTempFiles"`
 	// Sets the PostgreSQL maximum number of concurrent connections to the database server. For services with a read replica, first increase the read replica's value. After the change is applied to the replica, you can increase the primary service's value. Changing this parameter causes a service restart.
 	MaxConnections pulumi.IntPtrInput `pulumi:"maxConnections"`
@@ -10600,7 +8812,7 @@ type GetPgPgUserConfigPgArgs struct {
 	MaxFilesPerProcess pulumi.IntPtrInput `pulumi:"maxFilesPerProcess"`
 	// PostgreSQL maximum locks per transaction. Changing this parameter causes a service restart.
 	MaxLocksPerTransaction pulumi.IntPtrInput `pulumi:"maxLocksPerTransaction"`
-	// PostgreSQL maximum logical replication workers (taken from the pool defined by max_worker_processes). The default is `4` (upstream default). Changing this parameter causes a service restart.
+	// PostgreSQL maximum logical replication workers (taken from the pool defined by `maxWorkerProcesses`). The default is `4` (upstream default). Changing this parameter causes a service restart.
 	MaxLogicalReplicationWorkers pulumi.IntPtrInput `pulumi:"maxLogicalReplicationWorkers"`
 	// Sets the maximum number of workers that the system can support for parallel queries. The default is `8` (upstream default).
 	MaxParallelWorkers pulumi.IntPtrInput `pulumi:"maxParallelWorkers"`
@@ -10612,7 +8824,7 @@ type GetPgPgUserConfigPgArgs struct {
 	MaxPreparedTransactions pulumi.IntPtrInput `pulumi:"maxPreparedTransactions"`
 	// PostgreSQL maximum replication slots. The default is `20`. Changing this parameter causes a service restart.
 	MaxReplicationSlots pulumi.IntPtrInput `pulumi:"maxReplicationSlots"`
-	// PostgreSQL maximum WAL size (MB) reserved for replication slots. If `-1` is specified, replication slots may retain an unlimited amount of WAL files. The default is `-1` (upstream default). walKeepSize minimum WAL size setting takes precedence over this.
+	// PostgreSQL maximum WAL size (MB) reserved for replication slots. If `-1` is specified, replication slots may retain an unlimited amount of WAL files. The default is `-1` (upstream default). `walKeepSize` minimum WAL size setting takes precedence over this.
 	MaxSlotWalKeepSize pulumi.IntPtrInput `pulumi:"maxSlotWalKeepSize"`
 	// Maximum depth of the stack in bytes. The default is `2097152` (upstream default).
 	MaxStackDepth pulumi.IntPtrInput `pulumi:"maxStackDepth"`
@@ -10628,9 +8840,9 @@ type GetPgPgUserConfigPgArgs struct {
 	MaxWorkerProcesses pulumi.IntPtrInput `pulumi:"maxWorkerProcesses"`
 	// Enum: `md5`, `scram-sha-256`. Chooses the algorithm for encrypting passwords.
 	PasswordEncryption pulumi.StringPtrInput `pulumi:"passwordEncryption"`
-	// Sets the time interval in seconds to run pg_partman's scheduled tasks. The default is `3600`. Example: `3600`.
+	// Sets the time interval in seconds to run `pgPartman`'s scheduled tasks. The default is `3600`. Example: `3600`.
 	PgPartmanBgwDotInterval pulumi.IntPtrInput `pulumi:"pgPartmanBgwDotInterval"`
-	// Controls which role to use for pg_partman's scheduled background tasks. Example: `myrolename`.
+	// Controls which role to use for `pgPartman`'s scheduled background tasks. Example: `myrolename`.
 	PgPartmanBgwDotRole pulumi.StringPtrInput `pulumi:"pgPartmanBgwDotRole"`
 	// Enables or disables query plan monitoring. Only available for PostgreSQL 13+.
 	PgStatMonitorDotPgsmEnableQueryPlan pulumi.BoolPtrInput `pulumi:"pgStatMonitorDotPgsmEnableQueryPlan"`
@@ -10642,7 +8854,7 @@ type GetPgPgUserConfigPgArgs struct {
 	PgStatStatementsDotTrack pulumi.StringPtrInput `pulumi:"pgStatStatementsDotTrack"`
 	// Enum: `local`, `off`, `on`, `remoteApply`, `remoteWrite`. Sets the current transaction's synchronization level. The default is `off`. This setting takes precedence over `synchronousReplication`.
 	SynchronousCommit pulumi.StringPtrInput `pulumi:"synchronousCommit"`
-	// PostgreSQL temporary file limit in KiB, -1 for unlimited.
+	// PostgreSQL temporary file limit in KiB, `-1` for unlimited.
 	TempFileLimit pulumi.IntPtrInput `pulumi:"tempFileLimit"`
 	// PostgreSQL service timezone. Example: `Europe/Helsinki`.
 	Timezone pulumi.StringPtrInput `pulumi:"timezone"`
@@ -10737,7 +8949,7 @@ func (o GetPgPgUserConfigPgOutput) ToGetPgPgUserConfigPgPtrOutputWithContext(ctx
 	}).(GetPgPgUserConfigPgPtrOutput)
 }
 
-// Specifies a fraction of the table size to add to autovacuumAnalyzeThreshold when deciding whether to trigger an ANALYZE (e.g. `0.2` for 20% of the table size). The default is `0.2`.
+// Specifies a fraction of the table size to add to `autovacuumAnalyzeThreshold` when deciding whether to trigger an ANALYZE (e.g. `0.2` for 20% of the table size). The default is `0.2`.
 func (o GetPgPgUserConfigPgOutput) AutovacuumAnalyzeScaleFactor() pulumi.Float64PtrOutput {
 	return o.ApplyT(func(v GetPgPgUserConfigPg) *float64 { return v.AutovacuumAnalyzeScaleFactor }).(pulumi.Float64PtrOutput)
 }
@@ -10747,7 +8959,7 @@ func (o GetPgPgUserConfigPgOutput) AutovacuumAnalyzeThreshold() pulumi.IntPtrOut
 	return o.ApplyT(func(v GetPgPgUserConfigPg) *int { return v.AutovacuumAnalyzeThreshold }).(pulumi.IntPtrOutput)
 }
 
-// Specifies the maximum age (in transactions) that a table's pg_class.relfrozenxid field can attain before a VACUUM operation is forced to prevent transaction ID wraparound within the table. The system launches autovacuum processes to prevent wraparound even when autovacuum is otherwise disabled. Changing this parameter causes a service restart.
+// Specifies the maximum age (in transactions) that a table's `pg_class.relfrozenxid` field can attain before a VACUUM operation is forced to prevent transaction ID wraparound within the table. The system launches autovacuum processes to prevent wraparound even when autovacuum is otherwise disabled. Changing this parameter causes a service restart.
 func (o GetPgPgUserConfigPgOutput) AutovacuumFreezeMaxAge() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetPgPgUserConfigPg) *int { return v.AutovacuumFreezeMaxAge }).(pulumi.IntPtrOutput)
 }
@@ -10762,17 +8974,17 @@ func (o GetPgPgUserConfigPgOutput) AutovacuumNaptime() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetPgPgUserConfigPg) *int { return v.AutovacuumNaptime }).(pulumi.IntPtrOutput)
 }
 
-// Specifies the cost delay value that will be used in automatic VACUUM operations. If `-1` is specified, the regular vacuumCostDelay value will be used. The default is `2` (upstream default).
+// Specifies the cost delay value that will be used in automatic VACUUM operations. If `-1` is specified, the regular `vacuumCostDelay` value will be used. The default is `2` (upstream default).
 func (o GetPgPgUserConfigPgOutput) AutovacuumVacuumCostDelay() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetPgPgUserConfigPg) *int { return v.AutovacuumVacuumCostDelay }).(pulumi.IntPtrOutput)
 }
 
-// Specifies the cost limit value that will be used in automatic VACUUM operations. If `-1` is specified, the regular vacuumCostLimit value will be used. The default is `-1` (upstream default).
+// Specifies the cost limit value that will be used in automatic VACUUM operations. If `-1` is specified, the regular `vacuumCostLimit` value will be used. The default is `-1` (upstream default).
 func (o GetPgPgUserConfigPgOutput) AutovacuumVacuumCostLimit() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetPgPgUserConfigPg) *int { return v.AutovacuumVacuumCostLimit }).(pulumi.IntPtrOutput)
 }
 
-// Specifies a fraction of the table size to add to autovacuumVacuumThreshold when deciding whether to trigger a VACUUM (e.g. `0.2` for 20% of the table size). The default is `0.2`.
+// Specifies a fraction of the table size to add to `autovacuumVacuumThreshold` when deciding whether to trigger a VACUUM (e.g. `0.2` for 20% of the table size). The default is `0.2`.
 func (o GetPgPgUserConfigPgOutput) AutovacuumVacuumScaleFactor() pulumi.Float64PtrOutput {
 	return o.ApplyT(func(v GetPgPgUserConfigPg) *float64 { return v.AutovacuumVacuumScaleFactor }).(pulumi.Float64PtrOutput)
 }
@@ -10787,7 +8999,7 @@ func (o GetPgPgUserConfigPgOutput) BgwriterDelay() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetPgPgUserConfigPg) *int { return v.BgwriterDelay }).(pulumi.IntPtrOutput)
 }
 
-// Whenever more than bgwriterFlushAfter bytes have been written by the background writer, attempt to force the OS to issue these writes to the underlying storage. Specified in kilobytes. Setting of 0 disables forced writeback. The default is `512`. Example: `512`.
+// Whenever more than `bgwriterFlushAfter` bytes have been written by the background writer, attempt to force the OS to issue these writes to the underlying storage. Specified in kilobytes. Setting of 0 disables forced writeback. The default is `512`. Example: `512`.
 func (o GetPgPgUserConfigPgOutput) BgwriterFlushAfter() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetPgPgUserConfigPg) *int { return v.BgwriterFlushAfter }).(pulumi.IntPtrOutput)
 }
@@ -10797,7 +9009,7 @@ func (o GetPgPgUserConfigPgOutput) BgwriterLruMaxpages() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetPgPgUserConfigPg) *int { return v.BgwriterLruMaxpages }).(pulumi.IntPtrOutput)
 }
 
-// The average recent need for new buffers is multiplied by bgwriterLruMultiplier to arrive at an estimate of the number that will be needed during the next round, (up to bgwriter_lru_maxpages). 1.0 represents a “just in time” policy of writing exactly the number of buffers predicted to be needed. Larger values provide some cushion against spikes in demand, while smaller values intentionally leave writes to be done by server processes. The default is `2.0`. Example: `2`.
+// The average recent need for new buffers is multiplied by `bgwriterLruMultiplier` to arrive at an estimate of the number that will be needed during the next round, (up to `bgwriterLruMaxpages`). `1.0` represents a “just in time” policy of writing exactly the number of buffers predicted to be needed. Larger values provide some cushion against spikes in demand, while smaller values intentionally leave writes to be done by server processes. The default is `2.0`. Example: `2`.
 func (o GetPgPgUserConfigPgOutput) BgwriterLruMultiplier() pulumi.Float64PtrOutput {
 	return o.ApplyT(func(v GetPgPgUserConfigPg) *float64 { return v.BgwriterLruMultiplier }).(pulumi.Float64PtrOutput)
 }
@@ -10822,7 +9034,7 @@ func (o GetPgPgUserConfigPgOutput) IoCombineLimit() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetPgPgUserConfigPg) *int { return v.IoCombineLimit }).(pulumi.IntPtrOutput)
 }
 
-// EXPERIMENTAL: Controls the largest I/O size in operations that combine I/O in 8kB units, and silently limits the user-settable parameter io_combine_limit. Version 18 and up only. Changing this parameter causes a service restart. Default: `16`.
+// EXPERIMENTAL: Controls the largest I/O size in operations that combine I/O in 8kB units, and silently limits the user-settable parameter `ioCombineLimit`. Version 18 and up only. Changing this parameter causes a service restart. Default: `16`.
 func (o GetPgPgUserConfigPgOutput) IoMaxCombineLimit() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetPgPgUserConfigPg) *int { return v.IoMaxCombineLimit }).(pulumi.IntPtrOutput)
 }
@@ -10837,7 +9049,7 @@ func (o GetPgPgUserConfigPgOutput) IoMethod() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetPgPgUserConfigPg) *string { return v.IoMethod }).(pulumi.StringPtrOutput)
 }
 
-// EXPERIMENTAL: Number of IO worker processes, for io_method=worker. Version 18 and up only.
+// EXPERIMENTAL: Number of IO worker processes, for `io_method=worker`. Version 18 and up only.
 func (o GetPgPgUserConfigPgOutput) IoWorkers() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetPgPgUserConfigPg) *int { return v.IoWorkers }).(pulumi.IntPtrOutput)
 }
@@ -10862,12 +9074,12 @@ func (o GetPgPgUserConfigPgOutput) LogLinePrefix() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetPgPgUserConfigPg) *string { return v.LogLinePrefix }).(pulumi.StringPtrOutput)
 }
 
-// Log statements that take more than this number of milliseconds to run, -1 disables.
+// Log statements that take more than this number of milliseconds to run, `-1` disables.
 func (o GetPgPgUserConfigPgOutput) LogMinDurationStatement() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetPgPgUserConfigPg) *int { return v.LogMinDurationStatement }).(pulumi.IntPtrOutput)
 }
 
-// Log statements for each temporary file created larger than this number of kilobytes, -1 disables.
+// Log statements for each temporary file created larger than this number of kilobytes, `-1` disables.
 func (o GetPgPgUserConfigPgOutput) LogTempFiles() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetPgPgUserConfigPg) *int { return v.LogTempFiles }).(pulumi.IntPtrOutput)
 }
@@ -10887,7 +9099,7 @@ func (o GetPgPgUserConfigPgOutput) MaxLocksPerTransaction() pulumi.IntPtrOutput 
 	return o.ApplyT(func(v GetPgPgUserConfigPg) *int { return v.MaxLocksPerTransaction }).(pulumi.IntPtrOutput)
 }
 
-// PostgreSQL maximum logical replication workers (taken from the pool defined by max_worker_processes). The default is `4` (upstream default). Changing this parameter causes a service restart.
+// PostgreSQL maximum logical replication workers (taken from the pool defined by `maxWorkerProcesses`). The default is `4` (upstream default). Changing this parameter causes a service restart.
 func (o GetPgPgUserConfigPgOutput) MaxLogicalReplicationWorkers() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetPgPgUserConfigPg) *int { return v.MaxLogicalReplicationWorkers }).(pulumi.IntPtrOutput)
 }
@@ -10917,7 +9129,7 @@ func (o GetPgPgUserConfigPgOutput) MaxReplicationSlots() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetPgPgUserConfigPg) *int { return v.MaxReplicationSlots }).(pulumi.IntPtrOutput)
 }
 
-// PostgreSQL maximum WAL size (MB) reserved for replication slots. If `-1` is specified, replication slots may retain an unlimited amount of WAL files. The default is `-1` (upstream default). walKeepSize minimum WAL size setting takes precedence over this.
+// PostgreSQL maximum WAL size (MB) reserved for replication slots. If `-1` is specified, replication slots may retain an unlimited amount of WAL files. The default is `-1` (upstream default). `walKeepSize` minimum WAL size setting takes precedence over this.
 func (o GetPgPgUserConfigPgOutput) MaxSlotWalKeepSize() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetPgPgUserConfigPg) *int { return v.MaxSlotWalKeepSize }).(pulumi.IntPtrOutput)
 }
@@ -10957,12 +9169,12 @@ func (o GetPgPgUserConfigPgOutput) PasswordEncryption() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetPgPgUserConfigPg) *string { return v.PasswordEncryption }).(pulumi.StringPtrOutput)
 }
 
-// Sets the time interval in seconds to run pg_partman's scheduled tasks. The default is `3600`. Example: `3600`.
+// Sets the time interval in seconds to run `pgPartman`'s scheduled tasks. The default is `3600`. Example: `3600`.
 func (o GetPgPgUserConfigPgOutput) PgPartmanBgwDotInterval() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetPgPgUserConfigPg) *int { return v.PgPartmanBgwDotInterval }).(pulumi.IntPtrOutput)
 }
 
-// Controls which role to use for pg_partman's scheduled background tasks. Example: `myrolename`.
+// Controls which role to use for `pgPartman`'s scheduled background tasks. Example: `myrolename`.
 func (o GetPgPgUserConfigPgOutput) PgPartmanBgwDotRole() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetPgPgUserConfigPg) *string { return v.PgPartmanBgwDotRole }).(pulumi.StringPtrOutput)
 }
@@ -10992,7 +9204,7 @@ func (o GetPgPgUserConfigPgOutput) SynchronousCommit() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetPgPgUserConfigPg) *string { return v.SynchronousCommit }).(pulumi.StringPtrOutput)
 }
 
-// PostgreSQL temporary file limit in KiB, -1 for unlimited.
+// PostgreSQL temporary file limit in KiB, `-1` for unlimited.
 func (o GetPgPgUserConfigPgOutput) TempFileLimit() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetPgPgUserConfigPg) *int { return v.TempFileLimit }).(pulumi.IntPtrOutput)
 }
@@ -11056,7 +9268,7 @@ func (o GetPgPgUserConfigPgPtrOutput) Elem() GetPgPgUserConfigPgOutput {
 	}).(GetPgPgUserConfigPgOutput)
 }
 
-// Specifies a fraction of the table size to add to autovacuumAnalyzeThreshold when deciding whether to trigger an ANALYZE (e.g. `0.2` for 20% of the table size). The default is `0.2`.
+// Specifies a fraction of the table size to add to `autovacuumAnalyzeThreshold` when deciding whether to trigger an ANALYZE (e.g. `0.2` for 20% of the table size). The default is `0.2`.
 func (o GetPgPgUserConfigPgPtrOutput) AutovacuumAnalyzeScaleFactor() pulumi.Float64PtrOutput {
 	return o.ApplyT(func(v *GetPgPgUserConfigPg) *float64 {
 		if v == nil {
@@ -11076,7 +9288,7 @@ func (o GetPgPgUserConfigPgPtrOutput) AutovacuumAnalyzeThreshold() pulumi.IntPtr
 	}).(pulumi.IntPtrOutput)
 }
 
-// Specifies the maximum age (in transactions) that a table's pg_class.relfrozenxid field can attain before a VACUUM operation is forced to prevent transaction ID wraparound within the table. The system launches autovacuum processes to prevent wraparound even when autovacuum is otherwise disabled. Changing this parameter causes a service restart.
+// Specifies the maximum age (in transactions) that a table's `pg_class.relfrozenxid` field can attain before a VACUUM operation is forced to prevent transaction ID wraparound within the table. The system launches autovacuum processes to prevent wraparound even when autovacuum is otherwise disabled. Changing this parameter causes a service restart.
 func (o GetPgPgUserConfigPgPtrOutput) AutovacuumFreezeMaxAge() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *GetPgPgUserConfigPg) *int {
 		if v == nil {
@@ -11106,7 +9318,7 @@ func (o GetPgPgUserConfigPgPtrOutput) AutovacuumNaptime() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// Specifies the cost delay value that will be used in automatic VACUUM operations. If `-1` is specified, the regular vacuumCostDelay value will be used. The default is `2` (upstream default).
+// Specifies the cost delay value that will be used in automatic VACUUM operations. If `-1` is specified, the regular `vacuumCostDelay` value will be used. The default is `2` (upstream default).
 func (o GetPgPgUserConfigPgPtrOutput) AutovacuumVacuumCostDelay() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *GetPgPgUserConfigPg) *int {
 		if v == nil {
@@ -11116,7 +9328,7 @@ func (o GetPgPgUserConfigPgPtrOutput) AutovacuumVacuumCostDelay() pulumi.IntPtrO
 	}).(pulumi.IntPtrOutput)
 }
 
-// Specifies the cost limit value that will be used in automatic VACUUM operations. If `-1` is specified, the regular vacuumCostLimit value will be used. The default is `-1` (upstream default).
+// Specifies the cost limit value that will be used in automatic VACUUM operations. If `-1` is specified, the regular `vacuumCostLimit` value will be used. The default is `-1` (upstream default).
 func (o GetPgPgUserConfigPgPtrOutput) AutovacuumVacuumCostLimit() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *GetPgPgUserConfigPg) *int {
 		if v == nil {
@@ -11126,7 +9338,7 @@ func (o GetPgPgUserConfigPgPtrOutput) AutovacuumVacuumCostLimit() pulumi.IntPtrO
 	}).(pulumi.IntPtrOutput)
 }
 
-// Specifies a fraction of the table size to add to autovacuumVacuumThreshold when deciding whether to trigger a VACUUM (e.g. `0.2` for 20% of the table size). The default is `0.2`.
+// Specifies a fraction of the table size to add to `autovacuumVacuumThreshold` when deciding whether to trigger a VACUUM (e.g. `0.2` for 20% of the table size). The default is `0.2`.
 func (o GetPgPgUserConfigPgPtrOutput) AutovacuumVacuumScaleFactor() pulumi.Float64PtrOutput {
 	return o.ApplyT(func(v *GetPgPgUserConfigPg) *float64 {
 		if v == nil {
@@ -11156,7 +9368,7 @@ func (o GetPgPgUserConfigPgPtrOutput) BgwriterDelay() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// Whenever more than bgwriterFlushAfter bytes have been written by the background writer, attempt to force the OS to issue these writes to the underlying storage. Specified in kilobytes. Setting of 0 disables forced writeback. The default is `512`. Example: `512`.
+// Whenever more than `bgwriterFlushAfter` bytes have been written by the background writer, attempt to force the OS to issue these writes to the underlying storage. Specified in kilobytes. Setting of 0 disables forced writeback. The default is `512`. Example: `512`.
 func (o GetPgPgUserConfigPgPtrOutput) BgwriterFlushAfter() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *GetPgPgUserConfigPg) *int {
 		if v == nil {
@@ -11176,7 +9388,7 @@ func (o GetPgPgUserConfigPgPtrOutput) BgwriterLruMaxpages() pulumi.IntPtrOutput 
 	}).(pulumi.IntPtrOutput)
 }
 
-// The average recent need for new buffers is multiplied by bgwriterLruMultiplier to arrive at an estimate of the number that will be needed during the next round, (up to bgwriter_lru_maxpages). 1.0 represents a “just in time” policy of writing exactly the number of buffers predicted to be needed. Larger values provide some cushion against spikes in demand, while smaller values intentionally leave writes to be done by server processes. The default is `2.0`. Example: `2`.
+// The average recent need for new buffers is multiplied by `bgwriterLruMultiplier` to arrive at an estimate of the number that will be needed during the next round, (up to `bgwriterLruMaxpages`). `1.0` represents a “just in time” policy of writing exactly the number of buffers predicted to be needed. Larger values provide some cushion against spikes in demand, while smaller values intentionally leave writes to be done by server processes. The default is `2.0`. Example: `2`.
 func (o GetPgPgUserConfigPgPtrOutput) BgwriterLruMultiplier() pulumi.Float64PtrOutput {
 	return o.ApplyT(func(v *GetPgPgUserConfigPg) *float64 {
 		if v == nil {
@@ -11226,7 +9438,7 @@ func (o GetPgPgUserConfigPgPtrOutput) IoCombineLimit() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// EXPERIMENTAL: Controls the largest I/O size in operations that combine I/O in 8kB units, and silently limits the user-settable parameter io_combine_limit. Version 18 and up only. Changing this parameter causes a service restart. Default: `16`.
+// EXPERIMENTAL: Controls the largest I/O size in operations that combine I/O in 8kB units, and silently limits the user-settable parameter `ioCombineLimit`. Version 18 and up only. Changing this parameter causes a service restart. Default: `16`.
 func (o GetPgPgUserConfigPgPtrOutput) IoMaxCombineLimit() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *GetPgPgUserConfigPg) *int {
 		if v == nil {
@@ -11256,7 +9468,7 @@ func (o GetPgPgUserConfigPgPtrOutput) IoMethod() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// EXPERIMENTAL: Number of IO worker processes, for io_method=worker. Version 18 and up only.
+// EXPERIMENTAL: Number of IO worker processes, for `io_method=worker`. Version 18 and up only.
 func (o GetPgPgUserConfigPgPtrOutput) IoWorkers() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *GetPgPgUserConfigPg) *int {
 		if v == nil {
@@ -11306,7 +9518,7 @@ func (o GetPgPgUserConfigPgPtrOutput) LogLinePrefix() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// Log statements that take more than this number of milliseconds to run, -1 disables.
+// Log statements that take more than this number of milliseconds to run, `-1` disables.
 func (o GetPgPgUserConfigPgPtrOutput) LogMinDurationStatement() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *GetPgPgUserConfigPg) *int {
 		if v == nil {
@@ -11316,7 +9528,7 @@ func (o GetPgPgUserConfigPgPtrOutput) LogMinDurationStatement() pulumi.IntPtrOut
 	}).(pulumi.IntPtrOutput)
 }
 
-// Log statements for each temporary file created larger than this number of kilobytes, -1 disables.
+// Log statements for each temporary file created larger than this number of kilobytes, `-1` disables.
 func (o GetPgPgUserConfigPgPtrOutput) LogTempFiles() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *GetPgPgUserConfigPg) *int {
 		if v == nil {
@@ -11356,7 +9568,7 @@ func (o GetPgPgUserConfigPgPtrOutput) MaxLocksPerTransaction() pulumi.IntPtrOutp
 	}).(pulumi.IntPtrOutput)
 }
 
-// PostgreSQL maximum logical replication workers (taken from the pool defined by max_worker_processes). The default is `4` (upstream default). Changing this parameter causes a service restart.
+// PostgreSQL maximum logical replication workers (taken from the pool defined by `maxWorkerProcesses`). The default is `4` (upstream default). Changing this parameter causes a service restart.
 func (o GetPgPgUserConfigPgPtrOutput) MaxLogicalReplicationWorkers() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *GetPgPgUserConfigPg) *int {
 		if v == nil {
@@ -11416,7 +9628,7 @@ func (o GetPgPgUserConfigPgPtrOutput) MaxReplicationSlots() pulumi.IntPtrOutput 
 	}).(pulumi.IntPtrOutput)
 }
 
-// PostgreSQL maximum WAL size (MB) reserved for replication slots. If `-1` is specified, replication slots may retain an unlimited amount of WAL files. The default is `-1` (upstream default). walKeepSize minimum WAL size setting takes precedence over this.
+// PostgreSQL maximum WAL size (MB) reserved for replication slots. If `-1` is specified, replication slots may retain an unlimited amount of WAL files. The default is `-1` (upstream default). `walKeepSize` minimum WAL size setting takes precedence over this.
 func (o GetPgPgUserConfigPgPtrOutput) MaxSlotWalKeepSize() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *GetPgPgUserConfigPg) *int {
 		if v == nil {
@@ -11496,7 +9708,7 @@ func (o GetPgPgUserConfigPgPtrOutput) PasswordEncryption() pulumi.StringPtrOutpu
 	}).(pulumi.StringPtrOutput)
 }
 
-// Sets the time interval in seconds to run pg_partman's scheduled tasks. The default is `3600`. Example: `3600`.
+// Sets the time interval in seconds to run `pgPartman`'s scheduled tasks. The default is `3600`. Example: `3600`.
 func (o GetPgPgUserConfigPgPtrOutput) PgPartmanBgwDotInterval() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *GetPgPgUserConfigPg) *int {
 		if v == nil {
@@ -11506,7 +9718,7 @@ func (o GetPgPgUserConfigPgPtrOutput) PgPartmanBgwDotInterval() pulumi.IntPtrOut
 	}).(pulumi.IntPtrOutput)
 }
 
-// Controls which role to use for pg_partman's scheduled background tasks. Example: `myrolename`.
+// Controls which role to use for `pgPartman`'s scheduled background tasks. Example: `myrolename`.
 func (o GetPgPgUserConfigPgPtrOutput) PgPartmanBgwDotRole() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *GetPgPgUserConfigPg) *string {
 		if v == nil {
@@ -11566,7 +9778,7 @@ func (o GetPgPgUserConfigPgPtrOutput) SynchronousCommit() pulumi.StringPtrOutput
 	}).(pulumi.StringPtrOutput)
 }
 
-// PostgreSQL temporary file limit in KiB, -1 for unlimited.
+// PostgreSQL temporary file limit in KiB, `-1` for unlimited.
 func (o GetPgPgUserConfigPgPtrOutput) TempFileLimit() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *GetPgPgUserConfigPg) *int {
 		if v == nil {
@@ -11646,8 +9858,145 @@ func (o GetPgPgUserConfigPgPtrOutput) WalWriterDelay() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
+type GetPgPgUserConfigPgCron struct {
+	// Maximum number of `pgCron` jobs that can run concurrently. Only applied to services with the granite service architecture; legacy services accept the value but do not apply it. When omitted, PostgreSQL applies the `pgCron` default for the active scheduler mode. Must not exceed `maxWorkerProcesses` minus one. Changing this parameter causes a service restart. Example: `10`.
+	MaxRunningJobs *int `pulumi:"maxRunningJobs"`
+}
+
+// GetPgPgUserConfigPgCronInput is an input type that accepts GetPgPgUserConfigPgCronArgs and GetPgPgUserConfigPgCronOutput values.
+// You can construct a concrete instance of `GetPgPgUserConfigPgCronInput` via:
+//
+//	GetPgPgUserConfigPgCronArgs{...}
+type GetPgPgUserConfigPgCronInput interface {
+	pulumi.Input
+
+	ToGetPgPgUserConfigPgCronOutput() GetPgPgUserConfigPgCronOutput
+	ToGetPgPgUserConfigPgCronOutputWithContext(context.Context) GetPgPgUserConfigPgCronOutput
+}
+
+type GetPgPgUserConfigPgCronArgs struct {
+	// Maximum number of `pgCron` jobs that can run concurrently. Only applied to services with the granite service architecture; legacy services accept the value but do not apply it. When omitted, PostgreSQL applies the `pgCron` default for the active scheduler mode. Must not exceed `maxWorkerProcesses` minus one. Changing this parameter causes a service restart. Example: `10`.
+	MaxRunningJobs pulumi.IntPtrInput `pulumi:"maxRunningJobs"`
+}
+
+func (GetPgPgUserConfigPgCronArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPgPgUserConfigPgCron)(nil)).Elem()
+}
+
+func (i GetPgPgUserConfigPgCronArgs) ToGetPgPgUserConfigPgCronOutput() GetPgPgUserConfigPgCronOutput {
+	return i.ToGetPgPgUserConfigPgCronOutputWithContext(context.Background())
+}
+
+func (i GetPgPgUserConfigPgCronArgs) ToGetPgPgUserConfigPgCronOutputWithContext(ctx context.Context) GetPgPgUserConfigPgCronOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPgPgUserConfigPgCronOutput)
+}
+
+func (i GetPgPgUserConfigPgCronArgs) ToGetPgPgUserConfigPgCronPtrOutput() GetPgPgUserConfigPgCronPtrOutput {
+	return i.ToGetPgPgUserConfigPgCronPtrOutputWithContext(context.Background())
+}
+
+func (i GetPgPgUserConfigPgCronArgs) ToGetPgPgUserConfigPgCronPtrOutputWithContext(ctx context.Context) GetPgPgUserConfigPgCronPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPgPgUserConfigPgCronOutput).ToGetPgPgUserConfigPgCronPtrOutputWithContext(ctx)
+}
+
+// GetPgPgUserConfigPgCronPtrInput is an input type that accepts GetPgPgUserConfigPgCronArgs, GetPgPgUserConfigPgCronPtr and GetPgPgUserConfigPgCronPtrOutput values.
+// You can construct a concrete instance of `GetPgPgUserConfigPgCronPtrInput` via:
+//
+//	        GetPgPgUserConfigPgCronArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetPgPgUserConfigPgCronPtrInput interface {
+	pulumi.Input
+
+	ToGetPgPgUserConfigPgCronPtrOutput() GetPgPgUserConfigPgCronPtrOutput
+	ToGetPgPgUserConfigPgCronPtrOutputWithContext(context.Context) GetPgPgUserConfigPgCronPtrOutput
+}
+
+type getPgPgUserConfigPgCronPtrType GetPgPgUserConfigPgCronArgs
+
+func GetPgPgUserConfigPgCronPtr(v *GetPgPgUserConfigPgCronArgs) GetPgPgUserConfigPgCronPtrInput {
+	return (*getPgPgUserConfigPgCronPtrType)(v)
+}
+
+func (*getPgPgUserConfigPgCronPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetPgPgUserConfigPgCron)(nil)).Elem()
+}
+
+func (i *getPgPgUserConfigPgCronPtrType) ToGetPgPgUserConfigPgCronPtrOutput() GetPgPgUserConfigPgCronPtrOutput {
+	return i.ToGetPgPgUserConfigPgCronPtrOutputWithContext(context.Background())
+}
+
+func (i *getPgPgUserConfigPgCronPtrType) ToGetPgPgUserConfigPgCronPtrOutputWithContext(ctx context.Context) GetPgPgUserConfigPgCronPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPgPgUserConfigPgCronPtrOutput)
+}
+
+type GetPgPgUserConfigPgCronOutput struct{ *pulumi.OutputState }
+
+func (GetPgPgUserConfigPgCronOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPgPgUserConfigPgCron)(nil)).Elem()
+}
+
+func (o GetPgPgUserConfigPgCronOutput) ToGetPgPgUserConfigPgCronOutput() GetPgPgUserConfigPgCronOutput {
+	return o
+}
+
+func (o GetPgPgUserConfigPgCronOutput) ToGetPgPgUserConfigPgCronOutputWithContext(ctx context.Context) GetPgPgUserConfigPgCronOutput {
+	return o
+}
+
+func (o GetPgPgUserConfigPgCronOutput) ToGetPgPgUserConfigPgCronPtrOutput() GetPgPgUserConfigPgCronPtrOutput {
+	return o.ToGetPgPgUserConfigPgCronPtrOutputWithContext(context.Background())
+}
+
+func (o GetPgPgUserConfigPgCronOutput) ToGetPgPgUserConfigPgCronPtrOutputWithContext(ctx context.Context) GetPgPgUserConfigPgCronPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetPgPgUserConfigPgCron) *GetPgPgUserConfigPgCron {
+		return &v
+	}).(GetPgPgUserConfigPgCronPtrOutput)
+}
+
+// Maximum number of `pgCron` jobs that can run concurrently. Only applied to services with the granite service architecture; legacy services accept the value but do not apply it. When omitted, PostgreSQL applies the `pgCron` default for the active scheduler mode. Must not exceed `maxWorkerProcesses` minus one. Changing this parameter causes a service restart. Example: `10`.
+func (o GetPgPgUserConfigPgCronOutput) MaxRunningJobs() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v GetPgPgUserConfigPgCron) *int { return v.MaxRunningJobs }).(pulumi.IntPtrOutput)
+}
+
+type GetPgPgUserConfigPgCronPtrOutput struct{ *pulumi.OutputState }
+
+func (GetPgPgUserConfigPgCronPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetPgPgUserConfigPgCron)(nil)).Elem()
+}
+
+func (o GetPgPgUserConfigPgCronPtrOutput) ToGetPgPgUserConfigPgCronPtrOutput() GetPgPgUserConfigPgCronPtrOutput {
+	return o
+}
+
+func (o GetPgPgUserConfigPgCronPtrOutput) ToGetPgPgUserConfigPgCronPtrOutputWithContext(ctx context.Context) GetPgPgUserConfigPgCronPtrOutput {
+	return o
+}
+
+func (o GetPgPgUserConfigPgCronPtrOutput) Elem() GetPgPgUserConfigPgCronOutput {
+	return o.ApplyT(func(v *GetPgPgUserConfigPgCron) GetPgPgUserConfigPgCron {
+		if v != nil {
+			return *v
+		}
+		var ret GetPgPgUserConfigPgCron
+		return ret
+	}).(GetPgPgUserConfigPgCronOutput)
+}
+
+// Maximum number of `pgCron` jobs that can run concurrently. Only applied to services with the granite service architecture; legacy services accept the value but do not apply it. When omitted, PostgreSQL applies the `pgCron` default for the active scheduler mode. Must not exceed `maxWorkerProcesses` minus one. Changing this parameter causes a service restart. Example: `10`.
+func (o GetPgPgUserConfigPgCronPtrOutput) MaxRunningJobs() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *GetPgPgUserConfigPgCron) *int {
+		if v == nil {
+			return nil
+		}
+		return v.MaxRunningJobs
+	}).(pulumi.IntPtrOutput)
+}
+
 type GetPgPgUserConfigPgQualstats struct {
-	// Enable / Disable pg_qualstats. Default: `false`.
+	// Enable / Disable `pgQualstats`. Default: `false`.
 	//
 	// Deprecated: This property is deprecated.
 	Enabled *bool `pulumi:"enabled"`
@@ -11659,7 +10008,7 @@ type GetPgPgUserConfigPgQualstats struct {
 	//
 	// Deprecated: This property is deprecated.
 	MinErrEstimateRatio *int `pulumi:"minErrEstimateRatio"`
-	// Enable / Disable pgQualstats constants tracking. Default: `true`.
+	// Enable / Disable `pgQualstats` constants tracking. Default: `true`.
 	//
 	// Deprecated: This property is deprecated.
 	TrackConstants *bool `pulumi:"trackConstants"`
@@ -11681,7 +10030,7 @@ type GetPgPgUserConfigPgQualstatsInput interface {
 }
 
 type GetPgPgUserConfigPgQualstatsArgs struct {
-	// Enable / Disable pg_qualstats. Default: `false`.
+	// Enable / Disable `pgQualstats`. Default: `false`.
 	//
 	// Deprecated: This property is deprecated.
 	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
@@ -11693,7 +10042,7 @@ type GetPgPgUserConfigPgQualstatsArgs struct {
 	//
 	// Deprecated: This property is deprecated.
 	MinErrEstimateRatio pulumi.IntPtrInput `pulumi:"minErrEstimateRatio"`
-	// Enable / Disable pgQualstats constants tracking. Default: `true`.
+	// Enable / Disable `pgQualstats` constants tracking. Default: `true`.
 	//
 	// Deprecated: This property is deprecated.
 	TrackConstants pulumi.BoolPtrInput `pulumi:"trackConstants"`
@@ -11780,7 +10129,7 @@ func (o GetPgPgUserConfigPgQualstatsOutput) ToGetPgPgUserConfigPgQualstatsPtrOut
 	}).(GetPgPgUserConfigPgQualstatsPtrOutput)
 }
 
-// Enable / Disable pg_qualstats. Default: `false`.
+// Enable / Disable `pgQualstats`. Default: `false`.
 //
 // Deprecated: This property is deprecated.
 func (o GetPgPgUserConfigPgQualstatsOutput) Enabled() pulumi.BoolPtrOutput {
@@ -11801,7 +10150,7 @@ func (o GetPgPgUserConfigPgQualstatsOutput) MinErrEstimateRatio() pulumi.IntPtrO
 	return o.ApplyT(func(v GetPgPgUserConfigPgQualstats) *int { return v.MinErrEstimateRatio }).(pulumi.IntPtrOutput)
 }
 
-// Enable / Disable pgQualstats constants tracking. Default: `true`.
+// Enable / Disable `pgQualstats` constants tracking. Default: `true`.
 //
 // Deprecated: This property is deprecated.
 func (o GetPgPgUserConfigPgQualstatsOutput) TrackConstants() pulumi.BoolPtrOutput {
@@ -11839,7 +10188,7 @@ func (o GetPgPgUserConfigPgQualstatsPtrOutput) Elem() GetPgPgUserConfigPgQualsta
 	}).(GetPgPgUserConfigPgQualstatsOutput)
 }
 
-// Enable / Disable pg_qualstats. Default: `false`.
+// Enable / Disable `pgQualstats`. Default: `false`.
 //
 // Deprecated: This property is deprecated.
 func (o GetPgPgUserConfigPgQualstatsPtrOutput) Enabled() pulumi.BoolPtrOutput {
@@ -11875,7 +10224,7 @@ func (o GetPgPgUserConfigPgQualstatsPtrOutput) MinErrEstimateRatio() pulumi.IntP
 	}).(pulumi.IntPtrOutput)
 }
 
-// Enable / Disable pgQualstats constants tracking. Default: `true`.
+// Enable / Disable `pgQualstats` constants tracking. Default: `true`.
 //
 // Deprecated: This property is deprecated.
 func (o GetPgPgUserConfigPgQualstatsPtrOutput) TrackConstants() pulumi.BoolPtrOutput {
@@ -11902,19 +10251,19 @@ func (o GetPgPgUserConfigPgQualstatsPtrOutput) TrackPgCatalog() pulumi.BoolPtrOu
 type GetPgPgUserConfigPgaudit struct {
 	// Enable pgaudit extension. When enabled, pgaudit extension will be automatically installed.Otherwise, extension will be uninstalled but auditing configurations will be preserved. Default: `false`.
 	FeatureEnabled *bool `pulumi:"featureEnabled"`
-	// Specifies that session logging should be enabled in the case where all relations in a statement are in pg_catalog. Default: `true`.
+	// Specifies that session logging should be enabled in the case where all relations in a statement are in `pgCatalog`. Default: `true`.
 	LogCatalog *bool `pulumi:"logCatalog"`
 	// Specifies whether log messages will be visible to a client process such as psql. Default: `false`.
 	LogClient *bool `pulumi:"logClient"`
 	// Enum: `debug1`, `debug2`, `debug3`, `debug4`, `debug5`, `info`, `log`, `notice`, `warning`. Specifies the log level that will be used for log entries. Default: `log`.
 	LogLevel *string `pulumi:"logLevel"`
-	// Crop parameters representation and whole statements if they exceed this threshold. A (default) value of -1 disable the truncation. Default: `-1`.
+	// Crop parameters representation and whole statements if they exceed this threshold. A (default) value of `-1` disable the truncation. Default: `-1`.
 	LogMaxStringLength *int `pulumi:"logMaxStringLength"`
 	// This GUC allows to turn off logging nested statements, that is, statements that are executed as part of another ExecutorRun. Default: `true`.
 	LogNestedStatements *bool `pulumi:"logNestedStatements"`
 	// Specifies that audit logging should include the parameters that were passed with the statement. Default: `false`.
 	LogParameter *bool `pulumi:"logParameter"`
-	// Specifies that parameter values longer than this setting (in bytes) should not be logged, but replaced with <long param suppressed>. Default: `0`.
+	// Specifies that parameter values longer than this setting (in bytes) should not be logged, but replaced with `<long param suppressed>`. Default: `0`.
 	LogParameterMaxSize *int `pulumi:"logParameterMaxSize"`
 	// Specifies whether session audit logging should create a separate log entry for each relation (TABLE, VIEW, etc.) referenced in a SELECT or DML statement. Default: `false`.
 	LogRelation *bool `pulumi:"logRelation"`
@@ -11944,19 +10293,19 @@ type GetPgPgUserConfigPgauditInput interface {
 type GetPgPgUserConfigPgauditArgs struct {
 	// Enable pgaudit extension. When enabled, pgaudit extension will be automatically installed.Otherwise, extension will be uninstalled but auditing configurations will be preserved. Default: `false`.
 	FeatureEnabled pulumi.BoolPtrInput `pulumi:"featureEnabled"`
-	// Specifies that session logging should be enabled in the case where all relations in a statement are in pg_catalog. Default: `true`.
+	// Specifies that session logging should be enabled in the case where all relations in a statement are in `pgCatalog`. Default: `true`.
 	LogCatalog pulumi.BoolPtrInput `pulumi:"logCatalog"`
 	// Specifies whether log messages will be visible to a client process such as psql. Default: `false`.
 	LogClient pulumi.BoolPtrInput `pulumi:"logClient"`
 	// Enum: `debug1`, `debug2`, `debug3`, `debug4`, `debug5`, `info`, `log`, `notice`, `warning`. Specifies the log level that will be used for log entries. Default: `log`.
 	LogLevel pulumi.StringPtrInput `pulumi:"logLevel"`
-	// Crop parameters representation and whole statements if they exceed this threshold. A (default) value of -1 disable the truncation. Default: `-1`.
+	// Crop parameters representation and whole statements if they exceed this threshold. A (default) value of `-1` disable the truncation. Default: `-1`.
 	LogMaxStringLength pulumi.IntPtrInput `pulumi:"logMaxStringLength"`
 	// This GUC allows to turn off logging nested statements, that is, statements that are executed as part of another ExecutorRun. Default: `true`.
 	LogNestedStatements pulumi.BoolPtrInput `pulumi:"logNestedStatements"`
 	// Specifies that audit logging should include the parameters that were passed with the statement. Default: `false`.
 	LogParameter pulumi.BoolPtrInput `pulumi:"logParameter"`
-	// Specifies that parameter values longer than this setting (in bytes) should not be logged, but replaced with <long param suppressed>. Default: `0`.
+	// Specifies that parameter values longer than this setting (in bytes) should not be logged, but replaced with `<long param suppressed>`. Default: `0`.
 	LogParameterMaxSize pulumi.IntPtrInput `pulumi:"logParameterMaxSize"`
 	// Specifies whether session audit logging should create a separate log entry for each relation (TABLE, VIEW, etc.) referenced in a SELECT or DML statement. Default: `false`.
 	LogRelation pulumi.BoolPtrInput `pulumi:"logRelation"`
@@ -12054,7 +10403,7 @@ func (o GetPgPgUserConfigPgauditOutput) FeatureEnabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GetPgPgUserConfigPgaudit) *bool { return v.FeatureEnabled }).(pulumi.BoolPtrOutput)
 }
 
-// Specifies that session logging should be enabled in the case where all relations in a statement are in pg_catalog. Default: `true`.
+// Specifies that session logging should be enabled in the case where all relations in a statement are in `pgCatalog`. Default: `true`.
 func (o GetPgPgUserConfigPgauditOutput) LogCatalog() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GetPgPgUserConfigPgaudit) *bool { return v.LogCatalog }).(pulumi.BoolPtrOutput)
 }
@@ -12069,7 +10418,7 @@ func (o GetPgPgUserConfigPgauditOutput) LogLevel() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetPgPgUserConfigPgaudit) *string { return v.LogLevel }).(pulumi.StringPtrOutput)
 }
 
-// Crop parameters representation and whole statements if they exceed this threshold. A (default) value of -1 disable the truncation. Default: `-1`.
+// Crop parameters representation and whole statements if they exceed this threshold. A (default) value of `-1` disable the truncation. Default: `-1`.
 func (o GetPgPgUserConfigPgauditOutput) LogMaxStringLength() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetPgPgUserConfigPgaudit) *int { return v.LogMaxStringLength }).(pulumi.IntPtrOutput)
 }
@@ -12084,7 +10433,7 @@ func (o GetPgPgUserConfigPgauditOutput) LogParameter() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GetPgPgUserConfigPgaudit) *bool { return v.LogParameter }).(pulumi.BoolPtrOutput)
 }
 
-// Specifies that parameter values longer than this setting (in bytes) should not be logged, but replaced with <long param suppressed>. Default: `0`.
+// Specifies that parameter values longer than this setting (in bytes) should not be logged, but replaced with `<long param suppressed>`. Default: `0`.
 func (o GetPgPgUserConfigPgauditOutput) LogParameterMaxSize() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetPgPgUserConfigPgaudit) *int { return v.LogParameterMaxSize }).(pulumi.IntPtrOutput)
 }
@@ -12153,7 +10502,7 @@ func (o GetPgPgUserConfigPgauditPtrOutput) FeatureEnabled() pulumi.BoolPtrOutput
 	}).(pulumi.BoolPtrOutput)
 }
 
-// Specifies that session logging should be enabled in the case where all relations in a statement are in pg_catalog. Default: `true`.
+// Specifies that session logging should be enabled in the case where all relations in a statement are in `pgCatalog`. Default: `true`.
 func (o GetPgPgUserConfigPgauditPtrOutput) LogCatalog() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *GetPgPgUserConfigPgaudit) *bool {
 		if v == nil {
@@ -12183,7 +10532,7 @@ func (o GetPgPgUserConfigPgauditPtrOutput) LogLevel() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// Crop parameters representation and whole statements if they exceed this threshold. A (default) value of -1 disable the truncation. Default: `-1`.
+// Crop parameters representation and whole statements if they exceed this threshold. A (default) value of `-1` disable the truncation. Default: `-1`.
 func (o GetPgPgUserConfigPgauditPtrOutput) LogMaxStringLength() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *GetPgPgUserConfigPgaudit) *int {
 		if v == nil {
@@ -12213,7 +10562,7 @@ func (o GetPgPgUserConfigPgauditPtrOutput) LogParameter() pulumi.BoolPtrOutput {
 	}).(pulumi.BoolPtrOutput)
 }
 
-// Specifies that parameter values longer than this setting (in bytes) should not be logged, but replaced with <long param suppressed>. Default: `0`.
+// Specifies that parameter values longer than this setting (in bytes) should not be logged, but replaced with `<long param suppressed>`. Default: `0`.
 func (o GetPgPgUserConfigPgauditPtrOutput) LogParameterMaxSize() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *GetPgPgUserConfigPgaudit) *int {
 		if v == nil {
@@ -12294,7 +10643,7 @@ type GetPgPgUserConfigPgbouncer struct {
 	AutodbPoolSize *int `pulumi:"autodbPoolSize"`
 	// List of parameters to ignore when given in startup packet.
 	IgnoreStartupParameters []string `pulumi:"ignoreStartupParameters"`
-	// PgBouncer tracks protocol-level named prepared statements related commands sent by the client in transaction and statement pooling modes when maxPreparedStatements is set to a non-zero value. Setting it to 0 disables prepared statements. maxPreparedStatements defaults to 100, and its maximum is 3000. Default: `100`.
+	// PgBouncer tracks protocol-level named prepared statements related commands sent by the client in transaction and statement pooling modes when `maxPreparedStatements` is set to a non-zero value. Setting it to 0 disables prepared statements. `maxPreparedStatements` defaults to 100, and its maximum is 3000. Default: `100`.
 	MaxPreparedStatements *int `pulumi:"maxPreparedStatements"`
 	// Add more server connections to pool if below this number. Improves behavior when usual load comes suddenly back after period of total inactivity. The value is effectively capped at the pool size. Default: `0`.
 	MinPoolSize *int `pulumi:"minPoolSize"`
@@ -12306,7 +10655,7 @@ type GetPgPgUserConfigPgbouncer struct {
 	ServerLifetime *int `pulumi:"serverLifetime"`
 	// If login to the server failed, because of failure to connect or from authentication, the pooler waits this much before retrying to connect. During the waiting interval, new clients trying to connect to the failing server will get an error immediately without another connection attempt. (seconds).
 	ServerLoginRetry *float64 `pulumi:"serverLoginRetry"`
-	// Run serverResetQuery (DISCARD ALL) in all pooling modes. Default: `false`.
+	// Run `serverResetQuery` (DISCARD ALL) in all pooling modes. Default: `false`.
 	ServerResetQueryAlways *bool `pulumi:"serverResetQueryAlways"`
 }
 
@@ -12332,7 +10681,7 @@ type GetPgPgUserConfigPgbouncerArgs struct {
 	AutodbPoolSize pulumi.IntPtrInput `pulumi:"autodbPoolSize"`
 	// List of parameters to ignore when given in startup packet.
 	IgnoreStartupParameters pulumi.StringArrayInput `pulumi:"ignoreStartupParameters"`
-	// PgBouncer tracks protocol-level named prepared statements related commands sent by the client in transaction and statement pooling modes when maxPreparedStatements is set to a non-zero value. Setting it to 0 disables prepared statements. maxPreparedStatements defaults to 100, and its maximum is 3000. Default: `100`.
+	// PgBouncer tracks protocol-level named prepared statements related commands sent by the client in transaction and statement pooling modes when `maxPreparedStatements` is set to a non-zero value. Setting it to 0 disables prepared statements. `maxPreparedStatements` defaults to 100, and its maximum is 3000. Default: `100`.
 	MaxPreparedStatements pulumi.IntPtrInput `pulumi:"maxPreparedStatements"`
 	// Add more server connections to pool if below this number. Improves behavior when usual load comes suddenly back after period of total inactivity. The value is effectively capped at the pool size. Default: `0`.
 	MinPoolSize pulumi.IntPtrInput `pulumi:"minPoolSize"`
@@ -12344,7 +10693,7 @@ type GetPgPgUserConfigPgbouncerArgs struct {
 	ServerLifetime pulumi.IntPtrInput `pulumi:"serverLifetime"`
 	// If login to the server failed, because of failure to connect or from authentication, the pooler waits this much before retrying to connect. During the waiting interval, new clients trying to connect to the failing server will get an error immediately without another connection attempt. (seconds).
 	ServerLoginRetry pulumi.Float64PtrInput `pulumi:"serverLoginRetry"`
-	// Run serverResetQuery (DISCARD ALL) in all pooling modes. Default: `false`.
+	// Run `serverResetQuery` (DISCARD ALL) in all pooling modes. Default: `false`.
 	ServerResetQueryAlways pulumi.BoolPtrInput `pulumi:"serverResetQueryAlways"`
 }
 
@@ -12450,7 +10799,7 @@ func (o GetPgPgUserConfigPgbouncerOutput) IgnoreStartupParameters() pulumi.Strin
 	return o.ApplyT(func(v GetPgPgUserConfigPgbouncer) []string { return v.IgnoreStartupParameters }).(pulumi.StringArrayOutput)
 }
 
-// PgBouncer tracks protocol-level named prepared statements related commands sent by the client in transaction and statement pooling modes when maxPreparedStatements is set to a non-zero value. Setting it to 0 disables prepared statements. maxPreparedStatements defaults to 100, and its maximum is 3000. Default: `100`.
+// PgBouncer tracks protocol-level named prepared statements related commands sent by the client in transaction and statement pooling modes when `maxPreparedStatements` is set to a non-zero value. Setting it to 0 disables prepared statements. `maxPreparedStatements` defaults to 100, and its maximum is 3000. Default: `100`.
 func (o GetPgPgUserConfigPgbouncerOutput) MaxPreparedStatements() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetPgPgUserConfigPgbouncer) *int { return v.MaxPreparedStatements }).(pulumi.IntPtrOutput)
 }
@@ -12480,7 +10829,7 @@ func (o GetPgPgUserConfigPgbouncerOutput) ServerLoginRetry() pulumi.Float64PtrOu
 	return o.ApplyT(func(v GetPgPgUserConfigPgbouncer) *float64 { return v.ServerLoginRetry }).(pulumi.Float64PtrOutput)
 }
 
-// Run serverResetQuery (DISCARD ALL) in all pooling modes. Default: `false`.
+// Run `serverResetQuery` (DISCARD ALL) in all pooling modes. Default: `false`.
 func (o GetPgPgUserConfigPgbouncerOutput) ServerResetQueryAlways() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GetPgPgUserConfigPgbouncer) *bool { return v.ServerResetQueryAlways }).(pulumi.BoolPtrOutput)
 }
@@ -12559,7 +10908,7 @@ func (o GetPgPgUserConfigPgbouncerPtrOutput) IgnoreStartupParameters() pulumi.St
 	}).(pulumi.StringArrayOutput)
 }
 
-// PgBouncer tracks protocol-level named prepared statements related commands sent by the client in transaction and statement pooling modes when maxPreparedStatements is set to a non-zero value. Setting it to 0 disables prepared statements. maxPreparedStatements defaults to 100, and its maximum is 3000. Default: `100`.
+// PgBouncer tracks protocol-level named prepared statements related commands sent by the client in transaction and statement pooling modes when `maxPreparedStatements` is set to a non-zero value. Setting it to 0 disables prepared statements. `maxPreparedStatements` defaults to 100, and its maximum is 3000. Default: `100`.
 func (o GetPgPgUserConfigPgbouncerPtrOutput) MaxPreparedStatements() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *GetPgPgUserConfigPgbouncer) *int {
 		if v == nil {
@@ -12619,7 +10968,7 @@ func (o GetPgPgUserConfigPgbouncerPtrOutput) ServerLoginRetry() pulumi.Float64Pt
 	}).(pulumi.Float64PtrOutput)
 }
 
-// Run serverResetQuery (DISCARD ALL) in all pooling modes. Default: `false`.
+// Run `serverResetQuery` (DISCARD ALL) in all pooling modes. Default: `false`.
 func (o GetPgPgUserConfigPgbouncerPtrOutput) ServerResetQueryAlways() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *GetPgPgUserConfigPgbouncer) *bool {
 		if v == nil {
@@ -14528,54 +12877,54 @@ func (o GetServiceIntegrationClickhouseKafkaUserConfigArrayOutput) Index(i pulum
 }
 
 type GetServiceIntegrationClickhouseKafkaUserConfigTable struct {
-	// Enum: `beginning`, `earliest`, `end`, `largest`, `latest`, `smallest`. Determines where to start reading from Kafka when no offset is stored or the stored offset is out of range. `earliest` starts from the beginning, `latest` starts from the end. Default: `earliest`.
-	AutoOffsetReset *string `pulumi:"autoOffsetReset"`
-	// When set to a non-zero value and there are no committed offsets, the consumer starts from the offset corresponding to (now - auto_offset_reset_by_duration_ms). This overrides autoOffsetReset when set. Requires ClickHouse >= 25.8. Default: `0`.
-	AutoOffsetResetByDurationMs *int `pulumi:"autoOffsetResetByDurationMs"`
+	// Determines where to start reading from Kafka when no offset is stored or the stored offset is out of range. `earliest` starts from the beginning, `latest` starts from the end. The possible values are `beginning`, `earliest`, `end`, `largest`, `latest` and `smallest`. The default value is `earliest`.
+	AutoOffsetReset string `pulumi:"autoOffsetReset"`
+	// When set to a non-zero value and there are no committed offsets, the consumer starts from the offset corresponding to (now - `autoOffsetResetByDurationMs`). This overrides `autoOffsetReset` when set. Requires ClickHouse >= `25.8`. The default value is `0`.
+	AutoOffsetResetByDurationMs int `pulumi:"autoOffsetResetByDurationMs"`
 	// Array of column definitions that specify the structure of the ClickHouse table. Each column maps to a field in the Kafka messages
 	Columns []GetServiceIntegrationClickhouseKafkaUserConfigTableColumn `pulumi:"columns"`
-	// Enum: `Avro`, `AvroConfluent`, `CSV`, `JSONAsString`, `JSONCompactEachRow`, `JSONCompactStringsEachRow`, `JSONEachRow`, `JSONStringsEachRow`, `MsgPack`, `Parquet`, `RawBLOB`, `TSKV`, `TSV`, `TabSeparated`. The format of the messages in the Kafka topics. Determines how ClickHouse parses and serializes the data (e.g., JSON, CSV, Avro). Default: `JSONEachRow`.
+	// The format of the messages in the Kafka topics. Determines how ClickHouse parses and serializes the data (e.g., JSON, CSV, Avro). The possible values are `Avro`, `AvroConfluent`, `CSV`, `JSONAsString`, `JSONCompactEachRow`, `JSONCompactStringsEachRow`, `JSONEachRow`, `JSONStringsEachRow`, `MsgPack`, `Parquet`, `RawBLOB`, `TSKV`, `TSV` and `TabSeparated`. The default value is `JSONEachRow`.
 	DataFormat string `pulumi:"dataFormat"`
-	// Enum: `basic`, `bestEffort`, `bestEffortUs`. Specifies how ClickHouse should parse DateTime values from text-based input formats. `basic` uses simple parsing, `bestEffort` attempts more flexible parsing. Default: `basic`.
-	DateTimeInputFormat *string `pulumi:"dateTimeInputFormat"`
-	// The Kafka consumer group name. Multiple consumers with the same group name will share the workload and maintain offset positions. Default: `clickhouse`.
+	// Specifies how ClickHouse should parse DateTime values from text-based input formats. `basic` uses simple parsing, `bestEffort` attempts more flexible parsing. The possible values are `basic`, `bestEffort` and `bestEffortUs`. The default value is `basic`.
+	DateTimeInputFormat string `pulumi:"dateTimeInputFormat"`
+	// The Kafka consumer group name. Multiple consumers with the same group name will share the workload and maintain offset positions. The default value is `clickhouse`.
 	GroupName string `pulumi:"groupName"`
-	// Enum: `deadLetterQueue`, `default`, `stream`. Defines how ClickHouse should handle errors when processing Kafka messages. `default` stops on errors, `stream` continues processing and logs errors, `deadLetterQueue` saves error data to system.dead_letter_queue (requires ClickHouse 25.8+). Default: `default`.
-	HandleErrorMode *string `pulumi:"handleErrorMode"`
+	// Defines how ClickHouse should handle errors when processing Kafka messages. `default` stops on errors, `stream` continues processing and logs errors, `deadLetterQueue` saves error data to `system.dead_letter_queue` (requires ClickHouse 25.8+). The possible values are `deadLetterQueue`, `default` and `stream`. The default value is `default`.
+	HandleErrorMode string `pulumi:"handleErrorMode"`
 	// Optional materialized view that persists data from the Kafka engine table into a MergeTree-family table. When specified, a ClickHouse materialized view is created that automatically reads from the Kafka table and inserts into a durable target table
 	MaterializedView *GetServiceIntegrationClickhouseKafkaUserConfigTableMaterializedView `pulumi:"materializedView"`
-	// Maximum number of rows to collect before flushing data between Kafka and ClickHouse. Default: `0`.
-	MaxBlockSize *int `pulumi:"maxBlockSize"`
-	// Maximum number of rows that can be processed from a single Kafka message for row-based formats. Useful for controlling memory usage. Default: `1`.
-	MaxRowsPerMessage *int `pulumi:"maxRowsPerMessage"`
+	// Maximum number of rows to collect before flushing data between Kafka and ClickHouse. The default value is `0`.
+	MaxBlockSize int `pulumi:"maxBlockSize"`
+	// Maximum number of rows that can be processed from a single Kafka message for row-based formats. Useful for controlling memory usage. The default value is `1`.
+	MaxRowsPerMessage int `pulumi:"maxRowsPerMessage"`
 	// The name of the ClickHouse table to be created. This table can consume data from and write data to the specified Kafka topics. Example: `events`.
 	Name string `pulumi:"name"`
-	// Number of Kafka consumers to run per table per replica. Increasing this can improve throughput but may increase resource usage. Default: `1`.
-	NumConsumers *int `pulumi:"numConsumers"`
-	// Maximum number of messages to fetch in a single Kafka poll operation for reading. Default: `0`.
-	PollMaxBatchSize *int `pulumi:"pollMaxBatchSize"`
-	// Timeout in milliseconds for a single poll from Kafka. Takes the value of the streamFlushIntervalMs server setting by default (500ms). Default: `0`.
-	PollMaxTimeoutMs *int `pulumi:"pollMaxTimeoutMs"`
-	// The maximum number of messages in a batch sent to Kafka. If the number of messages exceeds this value, the batch is sent. Default: `10000`.
-	ProducerBatchNumMessages *int `pulumi:"producerBatchNumMessages"`
-	// The maximum size in bytes of a batch of messages sent to Kafka. If the batch size is exceeded, the batch is sent.
-	ProducerBatchSize *int `pulumi:"producerBatchSize"`
-	// Enum: `gzip`, `lz4`, `none`, `snappy`, `zstd`. The compression codec to use when sending a batch of messages to Kafka. Default: `none`.
-	ProducerCompressionCodec *string `pulumi:"producerCompressionCodec"`
-	// The compression level to use when sending a batch of messages to Kafka. Usable range is algorithm-dependent: [0-9] for gzip; [0-12] for lz4; only 0 for snappy; -1 = codec-dependent default compression level. Default: `-1`.
-	ProducerCompressionLevel *int `pulumi:"producerCompressionLevel"`
-	// The time in milliseconds to wait for additional messages before sending a batch. If the time is exceeded, the batch is sent. Default: `5`.
-	ProducerLingerMs *int `pulumi:"producerLingerMs"`
-	// The maximum size of the buffer in kilobytes before sending.
-	ProducerQueueBufferingMaxKbytes *int `pulumi:"producerQueueBufferingMaxKbytes"`
-	// The maximum number of messages to buffer before sending. Default: `100000`.
-	ProducerQueueBufferingMaxMessages *int `pulumi:"producerQueueBufferingMaxMessages"`
-	// The number of acknowledgements the leader broker must receive from ISR brokers before responding to the request: 0=Broker does not send any response/ack to client, -1 will block until message is committed by all in sync replicas (ISRs). Default: `-1`.
-	ProducerRequestRequiredAcks *int `pulumi:"producerRequestRequiredAcks"`
-	// Number of broken messages to skip before stopping processing when reading from Kafka. Useful for handling corrupted data without failing the entire integration. Default: `0`.
-	SkipBrokenMessages *int `pulumi:"skipBrokenMessages"`
-	// When enabled, each consumer runs in its own thread, providing better isolation and potentially better performance for high-throughput scenarios. Default: `false`.
-	ThreadPerConsumer *bool `pulumi:"threadPerConsumer"`
+	// Number of Kafka consumers to run per table per replica. Increasing this can improve throughput but may increase resource usage. The default value is `1`.
+	NumConsumers int `pulumi:"numConsumers"`
+	// Maximum number of messages to fetch in a single Kafka poll operation for reading. The default value is `0`.
+	PollMaxBatchSize int `pulumi:"pollMaxBatchSize"`
+	// Timeout in milliseconds for a single poll from Kafka. Takes the value of the `streamFlushIntervalMs` server setting by default (500ms). The default value is `0`.
+	PollMaxTimeoutMs int `pulumi:"pollMaxTimeoutMs"`
+	// The maximum number of messages in a batch sent to Kafka. If the number of messages exceeds this value, the batch is sent. The default value is `10000`.
+	ProducerBatchNumMessages int `pulumi:"producerBatchNumMessages"`
+	// The maximum size in bytes of a batch of messages sent to Kafka. If the batch size is exceeded, the batch is sent. The default value is `1000000`.
+	ProducerBatchSize int `pulumi:"producerBatchSize"`
+	// The compression codec to use when sending a batch of messages to Kafka. The possible values are `gzip`, `lz4`, `none`, `snappy` and `zstd`. The default value is `none`.
+	ProducerCompressionCodec string `pulumi:"producerCompressionCodec"`
+	// The compression level to use when sending a batch of messages to Kafka. Usable range is algorithm-dependent: [0-9] for gzip; [0-12] for lz4; only 0 for snappy; `-1` = codec-dependent default compression level. The default value is `-1`.
+	ProducerCompressionLevel int `pulumi:"producerCompressionLevel"`
+	// The time in milliseconds to wait for additional messages before sending a batch. If the time is exceeded, the batch is sent. The default value is `5`.
+	ProducerLingerMs int `pulumi:"producerLingerMs"`
+	// The maximum size of the buffer in kilobytes before sending. The default value is `1048576`.
+	ProducerQueueBufferingMaxKbytes int `pulumi:"producerQueueBufferingMaxKbytes"`
+	// The maximum number of messages to buffer before sending. The default value is `100000`.
+	ProducerQueueBufferingMaxMessages int `pulumi:"producerQueueBufferingMaxMessages"`
+	// The number of acknowledgements the leader broker must receive from ISR brokers before responding to the request: 0=Broker does not send any response/ack to client, `-1` will block until message is committed by all in sync replicas (ISRs). The default value is `-1`.
+	ProducerRequestRequiredAcks int `pulumi:"producerRequestRequiredAcks"`
+	// Number of broken messages to skip before stopping processing when reading from Kafka. Useful for handling corrupted data without failing the entire integration. The default value is `0`.
+	SkipBrokenMessages int `pulumi:"skipBrokenMessages"`
+	// When enabled, each consumer runs in its own thread, providing better isolation and potentially better performance for high-throughput scenarios. The default value is `false`.
+	ThreadPerConsumer bool `pulumi:"threadPerConsumer"`
 	// Array of Kafka topics that this table will read data from or write data to. Messages from all specified topics will be inserted into this table, and data inserted into this table will be published to the topics
 	Topics []GetServiceIntegrationClickhouseKafkaUserConfigTableTopic `pulumi:"topics"`
 }
@@ -14592,54 +12941,54 @@ type GetServiceIntegrationClickhouseKafkaUserConfigTableInput interface {
 }
 
 type GetServiceIntegrationClickhouseKafkaUserConfigTableArgs struct {
-	// Enum: `beginning`, `earliest`, `end`, `largest`, `latest`, `smallest`. Determines where to start reading from Kafka when no offset is stored or the stored offset is out of range. `earliest` starts from the beginning, `latest` starts from the end. Default: `earliest`.
-	AutoOffsetReset pulumi.StringPtrInput `pulumi:"autoOffsetReset"`
-	// When set to a non-zero value and there are no committed offsets, the consumer starts from the offset corresponding to (now - auto_offset_reset_by_duration_ms). This overrides autoOffsetReset when set. Requires ClickHouse >= 25.8. Default: `0`.
-	AutoOffsetResetByDurationMs pulumi.IntPtrInput `pulumi:"autoOffsetResetByDurationMs"`
+	// Determines where to start reading from Kafka when no offset is stored or the stored offset is out of range. `earliest` starts from the beginning, `latest` starts from the end. The possible values are `beginning`, `earliest`, `end`, `largest`, `latest` and `smallest`. The default value is `earliest`.
+	AutoOffsetReset pulumi.StringInput `pulumi:"autoOffsetReset"`
+	// When set to a non-zero value and there are no committed offsets, the consumer starts from the offset corresponding to (now - `autoOffsetResetByDurationMs`). This overrides `autoOffsetReset` when set. Requires ClickHouse >= `25.8`. The default value is `0`.
+	AutoOffsetResetByDurationMs pulumi.IntInput `pulumi:"autoOffsetResetByDurationMs"`
 	// Array of column definitions that specify the structure of the ClickHouse table. Each column maps to a field in the Kafka messages
 	Columns GetServiceIntegrationClickhouseKafkaUserConfigTableColumnArrayInput `pulumi:"columns"`
-	// Enum: `Avro`, `AvroConfluent`, `CSV`, `JSONAsString`, `JSONCompactEachRow`, `JSONCompactStringsEachRow`, `JSONEachRow`, `JSONStringsEachRow`, `MsgPack`, `Parquet`, `RawBLOB`, `TSKV`, `TSV`, `TabSeparated`. The format of the messages in the Kafka topics. Determines how ClickHouse parses and serializes the data (e.g., JSON, CSV, Avro). Default: `JSONEachRow`.
+	// The format of the messages in the Kafka topics. Determines how ClickHouse parses and serializes the data (e.g., JSON, CSV, Avro). The possible values are `Avro`, `AvroConfluent`, `CSV`, `JSONAsString`, `JSONCompactEachRow`, `JSONCompactStringsEachRow`, `JSONEachRow`, `JSONStringsEachRow`, `MsgPack`, `Parquet`, `RawBLOB`, `TSKV`, `TSV` and `TabSeparated`. The default value is `JSONEachRow`.
 	DataFormat pulumi.StringInput `pulumi:"dataFormat"`
-	// Enum: `basic`, `bestEffort`, `bestEffortUs`. Specifies how ClickHouse should parse DateTime values from text-based input formats. `basic` uses simple parsing, `bestEffort` attempts more flexible parsing. Default: `basic`.
-	DateTimeInputFormat pulumi.StringPtrInput `pulumi:"dateTimeInputFormat"`
-	// The Kafka consumer group name. Multiple consumers with the same group name will share the workload and maintain offset positions. Default: `clickhouse`.
+	// Specifies how ClickHouse should parse DateTime values from text-based input formats. `basic` uses simple parsing, `bestEffort` attempts more flexible parsing. The possible values are `basic`, `bestEffort` and `bestEffortUs`. The default value is `basic`.
+	DateTimeInputFormat pulumi.StringInput `pulumi:"dateTimeInputFormat"`
+	// The Kafka consumer group name. Multiple consumers with the same group name will share the workload and maintain offset positions. The default value is `clickhouse`.
 	GroupName pulumi.StringInput `pulumi:"groupName"`
-	// Enum: `deadLetterQueue`, `default`, `stream`. Defines how ClickHouse should handle errors when processing Kafka messages. `default` stops on errors, `stream` continues processing and logs errors, `deadLetterQueue` saves error data to system.dead_letter_queue (requires ClickHouse 25.8+). Default: `default`.
-	HandleErrorMode pulumi.StringPtrInput `pulumi:"handleErrorMode"`
+	// Defines how ClickHouse should handle errors when processing Kafka messages. `default` stops on errors, `stream` continues processing and logs errors, `deadLetterQueue` saves error data to `system.dead_letter_queue` (requires ClickHouse 25.8+). The possible values are `deadLetterQueue`, `default` and `stream`. The default value is `default`.
+	HandleErrorMode pulumi.StringInput `pulumi:"handleErrorMode"`
 	// Optional materialized view that persists data from the Kafka engine table into a MergeTree-family table. When specified, a ClickHouse materialized view is created that automatically reads from the Kafka table and inserts into a durable target table
 	MaterializedView GetServiceIntegrationClickhouseKafkaUserConfigTableMaterializedViewPtrInput `pulumi:"materializedView"`
-	// Maximum number of rows to collect before flushing data between Kafka and ClickHouse. Default: `0`.
-	MaxBlockSize pulumi.IntPtrInput `pulumi:"maxBlockSize"`
-	// Maximum number of rows that can be processed from a single Kafka message for row-based formats. Useful for controlling memory usage. Default: `1`.
-	MaxRowsPerMessage pulumi.IntPtrInput `pulumi:"maxRowsPerMessage"`
+	// Maximum number of rows to collect before flushing data between Kafka and ClickHouse. The default value is `0`.
+	MaxBlockSize pulumi.IntInput `pulumi:"maxBlockSize"`
+	// Maximum number of rows that can be processed from a single Kafka message for row-based formats. Useful for controlling memory usage. The default value is `1`.
+	MaxRowsPerMessage pulumi.IntInput `pulumi:"maxRowsPerMessage"`
 	// The name of the ClickHouse table to be created. This table can consume data from and write data to the specified Kafka topics. Example: `events`.
 	Name pulumi.StringInput `pulumi:"name"`
-	// Number of Kafka consumers to run per table per replica. Increasing this can improve throughput but may increase resource usage. Default: `1`.
-	NumConsumers pulumi.IntPtrInput `pulumi:"numConsumers"`
-	// Maximum number of messages to fetch in a single Kafka poll operation for reading. Default: `0`.
-	PollMaxBatchSize pulumi.IntPtrInput `pulumi:"pollMaxBatchSize"`
-	// Timeout in milliseconds for a single poll from Kafka. Takes the value of the streamFlushIntervalMs server setting by default (500ms). Default: `0`.
-	PollMaxTimeoutMs pulumi.IntPtrInput `pulumi:"pollMaxTimeoutMs"`
-	// The maximum number of messages in a batch sent to Kafka. If the number of messages exceeds this value, the batch is sent. Default: `10000`.
-	ProducerBatchNumMessages pulumi.IntPtrInput `pulumi:"producerBatchNumMessages"`
-	// The maximum size in bytes of a batch of messages sent to Kafka. If the batch size is exceeded, the batch is sent.
-	ProducerBatchSize pulumi.IntPtrInput `pulumi:"producerBatchSize"`
-	// Enum: `gzip`, `lz4`, `none`, `snappy`, `zstd`. The compression codec to use when sending a batch of messages to Kafka. Default: `none`.
-	ProducerCompressionCodec pulumi.StringPtrInput `pulumi:"producerCompressionCodec"`
-	// The compression level to use when sending a batch of messages to Kafka. Usable range is algorithm-dependent: [0-9] for gzip; [0-12] for lz4; only 0 for snappy; -1 = codec-dependent default compression level. Default: `-1`.
-	ProducerCompressionLevel pulumi.IntPtrInput `pulumi:"producerCompressionLevel"`
-	// The time in milliseconds to wait for additional messages before sending a batch. If the time is exceeded, the batch is sent. Default: `5`.
-	ProducerLingerMs pulumi.IntPtrInput `pulumi:"producerLingerMs"`
-	// The maximum size of the buffer in kilobytes before sending.
-	ProducerQueueBufferingMaxKbytes pulumi.IntPtrInput `pulumi:"producerQueueBufferingMaxKbytes"`
-	// The maximum number of messages to buffer before sending. Default: `100000`.
-	ProducerQueueBufferingMaxMessages pulumi.IntPtrInput `pulumi:"producerQueueBufferingMaxMessages"`
-	// The number of acknowledgements the leader broker must receive from ISR brokers before responding to the request: 0=Broker does not send any response/ack to client, -1 will block until message is committed by all in sync replicas (ISRs). Default: `-1`.
-	ProducerRequestRequiredAcks pulumi.IntPtrInput `pulumi:"producerRequestRequiredAcks"`
-	// Number of broken messages to skip before stopping processing when reading from Kafka. Useful for handling corrupted data without failing the entire integration. Default: `0`.
-	SkipBrokenMessages pulumi.IntPtrInput `pulumi:"skipBrokenMessages"`
-	// When enabled, each consumer runs in its own thread, providing better isolation and potentially better performance for high-throughput scenarios. Default: `false`.
-	ThreadPerConsumer pulumi.BoolPtrInput `pulumi:"threadPerConsumer"`
+	// Number of Kafka consumers to run per table per replica. Increasing this can improve throughput but may increase resource usage. The default value is `1`.
+	NumConsumers pulumi.IntInput `pulumi:"numConsumers"`
+	// Maximum number of messages to fetch in a single Kafka poll operation for reading. The default value is `0`.
+	PollMaxBatchSize pulumi.IntInput `pulumi:"pollMaxBatchSize"`
+	// Timeout in milliseconds for a single poll from Kafka. Takes the value of the `streamFlushIntervalMs` server setting by default (500ms). The default value is `0`.
+	PollMaxTimeoutMs pulumi.IntInput `pulumi:"pollMaxTimeoutMs"`
+	// The maximum number of messages in a batch sent to Kafka. If the number of messages exceeds this value, the batch is sent. The default value is `10000`.
+	ProducerBatchNumMessages pulumi.IntInput `pulumi:"producerBatchNumMessages"`
+	// The maximum size in bytes of a batch of messages sent to Kafka. If the batch size is exceeded, the batch is sent. The default value is `1000000`.
+	ProducerBatchSize pulumi.IntInput `pulumi:"producerBatchSize"`
+	// The compression codec to use when sending a batch of messages to Kafka. The possible values are `gzip`, `lz4`, `none`, `snappy` and `zstd`. The default value is `none`.
+	ProducerCompressionCodec pulumi.StringInput `pulumi:"producerCompressionCodec"`
+	// The compression level to use when sending a batch of messages to Kafka. Usable range is algorithm-dependent: [0-9] for gzip; [0-12] for lz4; only 0 for snappy; `-1` = codec-dependent default compression level. The default value is `-1`.
+	ProducerCompressionLevel pulumi.IntInput `pulumi:"producerCompressionLevel"`
+	// The time in milliseconds to wait for additional messages before sending a batch. If the time is exceeded, the batch is sent. The default value is `5`.
+	ProducerLingerMs pulumi.IntInput `pulumi:"producerLingerMs"`
+	// The maximum size of the buffer in kilobytes before sending. The default value is `1048576`.
+	ProducerQueueBufferingMaxKbytes pulumi.IntInput `pulumi:"producerQueueBufferingMaxKbytes"`
+	// The maximum number of messages to buffer before sending. The default value is `100000`.
+	ProducerQueueBufferingMaxMessages pulumi.IntInput `pulumi:"producerQueueBufferingMaxMessages"`
+	// The number of acknowledgements the leader broker must receive from ISR brokers before responding to the request: 0=Broker does not send any response/ack to client, `-1` will block until message is committed by all in sync replicas (ISRs). The default value is `-1`.
+	ProducerRequestRequiredAcks pulumi.IntInput `pulumi:"producerRequestRequiredAcks"`
+	// Number of broken messages to skip before stopping processing when reading from Kafka. Useful for handling corrupted data without failing the entire integration. The default value is `0`.
+	SkipBrokenMessages pulumi.IntInput `pulumi:"skipBrokenMessages"`
+	// When enabled, each consumer runs in its own thread, providing better isolation and potentially better performance for high-throughput scenarios. The default value is `false`.
+	ThreadPerConsumer pulumi.BoolInput `pulumi:"threadPerConsumer"`
 	// Array of Kafka topics that this table will read data from or write data to. Messages from all specified topics will be inserted into this table, and data inserted into this table will be published to the topics
 	Topics GetServiceIntegrationClickhouseKafkaUserConfigTableTopicArrayInput `pulumi:"topics"`
 }
@@ -14695,14 +13044,14 @@ func (o GetServiceIntegrationClickhouseKafkaUserConfigTableOutput) ToGetServiceI
 	return o
 }
 
-// Enum: `beginning`, `earliest`, `end`, `largest`, `latest`, `smallest`. Determines where to start reading from Kafka when no offset is stored or the stored offset is out of range. `earliest` starts from the beginning, `latest` starts from the end. Default: `earliest`.
-func (o GetServiceIntegrationClickhouseKafkaUserConfigTableOutput) AutoOffsetReset() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationClickhouseKafkaUserConfigTable) *string { return v.AutoOffsetReset }).(pulumi.StringPtrOutput)
+// Determines where to start reading from Kafka when no offset is stored or the stored offset is out of range. `earliest` starts from the beginning, `latest` starts from the end. The possible values are `beginning`, `earliest`, `end`, `largest`, `latest` and `smallest`. The default value is `earliest`.
+func (o GetServiceIntegrationClickhouseKafkaUserConfigTableOutput) AutoOffsetReset() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServiceIntegrationClickhouseKafkaUserConfigTable) string { return v.AutoOffsetReset }).(pulumi.StringOutput)
 }
 
-// When set to a non-zero value and there are no committed offsets, the consumer starts from the offset corresponding to (now - auto_offset_reset_by_duration_ms). This overrides autoOffsetReset when set. Requires ClickHouse >= 25.8. Default: `0`.
-func (o GetServiceIntegrationClickhouseKafkaUserConfigTableOutput) AutoOffsetResetByDurationMs() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationClickhouseKafkaUserConfigTable) *int { return v.AutoOffsetResetByDurationMs }).(pulumi.IntPtrOutput)
+// When set to a non-zero value and there are no committed offsets, the consumer starts from the offset corresponding to (now - `autoOffsetResetByDurationMs`). This overrides `autoOffsetReset` when set. Requires ClickHouse >= `25.8`. The default value is `0`.
+func (o GetServiceIntegrationClickhouseKafkaUserConfigTableOutput) AutoOffsetResetByDurationMs() pulumi.IntOutput {
+	return o.ApplyT(func(v GetServiceIntegrationClickhouseKafkaUserConfigTable) int { return v.AutoOffsetResetByDurationMs }).(pulumi.IntOutput)
 }
 
 // Array of column definitions that specify the structure of the ClickHouse table. Each column maps to a field in the Kafka messages
@@ -14712,24 +13061,24 @@ func (o GetServiceIntegrationClickhouseKafkaUserConfigTableOutput) Columns() Get
 	}).(GetServiceIntegrationClickhouseKafkaUserConfigTableColumnArrayOutput)
 }
 
-// Enum: `Avro`, `AvroConfluent`, `CSV`, `JSONAsString`, `JSONCompactEachRow`, `JSONCompactStringsEachRow`, `JSONEachRow`, `JSONStringsEachRow`, `MsgPack`, `Parquet`, `RawBLOB`, `TSKV`, `TSV`, `TabSeparated`. The format of the messages in the Kafka topics. Determines how ClickHouse parses and serializes the data (e.g., JSON, CSV, Avro). Default: `JSONEachRow`.
+// The format of the messages in the Kafka topics. Determines how ClickHouse parses and serializes the data (e.g., JSON, CSV, Avro). The possible values are `Avro`, `AvroConfluent`, `CSV`, `JSONAsString`, `JSONCompactEachRow`, `JSONCompactStringsEachRow`, `JSONEachRow`, `JSONStringsEachRow`, `MsgPack`, `Parquet`, `RawBLOB`, `TSKV`, `TSV` and `TabSeparated`. The default value is `JSONEachRow`.
 func (o GetServiceIntegrationClickhouseKafkaUserConfigTableOutput) DataFormat() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceIntegrationClickhouseKafkaUserConfigTable) string { return v.DataFormat }).(pulumi.StringOutput)
 }
 
-// Enum: `basic`, `bestEffort`, `bestEffortUs`. Specifies how ClickHouse should parse DateTime values from text-based input formats. `basic` uses simple parsing, `bestEffort` attempts more flexible parsing. Default: `basic`.
-func (o GetServiceIntegrationClickhouseKafkaUserConfigTableOutput) DateTimeInputFormat() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationClickhouseKafkaUserConfigTable) *string { return v.DateTimeInputFormat }).(pulumi.StringPtrOutput)
+// Specifies how ClickHouse should parse DateTime values from text-based input formats. `basic` uses simple parsing, `bestEffort` attempts more flexible parsing. The possible values are `basic`, `bestEffort` and `bestEffortUs`. The default value is `basic`.
+func (o GetServiceIntegrationClickhouseKafkaUserConfigTableOutput) DateTimeInputFormat() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServiceIntegrationClickhouseKafkaUserConfigTable) string { return v.DateTimeInputFormat }).(pulumi.StringOutput)
 }
 
-// The Kafka consumer group name. Multiple consumers with the same group name will share the workload and maintain offset positions. Default: `clickhouse`.
+// The Kafka consumer group name. Multiple consumers with the same group name will share the workload and maintain offset positions. The default value is `clickhouse`.
 func (o GetServiceIntegrationClickhouseKafkaUserConfigTableOutput) GroupName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceIntegrationClickhouseKafkaUserConfigTable) string { return v.GroupName }).(pulumi.StringOutput)
 }
 
-// Enum: `deadLetterQueue`, `default`, `stream`. Defines how ClickHouse should handle errors when processing Kafka messages. `default` stops on errors, `stream` continues processing and logs errors, `deadLetterQueue` saves error data to system.dead_letter_queue (requires ClickHouse 25.8+). Default: `default`.
-func (o GetServiceIntegrationClickhouseKafkaUserConfigTableOutput) HandleErrorMode() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationClickhouseKafkaUserConfigTable) *string { return v.HandleErrorMode }).(pulumi.StringPtrOutput)
+// Defines how ClickHouse should handle errors when processing Kafka messages. `default` stops on errors, `stream` continues processing and logs errors, `deadLetterQueue` saves error data to `system.dead_letter_queue` (requires ClickHouse 25.8+). The possible values are `deadLetterQueue`, `default` and `stream`. The default value is `default`.
+func (o GetServiceIntegrationClickhouseKafkaUserConfigTableOutput) HandleErrorMode() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServiceIntegrationClickhouseKafkaUserConfigTable) string { return v.HandleErrorMode }).(pulumi.StringOutput)
 }
 
 // Optional materialized view that persists data from the Kafka engine table into a MergeTree-family table. When specified, a ClickHouse materialized view is created that automatically reads from the Kafka table and inserts into a durable target table
@@ -14739,14 +13088,14 @@ func (o GetServiceIntegrationClickhouseKafkaUserConfigTableOutput) MaterializedV
 	}).(GetServiceIntegrationClickhouseKafkaUserConfigTableMaterializedViewPtrOutput)
 }
 
-// Maximum number of rows to collect before flushing data between Kafka and ClickHouse. Default: `0`.
-func (o GetServiceIntegrationClickhouseKafkaUserConfigTableOutput) MaxBlockSize() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationClickhouseKafkaUserConfigTable) *int { return v.MaxBlockSize }).(pulumi.IntPtrOutput)
+// Maximum number of rows to collect before flushing data between Kafka and ClickHouse. The default value is `0`.
+func (o GetServiceIntegrationClickhouseKafkaUserConfigTableOutput) MaxBlockSize() pulumi.IntOutput {
+	return o.ApplyT(func(v GetServiceIntegrationClickhouseKafkaUserConfigTable) int { return v.MaxBlockSize }).(pulumi.IntOutput)
 }
 
-// Maximum number of rows that can be processed from a single Kafka message for row-based formats. Useful for controlling memory usage. Default: `1`.
-func (o GetServiceIntegrationClickhouseKafkaUserConfigTableOutput) MaxRowsPerMessage() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationClickhouseKafkaUserConfigTable) *int { return v.MaxRowsPerMessage }).(pulumi.IntPtrOutput)
+// Maximum number of rows that can be processed from a single Kafka message for row-based formats. Useful for controlling memory usage. The default value is `1`.
+func (o GetServiceIntegrationClickhouseKafkaUserConfigTableOutput) MaxRowsPerMessage() pulumi.IntOutput {
+	return o.ApplyT(func(v GetServiceIntegrationClickhouseKafkaUserConfigTable) int { return v.MaxRowsPerMessage }).(pulumi.IntOutput)
 }
 
 // The name of the ClickHouse table to be created. This table can consume data from and write data to the specified Kafka topics. Example: `events`.
@@ -14754,73 +13103,73 @@ func (o GetServiceIntegrationClickhouseKafkaUserConfigTableOutput) Name() pulumi
 	return o.ApplyT(func(v GetServiceIntegrationClickhouseKafkaUserConfigTable) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// Number of Kafka consumers to run per table per replica. Increasing this can improve throughput but may increase resource usage. Default: `1`.
-func (o GetServiceIntegrationClickhouseKafkaUserConfigTableOutput) NumConsumers() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationClickhouseKafkaUserConfigTable) *int { return v.NumConsumers }).(pulumi.IntPtrOutput)
+// Number of Kafka consumers to run per table per replica. Increasing this can improve throughput but may increase resource usage. The default value is `1`.
+func (o GetServiceIntegrationClickhouseKafkaUserConfigTableOutput) NumConsumers() pulumi.IntOutput {
+	return o.ApplyT(func(v GetServiceIntegrationClickhouseKafkaUserConfigTable) int { return v.NumConsumers }).(pulumi.IntOutput)
 }
 
-// Maximum number of messages to fetch in a single Kafka poll operation for reading. Default: `0`.
-func (o GetServiceIntegrationClickhouseKafkaUserConfigTableOutput) PollMaxBatchSize() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationClickhouseKafkaUserConfigTable) *int { return v.PollMaxBatchSize }).(pulumi.IntPtrOutput)
+// Maximum number of messages to fetch in a single Kafka poll operation for reading. The default value is `0`.
+func (o GetServiceIntegrationClickhouseKafkaUserConfigTableOutput) PollMaxBatchSize() pulumi.IntOutput {
+	return o.ApplyT(func(v GetServiceIntegrationClickhouseKafkaUserConfigTable) int { return v.PollMaxBatchSize }).(pulumi.IntOutput)
 }
 
-// Timeout in milliseconds for a single poll from Kafka. Takes the value of the streamFlushIntervalMs server setting by default (500ms). Default: `0`.
-func (o GetServiceIntegrationClickhouseKafkaUserConfigTableOutput) PollMaxTimeoutMs() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationClickhouseKafkaUserConfigTable) *int { return v.PollMaxTimeoutMs }).(pulumi.IntPtrOutput)
+// Timeout in milliseconds for a single poll from Kafka. Takes the value of the `streamFlushIntervalMs` server setting by default (500ms). The default value is `0`.
+func (o GetServiceIntegrationClickhouseKafkaUserConfigTableOutput) PollMaxTimeoutMs() pulumi.IntOutput {
+	return o.ApplyT(func(v GetServiceIntegrationClickhouseKafkaUserConfigTable) int { return v.PollMaxTimeoutMs }).(pulumi.IntOutput)
 }
 
-// The maximum number of messages in a batch sent to Kafka. If the number of messages exceeds this value, the batch is sent. Default: `10000`.
-func (o GetServiceIntegrationClickhouseKafkaUserConfigTableOutput) ProducerBatchNumMessages() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationClickhouseKafkaUserConfigTable) *int { return v.ProducerBatchNumMessages }).(pulumi.IntPtrOutput)
+// The maximum number of messages in a batch sent to Kafka. If the number of messages exceeds this value, the batch is sent. The default value is `10000`.
+func (o GetServiceIntegrationClickhouseKafkaUserConfigTableOutput) ProducerBatchNumMessages() pulumi.IntOutput {
+	return o.ApplyT(func(v GetServiceIntegrationClickhouseKafkaUserConfigTable) int { return v.ProducerBatchNumMessages }).(pulumi.IntOutput)
 }
 
-// The maximum size in bytes of a batch of messages sent to Kafka. If the batch size is exceeded, the batch is sent.
-func (o GetServiceIntegrationClickhouseKafkaUserConfigTableOutput) ProducerBatchSize() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationClickhouseKafkaUserConfigTable) *int { return v.ProducerBatchSize }).(pulumi.IntPtrOutput)
+// The maximum size in bytes of a batch of messages sent to Kafka. If the batch size is exceeded, the batch is sent. The default value is `1000000`.
+func (o GetServiceIntegrationClickhouseKafkaUserConfigTableOutput) ProducerBatchSize() pulumi.IntOutput {
+	return o.ApplyT(func(v GetServiceIntegrationClickhouseKafkaUserConfigTable) int { return v.ProducerBatchSize }).(pulumi.IntOutput)
 }
 
-// Enum: `gzip`, `lz4`, `none`, `snappy`, `zstd`. The compression codec to use when sending a batch of messages to Kafka. Default: `none`.
-func (o GetServiceIntegrationClickhouseKafkaUserConfigTableOutput) ProducerCompressionCodec() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationClickhouseKafkaUserConfigTable) *string { return v.ProducerCompressionCodec }).(pulumi.StringPtrOutput)
+// The compression codec to use when sending a batch of messages to Kafka. The possible values are `gzip`, `lz4`, `none`, `snappy` and `zstd`. The default value is `none`.
+func (o GetServiceIntegrationClickhouseKafkaUserConfigTableOutput) ProducerCompressionCodec() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServiceIntegrationClickhouseKafkaUserConfigTable) string { return v.ProducerCompressionCodec }).(pulumi.StringOutput)
 }
 
-// The compression level to use when sending a batch of messages to Kafka. Usable range is algorithm-dependent: [0-9] for gzip; [0-12] for lz4; only 0 for snappy; -1 = codec-dependent default compression level. Default: `-1`.
-func (o GetServiceIntegrationClickhouseKafkaUserConfigTableOutput) ProducerCompressionLevel() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationClickhouseKafkaUserConfigTable) *int { return v.ProducerCompressionLevel }).(pulumi.IntPtrOutput)
+// The compression level to use when sending a batch of messages to Kafka. Usable range is algorithm-dependent: [0-9] for gzip; [0-12] for lz4; only 0 for snappy; `-1` = codec-dependent default compression level. The default value is `-1`.
+func (o GetServiceIntegrationClickhouseKafkaUserConfigTableOutput) ProducerCompressionLevel() pulumi.IntOutput {
+	return o.ApplyT(func(v GetServiceIntegrationClickhouseKafkaUserConfigTable) int { return v.ProducerCompressionLevel }).(pulumi.IntOutput)
 }
 
-// The time in milliseconds to wait for additional messages before sending a batch. If the time is exceeded, the batch is sent. Default: `5`.
-func (o GetServiceIntegrationClickhouseKafkaUserConfigTableOutput) ProducerLingerMs() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationClickhouseKafkaUserConfigTable) *int { return v.ProducerLingerMs }).(pulumi.IntPtrOutput)
+// The time in milliseconds to wait for additional messages before sending a batch. If the time is exceeded, the batch is sent. The default value is `5`.
+func (o GetServiceIntegrationClickhouseKafkaUserConfigTableOutput) ProducerLingerMs() pulumi.IntOutput {
+	return o.ApplyT(func(v GetServiceIntegrationClickhouseKafkaUserConfigTable) int { return v.ProducerLingerMs }).(pulumi.IntOutput)
 }
 
-// The maximum size of the buffer in kilobytes before sending.
-func (o GetServiceIntegrationClickhouseKafkaUserConfigTableOutput) ProducerQueueBufferingMaxKbytes() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationClickhouseKafkaUserConfigTable) *int {
+// The maximum size of the buffer in kilobytes before sending. The default value is `1048576`.
+func (o GetServiceIntegrationClickhouseKafkaUserConfigTableOutput) ProducerQueueBufferingMaxKbytes() pulumi.IntOutput {
+	return o.ApplyT(func(v GetServiceIntegrationClickhouseKafkaUserConfigTable) int {
 		return v.ProducerQueueBufferingMaxKbytes
-	}).(pulumi.IntPtrOutput)
+	}).(pulumi.IntOutput)
 }
 
-// The maximum number of messages to buffer before sending. Default: `100000`.
-func (o GetServiceIntegrationClickhouseKafkaUserConfigTableOutput) ProducerQueueBufferingMaxMessages() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationClickhouseKafkaUserConfigTable) *int {
+// The maximum number of messages to buffer before sending. The default value is `100000`.
+func (o GetServiceIntegrationClickhouseKafkaUserConfigTableOutput) ProducerQueueBufferingMaxMessages() pulumi.IntOutput {
+	return o.ApplyT(func(v GetServiceIntegrationClickhouseKafkaUserConfigTable) int {
 		return v.ProducerQueueBufferingMaxMessages
-	}).(pulumi.IntPtrOutput)
+	}).(pulumi.IntOutput)
 }
 
-// The number of acknowledgements the leader broker must receive from ISR brokers before responding to the request: 0=Broker does not send any response/ack to client, -1 will block until message is committed by all in sync replicas (ISRs). Default: `-1`.
-func (o GetServiceIntegrationClickhouseKafkaUserConfigTableOutput) ProducerRequestRequiredAcks() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationClickhouseKafkaUserConfigTable) *int { return v.ProducerRequestRequiredAcks }).(pulumi.IntPtrOutput)
+// The number of acknowledgements the leader broker must receive from ISR brokers before responding to the request: 0=Broker does not send any response/ack to client, `-1` will block until message is committed by all in sync replicas (ISRs). The default value is `-1`.
+func (o GetServiceIntegrationClickhouseKafkaUserConfigTableOutput) ProducerRequestRequiredAcks() pulumi.IntOutput {
+	return o.ApplyT(func(v GetServiceIntegrationClickhouseKafkaUserConfigTable) int { return v.ProducerRequestRequiredAcks }).(pulumi.IntOutput)
 }
 
-// Number of broken messages to skip before stopping processing when reading from Kafka. Useful for handling corrupted data without failing the entire integration. Default: `0`.
-func (o GetServiceIntegrationClickhouseKafkaUserConfigTableOutput) SkipBrokenMessages() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationClickhouseKafkaUserConfigTable) *int { return v.SkipBrokenMessages }).(pulumi.IntPtrOutput)
+// Number of broken messages to skip before stopping processing when reading from Kafka. Useful for handling corrupted data without failing the entire integration. The default value is `0`.
+func (o GetServiceIntegrationClickhouseKafkaUserConfigTableOutput) SkipBrokenMessages() pulumi.IntOutput {
+	return o.ApplyT(func(v GetServiceIntegrationClickhouseKafkaUserConfigTable) int { return v.SkipBrokenMessages }).(pulumi.IntOutput)
 }
 
-// When enabled, each consumer runs in its own thread, providing better isolation and potentially better performance for high-throughput scenarios. Default: `false`.
-func (o GetServiceIntegrationClickhouseKafkaUserConfigTableOutput) ThreadPerConsumer() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationClickhouseKafkaUserConfigTable) *bool { return v.ThreadPerConsumer }).(pulumi.BoolPtrOutput)
+// When enabled, each consumer runs in its own thread, providing better isolation and potentially better performance for high-throughput scenarios. The default value is `false`.
+func (o GetServiceIntegrationClickhouseKafkaUserConfigTableOutput) ThreadPerConsumer() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetServiceIntegrationClickhouseKafkaUserConfigTable) bool { return v.ThreadPerConsumer }).(pulumi.BoolOutput)
 }
 
 // Array of Kafka topics that this table will read data from or write data to. Messages from all specified topics will be inserted into this table, and data inserted into this table will be published to the topics
@@ -14957,20 +13306,20 @@ func (o GetServiceIntegrationClickhouseKafkaUserConfigTableColumnArrayOutput) In
 }
 
 type GetServiceIntegrationClickhouseKafkaUserConfigTableMaterializedView struct {
-	// The database to create the materialized view in. Must not be the Kafka integration database as it is not replicated and may be dropped. Default: `default`.
-	DatabaseName *string `pulumi:"databaseName"`
-	// Enum: `AggregatingMergeTree`, `CollapsingMergeTree`, `MergeTree`, `ReplacingMergeTree`, `SummingMergeTree`, `VersionedCollapsingMergeTree`. The MergeTree-family engine for the materialized view's target table. Default: `MergeTree`.
-	Engine *string `pulumi:"engine"`
+	// The database to create the materialized view in. Must not be the Kafka integration database as it is not replicated and may be dropped. The default value is `default`.
+	DatabaseName string `pulumi:"databaseName"`
+	// The MergeTree-family engine for the materialized view's target table. The possible values are `AggregatingMergeTree`, `CollapsingMergeTree`, `MergeTree`, `ReplacingMergeTree`, `SummingMergeTree` and `VersionedCollapsingMergeTree`. The default value is `MergeTree`.
+	Engine string `pulumi:"engine"`
 	// Column names passed as engine arguments, e.g. the sign column for CollapsingMergeTree or the sign and version columns for VersionedCollapsingMergeTree.
 	EngineParams []string `pulumi:"engineParams"`
-	// Number of days after which data is moved from local disk to remote storage (tiered storage). Must be specified together with ttl_column. Example: `7`.
-	LocalDiskTtlDays *int `pulumi:"localDiskTtlDays"`
+	// Number of days after which data is moved from local disk to remote storage (tiered storage). Must be specified together with `ttlColumn`. Example: `7`.
+	LocalDiskTtlDays int `pulumi:"localDiskTtlDays"`
 	// Columns for the ORDER BY clause of the target table. Determines the sort order and primary index.
 	OrderBies []string `pulumi:"orderBies"`
-	// Date or DateTime column used for both row deletion TTL and local disk tiered storage TTL. Must be specified when ttlDays or localDiskTtlDays is set. Example: `createdAt`.
-	TtlColumn *string `pulumi:"ttlColumn"`
-	// Number of days after which rows are deleted, calculated from the TTL column value. Must be specified together with ttl_column. Example: `30`.
-	TtlDays *int `pulumi:"ttlDays"`
+	// Date or DateTime column used for both row deletion TTL and local disk tiered storage TTL. Must be specified when `ttlDays` or `localDiskTtlDays` is set. Example: `createdAt`.
+	TtlColumn string `pulumi:"ttlColumn"`
+	// Number of days after which rows are deleted, calculated from the TTL column value. Must be specified together with `ttlColumn`. Example: `30`.
+	TtlDays int `pulumi:"ttlDays"`
 	// The name of the materialized view to create. Example: `eventsMv`.
 	ViewName string `pulumi:"viewName"`
 }
@@ -14987,20 +13336,20 @@ type GetServiceIntegrationClickhouseKafkaUserConfigTableMaterializedViewInput in
 }
 
 type GetServiceIntegrationClickhouseKafkaUserConfigTableMaterializedViewArgs struct {
-	// The database to create the materialized view in. Must not be the Kafka integration database as it is not replicated and may be dropped. Default: `default`.
-	DatabaseName pulumi.StringPtrInput `pulumi:"databaseName"`
-	// Enum: `AggregatingMergeTree`, `CollapsingMergeTree`, `MergeTree`, `ReplacingMergeTree`, `SummingMergeTree`, `VersionedCollapsingMergeTree`. The MergeTree-family engine for the materialized view's target table. Default: `MergeTree`.
-	Engine pulumi.StringPtrInput `pulumi:"engine"`
+	// The database to create the materialized view in. Must not be the Kafka integration database as it is not replicated and may be dropped. The default value is `default`.
+	DatabaseName pulumi.StringInput `pulumi:"databaseName"`
+	// The MergeTree-family engine for the materialized view's target table. The possible values are `AggregatingMergeTree`, `CollapsingMergeTree`, `MergeTree`, `ReplacingMergeTree`, `SummingMergeTree` and `VersionedCollapsingMergeTree`. The default value is `MergeTree`.
+	Engine pulumi.StringInput `pulumi:"engine"`
 	// Column names passed as engine arguments, e.g. the sign column for CollapsingMergeTree or the sign and version columns for VersionedCollapsingMergeTree.
 	EngineParams pulumi.StringArrayInput `pulumi:"engineParams"`
-	// Number of days after which data is moved from local disk to remote storage (tiered storage). Must be specified together with ttl_column. Example: `7`.
-	LocalDiskTtlDays pulumi.IntPtrInput `pulumi:"localDiskTtlDays"`
+	// Number of days after which data is moved from local disk to remote storage (tiered storage). Must be specified together with `ttlColumn`. Example: `7`.
+	LocalDiskTtlDays pulumi.IntInput `pulumi:"localDiskTtlDays"`
 	// Columns for the ORDER BY clause of the target table. Determines the sort order and primary index.
 	OrderBies pulumi.StringArrayInput `pulumi:"orderBies"`
-	// Date or DateTime column used for both row deletion TTL and local disk tiered storage TTL. Must be specified when ttlDays or localDiskTtlDays is set. Example: `createdAt`.
-	TtlColumn pulumi.StringPtrInput `pulumi:"ttlColumn"`
-	// Number of days after which rows are deleted, calculated from the TTL column value. Must be specified together with ttl_column. Example: `30`.
-	TtlDays pulumi.IntPtrInput `pulumi:"ttlDays"`
+	// Date or DateTime column used for both row deletion TTL and local disk tiered storage TTL. Must be specified when `ttlDays` or `localDiskTtlDays` is set. Example: `createdAt`.
+	TtlColumn pulumi.StringInput `pulumi:"ttlColumn"`
+	// Number of days after which rows are deleted, calculated from the TTL column value. Must be specified together with `ttlColumn`. Example: `30`.
+	TtlDays pulumi.IntInput `pulumi:"ttlDays"`
 	// The name of the materialized view to create. Example: `eventsMv`.
 	ViewName pulumi.StringInput `pulumi:"viewName"`
 }
@@ -15082,16 +13431,16 @@ func (o GetServiceIntegrationClickhouseKafkaUserConfigTableMaterializedViewOutpu
 	}).(GetServiceIntegrationClickhouseKafkaUserConfigTableMaterializedViewPtrOutput)
 }
 
-// The database to create the materialized view in. Must not be the Kafka integration database as it is not replicated and may be dropped. Default: `default`.
-func (o GetServiceIntegrationClickhouseKafkaUserConfigTableMaterializedViewOutput) DatabaseName() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationClickhouseKafkaUserConfigTableMaterializedView) *string {
+// The database to create the materialized view in. Must not be the Kafka integration database as it is not replicated and may be dropped. The default value is `default`.
+func (o GetServiceIntegrationClickhouseKafkaUserConfigTableMaterializedViewOutput) DatabaseName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServiceIntegrationClickhouseKafkaUserConfigTableMaterializedView) string {
 		return v.DatabaseName
-	}).(pulumi.StringPtrOutput)
+	}).(pulumi.StringOutput)
 }
 
-// Enum: `AggregatingMergeTree`, `CollapsingMergeTree`, `MergeTree`, `ReplacingMergeTree`, `SummingMergeTree`, `VersionedCollapsingMergeTree`. The MergeTree-family engine for the materialized view's target table. Default: `MergeTree`.
-func (o GetServiceIntegrationClickhouseKafkaUserConfigTableMaterializedViewOutput) Engine() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationClickhouseKafkaUserConfigTableMaterializedView) *string { return v.Engine }).(pulumi.StringPtrOutput)
+// The MergeTree-family engine for the materialized view's target table. The possible values are `AggregatingMergeTree`, `CollapsingMergeTree`, `MergeTree`, `ReplacingMergeTree`, `SummingMergeTree` and `VersionedCollapsingMergeTree`. The default value is `MergeTree`.
+func (o GetServiceIntegrationClickhouseKafkaUserConfigTableMaterializedViewOutput) Engine() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServiceIntegrationClickhouseKafkaUserConfigTableMaterializedView) string { return v.Engine }).(pulumi.StringOutput)
 }
 
 // Column names passed as engine arguments, e.g. the sign column for CollapsingMergeTree or the sign and version columns for VersionedCollapsingMergeTree.
@@ -15101,11 +13450,11 @@ func (o GetServiceIntegrationClickhouseKafkaUserConfigTableMaterializedViewOutpu
 	}).(pulumi.StringArrayOutput)
 }
 
-// Number of days after which data is moved from local disk to remote storage (tiered storage). Must be specified together with ttl_column. Example: `7`.
-func (o GetServiceIntegrationClickhouseKafkaUserConfigTableMaterializedViewOutput) LocalDiskTtlDays() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationClickhouseKafkaUserConfigTableMaterializedView) *int {
+// Number of days after which data is moved from local disk to remote storage (tiered storage). Must be specified together with `ttlColumn`. Example: `7`.
+func (o GetServiceIntegrationClickhouseKafkaUserConfigTableMaterializedViewOutput) LocalDiskTtlDays() pulumi.IntOutput {
+	return o.ApplyT(func(v GetServiceIntegrationClickhouseKafkaUserConfigTableMaterializedView) int {
 		return v.LocalDiskTtlDays
-	}).(pulumi.IntPtrOutput)
+	}).(pulumi.IntOutput)
 }
 
 // Columns for the ORDER BY clause of the target table. Determines the sort order and primary index.
@@ -15115,16 +13464,14 @@ func (o GetServiceIntegrationClickhouseKafkaUserConfigTableMaterializedViewOutpu
 	}).(pulumi.StringArrayOutput)
 }
 
-// Date or DateTime column used for both row deletion TTL and local disk tiered storage TTL. Must be specified when ttlDays or localDiskTtlDays is set. Example: `createdAt`.
-func (o GetServiceIntegrationClickhouseKafkaUserConfigTableMaterializedViewOutput) TtlColumn() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationClickhouseKafkaUserConfigTableMaterializedView) *string {
-		return v.TtlColumn
-	}).(pulumi.StringPtrOutput)
+// Date or DateTime column used for both row deletion TTL and local disk tiered storage TTL. Must be specified when `ttlDays` or `localDiskTtlDays` is set. Example: `createdAt`.
+func (o GetServiceIntegrationClickhouseKafkaUserConfigTableMaterializedViewOutput) TtlColumn() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServiceIntegrationClickhouseKafkaUserConfigTableMaterializedView) string { return v.TtlColumn }).(pulumi.StringOutput)
 }
 
-// Number of days after which rows are deleted, calculated from the TTL column value. Must be specified together with ttl_column. Example: `30`.
-func (o GetServiceIntegrationClickhouseKafkaUserConfigTableMaterializedViewOutput) TtlDays() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationClickhouseKafkaUserConfigTableMaterializedView) *int { return v.TtlDays }).(pulumi.IntPtrOutput)
+// Number of days after which rows are deleted, calculated from the TTL column value. Must be specified together with `ttlColumn`. Example: `30`.
+func (o GetServiceIntegrationClickhouseKafkaUserConfigTableMaterializedViewOutput) TtlDays() pulumi.IntOutput {
+	return o.ApplyT(func(v GetServiceIntegrationClickhouseKafkaUserConfigTableMaterializedView) int { return v.TtlDays }).(pulumi.IntOutput)
 }
 
 // The name of the materialized view to create. Example: `eventsMv`.
@@ -15156,23 +13503,23 @@ func (o GetServiceIntegrationClickhouseKafkaUserConfigTableMaterializedViewPtrOu
 	}).(GetServiceIntegrationClickhouseKafkaUserConfigTableMaterializedViewOutput)
 }
 
-// The database to create the materialized view in. Must not be the Kafka integration database as it is not replicated and may be dropped. Default: `default`.
+// The database to create the materialized view in. Must not be the Kafka integration database as it is not replicated and may be dropped. The default value is `default`.
 func (o GetServiceIntegrationClickhouseKafkaUserConfigTableMaterializedViewPtrOutput) DatabaseName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *GetServiceIntegrationClickhouseKafkaUserConfigTableMaterializedView) *string {
 		if v == nil {
 			return nil
 		}
-		return v.DatabaseName
+		return &v.DatabaseName
 	}).(pulumi.StringPtrOutput)
 }
 
-// Enum: `AggregatingMergeTree`, `CollapsingMergeTree`, `MergeTree`, `ReplacingMergeTree`, `SummingMergeTree`, `VersionedCollapsingMergeTree`. The MergeTree-family engine for the materialized view's target table. Default: `MergeTree`.
+// The MergeTree-family engine for the materialized view's target table. The possible values are `AggregatingMergeTree`, `CollapsingMergeTree`, `MergeTree`, `ReplacingMergeTree`, `SummingMergeTree` and `VersionedCollapsingMergeTree`. The default value is `MergeTree`.
 func (o GetServiceIntegrationClickhouseKafkaUserConfigTableMaterializedViewPtrOutput) Engine() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *GetServiceIntegrationClickhouseKafkaUserConfigTableMaterializedView) *string {
 		if v == nil {
 			return nil
 		}
-		return v.Engine
+		return &v.Engine
 	}).(pulumi.StringPtrOutput)
 }
 
@@ -15186,13 +13533,13 @@ func (o GetServiceIntegrationClickhouseKafkaUserConfigTableMaterializedViewPtrOu
 	}).(pulumi.StringArrayOutput)
 }
 
-// Number of days after which data is moved from local disk to remote storage (tiered storage). Must be specified together with ttl_column. Example: `7`.
+// Number of days after which data is moved from local disk to remote storage (tiered storage). Must be specified together with `ttlColumn`. Example: `7`.
 func (o GetServiceIntegrationClickhouseKafkaUserConfigTableMaterializedViewPtrOutput) LocalDiskTtlDays() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *GetServiceIntegrationClickhouseKafkaUserConfigTableMaterializedView) *int {
 		if v == nil {
 			return nil
 		}
-		return v.LocalDiskTtlDays
+		return &v.LocalDiskTtlDays
 	}).(pulumi.IntPtrOutput)
 }
 
@@ -15206,23 +13553,23 @@ func (o GetServiceIntegrationClickhouseKafkaUserConfigTableMaterializedViewPtrOu
 	}).(pulumi.StringArrayOutput)
 }
 
-// Date or DateTime column used for both row deletion TTL and local disk tiered storage TTL. Must be specified when ttlDays or localDiskTtlDays is set. Example: `createdAt`.
+// Date or DateTime column used for both row deletion TTL and local disk tiered storage TTL. Must be specified when `ttlDays` or `localDiskTtlDays` is set. Example: `createdAt`.
 func (o GetServiceIntegrationClickhouseKafkaUserConfigTableMaterializedViewPtrOutput) TtlColumn() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *GetServiceIntegrationClickhouseKafkaUserConfigTableMaterializedView) *string {
 		if v == nil {
 			return nil
 		}
-		return v.TtlColumn
+		return &v.TtlColumn
 	}).(pulumi.StringPtrOutput)
 }
 
-// Number of days after which rows are deleted, calculated from the TTL column value. Must be specified together with ttl_column. Example: `30`.
+// Number of days after which rows are deleted, calculated from the TTL column value. Must be specified together with `ttlColumn`. Example: `30`.
 func (o GetServiceIntegrationClickhouseKafkaUserConfigTableMaterializedViewPtrOutput) TtlDays() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *GetServiceIntegrationClickhouseKafkaUserConfigTableMaterializedView) *int {
 		if v == nil {
 			return nil
 		}
-		return v.TtlDays
+		return &v.TtlDays
 	}).(pulumi.IntPtrOutput)
 }
 
@@ -15334,7 +13681,7 @@ func (o GetServiceIntegrationClickhouseKafkaUserConfigTableTopicArrayOutput) Ind
 }
 
 type GetServiceIntegrationClickhousePostgresqlUserConfig struct {
-	// Databases to expose
+	// Databases to expose. The default value is `[map[database:defaultdb schema:public]]`
 	Databases []GetServiceIntegrationClickhousePostgresqlUserConfigDatabase `pulumi:"databases"`
 }
 
@@ -15350,7 +13697,7 @@ type GetServiceIntegrationClickhousePostgresqlUserConfigInput interface {
 }
 
 type GetServiceIntegrationClickhousePostgresqlUserConfigArgs struct {
-	// Databases to expose
+	// Databases to expose. The default value is `[map[database:defaultdb schema:public]]`
 	Databases GetServiceIntegrationClickhousePostgresqlUserConfigDatabaseArrayInput `pulumi:"databases"`
 }
 
@@ -15405,7 +13752,7 @@ func (o GetServiceIntegrationClickhousePostgresqlUserConfigOutput) ToGetServiceI
 	return o
 }
 
-// Databases to expose
+// Databases to expose. The default value is `[map[database:defaultdb schema:public]]`
 func (o GetServiceIntegrationClickhousePostgresqlUserConfigOutput) Databases() GetServiceIntegrationClickhousePostgresqlUserConfigDatabaseArrayOutput {
 	return o.ApplyT(func(v GetServiceIntegrationClickhousePostgresqlUserConfig) []GetServiceIntegrationClickhousePostgresqlUserConfigDatabase {
 		return v.Databases
@@ -15433,10 +13780,10 @@ func (o GetServiceIntegrationClickhousePostgresqlUserConfigArrayOutput) Index(i 
 }
 
 type GetServiceIntegrationClickhousePostgresqlUserConfigDatabase struct {
-	// PostgreSQL database to expose. Default: `defaultdb`.
-	Database *string `pulumi:"database"`
-	// PostgreSQL schema to expose. Default: `public`.
-	Schema *string `pulumi:"schema"`
+	// PostgreSQL database to expose. The default value is `defaultdb`.
+	Database string `pulumi:"database"`
+	// PostgreSQL schema to expose. The default value is `public`.
+	Schema string `pulumi:"schema"`
 }
 
 // GetServiceIntegrationClickhousePostgresqlUserConfigDatabaseInput is an input type that accepts GetServiceIntegrationClickhousePostgresqlUserConfigDatabaseArgs and GetServiceIntegrationClickhousePostgresqlUserConfigDatabaseOutput values.
@@ -15451,10 +13798,10 @@ type GetServiceIntegrationClickhousePostgresqlUserConfigDatabaseInput interface 
 }
 
 type GetServiceIntegrationClickhousePostgresqlUserConfigDatabaseArgs struct {
-	// PostgreSQL database to expose. Default: `defaultdb`.
-	Database pulumi.StringPtrInput `pulumi:"database"`
-	// PostgreSQL schema to expose. Default: `public`.
-	Schema pulumi.StringPtrInput `pulumi:"schema"`
+	// PostgreSQL database to expose. The default value is `defaultdb`.
+	Database pulumi.StringInput `pulumi:"database"`
+	// PostgreSQL schema to expose. The default value is `public`.
+	Schema pulumi.StringInput `pulumi:"schema"`
 }
 
 func (GetServiceIntegrationClickhousePostgresqlUserConfigDatabaseArgs) ElementType() reflect.Type {
@@ -15508,14 +13855,14 @@ func (o GetServiceIntegrationClickhousePostgresqlUserConfigDatabaseOutput) ToGet
 	return o
 }
 
-// PostgreSQL database to expose. Default: `defaultdb`.
-func (o GetServiceIntegrationClickhousePostgresqlUserConfigDatabaseOutput) Database() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationClickhousePostgresqlUserConfigDatabase) *string { return v.Database }).(pulumi.StringPtrOutput)
+// PostgreSQL database to expose. The default value is `defaultdb`.
+func (o GetServiceIntegrationClickhousePostgresqlUserConfigDatabaseOutput) Database() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServiceIntegrationClickhousePostgresqlUserConfigDatabase) string { return v.Database }).(pulumi.StringOutput)
 }
 
-// PostgreSQL schema to expose. Default: `public`.
-func (o GetServiceIntegrationClickhousePostgresqlUserConfigDatabaseOutput) Schema() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationClickhousePostgresqlUserConfigDatabase) *string { return v.Schema }).(pulumi.StringPtrOutput)
+// PostgreSQL schema to expose. The default value is `public`.
+func (o GetServiceIntegrationClickhousePostgresqlUserConfigDatabaseOutput) Schema() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServiceIntegrationClickhousePostgresqlUserConfigDatabase) string { return v.Schema }).(pulumi.StringOutput)
 }
 
 type GetServiceIntegrationClickhousePostgresqlUserConfigDatabaseArrayOutput struct{ *pulumi.OutputState }
@@ -15540,15 +13887,15 @@ func (o GetServiceIntegrationClickhousePostgresqlUserConfigDatabaseArrayOutput) 
 
 type GetServiceIntegrationDatadogUserConfig struct {
 	// Enable Datadog Database Monitoring.
-	DatadogDbmEnabled *bool `pulumi:"datadogDbmEnabled"`
-	// Enable collection of PL/pgSQL function metrics from pg_stat_user_functions. Requires `trackFunctions` to be set to `pl` or `all` in the service configuration.
-	DatadogFunctionMetricsEnabled *bool `pulumi:"datadogFunctionMetricsEnabled"`
+	DatadogDbmEnabled bool `pulumi:"datadogDbmEnabled"`
+	// Enable collection of PL/pgSQL function metrics from `pgStatUserFunctions`. Requires `trackFunctions` to be set to `pl` or `all` in the service configuration.
+	DatadogFunctionMetricsEnabled bool `pulumi:"datadogFunctionMetricsEnabled"`
 	// Database the Datadog PostgreSQL check connects to. Relation metrics are collected only from this database. The main service database is used when unset. Database Monitoring collects query statistics from every database regardless of this option. Example: `defaultdb`.
-	DatadogPgDbname *string `pulumi:"datadogPgDbname"`
+	DatadogPgDbname string `pulumi:"datadogPgDbname"`
 	// Relations to collect PostgreSQL relation metrics for, such as table size, index statistics, row counts, vacuum ages and locks. No relation metrics are collected when unset
 	DatadogPgRelations []GetServiceIntegrationDatadogUserConfigDatadogPgRelation `pulumi:"datadogPgRelations"`
 	// Enable Datadog PgBouncer Metric Tracking.
-	DatadogPgbouncerEnabled *bool `pulumi:"datadogPgbouncerEnabled"`
+	DatadogPgbouncerEnabled bool `pulumi:"datadogPgbouncerEnabled"`
 	// Custom tags provided by user
 	DatadogTags []GetServiceIntegrationDatadogUserConfigDatadogTag `pulumi:"datadogTags"`
 	// List of custom metrics.
@@ -15559,11 +13906,11 @@ type GetServiceIntegrationDatadogUserConfig struct {
 	IncludeConsumerGroups []string `pulumi:"includeConsumerGroups"`
 	// List of topics to include.
 	IncludeTopics []string `pulumi:"includeTopics"`
-	// List of custom metrics.
+	// List of custom metrics. The possible values are `kafka.log.log_end_offset`, `kafka.log.log_size` and `kafka.log.log_start_offset`.
 	KafkaCustomMetrics []string `pulumi:"kafkaCustomMetrics"`
 	// Maximum number of JMX metrics to send. Example: `2000`.
-	MaxJmxMetrics *int `pulumi:"maxJmxMetrics"`
-	// List of custom metrics.
+	MaxJmxMetrics int `pulumi:"maxJmxMetrics"`
+	// List of custom metrics. The possible value is `kafka_mirrormaker_summary.replication_lag`.
 	MirrormakerCustomMetrics []string `pulumi:"mirrormakerCustomMetrics"`
 	// Datadog Opensearch Options
 	Opensearch *GetServiceIntegrationDatadogUserConfigOpensearch `pulumi:"opensearch"`
@@ -15584,15 +13931,15 @@ type GetServiceIntegrationDatadogUserConfigInput interface {
 
 type GetServiceIntegrationDatadogUserConfigArgs struct {
 	// Enable Datadog Database Monitoring.
-	DatadogDbmEnabled pulumi.BoolPtrInput `pulumi:"datadogDbmEnabled"`
-	// Enable collection of PL/pgSQL function metrics from pg_stat_user_functions. Requires `trackFunctions` to be set to `pl` or `all` in the service configuration.
-	DatadogFunctionMetricsEnabled pulumi.BoolPtrInput `pulumi:"datadogFunctionMetricsEnabled"`
+	DatadogDbmEnabled pulumi.BoolInput `pulumi:"datadogDbmEnabled"`
+	// Enable collection of PL/pgSQL function metrics from `pgStatUserFunctions`. Requires `trackFunctions` to be set to `pl` or `all` in the service configuration.
+	DatadogFunctionMetricsEnabled pulumi.BoolInput `pulumi:"datadogFunctionMetricsEnabled"`
 	// Database the Datadog PostgreSQL check connects to. Relation metrics are collected only from this database. The main service database is used when unset. Database Monitoring collects query statistics from every database regardless of this option. Example: `defaultdb`.
-	DatadogPgDbname pulumi.StringPtrInput `pulumi:"datadogPgDbname"`
+	DatadogPgDbname pulumi.StringInput `pulumi:"datadogPgDbname"`
 	// Relations to collect PostgreSQL relation metrics for, such as table size, index statistics, row counts, vacuum ages and locks. No relation metrics are collected when unset
 	DatadogPgRelations GetServiceIntegrationDatadogUserConfigDatadogPgRelationArrayInput `pulumi:"datadogPgRelations"`
 	// Enable Datadog PgBouncer Metric Tracking.
-	DatadogPgbouncerEnabled pulumi.BoolPtrInput `pulumi:"datadogPgbouncerEnabled"`
+	DatadogPgbouncerEnabled pulumi.BoolInput `pulumi:"datadogPgbouncerEnabled"`
 	// Custom tags provided by user
 	DatadogTags GetServiceIntegrationDatadogUserConfigDatadogTagArrayInput `pulumi:"datadogTags"`
 	// List of custom metrics.
@@ -15603,11 +13950,11 @@ type GetServiceIntegrationDatadogUserConfigArgs struct {
 	IncludeConsumerGroups pulumi.StringArrayInput `pulumi:"includeConsumerGroups"`
 	// List of topics to include.
 	IncludeTopics pulumi.StringArrayInput `pulumi:"includeTopics"`
-	// List of custom metrics.
+	// List of custom metrics. The possible values are `kafka.log.log_end_offset`, `kafka.log.log_size` and `kafka.log.log_start_offset`.
 	KafkaCustomMetrics pulumi.StringArrayInput `pulumi:"kafkaCustomMetrics"`
 	// Maximum number of JMX metrics to send. Example: `2000`.
-	MaxJmxMetrics pulumi.IntPtrInput `pulumi:"maxJmxMetrics"`
-	// List of custom metrics.
+	MaxJmxMetrics pulumi.IntInput `pulumi:"maxJmxMetrics"`
+	// List of custom metrics. The possible value is `kafka_mirrormaker_summary.replication_lag`.
 	MirrormakerCustomMetrics pulumi.StringArrayInput `pulumi:"mirrormakerCustomMetrics"`
 	// Datadog Opensearch Options
 	Opensearch GetServiceIntegrationDatadogUserConfigOpensearchPtrInput `pulumi:"opensearch"`
@@ -15667,18 +14014,18 @@ func (o GetServiceIntegrationDatadogUserConfigOutput) ToGetServiceIntegrationDat
 }
 
 // Enable Datadog Database Monitoring.
-func (o GetServiceIntegrationDatadogUserConfigOutput) DatadogDbmEnabled() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationDatadogUserConfig) *bool { return v.DatadogDbmEnabled }).(pulumi.BoolPtrOutput)
+func (o GetServiceIntegrationDatadogUserConfigOutput) DatadogDbmEnabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetServiceIntegrationDatadogUserConfig) bool { return v.DatadogDbmEnabled }).(pulumi.BoolOutput)
 }
 
-// Enable collection of PL/pgSQL function metrics from pg_stat_user_functions. Requires `trackFunctions` to be set to `pl` or `all` in the service configuration.
-func (o GetServiceIntegrationDatadogUserConfigOutput) DatadogFunctionMetricsEnabled() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationDatadogUserConfig) *bool { return v.DatadogFunctionMetricsEnabled }).(pulumi.BoolPtrOutput)
+// Enable collection of PL/pgSQL function metrics from `pgStatUserFunctions`. Requires `trackFunctions` to be set to `pl` or `all` in the service configuration.
+func (o GetServiceIntegrationDatadogUserConfigOutput) DatadogFunctionMetricsEnabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetServiceIntegrationDatadogUserConfig) bool { return v.DatadogFunctionMetricsEnabled }).(pulumi.BoolOutput)
 }
 
 // Database the Datadog PostgreSQL check connects to. Relation metrics are collected only from this database. The main service database is used when unset. Database Monitoring collects query statistics from every database regardless of this option. Example: `defaultdb`.
-func (o GetServiceIntegrationDatadogUserConfigOutput) DatadogPgDbname() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationDatadogUserConfig) *string { return v.DatadogPgDbname }).(pulumi.StringPtrOutput)
+func (o GetServiceIntegrationDatadogUserConfigOutput) DatadogPgDbname() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServiceIntegrationDatadogUserConfig) string { return v.DatadogPgDbname }).(pulumi.StringOutput)
 }
 
 // Relations to collect PostgreSQL relation metrics for, such as table size, index statistics, row counts, vacuum ages and locks. No relation metrics are collected when unset
@@ -15689,8 +14036,8 @@ func (o GetServiceIntegrationDatadogUserConfigOutput) DatadogPgRelations() GetSe
 }
 
 // Enable Datadog PgBouncer Metric Tracking.
-func (o GetServiceIntegrationDatadogUserConfigOutput) DatadogPgbouncerEnabled() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationDatadogUserConfig) *bool { return v.DatadogPgbouncerEnabled }).(pulumi.BoolPtrOutput)
+func (o GetServiceIntegrationDatadogUserConfigOutput) DatadogPgbouncerEnabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetServiceIntegrationDatadogUserConfig) bool { return v.DatadogPgbouncerEnabled }).(pulumi.BoolOutput)
 }
 
 // Custom tags provided by user
@@ -15720,17 +14067,17 @@ func (o GetServiceIntegrationDatadogUserConfigOutput) IncludeTopics() pulumi.Str
 	return o.ApplyT(func(v GetServiceIntegrationDatadogUserConfig) []string { return v.IncludeTopics }).(pulumi.StringArrayOutput)
 }
 
-// List of custom metrics.
+// List of custom metrics. The possible values are `kafka.log.log_end_offset`, `kafka.log.log_size` and `kafka.log.log_start_offset`.
 func (o GetServiceIntegrationDatadogUserConfigOutput) KafkaCustomMetrics() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetServiceIntegrationDatadogUserConfig) []string { return v.KafkaCustomMetrics }).(pulumi.StringArrayOutput)
 }
 
 // Maximum number of JMX metrics to send. Example: `2000`.
-func (o GetServiceIntegrationDatadogUserConfigOutput) MaxJmxMetrics() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationDatadogUserConfig) *int { return v.MaxJmxMetrics }).(pulumi.IntPtrOutput)
+func (o GetServiceIntegrationDatadogUserConfigOutput) MaxJmxMetrics() pulumi.IntOutput {
+	return o.ApplyT(func(v GetServiceIntegrationDatadogUserConfig) int { return v.MaxJmxMetrics }).(pulumi.IntOutput)
 }
 
-// List of custom metrics.
+// List of custom metrics. The possible value is `kafka_mirrormaker_summary.replication_lag`.
 func (o GetServiceIntegrationDatadogUserConfigOutput) MirrormakerCustomMetrics() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetServiceIntegrationDatadogUserConfig) []string { return v.MirrormakerCustomMetrics }).(pulumi.StringArrayOutput)
 }
@@ -15771,10 +14118,10 @@ func (o GetServiceIntegrationDatadogUserConfigArrayOutput) Index(i pulumi.IntInp
 
 type GetServiceIntegrationDatadogUserConfigDatadogPgRelation struct {
 	// Name of a single relation to collect metrics for. Example: `orders`.
-	RelationName *string `pulumi:"relationName"`
+	RelationName string `pulumi:"relationName"`
 	// Regular expression matching the names of the relations to collect metrics for. Example: `^orders_.*`.
-	RelationRegex *string `pulumi:"relationRegex"`
-	// Only collect lock metrics for these relation kinds. Applies to ordinary tables when unset. Accepted values are the `relkind` values of `pgClass`: `r` (ordinary table), `i` (index), `S` (sequence), `t` (TOAST table), `m` (materialized view), `c` (composite type), `f` (foreign table), `p` (partitioned table).
+	RelationRegex string `pulumi:"relationRegex"`
+	// Only collect lock metrics for these relation kinds. Applies to ordinary tables when unset. Accepted values are the `relkind` values of `pgClass`: `r` (ordinary table), `i` (index), `S` (sequence), `t` (TOAST table), `m` (materialized view), `c` (composite type), `f` (foreign table), `p` (partitioned table). The possible values are `S`, `c`, `f`, `i`, `m`, `p`, `r` and `t`.
 	Relkinds []string `pulumi:"relkinds"`
 	// Only collect metrics for relations in these schemas. Applies to all schemas when unset.
 	Schemas []string `pulumi:"schemas"`
@@ -15793,10 +14140,10 @@ type GetServiceIntegrationDatadogUserConfigDatadogPgRelationInput interface {
 
 type GetServiceIntegrationDatadogUserConfigDatadogPgRelationArgs struct {
 	// Name of a single relation to collect metrics for. Example: `orders`.
-	RelationName pulumi.StringPtrInput `pulumi:"relationName"`
+	RelationName pulumi.StringInput `pulumi:"relationName"`
 	// Regular expression matching the names of the relations to collect metrics for. Example: `^orders_.*`.
-	RelationRegex pulumi.StringPtrInput `pulumi:"relationRegex"`
-	// Only collect lock metrics for these relation kinds. Applies to ordinary tables when unset. Accepted values are the `relkind` values of `pgClass`: `r` (ordinary table), `i` (index), `S` (sequence), `t` (TOAST table), `m` (materialized view), `c` (composite type), `f` (foreign table), `p` (partitioned table).
+	RelationRegex pulumi.StringInput `pulumi:"relationRegex"`
+	// Only collect lock metrics for these relation kinds. Applies to ordinary tables when unset. Accepted values are the `relkind` values of `pgClass`: `r` (ordinary table), `i` (index), `S` (sequence), `t` (TOAST table), `m` (materialized view), `c` (composite type), `f` (foreign table), `p` (partitioned table). The possible values are `S`, `c`, `f`, `i`, `m`, `p`, `r` and `t`.
 	Relkinds pulumi.StringArrayInput `pulumi:"relkinds"`
 	// Only collect metrics for relations in these schemas. Applies to all schemas when unset.
 	Schemas pulumi.StringArrayInput `pulumi:"schemas"`
@@ -15854,16 +14201,16 @@ func (o GetServiceIntegrationDatadogUserConfigDatadogPgRelationOutput) ToGetServ
 }
 
 // Name of a single relation to collect metrics for. Example: `orders`.
-func (o GetServiceIntegrationDatadogUserConfigDatadogPgRelationOutput) RelationName() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationDatadogUserConfigDatadogPgRelation) *string { return v.RelationName }).(pulumi.StringPtrOutput)
+func (o GetServiceIntegrationDatadogUserConfigDatadogPgRelationOutput) RelationName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServiceIntegrationDatadogUserConfigDatadogPgRelation) string { return v.RelationName }).(pulumi.StringOutput)
 }
 
 // Regular expression matching the names of the relations to collect metrics for. Example: `^orders_.*`.
-func (o GetServiceIntegrationDatadogUserConfigDatadogPgRelationOutput) RelationRegex() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationDatadogUserConfigDatadogPgRelation) *string { return v.RelationRegex }).(pulumi.StringPtrOutput)
+func (o GetServiceIntegrationDatadogUserConfigDatadogPgRelationOutput) RelationRegex() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServiceIntegrationDatadogUserConfigDatadogPgRelation) string { return v.RelationRegex }).(pulumi.StringOutput)
 }
 
-// Only collect lock metrics for these relation kinds. Applies to ordinary tables when unset. Accepted values are the `relkind` values of `pgClass`: `r` (ordinary table), `i` (index), `S` (sequence), `t` (TOAST table), `m` (materialized view), `c` (composite type), `f` (foreign table), `p` (partitioned table).
+// Only collect lock metrics for these relation kinds. Applies to ordinary tables when unset. Accepted values are the `relkind` values of `pgClass`: `r` (ordinary table), `i` (index), `S` (sequence), `t` (TOAST table), `m` (materialized view), `c` (composite type), `f` (foreign table), `p` (partitioned table). The possible values are `S`, `c`, `f`, `i`, `m`, `p`, `r` and `t`.
 func (o GetServiceIntegrationDatadogUserConfigDatadogPgRelationOutput) Relkinds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetServiceIntegrationDatadogUserConfigDatadogPgRelation) []string { return v.Relkinds }).(pulumi.StringArrayOutput)
 }
@@ -15895,7 +14242,7 @@ func (o GetServiceIntegrationDatadogUserConfigDatadogPgRelationArrayOutput) Inde
 
 type GetServiceIntegrationDatadogUserConfigDatadogTag struct {
 	// Optional tag explanation. Example: `Used to tag primary replica metrics`.
-	Comment *string `pulumi:"comment"`
+	Comment string `pulumi:"comment"`
 	// Tag format and usage are described here: https://docs.datadoghq.com/getting_started/tagging. Tags with prefix `aiven-` are reserved for Aiven. Example: `replica:primary`.
 	Tag string `pulumi:"tag"`
 }
@@ -15913,7 +14260,7 @@ type GetServiceIntegrationDatadogUserConfigDatadogTagInput interface {
 
 type GetServiceIntegrationDatadogUserConfigDatadogTagArgs struct {
 	// Optional tag explanation. Example: `Used to tag primary replica metrics`.
-	Comment pulumi.StringPtrInput `pulumi:"comment"`
+	Comment pulumi.StringInput `pulumi:"comment"`
 	// Tag format and usage are described here: https://docs.datadoghq.com/getting_started/tagging. Tags with prefix `aiven-` are reserved for Aiven. Example: `replica:primary`.
 	Tag pulumi.StringInput `pulumi:"tag"`
 }
@@ -15970,8 +14317,8 @@ func (o GetServiceIntegrationDatadogUserConfigDatadogTagOutput) ToGetServiceInte
 }
 
 // Optional tag explanation. Example: `Used to tag primary replica metrics`.
-func (o GetServiceIntegrationDatadogUserConfigDatadogTagOutput) Comment() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationDatadogUserConfigDatadogTag) *string { return v.Comment }).(pulumi.StringPtrOutput)
+func (o GetServiceIntegrationDatadogUserConfigDatadogTagOutput) Comment() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServiceIntegrationDatadogUserConfigDatadogTag) string { return v.Comment }).(pulumi.StringOutput)
 }
 
 // Tag format and usage are described here: https://docs.datadoghq.com/getting_started/tagging. Tags with prefix `aiven-` are reserved for Aiven. Example: `replica:primary`.
@@ -16001,13 +14348,13 @@ func (o GetServiceIntegrationDatadogUserConfigDatadogTagArrayOutput) Index(i pul
 
 type GetServiceIntegrationDatadogUserConfigOpensearch struct {
 	// Enable Datadog Opensearch Cluster Monitoring.
-	ClusterStatsEnabled *bool `pulumi:"clusterStatsEnabled"`
+	ClusterStatsEnabled bool `pulumi:"clusterStatsEnabled"`
 	// Enable Datadog Opensearch Index Monitoring.
-	IndexStatsEnabled *bool `pulumi:"indexStatsEnabled"`
+	IndexStatsEnabled bool `pulumi:"indexStatsEnabled"`
 	// Enable Datadog Opensearch Pending Task Monitoring.
-	PendingTaskStatsEnabled *bool `pulumi:"pendingTaskStatsEnabled"`
+	PendingTaskStatsEnabled bool `pulumi:"pendingTaskStatsEnabled"`
 	// Enable Datadog Opensearch Primary Shard Monitoring.
-	PshardStatsEnabled *bool `pulumi:"pshardStatsEnabled"`
+	PshardStatsEnabled bool `pulumi:"pshardStatsEnabled"`
 }
 
 // GetServiceIntegrationDatadogUserConfigOpensearchInput is an input type that accepts GetServiceIntegrationDatadogUserConfigOpensearchArgs and GetServiceIntegrationDatadogUserConfigOpensearchOutput values.
@@ -16023,13 +14370,13 @@ type GetServiceIntegrationDatadogUserConfigOpensearchInput interface {
 
 type GetServiceIntegrationDatadogUserConfigOpensearchArgs struct {
 	// Enable Datadog Opensearch Cluster Monitoring.
-	ClusterStatsEnabled pulumi.BoolPtrInput `pulumi:"clusterStatsEnabled"`
+	ClusterStatsEnabled pulumi.BoolInput `pulumi:"clusterStatsEnabled"`
 	// Enable Datadog Opensearch Index Monitoring.
-	IndexStatsEnabled pulumi.BoolPtrInput `pulumi:"indexStatsEnabled"`
+	IndexStatsEnabled pulumi.BoolInput `pulumi:"indexStatsEnabled"`
 	// Enable Datadog Opensearch Pending Task Monitoring.
-	PendingTaskStatsEnabled pulumi.BoolPtrInput `pulumi:"pendingTaskStatsEnabled"`
+	PendingTaskStatsEnabled pulumi.BoolInput `pulumi:"pendingTaskStatsEnabled"`
 	// Enable Datadog Opensearch Primary Shard Monitoring.
-	PshardStatsEnabled pulumi.BoolPtrInput `pulumi:"pshardStatsEnabled"`
+	PshardStatsEnabled pulumi.BoolInput `pulumi:"pshardStatsEnabled"`
 }
 
 func (GetServiceIntegrationDatadogUserConfigOpensearchArgs) ElementType() reflect.Type {
@@ -16110,23 +14457,23 @@ func (o GetServiceIntegrationDatadogUserConfigOpensearchOutput) ToGetServiceInte
 }
 
 // Enable Datadog Opensearch Cluster Monitoring.
-func (o GetServiceIntegrationDatadogUserConfigOpensearchOutput) ClusterStatsEnabled() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationDatadogUserConfigOpensearch) *bool { return v.ClusterStatsEnabled }).(pulumi.BoolPtrOutput)
+func (o GetServiceIntegrationDatadogUserConfigOpensearchOutput) ClusterStatsEnabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetServiceIntegrationDatadogUserConfigOpensearch) bool { return v.ClusterStatsEnabled }).(pulumi.BoolOutput)
 }
 
 // Enable Datadog Opensearch Index Monitoring.
-func (o GetServiceIntegrationDatadogUserConfigOpensearchOutput) IndexStatsEnabled() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationDatadogUserConfigOpensearch) *bool { return v.IndexStatsEnabled }).(pulumi.BoolPtrOutput)
+func (o GetServiceIntegrationDatadogUserConfigOpensearchOutput) IndexStatsEnabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetServiceIntegrationDatadogUserConfigOpensearch) bool { return v.IndexStatsEnabled }).(pulumi.BoolOutput)
 }
 
 // Enable Datadog Opensearch Pending Task Monitoring.
-func (o GetServiceIntegrationDatadogUserConfigOpensearchOutput) PendingTaskStatsEnabled() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationDatadogUserConfigOpensearch) *bool { return v.PendingTaskStatsEnabled }).(pulumi.BoolPtrOutput)
+func (o GetServiceIntegrationDatadogUserConfigOpensearchOutput) PendingTaskStatsEnabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetServiceIntegrationDatadogUserConfigOpensearch) bool { return v.PendingTaskStatsEnabled }).(pulumi.BoolOutput)
 }
 
 // Enable Datadog Opensearch Primary Shard Monitoring.
-func (o GetServiceIntegrationDatadogUserConfigOpensearchOutput) PshardStatsEnabled() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationDatadogUserConfigOpensearch) *bool { return v.PshardStatsEnabled }).(pulumi.BoolPtrOutput)
+func (o GetServiceIntegrationDatadogUserConfigOpensearchOutput) PshardStatsEnabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetServiceIntegrationDatadogUserConfigOpensearch) bool { return v.PshardStatsEnabled }).(pulumi.BoolOutput)
 }
 
 type GetServiceIntegrationDatadogUserConfigOpensearchPtrOutput struct{ *pulumi.OutputState }
@@ -16159,7 +14506,7 @@ func (o GetServiceIntegrationDatadogUserConfigOpensearchPtrOutput) ClusterStatsE
 		if v == nil {
 			return nil
 		}
-		return v.ClusterStatsEnabled
+		return &v.ClusterStatsEnabled
 	}).(pulumi.BoolPtrOutput)
 }
 
@@ -16169,7 +14516,7 @@ func (o GetServiceIntegrationDatadogUserConfigOpensearchPtrOutput) IndexStatsEna
 		if v == nil {
 			return nil
 		}
-		return v.IndexStatsEnabled
+		return &v.IndexStatsEnabled
 	}).(pulumi.BoolPtrOutput)
 }
 
@@ -16179,7 +14526,7 @@ func (o GetServiceIntegrationDatadogUserConfigOpensearchPtrOutput) PendingTaskSt
 		if v == nil {
 			return nil
 		}
-		return v.PendingTaskStatsEnabled
+		return &v.PendingTaskStatsEnabled
 	}).(pulumi.BoolPtrOutput)
 }
 
@@ -16189,13 +14536,13 @@ func (o GetServiceIntegrationDatadogUserConfigOpensearchPtrOutput) PshardStatsEn
 		if v == nil {
 			return nil
 		}
-		return v.PshardStatsEnabled
+		return &v.PshardStatsEnabled
 	}).(pulumi.BoolPtrOutput)
 }
 
 type GetServiceIntegrationDatadogUserConfigRedis struct {
-	// Enable commandStats option in the agent's configuration. Default: `false`.
-	CommandStatsEnabled *bool `pulumi:"commandStatsEnabled"`
+	// Enable `commandStats` option in the agent's configuration. The default value is `false`.
+	CommandStatsEnabled bool `pulumi:"commandStatsEnabled"`
 }
 
 // GetServiceIntegrationDatadogUserConfigRedisInput is an input type that accepts GetServiceIntegrationDatadogUserConfigRedisArgs and GetServiceIntegrationDatadogUserConfigRedisOutput values.
@@ -16210,8 +14557,8 @@ type GetServiceIntegrationDatadogUserConfigRedisInput interface {
 }
 
 type GetServiceIntegrationDatadogUserConfigRedisArgs struct {
-	// Enable commandStats option in the agent's configuration. Default: `false`.
-	CommandStatsEnabled pulumi.BoolPtrInput `pulumi:"commandStatsEnabled"`
+	// Enable `commandStats` option in the agent's configuration. The default value is `false`.
+	CommandStatsEnabled pulumi.BoolInput `pulumi:"commandStatsEnabled"`
 }
 
 func (GetServiceIntegrationDatadogUserConfigRedisArgs) ElementType() reflect.Type {
@@ -16291,9 +14638,9 @@ func (o GetServiceIntegrationDatadogUserConfigRedisOutput) ToGetServiceIntegrati
 	}).(GetServiceIntegrationDatadogUserConfigRedisPtrOutput)
 }
 
-// Enable commandStats option in the agent's configuration. Default: `false`.
-func (o GetServiceIntegrationDatadogUserConfigRedisOutput) CommandStatsEnabled() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationDatadogUserConfigRedis) *bool { return v.CommandStatsEnabled }).(pulumi.BoolPtrOutput)
+// Enable `commandStats` option in the agent's configuration. The default value is `false`.
+func (o GetServiceIntegrationDatadogUserConfigRedisOutput) CommandStatsEnabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetServiceIntegrationDatadogUserConfigRedis) bool { return v.CommandStatsEnabled }).(pulumi.BoolOutput)
 }
 
 type GetServiceIntegrationDatadogUserConfigRedisPtrOutput struct{ *pulumi.OutputState }
@@ -16320,13 +14667,13 @@ func (o GetServiceIntegrationDatadogUserConfigRedisPtrOutput) Elem() GetServiceI
 	}).(GetServiceIntegrationDatadogUserConfigRedisOutput)
 }
 
-// Enable commandStats option in the agent's configuration. Default: `false`.
+// Enable `commandStats` option in the agent's configuration. The default value is `false`.
 func (o GetServiceIntegrationDatadogUserConfigRedisPtrOutput) CommandStatsEnabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *GetServiceIntegrationDatadogUserConfigRedis) *bool {
 		if v == nil {
 			return nil
 		}
-		return v.CommandStatsEnabled
+		return &v.CommandStatsEnabled
 	}).(pulumi.BoolPtrOutput)
 }
 
@@ -16432,7 +14779,7 @@ func (o GetServiceIntegrationEndpointAutoscalerUserConfigArrayOutput) Index(i pu
 type GetServiceIntegrationEndpointAutoscalerUserConfigAutoscaling struct {
 	// The maximum total disk size (in gb) to allow autoscaler to scale up to. Example: `300`.
 	CapGb int `pulumi:"capGb"`
-	// Enum: `autoscaleDisk`. Type of autoscale event.
+	// Type of autoscale event. The possible values are `autoscaleCpuFraction` and `autoscaleDisk`.
 	Type string `pulumi:"type"`
 }
 
@@ -16450,7 +14797,7 @@ type GetServiceIntegrationEndpointAutoscalerUserConfigAutoscalingInput interface
 type GetServiceIntegrationEndpointAutoscalerUserConfigAutoscalingArgs struct {
 	// The maximum total disk size (in gb) to allow autoscaler to scale up to. Example: `300`.
 	CapGb pulumi.IntInput `pulumi:"capGb"`
-	// Enum: `autoscaleDisk`. Type of autoscale event.
+	// Type of autoscale event. The possible values are `autoscaleCpuFraction` and `autoscaleDisk`.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -16510,7 +14857,7 @@ func (o GetServiceIntegrationEndpointAutoscalerUserConfigAutoscalingOutput) CapG
 	return o.ApplyT(func(v GetServiceIntegrationEndpointAutoscalerUserConfigAutoscaling) int { return v.CapGb }).(pulumi.IntOutput)
 }
 
-// Enum: `autoscaleDisk`. Type of autoscale event.
+// Type of autoscale event. The possible values are `autoscaleCpuFraction` and `autoscaleDisk`.
 func (o GetServiceIntegrationEndpointAutoscalerUserConfigAutoscalingOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceIntegrationEndpointAutoscalerUserConfigAutoscaling) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -16541,17 +14888,17 @@ type GetServiceIntegrationEndpointDatadogUserConfig struct {
 	// Custom tags provided by user
 	DatadogTags []GetServiceIntegrationEndpointDatadogUserConfigDatadogTag `pulumi:"datadogTags"`
 	// Disable consumer group metrics.
-	DisableConsumerStats *bool `pulumi:"disableConsumerStats"`
+	DisableConsumerStats bool `pulumi:"disableConsumerStats"`
 	// Extra tags prefix. Defaults to aiven.
-	ExtraTagsPrefix *string `pulumi:"extraTagsPrefix"`
+	ExtraTagsPrefix string `pulumi:"extraTagsPrefix"`
 	// Number of separate instances to fetch kafka consumer statistics with. Example: `8`.
-	KafkaConsumerCheckInstances *int `pulumi:"kafkaConsumerCheckInstances"`
+	KafkaConsumerCheckInstances int `pulumi:"kafkaConsumerCheckInstances"`
 	// Number of seconds that datadog will wait to get consumer statistics from brokers. Example: `60`.
-	KafkaConsumerStatsTimeout *int `pulumi:"kafkaConsumerStatsTimeout"`
+	KafkaConsumerStatsTimeout int `pulumi:"kafkaConsumerStatsTimeout"`
 	// Maximum number of partition contexts to send. Example: `32000`.
-	MaxPartitionContexts *int `pulumi:"maxPartitionContexts"`
-	// Enum: `ap1.datadoghq.com`, `ap2.datadoghq.com`, `datadoghq.com`, `datadoghq.eu`, `ddog-gov.com`, `us2.ddog-gov.com`, `us3.datadoghq.com`, `us5.datadoghq.com`. Datadog intake site. Defaults to datadoghq.com.
-	Site *string `pulumi:"site"`
+	MaxPartitionContexts int `pulumi:"maxPartitionContexts"`
+	// Datadog intake site. Defaults to `datadoghq.com`. The possible values are `ap1.datadoghq.com`, `ap2.datadoghq.com`, `datadoghq.com`, `datadoghq.eu`, `ddog-gov.com`, `us2.ddog-gov.com`, `us3.datadoghq.com` and `us5.datadoghq.com`.
+	Site string `pulumi:"site"`
 }
 
 // GetServiceIntegrationEndpointDatadogUserConfigInput is an input type that accepts GetServiceIntegrationEndpointDatadogUserConfigArgs and GetServiceIntegrationEndpointDatadogUserConfigOutput values.
@@ -16571,17 +14918,17 @@ type GetServiceIntegrationEndpointDatadogUserConfigArgs struct {
 	// Custom tags provided by user
 	DatadogTags GetServiceIntegrationEndpointDatadogUserConfigDatadogTagArrayInput `pulumi:"datadogTags"`
 	// Disable consumer group metrics.
-	DisableConsumerStats pulumi.BoolPtrInput `pulumi:"disableConsumerStats"`
+	DisableConsumerStats pulumi.BoolInput `pulumi:"disableConsumerStats"`
 	// Extra tags prefix. Defaults to aiven.
-	ExtraTagsPrefix pulumi.StringPtrInput `pulumi:"extraTagsPrefix"`
+	ExtraTagsPrefix pulumi.StringInput `pulumi:"extraTagsPrefix"`
 	// Number of separate instances to fetch kafka consumer statistics with. Example: `8`.
-	KafkaConsumerCheckInstances pulumi.IntPtrInput `pulumi:"kafkaConsumerCheckInstances"`
+	KafkaConsumerCheckInstances pulumi.IntInput `pulumi:"kafkaConsumerCheckInstances"`
 	// Number of seconds that datadog will wait to get consumer statistics from brokers. Example: `60`.
-	KafkaConsumerStatsTimeout pulumi.IntPtrInput `pulumi:"kafkaConsumerStatsTimeout"`
+	KafkaConsumerStatsTimeout pulumi.IntInput `pulumi:"kafkaConsumerStatsTimeout"`
 	// Maximum number of partition contexts to send. Example: `32000`.
-	MaxPartitionContexts pulumi.IntPtrInput `pulumi:"maxPartitionContexts"`
-	// Enum: `ap1.datadoghq.com`, `ap2.datadoghq.com`, `datadoghq.com`, `datadoghq.eu`, `ddog-gov.com`, `us2.ddog-gov.com`, `us3.datadoghq.com`, `us5.datadoghq.com`. Datadog intake site. Defaults to datadoghq.com.
-	Site pulumi.StringPtrInput `pulumi:"site"`
+	MaxPartitionContexts pulumi.IntInput `pulumi:"maxPartitionContexts"`
+	// Datadog intake site. Defaults to `datadoghq.com`. The possible values are `ap1.datadoghq.com`, `ap2.datadoghq.com`, `datadoghq.com`, `datadoghq.eu`, `ddog-gov.com`, `us2.ddog-gov.com`, `us3.datadoghq.com` and `us5.datadoghq.com`.
+	Site pulumi.StringInput `pulumi:"site"`
 }
 
 func (GetServiceIntegrationEndpointDatadogUserConfigArgs) ElementType() reflect.Type {
@@ -16648,33 +14995,33 @@ func (o GetServiceIntegrationEndpointDatadogUserConfigOutput) DatadogTags() GetS
 }
 
 // Disable consumer group metrics.
-func (o GetServiceIntegrationEndpointDatadogUserConfigOutput) DisableConsumerStats() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationEndpointDatadogUserConfig) *bool { return v.DisableConsumerStats }).(pulumi.BoolPtrOutput)
+func (o GetServiceIntegrationEndpointDatadogUserConfigOutput) DisableConsumerStats() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetServiceIntegrationEndpointDatadogUserConfig) bool { return v.DisableConsumerStats }).(pulumi.BoolOutput)
 }
 
 // Extra tags prefix. Defaults to aiven.
-func (o GetServiceIntegrationEndpointDatadogUserConfigOutput) ExtraTagsPrefix() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationEndpointDatadogUserConfig) *string { return v.ExtraTagsPrefix }).(pulumi.StringPtrOutput)
+func (o GetServiceIntegrationEndpointDatadogUserConfigOutput) ExtraTagsPrefix() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServiceIntegrationEndpointDatadogUserConfig) string { return v.ExtraTagsPrefix }).(pulumi.StringOutput)
 }
 
 // Number of separate instances to fetch kafka consumer statistics with. Example: `8`.
-func (o GetServiceIntegrationEndpointDatadogUserConfigOutput) KafkaConsumerCheckInstances() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationEndpointDatadogUserConfig) *int { return v.KafkaConsumerCheckInstances }).(pulumi.IntPtrOutput)
+func (o GetServiceIntegrationEndpointDatadogUserConfigOutput) KafkaConsumerCheckInstances() pulumi.IntOutput {
+	return o.ApplyT(func(v GetServiceIntegrationEndpointDatadogUserConfig) int { return v.KafkaConsumerCheckInstances }).(pulumi.IntOutput)
 }
 
 // Number of seconds that datadog will wait to get consumer statistics from brokers. Example: `60`.
-func (o GetServiceIntegrationEndpointDatadogUserConfigOutput) KafkaConsumerStatsTimeout() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationEndpointDatadogUserConfig) *int { return v.KafkaConsumerStatsTimeout }).(pulumi.IntPtrOutput)
+func (o GetServiceIntegrationEndpointDatadogUserConfigOutput) KafkaConsumerStatsTimeout() pulumi.IntOutput {
+	return o.ApplyT(func(v GetServiceIntegrationEndpointDatadogUserConfig) int { return v.KafkaConsumerStatsTimeout }).(pulumi.IntOutput)
 }
 
 // Maximum number of partition contexts to send. Example: `32000`.
-func (o GetServiceIntegrationEndpointDatadogUserConfigOutput) MaxPartitionContexts() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationEndpointDatadogUserConfig) *int { return v.MaxPartitionContexts }).(pulumi.IntPtrOutput)
+func (o GetServiceIntegrationEndpointDatadogUserConfigOutput) MaxPartitionContexts() pulumi.IntOutput {
+	return o.ApplyT(func(v GetServiceIntegrationEndpointDatadogUserConfig) int { return v.MaxPartitionContexts }).(pulumi.IntOutput)
 }
 
-// Enum: `ap1.datadoghq.com`, `ap2.datadoghq.com`, `datadoghq.com`, `datadoghq.eu`, `ddog-gov.com`, `us2.ddog-gov.com`, `us3.datadoghq.com`, `us5.datadoghq.com`. Datadog intake site. Defaults to datadoghq.com.
-func (o GetServiceIntegrationEndpointDatadogUserConfigOutput) Site() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationEndpointDatadogUserConfig) *string { return v.Site }).(pulumi.StringPtrOutput)
+// Datadog intake site. Defaults to `datadoghq.com`. The possible values are `ap1.datadoghq.com`, `ap2.datadoghq.com`, `datadoghq.com`, `datadoghq.eu`, `ddog-gov.com`, `us2.ddog-gov.com`, `us3.datadoghq.com` and `us5.datadoghq.com`.
+func (o GetServiceIntegrationEndpointDatadogUserConfigOutput) Site() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServiceIntegrationEndpointDatadogUserConfig) string { return v.Site }).(pulumi.StringOutput)
 }
 
 type GetServiceIntegrationEndpointDatadogUserConfigArrayOutput struct{ *pulumi.OutputState }
@@ -16699,7 +15046,7 @@ func (o GetServiceIntegrationEndpointDatadogUserConfigArrayOutput) Index(i pulum
 
 type GetServiceIntegrationEndpointDatadogUserConfigDatadogTag struct {
 	// Optional tag explanation. Example: `Used to tag primary replica metrics`.
-	Comment *string `pulumi:"comment"`
+	Comment string `pulumi:"comment"`
 	// Tag format and usage are described here: https://docs.datadoghq.com/getting_started/tagging. Tags with prefix `aiven-` are reserved for Aiven. Example: `replica:primary`.
 	Tag string `pulumi:"tag"`
 }
@@ -16717,7 +15064,7 @@ type GetServiceIntegrationEndpointDatadogUserConfigDatadogTagInput interface {
 
 type GetServiceIntegrationEndpointDatadogUserConfigDatadogTagArgs struct {
 	// Optional tag explanation. Example: `Used to tag primary replica metrics`.
-	Comment pulumi.StringPtrInput `pulumi:"comment"`
+	Comment pulumi.StringInput `pulumi:"comment"`
 	// Tag format and usage are described here: https://docs.datadoghq.com/getting_started/tagging. Tags with prefix `aiven-` are reserved for Aiven. Example: `replica:primary`.
 	Tag pulumi.StringInput `pulumi:"tag"`
 }
@@ -16774,8 +15121,8 @@ func (o GetServiceIntegrationEndpointDatadogUserConfigDatadogTagOutput) ToGetSer
 }
 
 // Optional tag explanation. Example: `Used to tag primary replica metrics`.
-func (o GetServiceIntegrationEndpointDatadogUserConfigDatadogTagOutput) Comment() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationEndpointDatadogUserConfigDatadogTag) *string { return v.Comment }).(pulumi.StringPtrOutput)
+func (o GetServiceIntegrationEndpointDatadogUserConfigDatadogTagOutput) Comment() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServiceIntegrationEndpointDatadogUserConfigDatadogTag) string { return v.Comment }).(pulumi.StringOutput)
 }
 
 // Tag format and usage are described here: https://docs.datadoghq.com/getting_started/tagging. Tags with prefix `aiven-` are reserved for Aiven. Example: `replica:primary`.
@@ -16807,7 +15154,7 @@ type GetServiceIntegrationEndpointExternalAwsCloudwatchLogsUserConfig struct {
 	// AWS access key. Required permissions are logs:CreateLogGroup, logs:CreateLogStream, logs:PutLogEvents and logs:DescribeLogStreams. Example: `AAAAAAAAAAAAAAAAAAAA`.
 	AccessKey string `pulumi:"accessKey"`
 	// AWS CloudWatch log group name. Example: `my-log-group`.
-	LogGroupName *string `pulumi:"logGroupName"`
+	LogGroupName string `pulumi:"logGroupName"`
 	// AWS region. Example: `us-east-1`.
 	Region string `pulumi:"region"`
 	// AWS secret key. Example: `AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA`.
@@ -16829,7 +15176,7 @@ type GetServiceIntegrationEndpointExternalAwsCloudwatchLogsUserConfigArgs struct
 	// AWS access key. Required permissions are logs:CreateLogGroup, logs:CreateLogStream, logs:PutLogEvents and logs:DescribeLogStreams. Example: `AAAAAAAAAAAAAAAAAAAA`.
 	AccessKey pulumi.StringInput `pulumi:"accessKey"`
 	// AWS CloudWatch log group name. Example: `my-log-group`.
-	LogGroupName pulumi.StringPtrInput `pulumi:"logGroupName"`
+	LogGroupName pulumi.StringInput `pulumi:"logGroupName"`
 	// AWS region. Example: `us-east-1`.
 	Region pulumi.StringInput `pulumi:"region"`
 	// AWS secret key. Example: `AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA`.
@@ -16893,10 +15240,8 @@ func (o GetServiceIntegrationEndpointExternalAwsCloudwatchLogsUserConfigOutput) 
 }
 
 // AWS CloudWatch log group name. Example: `my-log-group`.
-func (o GetServiceIntegrationEndpointExternalAwsCloudwatchLogsUserConfigOutput) LogGroupName() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalAwsCloudwatchLogsUserConfig) *string {
-		return v.LogGroupName
-	}).(pulumi.StringPtrOutput)
+func (o GetServiceIntegrationEndpointExternalAwsCloudwatchLogsUserConfigOutput) LogGroupName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalAwsCloudwatchLogsUserConfig) string { return v.LogGroupName }).(pulumi.StringOutput)
 }
 
 // AWS region. Example: `us-east-1`.
@@ -17170,7 +15515,7 @@ func (o GetServiceIntegrationEndpointExternalAwsS3UserConfigArrayOutput) Index(i
 
 type GetServiceIntegrationEndpointExternalAzureBlobStorageUserConfig struct {
 	// Blob path. Example: `path/to/blob/file.csv`.
-	BlobPath *string `pulumi:"blobPath"`
+	BlobPath string `pulumi:"blobPath"`
 	// Azure Blob Storage connection string. Example: `AccountName=IDENT;AccountKey=SECRET`.
 	ConnectionString string `pulumi:"connectionString"`
 	// Container. Example: `container-dev`.
@@ -17190,7 +15535,7 @@ type GetServiceIntegrationEndpointExternalAzureBlobStorageUserConfigInput interf
 
 type GetServiceIntegrationEndpointExternalAzureBlobStorageUserConfigArgs struct {
 	// Blob path. Example: `path/to/blob/file.csv`.
-	BlobPath pulumi.StringPtrInput `pulumi:"blobPath"`
+	BlobPath pulumi.StringInput `pulumi:"blobPath"`
 	// Azure Blob Storage connection string. Example: `AccountName=IDENT;AccountKey=SECRET`.
 	ConnectionString pulumi.StringInput `pulumi:"connectionString"`
 	// Container. Example: `container-dev`.
@@ -17249,8 +15594,8 @@ func (o GetServiceIntegrationEndpointExternalAzureBlobStorageUserConfigOutput) T
 }
 
 // Blob path. Example: `path/to/blob/file.csv`.
-func (o GetServiceIntegrationEndpointExternalAzureBlobStorageUserConfigOutput) BlobPath() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalAzureBlobStorageUserConfig) *string { return v.BlobPath }).(pulumi.StringPtrOutput)
+func (o GetServiceIntegrationEndpointExternalAzureBlobStorageUserConfigOutput) BlobPath() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalAzureBlobStorageUserConfig) string { return v.BlobPath }).(pulumi.StringOutput)
 }
 
 // Azure Blob Storage connection string. Example: `AccountName=IDENT;AccountKey=SECRET`.
@@ -17414,13 +15759,13 @@ type GetServiceIntegrationEndpointExternalElasticsearchLogsUserConfig struct {
 	// ...
 	// -----END CERTIFICATE-----
 	// `.
-	Ca *string `pulumi:"ca"`
-	// Maximum number of days of logs to keep. Default: `3`.
-	IndexDaysMax *int `pulumi:"indexDaysMax"`
-	// Elasticsearch index prefix. Default: `logs`.
+	Ca string `pulumi:"ca"`
+	// Maximum number of days of logs to keep. The default value is `3`.
+	IndexDaysMax int `pulumi:"indexDaysMax"`
+	// Elasticsearch index prefix. The default value is `logs`.
 	IndexPrefix string `pulumi:"indexPrefix"`
-	// Elasticsearch request timeout limit. Default: `10`.
-	Timeout *float64 `pulumi:"timeout"`
+	// Elasticsearch request timeout limit. The default value is `10`.
+	Timeout float64 `pulumi:"timeout"`
 	// Elasticsearch connection URL. Example: `https://user:passwd@logs.example.com/`.
 	Url string `pulumi:"url"`
 }
@@ -17441,13 +15786,13 @@ type GetServiceIntegrationEndpointExternalElasticsearchLogsUserConfigArgs struct
 	// ...
 	// -----END CERTIFICATE-----
 	// `.
-	Ca pulumi.StringPtrInput `pulumi:"ca"`
-	// Maximum number of days of logs to keep. Default: `3`.
-	IndexDaysMax pulumi.IntPtrInput `pulumi:"indexDaysMax"`
-	// Elasticsearch index prefix. Default: `logs`.
+	Ca pulumi.StringInput `pulumi:"ca"`
+	// Maximum number of days of logs to keep. The default value is `3`.
+	IndexDaysMax pulumi.IntInput `pulumi:"indexDaysMax"`
+	// Elasticsearch index prefix. The default value is `logs`.
 	IndexPrefix pulumi.StringInput `pulumi:"indexPrefix"`
-	// Elasticsearch request timeout limit. Default: `10`.
-	Timeout pulumi.Float64PtrInput `pulumi:"timeout"`
+	// Elasticsearch request timeout limit. The default value is `10`.
+	Timeout pulumi.Float64Input `pulumi:"timeout"`
 	// Elasticsearch connection URL. Example: `https://user:passwd@logs.example.com/`.
 	Url pulumi.StringInput `pulumi:"url"`
 }
@@ -17507,23 +15852,23 @@ func (o GetServiceIntegrationEndpointExternalElasticsearchLogsUserConfigOutput) 
 // ...
 // -----END CERTIFICATE-----
 // `.
-func (o GetServiceIntegrationEndpointExternalElasticsearchLogsUserConfigOutput) Ca() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalElasticsearchLogsUserConfig) *string { return v.Ca }).(pulumi.StringPtrOutput)
+func (o GetServiceIntegrationEndpointExternalElasticsearchLogsUserConfigOutput) Ca() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalElasticsearchLogsUserConfig) string { return v.Ca }).(pulumi.StringOutput)
 }
 
-// Maximum number of days of logs to keep. Default: `3`.
-func (o GetServiceIntegrationEndpointExternalElasticsearchLogsUserConfigOutput) IndexDaysMax() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalElasticsearchLogsUserConfig) *int { return v.IndexDaysMax }).(pulumi.IntPtrOutput)
+// Maximum number of days of logs to keep. The default value is `3`.
+func (o GetServiceIntegrationEndpointExternalElasticsearchLogsUserConfigOutput) IndexDaysMax() pulumi.IntOutput {
+	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalElasticsearchLogsUserConfig) int { return v.IndexDaysMax }).(pulumi.IntOutput)
 }
 
-// Elasticsearch index prefix. Default: `logs`.
+// Elasticsearch index prefix. The default value is `logs`.
 func (o GetServiceIntegrationEndpointExternalElasticsearchLogsUserConfigOutput) IndexPrefix() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalElasticsearchLogsUserConfig) string { return v.IndexPrefix }).(pulumi.StringOutput)
 }
 
-// Elasticsearch request timeout limit. Default: `10`.
-func (o GetServiceIntegrationEndpointExternalElasticsearchLogsUserConfigOutput) Timeout() pulumi.Float64PtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalElasticsearchLogsUserConfig) *float64 { return v.Timeout }).(pulumi.Float64PtrOutput)
+// Elasticsearch request timeout limit. The default value is `10`.
+func (o GetServiceIntegrationEndpointExternalElasticsearchLogsUserConfigOutput) Timeout() pulumi.Float64Output {
+	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalElasticsearchLogsUserConfig) float64 { return v.Timeout }).(pulumi.Float64Output)
 }
 
 // Elasticsearch connection URL. Example: `https://user:passwd@logs.example.com/`.
@@ -17779,31 +16124,31 @@ func (o GetServiceIntegrationEndpointExternalGoogleCloudLoggingUserConfigArrayOu
 type GetServiceIntegrationEndpointExternalKafkaUserConfig struct {
 	// Bootstrap servers. Example: `10.0.0.1:9092,10.0.0.2:9092`.
 	BootstrapServers string `pulumi:"bootstrapServers"`
-	// Enum: `PLAIN`, `SCRAM-SHA-256`, `SCRAM-SHA-512`. SASL mechanism used for connections to the Kafka server.
-	SaslMechanism *string `pulumi:"saslMechanism"`
+	// SASL mechanism used for connections to the Kafka server. The possible values are `PLAIN`, `SCRAM-SHA-256` and `SCRAM-SHA-512`.
+	SaslMechanism string `pulumi:"saslMechanism"`
 	// Password for SASL PLAIN mechanism in the Kafka server. Example: `admin`.
-	SaslPlainPassword *string `pulumi:"saslPlainPassword"`
+	SaslPlainPassword string `pulumi:"saslPlainPassword"`
 	// Username for SASL PLAIN mechanism in the Kafka server. Example: `admin`.
-	SaslPlainUsername *string `pulumi:"saslPlainUsername"`
-	// Enum: `PLAINTEXT`, `SASL_PLAINTEXT`, `SASL_SSL`, `SSL`. Security protocol.
+	SaslPlainUsername string `pulumi:"saslPlainUsername"`
+	// Security protocol. The possible values are `PLAINTEXT`, `SASL_PLAINTEXT`, `SASL_SSL` and `SSL`.
 	SecurityProtocol string `pulumi:"securityProtocol"`
 	// PEM-encoded CA certificate. Example: `-----BEGIN CERTIFICATE-----
 	// ...
 	// -----END CERTIFICATE-----
 	// `.
-	SslCaCert *string `pulumi:"sslCaCert"`
+	SslCaCert string `pulumi:"sslCaCert"`
 	// PEM-encoded client certificate. Example: `-----BEGIN CERTIFICATE-----
 	// ...
 	// -----END CERTIFICATE-----
 	// `.
-	SslClientCert *string `pulumi:"sslClientCert"`
+	SslClientCert string `pulumi:"sslClientCert"`
 	// PEM-encoded client key. Example: `-----BEGIN PRIVATE KEY-----
 	// ...
 	// -----END PRIVATE KEY-----
 	// `.
-	SslClientKey *string `pulumi:"sslClientKey"`
-	// Enum: `https`. The endpoint identification algorithm to validate server hostname using server certificate.
-	SslEndpointIdentificationAlgorithm *string `pulumi:"sslEndpointIdentificationAlgorithm"`
+	SslClientKey string `pulumi:"sslClientKey"`
+	// The endpoint identification algorithm to validate server hostname using server certificate. The possible value is `https`.
+	SslEndpointIdentificationAlgorithm string `pulumi:"sslEndpointIdentificationAlgorithm"`
 }
 
 // GetServiceIntegrationEndpointExternalKafkaUserConfigInput is an input type that accepts GetServiceIntegrationEndpointExternalKafkaUserConfigArgs and GetServiceIntegrationEndpointExternalKafkaUserConfigOutput values.
@@ -17820,31 +16165,31 @@ type GetServiceIntegrationEndpointExternalKafkaUserConfigInput interface {
 type GetServiceIntegrationEndpointExternalKafkaUserConfigArgs struct {
 	// Bootstrap servers. Example: `10.0.0.1:9092,10.0.0.2:9092`.
 	BootstrapServers pulumi.StringInput `pulumi:"bootstrapServers"`
-	// Enum: `PLAIN`, `SCRAM-SHA-256`, `SCRAM-SHA-512`. SASL mechanism used for connections to the Kafka server.
-	SaslMechanism pulumi.StringPtrInput `pulumi:"saslMechanism"`
+	// SASL mechanism used for connections to the Kafka server. The possible values are `PLAIN`, `SCRAM-SHA-256` and `SCRAM-SHA-512`.
+	SaslMechanism pulumi.StringInput `pulumi:"saslMechanism"`
 	// Password for SASL PLAIN mechanism in the Kafka server. Example: `admin`.
-	SaslPlainPassword pulumi.StringPtrInput `pulumi:"saslPlainPassword"`
+	SaslPlainPassword pulumi.StringInput `pulumi:"saslPlainPassword"`
 	// Username for SASL PLAIN mechanism in the Kafka server. Example: `admin`.
-	SaslPlainUsername pulumi.StringPtrInput `pulumi:"saslPlainUsername"`
-	// Enum: `PLAINTEXT`, `SASL_PLAINTEXT`, `SASL_SSL`, `SSL`. Security protocol.
+	SaslPlainUsername pulumi.StringInput `pulumi:"saslPlainUsername"`
+	// Security protocol. The possible values are `PLAINTEXT`, `SASL_PLAINTEXT`, `SASL_SSL` and `SSL`.
 	SecurityProtocol pulumi.StringInput `pulumi:"securityProtocol"`
 	// PEM-encoded CA certificate. Example: `-----BEGIN CERTIFICATE-----
 	// ...
 	// -----END CERTIFICATE-----
 	// `.
-	SslCaCert pulumi.StringPtrInput `pulumi:"sslCaCert"`
+	SslCaCert pulumi.StringInput `pulumi:"sslCaCert"`
 	// PEM-encoded client certificate. Example: `-----BEGIN CERTIFICATE-----
 	// ...
 	// -----END CERTIFICATE-----
 	// `.
-	SslClientCert pulumi.StringPtrInput `pulumi:"sslClientCert"`
+	SslClientCert pulumi.StringInput `pulumi:"sslClientCert"`
 	// PEM-encoded client key. Example: `-----BEGIN PRIVATE KEY-----
 	// ...
 	// -----END PRIVATE KEY-----
 	// `.
-	SslClientKey pulumi.StringPtrInput `pulumi:"sslClientKey"`
-	// Enum: `https`. The endpoint identification algorithm to validate server hostname using server certificate.
-	SslEndpointIdentificationAlgorithm pulumi.StringPtrInput `pulumi:"sslEndpointIdentificationAlgorithm"`
+	SslClientKey pulumi.StringInput `pulumi:"sslClientKey"`
+	// The endpoint identification algorithm to validate server hostname using server certificate. The possible value is `https`.
+	SslEndpointIdentificationAlgorithm pulumi.StringInput `pulumi:"sslEndpointIdentificationAlgorithm"`
 }
 
 func (GetServiceIntegrationEndpointExternalKafkaUserConfigArgs) ElementType() reflect.Type {
@@ -17903,22 +16248,22 @@ func (o GetServiceIntegrationEndpointExternalKafkaUserConfigOutput) BootstrapSer
 	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalKafkaUserConfig) string { return v.BootstrapServers }).(pulumi.StringOutput)
 }
 
-// Enum: `PLAIN`, `SCRAM-SHA-256`, `SCRAM-SHA-512`. SASL mechanism used for connections to the Kafka server.
-func (o GetServiceIntegrationEndpointExternalKafkaUserConfigOutput) SaslMechanism() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalKafkaUserConfig) *string { return v.SaslMechanism }).(pulumi.StringPtrOutput)
+// SASL mechanism used for connections to the Kafka server. The possible values are `PLAIN`, `SCRAM-SHA-256` and `SCRAM-SHA-512`.
+func (o GetServiceIntegrationEndpointExternalKafkaUserConfigOutput) SaslMechanism() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalKafkaUserConfig) string { return v.SaslMechanism }).(pulumi.StringOutput)
 }
 
 // Password for SASL PLAIN mechanism in the Kafka server. Example: `admin`.
-func (o GetServiceIntegrationEndpointExternalKafkaUserConfigOutput) SaslPlainPassword() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalKafkaUserConfig) *string { return v.SaslPlainPassword }).(pulumi.StringPtrOutput)
+func (o GetServiceIntegrationEndpointExternalKafkaUserConfigOutput) SaslPlainPassword() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalKafkaUserConfig) string { return v.SaslPlainPassword }).(pulumi.StringOutput)
 }
 
 // Username for SASL PLAIN mechanism in the Kafka server. Example: `admin`.
-func (o GetServiceIntegrationEndpointExternalKafkaUserConfigOutput) SaslPlainUsername() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalKafkaUserConfig) *string { return v.SaslPlainUsername }).(pulumi.StringPtrOutput)
+func (o GetServiceIntegrationEndpointExternalKafkaUserConfigOutput) SaslPlainUsername() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalKafkaUserConfig) string { return v.SaslPlainUsername }).(pulumi.StringOutput)
 }
 
-// Enum: `PLAINTEXT`, `SASL_PLAINTEXT`, `SASL_SSL`, `SSL`. Security protocol.
+// Security protocol. The possible values are `PLAINTEXT`, `SASL_PLAINTEXT`, `SASL_SSL` and `SSL`.
 func (o GetServiceIntegrationEndpointExternalKafkaUserConfigOutput) SecurityProtocol() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalKafkaUserConfig) string { return v.SecurityProtocol }).(pulumi.StringOutput)
 }
@@ -17927,31 +16272,31 @@ func (o GetServiceIntegrationEndpointExternalKafkaUserConfigOutput) SecurityProt
 // ...
 // -----END CERTIFICATE-----
 // `.
-func (o GetServiceIntegrationEndpointExternalKafkaUserConfigOutput) SslCaCert() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalKafkaUserConfig) *string { return v.SslCaCert }).(pulumi.StringPtrOutput)
+func (o GetServiceIntegrationEndpointExternalKafkaUserConfigOutput) SslCaCert() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalKafkaUserConfig) string { return v.SslCaCert }).(pulumi.StringOutput)
 }
 
 // PEM-encoded client certificate. Example: `-----BEGIN CERTIFICATE-----
 // ...
 // -----END CERTIFICATE-----
 // `.
-func (o GetServiceIntegrationEndpointExternalKafkaUserConfigOutput) SslClientCert() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalKafkaUserConfig) *string { return v.SslClientCert }).(pulumi.StringPtrOutput)
+func (o GetServiceIntegrationEndpointExternalKafkaUserConfigOutput) SslClientCert() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalKafkaUserConfig) string { return v.SslClientCert }).(pulumi.StringOutput)
 }
 
 // PEM-encoded client key. Example: `-----BEGIN PRIVATE KEY-----
 // ...
 // -----END PRIVATE KEY-----
 // `.
-func (o GetServiceIntegrationEndpointExternalKafkaUserConfigOutput) SslClientKey() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalKafkaUserConfig) *string { return v.SslClientKey }).(pulumi.StringPtrOutput)
+func (o GetServiceIntegrationEndpointExternalKafkaUserConfigOutput) SslClientKey() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalKafkaUserConfig) string { return v.SslClientKey }).(pulumi.StringOutput)
 }
 
-// Enum: `https`. The endpoint identification algorithm to validate server hostname using server certificate.
-func (o GetServiceIntegrationEndpointExternalKafkaUserConfigOutput) SslEndpointIdentificationAlgorithm() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalKafkaUserConfig) *string {
+// The endpoint identification algorithm to validate server hostname using server certificate. The possible value is `https`.
+func (o GetServiceIntegrationEndpointExternalKafkaUserConfigOutput) SslEndpointIdentificationAlgorithm() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalKafkaUserConfig) string {
 		return v.SslEndpointIdentificationAlgorithm
-	}).(pulumi.StringPtrOutput)
+	}).(pulumi.StringOutput)
 }
 
 type GetServiceIntegrationEndpointExternalKafkaUserConfigArrayOutput struct{ *pulumi.OutputState }
@@ -17981,13 +16326,13 @@ type GetServiceIntegrationEndpointExternalMysqlUserConfig struct {
 	Password string `pulumi:"password"`
 	// Port number of the server. Example: `5432`.
 	Port int `pulumi:"port"`
-	// Enum: `verify-full`. SSL Mode. Default: `verify-full`.
-	SslMode *string `pulumi:"sslMode"`
+	// SSL Mode. The possible value is `verify-full`. The default value is `verify-full`.
+	SslMode string `pulumi:"sslMode"`
 	// SSL Root Cert. Example: `-----BEGIN CERTIFICATE-----
 	// ...
 	// -----END CERTIFICATE-----
 	// `.
-	SslRootCert *string `pulumi:"sslRootCert"`
+	SslRootCert string `pulumi:"sslRootCert"`
 	// User name. Example: `myname`.
 	Username string `pulumi:"username"`
 }
@@ -18010,13 +16355,13 @@ type GetServiceIntegrationEndpointExternalMysqlUserConfigArgs struct {
 	Password pulumi.StringInput `pulumi:"password"`
 	// Port number of the server. Example: `5432`.
 	Port pulumi.IntInput `pulumi:"port"`
-	// Enum: `verify-full`. SSL Mode. Default: `verify-full`.
-	SslMode pulumi.StringPtrInput `pulumi:"sslMode"`
+	// SSL Mode. The possible value is `verify-full`. The default value is `verify-full`.
+	SslMode pulumi.StringInput `pulumi:"sslMode"`
 	// SSL Root Cert. Example: `-----BEGIN CERTIFICATE-----
 	// ...
 	// -----END CERTIFICATE-----
 	// `.
-	SslRootCert pulumi.StringPtrInput `pulumi:"sslRootCert"`
+	SslRootCert pulumi.StringInput `pulumi:"sslRootCert"`
 	// User name. Example: `myname`.
 	Username pulumi.StringInput `pulumi:"username"`
 }
@@ -18087,17 +16432,17 @@ func (o GetServiceIntegrationEndpointExternalMysqlUserConfigOutput) Port() pulum
 	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalMysqlUserConfig) int { return v.Port }).(pulumi.IntOutput)
 }
 
-// Enum: `verify-full`. SSL Mode. Default: `verify-full`.
-func (o GetServiceIntegrationEndpointExternalMysqlUserConfigOutput) SslMode() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalMysqlUserConfig) *string { return v.SslMode }).(pulumi.StringPtrOutput)
+// SSL Mode. The possible value is `verify-full`. The default value is `verify-full`.
+func (o GetServiceIntegrationEndpointExternalMysqlUserConfigOutput) SslMode() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalMysqlUserConfig) string { return v.SslMode }).(pulumi.StringOutput)
 }
 
 // SSL Root Cert. Example: `-----BEGIN CERTIFICATE-----
 // ...
 // -----END CERTIFICATE-----
 // `.
-func (o GetServiceIntegrationEndpointExternalMysqlUserConfigOutput) SslRootCert() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalMysqlUserConfig) *string { return v.SslRootCert }).(pulumi.StringPtrOutput)
+func (o GetServiceIntegrationEndpointExternalMysqlUserConfigOutput) SslRootCert() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalMysqlUserConfig) string { return v.SslRootCert }).(pulumi.StringOutput)
 }
 
 // User name. Example: `myname`.
@@ -18127,28 +16472,28 @@ func (o GetServiceIntegrationEndpointExternalMysqlUserConfigArrayOutput) Index(i
 
 type GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfig struct {
 	// Azure account secret key (Azure only). Example: `YWNjb3VudCBrZXkgZXhhbXBsZQ==`.
-	AccountKey *string `pulumi:"accountKey"`
+	AccountKey string `pulumi:"accountKey"`
 	// Azure account name (Azure only). Example: `myazureaccount`.
-	AccountName *string `pulumi:"accountName"`
+	AccountName string `pulumi:"accountName"`
 	// AWS access key ID (S3 only). Example: `AKIAIOSFODNN7EXAMPLE`.
-	AwsAccessKeyId *string `pulumi:"awsAccessKeyId"`
+	AwsAccessKeyId string `pulumi:"awsAccessKeyId"`
 	// AWS secret access key (S3 only). Example: `wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY`.
-	AwsSecretAccessKey *string `pulumi:"awsSecretAccessKey"`
+	AwsSecretAccessKey string `pulumi:"awsSecretAccessKey"`
 	// Bucket name. Example: `my-thanos-bucket`.
-	BucketName *string `pulumi:"bucketName"`
+	BucketName string `pulumi:"bucketName"`
 	// Google service account credentials JSON (Google Cloud Storage only). Example: `{"type": "serviceAccount", ...`.
-	Credentials *string `pulumi:"credentials"`
+	Credentials string `pulumi:"credentials"`
 	// S3-compatible endpoint host (S3 only). Example: `s3.eu-west-1.amazonaws.com`.
-	Host *string `pulumi:"host"`
+	Host string `pulumi:"host"`
 	// S3-compatible endpoint port (S3 only). Example: `443`.
-	Port *int `pulumi:"port"`
+	Port int `pulumi:"port"`
 	// Object storage prefix / path. Example: `thanos-data/`.
-	Prefix *string `pulumi:"prefix"`
+	Prefix string `pulumi:"prefix"`
 	// GCP project ID (Google Cloud Storage only). Example: `my-gcp-project`.
-	ProjectId *string `pulumi:"projectId"`
+	ProjectId string `pulumi:"projectId"`
 	// AWS S3 region (S3 only). Example: `eu-west-1`.
-	Region *string `pulumi:"region"`
-	// Enum: `azure`, `google`, `s3`. Object storage type.
+	Region string `pulumi:"region"`
+	// Object storage type. The possible values are `azure`, `google` and `s3`.
 	StorageType string `pulumi:"storageType"`
 }
 
@@ -18165,28 +16510,28 @@ type GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfigInput int
 
 type GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfigArgs struct {
 	// Azure account secret key (Azure only). Example: `YWNjb3VudCBrZXkgZXhhbXBsZQ==`.
-	AccountKey pulumi.StringPtrInput `pulumi:"accountKey"`
+	AccountKey pulumi.StringInput `pulumi:"accountKey"`
 	// Azure account name (Azure only). Example: `myazureaccount`.
-	AccountName pulumi.StringPtrInput `pulumi:"accountName"`
+	AccountName pulumi.StringInput `pulumi:"accountName"`
 	// AWS access key ID (S3 only). Example: `AKIAIOSFODNN7EXAMPLE`.
-	AwsAccessKeyId pulumi.StringPtrInput `pulumi:"awsAccessKeyId"`
+	AwsAccessKeyId pulumi.StringInput `pulumi:"awsAccessKeyId"`
 	// AWS secret access key (S3 only). Example: `wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY`.
-	AwsSecretAccessKey pulumi.StringPtrInput `pulumi:"awsSecretAccessKey"`
+	AwsSecretAccessKey pulumi.StringInput `pulumi:"awsSecretAccessKey"`
 	// Bucket name. Example: `my-thanos-bucket`.
-	BucketName pulumi.StringPtrInput `pulumi:"bucketName"`
+	BucketName pulumi.StringInput `pulumi:"bucketName"`
 	// Google service account credentials JSON (Google Cloud Storage only). Example: `{"type": "serviceAccount", ...`.
-	Credentials pulumi.StringPtrInput `pulumi:"credentials"`
+	Credentials pulumi.StringInput `pulumi:"credentials"`
 	// S3-compatible endpoint host (S3 only). Example: `s3.eu-west-1.amazonaws.com`.
-	Host pulumi.StringPtrInput `pulumi:"host"`
+	Host pulumi.StringInput `pulumi:"host"`
 	// S3-compatible endpoint port (S3 only). Example: `443`.
-	Port pulumi.IntPtrInput `pulumi:"port"`
+	Port pulumi.IntInput `pulumi:"port"`
 	// Object storage prefix / path. Example: `thanos-data/`.
-	Prefix pulumi.StringPtrInput `pulumi:"prefix"`
+	Prefix pulumi.StringInput `pulumi:"prefix"`
 	// GCP project ID (Google Cloud Storage only). Example: `my-gcp-project`.
-	ProjectId pulumi.StringPtrInput `pulumi:"projectId"`
+	ProjectId pulumi.StringInput `pulumi:"projectId"`
 	// AWS S3 region (S3 only). Example: `eu-west-1`.
-	Region pulumi.StringPtrInput `pulumi:"region"`
-	// Enum: `azure`, `google`, `s3`. Object storage type.
+	Region pulumi.StringInput `pulumi:"region"`
+	// Object storage type. The possible values are `azure`, `google` and `s3`.
 	StorageType pulumi.StringInput `pulumi:"storageType"`
 }
 
@@ -18242,73 +16587,69 @@ func (o GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfigOutput
 }
 
 // Azure account secret key (Azure only). Example: `YWNjb3VudCBrZXkgZXhhbXBsZQ==`.
-func (o GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfigOutput) AccountKey() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfig) *string {
-		return v.AccountKey
-	}).(pulumi.StringPtrOutput)
+func (o GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfigOutput) AccountKey() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfig) string { return v.AccountKey }).(pulumi.StringOutput)
 }
 
 // Azure account name (Azure only). Example: `myazureaccount`.
-func (o GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfigOutput) AccountName() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfig) *string {
+func (o GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfigOutput) AccountName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfig) string {
 		return v.AccountName
-	}).(pulumi.StringPtrOutput)
+	}).(pulumi.StringOutput)
 }
 
 // AWS access key ID (S3 only). Example: `AKIAIOSFODNN7EXAMPLE`.
-func (o GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfigOutput) AwsAccessKeyId() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfig) *string {
+func (o GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfigOutput) AwsAccessKeyId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfig) string {
 		return v.AwsAccessKeyId
-	}).(pulumi.StringPtrOutput)
+	}).(pulumi.StringOutput)
 }
 
 // AWS secret access key (S3 only). Example: `wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY`.
-func (o GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfigOutput) AwsSecretAccessKey() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfig) *string {
+func (o GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfigOutput) AwsSecretAccessKey() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfig) string {
 		return v.AwsSecretAccessKey
-	}).(pulumi.StringPtrOutput)
+	}).(pulumi.StringOutput)
 }
 
 // Bucket name. Example: `my-thanos-bucket`.
-func (o GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfigOutput) BucketName() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfig) *string {
-		return v.BucketName
-	}).(pulumi.StringPtrOutput)
+func (o GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfigOutput) BucketName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfig) string { return v.BucketName }).(pulumi.StringOutput)
 }
 
 // Google service account credentials JSON (Google Cloud Storage only). Example: `{"type": "serviceAccount", ...`.
-func (o GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfigOutput) Credentials() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfig) *string {
+func (o GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfigOutput) Credentials() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfig) string {
 		return v.Credentials
-	}).(pulumi.StringPtrOutput)
+	}).(pulumi.StringOutput)
 }
 
 // S3-compatible endpoint host (S3 only). Example: `s3.eu-west-1.amazonaws.com`.
-func (o GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfigOutput) Host() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfig) *string { return v.Host }).(pulumi.StringPtrOutput)
+func (o GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfigOutput) Host() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfig) string { return v.Host }).(pulumi.StringOutput)
 }
 
 // S3-compatible endpoint port (S3 only). Example: `443`.
-func (o GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfigOutput) Port() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfig) *int { return v.Port }).(pulumi.IntPtrOutput)
+func (o GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfigOutput) Port() pulumi.IntOutput {
+	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfig) int { return v.Port }).(pulumi.IntOutput)
 }
 
 // Object storage prefix / path. Example: `thanos-data/`.
-func (o GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfigOutput) Prefix() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfig) *string { return v.Prefix }).(pulumi.StringPtrOutput)
+func (o GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfigOutput) Prefix() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfig) string { return v.Prefix }).(pulumi.StringOutput)
 }
 
 // GCP project ID (Google Cloud Storage only). Example: `my-gcp-project`.
-func (o GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfigOutput) ProjectId() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfig) *string { return v.ProjectId }).(pulumi.StringPtrOutput)
+func (o GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfigOutput) ProjectId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfig) string { return v.ProjectId }).(pulumi.StringOutput)
 }
 
 // AWS S3 region (S3 only). Example: `eu-west-1`.
-func (o GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfigOutput) Region() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfig) *string { return v.Region }).(pulumi.StringPtrOutput)
+func (o GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfigOutput) Region() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfig) string { return v.Region }).(pulumi.StringOutput)
 }
 
-// Enum: `azure`, `google`, `s3`. Object storage type.
+// Object storage type. The possible values are `azure`, `google` and `s3`.
 func (o GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfigOutput) StorageType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfig) string {
 		return v.StorageType
@@ -18340,13 +16681,13 @@ type GetServiceIntegrationEndpointExternalOpensearchLogsUserConfig struct {
 	// ...
 	// -----END CERTIFICATE-----
 	// `.
-	Ca *string `pulumi:"ca"`
-	// Maximum number of days of logs to keep. Default: `3`.
-	IndexDaysMax *int `pulumi:"indexDaysMax"`
-	// OpenSearch index prefix. Default: `logs`.
+	Ca string `pulumi:"ca"`
+	// Maximum number of days of logs to keep. The default value is `3`.
+	IndexDaysMax int `pulumi:"indexDaysMax"`
+	// OpenSearch index prefix. The default value is `logs`.
 	IndexPrefix string `pulumi:"indexPrefix"`
-	// OpenSearch request timeout limit. Default: `10`.
-	Timeout *float64 `pulumi:"timeout"`
+	// OpenSearch request timeout limit. The default value is `10`.
+	Timeout float64 `pulumi:"timeout"`
 	// OpenSearch connection URL. Example: `https://user:passwd@logs.example.com/`.
 	Url string `pulumi:"url"`
 }
@@ -18367,13 +16708,13 @@ type GetServiceIntegrationEndpointExternalOpensearchLogsUserConfigArgs struct {
 	// ...
 	// -----END CERTIFICATE-----
 	// `.
-	Ca pulumi.StringPtrInput `pulumi:"ca"`
-	// Maximum number of days of logs to keep. Default: `3`.
-	IndexDaysMax pulumi.IntPtrInput `pulumi:"indexDaysMax"`
-	// OpenSearch index prefix. Default: `logs`.
+	Ca pulumi.StringInput `pulumi:"ca"`
+	// Maximum number of days of logs to keep. The default value is `3`.
+	IndexDaysMax pulumi.IntInput `pulumi:"indexDaysMax"`
+	// OpenSearch index prefix. The default value is `logs`.
 	IndexPrefix pulumi.StringInput `pulumi:"indexPrefix"`
-	// OpenSearch request timeout limit. Default: `10`.
-	Timeout pulumi.Float64PtrInput `pulumi:"timeout"`
+	// OpenSearch request timeout limit. The default value is `10`.
+	Timeout pulumi.Float64Input `pulumi:"timeout"`
 	// OpenSearch connection URL. Example: `https://user:passwd@logs.example.com/`.
 	Url pulumi.StringInput `pulumi:"url"`
 }
@@ -18433,23 +16774,23 @@ func (o GetServiceIntegrationEndpointExternalOpensearchLogsUserConfigOutput) ToG
 // ...
 // -----END CERTIFICATE-----
 // `.
-func (o GetServiceIntegrationEndpointExternalOpensearchLogsUserConfigOutput) Ca() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalOpensearchLogsUserConfig) *string { return v.Ca }).(pulumi.StringPtrOutput)
+func (o GetServiceIntegrationEndpointExternalOpensearchLogsUserConfigOutput) Ca() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalOpensearchLogsUserConfig) string { return v.Ca }).(pulumi.StringOutput)
 }
 
-// Maximum number of days of logs to keep. Default: `3`.
-func (o GetServiceIntegrationEndpointExternalOpensearchLogsUserConfigOutput) IndexDaysMax() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalOpensearchLogsUserConfig) *int { return v.IndexDaysMax }).(pulumi.IntPtrOutput)
+// Maximum number of days of logs to keep. The default value is `3`.
+func (o GetServiceIntegrationEndpointExternalOpensearchLogsUserConfigOutput) IndexDaysMax() pulumi.IntOutput {
+	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalOpensearchLogsUserConfig) int { return v.IndexDaysMax }).(pulumi.IntOutput)
 }
 
-// OpenSearch index prefix. Default: `logs`.
+// OpenSearch index prefix. The default value is `logs`.
 func (o GetServiceIntegrationEndpointExternalOpensearchLogsUserConfigOutput) IndexPrefix() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalOpensearchLogsUserConfig) string { return v.IndexPrefix }).(pulumi.StringOutput)
 }
 
-// OpenSearch request timeout limit. Default: `10`.
-func (o GetServiceIntegrationEndpointExternalOpensearchLogsUserConfigOutput) Timeout() pulumi.Float64PtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalOpensearchLogsUserConfig) *float64 { return v.Timeout }).(pulumi.Float64PtrOutput)
+// OpenSearch request timeout limit. The default value is `10`.
+func (o GetServiceIntegrationEndpointExternalOpensearchLogsUserConfigOutput) Timeout() pulumi.Float64Output {
+	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalOpensearchLogsUserConfig) float64 { return v.Timeout }).(pulumi.Float64Output)
 }
 
 // OpenSearch connection URL. Example: `https://user:passwd@logs.example.com/`.
@@ -18479,29 +16820,29 @@ func (o GetServiceIntegrationEndpointExternalOpensearchLogsUserConfigArrayOutput
 
 type GetServiceIntegrationEndpointExternalPostgresql struct {
 	// Default database. Example: `testdb`.
-	DefaultDatabase *string `pulumi:"defaultDatabase"`
+	DefaultDatabase string `pulumi:"defaultDatabase"`
 	// Hostname or IP address of the server. Example: `my.server.com`.
 	Host string `pulumi:"host"`
 	// Password. Example: `jjKk45Nnd`.
-	Password *string `pulumi:"password"`
+	Password string `pulumi:"password"`
 	// Port number of the server. Example: `5432`.
 	Port int `pulumi:"port"`
 	// Client certificate. Example: `-----BEGIN CERTIFICATE-----
 	// ...
 	// -----END CERTIFICATE-----
 	// `.
-	SslClientCertificate *string `pulumi:"sslClientCertificate"`
+	SslClientCertificate string `pulumi:"sslClientCertificate"`
 	// Client key. Example: `-----BEGIN PRIVATE KEY-----
 	// ...
 	// -----END PRIVATE KEY-----`.
-	SslClientKey *string `pulumi:"sslClientKey"`
-	// Enum: `allow`, `disable`, `prefer`, `require`, `verify-ca`, `verify-full`. SSL mode to use for the connection. Please note that Aiven requires TLS for all connections to external PostgreSQL services. Default: `verify-full`.
-	SslMode *string `pulumi:"sslMode"`
+	SslClientKey string `pulumi:"sslClientKey"`
+	// SSL mode to use for the connection. Please note that Aiven requires TLS for all connections to external PostgreSQL services. The possible values are `require`, `verify-ca` and `verify-full`. The default value is `verify-full`.
+	SslMode string `pulumi:"sslMode"`
 	// SSL Root Cert. Example: `-----BEGIN CERTIFICATE-----
 	// ...
 	// -----END CERTIFICATE-----
 	// `.
-	SslRootCert *string `pulumi:"sslRootCert"`
+	SslRootCert string `pulumi:"sslRootCert"`
 	// User name. Example: `myname`.
 	Username string `pulumi:"username"`
 }
@@ -18519,29 +16860,29 @@ type GetServiceIntegrationEndpointExternalPostgresqlInput interface {
 
 type GetServiceIntegrationEndpointExternalPostgresqlArgs struct {
 	// Default database. Example: `testdb`.
-	DefaultDatabase pulumi.StringPtrInput `pulumi:"defaultDatabase"`
+	DefaultDatabase pulumi.StringInput `pulumi:"defaultDatabase"`
 	// Hostname or IP address of the server. Example: `my.server.com`.
 	Host pulumi.StringInput `pulumi:"host"`
 	// Password. Example: `jjKk45Nnd`.
-	Password pulumi.StringPtrInput `pulumi:"password"`
+	Password pulumi.StringInput `pulumi:"password"`
 	// Port number of the server. Example: `5432`.
 	Port pulumi.IntInput `pulumi:"port"`
 	// Client certificate. Example: `-----BEGIN CERTIFICATE-----
 	// ...
 	// -----END CERTIFICATE-----
 	// `.
-	SslClientCertificate pulumi.StringPtrInput `pulumi:"sslClientCertificate"`
+	SslClientCertificate pulumi.StringInput `pulumi:"sslClientCertificate"`
 	// Client key. Example: `-----BEGIN PRIVATE KEY-----
 	// ...
 	// -----END PRIVATE KEY-----`.
-	SslClientKey pulumi.StringPtrInput `pulumi:"sslClientKey"`
-	// Enum: `allow`, `disable`, `prefer`, `require`, `verify-ca`, `verify-full`. SSL mode to use for the connection. Please note that Aiven requires TLS for all connections to external PostgreSQL services. Default: `verify-full`.
-	SslMode pulumi.StringPtrInput `pulumi:"sslMode"`
+	SslClientKey pulumi.StringInput `pulumi:"sslClientKey"`
+	// SSL mode to use for the connection. Please note that Aiven requires TLS for all connections to external PostgreSQL services. The possible values are `require`, `verify-ca` and `verify-full`. The default value is `verify-full`.
+	SslMode pulumi.StringInput `pulumi:"sslMode"`
 	// SSL Root Cert. Example: `-----BEGIN CERTIFICATE-----
 	// ...
 	// -----END CERTIFICATE-----
 	// `.
-	SslRootCert pulumi.StringPtrInput `pulumi:"sslRootCert"`
+	SslRootCert pulumi.StringInput `pulumi:"sslRootCert"`
 	// User name. Example: `myname`.
 	Username pulumi.StringInput `pulumi:"username"`
 }
@@ -18598,8 +16939,8 @@ func (o GetServiceIntegrationEndpointExternalPostgresqlOutput) ToGetServiceInteg
 }
 
 // Default database. Example: `testdb`.
-func (o GetServiceIntegrationEndpointExternalPostgresqlOutput) DefaultDatabase() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalPostgresql) *string { return v.DefaultDatabase }).(pulumi.StringPtrOutput)
+func (o GetServiceIntegrationEndpointExternalPostgresqlOutput) DefaultDatabase() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalPostgresql) string { return v.DefaultDatabase }).(pulumi.StringOutput)
 }
 
 // Hostname or IP address of the server. Example: `my.server.com`.
@@ -18608,8 +16949,8 @@ func (o GetServiceIntegrationEndpointExternalPostgresqlOutput) Host() pulumi.Str
 }
 
 // Password. Example: `jjKk45Nnd`.
-func (o GetServiceIntegrationEndpointExternalPostgresqlOutput) Password() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalPostgresql) *string { return v.Password }).(pulumi.StringPtrOutput)
+func (o GetServiceIntegrationEndpointExternalPostgresqlOutput) Password() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalPostgresql) string { return v.Password }).(pulumi.StringOutput)
 }
 
 // Port number of the server. Example: `5432`.
@@ -18621,28 +16962,28 @@ func (o GetServiceIntegrationEndpointExternalPostgresqlOutput) Port() pulumi.Int
 // ...
 // -----END CERTIFICATE-----
 // `.
-func (o GetServiceIntegrationEndpointExternalPostgresqlOutput) SslClientCertificate() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalPostgresql) *string { return v.SslClientCertificate }).(pulumi.StringPtrOutput)
+func (o GetServiceIntegrationEndpointExternalPostgresqlOutput) SslClientCertificate() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalPostgresql) string { return v.SslClientCertificate }).(pulumi.StringOutput)
 }
 
 // Client key. Example: `-----BEGIN PRIVATE KEY-----
 // ...
 // -----END PRIVATE KEY-----`.
-func (o GetServiceIntegrationEndpointExternalPostgresqlOutput) SslClientKey() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalPostgresql) *string { return v.SslClientKey }).(pulumi.StringPtrOutput)
+func (o GetServiceIntegrationEndpointExternalPostgresqlOutput) SslClientKey() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalPostgresql) string { return v.SslClientKey }).(pulumi.StringOutput)
 }
 
-// Enum: `allow`, `disable`, `prefer`, `require`, `verify-ca`, `verify-full`. SSL mode to use for the connection. Please note that Aiven requires TLS for all connections to external PostgreSQL services. Default: `verify-full`.
-func (o GetServiceIntegrationEndpointExternalPostgresqlOutput) SslMode() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalPostgresql) *string { return v.SslMode }).(pulumi.StringPtrOutput)
+// SSL mode to use for the connection. Please note that Aiven requires TLS for all connections to external PostgreSQL services. The possible values are `require`, `verify-ca` and `verify-full`. The default value is `verify-full`.
+func (o GetServiceIntegrationEndpointExternalPostgresqlOutput) SslMode() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalPostgresql) string { return v.SslMode }).(pulumi.StringOutput)
 }
 
 // SSL Root Cert. Example: `-----BEGIN CERTIFICATE-----
 // ...
 // -----END CERTIFICATE-----
 // `.
-func (o GetServiceIntegrationEndpointExternalPostgresqlOutput) SslRootCert() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalPostgresql) *string { return v.SslRootCert }).(pulumi.StringPtrOutput)
+func (o GetServiceIntegrationEndpointExternalPostgresqlOutput) SslRootCert() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalPostgresql) string { return v.SslRootCert }).(pulumi.StringOutput)
 }
 
 // User name. Example: `myname`.
@@ -18672,11 +17013,11 @@ func (o GetServiceIntegrationEndpointExternalPostgresqlArrayOutput) Index(i pulu
 
 type GetServiceIntegrationEndpointExternalPrometheusUserConfig struct {
 	// Prometheus basic authentication password. Example: `fhyFNBjj3R`.
-	BasicAuthPassword *string `pulumi:"basicAuthPassword"`
+	BasicAuthPassword string `pulumi:"basicAuthPassword"`
 	// Prometheus basic authentication username. Example: `prom4851`.
-	BasicAuthUsername *string `pulumi:"basicAuthUsername"`
+	BasicAuthUsername string `pulumi:"basicAuthUsername"`
 	// Prometheus enabled write endpoint. Example: `https://write.example.com/`.
-	ServiceUri *string `pulumi:"serviceUri"`
+	ServiceUri string `pulumi:"serviceUri"`
 }
 
 // GetServiceIntegrationEndpointExternalPrometheusUserConfigInput is an input type that accepts GetServiceIntegrationEndpointExternalPrometheusUserConfigArgs and GetServiceIntegrationEndpointExternalPrometheusUserConfigOutput values.
@@ -18692,11 +17033,11 @@ type GetServiceIntegrationEndpointExternalPrometheusUserConfigInput interface {
 
 type GetServiceIntegrationEndpointExternalPrometheusUserConfigArgs struct {
 	// Prometheus basic authentication password. Example: `fhyFNBjj3R`.
-	BasicAuthPassword pulumi.StringPtrInput `pulumi:"basicAuthPassword"`
+	BasicAuthPassword pulumi.StringInput `pulumi:"basicAuthPassword"`
 	// Prometheus basic authentication username. Example: `prom4851`.
-	BasicAuthUsername pulumi.StringPtrInput `pulumi:"basicAuthUsername"`
+	BasicAuthUsername pulumi.StringInput `pulumi:"basicAuthUsername"`
 	// Prometheus enabled write endpoint. Example: `https://write.example.com/`.
-	ServiceUri pulumi.StringPtrInput `pulumi:"serviceUri"`
+	ServiceUri pulumi.StringInput `pulumi:"serviceUri"`
 }
 
 func (GetServiceIntegrationEndpointExternalPrometheusUserConfigArgs) ElementType() reflect.Type {
@@ -18751,18 +17092,18 @@ func (o GetServiceIntegrationEndpointExternalPrometheusUserConfigOutput) ToGetSe
 }
 
 // Prometheus basic authentication password. Example: `fhyFNBjj3R`.
-func (o GetServiceIntegrationEndpointExternalPrometheusUserConfigOutput) BasicAuthPassword() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalPrometheusUserConfig) *string { return v.BasicAuthPassword }).(pulumi.StringPtrOutput)
+func (o GetServiceIntegrationEndpointExternalPrometheusUserConfigOutput) BasicAuthPassword() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalPrometheusUserConfig) string { return v.BasicAuthPassword }).(pulumi.StringOutput)
 }
 
 // Prometheus basic authentication username. Example: `prom4851`.
-func (o GetServiceIntegrationEndpointExternalPrometheusUserConfigOutput) BasicAuthUsername() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalPrometheusUserConfig) *string { return v.BasicAuthUsername }).(pulumi.StringPtrOutput)
+func (o GetServiceIntegrationEndpointExternalPrometheusUserConfigOutput) BasicAuthUsername() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalPrometheusUserConfig) string { return v.BasicAuthUsername }).(pulumi.StringOutput)
 }
 
 // Prometheus enabled write endpoint. Example: `https://write.example.com/`.
-func (o GetServiceIntegrationEndpointExternalPrometheusUserConfigOutput) ServiceUri() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalPrometheusUserConfig) *string { return v.ServiceUri }).(pulumi.StringPtrOutput)
+func (o GetServiceIntegrationEndpointExternalPrometheusUserConfigOutput) ServiceUri() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalPrometheusUserConfig) string { return v.ServiceUri }).(pulumi.StringOutput)
 }
 
 type GetServiceIntegrationEndpointExternalPrometheusUserConfigArrayOutput struct{ *pulumi.OutputState }
@@ -18786,12 +17127,12 @@ func (o GetServiceIntegrationEndpointExternalPrometheusUserConfigArrayOutput) In
 }
 
 type GetServiceIntegrationEndpointExternalSchemaRegistryUserConfig struct {
-	// Enum: `basic`, `none`. Authentication method.
+	// Authentication method. The possible values are `basic` and `none`.
 	Authentication string `pulumi:"authentication"`
 	// Basic authentication password. Example: `Zm9vYg==`.
-	BasicAuthPassword *string `pulumi:"basicAuthPassword"`
+	BasicAuthPassword string `pulumi:"basicAuthPassword"`
 	// Basic authentication user name. Example: `avnadmin`.
-	BasicAuthUsername *string `pulumi:"basicAuthUsername"`
+	BasicAuthUsername string `pulumi:"basicAuthUsername"`
 	// Schema Registry URL. Example: `https://schema-registry.kafka.company.com:28419`.
 	Url string `pulumi:"url"`
 }
@@ -18808,12 +17149,12 @@ type GetServiceIntegrationEndpointExternalSchemaRegistryUserConfigInput interfac
 }
 
 type GetServiceIntegrationEndpointExternalSchemaRegistryUserConfigArgs struct {
-	// Enum: `basic`, `none`. Authentication method.
+	// Authentication method. The possible values are `basic` and `none`.
 	Authentication pulumi.StringInput `pulumi:"authentication"`
 	// Basic authentication password. Example: `Zm9vYg==`.
-	BasicAuthPassword pulumi.StringPtrInput `pulumi:"basicAuthPassword"`
+	BasicAuthPassword pulumi.StringInput `pulumi:"basicAuthPassword"`
 	// Basic authentication user name. Example: `avnadmin`.
-	BasicAuthUsername pulumi.StringPtrInput `pulumi:"basicAuthUsername"`
+	BasicAuthUsername pulumi.StringInput `pulumi:"basicAuthUsername"`
 	// Schema Registry URL. Example: `https://schema-registry.kafka.company.com:28419`.
 	Url pulumi.StringInput `pulumi:"url"`
 }
@@ -18869,23 +17210,23 @@ func (o GetServiceIntegrationEndpointExternalSchemaRegistryUserConfigOutput) ToG
 	return o
 }
 
-// Enum: `basic`, `none`. Authentication method.
+// Authentication method. The possible values are `basic` and `none`.
 func (o GetServiceIntegrationEndpointExternalSchemaRegistryUserConfigOutput) Authentication() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalSchemaRegistryUserConfig) string { return v.Authentication }).(pulumi.StringOutput)
 }
 
 // Basic authentication password. Example: `Zm9vYg==`.
-func (o GetServiceIntegrationEndpointExternalSchemaRegistryUserConfigOutput) BasicAuthPassword() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalSchemaRegistryUserConfig) *string {
+func (o GetServiceIntegrationEndpointExternalSchemaRegistryUserConfigOutput) BasicAuthPassword() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalSchemaRegistryUserConfig) string {
 		return v.BasicAuthPassword
-	}).(pulumi.StringPtrOutput)
+	}).(pulumi.StringOutput)
 }
 
 // Basic authentication user name. Example: `avnadmin`.
-func (o GetServiceIntegrationEndpointExternalSchemaRegistryUserConfigOutput) BasicAuthUsername() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalSchemaRegistryUserConfig) *string {
+func (o GetServiceIntegrationEndpointExternalSchemaRegistryUserConfigOutput) BasicAuthUsername() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServiceIntegrationEndpointExternalSchemaRegistryUserConfig) string {
 		return v.BasicAuthUsername
-	}).(pulumi.StringPtrOutput)
+	}).(pulumi.StringOutput)
 }
 
 // Schema Registry URL. Example: `https://schema-registry.kafka.company.com:28419`.
@@ -18915,9 +17256,9 @@ func (o GetServiceIntegrationEndpointExternalSchemaRegistryUserConfigArrayOutput
 
 type GetServiceIntegrationEndpointJolokiaUserConfig struct {
 	// Jolokia basic authentication password. Example: `yhfBNFii4C`.
-	BasicAuthPassword *string `pulumi:"basicAuthPassword"`
+	BasicAuthPassword string `pulumi:"basicAuthPassword"`
 	// Jolokia basic authentication username. Example: `jol48k51`.
-	BasicAuthUsername *string `pulumi:"basicAuthUsername"`
+	BasicAuthUsername string `pulumi:"basicAuthUsername"`
 }
 
 // GetServiceIntegrationEndpointJolokiaUserConfigInput is an input type that accepts GetServiceIntegrationEndpointJolokiaUserConfigArgs and GetServiceIntegrationEndpointJolokiaUserConfigOutput values.
@@ -18933,9 +17274,9 @@ type GetServiceIntegrationEndpointJolokiaUserConfigInput interface {
 
 type GetServiceIntegrationEndpointJolokiaUserConfigArgs struct {
 	// Jolokia basic authentication password. Example: `yhfBNFii4C`.
-	BasicAuthPassword pulumi.StringPtrInput `pulumi:"basicAuthPassword"`
+	BasicAuthPassword pulumi.StringInput `pulumi:"basicAuthPassword"`
 	// Jolokia basic authentication username. Example: `jol48k51`.
-	BasicAuthUsername pulumi.StringPtrInput `pulumi:"basicAuthUsername"`
+	BasicAuthUsername pulumi.StringInput `pulumi:"basicAuthUsername"`
 }
 
 func (GetServiceIntegrationEndpointJolokiaUserConfigArgs) ElementType() reflect.Type {
@@ -18990,13 +17331,13 @@ func (o GetServiceIntegrationEndpointJolokiaUserConfigOutput) ToGetServiceIntegr
 }
 
 // Jolokia basic authentication password. Example: `yhfBNFii4C`.
-func (o GetServiceIntegrationEndpointJolokiaUserConfigOutput) BasicAuthPassword() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationEndpointJolokiaUserConfig) *string { return v.BasicAuthPassword }).(pulumi.StringPtrOutput)
+func (o GetServiceIntegrationEndpointJolokiaUserConfigOutput) BasicAuthPassword() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServiceIntegrationEndpointJolokiaUserConfig) string { return v.BasicAuthPassword }).(pulumi.StringOutput)
 }
 
 // Jolokia basic authentication username. Example: `jol48k51`.
-func (o GetServiceIntegrationEndpointJolokiaUserConfigOutput) BasicAuthUsername() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationEndpointJolokiaUserConfig) *string { return v.BasicAuthUsername }).(pulumi.StringPtrOutput)
+func (o GetServiceIntegrationEndpointJolokiaUserConfigOutput) BasicAuthUsername() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServiceIntegrationEndpointJolokiaUserConfig) string { return v.BasicAuthUsername }).(pulumi.StringOutput)
 }
 
 type GetServiceIntegrationEndpointJolokiaUserConfigArrayOutput struct{ *pulumi.OutputState }
@@ -19022,11 +17363,11 @@ func (o GetServiceIntegrationEndpointJolokiaUserConfigArrayOutput) Index(i pulum
 type GetServiceIntegrationEndpointOpentelemetryUserConfig struct {
 	// Resource attributes to attach to every exported metric.
 	Attributes map[string]string `pulumi:"attributes"`
-	// Enum: `gzip`, `none`. Payload compression.
+	// Payload compression. The possible values are `gzip` and `none`.
 	Compression string `pulumi:"compression"`
-	// Enum: `json`, `protobuf`. Encoding used for exported metrics. Leave unset to use telegraf's default.
-	EncodingType *string `pulumi:"encodingType"`
-	// If set, only these measurements are sent to this endpoint; everything else is dropped for this destination only, leaving every other destination (other integrations, Prometheus, etc.) unaffected. Matched after bucketing and any overrideMeasurements rename, i.e. against the final measurement name as it will appear at the destination (e.g. `kafka`, or `do.databases.kafka` if renamed). Leave unset to export every measurement, same as today. Telegraf's underlying namepass filter treats an empty list the same as unset (both export everything), so an empty list isn't accepted here -- it wouldn't do what it looks like it does.
+	// Encoding used for exported metrics. Leave unset to use telegraf's default. The possible values are `json` and `protobuf`.
+	EncodingType string `pulumi:"encodingType"`
+	// If set, only these measurements are sent to this endpoint; everything else is dropped for this destination only, leaving every other destination (other integrations, Prometheus, etc.) unaffected. Matched after bucketing and any `overrideMeasurements` rename, i.e. against the final measurement name as it will appear at the destination (e.g. `kafka`, or `do.databases.kafka` if renamed). Leave unset to export every measurement, same as today. Telegraf's underlying namepass filter treats an empty list the same as unset (both export everything), so an empty list isn't accepted here -- it wouldn't do what it looks like it does.
 	FilterMeasurements []string `pulumi:"filterMeasurements"`
 	// Additional gRPC metadata headers sent with every export request.
 	Headers map[string]string `pulumi:"headers"`
@@ -19052,11 +17393,11 @@ type GetServiceIntegrationEndpointOpentelemetryUserConfigInput interface {
 type GetServiceIntegrationEndpointOpentelemetryUserConfigArgs struct {
 	// Resource attributes to attach to every exported metric.
 	Attributes pulumi.StringMapInput `pulumi:"attributes"`
-	// Enum: `gzip`, `none`. Payload compression.
+	// Payload compression. The possible values are `gzip` and `none`.
 	Compression pulumi.StringInput `pulumi:"compression"`
-	// Enum: `json`, `protobuf`. Encoding used for exported metrics. Leave unset to use telegraf's default.
-	EncodingType pulumi.StringPtrInput `pulumi:"encodingType"`
-	// If set, only these measurements are sent to this endpoint; everything else is dropped for this destination only, leaving every other destination (other integrations, Prometheus, etc.) unaffected. Matched after bucketing and any overrideMeasurements rename, i.e. against the final measurement name as it will appear at the destination (e.g. `kafka`, or `do.databases.kafka` if renamed). Leave unset to export every measurement, same as today. Telegraf's underlying namepass filter treats an empty list the same as unset (both export everything), so an empty list isn't accepted here -- it wouldn't do what it looks like it does.
+	// Encoding used for exported metrics. Leave unset to use telegraf's default. The possible values are `json` and `protobuf`.
+	EncodingType pulumi.StringInput `pulumi:"encodingType"`
+	// If set, only these measurements are sent to this endpoint; everything else is dropped for this destination only, leaving every other destination (other integrations, Prometheus, etc.) unaffected. Matched after bucketing and any `overrideMeasurements` rename, i.e. against the final measurement name as it will appear at the destination (e.g. `kafka`, or `do.databases.kafka` if renamed). Leave unset to export every measurement, same as today. Telegraf's underlying namepass filter treats an empty list the same as unset (both export everything), so an empty list isn't accepted here -- it wouldn't do what it looks like it does.
 	FilterMeasurements pulumi.StringArrayInput `pulumi:"filterMeasurements"`
 	// Additional gRPC metadata headers sent with every export request.
 	Headers pulumi.StringMapInput `pulumi:"headers"`
@@ -19124,17 +17465,17 @@ func (o GetServiceIntegrationEndpointOpentelemetryUserConfigOutput) Attributes()
 	return o.ApplyT(func(v GetServiceIntegrationEndpointOpentelemetryUserConfig) map[string]string { return v.Attributes }).(pulumi.StringMapOutput)
 }
 
-// Enum: `gzip`, `none`. Payload compression.
+// Payload compression. The possible values are `gzip` and `none`.
 func (o GetServiceIntegrationEndpointOpentelemetryUserConfigOutput) Compression() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceIntegrationEndpointOpentelemetryUserConfig) string { return v.Compression }).(pulumi.StringOutput)
 }
 
-// Enum: `json`, `protobuf`. Encoding used for exported metrics. Leave unset to use telegraf's default.
-func (o GetServiceIntegrationEndpointOpentelemetryUserConfigOutput) EncodingType() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationEndpointOpentelemetryUserConfig) *string { return v.EncodingType }).(pulumi.StringPtrOutput)
+// Encoding used for exported metrics. Leave unset to use telegraf's default. The possible values are `json` and `protobuf`.
+func (o GetServiceIntegrationEndpointOpentelemetryUserConfigOutput) EncodingType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServiceIntegrationEndpointOpentelemetryUserConfig) string { return v.EncodingType }).(pulumi.StringOutput)
 }
 
-// If set, only these measurements are sent to this endpoint; everything else is dropped for this destination only, leaving every other destination (other integrations, Prometheus, etc.) unaffected. Matched after bucketing and any overrideMeasurements rename, i.e. against the final measurement name as it will appear at the destination (e.g. `kafka`, or `do.databases.kafka` if renamed). Leave unset to export every measurement, same as today. Telegraf's underlying namepass filter treats an empty list the same as unset (both export everything), so an empty list isn't accepted here -- it wouldn't do what it looks like it does.
+// If set, only these measurements are sent to this endpoint; everything else is dropped for this destination only, leaving every other destination (other integrations, Prometheus, etc.) unaffected. Matched after bucketing and any `overrideMeasurements` rename, i.e. against the final measurement name as it will appear at the destination (e.g. `kafka`, or `do.databases.kafka` if renamed). Leave unset to export every measurement, same as today. Telegraf's underlying namepass filter treats an empty list the same as unset (both export everything), so an empty list isn't accepted here -- it wouldn't do what it looks like it does.
 func (o GetServiceIntegrationEndpointOpentelemetryUserConfigOutput) FilterMeasurements() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetServiceIntegrationEndpointOpentelemetryUserConfig) []string { return v.FilterMeasurements }).(pulumi.StringArrayOutput)
 }
@@ -19183,9 +17524,9 @@ func (o GetServiceIntegrationEndpointOpentelemetryUserConfigArrayOutput) Index(i
 
 type GetServiceIntegrationEndpointPrometheusUserConfig struct {
 	// Prometheus basic authentication password. Example: `fhyFNBjj3R`.
-	BasicAuthPassword *string `pulumi:"basicAuthPassword"`
+	BasicAuthPassword string `pulumi:"basicAuthPassword"`
 	// Prometheus basic authentication username. Example: `prom4851`.
-	BasicAuthUsername *string `pulumi:"basicAuthUsername"`
+	BasicAuthUsername string `pulumi:"basicAuthUsername"`
 }
 
 // GetServiceIntegrationEndpointPrometheusUserConfigInput is an input type that accepts GetServiceIntegrationEndpointPrometheusUserConfigArgs and GetServiceIntegrationEndpointPrometheusUserConfigOutput values.
@@ -19201,9 +17542,9 @@ type GetServiceIntegrationEndpointPrometheusUserConfigInput interface {
 
 type GetServiceIntegrationEndpointPrometheusUserConfigArgs struct {
 	// Prometheus basic authentication password. Example: `fhyFNBjj3R`.
-	BasicAuthPassword pulumi.StringPtrInput `pulumi:"basicAuthPassword"`
+	BasicAuthPassword pulumi.StringInput `pulumi:"basicAuthPassword"`
 	// Prometheus basic authentication username. Example: `prom4851`.
-	BasicAuthUsername pulumi.StringPtrInput `pulumi:"basicAuthUsername"`
+	BasicAuthUsername pulumi.StringInput `pulumi:"basicAuthUsername"`
 }
 
 func (GetServiceIntegrationEndpointPrometheusUserConfigArgs) ElementType() reflect.Type {
@@ -19258,13 +17599,13 @@ func (o GetServiceIntegrationEndpointPrometheusUserConfigOutput) ToGetServiceInt
 }
 
 // Prometheus basic authentication password. Example: `fhyFNBjj3R`.
-func (o GetServiceIntegrationEndpointPrometheusUserConfigOutput) BasicAuthPassword() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationEndpointPrometheusUserConfig) *string { return v.BasicAuthPassword }).(pulumi.StringPtrOutput)
+func (o GetServiceIntegrationEndpointPrometheusUserConfigOutput) BasicAuthPassword() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServiceIntegrationEndpointPrometheusUserConfig) string { return v.BasicAuthPassword }).(pulumi.StringOutput)
 }
 
 // Prometheus basic authentication username. Example: `prom4851`.
-func (o GetServiceIntegrationEndpointPrometheusUserConfigOutput) BasicAuthUsername() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationEndpointPrometheusUserConfig) *string { return v.BasicAuthUsername }).(pulumi.StringPtrOutput)
+func (o GetServiceIntegrationEndpointPrometheusUserConfigOutput) BasicAuthUsername() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServiceIntegrationEndpointPrometheusUserConfig) string { return v.BasicAuthUsername }).(pulumi.StringOutput)
 }
 
 type GetServiceIntegrationEndpointPrometheusUserConfigArrayOutput struct{ *pulumi.OutputState }
@@ -19292,32 +17633,34 @@ type GetServiceIntegrationEndpointRsyslogUserConfig struct {
 	// ...
 	// -----END CERTIFICATE-----
 	// `.
-	Ca *string `pulumi:"ca"`
+	Ca string `pulumi:"ca"`
 	// PEM encoded client certificate. Example: `-----BEGIN CERTIFICATE-----
 	// ...
 	// -----END CERTIFICATE-----
 	// `.
-	Cert *string `pulumi:"cert"`
-	// When true, embedded newlines in a log message are escaped so a multi-line record (e.g. a stack trace) is delivered as one complete log entry. Useful for newline-delimited cloud log intakes that drop continuation lines. Default: `false`.
-	EscapeNewlines *bool `pulumi:"escapeNewlines"`
-	// Enum: `custom`, `rfc3164`, `rfc5424`. Message format. Default: `rfc5424`.
+	Cert string `pulumi:"cert"`
+	// Escape embedded newlines so a multi-line record (e.g. a stack trace) is delivered as one complete log entry. Enabled by default. Set to false if the receiving server expects raw newlines in messages. The default value is `true`.
+	EscapeNewlines bool `pulumi:"escapeNewlines"`
+	// Message format. The possible values are `custom`, `rfc3164` and `rfc5424`. The default value is `rfc5424`.
 	Format string `pulumi:"format"`
 	// PEM encoded client key. Example: `-----BEGIN PRIVATE KEY-----
 	// ...
 	// -----END PRIVATE KEY-----
 	// `.
-	Key *string `pulumi:"key"`
+	Key string `pulumi:"key"`
 	// Custom syslog message format. Example: `<%pri%>%timestamp:::date-rfc3339% %HOSTNAME% %app-name% %msg%`.
-	Logline *string `pulumi:"logline"`
-	// Rsyslog max message size. Default: `8192`.
-	MaxMessageSize *int `pulumi:"maxMessageSize"`
-	// Rsyslog server port. Default: `514`.
+	Logline string `pulumi:"logline"`
+	// Rsyslog max message size. The default value is `8192`.
+	MaxMessageSize int `pulumi:"maxMessageSize"`
+	// Frame each log message with its length prefix (RFC 6587 section `3.4.1`) so multi-line records arrive whole at receivers that support it. Only enable it if the receiver supports octet-counted framing (for example rsyslog or syslog-ng); other receivers cannot parse the length prefix. Disabled by default. When enabled, it takes precedence over `escapeNewlines`. The default value is `false`.
+	OctetCountedFraming bool `pulumi:"octetCountedFraming"`
+	// Rsyslog server port. The default value is `514`.
 	Port int `pulumi:"port"`
 	// Structured data block for log message. Example: `TOKEN tag="LiteralValue"`.
-	Sd *string `pulumi:"sd"`
+	Sd string `pulumi:"sd"`
 	// Rsyslog server IP address or hostname. Example: `logs.example.com`.
 	Server string `pulumi:"server"`
-	// Require TLS. Default: `true`.
+	// Require TLS. The default value is `true`.
 	Tls bool `pulumi:"tls"`
 }
 
@@ -19337,32 +17680,34 @@ type GetServiceIntegrationEndpointRsyslogUserConfigArgs struct {
 	// ...
 	// -----END CERTIFICATE-----
 	// `.
-	Ca pulumi.StringPtrInput `pulumi:"ca"`
+	Ca pulumi.StringInput `pulumi:"ca"`
 	// PEM encoded client certificate. Example: `-----BEGIN CERTIFICATE-----
 	// ...
 	// -----END CERTIFICATE-----
 	// `.
-	Cert pulumi.StringPtrInput `pulumi:"cert"`
-	// When true, embedded newlines in a log message are escaped so a multi-line record (e.g. a stack trace) is delivered as one complete log entry. Useful for newline-delimited cloud log intakes that drop continuation lines. Default: `false`.
-	EscapeNewlines pulumi.BoolPtrInput `pulumi:"escapeNewlines"`
-	// Enum: `custom`, `rfc3164`, `rfc5424`. Message format. Default: `rfc5424`.
+	Cert pulumi.StringInput `pulumi:"cert"`
+	// Escape embedded newlines so a multi-line record (e.g. a stack trace) is delivered as one complete log entry. Enabled by default. Set to false if the receiving server expects raw newlines in messages. The default value is `true`.
+	EscapeNewlines pulumi.BoolInput `pulumi:"escapeNewlines"`
+	// Message format. The possible values are `custom`, `rfc3164` and `rfc5424`. The default value is `rfc5424`.
 	Format pulumi.StringInput `pulumi:"format"`
 	// PEM encoded client key. Example: `-----BEGIN PRIVATE KEY-----
 	// ...
 	// -----END PRIVATE KEY-----
 	// `.
-	Key pulumi.StringPtrInput `pulumi:"key"`
+	Key pulumi.StringInput `pulumi:"key"`
 	// Custom syslog message format. Example: `<%pri%>%timestamp:::date-rfc3339% %HOSTNAME% %app-name% %msg%`.
-	Logline pulumi.StringPtrInput `pulumi:"logline"`
-	// Rsyslog max message size. Default: `8192`.
-	MaxMessageSize pulumi.IntPtrInput `pulumi:"maxMessageSize"`
-	// Rsyslog server port. Default: `514`.
+	Logline pulumi.StringInput `pulumi:"logline"`
+	// Rsyslog max message size. The default value is `8192`.
+	MaxMessageSize pulumi.IntInput `pulumi:"maxMessageSize"`
+	// Frame each log message with its length prefix (RFC 6587 section `3.4.1`) so multi-line records arrive whole at receivers that support it. Only enable it if the receiver supports octet-counted framing (for example rsyslog or syslog-ng); other receivers cannot parse the length prefix. Disabled by default. When enabled, it takes precedence over `escapeNewlines`. The default value is `false`.
+	OctetCountedFraming pulumi.BoolInput `pulumi:"octetCountedFraming"`
+	// Rsyslog server port. The default value is `514`.
 	Port pulumi.IntInput `pulumi:"port"`
 	// Structured data block for log message. Example: `TOKEN tag="LiteralValue"`.
-	Sd pulumi.StringPtrInput `pulumi:"sd"`
+	Sd pulumi.StringInput `pulumi:"sd"`
 	// Rsyslog server IP address or hostname. Example: `logs.example.com`.
 	Server pulumi.StringInput `pulumi:"server"`
-	// Require TLS. Default: `true`.
+	// Require TLS. The default value is `true`.
 	Tls pulumi.BoolInput `pulumi:"tls"`
 }
 
@@ -19421,24 +17766,24 @@ func (o GetServiceIntegrationEndpointRsyslogUserConfigOutput) ToGetServiceIntegr
 // ...
 // -----END CERTIFICATE-----
 // `.
-func (o GetServiceIntegrationEndpointRsyslogUserConfigOutput) Ca() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationEndpointRsyslogUserConfig) *string { return v.Ca }).(pulumi.StringPtrOutput)
+func (o GetServiceIntegrationEndpointRsyslogUserConfigOutput) Ca() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServiceIntegrationEndpointRsyslogUserConfig) string { return v.Ca }).(pulumi.StringOutput)
 }
 
 // PEM encoded client certificate. Example: `-----BEGIN CERTIFICATE-----
 // ...
 // -----END CERTIFICATE-----
 // `.
-func (o GetServiceIntegrationEndpointRsyslogUserConfigOutput) Cert() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationEndpointRsyslogUserConfig) *string { return v.Cert }).(pulumi.StringPtrOutput)
+func (o GetServiceIntegrationEndpointRsyslogUserConfigOutput) Cert() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServiceIntegrationEndpointRsyslogUserConfig) string { return v.Cert }).(pulumi.StringOutput)
 }
 
-// When true, embedded newlines in a log message are escaped so a multi-line record (e.g. a stack trace) is delivered as one complete log entry. Useful for newline-delimited cloud log intakes that drop continuation lines. Default: `false`.
-func (o GetServiceIntegrationEndpointRsyslogUserConfigOutput) EscapeNewlines() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationEndpointRsyslogUserConfig) *bool { return v.EscapeNewlines }).(pulumi.BoolPtrOutput)
+// Escape embedded newlines so a multi-line record (e.g. a stack trace) is delivered as one complete log entry. Enabled by default. Set to false if the receiving server expects raw newlines in messages. The default value is `true`.
+func (o GetServiceIntegrationEndpointRsyslogUserConfigOutput) EscapeNewlines() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetServiceIntegrationEndpointRsyslogUserConfig) bool { return v.EscapeNewlines }).(pulumi.BoolOutput)
 }
 
-// Enum: `custom`, `rfc3164`, `rfc5424`. Message format. Default: `rfc5424`.
+// Message format. The possible values are `custom`, `rfc3164` and `rfc5424`. The default value is `rfc5424`.
 func (o GetServiceIntegrationEndpointRsyslogUserConfigOutput) Format() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceIntegrationEndpointRsyslogUserConfig) string { return v.Format }).(pulumi.StringOutput)
 }
@@ -19447,28 +17792,33 @@ func (o GetServiceIntegrationEndpointRsyslogUserConfigOutput) Format() pulumi.St
 // ...
 // -----END PRIVATE KEY-----
 // `.
-func (o GetServiceIntegrationEndpointRsyslogUserConfigOutput) Key() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationEndpointRsyslogUserConfig) *string { return v.Key }).(pulumi.StringPtrOutput)
+func (o GetServiceIntegrationEndpointRsyslogUserConfigOutput) Key() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServiceIntegrationEndpointRsyslogUserConfig) string { return v.Key }).(pulumi.StringOutput)
 }
 
 // Custom syslog message format. Example: `<%pri%>%timestamp:::date-rfc3339% %HOSTNAME% %app-name% %msg%`.
-func (o GetServiceIntegrationEndpointRsyslogUserConfigOutput) Logline() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationEndpointRsyslogUserConfig) *string { return v.Logline }).(pulumi.StringPtrOutput)
+func (o GetServiceIntegrationEndpointRsyslogUserConfigOutput) Logline() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServiceIntegrationEndpointRsyslogUserConfig) string { return v.Logline }).(pulumi.StringOutput)
 }
 
-// Rsyslog max message size. Default: `8192`.
-func (o GetServiceIntegrationEndpointRsyslogUserConfigOutput) MaxMessageSize() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationEndpointRsyslogUserConfig) *int { return v.MaxMessageSize }).(pulumi.IntPtrOutput)
+// Rsyslog max message size. The default value is `8192`.
+func (o GetServiceIntegrationEndpointRsyslogUserConfigOutput) MaxMessageSize() pulumi.IntOutput {
+	return o.ApplyT(func(v GetServiceIntegrationEndpointRsyslogUserConfig) int { return v.MaxMessageSize }).(pulumi.IntOutput)
 }
 
-// Rsyslog server port. Default: `514`.
+// Frame each log message with its length prefix (RFC 6587 section `3.4.1`) so multi-line records arrive whole at receivers that support it. Only enable it if the receiver supports octet-counted framing (for example rsyslog or syslog-ng); other receivers cannot parse the length prefix. Disabled by default. When enabled, it takes precedence over `escapeNewlines`. The default value is `false`.
+func (o GetServiceIntegrationEndpointRsyslogUserConfigOutput) OctetCountedFraming() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetServiceIntegrationEndpointRsyslogUserConfig) bool { return v.OctetCountedFraming }).(pulumi.BoolOutput)
+}
+
+// Rsyslog server port. The default value is `514`.
 func (o GetServiceIntegrationEndpointRsyslogUserConfigOutput) Port() pulumi.IntOutput {
 	return o.ApplyT(func(v GetServiceIntegrationEndpointRsyslogUserConfig) int { return v.Port }).(pulumi.IntOutput)
 }
 
 // Structured data block for log message. Example: `TOKEN tag="LiteralValue"`.
-func (o GetServiceIntegrationEndpointRsyslogUserConfigOutput) Sd() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationEndpointRsyslogUserConfig) *string { return v.Sd }).(pulumi.StringPtrOutput)
+func (o GetServiceIntegrationEndpointRsyslogUserConfigOutput) Sd() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServiceIntegrationEndpointRsyslogUserConfig) string { return v.Sd }).(pulumi.StringOutput)
 }
 
 // Rsyslog server IP address or hostname. Example: `logs.example.com`.
@@ -19476,7 +17826,7 @@ func (o GetServiceIntegrationEndpointRsyslogUserConfigOutput) Server() pulumi.St
 	return o.ApplyT(func(v GetServiceIntegrationEndpointRsyslogUserConfig) string { return v.Server }).(pulumi.StringOutput)
 }
 
-// Require TLS. Default: `true`.
+// Require TLS. The default value is `true`.
 func (o GetServiceIntegrationEndpointRsyslogUserConfigOutput) Tls() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetServiceIntegrationEndpointRsyslogUserConfig) bool { return v.Tls }).(pulumi.BoolOutput)
 }
@@ -19501,8 +17851,145 @@ func (o GetServiceIntegrationEndpointRsyslogUserConfigArrayOutput) Index(i pulum
 	}).(GetServiceIntegrationEndpointRsyslogUserConfigOutput)
 }
 
+type GetServiceIntegrationEndpointTimeouts struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Read *string `pulumi:"read"`
+}
+
+// GetServiceIntegrationEndpointTimeoutsInput is an input type that accepts GetServiceIntegrationEndpointTimeoutsArgs and GetServiceIntegrationEndpointTimeoutsOutput values.
+// You can construct a concrete instance of `GetServiceIntegrationEndpointTimeoutsInput` via:
+//
+//	GetServiceIntegrationEndpointTimeoutsArgs{...}
+type GetServiceIntegrationEndpointTimeoutsInput interface {
+	pulumi.Input
+
+	ToGetServiceIntegrationEndpointTimeoutsOutput() GetServiceIntegrationEndpointTimeoutsOutput
+	ToGetServiceIntegrationEndpointTimeoutsOutputWithContext(context.Context) GetServiceIntegrationEndpointTimeoutsOutput
+}
+
+type GetServiceIntegrationEndpointTimeoutsArgs struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Read pulumi.StringPtrInput `pulumi:"read"`
+}
+
+func (GetServiceIntegrationEndpointTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetServiceIntegrationEndpointTimeouts)(nil)).Elem()
+}
+
+func (i GetServiceIntegrationEndpointTimeoutsArgs) ToGetServiceIntegrationEndpointTimeoutsOutput() GetServiceIntegrationEndpointTimeoutsOutput {
+	return i.ToGetServiceIntegrationEndpointTimeoutsOutputWithContext(context.Background())
+}
+
+func (i GetServiceIntegrationEndpointTimeoutsArgs) ToGetServiceIntegrationEndpointTimeoutsOutputWithContext(ctx context.Context) GetServiceIntegrationEndpointTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetServiceIntegrationEndpointTimeoutsOutput)
+}
+
+func (i GetServiceIntegrationEndpointTimeoutsArgs) ToGetServiceIntegrationEndpointTimeoutsPtrOutput() GetServiceIntegrationEndpointTimeoutsPtrOutput {
+	return i.ToGetServiceIntegrationEndpointTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i GetServiceIntegrationEndpointTimeoutsArgs) ToGetServiceIntegrationEndpointTimeoutsPtrOutputWithContext(ctx context.Context) GetServiceIntegrationEndpointTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetServiceIntegrationEndpointTimeoutsOutput).ToGetServiceIntegrationEndpointTimeoutsPtrOutputWithContext(ctx)
+}
+
+// GetServiceIntegrationEndpointTimeoutsPtrInput is an input type that accepts GetServiceIntegrationEndpointTimeoutsArgs, GetServiceIntegrationEndpointTimeoutsPtr and GetServiceIntegrationEndpointTimeoutsPtrOutput values.
+// You can construct a concrete instance of `GetServiceIntegrationEndpointTimeoutsPtrInput` via:
+//
+//	        GetServiceIntegrationEndpointTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetServiceIntegrationEndpointTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToGetServiceIntegrationEndpointTimeoutsPtrOutput() GetServiceIntegrationEndpointTimeoutsPtrOutput
+	ToGetServiceIntegrationEndpointTimeoutsPtrOutputWithContext(context.Context) GetServiceIntegrationEndpointTimeoutsPtrOutput
+}
+
+type getServiceIntegrationEndpointTimeoutsPtrType GetServiceIntegrationEndpointTimeoutsArgs
+
+func GetServiceIntegrationEndpointTimeoutsPtr(v *GetServiceIntegrationEndpointTimeoutsArgs) GetServiceIntegrationEndpointTimeoutsPtrInput {
+	return (*getServiceIntegrationEndpointTimeoutsPtrType)(v)
+}
+
+func (*getServiceIntegrationEndpointTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetServiceIntegrationEndpointTimeouts)(nil)).Elem()
+}
+
+func (i *getServiceIntegrationEndpointTimeoutsPtrType) ToGetServiceIntegrationEndpointTimeoutsPtrOutput() GetServiceIntegrationEndpointTimeoutsPtrOutput {
+	return i.ToGetServiceIntegrationEndpointTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *getServiceIntegrationEndpointTimeoutsPtrType) ToGetServiceIntegrationEndpointTimeoutsPtrOutputWithContext(ctx context.Context) GetServiceIntegrationEndpointTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetServiceIntegrationEndpointTimeoutsPtrOutput)
+}
+
+type GetServiceIntegrationEndpointTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (GetServiceIntegrationEndpointTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetServiceIntegrationEndpointTimeouts)(nil)).Elem()
+}
+
+func (o GetServiceIntegrationEndpointTimeoutsOutput) ToGetServiceIntegrationEndpointTimeoutsOutput() GetServiceIntegrationEndpointTimeoutsOutput {
+	return o
+}
+
+func (o GetServiceIntegrationEndpointTimeoutsOutput) ToGetServiceIntegrationEndpointTimeoutsOutputWithContext(ctx context.Context) GetServiceIntegrationEndpointTimeoutsOutput {
+	return o
+}
+
+func (o GetServiceIntegrationEndpointTimeoutsOutput) ToGetServiceIntegrationEndpointTimeoutsPtrOutput() GetServiceIntegrationEndpointTimeoutsPtrOutput {
+	return o.ToGetServiceIntegrationEndpointTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o GetServiceIntegrationEndpointTimeoutsOutput) ToGetServiceIntegrationEndpointTimeoutsPtrOutputWithContext(ctx context.Context) GetServiceIntegrationEndpointTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetServiceIntegrationEndpointTimeouts) *GetServiceIntegrationEndpointTimeouts {
+		return &v
+	}).(GetServiceIntegrationEndpointTimeoutsPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o GetServiceIntegrationEndpointTimeoutsOutput) Read() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetServiceIntegrationEndpointTimeouts) *string { return v.Read }).(pulumi.StringPtrOutput)
+}
+
+type GetServiceIntegrationEndpointTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (GetServiceIntegrationEndpointTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetServiceIntegrationEndpointTimeouts)(nil)).Elem()
+}
+
+func (o GetServiceIntegrationEndpointTimeoutsPtrOutput) ToGetServiceIntegrationEndpointTimeoutsPtrOutput() GetServiceIntegrationEndpointTimeoutsPtrOutput {
+	return o
+}
+
+func (o GetServiceIntegrationEndpointTimeoutsPtrOutput) ToGetServiceIntegrationEndpointTimeoutsPtrOutputWithContext(ctx context.Context) GetServiceIntegrationEndpointTimeoutsPtrOutput {
+	return o
+}
+
+func (o GetServiceIntegrationEndpointTimeoutsPtrOutput) Elem() GetServiceIntegrationEndpointTimeoutsOutput {
+	return o.ApplyT(func(v *GetServiceIntegrationEndpointTimeouts) GetServiceIntegrationEndpointTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret GetServiceIntegrationEndpointTimeouts
+		return ret
+	}).(GetServiceIntegrationEndpointTimeoutsOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o GetServiceIntegrationEndpointTimeoutsPtrOutput) Read() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetServiceIntegrationEndpointTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Read
+	}).(pulumi.StringPtrOutput)
+}
+
 type GetServiceIntegrationExternalAwsCloudwatchLogsUserConfig struct {
-	// The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent.
+	// The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent. The possible values are `HOSTNAME`, `PRIORITY`, `REALTIME_TIMESTAMP`, `SYSTEMD_UNIT` and `serviceName`.
 	SelectedLogFields []string `pulumi:"selectedLogFields"`
 }
 
@@ -19518,7 +18005,7 @@ type GetServiceIntegrationExternalAwsCloudwatchLogsUserConfigInput interface {
 }
 
 type GetServiceIntegrationExternalAwsCloudwatchLogsUserConfigArgs struct {
-	// The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent.
+	// The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent. The possible values are `HOSTNAME`, `PRIORITY`, `REALTIME_TIMESTAMP`, `SYSTEMD_UNIT` and `serviceName`.
 	SelectedLogFields pulumi.StringArrayInput `pulumi:"selectedLogFields"`
 }
 
@@ -19573,7 +18060,7 @@ func (o GetServiceIntegrationExternalAwsCloudwatchLogsUserConfigOutput) ToGetSer
 	return o
 }
 
-// The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent.
+// The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent. The possible values are `HOSTNAME`, `PRIORITY`, `REALTIME_TIMESTAMP`, `SYSTEMD_UNIT` and `serviceName`.
 func (o GetServiceIntegrationExternalAwsCloudwatchLogsUserConfigOutput) SelectedLogFields() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetServiceIntegrationExternalAwsCloudwatchLogsUserConfig) []string { return v.SelectedLogFields }).(pulumi.StringArrayOutput)
 }
@@ -19599,7 +18086,7 @@ func (o GetServiceIntegrationExternalAwsCloudwatchLogsUserConfigArrayOutput) Ind
 }
 
 type GetServiceIntegrationExternalAwsCloudwatchMetricsUserConfig struct {
-	// Metrics to not send to AWS CloudWatch (takes precedence over extra_metrics)
+	// Metrics to not send to AWS CloudWatch (takes precedence over `extraMetrics`)
 	DroppedMetrics []GetServiceIntegrationExternalAwsCloudwatchMetricsUserConfigDroppedMetric `pulumi:"droppedMetrics"`
 	// Metrics to allow through to AWS CloudWatch (in addition to default metrics)
 	ExtraMetrics []GetServiceIntegrationExternalAwsCloudwatchMetricsUserConfigExtraMetric `pulumi:"extraMetrics"`
@@ -19617,7 +18104,7 @@ type GetServiceIntegrationExternalAwsCloudwatchMetricsUserConfigInput interface 
 }
 
 type GetServiceIntegrationExternalAwsCloudwatchMetricsUserConfigArgs struct {
-	// Metrics to not send to AWS CloudWatch (takes precedence over extra_metrics)
+	// Metrics to not send to AWS CloudWatch (takes precedence over `extraMetrics`)
 	DroppedMetrics GetServiceIntegrationExternalAwsCloudwatchMetricsUserConfigDroppedMetricArrayInput `pulumi:"droppedMetrics"`
 	// Metrics to allow through to AWS CloudWatch (in addition to default metrics)
 	ExtraMetrics GetServiceIntegrationExternalAwsCloudwatchMetricsUserConfigExtraMetricArrayInput `pulumi:"extraMetrics"`
@@ -19674,7 +18161,7 @@ func (o GetServiceIntegrationExternalAwsCloudwatchMetricsUserConfigOutput) ToGet
 	return o
 }
 
-// Metrics to not send to AWS CloudWatch (takes precedence over extra_metrics)
+// Metrics to not send to AWS CloudWatch (takes precedence over `extraMetrics`)
 func (o GetServiceIntegrationExternalAwsCloudwatchMetricsUserConfigOutput) DroppedMetrics() GetServiceIntegrationExternalAwsCloudwatchMetricsUserConfigDroppedMetricArrayOutput {
 	return o.ApplyT(func(v GetServiceIntegrationExternalAwsCloudwatchMetricsUserConfig) []GetServiceIntegrationExternalAwsCloudwatchMetricsUserConfigDroppedMetric {
 		return v.DroppedMetrics
@@ -19925,7 +18412,7 @@ func (o GetServiceIntegrationExternalAwsCloudwatchMetricsUserConfigExtraMetricAr
 }
 
 type GetServiceIntegrationExternalElasticsearchLogsUserConfig struct {
-	// The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent.
+	// The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent. The possible values are `HOSTNAME`, `PRIORITY`, `REALTIME_TIMESTAMP`, `SYSTEMD_UNIT` and `serviceName`.
 	SelectedLogFields []string `pulumi:"selectedLogFields"`
 }
 
@@ -19941,7 +18428,7 @@ type GetServiceIntegrationExternalElasticsearchLogsUserConfigInput interface {
 }
 
 type GetServiceIntegrationExternalElasticsearchLogsUserConfigArgs struct {
-	// The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent.
+	// The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent. The possible values are `HOSTNAME`, `PRIORITY`, `REALTIME_TIMESTAMP`, `SYSTEMD_UNIT` and `serviceName`.
 	SelectedLogFields pulumi.StringArrayInput `pulumi:"selectedLogFields"`
 }
 
@@ -19996,7 +18483,7 @@ func (o GetServiceIntegrationExternalElasticsearchLogsUserConfigOutput) ToGetSer
 	return o
 }
 
-// The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent.
+// The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent. The possible values are `HOSTNAME`, `PRIORITY`, `REALTIME_TIMESTAMP`, `SYSTEMD_UNIT` and `serviceName`.
 func (o GetServiceIntegrationExternalElasticsearchLogsUserConfigOutput) SelectedLogFields() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetServiceIntegrationExternalElasticsearchLogsUserConfig) []string { return v.SelectedLogFields }).(pulumi.StringArrayOutput)
 }
@@ -20022,7 +18509,7 @@ func (o GetServiceIntegrationExternalElasticsearchLogsUserConfigArrayOutput) Ind
 }
 
 type GetServiceIntegrationExternalOpensearchLogsUserConfig struct {
-	// The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent.
+	// The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent. The possible values are `HOSTNAME`, `PRIORITY`, `REALTIME_TIMESTAMP`, `SYSTEMD_UNIT` and `serviceName`.
 	SelectedLogFields []string `pulumi:"selectedLogFields"`
 }
 
@@ -20038,7 +18525,7 @@ type GetServiceIntegrationExternalOpensearchLogsUserConfigInput interface {
 }
 
 type GetServiceIntegrationExternalOpensearchLogsUserConfigArgs struct {
-	// The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent.
+	// The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent. The possible values are `HOSTNAME`, `PRIORITY`, `REALTIME_TIMESTAMP`, `SYSTEMD_UNIT` and `serviceName`.
 	SelectedLogFields pulumi.StringArrayInput `pulumi:"selectedLogFields"`
 }
 
@@ -20093,7 +18580,7 @@ func (o GetServiceIntegrationExternalOpensearchLogsUserConfigOutput) ToGetServic
 	return o
 }
 
-// The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent.
+// The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent. The possible values are `HOSTNAME`, `PRIORITY`, `REALTIME_TIMESTAMP`, `SYSTEMD_UNIT` and `serviceName`.
 func (o GetServiceIntegrationExternalOpensearchLogsUserConfigOutput) SelectedLogFields() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetServiceIntegrationExternalOpensearchLogsUserConfig) []string { return v.SelectedLogFields }).(pulumi.StringArrayOutput)
 }
@@ -20119,8 +18606,8 @@ func (o GetServiceIntegrationExternalOpensearchLogsUserConfigArrayOutput) Index(
 }
 
 type GetServiceIntegrationFlinkExternalPostgresqlUserConfig struct {
-	// Enum: `unspecified`. If stringtype is set to unspecified, parameters will be sent to the server as untyped values.
-	Stringtype *string `pulumi:"stringtype"`
+	// If stringtype is set to unspecified, parameters will be sent to the server as untyped values. The possible value is `unspecified`.
+	Stringtype string `pulumi:"stringtype"`
 }
 
 // GetServiceIntegrationFlinkExternalPostgresqlUserConfigInput is an input type that accepts GetServiceIntegrationFlinkExternalPostgresqlUserConfigArgs and GetServiceIntegrationFlinkExternalPostgresqlUserConfigOutput values.
@@ -20135,8 +18622,8 @@ type GetServiceIntegrationFlinkExternalPostgresqlUserConfigInput interface {
 }
 
 type GetServiceIntegrationFlinkExternalPostgresqlUserConfigArgs struct {
-	// Enum: `unspecified`. If stringtype is set to unspecified, parameters will be sent to the server as untyped values.
-	Stringtype pulumi.StringPtrInput `pulumi:"stringtype"`
+	// If stringtype is set to unspecified, parameters will be sent to the server as untyped values. The possible value is `unspecified`.
+	Stringtype pulumi.StringInput `pulumi:"stringtype"`
 }
 
 func (GetServiceIntegrationFlinkExternalPostgresqlUserConfigArgs) ElementType() reflect.Type {
@@ -20190,9 +18677,9 @@ func (o GetServiceIntegrationFlinkExternalPostgresqlUserConfigOutput) ToGetServi
 	return o
 }
 
-// Enum: `unspecified`. If stringtype is set to unspecified, parameters will be sent to the server as untyped values.
-func (o GetServiceIntegrationFlinkExternalPostgresqlUserConfigOutput) Stringtype() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationFlinkExternalPostgresqlUserConfig) *string { return v.Stringtype }).(pulumi.StringPtrOutput)
+// If stringtype is set to unspecified, parameters will be sent to the server as untyped values. The possible value is `unspecified`.
+func (o GetServiceIntegrationFlinkExternalPostgresqlUserConfigOutput) Stringtype() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServiceIntegrationFlinkExternalPostgresqlUserConfig) string { return v.Stringtype }).(pulumi.StringOutput)
 }
 
 type GetServiceIntegrationFlinkExternalPostgresqlUserConfigArrayOutput struct{ *pulumi.OutputState }
@@ -20315,14 +18802,14 @@ func (o GetServiceIntegrationKafkaConnectUserConfigArrayOutput) Index(i pulumi.I
 }
 
 type GetServiceIntegrationKafkaConnectUserConfigKafkaConnect struct {
-	// The name of the topic where connector and task configuration data are stored.This must be the same for all workers with the same group_id. Example: `__connect_configs`.
-	ConfigStorageTopic *string `pulumi:"configStorageTopic"`
+	// The name of the topic where connector and task configuration data are stored.This must be the same for all workers with the same `groupId`. Example: `__connect_configs`.
+	ConfigStorageTopic string `pulumi:"configStorageTopic"`
 	// A unique string that identifies the Connect cluster group this worker belongs to. Example: `connect`.
-	GroupId *string `pulumi:"groupId"`
-	// The name of the topic where connector and task configuration offsets are stored.This must be the same for all workers with the same group_id. Example: `__connect_offsets`.
-	OffsetStorageTopic *string `pulumi:"offsetStorageTopic"`
-	// The name of the topic where connector and task configuration status updates are stored.This must be the same for all workers with the same group_id. Example: `__connect_status`.
-	StatusStorageTopic *string `pulumi:"statusStorageTopic"`
+	GroupId string `pulumi:"groupId"`
+	// The name of the topic where connector and task configuration offsets are stored.This must be the same for all workers with the same `groupId`. Example: `__connect_offsets`.
+	OffsetStorageTopic string `pulumi:"offsetStorageTopic"`
+	// The name of the topic where connector and task configuration status updates are stored.This must be the same for all workers with the same `groupId`. Example: `__connect_status`.
+	StatusStorageTopic string `pulumi:"statusStorageTopic"`
 }
 
 // GetServiceIntegrationKafkaConnectUserConfigKafkaConnectInput is an input type that accepts GetServiceIntegrationKafkaConnectUserConfigKafkaConnectArgs and GetServiceIntegrationKafkaConnectUserConfigKafkaConnectOutput values.
@@ -20337,14 +18824,14 @@ type GetServiceIntegrationKafkaConnectUserConfigKafkaConnectInput interface {
 }
 
 type GetServiceIntegrationKafkaConnectUserConfigKafkaConnectArgs struct {
-	// The name of the topic where connector and task configuration data are stored.This must be the same for all workers with the same group_id. Example: `__connect_configs`.
-	ConfigStorageTopic pulumi.StringPtrInput `pulumi:"configStorageTopic"`
+	// The name of the topic where connector and task configuration data are stored.This must be the same for all workers with the same `groupId`. Example: `__connect_configs`.
+	ConfigStorageTopic pulumi.StringInput `pulumi:"configStorageTopic"`
 	// A unique string that identifies the Connect cluster group this worker belongs to. Example: `connect`.
-	GroupId pulumi.StringPtrInput `pulumi:"groupId"`
-	// The name of the topic where connector and task configuration offsets are stored.This must be the same for all workers with the same group_id. Example: `__connect_offsets`.
-	OffsetStorageTopic pulumi.StringPtrInput `pulumi:"offsetStorageTopic"`
-	// The name of the topic where connector and task configuration status updates are stored.This must be the same for all workers with the same group_id. Example: `__connect_status`.
-	StatusStorageTopic pulumi.StringPtrInput `pulumi:"statusStorageTopic"`
+	GroupId pulumi.StringInput `pulumi:"groupId"`
+	// The name of the topic where connector and task configuration offsets are stored.This must be the same for all workers with the same `groupId`. Example: `__connect_offsets`.
+	OffsetStorageTopic pulumi.StringInput `pulumi:"offsetStorageTopic"`
+	// The name of the topic where connector and task configuration status updates are stored.This must be the same for all workers with the same `groupId`. Example: `__connect_status`.
+	StatusStorageTopic pulumi.StringInput `pulumi:"statusStorageTopic"`
 }
 
 func (GetServiceIntegrationKafkaConnectUserConfigKafkaConnectArgs) ElementType() reflect.Type {
@@ -20424,24 +18911,24 @@ func (o GetServiceIntegrationKafkaConnectUserConfigKafkaConnectOutput) ToGetServ
 	}).(GetServiceIntegrationKafkaConnectUserConfigKafkaConnectPtrOutput)
 }
 
-// The name of the topic where connector and task configuration data are stored.This must be the same for all workers with the same group_id. Example: `__connect_configs`.
-func (o GetServiceIntegrationKafkaConnectUserConfigKafkaConnectOutput) ConfigStorageTopic() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationKafkaConnectUserConfigKafkaConnect) *string { return v.ConfigStorageTopic }).(pulumi.StringPtrOutput)
+// The name of the topic where connector and task configuration data are stored.This must be the same for all workers with the same `groupId`. Example: `__connect_configs`.
+func (o GetServiceIntegrationKafkaConnectUserConfigKafkaConnectOutput) ConfigStorageTopic() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServiceIntegrationKafkaConnectUserConfigKafkaConnect) string { return v.ConfigStorageTopic }).(pulumi.StringOutput)
 }
 
 // A unique string that identifies the Connect cluster group this worker belongs to. Example: `connect`.
-func (o GetServiceIntegrationKafkaConnectUserConfigKafkaConnectOutput) GroupId() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationKafkaConnectUserConfigKafkaConnect) *string { return v.GroupId }).(pulumi.StringPtrOutput)
+func (o GetServiceIntegrationKafkaConnectUserConfigKafkaConnectOutput) GroupId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServiceIntegrationKafkaConnectUserConfigKafkaConnect) string { return v.GroupId }).(pulumi.StringOutput)
 }
 
-// The name of the topic where connector and task configuration offsets are stored.This must be the same for all workers with the same group_id. Example: `__connect_offsets`.
-func (o GetServiceIntegrationKafkaConnectUserConfigKafkaConnectOutput) OffsetStorageTopic() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationKafkaConnectUserConfigKafkaConnect) *string { return v.OffsetStorageTopic }).(pulumi.StringPtrOutput)
+// The name of the topic where connector and task configuration offsets are stored.This must be the same for all workers with the same `groupId`. Example: `__connect_offsets`.
+func (o GetServiceIntegrationKafkaConnectUserConfigKafkaConnectOutput) OffsetStorageTopic() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServiceIntegrationKafkaConnectUserConfigKafkaConnect) string { return v.OffsetStorageTopic }).(pulumi.StringOutput)
 }
 
-// The name of the topic where connector and task configuration status updates are stored.This must be the same for all workers with the same group_id. Example: `__connect_status`.
-func (o GetServiceIntegrationKafkaConnectUserConfigKafkaConnectOutput) StatusStorageTopic() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationKafkaConnectUserConfigKafkaConnect) *string { return v.StatusStorageTopic }).(pulumi.StringPtrOutput)
+// The name of the topic where connector and task configuration status updates are stored.This must be the same for all workers with the same `groupId`. Example: `__connect_status`.
+func (o GetServiceIntegrationKafkaConnectUserConfigKafkaConnectOutput) StatusStorageTopic() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServiceIntegrationKafkaConnectUserConfigKafkaConnect) string { return v.StatusStorageTopic }).(pulumi.StringOutput)
 }
 
 type GetServiceIntegrationKafkaConnectUserConfigKafkaConnectPtrOutput struct{ *pulumi.OutputState }
@@ -20468,13 +18955,13 @@ func (o GetServiceIntegrationKafkaConnectUserConfigKafkaConnectPtrOutput) Elem()
 	}).(GetServiceIntegrationKafkaConnectUserConfigKafkaConnectOutput)
 }
 
-// The name of the topic where connector and task configuration data are stored.This must be the same for all workers with the same group_id. Example: `__connect_configs`.
+// The name of the topic where connector and task configuration data are stored.This must be the same for all workers with the same `groupId`. Example: `__connect_configs`.
 func (o GetServiceIntegrationKafkaConnectUserConfigKafkaConnectPtrOutput) ConfigStorageTopic() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *GetServiceIntegrationKafkaConnectUserConfigKafkaConnect) *string {
 		if v == nil {
 			return nil
 		}
-		return v.ConfigStorageTopic
+		return &v.ConfigStorageTopic
 	}).(pulumi.StringPtrOutput)
 }
 
@@ -20484,34 +18971,34 @@ func (o GetServiceIntegrationKafkaConnectUserConfigKafkaConnectPtrOutput) GroupI
 		if v == nil {
 			return nil
 		}
-		return v.GroupId
+		return &v.GroupId
 	}).(pulumi.StringPtrOutput)
 }
 
-// The name of the topic where connector and task configuration offsets are stored.This must be the same for all workers with the same group_id. Example: `__connect_offsets`.
+// The name of the topic where connector and task configuration offsets are stored.This must be the same for all workers with the same `groupId`. Example: `__connect_offsets`.
 func (o GetServiceIntegrationKafkaConnectUserConfigKafkaConnectPtrOutput) OffsetStorageTopic() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *GetServiceIntegrationKafkaConnectUserConfigKafkaConnect) *string {
 		if v == nil {
 			return nil
 		}
-		return v.OffsetStorageTopic
+		return &v.OffsetStorageTopic
 	}).(pulumi.StringPtrOutput)
 }
 
-// The name of the topic where connector and task configuration status updates are stored.This must be the same for all workers with the same group_id. Example: `__connect_status`.
+// The name of the topic where connector and task configuration status updates are stored.This must be the same for all workers with the same `groupId`. Example: `__connect_status`.
 func (o GetServiceIntegrationKafkaConnectUserConfigKafkaConnectPtrOutput) StatusStorageTopic() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *GetServiceIntegrationKafkaConnectUserConfigKafkaConnect) *string {
 		if v == nil {
 			return nil
 		}
-		return v.StatusStorageTopic
+		return &v.StatusStorageTopic
 	}).(pulumi.StringPtrOutput)
 }
 
 type GetServiceIntegrationKafkaLogsUserConfig struct {
 	// Topic name. Example: `mytopic`.
 	KafkaTopic string `pulumi:"kafkaTopic"`
-	// The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent.
+	// The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent. The possible values are `HOSTNAME`, `PRIORITY`, `REALTIME_TIMESTAMP`, `SYSTEMD_UNIT` and `serviceName`.
 	SelectedLogFields []string `pulumi:"selectedLogFields"`
 }
 
@@ -20529,7 +19016,7 @@ type GetServiceIntegrationKafkaLogsUserConfigInput interface {
 type GetServiceIntegrationKafkaLogsUserConfigArgs struct {
 	// Topic name. Example: `mytopic`.
 	KafkaTopic pulumi.StringInput `pulumi:"kafkaTopic"`
-	// The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent.
+	// The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent. The possible values are `HOSTNAME`, `PRIORITY`, `REALTIME_TIMESTAMP`, `SYSTEMD_UNIT` and `serviceName`.
 	SelectedLogFields pulumi.StringArrayInput `pulumi:"selectedLogFields"`
 }
 
@@ -20589,7 +19076,7 @@ func (o GetServiceIntegrationKafkaLogsUserConfigOutput) KafkaTopic() pulumi.Stri
 	return o.ApplyT(func(v GetServiceIntegrationKafkaLogsUserConfig) string { return v.KafkaTopic }).(pulumi.StringOutput)
 }
 
-// The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent.
+// The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent. The possible values are `HOSTNAME`, `PRIORITY`, `REALTIME_TIMESTAMP`, `SYSTEMD_UNIT` and `serviceName`.
 func (o GetServiceIntegrationKafkaLogsUserConfigOutput) SelectedLogFields() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetServiceIntegrationKafkaLogsUserConfig) []string { return v.SelectedLogFields }).(pulumi.StringArrayOutput)
 }
@@ -20616,7 +19103,7 @@ func (o GetServiceIntegrationKafkaLogsUserConfigArrayOutput) Index(i pulumi.IntI
 
 type GetServiceIntegrationKafkaMirrormakerUserConfig struct {
 	// The alias under which the Kafka cluster is known to MirrorMaker. Can contain the following symbols: ASCII alphanumerics, `.`, `_`, and `-`. Example: `kafka-abc`.
-	ClusterAlias *string `pulumi:"clusterAlias"`
+	ClusterAlias string `pulumi:"clusterAlias"`
 	// Kafka MirrorMaker configuration values
 	KafkaMirrormaker *GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormaker `pulumi:"kafkaMirrormaker"`
 }
@@ -20634,7 +19121,7 @@ type GetServiceIntegrationKafkaMirrormakerUserConfigInput interface {
 
 type GetServiceIntegrationKafkaMirrormakerUserConfigArgs struct {
 	// The alias under which the Kafka cluster is known to MirrorMaker. Can contain the following symbols: ASCII alphanumerics, `.`, `_`, and `-`. Example: `kafka-abc`.
-	ClusterAlias pulumi.StringPtrInput `pulumi:"clusterAlias"`
+	ClusterAlias pulumi.StringInput `pulumi:"clusterAlias"`
 	// Kafka MirrorMaker configuration values
 	KafkaMirrormaker GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerPtrInput `pulumi:"kafkaMirrormaker"`
 }
@@ -20691,8 +19178,8 @@ func (o GetServiceIntegrationKafkaMirrormakerUserConfigOutput) ToGetServiceInteg
 }
 
 // The alias under which the Kafka cluster is known to MirrorMaker. Can contain the following symbols: ASCII alphanumerics, `.`, `_`, and `-`. Example: `kafka-abc`.
-func (o GetServiceIntegrationKafkaMirrormakerUserConfigOutput) ClusterAlias() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationKafkaMirrormakerUserConfig) *string { return v.ClusterAlias }).(pulumi.StringPtrOutput)
+func (o GetServiceIntegrationKafkaMirrormakerUserConfigOutput) ClusterAlias() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServiceIntegrationKafkaMirrormakerUserConfig) string { return v.ClusterAlias }).(pulumi.StringOutput)
 }
 
 // Kafka MirrorMaker configuration values
@@ -20723,36 +19210,36 @@ func (o GetServiceIntegrationKafkaMirrormakerUserConfigArrayOutput) Index(i pulu
 }
 
 type GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormaker struct {
-	// Enum: `earliest`, `latest`. Set where consumer starts to consume data. Value `earliest`: Start replication from the earliest offset. Value `latest`: Start replication from the latest offset. Default is `earliest`.
-	ConsumerAutoOffsetReset *string `pulumi:"consumerAutoOffsetReset"`
+	// Set where consumer starts to consume data. Value `earliest`: Start replication from the earliest offset. Value `latest`: Start replication from the latest offset. Default is `earliest`. The possible values are `earliest` and `latest`.
+	ConsumerAutoOffsetReset string `pulumi:"consumerAutoOffsetReset"`
 	// The maximum amount of data the server should return for a fetch request. Default is `52428800` (50MiB).
-	ConsumerFetchMaxBytes *int `pulumi:"consumerFetchMaxBytes"`
+	ConsumerFetchMaxBytes int `pulumi:"consumerFetchMaxBytes"`
 	// The maximum amount of time the server will block before answering the fetch request if there isn't sufficient data to immediately satisfy `consumerFetchMinBytes`. Default is `500`.
-	ConsumerFetchMaxWaitMs *int `pulumi:"consumerFetchMaxWaitMs"`
+	ConsumerFetchMaxWaitMs int `pulumi:"consumerFetchMaxWaitMs"`
 	// The minimum amount of data the server should return for a fetch request. Default is `1`. Example: `1024`.
-	ConsumerFetchMinBytes *int `pulumi:"consumerFetchMinBytes"`
+	ConsumerFetchMinBytes int `pulumi:"consumerFetchMinBytes"`
 	// The maximum amount of data per partition the server will return. Default is `1048576` (1MiB).
-	ConsumerMaxPartitionFetchBytes *int `pulumi:"consumerMaxPartitionFetchBytes"`
-	// Set consumer max.poll.records. Default is `500`.
-	ConsumerMaxPollRecords *int `pulumi:"consumerMaxPollRecords"`
-	// The size of the TCP receive buffer (SO_RCVBUF) to use when reading data. Default is `65536` (64KiB). `-1` uses the OS default.
-	ConsumerReceiveBufferBytes *int `pulumi:"consumerReceiveBufferBytes"`
+	ConsumerMaxPartitionFetchBytes int `pulumi:"consumerMaxPartitionFetchBytes"`
+	// Set consumer `max.poll.records`. Default is `500`.
+	ConsumerMaxPollRecords int `pulumi:"consumerMaxPollRecords"`
+	// The size of the TCP receive buffer (`SO_RCVBUF`) to use when reading data. Default is `65536` (64KiB). `-1` uses the OS default.
+	ConsumerReceiveBufferBytes int `pulumi:"consumerReceiveBufferBytes"`
 	// The maximum time the client will wait for a response to a request. Default is `30000` (30s).
-	ConsumerRequestTimeoutMs *int `pulumi:"consumerRequestTimeoutMs"`
+	ConsumerRequestTimeoutMs int `pulumi:"consumerRequestTimeoutMs"`
 	// The batch size in bytes producer will attempt to collect before publishing to broker. Default is `16384` (16KiB).
-	ProducerBatchSize *int `pulumi:"producerBatchSize"`
+	ProducerBatchSize int `pulumi:"producerBatchSize"`
 	// The amount of bytes producer can use for buffering data before publishing to broker. Default is `33554432` (32MiB).
-	ProducerBufferMemory *int `pulumi:"producerBufferMemory"`
-	// Enum: `gzip`, `lz4`, `none`, `snappy`, `zstd`. Specify the default compression type for producers. This configuration accepts the standard compression codecs (`gzip`, `snappy`, `lz4`, `zstd`). It additionally accepts `none` which is the default and equivalent to no compression.
-	ProducerCompressionType *string `pulumi:"producerCompressionType"`
+	ProducerBufferMemory int `pulumi:"producerBufferMemory"`
+	// Specify the default compression type for producers. This configuration accepts the standard compression codecs (`gzip`, `snappy`, `lz4`, `zstd`). It additionally accepts `none` which is the default and equivalent to no compression. The possible values are `gzip`, `lz4`, `none`, `snappy` and `zstd`.
+	ProducerCompressionType string `pulumi:"producerCompressionType"`
 	// The linger time (ms) for waiting new data to arrive for publishing. Default is `0`. Example: `100`.
-	ProducerLingerMs *int `pulumi:"producerLingerMs"`
+	ProducerLingerMs int `pulumi:"producerLingerMs"`
 	// The maximum request size in bytes. Default is `1048576` (1MiB).
-	ProducerMaxRequestSize *int `pulumi:"producerMaxRequestSize"`
+	ProducerMaxRequestSize int `pulumi:"producerMaxRequestSize"`
 	// The maximum time the client will wait for a response to a request. Default is `30000` (30s).
-	ProducerRequestTimeoutMs *int `pulumi:"producerRequestTimeoutMs"`
-	// The size of the TCP send buffer (SO_SNDBUF) to use when sending data. Default is `131072` (128KiB). `-1` uses the OS default.
-	ProducerSendBufferBytes *int `pulumi:"producerSendBufferBytes"`
+	ProducerRequestTimeoutMs int `pulumi:"producerRequestTimeoutMs"`
+	// The size of the TCP send buffer (`SO_SNDBUF`) to use when sending data. Default is `131072` (128KiB). `-1` uses the OS default.
+	ProducerSendBufferBytes int `pulumi:"producerSendBufferBytes"`
 }
 
 // GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerInput is an input type that accepts GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerArgs and GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerOutput values.
@@ -20767,36 +19254,36 @@ type GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerInput interf
 }
 
 type GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerArgs struct {
-	// Enum: `earliest`, `latest`. Set where consumer starts to consume data. Value `earliest`: Start replication from the earliest offset. Value `latest`: Start replication from the latest offset. Default is `earliest`.
-	ConsumerAutoOffsetReset pulumi.StringPtrInput `pulumi:"consumerAutoOffsetReset"`
+	// Set where consumer starts to consume data. Value `earliest`: Start replication from the earliest offset. Value `latest`: Start replication from the latest offset. Default is `earliest`. The possible values are `earliest` and `latest`.
+	ConsumerAutoOffsetReset pulumi.StringInput `pulumi:"consumerAutoOffsetReset"`
 	// The maximum amount of data the server should return for a fetch request. Default is `52428800` (50MiB).
-	ConsumerFetchMaxBytes pulumi.IntPtrInput `pulumi:"consumerFetchMaxBytes"`
+	ConsumerFetchMaxBytes pulumi.IntInput `pulumi:"consumerFetchMaxBytes"`
 	// The maximum amount of time the server will block before answering the fetch request if there isn't sufficient data to immediately satisfy `consumerFetchMinBytes`. Default is `500`.
-	ConsumerFetchMaxWaitMs pulumi.IntPtrInput `pulumi:"consumerFetchMaxWaitMs"`
+	ConsumerFetchMaxWaitMs pulumi.IntInput `pulumi:"consumerFetchMaxWaitMs"`
 	// The minimum amount of data the server should return for a fetch request. Default is `1`. Example: `1024`.
-	ConsumerFetchMinBytes pulumi.IntPtrInput `pulumi:"consumerFetchMinBytes"`
+	ConsumerFetchMinBytes pulumi.IntInput `pulumi:"consumerFetchMinBytes"`
 	// The maximum amount of data per partition the server will return. Default is `1048576` (1MiB).
-	ConsumerMaxPartitionFetchBytes pulumi.IntPtrInput `pulumi:"consumerMaxPartitionFetchBytes"`
-	// Set consumer max.poll.records. Default is `500`.
-	ConsumerMaxPollRecords pulumi.IntPtrInput `pulumi:"consumerMaxPollRecords"`
-	// The size of the TCP receive buffer (SO_RCVBUF) to use when reading data. Default is `65536` (64KiB). `-1` uses the OS default.
-	ConsumerReceiveBufferBytes pulumi.IntPtrInput `pulumi:"consumerReceiveBufferBytes"`
+	ConsumerMaxPartitionFetchBytes pulumi.IntInput `pulumi:"consumerMaxPartitionFetchBytes"`
+	// Set consumer `max.poll.records`. Default is `500`.
+	ConsumerMaxPollRecords pulumi.IntInput `pulumi:"consumerMaxPollRecords"`
+	// The size of the TCP receive buffer (`SO_RCVBUF`) to use when reading data. Default is `65536` (64KiB). `-1` uses the OS default.
+	ConsumerReceiveBufferBytes pulumi.IntInput `pulumi:"consumerReceiveBufferBytes"`
 	// The maximum time the client will wait for a response to a request. Default is `30000` (30s).
-	ConsumerRequestTimeoutMs pulumi.IntPtrInput `pulumi:"consumerRequestTimeoutMs"`
+	ConsumerRequestTimeoutMs pulumi.IntInput `pulumi:"consumerRequestTimeoutMs"`
 	// The batch size in bytes producer will attempt to collect before publishing to broker. Default is `16384` (16KiB).
-	ProducerBatchSize pulumi.IntPtrInput `pulumi:"producerBatchSize"`
+	ProducerBatchSize pulumi.IntInput `pulumi:"producerBatchSize"`
 	// The amount of bytes producer can use for buffering data before publishing to broker. Default is `33554432` (32MiB).
-	ProducerBufferMemory pulumi.IntPtrInput `pulumi:"producerBufferMemory"`
-	// Enum: `gzip`, `lz4`, `none`, `snappy`, `zstd`. Specify the default compression type for producers. This configuration accepts the standard compression codecs (`gzip`, `snappy`, `lz4`, `zstd`). It additionally accepts `none` which is the default and equivalent to no compression.
-	ProducerCompressionType pulumi.StringPtrInput `pulumi:"producerCompressionType"`
+	ProducerBufferMemory pulumi.IntInput `pulumi:"producerBufferMemory"`
+	// Specify the default compression type for producers. This configuration accepts the standard compression codecs (`gzip`, `snappy`, `lz4`, `zstd`). It additionally accepts `none` which is the default and equivalent to no compression. The possible values are `gzip`, `lz4`, `none`, `snappy` and `zstd`.
+	ProducerCompressionType pulumi.StringInput `pulumi:"producerCompressionType"`
 	// The linger time (ms) for waiting new data to arrive for publishing. Default is `0`. Example: `100`.
-	ProducerLingerMs pulumi.IntPtrInput `pulumi:"producerLingerMs"`
+	ProducerLingerMs pulumi.IntInput `pulumi:"producerLingerMs"`
 	// The maximum request size in bytes. Default is `1048576` (1MiB).
-	ProducerMaxRequestSize pulumi.IntPtrInput `pulumi:"producerMaxRequestSize"`
+	ProducerMaxRequestSize pulumi.IntInput `pulumi:"producerMaxRequestSize"`
 	// The maximum time the client will wait for a response to a request. Default is `30000` (30s).
-	ProducerRequestTimeoutMs pulumi.IntPtrInput `pulumi:"producerRequestTimeoutMs"`
-	// The size of the TCP send buffer (SO_SNDBUF) to use when sending data. Default is `131072` (128KiB). `-1` uses the OS default.
-	ProducerSendBufferBytes pulumi.IntPtrInput `pulumi:"producerSendBufferBytes"`
+	ProducerRequestTimeoutMs pulumi.IntInput `pulumi:"producerRequestTimeoutMs"`
+	// The size of the TCP send buffer (`SO_SNDBUF`) to use when sending data. Default is `131072` (128KiB). `-1` uses the OS default.
+	ProducerSendBufferBytes pulumi.IntInput `pulumi:"producerSendBufferBytes"`
 }
 
 func (GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerArgs) ElementType() reflect.Type {
@@ -20876,109 +19363,107 @@ func (o GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerOutput) T
 	}).(GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerPtrOutput)
 }
 
-// Enum: `earliest`, `latest`. Set where consumer starts to consume data. Value `earliest`: Start replication from the earliest offset. Value `latest`: Start replication from the latest offset. Default is `earliest`.
-func (o GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerOutput) ConsumerAutoOffsetReset() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormaker) *string {
+// Set where consumer starts to consume data. Value `earliest`: Start replication from the earliest offset. Value `latest`: Start replication from the latest offset. Default is `earliest`. The possible values are `earliest` and `latest`.
+func (o GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerOutput) ConsumerAutoOffsetReset() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormaker) string {
 		return v.ConsumerAutoOffsetReset
-	}).(pulumi.StringPtrOutput)
+	}).(pulumi.StringOutput)
 }
 
 // The maximum amount of data the server should return for a fetch request. Default is `52428800` (50MiB).
-func (o GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerOutput) ConsumerFetchMaxBytes() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormaker) *int {
+func (o GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerOutput) ConsumerFetchMaxBytes() pulumi.IntOutput {
+	return o.ApplyT(func(v GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormaker) int {
 		return v.ConsumerFetchMaxBytes
-	}).(pulumi.IntPtrOutput)
+	}).(pulumi.IntOutput)
 }
 
 // The maximum amount of time the server will block before answering the fetch request if there isn't sufficient data to immediately satisfy `consumerFetchMinBytes`. Default is `500`.
-func (o GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerOutput) ConsumerFetchMaxWaitMs() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormaker) *int {
+func (o GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerOutput) ConsumerFetchMaxWaitMs() pulumi.IntOutput {
+	return o.ApplyT(func(v GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormaker) int {
 		return v.ConsumerFetchMaxWaitMs
-	}).(pulumi.IntPtrOutput)
+	}).(pulumi.IntOutput)
 }
 
 // The minimum amount of data the server should return for a fetch request. Default is `1`. Example: `1024`.
-func (o GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerOutput) ConsumerFetchMinBytes() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormaker) *int {
+func (o GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerOutput) ConsumerFetchMinBytes() pulumi.IntOutput {
+	return o.ApplyT(func(v GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormaker) int {
 		return v.ConsumerFetchMinBytes
-	}).(pulumi.IntPtrOutput)
+	}).(pulumi.IntOutput)
 }
 
 // The maximum amount of data per partition the server will return. Default is `1048576` (1MiB).
-func (o GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerOutput) ConsumerMaxPartitionFetchBytes() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormaker) *int {
+func (o GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerOutput) ConsumerMaxPartitionFetchBytes() pulumi.IntOutput {
+	return o.ApplyT(func(v GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormaker) int {
 		return v.ConsumerMaxPartitionFetchBytes
-	}).(pulumi.IntPtrOutput)
+	}).(pulumi.IntOutput)
 }
 
-// Set consumer max.poll.records. Default is `500`.
-func (o GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerOutput) ConsumerMaxPollRecords() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormaker) *int {
+// Set consumer `max.poll.records`. Default is `500`.
+func (o GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerOutput) ConsumerMaxPollRecords() pulumi.IntOutput {
+	return o.ApplyT(func(v GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormaker) int {
 		return v.ConsumerMaxPollRecords
-	}).(pulumi.IntPtrOutput)
+	}).(pulumi.IntOutput)
 }
 
-// The size of the TCP receive buffer (SO_RCVBUF) to use when reading data. Default is `65536` (64KiB). `-1` uses the OS default.
-func (o GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerOutput) ConsumerReceiveBufferBytes() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormaker) *int {
+// The size of the TCP receive buffer (`SO_RCVBUF`) to use when reading data. Default is `65536` (64KiB). `-1` uses the OS default.
+func (o GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerOutput) ConsumerReceiveBufferBytes() pulumi.IntOutput {
+	return o.ApplyT(func(v GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormaker) int {
 		return v.ConsumerReceiveBufferBytes
-	}).(pulumi.IntPtrOutput)
+	}).(pulumi.IntOutput)
 }
 
 // The maximum time the client will wait for a response to a request. Default is `30000` (30s).
-func (o GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerOutput) ConsumerRequestTimeoutMs() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormaker) *int {
+func (o GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerOutput) ConsumerRequestTimeoutMs() pulumi.IntOutput {
+	return o.ApplyT(func(v GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormaker) int {
 		return v.ConsumerRequestTimeoutMs
-	}).(pulumi.IntPtrOutput)
+	}).(pulumi.IntOutput)
 }
 
 // The batch size in bytes producer will attempt to collect before publishing to broker. Default is `16384` (16KiB).
-func (o GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerOutput) ProducerBatchSize() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormaker) *int {
+func (o GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerOutput) ProducerBatchSize() pulumi.IntOutput {
+	return o.ApplyT(func(v GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormaker) int {
 		return v.ProducerBatchSize
-	}).(pulumi.IntPtrOutput)
+	}).(pulumi.IntOutput)
 }
 
 // The amount of bytes producer can use for buffering data before publishing to broker. Default is `33554432` (32MiB).
-func (o GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerOutput) ProducerBufferMemory() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormaker) *int {
+func (o GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerOutput) ProducerBufferMemory() pulumi.IntOutput {
+	return o.ApplyT(func(v GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormaker) int {
 		return v.ProducerBufferMemory
-	}).(pulumi.IntPtrOutput)
+	}).(pulumi.IntOutput)
 }
 
-// Enum: `gzip`, `lz4`, `none`, `snappy`, `zstd`. Specify the default compression type for producers. This configuration accepts the standard compression codecs (`gzip`, `snappy`, `lz4`, `zstd`). It additionally accepts `none` which is the default and equivalent to no compression.
-func (o GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerOutput) ProducerCompressionType() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormaker) *string {
+// Specify the default compression type for producers. This configuration accepts the standard compression codecs (`gzip`, `snappy`, `lz4`, `zstd`). It additionally accepts `none` which is the default and equivalent to no compression. The possible values are `gzip`, `lz4`, `none`, `snappy` and `zstd`.
+func (o GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerOutput) ProducerCompressionType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormaker) string {
 		return v.ProducerCompressionType
-	}).(pulumi.StringPtrOutput)
+	}).(pulumi.StringOutput)
 }
 
 // The linger time (ms) for waiting new data to arrive for publishing. Default is `0`. Example: `100`.
-func (o GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerOutput) ProducerLingerMs() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormaker) *int {
-		return v.ProducerLingerMs
-	}).(pulumi.IntPtrOutput)
+func (o GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerOutput) ProducerLingerMs() pulumi.IntOutput {
+	return o.ApplyT(func(v GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormaker) int { return v.ProducerLingerMs }).(pulumi.IntOutput)
 }
 
 // The maximum request size in bytes. Default is `1048576` (1MiB).
-func (o GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerOutput) ProducerMaxRequestSize() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormaker) *int {
+func (o GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerOutput) ProducerMaxRequestSize() pulumi.IntOutput {
+	return o.ApplyT(func(v GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormaker) int {
 		return v.ProducerMaxRequestSize
-	}).(pulumi.IntPtrOutput)
+	}).(pulumi.IntOutput)
 }
 
 // The maximum time the client will wait for a response to a request. Default is `30000` (30s).
-func (o GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerOutput) ProducerRequestTimeoutMs() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormaker) *int {
+func (o GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerOutput) ProducerRequestTimeoutMs() pulumi.IntOutput {
+	return o.ApplyT(func(v GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormaker) int {
 		return v.ProducerRequestTimeoutMs
-	}).(pulumi.IntPtrOutput)
+	}).(pulumi.IntOutput)
 }
 
-// The size of the TCP send buffer (SO_SNDBUF) to use when sending data. Default is `131072` (128KiB). `-1` uses the OS default.
-func (o GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerOutput) ProducerSendBufferBytes() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormaker) *int {
+// The size of the TCP send buffer (`SO_SNDBUF`) to use when sending data. Default is `131072` (128KiB). `-1` uses the OS default.
+func (o GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerOutput) ProducerSendBufferBytes() pulumi.IntOutput {
+	return o.ApplyT(func(v GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormaker) int {
 		return v.ProducerSendBufferBytes
-	}).(pulumi.IntPtrOutput)
+	}).(pulumi.IntOutput)
 }
 
 type GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerPtrOutput struct{ *pulumi.OutputState }
@@ -21005,13 +19490,13 @@ func (o GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerPtrOutput
 	}).(GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerOutput)
 }
 
-// Enum: `earliest`, `latest`. Set where consumer starts to consume data. Value `earliest`: Start replication from the earliest offset. Value `latest`: Start replication from the latest offset. Default is `earliest`.
+// Set where consumer starts to consume data. Value `earliest`: Start replication from the earliest offset. Value `latest`: Start replication from the latest offset. Default is `earliest`. The possible values are `earliest` and `latest`.
 func (o GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerPtrOutput) ConsumerAutoOffsetReset() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormaker) *string {
 		if v == nil {
 			return nil
 		}
-		return v.ConsumerAutoOffsetReset
+		return &v.ConsumerAutoOffsetReset
 	}).(pulumi.StringPtrOutput)
 }
 
@@ -21021,7 +19506,7 @@ func (o GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerPtrOutput
 		if v == nil {
 			return nil
 		}
-		return v.ConsumerFetchMaxBytes
+		return &v.ConsumerFetchMaxBytes
 	}).(pulumi.IntPtrOutput)
 }
 
@@ -21031,7 +19516,7 @@ func (o GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerPtrOutput
 		if v == nil {
 			return nil
 		}
-		return v.ConsumerFetchMaxWaitMs
+		return &v.ConsumerFetchMaxWaitMs
 	}).(pulumi.IntPtrOutput)
 }
 
@@ -21041,7 +19526,7 @@ func (o GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerPtrOutput
 		if v == nil {
 			return nil
 		}
-		return v.ConsumerFetchMinBytes
+		return &v.ConsumerFetchMinBytes
 	}).(pulumi.IntPtrOutput)
 }
 
@@ -21051,27 +19536,27 @@ func (o GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerPtrOutput
 		if v == nil {
 			return nil
 		}
-		return v.ConsumerMaxPartitionFetchBytes
+		return &v.ConsumerMaxPartitionFetchBytes
 	}).(pulumi.IntPtrOutput)
 }
 
-// Set consumer max.poll.records. Default is `500`.
+// Set consumer `max.poll.records`. Default is `500`.
 func (o GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerPtrOutput) ConsumerMaxPollRecords() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormaker) *int {
 		if v == nil {
 			return nil
 		}
-		return v.ConsumerMaxPollRecords
+		return &v.ConsumerMaxPollRecords
 	}).(pulumi.IntPtrOutput)
 }
 
-// The size of the TCP receive buffer (SO_RCVBUF) to use when reading data. Default is `65536` (64KiB). `-1` uses the OS default.
+// The size of the TCP receive buffer (`SO_RCVBUF`) to use when reading data. Default is `65536` (64KiB). `-1` uses the OS default.
 func (o GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerPtrOutput) ConsumerReceiveBufferBytes() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormaker) *int {
 		if v == nil {
 			return nil
 		}
-		return v.ConsumerReceiveBufferBytes
+		return &v.ConsumerReceiveBufferBytes
 	}).(pulumi.IntPtrOutput)
 }
 
@@ -21081,7 +19566,7 @@ func (o GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerPtrOutput
 		if v == nil {
 			return nil
 		}
-		return v.ConsumerRequestTimeoutMs
+		return &v.ConsumerRequestTimeoutMs
 	}).(pulumi.IntPtrOutput)
 }
 
@@ -21091,7 +19576,7 @@ func (o GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerPtrOutput
 		if v == nil {
 			return nil
 		}
-		return v.ProducerBatchSize
+		return &v.ProducerBatchSize
 	}).(pulumi.IntPtrOutput)
 }
 
@@ -21101,17 +19586,17 @@ func (o GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerPtrOutput
 		if v == nil {
 			return nil
 		}
-		return v.ProducerBufferMemory
+		return &v.ProducerBufferMemory
 	}).(pulumi.IntPtrOutput)
 }
 
-// Enum: `gzip`, `lz4`, `none`, `snappy`, `zstd`. Specify the default compression type for producers. This configuration accepts the standard compression codecs (`gzip`, `snappy`, `lz4`, `zstd`). It additionally accepts `none` which is the default and equivalent to no compression.
+// Specify the default compression type for producers. This configuration accepts the standard compression codecs (`gzip`, `snappy`, `lz4`, `zstd`). It additionally accepts `none` which is the default and equivalent to no compression. The possible values are `gzip`, `lz4`, `none`, `snappy` and `zstd`.
 func (o GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerPtrOutput) ProducerCompressionType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormaker) *string {
 		if v == nil {
 			return nil
 		}
-		return v.ProducerCompressionType
+		return &v.ProducerCompressionType
 	}).(pulumi.StringPtrOutput)
 }
 
@@ -21121,7 +19606,7 @@ func (o GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerPtrOutput
 		if v == nil {
 			return nil
 		}
-		return v.ProducerLingerMs
+		return &v.ProducerLingerMs
 	}).(pulumi.IntPtrOutput)
 }
 
@@ -21131,7 +19616,7 @@ func (o GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerPtrOutput
 		if v == nil {
 			return nil
 		}
-		return v.ProducerMaxRequestSize
+		return &v.ProducerMaxRequestSize
 	}).(pulumi.IntPtrOutput)
 }
 
@@ -21141,26 +19626,26 @@ func (o GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerPtrOutput
 		if v == nil {
 			return nil
 		}
-		return v.ProducerRequestTimeoutMs
+		return &v.ProducerRequestTimeoutMs
 	}).(pulumi.IntPtrOutput)
 }
 
-// The size of the TCP send buffer (SO_SNDBUF) to use when sending data. Default is `131072` (128KiB). `-1` uses the OS default.
+// The size of the TCP send buffer (`SO_SNDBUF`) to use when sending data. Default is `131072` (128KiB). `-1` uses the OS default.
 func (o GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormakerPtrOutput) ProducerSendBufferBytes() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *GetServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormaker) *int {
 		if v == nil {
 			return nil
 		}
-		return v.ProducerSendBufferBytes
+		return &v.ProducerSendBufferBytes
 	}).(pulumi.IntPtrOutput)
 }
 
 type GetServiceIntegrationLogsUserConfig struct {
-	// Elasticsearch index retention limit. Default: `3`.
-	ElasticsearchIndexDaysMax *int `pulumi:"elasticsearchIndexDaysMax"`
-	// Elasticsearch index prefix. Default: `logs`.
-	ElasticsearchIndexPrefix *string `pulumi:"elasticsearchIndexPrefix"`
-	// The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent.
+	// Elasticsearch index retention limit. The default value is `3`.
+	ElasticsearchIndexDaysMax int `pulumi:"elasticsearchIndexDaysMax"`
+	// Elasticsearch index prefix. The default value is `logs`.
+	ElasticsearchIndexPrefix string `pulumi:"elasticsearchIndexPrefix"`
+	// The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent. The possible values are `HOSTNAME`, `PRIORITY`, `REALTIME_TIMESTAMP`, `SYSTEMD_UNIT` and `serviceName`.
 	SelectedLogFields []string `pulumi:"selectedLogFields"`
 }
 
@@ -21176,11 +19661,11 @@ type GetServiceIntegrationLogsUserConfigInput interface {
 }
 
 type GetServiceIntegrationLogsUserConfigArgs struct {
-	// Elasticsearch index retention limit. Default: `3`.
-	ElasticsearchIndexDaysMax pulumi.IntPtrInput `pulumi:"elasticsearchIndexDaysMax"`
-	// Elasticsearch index prefix. Default: `logs`.
-	ElasticsearchIndexPrefix pulumi.StringPtrInput `pulumi:"elasticsearchIndexPrefix"`
-	// The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent.
+	// Elasticsearch index retention limit. The default value is `3`.
+	ElasticsearchIndexDaysMax pulumi.IntInput `pulumi:"elasticsearchIndexDaysMax"`
+	// Elasticsearch index prefix. The default value is `logs`.
+	ElasticsearchIndexPrefix pulumi.StringInput `pulumi:"elasticsearchIndexPrefix"`
+	// The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent. The possible values are `HOSTNAME`, `PRIORITY`, `REALTIME_TIMESTAMP`, `SYSTEMD_UNIT` and `serviceName`.
 	SelectedLogFields pulumi.StringArrayInput `pulumi:"selectedLogFields"`
 }
 
@@ -21235,17 +19720,17 @@ func (o GetServiceIntegrationLogsUserConfigOutput) ToGetServiceIntegrationLogsUs
 	return o
 }
 
-// Elasticsearch index retention limit. Default: `3`.
-func (o GetServiceIntegrationLogsUserConfigOutput) ElasticsearchIndexDaysMax() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationLogsUserConfig) *int { return v.ElasticsearchIndexDaysMax }).(pulumi.IntPtrOutput)
+// Elasticsearch index retention limit. The default value is `3`.
+func (o GetServiceIntegrationLogsUserConfigOutput) ElasticsearchIndexDaysMax() pulumi.IntOutput {
+	return o.ApplyT(func(v GetServiceIntegrationLogsUserConfig) int { return v.ElasticsearchIndexDaysMax }).(pulumi.IntOutput)
 }
 
-// Elasticsearch index prefix. Default: `logs`.
-func (o GetServiceIntegrationLogsUserConfigOutput) ElasticsearchIndexPrefix() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationLogsUserConfig) *string { return v.ElasticsearchIndexPrefix }).(pulumi.StringPtrOutput)
+// Elasticsearch index prefix. The default value is `logs`.
+func (o GetServiceIntegrationLogsUserConfigOutput) ElasticsearchIndexPrefix() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServiceIntegrationLogsUserConfig) string { return v.ElasticsearchIndexPrefix }).(pulumi.StringOutput)
 }
 
-// The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent.
+// The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent. The possible values are `HOSTNAME`, `PRIORITY`, `REALTIME_TIMESTAMP`, `SYSTEMD_UNIT` and `serviceName`.
 func (o GetServiceIntegrationLogsUserConfigOutput) SelectedLogFields() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetServiceIntegrationLogsUserConfig) []string { return v.SelectedLogFields }).(pulumi.StringArrayOutput)
 }
@@ -21272,15 +19757,15 @@ func (o GetServiceIntegrationLogsUserConfigArrayOutput) Index(i pulumi.IntInput)
 
 type GetServiceIntegrationMetricsUserConfig struct {
 	// Name of the database where to store metric datapoints. Only affects PostgreSQL destinations. Defaults to `metrics`. Note that this must be the same for all metrics integrations that write data to the same PostgreSQL service.
-	Database *string `pulumi:"database"`
+	Database string `pulumi:"database"`
 	// Number of days to keep old metrics. Only affects PostgreSQL destinations. Set to 0 for no automatic cleanup. Defaults to 30 days.
-	RetentionDays *int `pulumi:"retentionDays"`
+	RetentionDays int `pulumi:"retentionDays"`
 	// Name of a user that can be used to read metrics. This will be used for Grafana integration (if enabled) to prevent Grafana users from making undesired changes. Only affects PostgreSQL destinations. Defaults to `metricsReader`. Note that this must be the same for all metrics integrations that write data to the same PostgreSQL service.
-	RoUsername *string `pulumi:"roUsername"`
+	RoUsername string `pulumi:"roUsername"`
 	// Configuration options for metrics where source service is MySQL
 	SourceMysql *GetServiceIntegrationMetricsUserConfigSourceMysql `pulumi:"sourceMysql"`
 	// Name of the user used to write metrics. Only affects PostgreSQL destinations. Defaults to `metricsWriter`. Note that this must be the same for all metrics integrations that write data to the same PostgreSQL service.
-	Username *string `pulumi:"username"`
+	Username string `pulumi:"username"`
 }
 
 // GetServiceIntegrationMetricsUserConfigInput is an input type that accepts GetServiceIntegrationMetricsUserConfigArgs and GetServiceIntegrationMetricsUserConfigOutput values.
@@ -21296,15 +19781,15 @@ type GetServiceIntegrationMetricsUserConfigInput interface {
 
 type GetServiceIntegrationMetricsUserConfigArgs struct {
 	// Name of the database where to store metric datapoints. Only affects PostgreSQL destinations. Defaults to `metrics`. Note that this must be the same for all metrics integrations that write data to the same PostgreSQL service.
-	Database pulumi.StringPtrInput `pulumi:"database"`
+	Database pulumi.StringInput `pulumi:"database"`
 	// Number of days to keep old metrics. Only affects PostgreSQL destinations. Set to 0 for no automatic cleanup. Defaults to 30 days.
-	RetentionDays pulumi.IntPtrInput `pulumi:"retentionDays"`
+	RetentionDays pulumi.IntInput `pulumi:"retentionDays"`
 	// Name of a user that can be used to read metrics. This will be used for Grafana integration (if enabled) to prevent Grafana users from making undesired changes. Only affects PostgreSQL destinations. Defaults to `metricsReader`. Note that this must be the same for all metrics integrations that write data to the same PostgreSQL service.
-	RoUsername pulumi.StringPtrInput `pulumi:"roUsername"`
+	RoUsername pulumi.StringInput `pulumi:"roUsername"`
 	// Configuration options for metrics where source service is MySQL
 	SourceMysql GetServiceIntegrationMetricsUserConfigSourceMysqlPtrInput `pulumi:"sourceMysql"`
 	// Name of the user used to write metrics. Only affects PostgreSQL destinations. Defaults to `metricsWriter`. Note that this must be the same for all metrics integrations that write data to the same PostgreSQL service.
-	Username pulumi.StringPtrInput `pulumi:"username"`
+	Username pulumi.StringInput `pulumi:"username"`
 }
 
 func (GetServiceIntegrationMetricsUserConfigArgs) ElementType() reflect.Type {
@@ -21359,18 +19844,18 @@ func (o GetServiceIntegrationMetricsUserConfigOutput) ToGetServiceIntegrationMet
 }
 
 // Name of the database where to store metric datapoints. Only affects PostgreSQL destinations. Defaults to `metrics`. Note that this must be the same for all metrics integrations that write data to the same PostgreSQL service.
-func (o GetServiceIntegrationMetricsUserConfigOutput) Database() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationMetricsUserConfig) *string { return v.Database }).(pulumi.StringPtrOutput)
+func (o GetServiceIntegrationMetricsUserConfigOutput) Database() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServiceIntegrationMetricsUserConfig) string { return v.Database }).(pulumi.StringOutput)
 }
 
 // Number of days to keep old metrics. Only affects PostgreSQL destinations. Set to 0 for no automatic cleanup. Defaults to 30 days.
-func (o GetServiceIntegrationMetricsUserConfigOutput) RetentionDays() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationMetricsUserConfig) *int { return v.RetentionDays }).(pulumi.IntPtrOutput)
+func (o GetServiceIntegrationMetricsUserConfigOutput) RetentionDays() pulumi.IntOutput {
+	return o.ApplyT(func(v GetServiceIntegrationMetricsUserConfig) int { return v.RetentionDays }).(pulumi.IntOutput)
 }
 
 // Name of a user that can be used to read metrics. This will be used for Grafana integration (if enabled) to prevent Grafana users from making undesired changes. Only affects PostgreSQL destinations. Defaults to `metricsReader`. Note that this must be the same for all metrics integrations that write data to the same PostgreSQL service.
-func (o GetServiceIntegrationMetricsUserConfigOutput) RoUsername() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationMetricsUserConfig) *string { return v.RoUsername }).(pulumi.StringPtrOutput)
+func (o GetServiceIntegrationMetricsUserConfigOutput) RoUsername() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServiceIntegrationMetricsUserConfig) string { return v.RoUsername }).(pulumi.StringOutput)
 }
 
 // Configuration options for metrics where source service is MySQL
@@ -21381,8 +19866,8 @@ func (o GetServiceIntegrationMetricsUserConfigOutput) SourceMysql() GetServiceIn
 }
 
 // Name of the user used to write metrics. Only affects PostgreSQL destinations. Defaults to `metricsWriter`. Note that this must be the same for all metrics integrations that write data to the same PostgreSQL service.
-func (o GetServiceIntegrationMetricsUserConfigOutput) Username() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationMetricsUserConfig) *string { return v.Username }).(pulumi.StringPtrOutput)
+func (o GetServiceIntegrationMetricsUserConfigOutput) Username() pulumi.StringOutput {
+	return o.ApplyT(func(v GetServiceIntegrationMetricsUserConfig) string { return v.Username }).(pulumi.StringOutput)
 }
 
 type GetServiceIntegrationMetricsUserConfigArrayOutput struct{ *pulumi.OutputState }
@@ -21545,36 +20030,36 @@ func (o GetServiceIntegrationMetricsUserConfigSourceMysqlPtrOutput) Telegraf() G
 }
 
 type GetServiceIntegrationMetricsUserConfigSourceMysqlTelegraf struct {
-	// Gather metrics from PERFORMANCE_SCHEMA.EVENT_WAITS.
-	GatherEventWaits *bool `pulumi:"gatherEventWaits"`
-	// Gather metrics from PERFORMANCE_SCHEMA.FILE_SUMMARY_BY_EVENT_NAME.
-	GatherFileEventsStats *bool `pulumi:"gatherFileEventsStats"`
-	// Gather metrics from PERFORMANCE_SCHEMA.TABLE_IO_WAITS_SUMMARY_BY_INDEX_USAGE.
-	GatherIndexIoWaits *bool `pulumi:"gatherIndexIoWaits"`
-	// Gather autoIncrement columns and max values from information schema.
-	GatherInfoSchemaAutoInc *bool `pulumi:"gatherInfoSchemaAutoInc"`
-	// Gather metrics from INFORMATION_SCHEMA.INNODB_METRICS.
-	GatherInnodbMetrics *bool `pulumi:"gatherInnodbMetrics"`
-	// Gather metrics from PERFORMANCE_SCHEMA.EVENTS_STATEMENTS_SUMMARY_BY_DIGEST.
-	GatherPerfEventsStatements *bool `pulumi:"gatherPerfEventsStatements"`
-	// Gather thread state counts from INFORMATION_SCHEMA.PROCESSLIST.
-	GatherProcessList *bool `pulumi:"gatherProcessList"`
+	// Gather metrics from `PERFORMANCE_SCHEMA.EVENT_WAITS`.
+	GatherEventWaits bool `pulumi:"gatherEventWaits"`
+	// Gather metrics from `PERFORMANCE_SCHEMA.FILE_SUMMARY_BY_EVENT_NAME`.
+	GatherFileEventsStats bool `pulumi:"gatherFileEventsStats"`
+	// Gather metrics from `PERFORMANCE_SCHEMA.TABLE_IO_WAITS_SUMMARY_BY_INDEX_USAGE`.
+	GatherIndexIoWaits bool `pulumi:"gatherIndexIoWaits"`
+	// Gather `autoIncrement` columns and max values from information schema.
+	GatherInfoSchemaAutoInc bool `pulumi:"gatherInfoSchemaAutoInc"`
+	// Gather metrics from `INFORMATION_SCHEMA.INNODB_METRICS`.
+	GatherInnodbMetrics bool `pulumi:"gatherInnodbMetrics"`
+	// Gather metrics from `PERFORMANCE_SCHEMA.EVENTS_STATEMENTS_SUMMARY_BY_DIGEST`.
+	GatherPerfEventsStatements bool `pulumi:"gatherPerfEventsStatements"`
+	// Gather thread state counts from `INFORMATION_SCHEMA.PROCESSLIST`.
+	GatherProcessList bool `pulumi:"gatherProcessList"`
 	// Gather metrics from SHOW REPLICA STATUS command output.
-	GatherReplicaStatus *bool `pulumi:"gatherReplicaStatus"`
+	GatherReplicaStatus bool `pulumi:"gatherReplicaStatus"`
 	// Gather metrics from SHOW SLAVE STATUS command output.
-	GatherSlaveStatus *bool `pulumi:"gatherSlaveStatus"`
-	// Gather metrics from PERFORMANCE_SCHEMA.TABLE_IO_WAITS_SUMMARY_BY_TABLE.
-	GatherTableIoWaits *bool `pulumi:"gatherTableIoWaits"`
-	// Gather metrics from PERFORMANCE_SCHEMA.TABLE_LOCK_WAITS.
-	GatherTableLockWaits *bool `pulumi:"gatherTableLockWaits"`
-	// Gather metrics from INFORMATION_SCHEMA.TABLES.
-	GatherTableSchema *bool `pulumi:"gatherTableSchema"`
-	// Truncates digest text from perfEventsStatements into this many characters. Example: `120`.
-	PerfEventsStatementsDigestTextLimit *int `pulumi:"perfEventsStatementsDigestTextLimit"`
-	// Limits metrics from perf_events_statements. Example: `250`.
-	PerfEventsStatementsLimit *int `pulumi:"perfEventsStatementsLimit"`
-	// Only include perfEventsStatements whose last seen is less than this many seconds. Example: `86400`.
-	PerfEventsStatementsTimeLimit *int `pulumi:"perfEventsStatementsTimeLimit"`
+	GatherSlaveStatus bool `pulumi:"gatherSlaveStatus"`
+	// Gather metrics from `PERFORMANCE_SCHEMA.TABLE_IO_WAITS_SUMMARY_BY_TABLE`.
+	GatherTableIoWaits bool `pulumi:"gatherTableIoWaits"`
+	// Gather metrics from `PERFORMANCE_SCHEMA.TABLE_LOCK_WAITS`.
+	GatherTableLockWaits bool `pulumi:"gatherTableLockWaits"`
+	// Gather metrics from `INFORMATION_SCHEMA.TABLES`.
+	GatherTableSchema bool `pulumi:"gatherTableSchema"`
+	// Truncates digest text from `perfEventsStatements` into this many characters. Example: `120`.
+	PerfEventsStatementsDigestTextLimit int `pulumi:"perfEventsStatementsDigestTextLimit"`
+	// Limits metrics from `perfEventsStatements`. Example: `250`.
+	PerfEventsStatementsLimit int `pulumi:"perfEventsStatementsLimit"`
+	// Only include `perfEventsStatements` whose last seen is less than this many seconds. Example: `86400`.
+	PerfEventsStatementsTimeLimit int `pulumi:"perfEventsStatementsTimeLimit"`
 }
 
 // GetServiceIntegrationMetricsUserConfigSourceMysqlTelegrafInput is an input type that accepts GetServiceIntegrationMetricsUserConfigSourceMysqlTelegrafArgs and GetServiceIntegrationMetricsUserConfigSourceMysqlTelegrafOutput values.
@@ -21589,36 +20074,36 @@ type GetServiceIntegrationMetricsUserConfigSourceMysqlTelegrafInput interface {
 }
 
 type GetServiceIntegrationMetricsUserConfigSourceMysqlTelegrafArgs struct {
-	// Gather metrics from PERFORMANCE_SCHEMA.EVENT_WAITS.
-	GatherEventWaits pulumi.BoolPtrInput `pulumi:"gatherEventWaits"`
-	// Gather metrics from PERFORMANCE_SCHEMA.FILE_SUMMARY_BY_EVENT_NAME.
-	GatherFileEventsStats pulumi.BoolPtrInput `pulumi:"gatherFileEventsStats"`
-	// Gather metrics from PERFORMANCE_SCHEMA.TABLE_IO_WAITS_SUMMARY_BY_INDEX_USAGE.
-	GatherIndexIoWaits pulumi.BoolPtrInput `pulumi:"gatherIndexIoWaits"`
-	// Gather autoIncrement columns and max values from information schema.
-	GatherInfoSchemaAutoInc pulumi.BoolPtrInput `pulumi:"gatherInfoSchemaAutoInc"`
-	// Gather metrics from INFORMATION_SCHEMA.INNODB_METRICS.
-	GatherInnodbMetrics pulumi.BoolPtrInput `pulumi:"gatherInnodbMetrics"`
-	// Gather metrics from PERFORMANCE_SCHEMA.EVENTS_STATEMENTS_SUMMARY_BY_DIGEST.
-	GatherPerfEventsStatements pulumi.BoolPtrInput `pulumi:"gatherPerfEventsStatements"`
-	// Gather thread state counts from INFORMATION_SCHEMA.PROCESSLIST.
-	GatherProcessList pulumi.BoolPtrInput `pulumi:"gatherProcessList"`
+	// Gather metrics from `PERFORMANCE_SCHEMA.EVENT_WAITS`.
+	GatherEventWaits pulumi.BoolInput `pulumi:"gatherEventWaits"`
+	// Gather metrics from `PERFORMANCE_SCHEMA.FILE_SUMMARY_BY_EVENT_NAME`.
+	GatherFileEventsStats pulumi.BoolInput `pulumi:"gatherFileEventsStats"`
+	// Gather metrics from `PERFORMANCE_SCHEMA.TABLE_IO_WAITS_SUMMARY_BY_INDEX_USAGE`.
+	GatherIndexIoWaits pulumi.BoolInput `pulumi:"gatherIndexIoWaits"`
+	// Gather `autoIncrement` columns and max values from information schema.
+	GatherInfoSchemaAutoInc pulumi.BoolInput `pulumi:"gatherInfoSchemaAutoInc"`
+	// Gather metrics from `INFORMATION_SCHEMA.INNODB_METRICS`.
+	GatherInnodbMetrics pulumi.BoolInput `pulumi:"gatherInnodbMetrics"`
+	// Gather metrics from `PERFORMANCE_SCHEMA.EVENTS_STATEMENTS_SUMMARY_BY_DIGEST`.
+	GatherPerfEventsStatements pulumi.BoolInput `pulumi:"gatherPerfEventsStatements"`
+	// Gather thread state counts from `INFORMATION_SCHEMA.PROCESSLIST`.
+	GatherProcessList pulumi.BoolInput `pulumi:"gatherProcessList"`
 	// Gather metrics from SHOW REPLICA STATUS command output.
-	GatherReplicaStatus pulumi.BoolPtrInput `pulumi:"gatherReplicaStatus"`
+	GatherReplicaStatus pulumi.BoolInput `pulumi:"gatherReplicaStatus"`
 	// Gather metrics from SHOW SLAVE STATUS command output.
-	GatherSlaveStatus pulumi.BoolPtrInput `pulumi:"gatherSlaveStatus"`
-	// Gather metrics from PERFORMANCE_SCHEMA.TABLE_IO_WAITS_SUMMARY_BY_TABLE.
-	GatherTableIoWaits pulumi.BoolPtrInput `pulumi:"gatherTableIoWaits"`
-	// Gather metrics from PERFORMANCE_SCHEMA.TABLE_LOCK_WAITS.
-	GatherTableLockWaits pulumi.BoolPtrInput `pulumi:"gatherTableLockWaits"`
-	// Gather metrics from INFORMATION_SCHEMA.TABLES.
-	GatherTableSchema pulumi.BoolPtrInput `pulumi:"gatherTableSchema"`
-	// Truncates digest text from perfEventsStatements into this many characters. Example: `120`.
-	PerfEventsStatementsDigestTextLimit pulumi.IntPtrInput `pulumi:"perfEventsStatementsDigestTextLimit"`
-	// Limits metrics from perf_events_statements. Example: `250`.
-	PerfEventsStatementsLimit pulumi.IntPtrInput `pulumi:"perfEventsStatementsLimit"`
-	// Only include perfEventsStatements whose last seen is less than this many seconds. Example: `86400`.
-	PerfEventsStatementsTimeLimit pulumi.IntPtrInput `pulumi:"perfEventsStatementsTimeLimit"`
+	GatherSlaveStatus pulumi.BoolInput `pulumi:"gatherSlaveStatus"`
+	// Gather metrics from `PERFORMANCE_SCHEMA.TABLE_IO_WAITS_SUMMARY_BY_TABLE`.
+	GatherTableIoWaits pulumi.BoolInput `pulumi:"gatherTableIoWaits"`
+	// Gather metrics from `PERFORMANCE_SCHEMA.TABLE_LOCK_WAITS`.
+	GatherTableLockWaits pulumi.BoolInput `pulumi:"gatherTableLockWaits"`
+	// Gather metrics from `INFORMATION_SCHEMA.TABLES`.
+	GatherTableSchema pulumi.BoolInput `pulumi:"gatherTableSchema"`
+	// Truncates digest text from `perfEventsStatements` into this many characters. Example: `120`.
+	PerfEventsStatementsDigestTextLimit pulumi.IntInput `pulumi:"perfEventsStatementsDigestTextLimit"`
+	// Limits metrics from `perfEventsStatements`. Example: `250`.
+	PerfEventsStatementsLimit pulumi.IntInput `pulumi:"perfEventsStatementsLimit"`
+	// Only include `perfEventsStatements` whose last seen is less than this many seconds. Example: `86400`.
+	PerfEventsStatementsTimeLimit pulumi.IntInput `pulumi:"perfEventsStatementsTimeLimit"`
 }
 
 func (GetServiceIntegrationMetricsUserConfigSourceMysqlTelegrafArgs) ElementType() reflect.Type {
@@ -21698,91 +20183,89 @@ func (o GetServiceIntegrationMetricsUserConfigSourceMysqlTelegrafOutput) ToGetSe
 	}).(GetServiceIntegrationMetricsUserConfigSourceMysqlTelegrafPtrOutput)
 }
 
-// Gather metrics from PERFORMANCE_SCHEMA.EVENT_WAITS.
-func (o GetServiceIntegrationMetricsUserConfigSourceMysqlTelegrafOutput) GatherEventWaits() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationMetricsUserConfigSourceMysqlTelegraf) *bool { return v.GatherEventWaits }).(pulumi.BoolPtrOutput)
+// Gather metrics from `PERFORMANCE_SCHEMA.EVENT_WAITS`.
+func (o GetServiceIntegrationMetricsUserConfigSourceMysqlTelegrafOutput) GatherEventWaits() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetServiceIntegrationMetricsUserConfigSourceMysqlTelegraf) bool { return v.GatherEventWaits }).(pulumi.BoolOutput)
 }
 
-// Gather metrics from PERFORMANCE_SCHEMA.FILE_SUMMARY_BY_EVENT_NAME.
-func (o GetServiceIntegrationMetricsUserConfigSourceMysqlTelegrafOutput) GatherFileEventsStats() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationMetricsUserConfigSourceMysqlTelegraf) *bool {
-		return v.GatherFileEventsStats
-	}).(pulumi.BoolPtrOutput)
+// Gather metrics from `PERFORMANCE_SCHEMA.FILE_SUMMARY_BY_EVENT_NAME`.
+func (o GetServiceIntegrationMetricsUserConfigSourceMysqlTelegrafOutput) GatherFileEventsStats() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetServiceIntegrationMetricsUserConfigSourceMysqlTelegraf) bool { return v.GatherFileEventsStats }).(pulumi.BoolOutput)
 }
 
-// Gather metrics from PERFORMANCE_SCHEMA.TABLE_IO_WAITS_SUMMARY_BY_INDEX_USAGE.
-func (o GetServiceIntegrationMetricsUserConfigSourceMysqlTelegrafOutput) GatherIndexIoWaits() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationMetricsUserConfigSourceMysqlTelegraf) *bool { return v.GatherIndexIoWaits }).(pulumi.BoolPtrOutput)
+// Gather metrics from `PERFORMANCE_SCHEMA.TABLE_IO_WAITS_SUMMARY_BY_INDEX_USAGE`.
+func (o GetServiceIntegrationMetricsUserConfigSourceMysqlTelegrafOutput) GatherIndexIoWaits() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetServiceIntegrationMetricsUserConfigSourceMysqlTelegraf) bool { return v.GatherIndexIoWaits }).(pulumi.BoolOutput)
 }
 
-// Gather autoIncrement columns and max values from information schema.
-func (o GetServiceIntegrationMetricsUserConfigSourceMysqlTelegrafOutput) GatherInfoSchemaAutoInc() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationMetricsUserConfigSourceMysqlTelegraf) *bool {
+// Gather `autoIncrement` columns and max values from information schema.
+func (o GetServiceIntegrationMetricsUserConfigSourceMysqlTelegrafOutput) GatherInfoSchemaAutoInc() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetServiceIntegrationMetricsUserConfigSourceMysqlTelegraf) bool {
 		return v.GatherInfoSchemaAutoInc
-	}).(pulumi.BoolPtrOutput)
+	}).(pulumi.BoolOutput)
 }
 
-// Gather metrics from INFORMATION_SCHEMA.INNODB_METRICS.
-func (o GetServiceIntegrationMetricsUserConfigSourceMysqlTelegrafOutput) GatherInnodbMetrics() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationMetricsUserConfigSourceMysqlTelegraf) *bool { return v.GatherInnodbMetrics }).(pulumi.BoolPtrOutput)
+// Gather metrics from `INFORMATION_SCHEMA.INNODB_METRICS`.
+func (o GetServiceIntegrationMetricsUserConfigSourceMysqlTelegrafOutput) GatherInnodbMetrics() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetServiceIntegrationMetricsUserConfigSourceMysqlTelegraf) bool { return v.GatherInnodbMetrics }).(pulumi.BoolOutput)
 }
 
-// Gather metrics from PERFORMANCE_SCHEMA.EVENTS_STATEMENTS_SUMMARY_BY_DIGEST.
-func (o GetServiceIntegrationMetricsUserConfigSourceMysqlTelegrafOutput) GatherPerfEventsStatements() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationMetricsUserConfigSourceMysqlTelegraf) *bool {
+// Gather metrics from `PERFORMANCE_SCHEMA.EVENTS_STATEMENTS_SUMMARY_BY_DIGEST`.
+func (o GetServiceIntegrationMetricsUserConfigSourceMysqlTelegrafOutput) GatherPerfEventsStatements() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetServiceIntegrationMetricsUserConfigSourceMysqlTelegraf) bool {
 		return v.GatherPerfEventsStatements
-	}).(pulumi.BoolPtrOutput)
+	}).(pulumi.BoolOutput)
 }
 
-// Gather thread state counts from INFORMATION_SCHEMA.PROCESSLIST.
-func (o GetServiceIntegrationMetricsUserConfigSourceMysqlTelegrafOutput) GatherProcessList() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationMetricsUserConfigSourceMysqlTelegraf) *bool { return v.GatherProcessList }).(pulumi.BoolPtrOutput)
+// Gather thread state counts from `INFORMATION_SCHEMA.PROCESSLIST`.
+func (o GetServiceIntegrationMetricsUserConfigSourceMysqlTelegrafOutput) GatherProcessList() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetServiceIntegrationMetricsUserConfigSourceMysqlTelegraf) bool { return v.GatherProcessList }).(pulumi.BoolOutput)
 }
 
 // Gather metrics from SHOW REPLICA STATUS command output.
-func (o GetServiceIntegrationMetricsUserConfigSourceMysqlTelegrafOutput) GatherReplicaStatus() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationMetricsUserConfigSourceMysqlTelegraf) *bool { return v.GatherReplicaStatus }).(pulumi.BoolPtrOutput)
+func (o GetServiceIntegrationMetricsUserConfigSourceMysqlTelegrafOutput) GatherReplicaStatus() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetServiceIntegrationMetricsUserConfigSourceMysqlTelegraf) bool { return v.GatherReplicaStatus }).(pulumi.BoolOutput)
 }
 
 // Gather metrics from SHOW SLAVE STATUS command output.
-func (o GetServiceIntegrationMetricsUserConfigSourceMysqlTelegrafOutput) GatherSlaveStatus() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationMetricsUserConfigSourceMysqlTelegraf) *bool { return v.GatherSlaveStatus }).(pulumi.BoolPtrOutput)
+func (o GetServiceIntegrationMetricsUserConfigSourceMysqlTelegrafOutput) GatherSlaveStatus() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetServiceIntegrationMetricsUserConfigSourceMysqlTelegraf) bool { return v.GatherSlaveStatus }).(pulumi.BoolOutput)
 }
 
-// Gather metrics from PERFORMANCE_SCHEMA.TABLE_IO_WAITS_SUMMARY_BY_TABLE.
-func (o GetServiceIntegrationMetricsUserConfigSourceMysqlTelegrafOutput) GatherTableIoWaits() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationMetricsUserConfigSourceMysqlTelegraf) *bool { return v.GatherTableIoWaits }).(pulumi.BoolPtrOutput)
+// Gather metrics from `PERFORMANCE_SCHEMA.TABLE_IO_WAITS_SUMMARY_BY_TABLE`.
+func (o GetServiceIntegrationMetricsUserConfigSourceMysqlTelegrafOutput) GatherTableIoWaits() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetServiceIntegrationMetricsUserConfigSourceMysqlTelegraf) bool { return v.GatherTableIoWaits }).(pulumi.BoolOutput)
 }
 
-// Gather metrics from PERFORMANCE_SCHEMA.TABLE_LOCK_WAITS.
-func (o GetServiceIntegrationMetricsUserConfigSourceMysqlTelegrafOutput) GatherTableLockWaits() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationMetricsUserConfigSourceMysqlTelegraf) *bool { return v.GatherTableLockWaits }).(pulumi.BoolPtrOutput)
+// Gather metrics from `PERFORMANCE_SCHEMA.TABLE_LOCK_WAITS`.
+func (o GetServiceIntegrationMetricsUserConfigSourceMysqlTelegrafOutput) GatherTableLockWaits() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetServiceIntegrationMetricsUserConfigSourceMysqlTelegraf) bool { return v.GatherTableLockWaits }).(pulumi.BoolOutput)
 }
 
-// Gather metrics from INFORMATION_SCHEMA.TABLES.
-func (o GetServiceIntegrationMetricsUserConfigSourceMysqlTelegrafOutput) GatherTableSchema() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationMetricsUserConfigSourceMysqlTelegraf) *bool { return v.GatherTableSchema }).(pulumi.BoolPtrOutput)
+// Gather metrics from `INFORMATION_SCHEMA.TABLES`.
+func (o GetServiceIntegrationMetricsUserConfigSourceMysqlTelegrafOutput) GatherTableSchema() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetServiceIntegrationMetricsUserConfigSourceMysqlTelegraf) bool { return v.GatherTableSchema }).(pulumi.BoolOutput)
 }
 
-// Truncates digest text from perfEventsStatements into this many characters. Example: `120`.
-func (o GetServiceIntegrationMetricsUserConfigSourceMysqlTelegrafOutput) PerfEventsStatementsDigestTextLimit() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationMetricsUserConfigSourceMysqlTelegraf) *int {
+// Truncates digest text from `perfEventsStatements` into this many characters. Example: `120`.
+func (o GetServiceIntegrationMetricsUserConfigSourceMysqlTelegrafOutput) PerfEventsStatementsDigestTextLimit() pulumi.IntOutput {
+	return o.ApplyT(func(v GetServiceIntegrationMetricsUserConfigSourceMysqlTelegraf) int {
 		return v.PerfEventsStatementsDigestTextLimit
-	}).(pulumi.IntPtrOutput)
+	}).(pulumi.IntOutput)
 }
 
-// Limits metrics from perf_events_statements. Example: `250`.
-func (o GetServiceIntegrationMetricsUserConfigSourceMysqlTelegrafOutput) PerfEventsStatementsLimit() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationMetricsUserConfigSourceMysqlTelegraf) *int {
+// Limits metrics from `perfEventsStatements`. Example: `250`.
+func (o GetServiceIntegrationMetricsUserConfigSourceMysqlTelegrafOutput) PerfEventsStatementsLimit() pulumi.IntOutput {
+	return o.ApplyT(func(v GetServiceIntegrationMetricsUserConfigSourceMysqlTelegraf) int {
 		return v.PerfEventsStatementsLimit
-	}).(pulumi.IntPtrOutput)
+	}).(pulumi.IntOutput)
 }
 
-// Only include perfEventsStatements whose last seen is less than this many seconds. Example: `86400`.
-func (o GetServiceIntegrationMetricsUserConfigSourceMysqlTelegrafOutput) PerfEventsStatementsTimeLimit() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationMetricsUserConfigSourceMysqlTelegraf) *int {
+// Only include `perfEventsStatements` whose last seen is less than this many seconds. Example: `86400`.
+func (o GetServiceIntegrationMetricsUserConfigSourceMysqlTelegrafOutput) PerfEventsStatementsTimeLimit() pulumi.IntOutput {
+	return o.ApplyT(func(v GetServiceIntegrationMetricsUserConfigSourceMysqlTelegraf) int {
 		return v.PerfEventsStatementsTimeLimit
-	}).(pulumi.IntPtrOutput)
+	}).(pulumi.IntOutput)
 }
 
 type GetServiceIntegrationMetricsUserConfigSourceMysqlTelegrafPtrOutput struct{ *pulumi.OutputState }
@@ -21809,73 +20292,73 @@ func (o GetServiceIntegrationMetricsUserConfigSourceMysqlTelegrafPtrOutput) Elem
 	}).(GetServiceIntegrationMetricsUserConfigSourceMysqlTelegrafOutput)
 }
 
-// Gather metrics from PERFORMANCE_SCHEMA.EVENT_WAITS.
+// Gather metrics from `PERFORMANCE_SCHEMA.EVENT_WAITS`.
 func (o GetServiceIntegrationMetricsUserConfigSourceMysqlTelegrafPtrOutput) GatherEventWaits() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *GetServiceIntegrationMetricsUserConfigSourceMysqlTelegraf) *bool {
 		if v == nil {
 			return nil
 		}
-		return v.GatherEventWaits
+		return &v.GatherEventWaits
 	}).(pulumi.BoolPtrOutput)
 }
 
-// Gather metrics from PERFORMANCE_SCHEMA.FILE_SUMMARY_BY_EVENT_NAME.
+// Gather metrics from `PERFORMANCE_SCHEMA.FILE_SUMMARY_BY_EVENT_NAME`.
 func (o GetServiceIntegrationMetricsUserConfigSourceMysqlTelegrafPtrOutput) GatherFileEventsStats() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *GetServiceIntegrationMetricsUserConfigSourceMysqlTelegraf) *bool {
 		if v == nil {
 			return nil
 		}
-		return v.GatherFileEventsStats
+		return &v.GatherFileEventsStats
 	}).(pulumi.BoolPtrOutput)
 }
 
-// Gather metrics from PERFORMANCE_SCHEMA.TABLE_IO_WAITS_SUMMARY_BY_INDEX_USAGE.
+// Gather metrics from `PERFORMANCE_SCHEMA.TABLE_IO_WAITS_SUMMARY_BY_INDEX_USAGE`.
 func (o GetServiceIntegrationMetricsUserConfigSourceMysqlTelegrafPtrOutput) GatherIndexIoWaits() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *GetServiceIntegrationMetricsUserConfigSourceMysqlTelegraf) *bool {
 		if v == nil {
 			return nil
 		}
-		return v.GatherIndexIoWaits
+		return &v.GatherIndexIoWaits
 	}).(pulumi.BoolPtrOutput)
 }
 
-// Gather autoIncrement columns and max values from information schema.
+// Gather `autoIncrement` columns and max values from information schema.
 func (o GetServiceIntegrationMetricsUserConfigSourceMysqlTelegrafPtrOutput) GatherInfoSchemaAutoInc() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *GetServiceIntegrationMetricsUserConfigSourceMysqlTelegraf) *bool {
 		if v == nil {
 			return nil
 		}
-		return v.GatherInfoSchemaAutoInc
+		return &v.GatherInfoSchemaAutoInc
 	}).(pulumi.BoolPtrOutput)
 }
 
-// Gather metrics from INFORMATION_SCHEMA.INNODB_METRICS.
+// Gather metrics from `INFORMATION_SCHEMA.INNODB_METRICS`.
 func (o GetServiceIntegrationMetricsUserConfigSourceMysqlTelegrafPtrOutput) GatherInnodbMetrics() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *GetServiceIntegrationMetricsUserConfigSourceMysqlTelegraf) *bool {
 		if v == nil {
 			return nil
 		}
-		return v.GatherInnodbMetrics
+		return &v.GatherInnodbMetrics
 	}).(pulumi.BoolPtrOutput)
 }
 
-// Gather metrics from PERFORMANCE_SCHEMA.EVENTS_STATEMENTS_SUMMARY_BY_DIGEST.
+// Gather metrics from `PERFORMANCE_SCHEMA.EVENTS_STATEMENTS_SUMMARY_BY_DIGEST`.
 func (o GetServiceIntegrationMetricsUserConfigSourceMysqlTelegrafPtrOutput) GatherPerfEventsStatements() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *GetServiceIntegrationMetricsUserConfigSourceMysqlTelegraf) *bool {
 		if v == nil {
 			return nil
 		}
-		return v.GatherPerfEventsStatements
+		return &v.GatherPerfEventsStatements
 	}).(pulumi.BoolPtrOutput)
 }
 
-// Gather thread state counts from INFORMATION_SCHEMA.PROCESSLIST.
+// Gather thread state counts from `INFORMATION_SCHEMA.PROCESSLIST`.
 func (o GetServiceIntegrationMetricsUserConfigSourceMysqlTelegrafPtrOutput) GatherProcessList() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *GetServiceIntegrationMetricsUserConfigSourceMysqlTelegraf) *bool {
 		if v == nil {
 			return nil
 		}
-		return v.GatherProcessList
+		return &v.GatherProcessList
 	}).(pulumi.BoolPtrOutput)
 }
 
@@ -21885,7 +20368,7 @@ func (o GetServiceIntegrationMetricsUserConfigSourceMysqlTelegrafPtrOutput) Gath
 		if v == nil {
 			return nil
 		}
-		return v.GatherReplicaStatus
+		return &v.GatherReplicaStatus
 	}).(pulumi.BoolPtrOutput)
 }
 
@@ -21895,67 +20378,67 @@ func (o GetServiceIntegrationMetricsUserConfigSourceMysqlTelegrafPtrOutput) Gath
 		if v == nil {
 			return nil
 		}
-		return v.GatherSlaveStatus
+		return &v.GatherSlaveStatus
 	}).(pulumi.BoolPtrOutput)
 }
 
-// Gather metrics from PERFORMANCE_SCHEMA.TABLE_IO_WAITS_SUMMARY_BY_TABLE.
+// Gather metrics from `PERFORMANCE_SCHEMA.TABLE_IO_WAITS_SUMMARY_BY_TABLE`.
 func (o GetServiceIntegrationMetricsUserConfigSourceMysqlTelegrafPtrOutput) GatherTableIoWaits() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *GetServiceIntegrationMetricsUserConfigSourceMysqlTelegraf) *bool {
 		if v == nil {
 			return nil
 		}
-		return v.GatherTableIoWaits
+		return &v.GatherTableIoWaits
 	}).(pulumi.BoolPtrOutput)
 }
 
-// Gather metrics from PERFORMANCE_SCHEMA.TABLE_LOCK_WAITS.
+// Gather metrics from `PERFORMANCE_SCHEMA.TABLE_LOCK_WAITS`.
 func (o GetServiceIntegrationMetricsUserConfigSourceMysqlTelegrafPtrOutput) GatherTableLockWaits() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *GetServiceIntegrationMetricsUserConfigSourceMysqlTelegraf) *bool {
 		if v == nil {
 			return nil
 		}
-		return v.GatherTableLockWaits
+		return &v.GatherTableLockWaits
 	}).(pulumi.BoolPtrOutput)
 }
 
-// Gather metrics from INFORMATION_SCHEMA.TABLES.
+// Gather metrics from `INFORMATION_SCHEMA.TABLES`.
 func (o GetServiceIntegrationMetricsUserConfigSourceMysqlTelegrafPtrOutput) GatherTableSchema() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *GetServiceIntegrationMetricsUserConfigSourceMysqlTelegraf) *bool {
 		if v == nil {
 			return nil
 		}
-		return v.GatherTableSchema
+		return &v.GatherTableSchema
 	}).(pulumi.BoolPtrOutput)
 }
 
-// Truncates digest text from perfEventsStatements into this many characters. Example: `120`.
+// Truncates digest text from `perfEventsStatements` into this many characters. Example: `120`.
 func (o GetServiceIntegrationMetricsUserConfigSourceMysqlTelegrafPtrOutput) PerfEventsStatementsDigestTextLimit() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *GetServiceIntegrationMetricsUserConfigSourceMysqlTelegraf) *int {
 		if v == nil {
 			return nil
 		}
-		return v.PerfEventsStatementsDigestTextLimit
+		return &v.PerfEventsStatementsDigestTextLimit
 	}).(pulumi.IntPtrOutput)
 }
 
-// Limits metrics from perf_events_statements. Example: `250`.
+// Limits metrics from `perfEventsStatements`. Example: `250`.
 func (o GetServiceIntegrationMetricsUserConfigSourceMysqlTelegrafPtrOutput) PerfEventsStatementsLimit() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *GetServiceIntegrationMetricsUserConfigSourceMysqlTelegraf) *int {
 		if v == nil {
 			return nil
 		}
-		return v.PerfEventsStatementsLimit
+		return &v.PerfEventsStatementsLimit
 	}).(pulumi.IntPtrOutput)
 }
 
-// Only include perfEventsStatements whose last seen is less than this many seconds. Example: `86400`.
+// Only include `perfEventsStatements` whose last seen is less than this many seconds. Example: `86400`.
 func (o GetServiceIntegrationMetricsUserConfigSourceMysqlTelegrafPtrOutput) PerfEventsStatementsTimeLimit() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *GetServiceIntegrationMetricsUserConfigSourceMysqlTelegraf) *int {
 		if v == nil {
 			return nil
 		}
-		return v.PerfEventsStatementsTimeLimit
+		return &v.PerfEventsStatementsTimeLimit
 	}).(pulumi.IntPtrOutput)
 }
 
@@ -22198,36 +20681,36 @@ func (o GetServiceIntegrationPrometheusUserConfigSourceMysqlPtrOutput) Telegraf(
 }
 
 type GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegraf struct {
-	// Gather metrics from PERFORMANCE_SCHEMA.EVENT_WAITS.
-	GatherEventWaits *bool `pulumi:"gatherEventWaits"`
-	// Gather metrics from PERFORMANCE_SCHEMA.FILE_SUMMARY_BY_EVENT_NAME.
-	GatherFileEventsStats *bool `pulumi:"gatherFileEventsStats"`
-	// Gather metrics from PERFORMANCE_SCHEMA.TABLE_IO_WAITS_SUMMARY_BY_INDEX_USAGE.
-	GatherIndexIoWaits *bool `pulumi:"gatherIndexIoWaits"`
-	// Gather autoIncrement columns and max values from information schema.
-	GatherInfoSchemaAutoInc *bool `pulumi:"gatherInfoSchemaAutoInc"`
-	// Gather metrics from INFORMATION_SCHEMA.INNODB_METRICS.
-	GatherInnodbMetrics *bool `pulumi:"gatherInnodbMetrics"`
-	// Gather metrics from PERFORMANCE_SCHEMA.EVENTS_STATEMENTS_SUMMARY_BY_DIGEST.
-	GatherPerfEventsStatements *bool `pulumi:"gatherPerfEventsStatements"`
-	// Gather thread state counts from INFORMATION_SCHEMA.PROCESSLIST.
-	GatherProcessList *bool `pulumi:"gatherProcessList"`
+	// Gather metrics from `PERFORMANCE_SCHEMA.EVENT_WAITS`.
+	GatherEventWaits bool `pulumi:"gatherEventWaits"`
+	// Gather metrics from `PERFORMANCE_SCHEMA.FILE_SUMMARY_BY_EVENT_NAME`.
+	GatherFileEventsStats bool `pulumi:"gatherFileEventsStats"`
+	// Gather metrics from `PERFORMANCE_SCHEMA.TABLE_IO_WAITS_SUMMARY_BY_INDEX_USAGE`.
+	GatherIndexIoWaits bool `pulumi:"gatherIndexIoWaits"`
+	// Gather `autoIncrement` columns and max values from information schema.
+	GatherInfoSchemaAutoInc bool `pulumi:"gatherInfoSchemaAutoInc"`
+	// Gather metrics from `INFORMATION_SCHEMA.INNODB_METRICS`.
+	GatherInnodbMetrics bool `pulumi:"gatherInnodbMetrics"`
+	// Gather metrics from `PERFORMANCE_SCHEMA.EVENTS_STATEMENTS_SUMMARY_BY_DIGEST`.
+	GatherPerfEventsStatements bool `pulumi:"gatherPerfEventsStatements"`
+	// Gather thread state counts from `INFORMATION_SCHEMA.PROCESSLIST`.
+	GatherProcessList bool `pulumi:"gatherProcessList"`
 	// Gather metrics from SHOW REPLICA STATUS command output.
-	GatherReplicaStatus *bool `pulumi:"gatherReplicaStatus"`
+	GatherReplicaStatus bool `pulumi:"gatherReplicaStatus"`
 	// Gather metrics from SHOW SLAVE STATUS command output.
-	GatherSlaveStatus *bool `pulumi:"gatherSlaveStatus"`
-	// Gather metrics from PERFORMANCE_SCHEMA.TABLE_IO_WAITS_SUMMARY_BY_TABLE.
-	GatherTableIoWaits *bool `pulumi:"gatherTableIoWaits"`
-	// Gather metrics from PERFORMANCE_SCHEMA.TABLE_LOCK_WAITS.
-	GatherTableLockWaits *bool `pulumi:"gatherTableLockWaits"`
-	// Gather metrics from INFORMATION_SCHEMA.TABLES.
-	GatherTableSchema *bool `pulumi:"gatherTableSchema"`
-	// Truncates digest text from perfEventsStatements into this many characters. Example: `120`.
-	PerfEventsStatementsDigestTextLimit *int `pulumi:"perfEventsStatementsDigestTextLimit"`
-	// Limits metrics from perf_events_statements. Example: `250`.
-	PerfEventsStatementsLimit *int `pulumi:"perfEventsStatementsLimit"`
-	// Only include perfEventsStatements whose last seen is less than this many seconds. Example: `86400`.
-	PerfEventsStatementsTimeLimit *int `pulumi:"perfEventsStatementsTimeLimit"`
+	GatherSlaveStatus bool `pulumi:"gatherSlaveStatus"`
+	// Gather metrics from `PERFORMANCE_SCHEMA.TABLE_IO_WAITS_SUMMARY_BY_TABLE`.
+	GatherTableIoWaits bool `pulumi:"gatherTableIoWaits"`
+	// Gather metrics from `PERFORMANCE_SCHEMA.TABLE_LOCK_WAITS`.
+	GatherTableLockWaits bool `pulumi:"gatherTableLockWaits"`
+	// Gather metrics from `INFORMATION_SCHEMA.TABLES`.
+	GatherTableSchema bool `pulumi:"gatherTableSchema"`
+	// Truncates digest text from `perfEventsStatements` into this many characters. Example: `120`.
+	PerfEventsStatementsDigestTextLimit int `pulumi:"perfEventsStatementsDigestTextLimit"`
+	// Limits metrics from `perfEventsStatements`. Example: `250`.
+	PerfEventsStatementsLimit int `pulumi:"perfEventsStatementsLimit"`
+	// Only include `perfEventsStatements` whose last seen is less than this many seconds. Example: `86400`.
+	PerfEventsStatementsTimeLimit int `pulumi:"perfEventsStatementsTimeLimit"`
 }
 
 // GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegrafInput is an input type that accepts GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegrafArgs and GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegrafOutput values.
@@ -22242,36 +20725,36 @@ type GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegrafInput interface
 }
 
 type GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegrafArgs struct {
-	// Gather metrics from PERFORMANCE_SCHEMA.EVENT_WAITS.
-	GatherEventWaits pulumi.BoolPtrInput `pulumi:"gatherEventWaits"`
-	// Gather metrics from PERFORMANCE_SCHEMA.FILE_SUMMARY_BY_EVENT_NAME.
-	GatherFileEventsStats pulumi.BoolPtrInput `pulumi:"gatherFileEventsStats"`
-	// Gather metrics from PERFORMANCE_SCHEMA.TABLE_IO_WAITS_SUMMARY_BY_INDEX_USAGE.
-	GatherIndexIoWaits pulumi.BoolPtrInput `pulumi:"gatherIndexIoWaits"`
-	// Gather autoIncrement columns and max values from information schema.
-	GatherInfoSchemaAutoInc pulumi.BoolPtrInput `pulumi:"gatherInfoSchemaAutoInc"`
-	// Gather metrics from INFORMATION_SCHEMA.INNODB_METRICS.
-	GatherInnodbMetrics pulumi.BoolPtrInput `pulumi:"gatherInnodbMetrics"`
-	// Gather metrics from PERFORMANCE_SCHEMA.EVENTS_STATEMENTS_SUMMARY_BY_DIGEST.
-	GatherPerfEventsStatements pulumi.BoolPtrInput `pulumi:"gatherPerfEventsStatements"`
-	// Gather thread state counts from INFORMATION_SCHEMA.PROCESSLIST.
-	GatherProcessList pulumi.BoolPtrInput `pulumi:"gatherProcessList"`
+	// Gather metrics from `PERFORMANCE_SCHEMA.EVENT_WAITS`.
+	GatherEventWaits pulumi.BoolInput `pulumi:"gatherEventWaits"`
+	// Gather metrics from `PERFORMANCE_SCHEMA.FILE_SUMMARY_BY_EVENT_NAME`.
+	GatherFileEventsStats pulumi.BoolInput `pulumi:"gatherFileEventsStats"`
+	// Gather metrics from `PERFORMANCE_SCHEMA.TABLE_IO_WAITS_SUMMARY_BY_INDEX_USAGE`.
+	GatherIndexIoWaits pulumi.BoolInput `pulumi:"gatherIndexIoWaits"`
+	// Gather `autoIncrement` columns and max values from information schema.
+	GatherInfoSchemaAutoInc pulumi.BoolInput `pulumi:"gatherInfoSchemaAutoInc"`
+	// Gather metrics from `INFORMATION_SCHEMA.INNODB_METRICS`.
+	GatherInnodbMetrics pulumi.BoolInput `pulumi:"gatherInnodbMetrics"`
+	// Gather metrics from `PERFORMANCE_SCHEMA.EVENTS_STATEMENTS_SUMMARY_BY_DIGEST`.
+	GatherPerfEventsStatements pulumi.BoolInput `pulumi:"gatherPerfEventsStatements"`
+	// Gather thread state counts from `INFORMATION_SCHEMA.PROCESSLIST`.
+	GatherProcessList pulumi.BoolInput `pulumi:"gatherProcessList"`
 	// Gather metrics from SHOW REPLICA STATUS command output.
-	GatherReplicaStatus pulumi.BoolPtrInput `pulumi:"gatherReplicaStatus"`
+	GatherReplicaStatus pulumi.BoolInput `pulumi:"gatherReplicaStatus"`
 	// Gather metrics from SHOW SLAVE STATUS command output.
-	GatherSlaveStatus pulumi.BoolPtrInput `pulumi:"gatherSlaveStatus"`
-	// Gather metrics from PERFORMANCE_SCHEMA.TABLE_IO_WAITS_SUMMARY_BY_TABLE.
-	GatherTableIoWaits pulumi.BoolPtrInput `pulumi:"gatherTableIoWaits"`
-	// Gather metrics from PERFORMANCE_SCHEMA.TABLE_LOCK_WAITS.
-	GatherTableLockWaits pulumi.BoolPtrInput `pulumi:"gatherTableLockWaits"`
-	// Gather metrics from INFORMATION_SCHEMA.TABLES.
-	GatherTableSchema pulumi.BoolPtrInput `pulumi:"gatherTableSchema"`
-	// Truncates digest text from perfEventsStatements into this many characters. Example: `120`.
-	PerfEventsStatementsDigestTextLimit pulumi.IntPtrInput `pulumi:"perfEventsStatementsDigestTextLimit"`
-	// Limits metrics from perf_events_statements. Example: `250`.
-	PerfEventsStatementsLimit pulumi.IntPtrInput `pulumi:"perfEventsStatementsLimit"`
-	// Only include perfEventsStatements whose last seen is less than this many seconds. Example: `86400`.
-	PerfEventsStatementsTimeLimit pulumi.IntPtrInput `pulumi:"perfEventsStatementsTimeLimit"`
+	GatherSlaveStatus pulumi.BoolInput `pulumi:"gatherSlaveStatus"`
+	// Gather metrics from `PERFORMANCE_SCHEMA.TABLE_IO_WAITS_SUMMARY_BY_TABLE`.
+	GatherTableIoWaits pulumi.BoolInput `pulumi:"gatherTableIoWaits"`
+	// Gather metrics from `PERFORMANCE_SCHEMA.TABLE_LOCK_WAITS`.
+	GatherTableLockWaits pulumi.BoolInput `pulumi:"gatherTableLockWaits"`
+	// Gather metrics from `INFORMATION_SCHEMA.TABLES`.
+	GatherTableSchema pulumi.BoolInput `pulumi:"gatherTableSchema"`
+	// Truncates digest text from `perfEventsStatements` into this many characters. Example: `120`.
+	PerfEventsStatementsDigestTextLimit pulumi.IntInput `pulumi:"perfEventsStatementsDigestTextLimit"`
+	// Limits metrics from `perfEventsStatements`. Example: `250`.
+	PerfEventsStatementsLimit pulumi.IntInput `pulumi:"perfEventsStatementsLimit"`
+	// Only include `perfEventsStatements` whose last seen is less than this many seconds. Example: `86400`.
+	PerfEventsStatementsTimeLimit pulumi.IntInput `pulumi:"perfEventsStatementsTimeLimit"`
 }
 
 func (GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegrafArgs) ElementType() reflect.Type {
@@ -22351,101 +20834,97 @@ func (o GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegrafOutput) ToGe
 	}).(GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegrafPtrOutput)
 }
 
-// Gather metrics from PERFORMANCE_SCHEMA.EVENT_WAITS.
-func (o GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegrafOutput) GatherEventWaits() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegraf) *bool { return v.GatherEventWaits }).(pulumi.BoolPtrOutput)
+// Gather metrics from `PERFORMANCE_SCHEMA.EVENT_WAITS`.
+func (o GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegrafOutput) GatherEventWaits() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegraf) bool { return v.GatherEventWaits }).(pulumi.BoolOutput)
 }
 
-// Gather metrics from PERFORMANCE_SCHEMA.FILE_SUMMARY_BY_EVENT_NAME.
-func (o GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegrafOutput) GatherFileEventsStats() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegraf) *bool {
+// Gather metrics from `PERFORMANCE_SCHEMA.FILE_SUMMARY_BY_EVENT_NAME`.
+func (o GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegrafOutput) GatherFileEventsStats() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegraf) bool {
 		return v.GatherFileEventsStats
-	}).(pulumi.BoolPtrOutput)
+	}).(pulumi.BoolOutput)
 }
 
-// Gather metrics from PERFORMANCE_SCHEMA.TABLE_IO_WAITS_SUMMARY_BY_INDEX_USAGE.
-func (o GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegrafOutput) GatherIndexIoWaits() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegraf) *bool {
-		return v.GatherIndexIoWaits
-	}).(pulumi.BoolPtrOutput)
+// Gather metrics from `PERFORMANCE_SCHEMA.TABLE_IO_WAITS_SUMMARY_BY_INDEX_USAGE`.
+func (o GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegrafOutput) GatherIndexIoWaits() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegraf) bool { return v.GatherIndexIoWaits }).(pulumi.BoolOutput)
 }
 
-// Gather autoIncrement columns and max values from information schema.
-func (o GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegrafOutput) GatherInfoSchemaAutoInc() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegraf) *bool {
+// Gather `autoIncrement` columns and max values from information schema.
+func (o GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegrafOutput) GatherInfoSchemaAutoInc() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegraf) bool {
 		return v.GatherInfoSchemaAutoInc
-	}).(pulumi.BoolPtrOutput)
+	}).(pulumi.BoolOutput)
 }
 
-// Gather metrics from INFORMATION_SCHEMA.INNODB_METRICS.
-func (o GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegrafOutput) GatherInnodbMetrics() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegraf) *bool {
+// Gather metrics from `INFORMATION_SCHEMA.INNODB_METRICS`.
+func (o GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegrafOutput) GatherInnodbMetrics() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegraf) bool {
 		return v.GatherInnodbMetrics
-	}).(pulumi.BoolPtrOutput)
+	}).(pulumi.BoolOutput)
 }
 
-// Gather metrics from PERFORMANCE_SCHEMA.EVENTS_STATEMENTS_SUMMARY_BY_DIGEST.
-func (o GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegrafOutput) GatherPerfEventsStatements() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegraf) *bool {
+// Gather metrics from `PERFORMANCE_SCHEMA.EVENTS_STATEMENTS_SUMMARY_BY_DIGEST`.
+func (o GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegrafOutput) GatherPerfEventsStatements() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegraf) bool {
 		return v.GatherPerfEventsStatements
-	}).(pulumi.BoolPtrOutput)
+	}).(pulumi.BoolOutput)
 }
 
-// Gather thread state counts from INFORMATION_SCHEMA.PROCESSLIST.
-func (o GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegrafOutput) GatherProcessList() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegraf) *bool { return v.GatherProcessList }).(pulumi.BoolPtrOutput)
+// Gather thread state counts from `INFORMATION_SCHEMA.PROCESSLIST`.
+func (o GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegrafOutput) GatherProcessList() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegraf) bool { return v.GatherProcessList }).(pulumi.BoolOutput)
 }
 
 // Gather metrics from SHOW REPLICA STATUS command output.
-func (o GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegrafOutput) GatherReplicaStatus() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegraf) *bool {
+func (o GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegrafOutput) GatherReplicaStatus() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegraf) bool {
 		return v.GatherReplicaStatus
-	}).(pulumi.BoolPtrOutput)
+	}).(pulumi.BoolOutput)
 }
 
 // Gather metrics from SHOW SLAVE STATUS command output.
-func (o GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegrafOutput) GatherSlaveStatus() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegraf) *bool { return v.GatherSlaveStatus }).(pulumi.BoolPtrOutput)
+func (o GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegrafOutput) GatherSlaveStatus() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegraf) bool { return v.GatherSlaveStatus }).(pulumi.BoolOutput)
 }
 
-// Gather metrics from PERFORMANCE_SCHEMA.TABLE_IO_WAITS_SUMMARY_BY_TABLE.
-func (o GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegrafOutput) GatherTableIoWaits() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegraf) *bool {
-		return v.GatherTableIoWaits
-	}).(pulumi.BoolPtrOutput)
+// Gather metrics from `PERFORMANCE_SCHEMA.TABLE_IO_WAITS_SUMMARY_BY_TABLE`.
+func (o GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegrafOutput) GatherTableIoWaits() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegraf) bool { return v.GatherTableIoWaits }).(pulumi.BoolOutput)
 }
 
-// Gather metrics from PERFORMANCE_SCHEMA.TABLE_LOCK_WAITS.
-func (o GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegrafOutput) GatherTableLockWaits() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegraf) *bool {
+// Gather metrics from `PERFORMANCE_SCHEMA.TABLE_LOCK_WAITS`.
+func (o GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegrafOutput) GatherTableLockWaits() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegraf) bool {
 		return v.GatherTableLockWaits
-	}).(pulumi.BoolPtrOutput)
+	}).(pulumi.BoolOutput)
 }
 
-// Gather metrics from INFORMATION_SCHEMA.TABLES.
-func (o GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegrafOutput) GatherTableSchema() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegraf) *bool { return v.GatherTableSchema }).(pulumi.BoolPtrOutput)
+// Gather metrics from `INFORMATION_SCHEMA.TABLES`.
+func (o GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegrafOutput) GatherTableSchema() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegraf) bool { return v.GatherTableSchema }).(pulumi.BoolOutput)
 }
 
-// Truncates digest text from perfEventsStatements into this many characters. Example: `120`.
-func (o GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegrafOutput) PerfEventsStatementsDigestTextLimit() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegraf) *int {
+// Truncates digest text from `perfEventsStatements` into this many characters. Example: `120`.
+func (o GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegrafOutput) PerfEventsStatementsDigestTextLimit() pulumi.IntOutput {
+	return o.ApplyT(func(v GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegraf) int {
 		return v.PerfEventsStatementsDigestTextLimit
-	}).(pulumi.IntPtrOutput)
+	}).(pulumi.IntOutput)
 }
 
-// Limits metrics from perf_events_statements. Example: `250`.
-func (o GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegrafOutput) PerfEventsStatementsLimit() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegraf) *int {
+// Limits metrics from `perfEventsStatements`. Example: `250`.
+func (o GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegrafOutput) PerfEventsStatementsLimit() pulumi.IntOutput {
+	return o.ApplyT(func(v GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegraf) int {
 		return v.PerfEventsStatementsLimit
-	}).(pulumi.IntPtrOutput)
+	}).(pulumi.IntOutput)
 }
 
-// Only include perfEventsStatements whose last seen is less than this many seconds. Example: `86400`.
-func (o GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegrafOutput) PerfEventsStatementsTimeLimit() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegraf) *int {
+// Only include `perfEventsStatements` whose last seen is less than this many seconds. Example: `86400`.
+func (o GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegrafOutput) PerfEventsStatementsTimeLimit() pulumi.IntOutput {
+	return o.ApplyT(func(v GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegraf) int {
 		return v.PerfEventsStatementsTimeLimit
-	}).(pulumi.IntPtrOutput)
+	}).(pulumi.IntOutput)
 }
 
 type GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegrafPtrOutput struct{ *pulumi.OutputState }
@@ -22472,73 +20951,73 @@ func (o GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegrafPtrOutput) E
 	}).(GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegrafOutput)
 }
 
-// Gather metrics from PERFORMANCE_SCHEMA.EVENT_WAITS.
+// Gather metrics from `PERFORMANCE_SCHEMA.EVENT_WAITS`.
 func (o GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegrafPtrOutput) GatherEventWaits() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegraf) *bool {
 		if v == nil {
 			return nil
 		}
-		return v.GatherEventWaits
+		return &v.GatherEventWaits
 	}).(pulumi.BoolPtrOutput)
 }
 
-// Gather metrics from PERFORMANCE_SCHEMA.FILE_SUMMARY_BY_EVENT_NAME.
+// Gather metrics from `PERFORMANCE_SCHEMA.FILE_SUMMARY_BY_EVENT_NAME`.
 func (o GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegrafPtrOutput) GatherFileEventsStats() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegraf) *bool {
 		if v == nil {
 			return nil
 		}
-		return v.GatherFileEventsStats
+		return &v.GatherFileEventsStats
 	}).(pulumi.BoolPtrOutput)
 }
 
-// Gather metrics from PERFORMANCE_SCHEMA.TABLE_IO_WAITS_SUMMARY_BY_INDEX_USAGE.
+// Gather metrics from `PERFORMANCE_SCHEMA.TABLE_IO_WAITS_SUMMARY_BY_INDEX_USAGE`.
 func (o GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegrafPtrOutput) GatherIndexIoWaits() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegraf) *bool {
 		if v == nil {
 			return nil
 		}
-		return v.GatherIndexIoWaits
+		return &v.GatherIndexIoWaits
 	}).(pulumi.BoolPtrOutput)
 }
 
-// Gather autoIncrement columns and max values from information schema.
+// Gather `autoIncrement` columns and max values from information schema.
 func (o GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegrafPtrOutput) GatherInfoSchemaAutoInc() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegraf) *bool {
 		if v == nil {
 			return nil
 		}
-		return v.GatherInfoSchemaAutoInc
+		return &v.GatherInfoSchemaAutoInc
 	}).(pulumi.BoolPtrOutput)
 }
 
-// Gather metrics from INFORMATION_SCHEMA.INNODB_METRICS.
+// Gather metrics from `INFORMATION_SCHEMA.INNODB_METRICS`.
 func (o GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegrafPtrOutput) GatherInnodbMetrics() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegraf) *bool {
 		if v == nil {
 			return nil
 		}
-		return v.GatherInnodbMetrics
+		return &v.GatherInnodbMetrics
 	}).(pulumi.BoolPtrOutput)
 }
 
-// Gather metrics from PERFORMANCE_SCHEMA.EVENTS_STATEMENTS_SUMMARY_BY_DIGEST.
+// Gather metrics from `PERFORMANCE_SCHEMA.EVENTS_STATEMENTS_SUMMARY_BY_DIGEST`.
 func (o GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegrafPtrOutput) GatherPerfEventsStatements() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegraf) *bool {
 		if v == nil {
 			return nil
 		}
-		return v.GatherPerfEventsStatements
+		return &v.GatherPerfEventsStatements
 	}).(pulumi.BoolPtrOutput)
 }
 
-// Gather thread state counts from INFORMATION_SCHEMA.PROCESSLIST.
+// Gather thread state counts from `INFORMATION_SCHEMA.PROCESSLIST`.
 func (o GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegrafPtrOutput) GatherProcessList() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegraf) *bool {
 		if v == nil {
 			return nil
 		}
-		return v.GatherProcessList
+		return &v.GatherProcessList
 	}).(pulumi.BoolPtrOutput)
 }
 
@@ -22548,7 +21027,7 @@ func (o GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegrafPtrOutput) G
 		if v == nil {
 			return nil
 		}
-		return v.GatherReplicaStatus
+		return &v.GatherReplicaStatus
 	}).(pulumi.BoolPtrOutput)
 }
 
@@ -22558,73 +21037,75 @@ func (o GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegrafPtrOutput) G
 		if v == nil {
 			return nil
 		}
-		return v.GatherSlaveStatus
+		return &v.GatherSlaveStatus
 	}).(pulumi.BoolPtrOutput)
 }
 
-// Gather metrics from PERFORMANCE_SCHEMA.TABLE_IO_WAITS_SUMMARY_BY_TABLE.
+// Gather metrics from `PERFORMANCE_SCHEMA.TABLE_IO_WAITS_SUMMARY_BY_TABLE`.
 func (o GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegrafPtrOutput) GatherTableIoWaits() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegraf) *bool {
 		if v == nil {
 			return nil
 		}
-		return v.GatherTableIoWaits
+		return &v.GatherTableIoWaits
 	}).(pulumi.BoolPtrOutput)
 }
 
-// Gather metrics from PERFORMANCE_SCHEMA.TABLE_LOCK_WAITS.
+// Gather metrics from `PERFORMANCE_SCHEMA.TABLE_LOCK_WAITS`.
 func (o GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegrafPtrOutput) GatherTableLockWaits() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegraf) *bool {
 		if v == nil {
 			return nil
 		}
-		return v.GatherTableLockWaits
+		return &v.GatherTableLockWaits
 	}).(pulumi.BoolPtrOutput)
 }
 
-// Gather metrics from INFORMATION_SCHEMA.TABLES.
+// Gather metrics from `INFORMATION_SCHEMA.TABLES`.
 func (o GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegrafPtrOutput) GatherTableSchema() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegraf) *bool {
 		if v == nil {
 			return nil
 		}
-		return v.GatherTableSchema
+		return &v.GatherTableSchema
 	}).(pulumi.BoolPtrOutput)
 }
 
-// Truncates digest text from perfEventsStatements into this many characters. Example: `120`.
+// Truncates digest text from `perfEventsStatements` into this many characters. Example: `120`.
 func (o GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegrafPtrOutput) PerfEventsStatementsDigestTextLimit() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegraf) *int {
 		if v == nil {
 			return nil
 		}
-		return v.PerfEventsStatementsDigestTextLimit
+		return &v.PerfEventsStatementsDigestTextLimit
 	}).(pulumi.IntPtrOutput)
 }
 
-// Limits metrics from perf_events_statements. Example: `250`.
+// Limits metrics from `perfEventsStatements`. Example: `250`.
 func (o GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegrafPtrOutput) PerfEventsStatementsLimit() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegraf) *int {
 		if v == nil {
 			return nil
 		}
-		return v.PerfEventsStatementsLimit
+		return &v.PerfEventsStatementsLimit
 	}).(pulumi.IntPtrOutput)
 }
 
-// Only include perfEventsStatements whose last seen is less than this many seconds. Example: `86400`.
+// Only include `perfEventsStatements` whose last seen is less than this many seconds. Example: `86400`.
 func (o GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegrafPtrOutput) PerfEventsStatementsTimeLimit() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegraf) *int {
 		if v == nil {
 			return nil
 		}
-		return v.PerfEventsStatementsTimeLimit
+		return &v.PerfEventsStatementsTimeLimit
 	}).(pulumi.IntPtrOutput)
 }
 
 type GetServiceIntegrationRsyslogUserConfig struct {
 	// Per-service override for escaping embedded newlines in log messages. When set, it overrides the rsyslog endpoint setting for this service. When unset, the endpoint setting applies.
-	EscapeNewlines *bool `pulumi:"escapeNewlines"`
+	EscapeNewlines bool `pulumi:"escapeNewlines"`
+	// Per-service override for octet-counted framing (RFC 6587 section `3.4.1`). When set, it overrides the rsyslog endpoint setting for this service. When unset, the endpoint setting applies.
+	OctetCountedFraming bool `pulumi:"octetCountedFraming"`
 }
 
 // GetServiceIntegrationRsyslogUserConfigInput is an input type that accepts GetServiceIntegrationRsyslogUserConfigArgs and GetServiceIntegrationRsyslogUserConfigOutput values.
@@ -22640,7 +21121,9 @@ type GetServiceIntegrationRsyslogUserConfigInput interface {
 
 type GetServiceIntegrationRsyslogUserConfigArgs struct {
 	// Per-service override for escaping embedded newlines in log messages. When set, it overrides the rsyslog endpoint setting for this service. When unset, the endpoint setting applies.
-	EscapeNewlines pulumi.BoolPtrInput `pulumi:"escapeNewlines"`
+	EscapeNewlines pulumi.BoolInput `pulumi:"escapeNewlines"`
+	// Per-service override for octet-counted framing (RFC 6587 section `3.4.1`). When set, it overrides the rsyslog endpoint setting for this service. When unset, the endpoint setting applies.
+	OctetCountedFraming pulumi.BoolInput `pulumi:"octetCountedFraming"`
 }
 
 func (GetServiceIntegrationRsyslogUserConfigArgs) ElementType() reflect.Type {
@@ -22695,8 +21178,13 @@ func (o GetServiceIntegrationRsyslogUserConfigOutput) ToGetServiceIntegrationRsy
 }
 
 // Per-service override for escaping embedded newlines in log messages. When set, it overrides the rsyslog endpoint setting for this service. When unset, the endpoint setting applies.
-func (o GetServiceIntegrationRsyslogUserConfigOutput) EscapeNewlines() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v GetServiceIntegrationRsyslogUserConfig) *bool { return v.EscapeNewlines }).(pulumi.BoolPtrOutput)
+func (o GetServiceIntegrationRsyslogUserConfigOutput) EscapeNewlines() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetServiceIntegrationRsyslogUserConfig) bool { return v.EscapeNewlines }).(pulumi.BoolOutput)
+}
+
+// Per-service override for octet-counted framing (RFC 6587 section `3.4.1`). When set, it overrides the rsyslog endpoint setting for this service. When unset, the endpoint setting applies.
+func (o GetServiceIntegrationRsyslogUserConfigOutput) OctetCountedFraming() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetServiceIntegrationRsyslogUserConfig) bool { return v.OctetCountedFraming }).(pulumi.BoolOutput)
 }
 
 type GetServiceIntegrationRsyslogUserConfigArrayOutput struct{ *pulumi.OutputState }
@@ -22717,6 +21205,143 @@ func (o GetServiceIntegrationRsyslogUserConfigArrayOutput) Index(i pulumi.IntInp
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetServiceIntegrationRsyslogUserConfig {
 		return vs[0].([]GetServiceIntegrationRsyslogUserConfig)[vs[1].(int)]
 	}).(GetServiceIntegrationRsyslogUserConfigOutput)
+}
+
+type GetServiceIntegrationTimeouts struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Read *string `pulumi:"read"`
+}
+
+// GetServiceIntegrationTimeoutsInput is an input type that accepts GetServiceIntegrationTimeoutsArgs and GetServiceIntegrationTimeoutsOutput values.
+// You can construct a concrete instance of `GetServiceIntegrationTimeoutsInput` via:
+//
+//	GetServiceIntegrationTimeoutsArgs{...}
+type GetServiceIntegrationTimeoutsInput interface {
+	pulumi.Input
+
+	ToGetServiceIntegrationTimeoutsOutput() GetServiceIntegrationTimeoutsOutput
+	ToGetServiceIntegrationTimeoutsOutputWithContext(context.Context) GetServiceIntegrationTimeoutsOutput
+}
+
+type GetServiceIntegrationTimeoutsArgs struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Read pulumi.StringPtrInput `pulumi:"read"`
+}
+
+func (GetServiceIntegrationTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetServiceIntegrationTimeouts)(nil)).Elem()
+}
+
+func (i GetServiceIntegrationTimeoutsArgs) ToGetServiceIntegrationTimeoutsOutput() GetServiceIntegrationTimeoutsOutput {
+	return i.ToGetServiceIntegrationTimeoutsOutputWithContext(context.Background())
+}
+
+func (i GetServiceIntegrationTimeoutsArgs) ToGetServiceIntegrationTimeoutsOutputWithContext(ctx context.Context) GetServiceIntegrationTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetServiceIntegrationTimeoutsOutput)
+}
+
+func (i GetServiceIntegrationTimeoutsArgs) ToGetServiceIntegrationTimeoutsPtrOutput() GetServiceIntegrationTimeoutsPtrOutput {
+	return i.ToGetServiceIntegrationTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i GetServiceIntegrationTimeoutsArgs) ToGetServiceIntegrationTimeoutsPtrOutputWithContext(ctx context.Context) GetServiceIntegrationTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetServiceIntegrationTimeoutsOutput).ToGetServiceIntegrationTimeoutsPtrOutputWithContext(ctx)
+}
+
+// GetServiceIntegrationTimeoutsPtrInput is an input type that accepts GetServiceIntegrationTimeoutsArgs, GetServiceIntegrationTimeoutsPtr and GetServiceIntegrationTimeoutsPtrOutput values.
+// You can construct a concrete instance of `GetServiceIntegrationTimeoutsPtrInput` via:
+//
+//	        GetServiceIntegrationTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetServiceIntegrationTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToGetServiceIntegrationTimeoutsPtrOutput() GetServiceIntegrationTimeoutsPtrOutput
+	ToGetServiceIntegrationTimeoutsPtrOutputWithContext(context.Context) GetServiceIntegrationTimeoutsPtrOutput
+}
+
+type getServiceIntegrationTimeoutsPtrType GetServiceIntegrationTimeoutsArgs
+
+func GetServiceIntegrationTimeoutsPtr(v *GetServiceIntegrationTimeoutsArgs) GetServiceIntegrationTimeoutsPtrInput {
+	return (*getServiceIntegrationTimeoutsPtrType)(v)
+}
+
+func (*getServiceIntegrationTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetServiceIntegrationTimeouts)(nil)).Elem()
+}
+
+func (i *getServiceIntegrationTimeoutsPtrType) ToGetServiceIntegrationTimeoutsPtrOutput() GetServiceIntegrationTimeoutsPtrOutput {
+	return i.ToGetServiceIntegrationTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *getServiceIntegrationTimeoutsPtrType) ToGetServiceIntegrationTimeoutsPtrOutputWithContext(ctx context.Context) GetServiceIntegrationTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetServiceIntegrationTimeoutsPtrOutput)
+}
+
+type GetServiceIntegrationTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (GetServiceIntegrationTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetServiceIntegrationTimeouts)(nil)).Elem()
+}
+
+func (o GetServiceIntegrationTimeoutsOutput) ToGetServiceIntegrationTimeoutsOutput() GetServiceIntegrationTimeoutsOutput {
+	return o
+}
+
+func (o GetServiceIntegrationTimeoutsOutput) ToGetServiceIntegrationTimeoutsOutputWithContext(ctx context.Context) GetServiceIntegrationTimeoutsOutput {
+	return o
+}
+
+func (o GetServiceIntegrationTimeoutsOutput) ToGetServiceIntegrationTimeoutsPtrOutput() GetServiceIntegrationTimeoutsPtrOutput {
+	return o.ToGetServiceIntegrationTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o GetServiceIntegrationTimeoutsOutput) ToGetServiceIntegrationTimeoutsPtrOutputWithContext(ctx context.Context) GetServiceIntegrationTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetServiceIntegrationTimeouts) *GetServiceIntegrationTimeouts {
+		return &v
+	}).(GetServiceIntegrationTimeoutsPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o GetServiceIntegrationTimeoutsOutput) Read() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetServiceIntegrationTimeouts) *string { return v.Read }).(pulumi.StringPtrOutput)
+}
+
+type GetServiceIntegrationTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (GetServiceIntegrationTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetServiceIntegrationTimeouts)(nil)).Elem()
+}
+
+func (o GetServiceIntegrationTimeoutsPtrOutput) ToGetServiceIntegrationTimeoutsPtrOutput() GetServiceIntegrationTimeoutsPtrOutput {
+	return o
+}
+
+func (o GetServiceIntegrationTimeoutsPtrOutput) ToGetServiceIntegrationTimeoutsPtrOutputWithContext(ctx context.Context) GetServiceIntegrationTimeoutsPtrOutput {
+	return o
+}
+
+func (o GetServiceIntegrationTimeoutsPtrOutput) Elem() GetServiceIntegrationTimeoutsOutput {
+	return o.ApplyT(func(v *GetServiceIntegrationTimeouts) GetServiceIntegrationTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret GetServiceIntegrationTimeouts
+		return ret
+	}).(GetServiceIntegrationTimeoutsOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o GetServiceIntegrationTimeoutsPtrOutput) Read() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetServiceIntegrationTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Read
+	}).(pulumi.StringPtrOutput)
 }
 
 type GetServiceListService struct {
@@ -23128,7 +21753,7 @@ type GetServicePlanBackupConfig struct {
 	Interval int `pulumi:"interval"`
 	// Maximum number of backups to keep. Zero when no backups are created.
 	MaxCount int `pulumi:"maxCount"`
-	// Mechanism how backups can be restored. 'basic' means a backup is restored as is so that the system is restored to the state it was when the backup was generated. 'pitr' means point-in-time-recovery, which allows restoring the system to any state since the first available full snapshot. The possible values are `basic` and `pitr`.
+	// Mechanism how backups can be restored. `basic` means a backup is restored as is so that the system is restored to the state it was when the backup was generated. `pitr` means point-in-time-recovery, which allows restoring the system to any state since the first available full snapshot. The possible values are `basic` and `pitr`.
 	RecoveryMode string `pulumi:"recoveryMode"`
 }
 
@@ -23156,7 +21781,7 @@ type GetServicePlanBackupConfigArgs struct {
 	Interval pulumi.IntInput `pulumi:"interval"`
 	// Maximum number of backups to keep. Zero when no backups are created.
 	MaxCount pulumi.IntInput `pulumi:"maxCount"`
-	// Mechanism how backups can be restored. 'basic' means a backup is restored as is so that the system is restored to the state it was when the backup was generated. 'pitr' means point-in-time-recovery, which allows restoring the system to any state since the first available full snapshot. The possible values are `basic` and `pitr`.
+	// Mechanism how backups can be restored. `basic` means a backup is restored as is so that the system is restored to the state it was when the backup was generated. `pitr` means point-in-time-recovery, which allows restoring the system to any state since the first available full snapshot. The possible values are `basic` and `pitr`.
 	RecoveryMode pulumi.StringInput `pulumi:"recoveryMode"`
 }
 
@@ -23241,7 +21866,7 @@ func (o GetServicePlanBackupConfigOutput) MaxCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetServicePlanBackupConfig) int { return v.MaxCount }).(pulumi.IntOutput)
 }
 
-// Mechanism how backups can be restored. 'basic' means a backup is restored as is so that the system is restored to the state it was when the backup was generated. 'pitr' means point-in-time-recovery, which allows restoring the system to any state since the first available full snapshot. The possible values are `basic` and `pitr`.
+// Mechanism how backups can be restored. `basic` means a backup is restored as is so that the system is restored to the state it was when the backup was generated. `pitr` means point-in-time-recovery, which allows restoring the system to any state since the first available full snapshot. The possible values are `basic` and `pitr`.
 func (o GetServicePlanBackupConfigOutput) RecoveryMode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServicePlanBackupConfig) string { return v.RecoveryMode }).(pulumi.StringOutput)
 }
@@ -23277,7 +21902,7 @@ type GetServicePlanListServicePlan struct {
 	NodeCount int `pulumi:"nodeCount"`
 	// Number of primary nodes in this Valkey cluster service plan.
 	PrimaryCount int `pulumi:"primaryCount"`
-	// Service plan hourly price per cloud region.
+	// Service plan hourly price per cloud region
 	Regions map[string]GetServicePlanListServicePlanRegions `pulumi:"regions"`
 	// Subscription plan.
 	ServicePlan string `pulumi:"servicePlan"`
@@ -23309,7 +21934,7 @@ type GetServicePlanListServicePlanArgs struct {
 	NodeCount pulumi.IntInput `pulumi:"nodeCount"`
 	// Number of primary nodes in this Valkey cluster service plan.
 	PrimaryCount pulumi.IntInput `pulumi:"primaryCount"`
-	// Service plan hourly price per cloud region.
+	// Service plan hourly price per cloud region
 	Regions GetServicePlanListServicePlanRegionsMapInput `pulumi:"regions"`
 	// Subscription plan.
 	ServicePlan pulumi.StringInput `pulumi:"servicePlan"`
@@ -23395,7 +22020,7 @@ func (o GetServicePlanListServicePlanOutput) PrimaryCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetServicePlanListServicePlan) int { return v.PrimaryCount }).(pulumi.IntOutput)
 }
 
-// Service plan hourly price per cloud region.
+// Service plan hourly price per cloud region
 func (o GetServicePlanListServicePlanOutput) Regions() GetServicePlanListServicePlanRegionsMapOutput {
 	return o.ApplyT(func(v GetServicePlanListServicePlan) map[string]GetServicePlanListServicePlanRegions {
 		return v.Regions
@@ -24981,9 +23606,9 @@ func (o GetThanosThanosUserConfigIpFilterObjectArrayOutput) Index(i pulumi.IntIn
 }
 
 type GetThanosThanosUserConfigPrivateAccess struct {
-	// Allow clients to connect to queryFrontend with a DNS name that always resolves to the service's private IP addresses. Only available in certain network locations.
+	// Allow clients to connect to `queryFrontend` with a DNS name that always resolves to the service's private IP addresses. Only available in certain network locations.
 	QueryFrontend *bool `pulumi:"queryFrontend"`
-	// Allow clients to connect to receiverRouting with a DNS name that always resolves to the service's private IP addresses. Only available in certain network locations.
+	// Allow clients to connect to `receiverRouting` with a DNS name that always resolves to the service's private IP addresses. Only available in certain network locations.
 	ReceiverRouting *bool `pulumi:"receiverRouting"`
 }
 
@@ -24999,9 +23624,9 @@ type GetThanosThanosUserConfigPrivateAccessInput interface {
 }
 
 type GetThanosThanosUserConfigPrivateAccessArgs struct {
-	// Allow clients to connect to queryFrontend with a DNS name that always resolves to the service's private IP addresses. Only available in certain network locations.
+	// Allow clients to connect to `queryFrontend` with a DNS name that always resolves to the service's private IP addresses. Only available in certain network locations.
 	QueryFrontend pulumi.BoolPtrInput `pulumi:"queryFrontend"`
-	// Allow clients to connect to receiverRouting with a DNS name that always resolves to the service's private IP addresses. Only available in certain network locations.
+	// Allow clients to connect to `receiverRouting` with a DNS name that always resolves to the service's private IP addresses. Only available in certain network locations.
 	ReceiverRouting pulumi.BoolPtrInput `pulumi:"receiverRouting"`
 }
 
@@ -25082,12 +23707,12 @@ func (o GetThanosThanosUserConfigPrivateAccessOutput) ToGetThanosThanosUserConfi
 	}).(GetThanosThanosUserConfigPrivateAccessPtrOutput)
 }
 
-// Allow clients to connect to queryFrontend with a DNS name that always resolves to the service's private IP addresses. Only available in certain network locations.
+// Allow clients to connect to `queryFrontend` with a DNS name that always resolves to the service's private IP addresses. Only available in certain network locations.
 func (o GetThanosThanosUserConfigPrivateAccessOutput) QueryFrontend() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GetThanosThanosUserConfigPrivateAccess) *bool { return v.QueryFrontend }).(pulumi.BoolPtrOutput)
 }
 
-// Allow clients to connect to receiverRouting with a DNS name that always resolves to the service's private IP addresses. Only available in certain network locations.
+// Allow clients to connect to `receiverRouting` with a DNS name that always resolves to the service's private IP addresses. Only available in certain network locations.
 func (o GetThanosThanosUserConfigPrivateAccessOutput) ReceiverRouting() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GetThanosThanosUserConfigPrivateAccess) *bool { return v.ReceiverRouting }).(pulumi.BoolPtrOutput)
 }
@@ -25116,7 +23741,7 @@ func (o GetThanosThanosUserConfigPrivateAccessPtrOutput) Elem() GetThanosThanosU
 	}).(GetThanosThanosUserConfigPrivateAccessOutput)
 }
 
-// Allow clients to connect to queryFrontend with a DNS name that always resolves to the service's private IP addresses. Only available in certain network locations.
+// Allow clients to connect to `queryFrontend` with a DNS name that always resolves to the service's private IP addresses. Only available in certain network locations.
 func (o GetThanosThanosUserConfigPrivateAccessPtrOutput) QueryFrontend() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *GetThanosThanosUserConfigPrivateAccess) *bool {
 		if v == nil {
@@ -25126,7 +23751,7 @@ func (o GetThanosThanosUserConfigPrivateAccessPtrOutput) QueryFrontend() pulumi.
 	}).(pulumi.BoolPtrOutput)
 }
 
-// Allow clients to connect to receiverRouting with a DNS name that always resolves to the service's private IP addresses. Only available in certain network locations.
+// Allow clients to connect to `receiverRouting` with a DNS name that always resolves to the service's private IP addresses. Only available in certain network locations.
 func (o GetThanosThanosUserConfigPrivateAccessPtrOutput) ReceiverRouting() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *GetThanosThanosUserConfigPrivateAccess) *bool {
 		if v == nil {
@@ -25137,9 +23762,9 @@ func (o GetThanosThanosUserConfigPrivateAccessPtrOutput) ReceiverRouting() pulum
 }
 
 type GetThanosThanosUserConfigPrivatelinkAccess struct {
-	// Enable query_frontend.
+	// Enable `queryFrontend`.
 	QueryFrontend *bool `pulumi:"queryFrontend"`
-	// Enable receiver_routing.
+	// Enable `receiverRouting`.
 	ReceiverRouting *bool `pulumi:"receiverRouting"`
 }
 
@@ -25155,9 +23780,9 @@ type GetThanosThanosUserConfigPrivatelinkAccessInput interface {
 }
 
 type GetThanosThanosUserConfigPrivatelinkAccessArgs struct {
-	// Enable query_frontend.
+	// Enable `queryFrontend`.
 	QueryFrontend pulumi.BoolPtrInput `pulumi:"queryFrontend"`
-	// Enable receiver_routing.
+	// Enable `receiverRouting`.
 	ReceiverRouting pulumi.BoolPtrInput `pulumi:"receiverRouting"`
 }
 
@@ -25238,12 +23863,12 @@ func (o GetThanosThanosUserConfigPrivatelinkAccessOutput) ToGetThanosThanosUserC
 	}).(GetThanosThanosUserConfigPrivatelinkAccessPtrOutput)
 }
 
-// Enable query_frontend.
+// Enable `queryFrontend`.
 func (o GetThanosThanosUserConfigPrivatelinkAccessOutput) QueryFrontend() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GetThanosThanosUserConfigPrivatelinkAccess) *bool { return v.QueryFrontend }).(pulumi.BoolPtrOutput)
 }
 
-// Enable receiver_routing.
+// Enable `receiverRouting`.
 func (o GetThanosThanosUserConfigPrivatelinkAccessOutput) ReceiverRouting() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GetThanosThanosUserConfigPrivatelinkAccess) *bool { return v.ReceiverRouting }).(pulumi.BoolPtrOutput)
 }
@@ -25272,7 +23897,7 @@ func (o GetThanosThanosUserConfigPrivatelinkAccessPtrOutput) Elem() GetThanosTha
 	}).(GetThanosThanosUserConfigPrivatelinkAccessOutput)
 }
 
-// Enable query_frontend.
+// Enable `queryFrontend`.
 func (o GetThanosThanosUserConfigPrivatelinkAccessPtrOutput) QueryFrontend() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *GetThanosThanosUserConfigPrivatelinkAccess) *bool {
 		if v == nil {
@@ -25282,7 +23907,7 @@ func (o GetThanosThanosUserConfigPrivatelinkAccessPtrOutput) QueryFrontend() pul
 	}).(pulumi.BoolPtrOutput)
 }
 
-// Enable receiver_routing.
+// Enable `receiverRouting`.
 func (o GetThanosThanosUserConfigPrivatelinkAccessPtrOutput) ReceiverRouting() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *GetThanosThanosUserConfigPrivatelinkAccess) *bool {
 		if v == nil {
@@ -25297,11 +23922,11 @@ type GetThanosThanosUserConfigPublicAccess struct {
 	Compactor *bool `pulumi:"compactor"`
 	// Allow clients to connect to query from the public internet for service nodes that are in a project VPC or another type of private network.
 	Query *bool `pulumi:"query"`
-	// Allow clients to connect to queryFrontend from the public internet for service nodes that are in a project VPC or another type of private network.
+	// Allow clients to connect to `queryFrontend` from the public internet for service nodes that are in a project VPC or another type of private network.
 	QueryFrontend *bool `pulumi:"queryFrontend"`
-	// Allow clients to connect to receiverIngesting from the public internet for service nodes that are in a project VPC or another type of private network.
+	// Allow clients to connect to `receiverIngesting` from the public internet for service nodes that are in a project VPC or another type of private network.
 	ReceiverIngesting *bool `pulumi:"receiverIngesting"`
-	// Allow clients to connect to receiverRouting from the public internet for service nodes that are in a project VPC or another type of private network.
+	// Allow clients to connect to `receiverRouting` from the public internet for service nodes that are in a project VPC or another type of private network.
 	ReceiverRouting *bool `pulumi:"receiverRouting"`
 	// Allow clients to connect to ruler from the public internet for service nodes that are in a project VPC or another type of private network.
 	Ruler *bool `pulumi:"ruler"`
@@ -25325,11 +23950,11 @@ type GetThanosThanosUserConfigPublicAccessArgs struct {
 	Compactor pulumi.BoolPtrInput `pulumi:"compactor"`
 	// Allow clients to connect to query from the public internet for service nodes that are in a project VPC or another type of private network.
 	Query pulumi.BoolPtrInput `pulumi:"query"`
-	// Allow clients to connect to queryFrontend from the public internet for service nodes that are in a project VPC or another type of private network.
+	// Allow clients to connect to `queryFrontend` from the public internet for service nodes that are in a project VPC or another type of private network.
 	QueryFrontend pulumi.BoolPtrInput `pulumi:"queryFrontend"`
-	// Allow clients to connect to receiverIngesting from the public internet for service nodes that are in a project VPC or another type of private network.
+	// Allow clients to connect to `receiverIngesting` from the public internet for service nodes that are in a project VPC or another type of private network.
 	ReceiverIngesting pulumi.BoolPtrInput `pulumi:"receiverIngesting"`
-	// Allow clients to connect to receiverRouting from the public internet for service nodes that are in a project VPC or another type of private network.
+	// Allow clients to connect to `receiverRouting` from the public internet for service nodes that are in a project VPC or another type of private network.
 	ReceiverRouting pulumi.BoolPtrInput `pulumi:"receiverRouting"`
 	// Allow clients to connect to ruler from the public internet for service nodes that are in a project VPC or another type of private network.
 	Ruler pulumi.BoolPtrInput `pulumi:"ruler"`
@@ -25424,17 +24049,17 @@ func (o GetThanosThanosUserConfigPublicAccessOutput) Query() pulumi.BoolPtrOutpu
 	return o.ApplyT(func(v GetThanosThanosUserConfigPublicAccess) *bool { return v.Query }).(pulumi.BoolPtrOutput)
 }
 
-// Allow clients to connect to queryFrontend from the public internet for service nodes that are in a project VPC or another type of private network.
+// Allow clients to connect to `queryFrontend` from the public internet for service nodes that are in a project VPC or another type of private network.
 func (o GetThanosThanosUserConfigPublicAccessOutput) QueryFrontend() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GetThanosThanosUserConfigPublicAccess) *bool { return v.QueryFrontend }).(pulumi.BoolPtrOutput)
 }
 
-// Allow clients to connect to receiverIngesting from the public internet for service nodes that are in a project VPC or another type of private network.
+// Allow clients to connect to `receiverIngesting` from the public internet for service nodes that are in a project VPC or another type of private network.
 func (o GetThanosThanosUserConfigPublicAccessOutput) ReceiverIngesting() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GetThanosThanosUserConfigPublicAccess) *bool { return v.ReceiverIngesting }).(pulumi.BoolPtrOutput)
 }
 
-// Allow clients to connect to receiverRouting from the public internet for service nodes that are in a project VPC or another type of private network.
+// Allow clients to connect to `receiverRouting` from the public internet for service nodes that are in a project VPC or another type of private network.
 func (o GetThanosThanosUserConfigPublicAccessOutput) ReceiverRouting() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GetThanosThanosUserConfigPublicAccess) *bool { return v.ReceiverRouting }).(pulumi.BoolPtrOutput)
 }
@@ -25493,7 +24118,7 @@ func (o GetThanosThanosUserConfigPublicAccessPtrOutput) Query() pulumi.BoolPtrOu
 	}).(pulumi.BoolPtrOutput)
 }
 
-// Allow clients to connect to queryFrontend from the public internet for service nodes that are in a project VPC or another type of private network.
+// Allow clients to connect to `queryFrontend` from the public internet for service nodes that are in a project VPC or another type of private network.
 func (o GetThanosThanosUserConfigPublicAccessPtrOutput) QueryFrontend() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *GetThanosThanosUserConfigPublicAccess) *bool {
 		if v == nil {
@@ -25503,7 +24128,7 @@ func (o GetThanosThanosUserConfigPublicAccessPtrOutput) QueryFrontend() pulumi.B
 	}).(pulumi.BoolPtrOutput)
 }
 
-// Allow clients to connect to receiverIngesting from the public internet for service nodes that are in a project VPC or another type of private network.
+// Allow clients to connect to `receiverIngesting` from the public internet for service nodes that are in a project VPC or another type of private network.
 func (o GetThanosThanosUserConfigPublicAccessPtrOutput) ReceiverIngesting() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *GetThanosThanosUserConfigPublicAccess) *bool {
 		if v == nil {
@@ -25513,7 +24138,7 @@ func (o GetThanosThanosUserConfigPublicAccessPtrOutput) ReceiverIngesting() pulu
 	}).(pulumi.BoolPtrOutput)
 }
 
-// Allow clients to connect to receiverRouting from the public internet for service nodes that are in a project VPC or another type of private network.
+// Allow clients to connect to `receiverRouting` from the public internet for service nodes that are in a project VPC or another type of private network.
 func (o GetThanosThanosUserConfigPublicAccessPtrOutput) ReceiverRouting() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *GetThanosThanosUserConfigPublicAccess) *bool {
 		if v == nil {
@@ -25552,9 +24177,9 @@ type GetThanosThanosUserConfigQuery struct {
 	QueryMetadataDefaultTimeRange *string `pulumi:"queryMetadataDefaultTimeRange"`
 	// Maximum time to process a query by the query node. Default: `2m`.
 	QueryTimeout *string `pulumi:"queryTimeout"`
-	// The maximum samples allowed for a single Series request. The Series call fails if this limit is exceeded. Set to 0 for no limit. NOTE: For efficiency, the limit is internally implemented as 'chunks limit' considering each chunk contains a maximum of 120 samples. The default value is 100 * store.limits.request-series. Default: `0`.
+	// The maximum samples allowed for a single Series request. The Series call fails if this limit is exceeded. Set to 0 for no limit. NOTE: For efficiency, the limit is internally implemented as 'chunks limit' considering each chunk contains a maximum of 120 samples. The default value is 100 `*` store.limits.request-series. Default: `0`.
 	StoreLimitsRequestSamples *int `pulumi:"storeLimitsRequestSamples"`
-	// The maximum series allowed for a single Series request. The Series call fails if this limit is exceeded. Set to 0 for no limit. The default value is 1000 * cpu_count. Default: `0`.
+	// The maximum series allowed for a single Series request. The Series call fails if this limit is exceeded. Set to 0 for no limit. The default value is 1000 `*` `cpuCount`. Default: `0`.
 	StoreLimitsRequestSeries *int `pulumi:"storeLimitsRequestSeries"`
 }
 
@@ -25578,9 +24203,9 @@ type GetThanosThanosUserConfigQueryArgs struct {
 	QueryMetadataDefaultTimeRange pulumi.StringPtrInput `pulumi:"queryMetadataDefaultTimeRange"`
 	// Maximum time to process a query by the query node. Default: `2m`.
 	QueryTimeout pulumi.StringPtrInput `pulumi:"queryTimeout"`
-	// The maximum samples allowed for a single Series request. The Series call fails if this limit is exceeded. Set to 0 for no limit. NOTE: For efficiency, the limit is internally implemented as 'chunks limit' considering each chunk contains a maximum of 120 samples. The default value is 100 * store.limits.request-series. Default: `0`.
+	// The maximum samples allowed for a single Series request. The Series call fails if this limit is exceeded. Set to 0 for no limit. NOTE: For efficiency, the limit is internally implemented as 'chunks limit' considering each chunk contains a maximum of 120 samples. The default value is 100 `*` store.limits.request-series. Default: `0`.
 	StoreLimitsRequestSamples pulumi.IntPtrInput `pulumi:"storeLimitsRequestSamples"`
-	// The maximum series allowed for a single Series request. The Series call fails if this limit is exceeded. Set to 0 for no limit. The default value is 1000 * cpu_count. Default: `0`.
+	// The maximum series allowed for a single Series request. The Series call fails if this limit is exceeded. Set to 0 for no limit. The default value is 1000 `*` `cpuCount`. Default: `0`.
 	StoreLimitsRequestSeries pulumi.IntPtrInput `pulumi:"storeLimitsRequestSeries"`
 }
 
@@ -25681,12 +24306,12 @@ func (o GetThanosThanosUserConfigQueryOutput) QueryTimeout() pulumi.StringPtrOut
 	return o.ApplyT(func(v GetThanosThanosUserConfigQuery) *string { return v.QueryTimeout }).(pulumi.StringPtrOutput)
 }
 
-// The maximum samples allowed for a single Series request. The Series call fails if this limit is exceeded. Set to 0 for no limit. NOTE: For efficiency, the limit is internally implemented as 'chunks limit' considering each chunk contains a maximum of 120 samples. The default value is 100 * store.limits.request-series. Default: `0`.
+// The maximum samples allowed for a single Series request. The Series call fails if this limit is exceeded. Set to 0 for no limit. NOTE: For efficiency, the limit is internally implemented as 'chunks limit' considering each chunk contains a maximum of 120 samples. The default value is 100 `*` store.limits.request-series. Default: `0`.
 func (o GetThanosThanosUserConfigQueryOutput) StoreLimitsRequestSamples() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetThanosThanosUserConfigQuery) *int { return v.StoreLimitsRequestSamples }).(pulumi.IntPtrOutput)
 }
 
-// The maximum series allowed for a single Series request. The Series call fails if this limit is exceeded. Set to 0 for no limit. The default value is 1000 * cpu_count. Default: `0`.
+// The maximum series allowed for a single Series request. The Series call fails if this limit is exceeded. Set to 0 for no limit. The default value is 1000 `*` `cpuCount`. Default: `0`.
 func (o GetThanosThanosUserConfigQueryOutput) StoreLimitsRequestSeries() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetThanosThanosUserConfigQuery) *int { return v.StoreLimitsRequestSeries }).(pulumi.IntPtrOutput)
 }
@@ -25755,7 +24380,7 @@ func (o GetThanosThanosUserConfigQueryPtrOutput) QueryTimeout() pulumi.StringPtr
 	}).(pulumi.StringPtrOutput)
 }
 
-// The maximum samples allowed for a single Series request. The Series call fails if this limit is exceeded. Set to 0 for no limit. NOTE: For efficiency, the limit is internally implemented as 'chunks limit' considering each chunk contains a maximum of 120 samples. The default value is 100 * store.limits.request-series. Default: `0`.
+// The maximum samples allowed for a single Series request. The Series call fails if this limit is exceeded. Set to 0 for no limit. NOTE: For efficiency, the limit is internally implemented as 'chunks limit' considering each chunk contains a maximum of 120 samples. The default value is 100 `*` store.limits.request-series. Default: `0`.
 func (o GetThanosThanosUserConfigQueryPtrOutput) StoreLimitsRequestSamples() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *GetThanosThanosUserConfigQuery) *int {
 		if v == nil {
@@ -25765,7 +24390,7 @@ func (o GetThanosThanosUserConfigQueryPtrOutput) StoreLimitsRequestSamples() pul
 	}).(pulumi.IntPtrOutput)
 }
 
-// The maximum series allowed for a single Series request. The Series call fails if this limit is exceeded. Set to 0 for no limit. The default value is 1000 * cpu_count. Default: `0`.
+// The maximum series allowed for a single Series request. The Series call fails if this limit is exceeded. Set to 0 for no limit. The default value is 1000 `*` `cpuCount`. Default: `0`.
 func (o GetThanosThanosUserConfigQueryPtrOutput) StoreLimitsRequestSeries() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *GetThanosThanosUserConfigQuery) *int {
 		if v == nil {
@@ -26838,7 +25463,7 @@ type GetValkeyValkeyUserConfig struct {
 	ShardCount *int `pulumi:"shardCount"`
 	// Use static public IP addresses.
 	StaticIps *bool `pulumi:"staticIps"`
-	// Enum: `allchannels`, `resetchannels`. Determines default pub/sub channels' ACL for new users if ACL is not supplied. When this option is not defined, allChannels is assumed to keep backward compatibility. This option doesn't affect Valkey configuration acl-pubsub-default.
+	// Enum: `allchannels`, `resetchannels`. Determines default pub/sub channels' ACL for new users if ACL is not supplied. When this option is not defined, `allChannels` is assumed to keep backward compatibility. This option doesn't affect Valkey configuration acl-pubsub-default.
 	ValkeyAclChannelsDefault *string `pulumi:"valkeyAclChannelsDefault"`
 	// Minimum amount of fragmentation waste, in bytes, before active defragmentation starts. Only takes effect when `valkeyActivedefrag` is enabled.
 	ValkeyActiveDefragIgnoreBytes *int `pulumi:"valkeyActiveDefragIgnoreBytes"`
@@ -26848,7 +25473,13 @@ type GetValkeyValkeyUserConfig struct {
 	ValkeyActiveExpireEffort *int `pulumi:"valkeyActiveExpireEffort"`
 	// Enable active memory defragmentation. When enabled, Valkey relocates objects off sparsely-used memory pages to reduce fragmentation and return memory to the operating system. Defragmentation runs on the main thread and consumes CPU, so it may increase latency under load. Default: `false`.
 	ValkeyActivedefrag *bool `pulumi:"valkeyActivedefrag"`
-	// Set Valkey IO thread count. Changing this will cause a restart of the Valkey service. Example: `1`.
+	// Percentage of key accesses sampled for hot key detection. Lower values reduce overhead at the cost of accuracy. Only takes effect when `valkeyHotkeysTopK` is above 0. Defaults to 1. Requires Valkey `9.2` or later.
+	ValkeyHotkeysSamplingPercentage *int `pulumi:"valkeyHotkeysSamplingPercentage"`
+	// Number of hottest keys to track and report with the HOTKEYS GET command. 0 disables hot key detection. Requires Valkey `9.2` or later.
+	ValkeyHotkeysTopK *int `pulumi:"valkeyHotkeysTopK"`
+	// Length of the hot key reporting window in seconds. HOTKEYS GET reports the last completed window. Only takes effect when `valkeyHotkeysTopK` is above 0. Defaults to 1. Requires Valkey `9.2` or later.
+	ValkeyHotkeysWindowSeconds *int `pulumi:"valkeyHotkeysWindowSeconds"`
+	// Set Valkey IO thread count. On Valkey `9.0` and later, changes are applied without a restart. On Valkey `8.1`, changing this replaces the service nodes. Example: `1`.
 	ValkeyIoThreads *int `pulumi:"valkeyIoThreads"`
 	// LFU maxmemory-policy counter decay time in minutes. Default: `1`.
 	ValkeyLfuDecayTime *int `pulumi:"valkeyLfuDecayTime"`
@@ -26856,6 +25487,8 @@ type GetValkeyValkeyUserConfig struct {
 	ValkeyLfuLogFactor *int `pulumi:"valkeyLfuLogFactor"`
 	// Enum: `allkeys-lfu`, `allkeys-lru`, `allkeys-random`, `noeviction`, `volatile-lfu`, `volatile-lru`, `volatile-random`, `volatile-ttl`. Valkey maxmemory-policy. Default: `noeviction`.
 	ValkeyMaxmemoryPolicy *string `pulumi:"valkeyMaxmemoryPolicy"`
+	// Modules loaded by the service. `json` is available on all versions, `bloom` and `search` require Valkey 9 or later. Removing a module that still holds data is rejected. Changing the list replaces the service nodes.
+	ValkeyModulesEnableds []string `pulumi:"valkeyModulesEnableds"`
 	// Set notify-keyspace-events option.
 	ValkeyNotifyKeyspaceEvents *string `pulumi:"valkeyNotifyKeyspaceEvents"`
 	// Set number of Valkey databases. Changing this will cause a restart of the Valkey service. Example: `16`.
@@ -26868,7 +25501,7 @@ type GetValkeyValkeyUserConfig struct {
 	ValkeySsl *bool `pulumi:"valkeySsl"`
 	// Valkey idle connection timeout in seconds. Default: `300`.
 	ValkeyTimeout *int `pulumi:"valkeyTimeout"`
-	// Enum: `8.1`, `9.0`, `9.1`, and newer. Valkey major version.
+	// Enum: `8.1`, `9.0`, `9.1`, `9.2`, and newer. Valkey major version.
 	ValkeyVersion *string `pulumi:"valkeyVersion"`
 }
 
@@ -26924,7 +25557,7 @@ type GetValkeyValkeyUserConfigArgs struct {
 	ShardCount pulumi.IntPtrInput `pulumi:"shardCount"`
 	// Use static public IP addresses.
 	StaticIps pulumi.BoolPtrInput `pulumi:"staticIps"`
-	// Enum: `allchannels`, `resetchannels`. Determines default pub/sub channels' ACL for new users if ACL is not supplied. When this option is not defined, allChannels is assumed to keep backward compatibility. This option doesn't affect Valkey configuration acl-pubsub-default.
+	// Enum: `allchannels`, `resetchannels`. Determines default pub/sub channels' ACL for new users if ACL is not supplied. When this option is not defined, `allChannels` is assumed to keep backward compatibility. This option doesn't affect Valkey configuration acl-pubsub-default.
 	ValkeyAclChannelsDefault pulumi.StringPtrInput `pulumi:"valkeyAclChannelsDefault"`
 	// Minimum amount of fragmentation waste, in bytes, before active defragmentation starts. Only takes effect when `valkeyActivedefrag` is enabled.
 	ValkeyActiveDefragIgnoreBytes pulumi.IntPtrInput `pulumi:"valkeyActiveDefragIgnoreBytes"`
@@ -26934,7 +25567,13 @@ type GetValkeyValkeyUserConfigArgs struct {
 	ValkeyActiveExpireEffort pulumi.IntPtrInput `pulumi:"valkeyActiveExpireEffort"`
 	// Enable active memory defragmentation. When enabled, Valkey relocates objects off sparsely-used memory pages to reduce fragmentation and return memory to the operating system. Defragmentation runs on the main thread and consumes CPU, so it may increase latency under load. Default: `false`.
 	ValkeyActivedefrag pulumi.BoolPtrInput `pulumi:"valkeyActivedefrag"`
-	// Set Valkey IO thread count. Changing this will cause a restart of the Valkey service. Example: `1`.
+	// Percentage of key accesses sampled for hot key detection. Lower values reduce overhead at the cost of accuracy. Only takes effect when `valkeyHotkeysTopK` is above 0. Defaults to 1. Requires Valkey `9.2` or later.
+	ValkeyHotkeysSamplingPercentage pulumi.IntPtrInput `pulumi:"valkeyHotkeysSamplingPercentage"`
+	// Number of hottest keys to track and report with the HOTKEYS GET command. 0 disables hot key detection. Requires Valkey `9.2` or later.
+	ValkeyHotkeysTopK pulumi.IntPtrInput `pulumi:"valkeyHotkeysTopK"`
+	// Length of the hot key reporting window in seconds. HOTKEYS GET reports the last completed window. Only takes effect when `valkeyHotkeysTopK` is above 0. Defaults to 1. Requires Valkey `9.2` or later.
+	ValkeyHotkeysWindowSeconds pulumi.IntPtrInput `pulumi:"valkeyHotkeysWindowSeconds"`
+	// Set Valkey IO thread count. On Valkey `9.0` and later, changes are applied without a restart. On Valkey `8.1`, changing this replaces the service nodes. Example: `1`.
 	ValkeyIoThreads pulumi.IntPtrInput `pulumi:"valkeyIoThreads"`
 	// LFU maxmemory-policy counter decay time in minutes. Default: `1`.
 	ValkeyLfuDecayTime pulumi.IntPtrInput `pulumi:"valkeyLfuDecayTime"`
@@ -26942,6 +25581,8 @@ type GetValkeyValkeyUserConfigArgs struct {
 	ValkeyLfuLogFactor pulumi.IntPtrInput `pulumi:"valkeyLfuLogFactor"`
 	// Enum: `allkeys-lfu`, `allkeys-lru`, `allkeys-random`, `noeviction`, `volatile-lfu`, `volatile-lru`, `volatile-random`, `volatile-ttl`. Valkey maxmemory-policy. Default: `noeviction`.
 	ValkeyMaxmemoryPolicy pulumi.StringPtrInput `pulumi:"valkeyMaxmemoryPolicy"`
+	// Modules loaded by the service. `json` is available on all versions, `bloom` and `search` require Valkey 9 or later. Removing a module that still holds data is rejected. Changing the list replaces the service nodes.
+	ValkeyModulesEnableds pulumi.StringArrayInput `pulumi:"valkeyModulesEnableds"`
 	// Set notify-keyspace-events option.
 	ValkeyNotifyKeyspaceEvents pulumi.StringPtrInput `pulumi:"valkeyNotifyKeyspaceEvents"`
 	// Set number of Valkey databases. Changing this will cause a restart of the Valkey service. Example: `16`.
@@ -26954,7 +25595,7 @@ type GetValkeyValkeyUserConfigArgs struct {
 	ValkeySsl pulumi.BoolPtrInput `pulumi:"valkeySsl"`
 	// Valkey idle connection timeout in seconds. Default: `300`.
 	ValkeyTimeout pulumi.IntPtrInput `pulumi:"valkeyTimeout"`
-	// Enum: `8.1`, `9.0`, `9.1`, and newer. Valkey major version.
+	// Enum: `8.1`, `9.0`, `9.1`, `9.2`, and newer. Valkey major version.
 	ValkeyVersion pulumi.StringPtrInput `pulumi:"valkeyVersion"`
 }
 
@@ -27108,7 +25749,7 @@ func (o GetValkeyValkeyUserConfigOutput) StaticIps() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GetValkeyValkeyUserConfig) *bool { return v.StaticIps }).(pulumi.BoolPtrOutput)
 }
 
-// Enum: `allchannels`, `resetchannels`. Determines default pub/sub channels' ACL for new users if ACL is not supplied. When this option is not defined, allChannels is assumed to keep backward compatibility. This option doesn't affect Valkey configuration acl-pubsub-default.
+// Enum: `allchannels`, `resetchannels`. Determines default pub/sub channels' ACL for new users if ACL is not supplied. When this option is not defined, `allChannels` is assumed to keep backward compatibility. This option doesn't affect Valkey configuration acl-pubsub-default.
 func (o GetValkeyValkeyUserConfigOutput) ValkeyAclChannelsDefault() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetValkeyValkeyUserConfig) *string { return v.ValkeyAclChannelsDefault }).(pulumi.StringPtrOutput)
 }
@@ -27133,7 +25774,22 @@ func (o GetValkeyValkeyUserConfigOutput) ValkeyActivedefrag() pulumi.BoolPtrOutp
 	return o.ApplyT(func(v GetValkeyValkeyUserConfig) *bool { return v.ValkeyActivedefrag }).(pulumi.BoolPtrOutput)
 }
 
-// Set Valkey IO thread count. Changing this will cause a restart of the Valkey service. Example: `1`.
+// Percentage of key accesses sampled for hot key detection. Lower values reduce overhead at the cost of accuracy. Only takes effect when `valkeyHotkeysTopK` is above 0. Defaults to 1. Requires Valkey `9.2` or later.
+func (o GetValkeyValkeyUserConfigOutput) ValkeyHotkeysSamplingPercentage() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v GetValkeyValkeyUserConfig) *int { return v.ValkeyHotkeysSamplingPercentage }).(pulumi.IntPtrOutput)
+}
+
+// Number of hottest keys to track and report with the HOTKEYS GET command. 0 disables hot key detection. Requires Valkey `9.2` or later.
+func (o GetValkeyValkeyUserConfigOutput) ValkeyHotkeysTopK() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v GetValkeyValkeyUserConfig) *int { return v.ValkeyHotkeysTopK }).(pulumi.IntPtrOutput)
+}
+
+// Length of the hot key reporting window in seconds. HOTKEYS GET reports the last completed window. Only takes effect when `valkeyHotkeysTopK` is above 0. Defaults to 1. Requires Valkey `9.2` or later.
+func (o GetValkeyValkeyUserConfigOutput) ValkeyHotkeysWindowSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v GetValkeyValkeyUserConfig) *int { return v.ValkeyHotkeysWindowSeconds }).(pulumi.IntPtrOutput)
+}
+
+// Set Valkey IO thread count. On Valkey `9.0` and later, changes are applied without a restart. On Valkey `8.1`, changing this replaces the service nodes. Example: `1`.
 func (o GetValkeyValkeyUserConfigOutput) ValkeyIoThreads() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetValkeyValkeyUserConfig) *int { return v.ValkeyIoThreads }).(pulumi.IntPtrOutput)
 }
@@ -27151,6 +25807,11 @@ func (o GetValkeyValkeyUserConfigOutput) ValkeyLfuLogFactor() pulumi.IntPtrOutpu
 // Enum: `allkeys-lfu`, `allkeys-lru`, `allkeys-random`, `noeviction`, `volatile-lfu`, `volatile-lru`, `volatile-random`, `volatile-ttl`. Valkey maxmemory-policy. Default: `noeviction`.
 func (o GetValkeyValkeyUserConfigOutput) ValkeyMaxmemoryPolicy() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetValkeyValkeyUserConfig) *string { return v.ValkeyMaxmemoryPolicy }).(pulumi.StringPtrOutput)
+}
+
+// Modules loaded by the service. `json` is available on all versions, `bloom` and `search` require Valkey 9 or later. Removing a module that still holds data is rejected. Changing the list replaces the service nodes.
+func (o GetValkeyValkeyUserConfigOutput) ValkeyModulesEnableds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetValkeyValkeyUserConfig) []string { return v.ValkeyModulesEnableds }).(pulumi.StringArrayOutput)
 }
 
 // Set notify-keyspace-events option.
@@ -27183,7 +25844,7 @@ func (o GetValkeyValkeyUserConfigOutput) ValkeyTimeout() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetValkeyValkeyUserConfig) *int { return v.ValkeyTimeout }).(pulumi.IntPtrOutput)
 }
 
-// Enum: `8.1`, `9.0`, `9.1`, and newer. Valkey major version.
+// Enum: `8.1`, `9.0`, `9.1`, `9.2`, and newer. Valkey major version.
 func (o GetValkeyValkeyUserConfigOutput) ValkeyVersion() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetValkeyValkeyUserConfig) *string { return v.ValkeyVersion }).(pulumi.StringPtrOutput)
 }
@@ -27323,7 +25984,7 @@ type GetValkeyValkeyUserConfigMigration struct {
 	IgnoreDbs *string `pulumi:"ignoreDbs"`
 	// Comma-separated list of database roles, which should be ignored during migration (supported by PostgreSQL only at the moment). Example: `role1,role2`.
 	IgnoreRoles *string `pulumi:"ignoreRoles"`
-	// Enum: `dump`, `replication`. The migration method to be used (currently supported only by Redis, Dragonfly, MySQL and PostgreSQL service types).
+	// Enum: `dump`, `replication`. The migration method to be used (currently supported only by Redis, MySQL and PostgreSQL service types).
 	Method *string `pulumi:"method"`
 	// Password for authentication with the server where to migrate data from. Example: `jjKk45Nnd`.
 	Password *string `pulumi:"password"`
@@ -27355,7 +26016,7 @@ type GetValkeyValkeyUserConfigMigrationArgs struct {
 	IgnoreDbs pulumi.StringPtrInput `pulumi:"ignoreDbs"`
 	// Comma-separated list of database roles, which should be ignored during migration (supported by PostgreSQL only at the moment). Example: `role1,role2`.
 	IgnoreRoles pulumi.StringPtrInput `pulumi:"ignoreRoles"`
-	// Enum: `dump`, `replication`. The migration method to be used (currently supported only by Redis, Dragonfly, MySQL and PostgreSQL service types).
+	// Enum: `dump`, `replication`. The migration method to be used (currently supported only by Redis, MySQL and PostgreSQL service types).
 	Method pulumi.StringPtrInput `pulumi:"method"`
 	// Password for authentication with the server where to migrate data from. Example: `jjKk45Nnd`.
 	Password pulumi.StringPtrInput `pulumi:"password"`
@@ -27464,7 +26125,7 @@ func (o GetValkeyValkeyUserConfigMigrationOutput) IgnoreRoles() pulumi.StringPtr
 	return o.ApplyT(func(v GetValkeyValkeyUserConfigMigration) *string { return v.IgnoreRoles }).(pulumi.StringPtrOutput)
 }
 
-// Enum: `dump`, `replication`. The migration method to be used (currently supported only by Redis, Dragonfly, MySQL and PostgreSQL service types).
+// Enum: `dump`, `replication`. The migration method to be used (currently supported only by Redis, MySQL and PostgreSQL service types).
 func (o GetValkeyValkeyUserConfigMigrationOutput) Method() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetValkeyValkeyUserConfigMigration) *string { return v.Method }).(pulumi.StringPtrOutput)
 }
@@ -27553,7 +26214,7 @@ func (o GetValkeyValkeyUserConfigMigrationPtrOutput) IgnoreRoles() pulumi.String
 	}).(pulumi.StringPtrOutput)
 }
 
-// Enum: `dump`, `replication`. The migration method to be used (currently supported only by Redis, Dragonfly, MySQL and PostgreSQL service types).
+// Enum: `dump`, `replication`. The migration method to be used (currently supported only by Redis, MySQL and PostgreSQL service types).
 func (o GetValkeyValkeyUserConfigMigrationPtrOutput) Method() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *GetValkeyValkeyUserConfigMigration) *string {
 		if v == nil {
@@ -28072,22 +26733,6 @@ func (o GetValkeyValkeyUserConfigPublicAccessPtrOutput) Valkey() pulumi.BoolPtrO
 }
 
 func init() {
-	pulumi.RegisterInputType(reflect.TypeOf((*GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdInput)(nil)).Elem(), GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdPtrInput)(nil)).Elem(), GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetOpenSearchOpensearchUserConfigOpensearchDashboardsInput)(nil)).Elem(), GetOpenSearchOpensearchUserConfigOpensearchDashboardsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetOpenSearchOpensearchUserConfigOpensearchDashboardsPtrInput)(nil)).Elem(), GetOpenSearchOpensearchUserConfigOpensearchDashboardsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksInput)(nil)).Elem(), GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksPtrInput)(nil)).Elem(), GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetOpenSearchOpensearchUserConfigOpensearchRemoteStoreInput)(nil)).Elem(), GetOpenSearchOpensearchUserConfigOpensearchRemoteStoreArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetOpenSearchOpensearchUserConfigOpensearchRemoteStorePtrInput)(nil)).Elem(), GetOpenSearchOpensearchUserConfigOpensearchRemoteStoreArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureInput)(nil)).Elem(), GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressurePtrInput)(nil)).Elem(), GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressInput)(nil)).Elem(), GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressPtrInput)(nil)).Elem(), GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskInput)(nil)).Elem(), GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskPtrInput)(nil)).Elem(), GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskInput)(nil)).Elem(), GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskPtrInput)(nil)).Elem(), GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOpenSearchOpensearchUserConfigOpensearchSearchInsightsTopQueriesInput)(nil)).Elem(), GetOpenSearchOpensearchUserConfigOpensearchSearchInsightsTopQueriesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOpenSearchOpensearchUserConfigOpensearchSearchInsightsTopQueriesPtrInput)(nil)).Elem(), GetOpenSearchOpensearchUserConfigOpensearchSearchInsightsTopQueriesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOpenSearchOpensearchUserConfigOpensearchSearchInsightsTopQueriesCpuInput)(nil)).Elem(), GetOpenSearchOpensearchUserConfigOpensearchSearchInsightsTopQueriesCpuArgs{})
@@ -28198,6 +26843,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetPgPgUserConfigMigrationPtrInput)(nil)).Elem(), GetPgPgUserConfigMigrationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetPgPgUserConfigPgInput)(nil)).Elem(), GetPgPgUserConfigPgArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetPgPgUserConfigPgPtrInput)(nil)).Elem(), GetPgPgUserConfigPgArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPgPgUserConfigPgCronInput)(nil)).Elem(), GetPgPgUserConfigPgCronArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPgPgUserConfigPgCronPtrInput)(nil)).Elem(), GetPgPgUserConfigPgCronArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetPgPgUserConfigPgQualstatsInput)(nil)).Elem(), GetPgPgUserConfigPgQualstatsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetPgPgUserConfigPgQualstatsPtrInput)(nil)).Elem(), GetPgPgUserConfigPgQualstatsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetPgPgUserConfigPgauditInput)(nil)).Elem(), GetPgPgUserConfigPgauditArgs{})
@@ -28302,6 +26949,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetServiceIntegrationEndpointPrometheusUserConfigArrayInput)(nil)).Elem(), GetServiceIntegrationEndpointPrometheusUserConfigArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetServiceIntegrationEndpointRsyslogUserConfigInput)(nil)).Elem(), GetServiceIntegrationEndpointRsyslogUserConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetServiceIntegrationEndpointRsyslogUserConfigArrayInput)(nil)).Elem(), GetServiceIntegrationEndpointRsyslogUserConfigArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetServiceIntegrationEndpointTimeoutsInput)(nil)).Elem(), GetServiceIntegrationEndpointTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetServiceIntegrationEndpointTimeoutsPtrInput)(nil)).Elem(), GetServiceIntegrationEndpointTimeoutsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetServiceIntegrationExternalAwsCloudwatchLogsUserConfigInput)(nil)).Elem(), GetServiceIntegrationExternalAwsCloudwatchLogsUserConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetServiceIntegrationExternalAwsCloudwatchLogsUserConfigArrayInput)(nil)).Elem(), GetServiceIntegrationExternalAwsCloudwatchLogsUserConfigArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetServiceIntegrationExternalAwsCloudwatchMetricsUserConfigInput)(nil)).Elem(), GetServiceIntegrationExternalAwsCloudwatchMetricsUserConfigArgs{})
@@ -28342,6 +26991,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegrafPtrInput)(nil)).Elem(), GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegrafArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetServiceIntegrationRsyslogUserConfigInput)(nil)).Elem(), GetServiceIntegrationRsyslogUserConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetServiceIntegrationRsyslogUserConfigArrayInput)(nil)).Elem(), GetServiceIntegrationRsyslogUserConfigArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetServiceIntegrationTimeoutsInput)(nil)).Elem(), GetServiceIntegrationTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetServiceIntegrationTimeoutsPtrInput)(nil)).Elem(), GetServiceIntegrationTimeoutsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetServiceListServiceInput)(nil)).Elem(), GetServiceListServiceArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetServiceListServiceArrayInput)(nil)).Elem(), GetServiceListServiceArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetServiceListTimeoutsInput)(nil)).Elem(), GetServiceListTimeoutsArgs{})
@@ -28408,22 +27059,6 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetValkeyValkeyUserConfigPrivatelinkAccessPtrInput)(nil)).Elem(), GetValkeyValkeyUserConfigPrivatelinkAccessArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetValkeyValkeyUserConfigPublicAccessInput)(nil)).Elem(), GetValkeyValkeyUserConfigPublicAccessArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetValkeyValkeyUserConfigPublicAccessPtrInput)(nil)).Elem(), GetValkeyValkeyUserConfigPublicAccessArgs{})
-	pulumi.RegisterOutputType(GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdOutput{})
-	pulumi.RegisterOutputType(GetOpenSearchOpensearchUserConfigOpensearchClusterSearchRequestSlowlogThresholdPtrOutput{})
-	pulumi.RegisterOutputType(GetOpenSearchOpensearchUserConfigOpensearchDashboardsOutput{})
-	pulumi.RegisterOutputType(GetOpenSearchOpensearchUserConfigOpensearchDashboardsPtrOutput{})
-	pulumi.RegisterOutputType(GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksOutput{})
-	pulumi.RegisterOutputType(GetOpenSearchOpensearchUserConfigOpensearchDiskWatermarksPtrOutput{})
-	pulumi.RegisterOutputType(GetOpenSearchOpensearchUserConfigOpensearchRemoteStoreOutput{})
-	pulumi.RegisterOutputType(GetOpenSearchOpensearchUserConfigOpensearchRemoteStorePtrOutput{})
-	pulumi.RegisterOutputType(GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureOutput{})
-	pulumi.RegisterOutputType(GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressurePtrOutput{})
-	pulumi.RegisterOutputType(GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressOutput{})
-	pulumi.RegisterOutputType(GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureNodeDuressPtrOutput{})
-	pulumi.RegisterOutputType(GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskOutput{})
-	pulumi.RegisterOutputType(GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskPtrOutput{})
-	pulumi.RegisterOutputType(GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskOutput{})
-	pulumi.RegisterOutputType(GetOpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchTaskPtrOutput{})
 	pulumi.RegisterOutputType(GetOpenSearchOpensearchUserConfigOpensearchSearchInsightsTopQueriesOutput{})
 	pulumi.RegisterOutputType(GetOpenSearchOpensearchUserConfigOpensearchSearchInsightsTopQueriesPtrOutput{})
 	pulumi.RegisterOutputType(GetOpenSearchOpensearchUserConfigOpensearchSearchInsightsTopQueriesCpuOutput{})
@@ -28534,6 +27169,8 @@ func init() {
 	pulumi.RegisterOutputType(GetPgPgUserConfigMigrationPtrOutput{})
 	pulumi.RegisterOutputType(GetPgPgUserConfigPgOutput{})
 	pulumi.RegisterOutputType(GetPgPgUserConfigPgPtrOutput{})
+	pulumi.RegisterOutputType(GetPgPgUserConfigPgCronOutput{})
+	pulumi.RegisterOutputType(GetPgPgUserConfigPgCronPtrOutput{})
 	pulumi.RegisterOutputType(GetPgPgUserConfigPgQualstatsOutput{})
 	pulumi.RegisterOutputType(GetPgPgUserConfigPgQualstatsPtrOutput{})
 	pulumi.RegisterOutputType(GetPgPgUserConfigPgauditOutput{})
@@ -28638,6 +27275,8 @@ func init() {
 	pulumi.RegisterOutputType(GetServiceIntegrationEndpointPrometheusUserConfigArrayOutput{})
 	pulumi.RegisterOutputType(GetServiceIntegrationEndpointRsyslogUserConfigOutput{})
 	pulumi.RegisterOutputType(GetServiceIntegrationEndpointRsyslogUserConfigArrayOutput{})
+	pulumi.RegisterOutputType(GetServiceIntegrationEndpointTimeoutsOutput{})
+	pulumi.RegisterOutputType(GetServiceIntegrationEndpointTimeoutsPtrOutput{})
 	pulumi.RegisterOutputType(GetServiceIntegrationExternalAwsCloudwatchLogsUserConfigOutput{})
 	pulumi.RegisterOutputType(GetServiceIntegrationExternalAwsCloudwatchLogsUserConfigArrayOutput{})
 	pulumi.RegisterOutputType(GetServiceIntegrationExternalAwsCloudwatchMetricsUserConfigOutput{})
@@ -28678,6 +27317,8 @@ func init() {
 	pulumi.RegisterOutputType(GetServiceIntegrationPrometheusUserConfigSourceMysqlTelegrafPtrOutput{})
 	pulumi.RegisterOutputType(GetServiceIntegrationRsyslogUserConfigOutput{})
 	pulumi.RegisterOutputType(GetServiceIntegrationRsyslogUserConfigArrayOutput{})
+	pulumi.RegisterOutputType(GetServiceIntegrationTimeoutsOutput{})
+	pulumi.RegisterOutputType(GetServiceIntegrationTimeoutsPtrOutput{})
 	pulumi.RegisterOutputType(GetServiceListServiceOutput{})
 	pulumi.RegisterOutputType(GetServiceListServiceArrayOutput{})
 	pulumi.RegisterOutputType(GetServiceListTimeoutsOutput{})

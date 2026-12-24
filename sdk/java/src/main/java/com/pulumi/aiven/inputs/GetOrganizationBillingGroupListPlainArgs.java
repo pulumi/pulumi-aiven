@@ -19,14 +19,14 @@ public final class GetOrganizationBillingGroupListPlainArgs extends com.pulumi.r
     public static final GetOrganizationBillingGroupListPlainArgs Empty = new GetOrganizationBillingGroupListPlainArgs();
 
     /**
-     * A list of all billing groups belonging to the organization.
+     * A list of all billing groups belonging to the organization
      * 
      */
     @Import(name="billingGroups")
     private @Nullable List<GetOrganizationBillingGroupListBillingGroup> billingGroups;
 
     /**
-     * @return A list of all billing groups belonging to the organization.
+     * @return A list of all billing groups belonging to the organization
      * 
      */
     public Optional<List<GetOrganizationBillingGroupListBillingGroup>> billingGroups() {
@@ -82,7 +82,7 @@ public final class GetOrganizationBillingGroupListPlainArgs extends com.pulumi.r
         }
 
         /**
-         * @param billingGroups A list of all billing groups belonging to the organization.
+         * @param billingGroups A list of all billing groups belonging to the organization
          * 
          * @return builder
          * 
@@ -93,7 +93,7 @@ public final class GetOrganizationBillingGroupListPlainArgs extends com.pulumi.r
         }
 
         /**
-         * @param billingGroups A list of all billing groups belonging to the organization.
+         * @param billingGroups A list of all billing groups belonging to the organization
          * 
          * @return builder
          * 

@@ -34,7 +34,7 @@ namespace Pulumi.Aiven.Outputs
         /// </summary>
         public readonly int PrimaryCount;
         /// <summary>
-        /// Service plan hourly price per cloud region.
+        /// Service plan hourly price per cloud region
         /// </summary>
         public readonly ImmutableDictionary<string, Outputs.GetServicePlanListServicePlanRegionsResult> Regions;
         /// <summary>

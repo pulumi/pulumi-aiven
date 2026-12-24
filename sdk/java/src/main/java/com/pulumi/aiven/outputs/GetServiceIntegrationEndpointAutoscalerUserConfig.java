@@ -5,9 +5,9 @@ package com.pulumi.aiven.outputs;
 
 import com.pulumi.aiven.outputs.GetServiceIntegrationEndpointAutoscalerUserConfigAutoscaling;
 import com.pulumi.core.annotations.CustomType;
-import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.util.List;
 import java.util.Objects;
+import javax.annotation.Nullable;
 
 @CustomType
 public final class GetServiceIntegrationEndpointAutoscalerUserConfig {
@@ -15,7 +15,7 @@ public final class GetServiceIntegrationEndpointAutoscalerUserConfig {
      * @return Configure autoscaling thresholds for a service
      * 
      */
-    private List<GetServiceIntegrationEndpointAutoscalerUserConfigAutoscaling> autoscalings;
+    private @Nullable List<GetServiceIntegrationEndpointAutoscalerUserConfigAutoscaling> autoscalings;
 
     private GetServiceIntegrationEndpointAutoscalerUserConfig() {}
     /**
@@ -23,7 +23,7 @@ public final class GetServiceIntegrationEndpointAutoscalerUserConfig {
      * 
      */
     public List<GetServiceIntegrationEndpointAutoscalerUserConfigAutoscaling> autoscalings() {
-        return this.autoscalings;
+        return this.autoscalings == null ? List.of() : this.autoscalings;
     }
 
     public static Builder builder() {
@@ -35,7 +35,7 @@ public final class GetServiceIntegrationEndpointAutoscalerUserConfig {
     }
     @CustomType.Builder
     public static final class Builder {
-        private List<GetServiceIntegrationEndpointAutoscalerUserConfigAutoscaling> autoscalings;
+        private @Nullable List<GetServiceIntegrationEndpointAutoscalerUserConfigAutoscaling> autoscalings;
         public Builder() {}
         public Builder(GetServiceIntegrationEndpointAutoscalerUserConfig defaults) {
     	      Objects.requireNonNull(defaults);
@@ -43,10 +43,8 @@ public final class GetServiceIntegrationEndpointAutoscalerUserConfig {
         }
 
         @CustomType.Setter
-        public Builder autoscalings(List<GetServiceIntegrationEndpointAutoscalerUserConfigAutoscaling> autoscalings) {
-            if (autoscalings == null) {
-              throw new MissingRequiredPropertyException("GetServiceIntegrationEndpointAutoscalerUserConfig", "autoscalings");
-            }
+        public Builder autoscalings(@Nullable List<GetServiceIntegrationEndpointAutoscalerUserConfigAutoscaling> autoscalings) {
+
             this.autoscalings = autoscalings;
             return this;
         }

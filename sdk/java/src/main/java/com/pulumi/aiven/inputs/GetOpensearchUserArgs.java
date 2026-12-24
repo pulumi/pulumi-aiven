@@ -55,14 +55,14 @@ public final class GetOpensearchUserArgs extends com.pulumi.resources.InvokeArgs
     }
 
     /**
-     * Account username.
+     * Service username.
      * 
      */
     @Import(name="username", required=true)
     private Output<String> username;
 
     /**
-     * @return Account username.
+     * @return Service username.
      * 
      */
     public Output<String> username() {
@@ -148,7 +148,7 @@ public final class GetOpensearchUserArgs extends com.pulumi.resources.InvokeArgs
         }
 
         /**
-         * @param username Account username.
+         * @param username Service username.
          * 
          * @return builder
          * 
@@ -159,7 +159,7 @@ public final class GetOpensearchUserArgs extends com.pulumi.resources.InvokeArgs
         }
 
         /**
-         * @param username Account username.
+         * @param username Service username.
          * 
          * @return builder
          * 

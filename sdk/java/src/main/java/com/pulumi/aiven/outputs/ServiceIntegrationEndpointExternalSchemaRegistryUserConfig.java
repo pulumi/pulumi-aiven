@@ -13,50 +13,50 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ServiceIntegrationEndpointExternalSchemaRegistryUserConfig {
     /**
-     * @return Enum: `basic`, `none`. Authentication method.
+     * @return Authentication method. The possible values are `basic` and `none`.
      * 
      */
     private String authentication;
     /**
-     * @return Basic authentication password. Example: `Zm9vYg==`.
+     * @return Basic authentication password. Maximum length: `256`. Example: `Zm9vYg==`.
      * 
      */
     private @Nullable String basicAuthPassword;
     /**
-     * @return Basic authentication user name. Example: `avnadmin`.
+     * @return Basic authentication user name. Maximum length: `256`. Example: `avnadmin`.
      * 
      */
     private @Nullable String basicAuthUsername;
     /**
-     * @return Schema Registry URL. Example: `https://schema-registry.kafka.company.com:28419`.
+     * @return Schema Registry URL. Maximum length: `2048`. Example: `https://schema-registry.kafka.company.com:28419`.
      * 
      */
     private String url;
 
     private ServiceIntegrationEndpointExternalSchemaRegistryUserConfig() {}
     /**
-     * @return Enum: `basic`, `none`. Authentication method.
+     * @return Authentication method. The possible values are `basic` and `none`.
      * 
      */
     public String authentication() {
         return this.authentication;
     }
     /**
-     * @return Basic authentication password. Example: `Zm9vYg==`.
+     * @return Basic authentication password. Maximum length: `256`. Example: `Zm9vYg==`.
      * 
      */
     public Optional<String> basicAuthPassword() {
         return Optional.ofNullable(this.basicAuthPassword);
     }
     /**
-     * @return Basic authentication user name. Example: `avnadmin`.
+     * @return Basic authentication user name. Maximum length: `256`. Example: `avnadmin`.
      * 
      */
     public Optional<String> basicAuthUsername() {
         return Optional.ofNullable(this.basicAuthUsername);
     }
     /**
-     * @return Schema Registry URL. Example: `https://schema-registry.kafka.company.com:28419`.
+     * @return Schema Registry URL. Maximum length: `2048`. Example: `https://schema-registry.kafka.company.com:28419`.
      * 
      */
     public String url() {

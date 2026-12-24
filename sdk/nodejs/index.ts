@@ -120,11 +120,6 @@ export type ConnectionPool = import("./connectionPool").ConnectionPool;
 export const ConnectionPool: typeof import("./connectionPool").ConnectionPool = null as any;
 utilities.lazyLoad(exports, ["ConnectionPool"], () => require("./connectionPool"));
 
-export { DragonflyArgs, DragonflyState } from "./dragonfly";
-export type Dragonfly = import("./dragonfly").Dragonfly;
-export const Dragonfly: typeof import("./dragonfly").Dragonfly = null as any;
-utilities.lazyLoad(exports, ["Dragonfly"], () => require("./dragonfly"));
-
 export { FlinkArgs, FlinkState } from "./flink";
 export type Flink = import("./flink").Flink;
 export const Flink: typeof import("./flink").Flink = null as any;
@@ -279,11 +274,6 @@ export { GetConnectionPoolArgs, GetConnectionPoolResult, GetConnectionPoolOutput
 export const getConnectionPool: typeof import("./getConnectionPool").getConnectionPool = null as any;
 export const getConnectionPoolOutput: typeof import("./getConnectionPool").getConnectionPoolOutput = null as any;
 utilities.lazyLoad(exports, ["getConnectionPool","getConnectionPoolOutput"], () => require("./getConnectionPool"));
-
-export { GetDragonflyArgs, GetDragonflyResult, GetDragonflyOutputArgs } from "./getDragonfly";
-export const getDragonfly: typeof import("./getDragonfly").getDragonfly = null as any;
-export const getDragonflyOutput: typeof import("./getDragonfly").getDragonflyOutput = null as any;
-utilities.lazyLoad(exports, ["getDragonfly","getDragonflyOutput"], () => require("./getDragonfly"));
 
 export { GetExternalIdentityArgs, GetExternalIdentityResult, GetExternalIdentityOutputArgs } from "./getExternalIdentity";
 export const getExternalIdentity: typeof import("./getExternalIdentity").getExternalIdentity = null as any;
@@ -893,8 +883,6 @@ const _module = {
                 return new Cmk(name, <any>undefined, { urn })
             case "aiven:index/connectionPool:ConnectionPool":
                 return new ConnectionPool(name, <any>undefined, { urn })
-            case "aiven:index/dragonfly:Dragonfly":
-                return new Dragonfly(name, <any>undefined, { urn })
             case "aiven:index/flink:Flink":
                 return new Flink(name, <any>undefined, { urn })
             case "aiven:index/flinkApplication:FlinkApplication":
@@ -1047,7 +1035,6 @@ pulumi.runtime.registerResourceModule("aiven", "index/clickhouseRole", _module)
 pulumi.runtime.registerResourceModule("aiven", "index/clickhouseUser", _module)
 pulumi.runtime.registerResourceModule("aiven", "index/cmk", _module)
 pulumi.runtime.registerResourceModule("aiven", "index/connectionPool", _module)
-pulumi.runtime.registerResourceModule("aiven", "index/dragonfly", _module)
 pulumi.runtime.registerResourceModule("aiven", "index/flink", _module)
 pulumi.runtime.registerResourceModule("aiven", "index/flinkApplication", _module)
 pulumi.runtime.registerResourceModule("aiven", "index/flinkApplicationDeployment", _module)

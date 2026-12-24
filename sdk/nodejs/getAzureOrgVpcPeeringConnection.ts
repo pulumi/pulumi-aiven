@@ -17,8 +17,8 @@ import * as utilities from "./utilities";
  *
  * const example = aiven.getAzureOrgVpcPeeringConnection({
  *     organizationId: "org1a23f456789",
- *     organizationVpcId: "1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d",
- *     azureSubscriptionId: "12345678-1234-1234-1234-123456789012",
+ *     organizationVpcId: "1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d",
+ *     azureSubscriptionId: "1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d",
  *     vnetName: "my-vnet",
  *     peerResourceGroup: "my-resource-group",
  * });
@@ -84,11 +84,11 @@ export interface GetAzureOrgVpcPeeringConnectionResult {
      */
     readonly organizationVpcId: string;
     /**
-     * The ID of the Azure app that is allowed to create a peering to the Azure Virtual Network (VNet) in UUID4 format.
+     * Azure app registration id in UUID4 form that is allowed to create a peering to the peer vnet.
      */
     readonly peerAzureAppId: string;
     /**
-     * The Azure tenant ID in UUID4 format.
+     * Azure tenant id in UUID4 form.
      */
     readonly peerAzureTenantId: string;
     /**
@@ -120,8 +120,8 @@ export interface GetAzureOrgVpcPeeringConnectionResult {
  *
  * const example = aiven.getAzureOrgVpcPeeringConnection({
  *     organizationId: "org1a23f456789",
- *     organizationVpcId: "1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d",
- *     azureSubscriptionId: "12345678-1234-1234-1234-123456789012",
+ *     organizationVpcId: "1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d",
+ *     azureSubscriptionId: "1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d",
  *     vnetName: "my-vnet",
  *     peerResourceGroup: "my-resource-group",
  * });

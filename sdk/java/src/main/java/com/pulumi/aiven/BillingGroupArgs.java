@@ -115,14 +115,14 @@ public final class BillingGroupArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Credit card ID. Maximum length: `64`.
+     * Credit card ID.
      * 
      */
     @Import(name="cardId")
     private @Nullable Output<String> cardId;
 
     /**
-     * @return Credit card ID. Maximum length: `64`.
+     * @return Credit card ID.
      * 
      */
     public Optional<Output<String>> cardId() {
@@ -160,14 +160,14 @@ public final class BillingGroupArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Billing group ID. Length must be exactly `36`. Changing this property forces recreation of the resource.
+     * Billing group ID.
      * 
      */
     @Import(name="copyFromBillingGroup")
     private @Nullable Output<String> copyFromBillingGroup;
 
     /**
-     * @return Billing group ID. Length must be exactly `36`. Changing this property forces recreation of the resource.
+     * @return Billing group ID.
      * 
      */
     public Optional<Output<String>> copyFromBillingGroup() {
@@ -175,14 +175,14 @@ public final class BillingGroupArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Two letter country code for billing country. Maximum length: `2`.
+     * Two letter ISO country code. Maximum length: `2`.
      * 
      */
     @Import(name="countryCode")
     private @Nullable Output<String> countryCode;
 
     /**
-     * @return Two letter country code for billing country. Maximum length: `2`.
+     * @return Two letter ISO country code. Maximum length: `2`.
      * 
      */
     public Optional<Output<String>> countryCode() {
@@ -474,7 +474,7 @@ public final class BillingGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param cardId Credit card ID. Maximum length: `64`.
+         * @param cardId Credit card ID.
          * 
          * @return builder
          * 
@@ -485,7 +485,7 @@ public final class BillingGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param cardId Credit card ID. Maximum length: `64`.
+         * @param cardId Credit card ID.
          * 
          * @return builder
          * 
@@ -537,7 +537,7 @@ public final class BillingGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param copyFromBillingGroup Billing group ID. Length must be exactly `36`. Changing this property forces recreation of the resource.
+         * @param copyFromBillingGroup Billing group ID.
          * 
          * @return builder
          * 
@@ -548,7 +548,7 @@ public final class BillingGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param copyFromBillingGroup Billing group ID. Length must be exactly `36`. Changing this property forces recreation of the resource.
+         * @param copyFromBillingGroup Billing group ID.
          * 
          * @return builder
          * 
@@ -558,7 +558,7 @@ public final class BillingGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param countryCode Two letter country code for billing country. Maximum length: `2`.
+         * @param countryCode Two letter ISO country code. Maximum length: `2`.
          * 
          * @return builder
          * 
@@ -569,7 +569,7 @@ public final class BillingGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param countryCode Two letter country code for billing country. Maximum length: `2`.
+         * @param countryCode Two letter ISO country code. Maximum length: `2`.
          * 
          * @return builder
          * 

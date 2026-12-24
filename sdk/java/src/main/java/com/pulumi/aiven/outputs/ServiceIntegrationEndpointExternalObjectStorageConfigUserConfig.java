@@ -14,146 +14,146 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ServiceIntegrationEndpointExternalObjectStorageConfigUserConfig {
     /**
-     * @return Azure account secret key (Azure only). Example: `YWNjb3VudCBrZXkgZXhhbXBsZQ==`.
+     * @return Azure account secret key (Azure only). Maximum length: `256`. Example: `YWNjb3VudCBrZXkgZXhhbXBsZQ==`.
      * 
      */
     private @Nullable String accountKey;
     /**
-     * @return Azure account name (Azure only). Example: `myazureaccount`.
+     * @return Azure account name (Azure only). Maximum length: `256`. Example: `myazureaccount`.
      * 
      */
     private @Nullable String accountName;
     /**
-     * @return AWS access key ID (S3 only). Example: `AKIAIOSFODNN7EXAMPLE`.
+     * @return AWS access key ID (S3 only). Maximum length: `128`. Example: `AKIAIOSFODNN7EXAMPLE`.
      * 
      */
     private @Nullable String awsAccessKeyId;
     /**
-     * @return AWS secret access key (S3 only). Example: `wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY`.
+     * @return AWS secret access key (S3 only). Maximum length: `128`. Example: `wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY`.
      * 
      */
     private @Nullable String awsSecretAccessKey;
     /**
-     * @return Bucket name. Example: `my-thanos-bucket`.
+     * @return Bucket name. Maximum length: `256`. Example: `my-thanos-bucket`.
      * 
      */
     private @Nullable String bucketName;
     /**
-     * @return Google service account credentials JSON (Google Cloud Storage only). Example: `{&#34;type&#34;: &#34;serviceAccount&#34;, ...`.
+     * @return Google service account credentials JSON (Google Cloud Storage only). Maximum length: `4096`. Example: `{&#34;type&#34;: &#34;serviceAccount&#34;, ...`.
      * 
      */
     private @Nullable String credentials;
     /**
-     * @return S3-compatible endpoint host (S3 only). Example: `s3.eu-west-1.amazonaws.com`.
+     * @return S3-compatible endpoint host (S3 only). Maximum length: `2048`. Example: `s3.eu-west-1.amazonaws.com`.
      * 
      */
     private @Nullable String host;
     /**
-     * @return S3-compatible endpoint port (S3 only). Example: `443`.
+     * @return S3-compatible endpoint port (S3 only). Value must be between `1` and `65535`. Example: `443`.
      * 
      */
     private @Nullable Integer port;
     /**
-     * @return Object storage prefix / path. Example: `thanos-data/`.
+     * @return Object storage prefix / path. Maximum length: `256`. Example: `thanos-data/`.
      * 
      */
     private @Nullable String prefix;
     /**
-     * @return GCP project ID (Google Cloud Storage only). Example: `my-gcp-project`.
+     * @return GCP project ID (Google Cloud Storage only). Maximum length: `256`. Example: `my-gcp-project`.
      * 
      */
     private @Nullable String projectId;
     /**
-     * @return AWS S3 region (S3 only). Example: `eu-west-1`.
+     * @return AWS S3 region (S3 only). Maximum length: `256`. Example: `eu-west-1`.
      * 
      */
     private @Nullable String region;
     /**
-     * @return Enum: `azure`, `google`, `s3`. Object storage type.
+     * @return Object storage type. The possible values are `azure`, `google` and `s3`.
      * 
      */
     private String storageType;
 
     private ServiceIntegrationEndpointExternalObjectStorageConfigUserConfig() {}
     /**
-     * @return Azure account secret key (Azure only). Example: `YWNjb3VudCBrZXkgZXhhbXBsZQ==`.
+     * @return Azure account secret key (Azure only). Maximum length: `256`. Example: `YWNjb3VudCBrZXkgZXhhbXBsZQ==`.
      * 
      */
     public Optional<String> accountKey() {
         return Optional.ofNullable(this.accountKey);
     }
     /**
-     * @return Azure account name (Azure only). Example: `myazureaccount`.
+     * @return Azure account name (Azure only). Maximum length: `256`. Example: `myazureaccount`.
      * 
      */
     public Optional<String> accountName() {
         return Optional.ofNullable(this.accountName);
     }
     /**
-     * @return AWS access key ID (S3 only). Example: `AKIAIOSFODNN7EXAMPLE`.
+     * @return AWS access key ID (S3 only). Maximum length: `128`. Example: `AKIAIOSFODNN7EXAMPLE`.
      * 
      */
     public Optional<String> awsAccessKeyId() {
         return Optional.ofNullable(this.awsAccessKeyId);
     }
     /**
-     * @return AWS secret access key (S3 only). Example: `wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY`.
+     * @return AWS secret access key (S3 only). Maximum length: `128`. Example: `wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY`.
      * 
      */
     public Optional<String> awsSecretAccessKey() {
         return Optional.ofNullable(this.awsSecretAccessKey);
     }
     /**
-     * @return Bucket name. Example: `my-thanos-bucket`.
+     * @return Bucket name. Maximum length: `256`. Example: `my-thanos-bucket`.
      * 
      */
     public Optional<String> bucketName() {
         return Optional.ofNullable(this.bucketName);
     }
     /**
-     * @return Google service account credentials JSON (Google Cloud Storage only). Example: `{&#34;type&#34;: &#34;serviceAccount&#34;, ...`.
+     * @return Google service account credentials JSON (Google Cloud Storage only). Maximum length: `4096`. Example: `{&#34;type&#34;: &#34;serviceAccount&#34;, ...`.
      * 
      */
     public Optional<String> credentials() {
         return Optional.ofNullable(this.credentials);
     }
     /**
-     * @return S3-compatible endpoint host (S3 only). Example: `s3.eu-west-1.amazonaws.com`.
+     * @return S3-compatible endpoint host (S3 only). Maximum length: `2048`. Example: `s3.eu-west-1.amazonaws.com`.
      * 
      */
     public Optional<String> host() {
         return Optional.ofNullable(this.host);
     }
     /**
-     * @return S3-compatible endpoint port (S3 only). Example: `443`.
+     * @return S3-compatible endpoint port (S3 only). Value must be between `1` and `65535`. Example: `443`.
      * 
      */
     public Optional<Integer> port() {
         return Optional.ofNullable(this.port);
     }
     /**
-     * @return Object storage prefix / path. Example: `thanos-data/`.
+     * @return Object storage prefix / path. Maximum length: `256`. Example: `thanos-data/`.
      * 
      */
     public Optional<String> prefix() {
         return Optional.ofNullable(this.prefix);
     }
     /**
-     * @return GCP project ID (Google Cloud Storage only). Example: `my-gcp-project`.
+     * @return GCP project ID (Google Cloud Storage only). Maximum length: `256`. Example: `my-gcp-project`.
      * 
      */
     public Optional<String> projectId() {
         return Optional.ofNullable(this.projectId);
     }
     /**
-     * @return AWS S3 region (S3 only). Example: `eu-west-1`.
+     * @return AWS S3 region (S3 only). Maximum length: `256`. Example: `eu-west-1`.
      * 
      */
     public Optional<String> region() {
         return Optional.ofNullable(this.region);
     }
     /**
-     * @return Enum: `azure`, `google`, `s3`. Object storage type.
+     * @return Object storage type. The possible values are `azure`, `google` and `s3`.
      * 
      */
     public String storageType() {

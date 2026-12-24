@@ -55,14 +55,14 @@ public final class GetOrganizationUserListPlainArgs extends com.pulumi.resources
     }
 
     /**
-     * List of users of the organization.
+     * List of users of the organization
      * 
      */
     @Import(name="users")
     private @Nullable List<GetOrganizationUserListUser> users;
 
     /**
-     * @return List of users of the organization.
+     * @return List of users of the organization
      * 
      */
     public Optional<List<GetOrganizationUserListUser>> users() {
@@ -124,7 +124,7 @@ public final class GetOrganizationUserListPlainArgs extends com.pulumi.resources
         }
 
         /**
-         * @param users List of users of the organization.
+         * @param users List of users of the organization
          * 
          * @return builder
          * 
@@ -135,7 +135,7 @@ public final class GetOrganizationUserListPlainArgs extends com.pulumi.resources
         }
 
         /**
-         * @param users List of users of the organization.
+         * @param users List of users of the organization
          * 
          * @return builder
          * 

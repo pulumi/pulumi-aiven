@@ -27,7 +27,7 @@ namespace Pulumi.Aiven
         ///     var example = Aiven.GetOrganizationProject.Invoke(new()
         ///     {
         ///         OrganizationId = "org1234abcd",
-        ///         ProjectId = "project-1",
+        ///         ProjectId = "my-project",
         ///     });
         /// 
         /// });
@@ -52,7 +52,7 @@ namespace Pulumi.Aiven
         ///     var example = Aiven.GetOrganizationProject.Invoke(new()
         ///     {
         ///         OrganizationId = "org1234abcd",
-        ///         ProjectId = "project-1",
+        ///         ProjectId = "my-project",
         ///     });
         /// 
         /// });
@@ -77,7 +77,7 @@ namespace Pulumi.Aiven
         ///     var example = Aiven.GetOrganizationProject.Invoke(new()
         ///     {
         ///         OrganizationId = "org1234abcd",
-        ///         ProjectId = "project-1",
+        ///         ProjectId = "my-project",
         ///     });
         /// 
         /// });
@@ -106,7 +106,7 @@ namespace Pulumi.Aiven
         private List<Inputs.GetOrganizationProjectTagArgs>? _tags;
 
         /// <summary>
-        /// Tags are key-value pairs that allow you to categorize projects.
+        /// Tags are key-value pairs that allow you to categorize projects
         /// </summary>
         public List<Inputs.GetOrganizationProjectTagArgs> Tags
         {
@@ -141,7 +141,7 @@ namespace Pulumi.Aiven
         private InputList<Inputs.GetOrganizationProjectTagInputArgs>? _tags;
 
         /// <summary>
-        /// Tags are key-value pairs that allow you to categorize projects.
+        /// Tags are key-value pairs that allow you to categorize projects
         /// </summary>
         public InputList<Inputs.GetOrganizationProjectTagInputArgs> Tags
         {
@@ -191,7 +191,7 @@ namespace Pulumi.Aiven
         /// </summary>
         public readonly string ProjectId;
         /// <summary>
-        /// Tags are key-value pairs that allow you to categorize projects.
+        /// Tags are key-value pairs that allow you to categorize projects
         /// </summary>
         public readonly ImmutableArray<Outputs.GetOrganizationProjectTagResult> Tags;
         /// <summary>

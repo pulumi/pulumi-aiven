@@ -22,7 +22,7 @@ namespace Pulumi.Aiven.Outputs
         /// </summary>
         public readonly string UserId;
         /// <summary>
-        /// OrganizationUserInfo.
+        /// OrganizationUserInfo
         /// </summary>
         public readonly ImmutableArray<Outputs.GetOrganizationUserGroupMemberListMemberUserInfoResult> UserInfos;
 

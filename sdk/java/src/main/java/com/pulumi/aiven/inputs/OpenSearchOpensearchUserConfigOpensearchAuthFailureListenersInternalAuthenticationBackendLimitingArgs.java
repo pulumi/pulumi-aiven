@@ -32,14 +32,14 @@ public final class OpenSearchOpensearchUserConfigOpensearchAuthFailureListenersI
     }
 
     /**
-     * Enum: `internal`. internal*authentication*backend*limiting.authentication*backend.
+     * Enum: `internal`. `internal_authentication_backend_limiting.authentication_backend`.
      * 
      */
     @Import(name="authenticationBackend")
     private @Nullable Output<String> authenticationBackend;
 
     /**
-     * @return Enum: `internal`. internal*authentication*backend*limiting.authentication*backend.
+     * @return Enum: `internal`. `internal_authentication_backend_limiting.authentication_backend`.
      * 
      */
     public Optional<Output<String>> authenticationBackend() {
@@ -62,14 +62,14 @@ public final class OpenSearchOpensearchUserConfigOpensearchAuthFailureListenersI
     }
 
     /**
-     * internal*authentication*backend*limiting.max*blocked_clients. Example: `100000`.
+     * `internal_authentication_backend_limiting.max_blocked_clients`. Example: `100000`.
      * 
      */
     @Import(name="maxBlockedClients")
     private @Nullable Output<Integer> maxBlockedClients;
 
     /**
-     * @return internal*authentication*backend*limiting.max*blocked_clients. Example: `100000`.
+     * @return `internal_authentication_backend_limiting.max_blocked_clients`. Example: `100000`.
      * 
      */
     public Optional<Output<Integer>> maxBlockedClients() {
@@ -107,14 +107,14 @@ public final class OpenSearchOpensearchUserConfigOpensearchAuthFailureListenersI
     }
 
     /**
-     * Enum: `username`. internal*authentication*backend_limiting.type.
+     * Enum: `username`. `internal_authentication_backend_limiting.type`.
      * 
      */
     @Import(name="type")
     private @Nullable Output<String> type;
 
     /**
-     * @return Enum: `username`. internal*authentication*backend_limiting.type.
+     * @return Enum: `username`. `internal_authentication_backend_limiting.type`.
      * 
      */
     public Optional<Output<String>> type() {
@@ -173,7 +173,7 @@ public final class OpenSearchOpensearchUserConfigOpensearchAuthFailureListenersI
         }
 
         /**
-         * @param authenticationBackend Enum: `internal`. internal*authentication*backend*limiting.authentication*backend.
+         * @param authenticationBackend Enum: `internal`. `internal_authentication_backend_limiting.authentication_backend`.
          * 
          * @return builder
          * 
@@ -184,7 +184,7 @@ public final class OpenSearchOpensearchUserConfigOpensearchAuthFailureListenersI
         }
 
         /**
-         * @param authenticationBackend Enum: `internal`. internal*authentication*backend*limiting.authentication*backend.
+         * @param authenticationBackend Enum: `internal`. `internal_authentication_backend_limiting.authentication_backend`.
          * 
          * @return builder
          * 
@@ -215,7 +215,7 @@ public final class OpenSearchOpensearchUserConfigOpensearchAuthFailureListenersI
         }
 
         /**
-         * @param maxBlockedClients internal*authentication*backend*limiting.max*blocked_clients. Example: `100000`.
+         * @param maxBlockedClients `internal_authentication_backend_limiting.max_blocked_clients`. Example: `100000`.
          * 
          * @return builder
          * 
@@ -226,7 +226,7 @@ public final class OpenSearchOpensearchUserConfigOpensearchAuthFailureListenersI
         }
 
         /**
-         * @param maxBlockedClients internal*authentication*backend*limiting.max*blocked_clients. Example: `100000`.
+         * @param maxBlockedClients `internal_authentication_backend_limiting.max_blocked_clients`. Example: `100000`.
          * 
          * @return builder
          * 
@@ -278,7 +278,7 @@ public final class OpenSearchOpensearchUserConfigOpensearchAuthFailureListenersI
         }
 
         /**
-         * @param type Enum: `username`. internal*authentication*backend_limiting.type.
+         * @param type Enum: `username`. `internal_authentication_backend_limiting.type`.
          * 
          * @return builder
          * 
@@ -289,7 +289,7 @@ public final class OpenSearchOpensearchUserConfigOpensearchAuthFailureListenersI
         }
 
         /**
-         * @param type Enum: `username`. internal*authentication*backend_limiting.type.
+         * @param type Enum: `username`. `internal_authentication_backend_limiting.type`.
          * 
          * @return builder
          * 

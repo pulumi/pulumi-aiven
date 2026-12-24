@@ -35,8 +35,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
- * import com.pulumi.aiven.Organization;
- * import com.pulumi.aiven.OrganizationArgs;
+ * import com.pulumi.aiven.AivenFunctions;
+ * import com.pulumi.aiven.inputs.GetOrganizationArgs;
  * import com.pulumi.aiven.OrganizationPermission;
  * import com.pulumi.aiven.OrganizationPermissionArgs;
  * import com.pulumi.aiven.inputs.OrganizationPermissionPermissionArgs;
@@ -53,17 +53,17 @@ import javax.annotation.Nullable;
  *     }
  * 
  *     public static void stack(Context ctx) {
- *         var exampleOrganization = new Organization("exampleOrganization", OrganizationArgs.builder()
+ *         final var example = AivenFunctions.getOrganization(GetOrganizationArgs.builder()
  *             .name("Aiven Ltd")
  *             .build());
  * 
- *         var example = new OrganizationPermission("example", OrganizationPermissionArgs.builder()
+ *         var exampleOrganizationPermission = new OrganizationPermission("exampleOrganizationPermission", OrganizationPermissionArgs.builder()
  *             .permissions(OrganizationPermissionPermissionArgs.builder()
  *                 .principalId("u12345")
  *                 .permissions("read_only")
  *                 .principalType("user")
  *                 .build())
- *             .organizationId(exampleOrganization.id())
+ *             .organizationId(example.id())
  *             .resourceType("organization")
  *             .resourceId("foo")
  *             .build());
@@ -78,6 +78,8 @@ import javax.annotation.Nullable;
  * ```sh
  * $ pulumi import aiven:index/organizationPermission:OrganizationPermission example ORGANIZATION_ID/RESOURCE_TYPE/RESOURCE_ID
  * ```
+ * 
+ * With Terraform 1.12 or later, you can also import using resource identity:
  * 
  */
 @ResourceType(type="aiven:index/organizationPermission:OrganizationPermission")
@@ -97,14 +99,14 @@ public class OrganizationPermission extends com.pulumi.resources.CustomResource 
         return this.organizationId;
     }
     /**
-     * List of roles to set.
+     * List of roles to set
      * 
      */
     @Export(name="permissions", refs={List.class,OrganizationPermissionPermission.class}, tree="[0,1]")
     private Output<List<OrganizationPermissionPermission>> permissions;
 
     /**
-     * @return List of roles to set.
+     * @return List of roles to set
      * 
      */
     public Output<List<OrganizationPermissionPermission>> permissions() {

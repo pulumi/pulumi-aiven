@@ -13,7 +13,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetPgPgUserConfigPgQualstats {
     /**
-     * @return Enable / Disable pg_qualstats. Default: `false`.
+     * @return Enable / Disable `pgQualstats`. Default: `false`.
      * 
      * @deprecated This property is deprecated.
      * 
@@ -37,7 +37,7 @@ public final class GetPgPgUserConfigPgQualstats {
     @Deprecated
     private @Nullable Integer minErrEstimateRatio;
     /**
-     * @return Enable / Disable pgQualstats constants tracking. Default: `true`.
+     * @return Enable / Disable `pgQualstats` constants tracking. Default: `true`.
      * 
      * @deprecated This property is deprecated.
      * 
@@ -55,7 +55,7 @@ public final class GetPgPgUserConfigPgQualstats {
 
     private GetPgPgUserConfigPgQualstats() {}
     /**
-     * @return Enable / Disable pg_qualstats. Default: `false`.
+     * @return Enable / Disable `pgQualstats`. Default: `false`.
      * 
      * @deprecated This property is deprecated.
      * 
@@ -85,7 +85,7 @@ public final class GetPgPgUserConfigPgQualstats {
         return Optional.ofNullable(this.minErrEstimateRatio);
     }
     /**
-     * @return Enable / Disable pgQualstats constants tracking. Default: `true`.
+     * @return Enable / Disable `pgQualstats` constants tracking. Default: `true`.
      * 
      * @deprecated This property is deprecated.
      * 

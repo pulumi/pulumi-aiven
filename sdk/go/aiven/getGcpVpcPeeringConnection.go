@@ -28,9 +28,10 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := aiven.GetGcpVpcPeeringConnection(ctx, &aiven.LookupGcpVpcPeeringConnectionArgs{
-//				VpcId:        vpc.Id,
-//				GcpProjectId: "example-project",
-//				PeerVpc:      "example-network",
+//				Project:      pulumi.StringRef("example-project"),
+//				ProjectVpcId: pulumi.StringRef("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d"),
+//				GcpProjectId: "my-gcp-project",
+//				PeerVpc:      "my-vpc",
 //			}, nil)
 //			if err != nil {
 //				return err
@@ -52,29 +53,41 @@ func LookupGcpVpcPeeringConnection(ctx *pulumi.Context, args *LookupGcpVpcPeerin
 
 // A collection of arguments for invoking getGcpVpcPeeringConnection.
 type LookupGcpVpcPeeringConnectionArgs struct {
-	// Google Cloud project ID. Changing this property forces recreation of the resource.
+	// Google Cloud project ID.
 	GcpProjectId string `pulumi:"gcpProjectId"`
-	// Google Cloud VPC network name. Changing this property forces recreation of the resource.
+	// Google Cloud VPC network name.
 	PeerVpc string `pulumi:"peerVpc"`
-	// The VPC the peering connection belongs to. Changing this property forces recreation of the resource.
-	VpcId string `pulumi:"vpcId"`
+	// The name of the project the Aiven VPC belongs to. The field is required with `projectVpcId`.
+	Project *string `pulumi:"project"`
+	// The ID of the Aiven VPC. The field is required with `project`. The field conflicts with `vpcId`.
+	ProjectVpcId *string                             `pulumi:"projectVpcId"`
+	Timeouts     *GetGcpVpcPeeringConnectionTimeouts `pulumi:"timeouts"`
+	// The VPC the peering connection belongs to, in the `PROJECT/PROJECT_VPC_ID` format. Exactly one of the fields must be specified: `project` or `vpcId`.
+	VpcId *string `pulumi:"vpcId"`
 }
 
 // A collection of values returned by getGcpVpcPeeringConnection.
 type LookupGcpVpcPeeringConnectionResult struct {
-	// Google Cloud project ID. Changing this property forces recreation of the resource.
+	// VPC peering connection creation timestamp. Re-creating a connection updates this timestamp even when its ID stays the same. May be `null` for legacy connections whose creation time is unknown.
+	CreateTime string `pulumi:"createTime"`
+	// Google Cloud project ID.
 	GcpProjectId string `pulumi:"gcpProjectId"`
-	// The provider-assigned unique ID for this managed resource.
+	// Resource ID composed as: `project/project_vpc_id/gcp_project_id/peer_vpc`.
 	Id string `pulumi:"id"`
-	// Google Cloud VPC network name. Changing this property forces recreation of the resource.
+	// Google Cloud VPC network name.
 	PeerVpc string `pulumi:"peerVpc"`
+	// The name of the project the Aiven VPC belongs to. The field is required with `projectVpcId`.
+	Project string `pulumi:"project"`
+	// The ID of the Aiven VPC. The field is required with `project`. The field conflicts with `vpcId`.
+	ProjectVpcId string `pulumi:"projectVpcId"`
 	// Computed Google Cloud network peering link.
 	SelfLink string `pulumi:"selfLink"`
-	// State of the peering connection.
+	// Project VPC peering connection state. The possible values are `ACTIVE`, `APPROVED`, `APPROVED_PEER_REQUESTED`, `DELETED`, `DELETED_BY_PEER`, `DELETING`, `ERROR`, `INVALID_SPECIFICATION`, `PENDING_PEER` and `REJECTED_BY_PEER`.
 	State string `pulumi:"state"`
 	// State-specific help or error information.
-	StateInfo map[string]string `pulumi:"stateInfo"`
-	// The VPC the peering connection belongs to. Changing this property forces recreation of the resource.
+	StateInfo map[string]string                   `pulumi:"stateInfo"`
+	Timeouts  *GetGcpVpcPeeringConnectionTimeouts `pulumi:"timeouts"`
+	// The VPC the peering connection belongs to, in the `PROJECT/PROJECT_VPC_ID` format. Exactly one of the fields must be specified: `project` or `vpcId`.
 	VpcId string `pulumi:"vpcId"`
 }
 
@@ -85,12 +98,17 @@ func LookupGcpVpcPeeringConnectionOutput(ctx *pulumi.Context, args LookupGcpVpcP
 
 // A collection of arguments for invoking getGcpVpcPeeringConnection.
 type LookupGcpVpcPeeringConnectionOutputArgs struct {
-	// Google Cloud project ID. Changing this property forces recreation of the resource.
+	// Google Cloud project ID.
 	GcpProjectId pulumi.StringInput `pulumi:"gcpProjectId"`
-	// Google Cloud VPC network name. Changing this property forces recreation of the resource.
+	// Google Cloud VPC network name.
 	PeerVpc pulumi.StringInput `pulumi:"peerVpc"`
-	// The VPC the peering connection belongs to. Changing this property forces recreation of the resource.
-	VpcId pulumi.StringInput `pulumi:"vpcId"`
+	// The name of the project the Aiven VPC belongs to. The field is required with `projectVpcId`.
+	Project pulumi.StringPtrInput `pulumi:"project"`
+	// The ID of the Aiven VPC. The field is required with `project`. The field conflicts with `vpcId`.
+	ProjectVpcId pulumi.StringPtrInput                      `pulumi:"projectVpcId"`
+	Timeouts     GetGcpVpcPeeringConnectionTimeoutsPtrInput `pulumi:"timeouts"`
+	// The VPC the peering connection belongs to, in the `PROJECT/PROJECT_VPC_ID` format. Exactly one of the fields must be specified: `project` or `vpcId`.
+	VpcId pulumi.StringPtrInput `pulumi:"vpcId"`
 }
 
 func (LookupGcpVpcPeeringConnectionOutputArgs) ElementType() reflect.Type {
@@ -112,19 +130,34 @@ func (o LookupGcpVpcPeeringConnectionResultOutput) ToLookupGcpVpcPeeringConnecti
 	return o
 }
 
-// Google Cloud project ID. Changing this property forces recreation of the resource.
+// VPC peering connection creation timestamp. Re-creating a connection updates this timestamp even when its ID stays the same. May be `null` for legacy connections whose creation time is unknown.
+func (o LookupGcpVpcPeeringConnectionResultOutput) CreateTime() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupGcpVpcPeeringConnectionResult) string { return v.CreateTime }).(pulumi.StringOutput)
+}
+
+// Google Cloud project ID.
 func (o LookupGcpVpcPeeringConnectionResultOutput) GcpProjectId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupGcpVpcPeeringConnectionResult) string { return v.GcpProjectId }).(pulumi.StringOutput)
 }
 
-// The provider-assigned unique ID for this managed resource.
+// Resource ID composed as: `project/project_vpc_id/gcp_project_id/peer_vpc`.
 func (o LookupGcpVpcPeeringConnectionResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupGcpVpcPeeringConnectionResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Google Cloud VPC network name. Changing this property forces recreation of the resource.
+// Google Cloud VPC network name.
 func (o LookupGcpVpcPeeringConnectionResultOutput) PeerVpc() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupGcpVpcPeeringConnectionResult) string { return v.PeerVpc }).(pulumi.StringOutput)
+}
+
+// The name of the project the Aiven VPC belongs to. The field is required with `projectVpcId`.
+func (o LookupGcpVpcPeeringConnectionResultOutput) Project() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupGcpVpcPeeringConnectionResult) string { return v.Project }).(pulumi.StringOutput)
+}
+
+// The ID of the Aiven VPC. The field is required with `project`. The field conflicts with `vpcId`.
+func (o LookupGcpVpcPeeringConnectionResultOutput) ProjectVpcId() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupGcpVpcPeeringConnectionResult) string { return v.ProjectVpcId }).(pulumi.StringOutput)
 }
 
 // Computed Google Cloud network peering link.
@@ -132,7 +165,7 @@ func (o LookupGcpVpcPeeringConnectionResultOutput) SelfLink() pulumi.StringOutpu
 	return o.ApplyT(func(v LookupGcpVpcPeeringConnectionResult) string { return v.SelfLink }).(pulumi.StringOutput)
 }
 
-// State of the peering connection.
+// Project VPC peering connection state. The possible values are `ACTIVE`, `APPROVED`, `APPROVED_PEER_REQUESTED`, `DELETED`, `DELETED_BY_PEER`, `DELETING`, `ERROR`, `INVALID_SPECIFICATION`, `PENDING_PEER` and `REJECTED_BY_PEER`.
 func (o LookupGcpVpcPeeringConnectionResultOutput) State() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupGcpVpcPeeringConnectionResult) string { return v.State }).(pulumi.StringOutput)
 }
@@ -142,7 +175,11 @@ func (o LookupGcpVpcPeeringConnectionResultOutput) StateInfo() pulumi.StringMapO
 	return o.ApplyT(func(v LookupGcpVpcPeeringConnectionResult) map[string]string { return v.StateInfo }).(pulumi.StringMapOutput)
 }
 
-// The VPC the peering connection belongs to. Changing this property forces recreation of the resource.
+func (o LookupGcpVpcPeeringConnectionResultOutput) Timeouts() GetGcpVpcPeeringConnectionTimeoutsPtrOutput {
+	return o.ApplyT(func(v LookupGcpVpcPeeringConnectionResult) *GetGcpVpcPeeringConnectionTimeouts { return v.Timeouts }).(GetGcpVpcPeeringConnectionTimeoutsPtrOutput)
+}
+
+// The VPC the peering connection belongs to, in the `PROJECT/PROJECT_VPC_ID` format. Exactly one of the fields must be specified: `project` or `vpcId`.
 func (o LookupGcpVpcPeeringConnectionResultOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupGcpVpcPeeringConnectionResult) string { return v.VpcId }).(pulumi.StringOutput)
 }

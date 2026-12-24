@@ -33,11 +33,11 @@ class KafkaConnectCustomPluginFileArgs:
         The set of arguments for constructing a KafkaConnectCustomPluginFile resource.
 
         :param pulumi.Input[_builtins.str] organization_id: ID of an organization. Changing this property forces recreation of the resource.
-        :param pulumi.Input[_builtins.str] plugin_name: User-provided name identifying this custom plugin (e.g. 'my-custom-connectors'). Length must be between `1` and `64`. Changing this property forces recreation of the resource.
-        :param pulumi.Input[_builtins.str] plugin_version: User-provided version string for this plugin upload. Must be a valid PEP 440 version (e.g. '2.7.14', '1.0.0a1', '2.7.14.dev0'). Length must be between `1` and `32`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] plugin_name: User-provided name identifying this custom plugin (e.g. `my-custom-connectors`). Length must be between `1` and `64`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] plugin_version: User-provided version string for this plugin upload. Must be a valid PEP 440 version (e.g. `2.7.14`, `1.0.0a1`, `2.7.14.dev0`). Length must be between `1` and `32`. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] service_type: The Aiven service type this plugin is intended for. The possible value is `kafka_connect`. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] source: Local path to the JAR or ZIP file to upload.
-        :param pulumi.Input[_builtins.str] content_type: MIME type of the plugin file being uploaded. Use 'application/java-archive' for a single JAR file or 'application/zip' for a ZIP plugin bundle. Defaults to 'application/java-archive' when omitted. The possible values are `application/java-archive` and `application/zip`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] content_type: MIME type of the plugin file being uploaded. Use `application/java-archive` for a single JAR file or `application/zip` for a ZIP plugin bundle. Defaults to `application/java-archive` when omitted. The possible values are `application/java-archive` and `application/zip`. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] file_description: Optional human-readable change notes specific to this plugin version. Maximum length: `256`.
         """
         pulumi.set(__self__, "organization_id", organization_id)
@@ -68,7 +68,7 @@ class KafkaConnectCustomPluginFileArgs:
     @pulumi.getter(name="pluginName")
     def plugin_name(self) -> pulumi.Input[_builtins.str]:
         """
-        User-provided name identifying this custom plugin (e.g. 'my-custom-connectors'). Length must be between `1` and `64`. Changing this property forces recreation of the resource.
+        User-provided name identifying this custom plugin (e.g. `my-custom-connectors`). Length must be between `1` and `64`. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "plugin_name")
 
@@ -80,7 +80,7 @@ class KafkaConnectCustomPluginFileArgs:
     @pulumi.getter(name="pluginVersion")
     def plugin_version(self) -> pulumi.Input[_builtins.str]:
         """
-        User-provided version string for this plugin upload. Must be a valid PEP 440 version (e.g. '2.7.14', '1.0.0a1', '2.7.14.dev0'). Length must be between `1` and `32`. Changing this property forces recreation of the resource.
+        User-provided version string for this plugin upload. Must be a valid PEP 440 version (e.g. `2.7.14`, `1.0.0a1`, `2.7.14.dev0`). Length must be between `1` and `32`. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "plugin_version")
 
@@ -116,7 +116,7 @@ class KafkaConnectCustomPluginFileArgs:
     @pulumi.getter(name="contentType")
     def content_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        MIME type of the plugin file being uploaded. Use 'application/java-archive' for a single JAR file or 'application/zip' for a ZIP plugin bundle. Defaults to 'application/java-archive' when omitted. The possible values are `application/java-archive` and `application/zip`. Changing this property forces recreation of the resource.
+        MIME type of the plugin file being uploaded. Use `application/java-archive` for a single JAR file or `application/zip` for a ZIP plugin bundle. Defaults to `application/java-archive` when omitted. The possible values are `application/java-archive` and `application/zip`. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "content_type")
 
@@ -172,7 +172,7 @@ class _KafkaConnectCustomPluginFileState:
         """
         Input properties used for looking up and filtering KafkaConnectCustomPluginFile resources.
 
-        :param pulumi.Input[_builtins.str] content_type: MIME type of the plugin file being uploaded. Use 'application/java-archive' for a single JAR file or 'application/zip' for a ZIP plugin bundle. Defaults to 'application/java-archive' when omitted. The possible values are `application/java-archive` and `application/zip`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] content_type: MIME type of the plugin file being uploaded. Use `application/java-archive` for a single JAR file or `application/zip` for a ZIP plugin bundle. Defaults to `application/java-archive` when omitted. The possible values are `application/java-archive` and `application/zip`. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] created_at: Creation timestamp in ISO 8601 format, always in UTC.
         :param pulumi.Input[_builtins.str] created_by: Email address of the user who created this entity.
         :param pulumi.Input[_builtins.str] file_description: Optional human-readable change notes specific to this plugin version. Maximum length: `256`.
@@ -180,17 +180,17 @@ class _KafkaConnectCustomPluginFileState:
         :param pulumi.Input[_builtins.int] file_size: Size of the uploaded file in bytes, populated after successful verification.
         :param pulumi.Input[_builtins.str] file_status: Verification status of the uploaded JAR. INITIAL: upload pending or in progress. READY: verified and plugin classes discovered. FAILED: verification failed. The possible values are `FAILED`, `INITIAL` and `READY`.
         :param pulumi.Input[_builtins.str] organization_id: ID of an organization. Changing this property forces recreation of the resource.
-        :param pulumi.Input[Sequence[pulumi.Input['KafkaConnectCustomPluginFilePluginClassArgs']]] plugin_classes: Plugin classes discovered within this JAR after successful verification. Empty until file*status is READY.
+        :param pulumi.Input[Sequence[pulumi.Input['KafkaConnectCustomPluginFilePluginClassArgs']]] plugin_classes: Plugin classes discovered within this JAR after successful verification. Empty until `file_status` is READY
         :param pulumi.Input[_builtins.str] plugin_file_id: Unique identifier for this custom plugin file upload.
         :param pulumi.Input[_builtins.str] plugin_id: Unique identifier for the plugin identity record (shared across all versions).
-        :param pulumi.Input[_builtins.str] plugin_name: User-provided name identifying this custom plugin (e.g. 'my-custom-connectors'). Length must be between `1` and `64`. Changing this property forces recreation of the resource.
-        :param pulumi.Input[_builtins.str] plugin_version: User-provided version string for this plugin upload. Must be a valid PEP 440 version (e.g. '2.7.14', '1.0.0a1', '2.7.14.dev0'). Length must be between `1` and `32`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] plugin_name: User-provided name identifying this custom plugin (e.g. `my-custom-connectors`). Length must be between `1` and `64`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] plugin_version: User-provided version string for this plugin upload. Must be a valid PEP 440 version (e.g. `2.7.14`, `1.0.0a1`, `2.7.14.dev0`). Length must be between `1` and `32`. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] service_type: The Aiven service type this plugin is intended for. The possible value is `kafka_connect`. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] source: Local path to the JAR or ZIP file to upload.
         :param pulumi.Input[_builtins.str] updated_at: Last update timestamp in ISO 8601 format, always in UTC.
         :param pulumi.Input[_builtins.str] updated_by: Email address of the user who last updated this entity.
-        :param pulumi.Input[_builtins.int] verify_error_code: Machine-readable error code when file_status is FAILED.
-        :param pulumi.Input[_builtins.str] verify_error_message: Human-readable error message when file_status is FAILED.
+        :param pulumi.Input[_builtins.int] verify_error_code: Machine-readable error code when `file_status` is FAILED.
+        :param pulumi.Input[_builtins.str] verify_error_message: Human-readable error message when `file_status` is FAILED.
         """
         if content_type is not None:
             pulumi.set(__self__, "content_type", content_type)
@@ -237,7 +237,7 @@ class _KafkaConnectCustomPluginFileState:
     @pulumi.getter(name="contentType")
     def content_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        MIME type of the plugin file being uploaded. Use 'application/java-archive' for a single JAR file or 'application/zip' for a ZIP plugin bundle. Defaults to 'application/java-archive' when omitted. The possible values are `application/java-archive` and `application/zip`. Changing this property forces recreation of the resource.
+        MIME type of the plugin file being uploaded. Use `application/java-archive` for a single JAR file or `application/zip` for a ZIP plugin bundle. Defaults to `application/java-archive` when omitted. The possible values are `application/java-archive` and `application/zip`. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "content_type")
 
@@ -333,7 +333,7 @@ class _KafkaConnectCustomPluginFileState:
     @pulumi.getter(name="pluginClasses")
     def plugin_classes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['KafkaConnectCustomPluginFilePluginClassArgs']]]]:
         """
-        Plugin classes discovered within this JAR after successful verification. Empty until file*status is READY.
+        Plugin classes discovered within this JAR after successful verification. Empty until `file_status` is READY
         """
         return pulumi.get(self, "plugin_classes")
 
@@ -369,7 +369,7 @@ class _KafkaConnectCustomPluginFileState:
     @pulumi.getter(name="pluginName")
     def plugin_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        User-provided name identifying this custom plugin (e.g. 'my-custom-connectors'). Length must be between `1` and `64`. Changing this property forces recreation of the resource.
+        User-provided name identifying this custom plugin (e.g. `my-custom-connectors`). Length must be between `1` and `64`. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "plugin_name")
 
@@ -381,7 +381,7 @@ class _KafkaConnectCustomPluginFileState:
     @pulumi.getter(name="pluginVersion")
     def plugin_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        User-provided version string for this plugin upload. Must be a valid PEP 440 version (e.g. '2.7.14', '1.0.0a1', '2.7.14.dev0'). Length must be between `1` and `32`. Changing this property forces recreation of the resource.
+        User-provided version string for this plugin upload. Must be a valid PEP 440 version (e.g. `2.7.14`, `1.0.0a1`, `2.7.14.dev0`). Length must be between `1` and `32`. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "plugin_version")
 
@@ -450,7 +450,7 @@ class _KafkaConnectCustomPluginFileState:
     @pulumi.getter(name="verifyErrorCode")
     def verify_error_code(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Machine-readable error code when file_status is FAILED.
+        Machine-readable error code when `file_status` is FAILED.
         """
         return pulumi.get(self, "verify_error_code")
 
@@ -462,7 +462,7 @@ class _KafkaConnectCustomPluginFileState:
     @pulumi.getter(name="verifyErrorMessage")
     def verify_error_message(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Human-readable error message when file_status is FAILED.
+        Human-readable error message when `file_status` is FAILED.
         """
         return pulumi.get(self, "verify_error_message")
 
@@ -487,7 +487,7 @@ class KafkaConnectCustomPluginFile(pulumi.CustomResource):
                  timeouts: pulumi.Input[Optional[Union['KafkaConnectCustomPluginFileTimeoutsArgs', 'KafkaConnectCustomPluginFileTimeoutsArgsDict', 'outputs.KafkaConnectCustomPluginFileTimeouts']]] = None,
                  __props__=None):
         """
-        Creates and manages an Aiven Kafka Connect custom plugin file at the organization level. The file is uploaded to the pre-signed URL the API returns, and the provider polls until the upload is verified. If this resource is missing (for example, after a service power off), it's removed from the state and a new create plan is generated.
+        Creates and manages an Aiven Kafka Connect custom plugin file at the organization level. The file is uploaded to the pre-signed URL the API returns, and the provider polls until the upload is verified. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
 
         > **Beta resource in limited availability**
         This feature is in the limited availability stage and may change without notice. To enable this feature, contact the [sales team](http://aiven.io/contact). Once it's enabled, set the `PROVIDER_AIVEN_ENABLE_BETA` environment variable to use the resource.
@@ -498,9 +498,9 @@ class KafkaConnectCustomPluginFile(pulumi.CustomResource):
         import pulumi
         import pulumi_aiven as aiven
 
-        example_organization = aiven.Organization("example", name="Aiven Ltd")
-        example = aiven.KafkaConnectCustomPluginFile("example",
-            organization_id=example_organization.id,
+        example = aiven.get_organization(name="Aiven Ltd")
+        example_kafka_connect_custom_plugin_file = aiven.KafkaConnectCustomPluginFile("example",
+            organization_id=example.id,
             plugin_name="my-custom-connectors",
             plugin_version="2.7.14",
             service_type="kafka_connect",
@@ -515,14 +515,16 @@ class KafkaConnectCustomPluginFile(pulumi.CustomResource):
         $ pulumi import aiven:index/kafkaConnectCustomPluginFile:KafkaConnectCustomPluginFile example ORGANIZATION_ID/PLUGIN_FILE_ID
         ```
 
+        With Terraform 1.12 or later, you can also import using resource identity:
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] content_type: MIME type of the plugin file being uploaded. Use 'application/java-archive' for a single JAR file or 'application/zip' for a ZIP plugin bundle. Defaults to 'application/java-archive' when omitted. The possible values are `application/java-archive` and `application/zip`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] content_type: MIME type of the plugin file being uploaded. Use `application/java-archive` for a single JAR file or `application/zip` for a ZIP plugin bundle. Defaults to `application/java-archive` when omitted. The possible values are `application/java-archive` and `application/zip`. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] file_description: Optional human-readable change notes specific to this plugin version. Maximum length: `256`.
         :param pulumi.Input[_builtins.str] organization_id: ID of an organization. Changing this property forces recreation of the resource.
-        :param pulumi.Input[_builtins.str] plugin_name: User-provided name identifying this custom plugin (e.g. 'my-custom-connectors'). Length must be between `1` and `64`. Changing this property forces recreation of the resource.
-        :param pulumi.Input[_builtins.str] plugin_version: User-provided version string for this plugin upload. Must be a valid PEP 440 version (e.g. '2.7.14', '1.0.0a1', '2.7.14.dev0'). Length must be between `1` and `32`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] plugin_name: User-provided name identifying this custom plugin (e.g. `my-custom-connectors`). Length must be between `1` and `64`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] plugin_version: User-provided version string for this plugin upload. Must be a valid PEP 440 version (e.g. `2.7.14`, `1.0.0a1`, `2.7.14.dev0`). Length must be between `1` and `32`. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] service_type: The Aiven service type this plugin is intended for. The possible value is `kafka_connect`. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] source: Local path to the JAR or ZIP file to upload.
         """
@@ -533,7 +535,7 @@ class KafkaConnectCustomPluginFile(pulumi.CustomResource):
                  args: KafkaConnectCustomPluginFileArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Creates and manages an Aiven Kafka Connect custom plugin file at the organization level. The file is uploaded to the pre-signed URL the API returns, and the provider polls until the upload is verified. If this resource is missing (for example, after a service power off), it's removed from the state and a new create plan is generated.
+        Creates and manages an Aiven Kafka Connect custom plugin file at the organization level. The file is uploaded to the pre-signed URL the API returns, and the provider polls until the upload is verified. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
 
         > **Beta resource in limited availability**
         This feature is in the limited availability stage and may change without notice. To enable this feature, contact the [sales team](http://aiven.io/contact). Once it's enabled, set the `PROVIDER_AIVEN_ENABLE_BETA` environment variable to use the resource.
@@ -544,9 +546,9 @@ class KafkaConnectCustomPluginFile(pulumi.CustomResource):
         import pulumi
         import pulumi_aiven as aiven
 
-        example_organization = aiven.Organization("example", name="Aiven Ltd")
-        example = aiven.KafkaConnectCustomPluginFile("example",
-            organization_id=example_organization.id,
+        example = aiven.get_organization(name="Aiven Ltd")
+        example_kafka_connect_custom_plugin_file = aiven.KafkaConnectCustomPluginFile("example",
+            organization_id=example.id,
             plugin_name="my-custom-connectors",
             plugin_version="2.7.14",
             service_type="kafka_connect",
@@ -560,6 +562,8 @@ class KafkaConnectCustomPluginFile(pulumi.CustomResource):
         ```sh
         $ pulumi import aiven:index/kafkaConnectCustomPluginFile:KafkaConnectCustomPluginFile example ORGANIZATION_ID/PLUGIN_FILE_ID
         ```
+
+        With Terraform 1.12 or later, you can also import using resource identity:
 
 
         :param str resource_name: The name of the resource.
@@ -661,7 +665,7 @@ class KafkaConnectCustomPluginFile(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] content_type: MIME type of the plugin file being uploaded. Use 'application/java-archive' for a single JAR file or 'application/zip' for a ZIP plugin bundle. Defaults to 'application/java-archive' when omitted. The possible values are `application/java-archive` and `application/zip`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] content_type: MIME type of the plugin file being uploaded. Use `application/java-archive` for a single JAR file or `application/zip` for a ZIP plugin bundle. Defaults to `application/java-archive` when omitted. The possible values are `application/java-archive` and `application/zip`. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] created_at: Creation timestamp in ISO 8601 format, always in UTC.
         :param pulumi.Input[_builtins.str] created_by: Email address of the user who created this entity.
         :param pulumi.Input[_builtins.str] file_description: Optional human-readable change notes specific to this plugin version. Maximum length: `256`.
@@ -669,17 +673,17 @@ class KafkaConnectCustomPluginFile(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] file_size: Size of the uploaded file in bytes, populated after successful verification.
         :param pulumi.Input[_builtins.str] file_status: Verification status of the uploaded JAR. INITIAL: upload pending or in progress. READY: verified and plugin classes discovered. FAILED: verification failed. The possible values are `FAILED`, `INITIAL` and `READY`.
         :param pulumi.Input[_builtins.str] organization_id: ID of an organization. Changing this property forces recreation of the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['KafkaConnectCustomPluginFilePluginClassArgs', 'KafkaConnectCustomPluginFilePluginClassArgsDict', 'outputs.KafkaConnectCustomPluginFilePluginClass']]]] plugin_classes: Plugin classes discovered within this JAR after successful verification. Empty until file*status is READY.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['KafkaConnectCustomPluginFilePluginClassArgs', 'KafkaConnectCustomPluginFilePluginClassArgsDict', 'outputs.KafkaConnectCustomPluginFilePluginClass']]]] plugin_classes: Plugin classes discovered within this JAR after successful verification. Empty until `file_status` is READY
         :param pulumi.Input[_builtins.str] plugin_file_id: Unique identifier for this custom plugin file upload.
         :param pulumi.Input[_builtins.str] plugin_id: Unique identifier for the plugin identity record (shared across all versions).
-        :param pulumi.Input[_builtins.str] plugin_name: User-provided name identifying this custom plugin (e.g. 'my-custom-connectors'). Length must be between `1` and `64`. Changing this property forces recreation of the resource.
-        :param pulumi.Input[_builtins.str] plugin_version: User-provided version string for this plugin upload. Must be a valid PEP 440 version (e.g. '2.7.14', '1.0.0a1', '2.7.14.dev0'). Length must be between `1` and `32`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] plugin_name: User-provided name identifying this custom plugin (e.g. `my-custom-connectors`). Length must be between `1` and `64`. Changing this property forces recreation of the resource.
+        :param pulumi.Input[_builtins.str] plugin_version: User-provided version string for this plugin upload. Must be a valid PEP 440 version (e.g. `2.7.14`, `1.0.0a1`, `2.7.14.dev0`). Length must be between `1` and `32`. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] service_type: The Aiven service type this plugin is intended for. The possible value is `kafka_connect`. Changing this property forces recreation of the resource.
         :param pulumi.Input[_builtins.str] source: Local path to the JAR or ZIP file to upload.
         :param pulumi.Input[_builtins.str] updated_at: Last update timestamp in ISO 8601 format, always in UTC.
         :param pulumi.Input[_builtins.str] updated_by: Email address of the user who last updated this entity.
-        :param pulumi.Input[_builtins.int] verify_error_code: Machine-readable error code when file_status is FAILED.
-        :param pulumi.Input[_builtins.str] verify_error_message: Human-readable error message when file_status is FAILED.
+        :param pulumi.Input[_builtins.int] verify_error_code: Machine-readable error code when `file_status` is FAILED.
+        :param pulumi.Input[_builtins.str] verify_error_message: Human-readable error message when `file_status` is FAILED.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -757,7 +761,7 @@ class KafkaConnectCustomPluginFile(pulumi.CustomResource):
     @pulumi.getter(name="contentType")
     def content_type(self) -> pulumi.Output[_builtins.str]:
         """
-        MIME type of the plugin file being uploaded. Use 'application/java-archive' for a single JAR file or 'application/zip' for a ZIP plugin bundle. Defaults to 'application/java-archive' when omitted. The possible values are `application/java-archive` and `application/zip`. Changing this property forces recreation of the resource.
+        MIME type of the plugin file being uploaded. Use `application/java-archive` for a single JAR file or `application/zip` for a ZIP plugin bundle. Defaults to `application/java-archive` when omitted. The possible values are `application/java-archive` and `application/zip`. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "content_type")
 
@@ -821,7 +825,7 @@ class KafkaConnectCustomPluginFile(pulumi.CustomResource):
     @pulumi.getter(name="pluginClasses")
     def plugin_classes(self) -> pulumi.Output[Sequence['outputs.KafkaConnectCustomPluginFilePluginClass']]:
         """
-        Plugin classes discovered within this JAR after successful verification. Empty until file*status is READY.
+        Plugin classes discovered within this JAR after successful verification. Empty until `file_status` is READY
         """
         return pulumi.get(self, "plugin_classes")
 
@@ -845,7 +849,7 @@ class KafkaConnectCustomPluginFile(pulumi.CustomResource):
     @pulumi.getter(name="pluginName")
     def plugin_name(self) -> pulumi.Output[_builtins.str]:
         """
-        User-provided name identifying this custom plugin (e.g. 'my-custom-connectors'). Length must be between `1` and `64`. Changing this property forces recreation of the resource.
+        User-provided name identifying this custom plugin (e.g. `my-custom-connectors`). Length must be between `1` and `64`. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "plugin_name")
 
@@ -853,7 +857,7 @@ class KafkaConnectCustomPluginFile(pulumi.CustomResource):
     @pulumi.getter(name="pluginVersion")
     def plugin_version(self) -> pulumi.Output[_builtins.str]:
         """
-        User-provided version string for this plugin upload. Must be a valid PEP 440 version (e.g. '2.7.14', '1.0.0a1', '2.7.14.dev0'). Length must be between `1` and `32`. Changing this property forces recreation of the resource.
+        User-provided version string for this plugin upload. Must be a valid PEP 440 version (e.g. `2.7.14`, `1.0.0a1`, `2.7.14.dev0`). Length must be between `1` and `32`. Changing this property forces recreation of the resource.
         """
         return pulumi.get(self, "plugin_version")
 
@@ -898,7 +902,7 @@ class KafkaConnectCustomPluginFile(pulumi.CustomResource):
     @pulumi.getter(name="verifyErrorCode")
     def verify_error_code(self) -> pulumi.Output[_builtins.int]:
         """
-        Machine-readable error code when file_status is FAILED.
+        Machine-readable error code when `file_status` is FAILED.
         """
         return pulumi.get(self, "verify_error_code")
 
@@ -906,7 +910,7 @@ class KafkaConnectCustomPluginFile(pulumi.CustomResource):
     @pulumi.getter(name="verifyErrorMessage")
     def verify_error_message(self) -> pulumi.Output[_builtins.str]:
         """
-        Human-readable error message when file_status is FAILED.
+        Human-readable error message when `file_status` is FAILED.
         """
         return pulumi.get(self, "verify_error_message")
 

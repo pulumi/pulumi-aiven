@@ -18,14 +18,14 @@ public final class ServiceIntegrationEndpointExternalMysqlUserConfigArgs extends
     public static final ServiceIntegrationEndpointExternalMysqlUserConfigArgs Empty = new ServiceIntegrationEndpointExternalMysqlUserConfigArgs();
 
     /**
-     * Hostname or IP address of the server. Example: `my.server.com`.
+     * Hostname or IP address of the server. Maximum length: `255`. Example: `my.server.com`.
      * 
      */
     @Import(name="host", required=true)
     private Output<String> host;
 
     /**
-     * @return Hostname or IP address of the server. Example: `my.server.com`.
+     * @return Hostname or IP address of the server. Maximum length: `255`. Example: `my.server.com`.
      * 
      */
     public Output<String> host() {
@@ -33,14 +33,14 @@ public final class ServiceIntegrationEndpointExternalMysqlUserConfigArgs extends
     }
 
     /**
-     * Password. Example: `jjKk45Nnd`.
+     * Password. Maximum length: `256`. Example: `jjKk45Nnd`.
      * 
      */
     @Import(name="password", required=true)
     private Output<String> password;
 
     /**
-     * @return Password. Example: `jjKk45Nnd`.
+     * @return Password. Maximum length: `256`. Example: `jjKk45Nnd`.
      * 
      */
     public Output<String> password() {
@@ -48,14 +48,14 @@ public final class ServiceIntegrationEndpointExternalMysqlUserConfigArgs extends
     }
 
     /**
-     * Port number of the server. Example: `5432`.
+     * Port number of the server. Value must be between `1` and `65535`. Example: `5432`.
      * 
      */
     @Import(name="port", required=true)
     private Output<Integer> port;
 
     /**
-     * @return Port number of the server. Example: `5432`.
+     * @return Port number of the server. Value must be between `1` and `65535`. Example: `5432`.
      * 
      */
     public Output<Integer> port() {
@@ -63,14 +63,14 @@ public final class ServiceIntegrationEndpointExternalMysqlUserConfigArgs extends
     }
 
     /**
-     * Enum: `verify-full`. SSL Mode. Default: `verify-full`.
+     * SSL Mode. The possible value is `verify-full`. The default value is `verify-full`.
      * 
      */
     @Import(name="sslMode")
     private @Nullable Output<String> sslMode;
 
     /**
-     * @return Enum: `verify-full`. SSL Mode. Default: `verify-full`.
+     * @return SSL Mode. The possible value is `verify-full`. The default value is `verify-full`.
      * 
      */
     public Optional<Output<String>> sslMode() {
@@ -78,7 +78,7 @@ public final class ServiceIntegrationEndpointExternalMysqlUserConfigArgs extends
     }
 
     /**
-     * SSL Root Cert. Example: `-----BEGIN CERTIFICATE-----
+     * SSL Root Cert. Maximum length: `16384`. Example: `-----BEGIN CERTIFICATE-----
      * ...
      * -----END CERTIFICATE-----
      * `.
@@ -88,7 +88,7 @@ public final class ServiceIntegrationEndpointExternalMysqlUserConfigArgs extends
     private @Nullable Output<String> sslRootCert;
 
     /**
-     * @return SSL Root Cert. Example: `-----BEGIN CERTIFICATE-----
+     * @return SSL Root Cert. Maximum length: `16384`. Example: `-----BEGIN CERTIFICATE-----
      * ...
      * -----END CERTIFICATE-----
      * `.
@@ -99,14 +99,14 @@ public final class ServiceIntegrationEndpointExternalMysqlUserConfigArgs extends
     }
 
     /**
-     * User name. Example: `myname`.
+     * User name. Maximum length: `256`. Example: `myname`.
      * 
      */
     @Import(name="username", required=true)
     private Output<String> username;
 
     /**
-     * @return User name. Example: `myname`.
+     * @return User name. Maximum length: `256`. Example: `myname`.
      * 
      */
     public Output<String> username() {
@@ -143,7 +143,7 @@ public final class ServiceIntegrationEndpointExternalMysqlUserConfigArgs extends
         }
 
         /**
-         * @param host Hostname or IP address of the server. Example: `my.server.com`.
+         * @param host Hostname or IP address of the server. Maximum length: `255`. Example: `my.server.com`.
          * 
          * @return builder
          * 
@@ -154,7 +154,7 @@ public final class ServiceIntegrationEndpointExternalMysqlUserConfigArgs extends
         }
 
         /**
-         * @param host Hostname or IP address of the server. Example: `my.server.com`.
+         * @param host Hostname or IP address of the server. Maximum length: `255`. Example: `my.server.com`.
          * 
          * @return builder
          * 
@@ -164,7 +164,7 @@ public final class ServiceIntegrationEndpointExternalMysqlUserConfigArgs extends
         }
 
         /**
-         * @param password Password. Example: `jjKk45Nnd`.
+         * @param password Password. Maximum length: `256`. Example: `jjKk45Nnd`.
          * 
          * @return builder
          * 
@@ -175,7 +175,7 @@ public final class ServiceIntegrationEndpointExternalMysqlUserConfigArgs extends
         }
 
         /**
-         * @param password Password. Example: `jjKk45Nnd`.
+         * @param password Password. Maximum length: `256`. Example: `jjKk45Nnd`.
          * 
          * @return builder
          * 
@@ -185,7 +185,7 @@ public final class ServiceIntegrationEndpointExternalMysqlUserConfigArgs extends
         }
 
         /**
-         * @param port Port number of the server. Example: `5432`.
+         * @param port Port number of the server. Value must be between `1` and `65535`. Example: `5432`.
          * 
          * @return builder
          * 
@@ -196,7 +196,7 @@ public final class ServiceIntegrationEndpointExternalMysqlUserConfigArgs extends
         }
 
         /**
-         * @param port Port number of the server. Example: `5432`.
+         * @param port Port number of the server. Value must be between `1` and `65535`. Example: `5432`.
          * 
          * @return builder
          * 
@@ -206,7 +206,7 @@ public final class ServiceIntegrationEndpointExternalMysqlUserConfigArgs extends
         }
 
         /**
-         * @param sslMode Enum: `verify-full`. SSL Mode. Default: `verify-full`.
+         * @param sslMode SSL Mode. The possible value is `verify-full`. The default value is `verify-full`.
          * 
          * @return builder
          * 
@@ -217,7 +217,7 @@ public final class ServiceIntegrationEndpointExternalMysqlUserConfigArgs extends
         }
 
         /**
-         * @param sslMode Enum: `verify-full`. SSL Mode. Default: `verify-full`.
+         * @param sslMode SSL Mode. The possible value is `verify-full`. The default value is `verify-full`.
          * 
          * @return builder
          * 
@@ -227,7 +227,7 @@ public final class ServiceIntegrationEndpointExternalMysqlUserConfigArgs extends
         }
 
         /**
-         * @param sslRootCert SSL Root Cert. Example: `-----BEGIN CERTIFICATE-----
+         * @param sslRootCert SSL Root Cert. Maximum length: `16384`. Example: `-----BEGIN CERTIFICATE-----
          * ...
          * -----END CERTIFICATE-----
          * `.
@@ -241,7 +241,7 @@ public final class ServiceIntegrationEndpointExternalMysqlUserConfigArgs extends
         }
 
         /**
-         * @param sslRootCert SSL Root Cert. Example: `-----BEGIN CERTIFICATE-----
+         * @param sslRootCert SSL Root Cert. Maximum length: `16384`. Example: `-----BEGIN CERTIFICATE-----
          * ...
          * -----END CERTIFICATE-----
          * `.
@@ -254,7 +254,7 @@ public final class ServiceIntegrationEndpointExternalMysqlUserConfigArgs extends
         }
 
         /**
-         * @param username User name. Example: `myname`.
+         * @param username User name. Maximum length: `256`. Example: `myname`.
          * 
          * @return builder
          * 
@@ -265,7 +265,7 @@ public final class ServiceIntegrationEndpointExternalMysqlUserConfigArgs extends
         }
 
         /**
-         * @param username User name. Example: `myname`.
+         * @param username User name. Maximum length: `256`. Example: `myname`.
          * 
          * @return builder
          * 

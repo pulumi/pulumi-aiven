@@ -62,7 +62,7 @@ class GetOrganizationPaymentMethodListResult:
     @pulumi.getter(name="paymentMethods")
     def payment_methods(self) -> Optional[Sequence['outputs.GetOrganizationPaymentMethodListPaymentMethodResult']]:
         """
-        Payment Methods.
+        Payment Methods
         """
         return pulumi.get(self, "payment_methods")
 
@@ -102,7 +102,7 @@ def get_organization_payment_method_list(organization_id: Optional[_builtins.str
 
 
     :param _builtins.str organization_id: ID of an organization.
-    :param Sequence[Union['GetOrganizationPaymentMethodListPaymentMethodArgs', 'GetOrganizationPaymentMethodListPaymentMethodArgsDict', 'outputs.GetOrganizationPaymentMethodListPaymentMethodResult']] payment_methods: Payment Methods.
+    :param Sequence[Union['GetOrganizationPaymentMethodListPaymentMethodArgs', 'GetOrganizationPaymentMethodListPaymentMethodArgsDict', 'outputs.GetOrganizationPaymentMethodListPaymentMethodResult']] payment_methods: Payment Methods
     """
     __args__ = dict()
     __args__['organizationId'] = organization_id
@@ -134,7 +134,7 @@ def get_organization_payment_method_list_output(organization_id: pulumi.Input[Op
 
 
     :param _builtins.str organization_id: ID of an organization.
-    :param Sequence[Union['GetOrganizationPaymentMethodListPaymentMethodArgs', 'GetOrganizationPaymentMethodListPaymentMethodArgsDict', 'outputs.GetOrganizationPaymentMethodListPaymentMethodResult']] payment_methods: Payment Methods.
+    :param Sequence[Union['GetOrganizationPaymentMethodListPaymentMethodArgs', 'GetOrganizationPaymentMethodListPaymentMethodArgsDict', 'outputs.GetOrganizationPaymentMethodListPaymentMethodResult']] payment_methods: Payment Methods
     """
     __args__ = dict()
     __args__['organizationId'] = organization_id

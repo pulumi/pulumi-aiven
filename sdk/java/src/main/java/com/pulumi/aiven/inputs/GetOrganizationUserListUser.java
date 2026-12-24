@@ -64,6 +64,21 @@ public final class GetOrganizationUserListUser extends com.pulumi.resources.Invo
     }
 
     /**
+     * An enumeration. The possible values are `active`, `deactivated` and `deleted`.
+     * 
+     */
+    @Import(name="state", required=true)
+    private String state;
+
+    /**
+     * @return An enumeration. The possible values are `active`, `deactivated` and `deleted`.
+     * 
+     */
+    public String state() {
+        return this.state;
+    }
+
+    /**
      * User ID.
      * 
      */
@@ -79,14 +94,14 @@ public final class GetOrganizationUserListUser extends com.pulumi.resources.Invo
     }
 
     /**
-     * OrganizationUserInfo.
+     * OrganizationUserInfo
      * 
      */
     @Import(name="userInfos")
     private @Nullable List<GetOrganizationUserListUserUserInfo> userInfos;
 
     /**
-     * @return OrganizationUserInfo.
+     * @return OrganizationUserInfo
      * 
      */
     public Optional<List<GetOrganizationUserListUserUserInfo>> userInfos() {
@@ -99,6 +114,7 @@ public final class GetOrganizationUserListUser extends com.pulumi.resources.Invo
         this.isSuperAdmin = $.isSuperAdmin;
         this.joinTime = $.joinTime;
         this.lastActivityTime = $.lastActivityTime;
+        this.state = $.state;
         this.userId = $.userId;
         this.userInfos = $.userInfos;
     }
@@ -155,6 +171,17 @@ public final class GetOrganizationUserListUser extends com.pulumi.resources.Invo
         }
 
         /**
+         * @param state An enumeration. The possible values are `active`, `deactivated` and `deleted`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder state(String state) {
+            $.state = state;
+            return this;
+        }
+
+        /**
          * @param userId User ID.
          * 
          * @return builder
@@ -166,7 +193,7 @@ public final class GetOrganizationUserListUser extends com.pulumi.resources.Invo
         }
 
         /**
-         * @param userInfos OrganizationUserInfo.
+         * @param userInfos OrganizationUserInfo
          * 
          * @return builder
          * 
@@ -177,7 +204,7 @@ public final class GetOrganizationUserListUser extends com.pulumi.resources.Invo
         }
 
         /**
-         * @param userInfos OrganizationUserInfo.
+         * @param userInfos OrganizationUserInfo
          * 
          * @return builder
          * 
@@ -195,6 +222,9 @@ public final class GetOrganizationUserListUser extends com.pulumi.resources.Invo
             }
             if ($.lastActivityTime == null) {
                 throw new MissingRequiredPropertyException("GetOrganizationUserListUser", "lastActivityTime");
+            }
+            if ($.state == null) {
+                throw new MissingRequiredPropertyException("GetOrganizationUserListUser", "state");
             }
             if ($.userId == null) {
                 throw new MissingRequiredPropertyException("GetOrganizationUserListUser", "userId");

@@ -13,7 +13,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ServiceIntegrationKafkaMirrormakerUserConfig {
     /**
-     * @return The alias under which the Kafka cluster is known to MirrorMaker. Can contain the following symbols: ASCII alphanumerics, `.`, `_`, and `-`. Example: `kafka-abc`.
+     * @return The alias under which the Kafka cluster is known to MirrorMaker. Can contain the following symbols: ASCII alphanumerics, `.`, `_`, and `-`. Maximum length: `128`. Must match pattern: `^[a-zA-Z0-9_.-]+$`. Example: `kafka-abc`.
      * 
      */
     private @Nullable String clusterAlias;
@@ -25,7 +25,7 @@ public final class ServiceIntegrationKafkaMirrormakerUserConfig {
 
     private ServiceIntegrationKafkaMirrormakerUserConfig() {}
     /**
-     * @return The alias under which the Kafka cluster is known to MirrorMaker. Can contain the following symbols: ASCII alphanumerics, `.`, `_`, and `-`. Example: `kafka-abc`.
+     * @return The alias under which the Kafka cluster is known to MirrorMaker. Can contain the following symbols: ASCII alphanumerics, `.`, `_`, and `-`. Maximum length: `128`. Must match pattern: `^[a-zA-Z0-9_.-]+$`. Example: `kafka-abc`.
      * 
      */
     public Optional<String> clusterAlias() {

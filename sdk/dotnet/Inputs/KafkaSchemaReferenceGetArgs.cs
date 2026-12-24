@@ -13,13 +13,13 @@ namespace Pulumi.Aiven.Inputs
     public sealed class KafkaSchemaReferenceGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The name used to reference the provided subject and version. Maximum length: `1024`.
+        /// The name used to reference the provided subject and version. Length must be between `1` and `1024`.
         /// </summary>
         [Input("name", required: true)]
         public Input<string> Name { get; set; } = null!;
 
         /// <summary>
-        /// Subject. Maximum length: `1024`.
+        /// Subject. Length must be between `1` and `1024`.
         /// </summary>
         [Input("subject", required: true)]
         public Input<string> Subject { get; set; } = null!;

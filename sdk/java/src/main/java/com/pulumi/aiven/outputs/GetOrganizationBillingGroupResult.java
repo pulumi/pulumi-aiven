@@ -23,12 +23,12 @@ public final class GetOrganizationBillingGroupResult {
      */
     private String billingAddressId;
     /**
-     * @return List of billing contact emails.
+     * @return List of billing contact emails
      * 
      */
     private @Nullable List<GetOrganizationBillingGroupBillingContactEmail> billingContactEmails;
     /**
-     * @return List of billing contact emails.
+     * @return List of billing contact emails
      * 
      */
     private @Nullable List<GetOrganizationBillingGroupBillingEmail> billingEmails;
@@ -63,7 +63,7 @@ public final class GetOrganizationBillingGroupResult {
      */
     private String organizationId;
     /**
-     * @return Payment method.
+     * @return Payment method
      * 
      */
     private @Nullable List<GetOrganizationBillingGroupPaymentMethod> paymentMethods;
@@ -88,14 +88,14 @@ public final class GetOrganizationBillingGroupResult {
         return this.billingAddressId;
     }
     /**
-     * @return List of billing contact emails.
+     * @return List of billing contact emails
      * 
      */
     public List<GetOrganizationBillingGroupBillingContactEmail> billingContactEmails() {
         return this.billingContactEmails == null ? List.of() : this.billingContactEmails;
     }
     /**
-     * @return List of billing contact emails.
+     * @return List of billing contact emails
      * 
      */
     public List<GetOrganizationBillingGroupBillingEmail> billingEmails() {
@@ -144,7 +144,7 @@ public final class GetOrganizationBillingGroupResult {
         return this.organizationId;
     }
     /**
-     * @return Payment method.
+     * @return Payment method
      * 
      */
     public List<GetOrganizationBillingGroupPaymentMethod> paymentMethods() {

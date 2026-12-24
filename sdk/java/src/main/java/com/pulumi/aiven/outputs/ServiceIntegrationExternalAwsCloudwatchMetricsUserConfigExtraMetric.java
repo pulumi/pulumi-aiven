@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class ServiceIntegrationExternalAwsCloudwatchMetricsUserConfigExtraMetric {
     /**
-     * @return Identifier of a value in the metric. Example: `used`.
+     * @return Identifier of a value in the metric. Maximum length: `1000`. Example: `used`.
      * 
      */
     private String field;
     /**
-     * @return Identifier of the metric. Example: `java.lang:Memory`.
+     * @return Identifier of the metric. Maximum length: `1000`. Example: `java.lang:Memory`.
      * 
      */
     private String metric;
 
     private ServiceIntegrationExternalAwsCloudwatchMetricsUserConfigExtraMetric() {}
     /**
-     * @return Identifier of a value in the metric. Example: `used`.
+     * @return Identifier of a value in the metric. Maximum length: `1000`. Example: `used`.
      * 
      */
     public String field() {
         return this.field;
     }
     /**
-     * @return Identifier of the metric. Example: `java.lang:Memory`.
+     * @return Identifier of the metric. Maximum length: `1000`. Example: `java.lang:Memory`.
      * 
      */
     public String metric() {

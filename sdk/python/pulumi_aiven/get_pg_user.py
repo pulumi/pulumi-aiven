@@ -99,7 +99,7 @@ class GetPgUserResult:
     @pulumi.getter(name="passwordEncryptionType")
     def password_encryption_type(self) -> _builtins.str:
         """
-        The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. 'unknown' is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
+        The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. `unknown` is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
         """
         return pulumi.get(self, "password_encryption_type")
 

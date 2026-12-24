@@ -4,62 +4,61 @@
 package com.pulumi.aiven.outputs;
 
 import com.pulumi.core.annotations.CustomType;
+import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
 import java.util.Objects;
-import java.util.Optional;
-import javax.annotation.Nullable;
 
 @CustomType
 public final class GetServiceIntegrationKafkaConnectUserConfigKafkaConnect {
     /**
-     * @return The name of the topic where connector and task configuration data are stored.This must be the same for all workers with the same group_id. Example: `__connect_configs`.
+     * @return The name of the topic where connector and task configuration data are stored.This must be the same for all workers with the same `groupId`. Example: `__connect_configs`.
      * 
      */
-    private @Nullable String configStorageTopic;
+    private String configStorageTopic;
     /**
      * @return A unique string that identifies the Connect cluster group this worker belongs to. Example: `connect`.
      * 
      */
-    private @Nullable String groupId;
+    private String groupId;
     /**
-     * @return The name of the topic where connector and task configuration offsets are stored.This must be the same for all workers with the same group_id. Example: `__connect_offsets`.
+     * @return The name of the topic where connector and task configuration offsets are stored.This must be the same for all workers with the same `groupId`. Example: `__connect_offsets`.
      * 
      */
-    private @Nullable String offsetStorageTopic;
+    private String offsetStorageTopic;
     /**
-     * @return The name of the topic where connector and task configuration status updates are stored.This must be the same for all workers with the same group_id. Example: `__connect_status`.
+     * @return The name of the topic where connector and task configuration status updates are stored.This must be the same for all workers with the same `groupId`. Example: `__connect_status`.
      * 
      */
-    private @Nullable String statusStorageTopic;
+    private String statusStorageTopic;
 
     private GetServiceIntegrationKafkaConnectUserConfigKafkaConnect() {}
     /**
-     * @return The name of the topic where connector and task configuration data are stored.This must be the same for all workers with the same group_id. Example: `__connect_configs`.
+     * @return The name of the topic where connector and task configuration data are stored.This must be the same for all workers with the same `groupId`. Example: `__connect_configs`.
      * 
      */
-    public Optional<String> configStorageTopic() {
-        return Optional.ofNullable(this.configStorageTopic);
+    public String configStorageTopic() {
+        return this.configStorageTopic;
     }
     /**
      * @return A unique string that identifies the Connect cluster group this worker belongs to. Example: `connect`.
      * 
      */
-    public Optional<String> groupId() {
-        return Optional.ofNullable(this.groupId);
+    public String groupId() {
+        return this.groupId;
     }
     /**
-     * @return The name of the topic where connector and task configuration offsets are stored.This must be the same for all workers with the same group_id. Example: `__connect_offsets`.
+     * @return The name of the topic where connector and task configuration offsets are stored.This must be the same for all workers with the same `groupId`. Example: `__connect_offsets`.
      * 
      */
-    public Optional<String> offsetStorageTopic() {
-        return Optional.ofNullable(this.offsetStorageTopic);
+    public String offsetStorageTopic() {
+        return this.offsetStorageTopic;
     }
     /**
-     * @return The name of the topic where connector and task configuration status updates are stored.This must be the same for all workers with the same group_id. Example: `__connect_status`.
+     * @return The name of the topic where connector and task configuration status updates are stored.This must be the same for all workers with the same `groupId`. Example: `__connect_status`.
      * 
      */
-    public Optional<String> statusStorageTopic() {
-        return Optional.ofNullable(this.statusStorageTopic);
+    public String statusStorageTopic() {
+        return this.statusStorageTopic;
     }
 
     public static Builder builder() {
@@ -71,10 +70,10 @@ public final class GetServiceIntegrationKafkaConnectUserConfigKafkaConnect {
     }
     @CustomType.Builder
     public static final class Builder {
-        private @Nullable String configStorageTopic;
-        private @Nullable String groupId;
-        private @Nullable String offsetStorageTopic;
-        private @Nullable String statusStorageTopic;
+        private String configStorageTopic;
+        private String groupId;
+        private String offsetStorageTopic;
+        private String statusStorageTopic;
         public Builder() {}
         public Builder(GetServiceIntegrationKafkaConnectUserConfigKafkaConnect defaults) {
     	      Objects.requireNonNull(defaults);
@@ -85,26 +84,34 @@ public final class GetServiceIntegrationKafkaConnectUserConfigKafkaConnect {
         }
 
         @CustomType.Setter
-        public Builder configStorageTopic(@Nullable String configStorageTopic) {
-
+        public Builder configStorageTopic(String configStorageTopic) {
+            if (configStorageTopic == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationKafkaConnectUserConfigKafkaConnect", "configStorageTopic");
+            }
             this.configStorageTopic = configStorageTopic;
             return this;
         }
         @CustomType.Setter
-        public Builder groupId(@Nullable String groupId) {
-
+        public Builder groupId(String groupId) {
+            if (groupId == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationKafkaConnectUserConfigKafkaConnect", "groupId");
+            }
             this.groupId = groupId;
             return this;
         }
         @CustomType.Setter
-        public Builder offsetStorageTopic(@Nullable String offsetStorageTopic) {
-
+        public Builder offsetStorageTopic(String offsetStorageTopic) {
+            if (offsetStorageTopic == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationKafkaConnectUserConfigKafkaConnect", "offsetStorageTopic");
+            }
             this.offsetStorageTopic = offsetStorageTopic;
             return this;
         }
         @CustomType.Setter
-        public Builder statusStorageTopic(@Nullable String statusStorageTopic) {
-
+        public Builder statusStorageTopic(String statusStorageTopic) {
+            if (statusStorageTopic == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationKafkaConnectUserConfigKafkaConnect", "statusStorageTopic");
+            }
             this.statusStorageTopic = statusStorageTopic;
             return this;
         }

@@ -16,7 +16,7 @@ namespace Pulumi.Aiven.Outputs
         /// <summary>
         /// Default database. Example: `Testdb`.
         /// </summary>
-        public readonly string? DefaultDatabase;
+        public readonly string DefaultDatabase;
         /// <summary>
         /// Hostname or IP address of the server. Example: `my.server.com`.
         /// </summary>
@@ -24,7 +24,7 @@ namespace Pulumi.Aiven.Outputs
         /// <summary>
         /// Password. Example: `jjKk45Nnd`.
         /// </summary>
-        public readonly string? Password;
+        public readonly string Password;
         /// <summary>
         /// Port number of the server. Example: `5432`.
         /// </summary>
@@ -35,24 +35,24 @@ namespace Pulumi.Aiven.Outputs
         /// -----END CERTIFICATE-----
         /// `.
         /// </summary>
-        public readonly string? SslClientCertificate;
+        public readonly string SslClientCertificate;
         /// <summary>
         /// Client key. Example: `-----BEGIN PRIVATE KEY-----
         /// ...
         /// -----END PRIVATE KEY-----`.
         /// </summary>
-        public readonly string? SslClientKey;
+        public readonly string SslClientKey;
         /// <summary>
-        /// Enum: `Allow`, `Disable`, `Prefer`, `Require`, `verify-ca`, `verify-full`. SSL mode to use for the connection. Please note that Aiven requires TLS for all connections to external PostgreSQL services. Default: `verify-full`.
+        /// SSL mode to use for the connection. Please note that Aiven requires TLS for all connections to external PostgreSQL services. The possible values are `Require`, `verify-ca` and `verify-full`. The default value is `verify-full`.
         /// </summary>
-        public readonly string? SslMode;
+        public readonly string SslMode;
         /// <summary>
         /// SSL Root Cert. Example: `-----BEGIN CERTIFICATE-----
         /// ...
         /// -----END CERTIFICATE-----
         /// `.
         /// </summary>
-        public readonly string? SslRootCert;
+        public readonly string SslRootCert;
         /// <summary>
         /// User name. Example: `Myname`.
         /// </summary>
@@ -60,21 +60,21 @@ namespace Pulumi.Aiven.Outputs
 
         [OutputConstructor]
         private GetServiceIntegrationEndpointExternalPostgresqlResult(
-            string? defaultDatabase,
+            string defaultDatabase,
 
             string host,
 
-            string? password,
+            string password,
 
             int port,
 
-            string? sslClientCertificate,
+            string sslClientCertificate,
 
-            string? sslClientKey,
+            string sslClientKey,
 
-            string? sslMode,
+            string sslMode,
 
-            string? sslRootCert,
+            string sslRootCert,
 
             string username)
         {

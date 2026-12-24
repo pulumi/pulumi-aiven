@@ -25,7 +25,7 @@ public final class FlinkJarApplicationApplicationVersion {
      */
     private @Nullable String createdBy;
     /**
-     * @return Flink JarApplicationVersion FileInfo.
+     * @return Flink JarApplicationVersion FileInfo
      * 
      */
     private @Nullable List<FlinkJarApplicationApplicationVersionFileInfo> fileInfos;
@@ -56,7 +56,7 @@ public final class FlinkJarApplicationApplicationVersion {
         return Optional.ofNullable(this.createdBy);
     }
     /**
-     * @return Flink JarApplicationVersion FileInfo.
+     * @return Flink JarApplicationVersion FileInfo
      * 
      */
     public List<FlinkJarApplicationApplicationVersionFileInfo> fileInfos() {

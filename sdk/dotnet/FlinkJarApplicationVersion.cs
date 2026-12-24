@@ -10,7 +10,7 @@ using Pulumi.Serialization;
 namespace Pulumi.Aiven
 {
     /// <summary>
-    /// Creates and manages a version of an [Aiven for Apache Flink® jar application](https://aiven.io/docs/products/flink/howto/create-jar-application). The jar file is uploaded to the pre-signed URL the API returns, and editing the file creates a new version. Requires the `aiven.Flink` service to have `flink_user_config.custom_code` enabled, which allows uploading and deploying custom JARs. If this resource is missing (for example, after a service power off), it's removed from the state and a new create plan is generated.
+    /// Creates and manages a version of an [Aiven for Apache Flink® jar application](https://aiven.io/docs/products/flink/howto/create-jar-application). The jar file is uploaded to the pre-signed URL the API returns, and editing the file creates a new version. Requires the `aiven.Flink` service to have `flink_user_config.custom_code` enabled, which allows uploading and deploying custom JARs. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
     /// 
     /// &gt; **Beta resource in limited availability**
     /// This feature is in the limited availability stage and may change without notice. To enable this feature, contact the [sales team](http://aiven.io/contact). Once it's enabled, set the `PROVIDER_AIVEN_ENABLE_BETA` environment variable to use the resource.
@@ -55,12 +55,14 @@ namespace Pulumi.Aiven
     /// ```sh
     /// $ pulumi import aiven:index/flinkJarApplicationVersion:FlinkJarApplicationVersion example PROJECT/SERVICE_NAME/APPLICATION_ID/APPLICATION_VERSION_ID
     /// ```
+    /// 
+    /// With Terraform 1.12 or later, you can also import using resource identity:
     /// </summary>
     [AivenResourceType("aiven:index/flinkJarApplicationVersion:FlinkJarApplicationVersion")]
     public partial class FlinkJarApplicationVersion : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Application Id. Changing this property forces recreation of the resource.
+        /// Application Id. Must be a valid UUID. Changing this property forces recreation of the resource.
         /// </summary>
         [Output("applicationId")]
         public Output<string> ApplicationId { get; private set; } = null!;
@@ -84,7 +86,7 @@ namespace Pulumi.Aiven
         public Output<string> CreatedBy { get; private set; } = null!;
 
         /// <summary>
-        /// Flink JarApplicationVersion FileInfo.
+        /// Flink JarApplicationVersion FileInfo
         /// </summary>
         [Output("fileInfos")]
         public Output<ImmutableArray<Outputs.FlinkJarApplicationVersionFileInfo>> FileInfos { get; private set; } = null!;
@@ -169,7 +171,7 @@ namespace Pulumi.Aiven
     public sealed class FlinkJarApplicationVersionArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Application Id. Changing this property forces recreation of the resource.
+        /// Application Id. Must be a valid UUID. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("applicationId", required: true)]
         public Input<string> ApplicationId { get; set; } = null!;
@@ -204,7 +206,7 @@ namespace Pulumi.Aiven
     public sealed class FlinkJarApplicationVersionState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Application Id. Changing this property forces recreation of the resource.
+        /// Application Id. Must be a valid UUID. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("applicationId")]
         public Input<string>? ApplicationId { get; set; }
@@ -231,7 +233,7 @@ namespace Pulumi.Aiven
         private InputList<Inputs.FlinkJarApplicationVersionFileInfoGetArgs>? _fileInfos;
 
         /// <summary>
-        /// Flink JarApplicationVersion FileInfo.
+        /// Flink JarApplicationVersion FileInfo
         /// </summary>
         public InputList<Inputs.FlinkJarApplicationVersionFileInfoGetArgs> FileInfos
         {

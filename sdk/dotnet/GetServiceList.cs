@@ -154,7 +154,7 @@ namespace Pulumi.Aiven
         private List<Inputs.GetServiceListServiceArgs>? _services;
 
         /// <summary>
-        /// List of services under the project.
+        /// List of services under the project
         /// </summary>
         public List<Inputs.GetServiceListServiceArgs> Services
         {
@@ -183,7 +183,7 @@ namespace Pulumi.Aiven
         private InputList<Inputs.GetServiceListServiceInputArgs>? _services;
 
         /// <summary>
-        /// List of services under the project.
+        /// List of services under the project
         /// </summary>
         public InputList<Inputs.GetServiceListServiceInputArgs> Services
         {
@@ -213,7 +213,7 @@ namespace Pulumi.Aiven
         /// </summary>
         public readonly string Project;
         /// <summary>
-        /// List of services under the project.
+        /// List of services under the project
         /// </summary>
         public readonly ImmutableArray<Outputs.GetServiceListServiceResult> Services;
         public readonly Outputs.GetServiceListTimeoutsResult? Timeouts;

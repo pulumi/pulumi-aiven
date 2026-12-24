@@ -31,8 +31,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
- * import com.pulumi.aiven.Organization;
- * import com.pulumi.aiven.OrganizationArgs;
+ * import com.pulumi.aiven.AivenFunctions;
+ * import com.pulumi.aiven.inputs.GetOrganizationArgs;
  * import com.pulumi.aiven.GovernanceAccess;
  * import com.pulumi.aiven.GovernanceAccessArgs;
  * import com.pulumi.aiven.inputs.GovernanceAccessAccessDataArgs;
@@ -50,11 +50,11 @@ import javax.annotation.Nullable;
  *     }
  * 
  *     public static void stack(Context ctx) {
- *         var exampleOrganization = new Organization("exampleOrganization", OrganizationArgs.builder()
+ *         final var example = AivenFunctions.getOrganization(GetOrganizationArgs.builder()
  *             .name("Aiven Ltd")
  *             .build());
  * 
- *         var example = new GovernanceAccess("example", GovernanceAccessArgs.builder()
+ *         var exampleGovernanceAccess = new GovernanceAccess("exampleGovernanceAccess", GovernanceAccessArgs.builder()
  *             .accessData(GovernanceAccessAccessDataArgs.builder()
  *                 .acls(GovernanceAccessAccessDataAclArgs.builder()
  *                     .operation("Write")
@@ -67,7 +67,7 @@ import javax.annotation.Nullable;
  *                 .serviceName("service-1")
  *                 .username("api3")
  *                 .build())
- *             .organizationId(exampleOrganization.id())
+ *             .organizationId(example.id())
  *             .accessName("My Access")
  *             .accessType("KAFKA")
  *             .ownerUserGroupId("ug22ba494e096")
@@ -84,18 +84,20 @@ import javax.annotation.Nullable;
  * $ pulumi import aiven:index/governanceAccess:GovernanceAccess example ORGANIZATION_ID/ACCESS_ID
  * ```
  * 
+ * With Terraform 1.12 or later, you can also import using resource identity:
+ * 
  */
 @ResourceType(type="aiven:index/governanceAccess:GovernanceAccess")
 public class GovernanceAccess extends com.pulumi.resources.CustomResource {
     /**
-     * access type specific data. Changing this property forces recreation of the resource.
+     * Access type specific data. Changing this property forces recreation of the resource
      * 
      */
     @Export(name="accessData", refs={GovernanceAccessAccessData.class}, tree="[0]")
     private Output<GovernanceAccessAccessData> accessData;
 
     /**
-     * @return access type specific data. Changing this property forces recreation of the resource.
+     * @return Access type specific data. Changing this property forces recreation of the resource
      * 
      */
     public Output<GovernanceAccessAccessData> accessData() {

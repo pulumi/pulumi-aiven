@@ -29,7 +29,6 @@ from .clickhouse_role import *
 from .clickhouse_user import *
 from .cmk import *
 from .connection_pool import *
-from .dragonfly import *
 from .flink import *
 from .flink_application import *
 from .flink_application_deployment import *
@@ -61,7 +60,6 @@ from .get_cmk_accessor_azure import *
 from .get_cmk_accessor_gcp import *
 from .get_cmk_accessor_oci import *
 from .get_connection_pool import *
-from .get_dragonfly import *
 from .get_external_identity import *
 from .get_flink import *
 from .get_flink_application import *
@@ -367,14 +365,6 @@ _utilities.register(
   "fqn": "pulumi_aiven",
   "classes": {
    "aiven:index/connectionPool:ConnectionPool": "ConnectionPool"
-  }
- },
- {
-  "pkg": "aiven",
-  "mod": "index/dragonfly",
-  "fqn": "pulumi_aiven",
-  "classes": {
-   "aiven:index/dragonfly:Dragonfly": "Dragonfly"
   }
  },
  {

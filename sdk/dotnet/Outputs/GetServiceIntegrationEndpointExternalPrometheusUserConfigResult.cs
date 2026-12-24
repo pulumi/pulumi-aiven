@@ -16,23 +16,23 @@ namespace Pulumi.Aiven.Outputs
         /// <summary>
         /// Prometheus basic authentication password. Example: `fhyFNBjj3R`.
         /// </summary>
-        public readonly string? BasicAuthPassword;
+        public readonly string BasicAuthPassword;
         /// <summary>
         /// Prometheus basic authentication username. Example: `Prom4851`.
         /// </summary>
-        public readonly string? BasicAuthUsername;
+        public readonly string BasicAuthUsername;
         /// <summary>
         /// Prometheus enabled write endpoint. Example: `https://write.example.com/`.
         /// </summary>
-        public readonly string? ServiceUri;
+        public readonly string ServiceUri;
 
         [OutputConstructor]
         private GetServiceIntegrationEndpointExternalPrometheusUserConfigResult(
-            string? basicAuthPassword,
+            string basicAuthPassword,
 
-            string? basicAuthUsername,
+            string basicAuthUsername,
 
-            string? serviceUri)
+            string serviceUri)
         {
             BasicAuthPassword = basicAuthPassword;
             BasicAuthUsername = basicAuthUsername;

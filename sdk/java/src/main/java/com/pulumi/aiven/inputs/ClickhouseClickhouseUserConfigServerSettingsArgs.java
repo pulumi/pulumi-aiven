@@ -16,14 +16,14 @@ public final class ClickhouseClickhouseUserConfigServerSettingsArgs extends com.
     public static final ClickhouseClickhouseUserConfigServerSettingsArgs Empty = new ClickhouseClickhouseUserConfigServerSettingsArgs();
 
     /**
-     * Fraction of total server memory allocated to the vector similarity index cache. 0 disables the cache. Default is 0.07 (7% of server memory). Only effective on ClickHouse 25.8+. Default: `0.07`.
+     * Fraction of total server memory allocated to the vector similarity index cache. 0 disables the cache. Default is `0.07` (7% of server memory). Only effective on ClickHouse 25.8+. Default: `0.07`.
      * 
      */
     @Import(name="vectorSimilarityIndexCacheSize")
     private @Nullable Output<Double> vectorSimilarityIndexCacheSize;
 
     /**
-     * @return Fraction of total server memory allocated to the vector similarity index cache. 0 disables the cache. Default is 0.07 (7% of server memory). Only effective on ClickHouse 25.8+. Default: `0.07`.
+     * @return Fraction of total server memory allocated to the vector similarity index cache. 0 disables the cache. Default is `0.07` (7% of server memory). Only effective on ClickHouse 25.8+. Default: `0.07`.
      * 
      */
     public Optional<Output<Double>> vectorSimilarityIndexCacheSize() {
@@ -55,7 +55,7 @@ public final class ClickhouseClickhouseUserConfigServerSettingsArgs extends com.
         }
 
         /**
-         * @param vectorSimilarityIndexCacheSize Fraction of total server memory allocated to the vector similarity index cache. 0 disables the cache. Default is 0.07 (7% of server memory). Only effective on ClickHouse 25.8+. Default: `0.07`.
+         * @param vectorSimilarityIndexCacheSize Fraction of total server memory allocated to the vector similarity index cache. 0 disables the cache. Default is `0.07` (7% of server memory). Only effective on ClickHouse 25.8+. Default: `0.07`.
          * 
          * @return builder
          * 
@@ -66,7 +66,7 @@ public final class ClickhouseClickhouseUserConfigServerSettingsArgs extends com.
         }
 
         /**
-         * @param vectorSimilarityIndexCacheSize Fraction of total server memory allocated to the vector similarity index cache. 0 disables the cache. Default is 0.07 (7% of server memory). Only effective on ClickHouse 25.8+. Default: `0.07`.
+         * @param vectorSimilarityIndexCacheSize Fraction of total server memory allocated to the vector similarity index cache. 0 disables the cache. Default is `0.07` (7% of server memory). Only effective on ClickHouse 25.8+. Default: `0.07`.
          * 
          * @return builder
          * 

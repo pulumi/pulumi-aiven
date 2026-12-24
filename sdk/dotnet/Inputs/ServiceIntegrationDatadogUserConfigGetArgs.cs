@@ -19,13 +19,13 @@ namespace Pulumi.Aiven.Inputs
         public Input<bool>? DatadogDbmEnabled { get; set; }
 
         /// <summary>
-        /// Enable collection of PL/pgSQL function metrics from pg*stat*user_functions. Requires `TrackFunctions` to be set to `Pl` or `All` in the service configuration.
+        /// Enable collection of PL/pgSQL function metrics from `PgStatUserFunctions`. Requires `TrackFunctions` to be set to `Pl` or `All` in the service configuration.
         /// </summary>
         [Input("datadogFunctionMetricsEnabled")]
         public Input<bool>? DatadogFunctionMetricsEnabled { get; set; }
 
         /// <summary>
-        /// Database the Datadog PostgreSQL check connects to. Relation metrics are collected only from this database. The main service database is used when unset. Database Monitoring collects query statistics from every database regardless of this option. Example: `Defaultdb`.
+        /// Database the Datadog PostgreSQL check connects to. Relation metrics are collected only from this database. The main service database is used when unset. Database Monitoring collects query statistics from every database regardless of this option. Maximum length: `63`. Must match pattern: `^[_A-Za-z0-9][-_A-Za-z0-9]{0,62}$`. Example: `Defaultdb`.
         /// </summary>
         [Input("datadogPgDbname")]
         public Input<string>? DatadogPgDbname { get; set; }
@@ -112,7 +112,7 @@ namespace Pulumi.Aiven.Inputs
         private InputList<string>? _kafkaCustomMetrics;
 
         /// <summary>
-        /// List of custom metrics.
+        /// List of custom metrics. The possible values are `kafka.log.log_end_offset`, `kafka.log.log_size` and `kafka.log.log_start_offset`.
         /// </summary>
         public InputList<string> KafkaCustomMetrics
         {
@@ -121,7 +121,7 @@ namespace Pulumi.Aiven.Inputs
         }
 
         /// <summary>
-        /// Maximum number of JMX metrics to send. Example: `2000`.
+        /// Maximum number of JMX metrics to send. Value must be between `10` and `100000`. Example: `2000`.
         /// </summary>
         [Input("maxJmxMetrics")]
         public Input<int>? MaxJmxMetrics { get; set; }
@@ -130,7 +130,7 @@ namespace Pulumi.Aiven.Inputs
         private InputList<string>? _mirrormakerCustomMetrics;
 
         /// <summary>
-        /// List of custom metrics.
+        /// List of custom metrics. The possible value is `kafka_mirrormaker_summary.replication_lag`.
         /// </summary>
         public InputList<string> MirrormakerCustomMetrics
         {

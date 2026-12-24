@@ -19,7 +19,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetKafkaTopicResult {
     /**
-     * @return [Advanced parameters](https://aiven.io/docs/products/kafka/reference/advanced-params) to configure topics. Removing the block won&#39;t reset the topic configuration to default values. Instead, the topic will retain its last known configuration.
+     * @return [Advanced parameters](https://aiven.io/docs/products/kafka/reference/advanced-params) to configure topics. Removing the block won&#39;t reset the topic configuration to default values. Instead, the topic will retain its last known configuration
      * 
      */
     private @Nullable List<GetKafkaTopicConfig> configs;
@@ -54,12 +54,12 @@ public final class GetKafkaTopicResult {
      */
     private String serviceName;
     /**
-     * @return Topic tags.
+     * @return Topic tags
      * 
      */
     private @Nullable List<GetKafkaTopicTag> tags;
     /**
-     * @return Client-side deletion protection that prevents the resource from being deleted by Terraform. **Resource can still be deleted in the Aiven Console**. The default value is `false`. **Deprecated**: Instead, use `preventDestroy`
+     * @return Client-side deletion protection that prevents the resource from being deleted by Terraform. **Resource can still be deleted in the Aiven Console**. The default value is `false`. **Deprecated**: Instead, use `preventDestroy`.
      * 
      * @deprecated Instead, use [`preventDestroy`](https://developer.hashicorp.com/terraform/tutorials/state/resource-lifecycle#prevent-resource-deletion)
      * 
@@ -80,7 +80,7 @@ public final class GetKafkaTopicResult {
 
     private GetKafkaTopicResult() {}
     /**
-     * @return [Advanced parameters](https://aiven.io/docs/products/kafka/reference/advanced-params) to configure topics. Removing the block won&#39;t reset the topic configuration to default values. Instead, the topic will retain its last known configuration.
+     * @return [Advanced parameters](https://aiven.io/docs/products/kafka/reference/advanced-params) to configure topics. Removing the block won&#39;t reset the topic configuration to default values. Instead, the topic will retain its last known configuration
      * 
      */
     public List<GetKafkaTopicConfig> configs() {
@@ -129,14 +129,14 @@ public final class GetKafkaTopicResult {
         return this.serviceName;
     }
     /**
-     * @return Topic tags.
+     * @return Topic tags
      * 
      */
     public List<GetKafkaTopicTag> tags() {
         return this.tags == null ? List.of() : this.tags;
     }
     /**
-     * @return Client-side deletion protection that prevents the resource from being deleted by Terraform. **Resource can still be deleted in the Aiven Console**. The default value is `false`. **Deprecated**: Instead, use `preventDestroy`
+     * @return Client-side deletion protection that prevents the resource from being deleted by Terraform. **Resource can still be deleted in the Aiven Console**. The default value is `false`. **Deprecated**: Instead, use `preventDestroy`.
      * 
      * @deprecated Instead, use [`preventDestroy`](https://developer.hashicorp.com/terraform/tutorials/state/resource-lifecycle#prevent-resource-deletion)
      * 

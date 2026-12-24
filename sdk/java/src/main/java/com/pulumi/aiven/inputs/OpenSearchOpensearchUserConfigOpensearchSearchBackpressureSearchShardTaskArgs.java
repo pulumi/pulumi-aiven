@@ -17,14 +17,14 @@ public final class OpenSearchOpensearchUserConfigOpensearchSearchBackpressureSea
     public static final OpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskArgs Empty = new OpenSearchOpensearchUserConfigOpensearchSearchBackpressureSearchShardTaskArgs();
 
     /**
-     * The maximum number of search tasks to cancel in a single iteration of the observer thread. Default is 10.0.
+     * The maximum number of search tasks to cancel in a single iteration of the observer thread. Default is `10.0`.
      * 
      */
     @Import(name="cancellationBurst")
     private @Nullable Output<Double> cancellationBurst;
 
     /**
-     * @return The maximum number of search tasks to cancel in a single iteration of the observer thread. Default is 10.0.
+     * @return The maximum number of search tasks to cancel in a single iteration of the observer thread. Default is `10.0`.
      * 
      */
     public Optional<Output<Double>> cancellationBurst() {
@@ -32,14 +32,14 @@ public final class OpenSearchOpensearchUserConfigOpensearchSearchBackpressureSea
     }
 
     /**
-     * The maximum number of tasks to cancel per millisecond of elapsed time. Default is 0.003.
+     * The maximum number of tasks to cancel per millisecond of elapsed time. Default is `0.003`.
      * 
      */
     @Import(name="cancellationRate")
     private @Nullable Output<Double> cancellationRate;
 
     /**
-     * @return The maximum number of tasks to cancel per millisecond of elapsed time. Default is 0.003.
+     * @return The maximum number of tasks to cancel per millisecond of elapsed time. Default is `0.003`.
      * 
      */
     public Optional<Output<Double>> cancellationRate() {
@@ -47,14 +47,14 @@ public final class OpenSearchOpensearchUserConfigOpensearchSearchBackpressureSea
     }
 
     /**
-     * The maximum number of tasks to cancel, as a percentage of successful task completions. Default is 0.1.
+     * The maximum number of tasks to cancel, as a percentage of successful task completions. Default is `0.1`.
      * 
      */
     @Import(name="cancellationRatio")
     private @Nullable Output<Double> cancellationRatio;
 
     /**
-     * @return The maximum number of tasks to cancel, as a percentage of successful task completions. Default is 0.1.
+     * @return The maximum number of tasks to cancel, as a percentage of successful task completions. Default is `0.1`.
      * 
      */
     public Optional<Output<Double>> cancellationRatio() {
@@ -107,14 +107,14 @@ public final class OpenSearchOpensearchUserConfigOpensearchSearchBackpressureSea
     }
 
     /**
-     * The heap usage threshold (as a percentage) required for a single search shard task before it is considered for cancellation. Default is 0.5.
+     * The heap usage threshold (as a percentage) required for a single search shard task before it is considered for cancellation. Default is `0.5`.
      * 
      */
     @Import(name="heapPercentThreshold")
     private @Nullable Output<Double> heapPercentThreshold;
 
     /**
-     * @return The heap usage threshold (as a percentage) required for a single search shard task before it is considered for cancellation. Default is 0.5.
+     * @return The heap usage threshold (as a percentage) required for a single search shard task before it is considered for cancellation. Default is `0.5`.
      * 
      */
     public Optional<Output<Double>> heapPercentThreshold() {
@@ -122,14 +122,14 @@ public final class OpenSearchOpensearchUserConfigOpensearchSearchBackpressureSea
     }
 
     /**
-     * The minimum variance required for a single search shard task’s heap usage compared to the rolling average of previously completed tasks before it is considered for cancellation. Default is 2.0.
+     * The minimum variance required for a single search shard task’s heap usage compared to the rolling average of previously completed tasks before it is considered for cancellation. Default is `2.0`.
      * 
      */
     @Import(name="heapVariance")
     private @Nullable Output<Double> heapVariance;
 
     /**
-     * @return The minimum variance required for a single search shard task’s heap usage compared to the rolling average of previously completed tasks before it is considered for cancellation. Default is 2.0.
+     * @return The minimum variance required for a single search shard task’s heap usage compared to the rolling average of previously completed tasks before it is considered for cancellation. Default is `2.0`.
      * 
      */
     public Optional<Output<Double>> heapVariance() {
@@ -137,14 +137,14 @@ public final class OpenSearchOpensearchUserConfigOpensearchSearchBackpressureSea
     }
 
     /**
-     * The heap usage threshold (as a percentage) required for the sum of heap usages of all search shard tasks before cancellation is applied. Default is 0.5.
+     * The heap usage threshold (as a percentage) required for the sum of heap usages of all search shard tasks before cancellation is applied. Default is `0.5`.
      * 
      */
     @Import(name="totalHeapPercentThreshold")
     private @Nullable Output<Double> totalHeapPercentThreshold;
 
     /**
-     * @return The heap usage threshold (as a percentage) required for the sum of heap usages of all search shard tasks before cancellation is applied. Default is 0.5.
+     * @return The heap usage threshold (as a percentage) required for the sum of heap usages of all search shard tasks before cancellation is applied. Default is `0.5`.
      * 
      */
     public Optional<Output<Double>> totalHeapPercentThreshold() {
@@ -184,7 +184,7 @@ public final class OpenSearchOpensearchUserConfigOpensearchSearchBackpressureSea
         }
 
         /**
-         * @param cancellationBurst The maximum number of search tasks to cancel in a single iteration of the observer thread. Default is 10.0.
+         * @param cancellationBurst The maximum number of search tasks to cancel in a single iteration of the observer thread. Default is `10.0`.
          * 
          * @return builder
          * 
@@ -195,7 +195,7 @@ public final class OpenSearchOpensearchUserConfigOpensearchSearchBackpressureSea
         }
 
         /**
-         * @param cancellationBurst The maximum number of search tasks to cancel in a single iteration of the observer thread. Default is 10.0.
+         * @param cancellationBurst The maximum number of search tasks to cancel in a single iteration of the observer thread. Default is `10.0`.
          * 
          * @return builder
          * 
@@ -205,7 +205,7 @@ public final class OpenSearchOpensearchUserConfigOpensearchSearchBackpressureSea
         }
 
         /**
-         * @param cancellationRate The maximum number of tasks to cancel per millisecond of elapsed time. Default is 0.003.
+         * @param cancellationRate The maximum number of tasks to cancel per millisecond of elapsed time. Default is `0.003`.
          * 
          * @return builder
          * 
@@ -216,7 +216,7 @@ public final class OpenSearchOpensearchUserConfigOpensearchSearchBackpressureSea
         }
 
         /**
-         * @param cancellationRate The maximum number of tasks to cancel per millisecond of elapsed time. Default is 0.003.
+         * @param cancellationRate The maximum number of tasks to cancel per millisecond of elapsed time. Default is `0.003`.
          * 
          * @return builder
          * 
@@ -226,7 +226,7 @@ public final class OpenSearchOpensearchUserConfigOpensearchSearchBackpressureSea
         }
 
         /**
-         * @param cancellationRatio The maximum number of tasks to cancel, as a percentage of successful task completions. Default is 0.1.
+         * @param cancellationRatio The maximum number of tasks to cancel, as a percentage of successful task completions. Default is `0.1`.
          * 
          * @return builder
          * 
@@ -237,7 +237,7 @@ public final class OpenSearchOpensearchUserConfigOpensearchSearchBackpressureSea
         }
 
         /**
-         * @param cancellationRatio The maximum number of tasks to cancel, as a percentage of successful task completions. Default is 0.1.
+         * @param cancellationRatio The maximum number of tasks to cancel, as a percentage of successful task completions. Default is `0.1`.
          * 
          * @return builder
          * 
@@ -310,7 +310,7 @@ public final class OpenSearchOpensearchUserConfigOpensearchSearchBackpressureSea
         }
 
         /**
-         * @param heapPercentThreshold The heap usage threshold (as a percentage) required for a single search shard task before it is considered for cancellation. Default is 0.5.
+         * @param heapPercentThreshold The heap usage threshold (as a percentage) required for a single search shard task before it is considered for cancellation. Default is `0.5`.
          * 
          * @return builder
          * 
@@ -321,7 +321,7 @@ public final class OpenSearchOpensearchUserConfigOpensearchSearchBackpressureSea
         }
 
         /**
-         * @param heapPercentThreshold The heap usage threshold (as a percentage) required for a single search shard task before it is considered for cancellation. Default is 0.5.
+         * @param heapPercentThreshold The heap usage threshold (as a percentage) required for a single search shard task before it is considered for cancellation. Default is `0.5`.
          * 
          * @return builder
          * 
@@ -331,7 +331,7 @@ public final class OpenSearchOpensearchUserConfigOpensearchSearchBackpressureSea
         }
 
         /**
-         * @param heapVariance The minimum variance required for a single search shard task’s heap usage compared to the rolling average of previously completed tasks before it is considered for cancellation. Default is 2.0.
+         * @param heapVariance The minimum variance required for a single search shard task’s heap usage compared to the rolling average of previously completed tasks before it is considered for cancellation. Default is `2.0`.
          * 
          * @return builder
          * 
@@ -342,7 +342,7 @@ public final class OpenSearchOpensearchUserConfigOpensearchSearchBackpressureSea
         }
 
         /**
-         * @param heapVariance The minimum variance required for a single search shard task’s heap usage compared to the rolling average of previously completed tasks before it is considered for cancellation. Default is 2.0.
+         * @param heapVariance The minimum variance required for a single search shard task’s heap usage compared to the rolling average of previously completed tasks before it is considered for cancellation. Default is `2.0`.
          * 
          * @return builder
          * 
@@ -352,7 +352,7 @@ public final class OpenSearchOpensearchUserConfigOpensearchSearchBackpressureSea
         }
 
         /**
-         * @param totalHeapPercentThreshold The heap usage threshold (as a percentage) required for the sum of heap usages of all search shard tasks before cancellation is applied. Default is 0.5.
+         * @param totalHeapPercentThreshold The heap usage threshold (as a percentage) required for the sum of heap usages of all search shard tasks before cancellation is applied. Default is `0.5`.
          * 
          * @return builder
          * 
@@ -363,7 +363,7 @@ public final class OpenSearchOpensearchUserConfigOpensearchSearchBackpressureSea
         }
 
         /**
-         * @param totalHeapPercentThreshold The heap usage threshold (as a percentage) required for the sum of heap usages of all search shard tasks before cancellation is applied. Default is 0.5.
+         * @param totalHeapPercentThreshold The heap usage threshold (as a percentage) required for the sum of heap usages of all search shard tasks before cancellation is applied. Default is `0.5`.
          * 
          * @return builder
          * 

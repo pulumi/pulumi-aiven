@@ -31,14 +31,14 @@ public final class ClickhouseClickhouseUserConfigPrivatelinkAccessArgs extends c
     }
 
     /**
-     * Enable clickhouse_arrowflight.
+     * Enable `clickhouseArrowflight`.
      * 
      */
     @Import(name="clickhouseArrowflight")
     private @Nullable Output<Boolean> clickhouseArrowflight;
 
     /**
-     * @return Enable clickhouse_arrowflight.
+     * @return Enable `clickhouseArrowflight`.
      * 
      */
     public Optional<Output<Boolean>> clickhouseArrowflight() {
@@ -46,14 +46,14 @@ public final class ClickhouseClickhouseUserConfigPrivatelinkAccessArgs extends c
     }
 
     /**
-     * Enable clickhouse_https.
+     * Enable `clickhouseHttps`.
      * 
      */
     @Import(name="clickhouseHttps")
     private @Nullable Output<Boolean> clickhouseHttps;
 
     /**
-     * @return Enable clickhouse_https.
+     * @return Enable `clickhouseHttps`.
      * 
      */
     public Optional<Output<Boolean>> clickhouseHttps() {
@@ -61,14 +61,14 @@ public final class ClickhouseClickhouseUserConfigPrivatelinkAccessArgs extends c
     }
 
     /**
-     * Enable clickhouse_mysql.
+     * Enable `clickhouseMysql`.
      * 
      */
     @Import(name="clickhouseMysql")
     private @Nullable Output<Boolean> clickhouseMysql;
 
     /**
-     * @return Enable clickhouse_mysql.
+     * @return Enable `clickhouseMysql`.
      * 
      */
     public Optional<Output<Boolean>> clickhouseMysql() {
@@ -140,7 +140,7 @@ public final class ClickhouseClickhouseUserConfigPrivatelinkAccessArgs extends c
         }
 
         /**
-         * @param clickhouseArrowflight Enable clickhouse_arrowflight.
+         * @param clickhouseArrowflight Enable `clickhouseArrowflight`.
          * 
          * @return builder
          * 
@@ -151,7 +151,7 @@ public final class ClickhouseClickhouseUserConfigPrivatelinkAccessArgs extends c
         }
 
         /**
-         * @param clickhouseArrowflight Enable clickhouse_arrowflight.
+         * @param clickhouseArrowflight Enable `clickhouseArrowflight`.
          * 
          * @return builder
          * 
@@ -161,7 +161,7 @@ public final class ClickhouseClickhouseUserConfigPrivatelinkAccessArgs extends c
         }
 
         /**
-         * @param clickhouseHttps Enable clickhouse_https.
+         * @param clickhouseHttps Enable `clickhouseHttps`.
          * 
          * @return builder
          * 
@@ -172,7 +172,7 @@ public final class ClickhouseClickhouseUserConfigPrivatelinkAccessArgs extends c
         }
 
         /**
-         * @param clickhouseHttps Enable clickhouse_https.
+         * @param clickhouseHttps Enable `clickhouseHttps`.
          * 
          * @return builder
          * 
@@ -182,7 +182,7 @@ public final class ClickhouseClickhouseUserConfigPrivatelinkAccessArgs extends c
         }
 
         /**
-         * @param clickhouseMysql Enable clickhouse_mysql.
+         * @param clickhouseMysql Enable `clickhouseMysql`.
          * 
          * @return builder
          * 
@@ -193,7 +193,7 @@ public final class ClickhouseClickhouseUserConfigPrivatelinkAccessArgs extends c
         }
 
         /**
-         * @param clickhouseMysql Enable clickhouse_mysql.
+         * @param clickhouseMysql Enable `clickhouseMysql`.
          * 
          * @return builder
          * 

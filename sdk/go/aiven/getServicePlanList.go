@@ -26,7 +26,7 @@ func GetServicePlanList(ctx *pulumi.Context, args *GetServicePlanListArgs, opts 
 type GetServicePlanListArgs struct {
 	// Project name.
 	Project string `pulumi:"project"`
-	// List of plans available for this type of service.
+	// List of plans available for this type of service
 	ServicePlans []GetServicePlanListServicePlan `pulumi:"servicePlans"`
 	// Service type.
 	ServiceType string                      `pulumi:"serviceType"`
@@ -39,7 +39,7 @@ type GetServicePlanListResult struct {
 	Id string `pulumi:"id"`
 	// Project name.
 	Project string `pulumi:"project"`
-	// List of plans available for this type of service.
+	// List of plans available for this type of service
 	ServicePlans []GetServicePlanListServicePlan `pulumi:"servicePlans"`
 	// Service type.
 	ServiceType string                      `pulumi:"serviceType"`
@@ -55,7 +55,7 @@ func GetServicePlanListOutput(ctx *pulumi.Context, args GetServicePlanListOutput
 type GetServicePlanListOutputArgs struct {
 	// Project name.
 	Project pulumi.StringInput `pulumi:"project"`
-	// List of plans available for this type of service.
+	// List of plans available for this type of service
 	ServicePlans GetServicePlanListServicePlanArrayInput `pulumi:"servicePlans"`
 	// Service type.
 	ServiceType pulumi.StringInput                 `pulumi:"serviceType"`
@@ -91,7 +91,7 @@ func (o GetServicePlanListResultOutput) Project() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServicePlanListResult) string { return v.Project }).(pulumi.StringOutput)
 }
 
-// List of plans available for this type of service.
+// List of plans available for this type of service
 func (o GetServicePlanListResultOutput) ServicePlans() GetServicePlanListServicePlanArrayOutput {
 	return o.ApplyT(func(v GetServicePlanListResult) []GetServicePlanListServicePlan { return v.ServicePlans }).(GetServicePlanListServicePlanArrayOutput)
 }

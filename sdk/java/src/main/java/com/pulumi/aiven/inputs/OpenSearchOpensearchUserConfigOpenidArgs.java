@@ -94,14 +94,14 @@ public final class OpenSearchOpensearchUserConfigOpenidArgs extends com.pulumi.r
     }
 
     /**
-     * The HTTP header that stores the token. Typically the Authorization header with the Bearer schema: Authorization: Bearer &#92;n&#92;n. Optional. Default is Authorization. Example: `preferredUsername`.
+     * The HTTP header that stores the token. Typically the Authorization header with the Bearer schema: Authorization: Bearer `&lt;token&gt;`. Optional. Default is Authorization. Example: `preferredUsername`.
      * 
      */
     @Import(name="jwtHeader")
     private @Nullable Output<String> jwtHeader;
 
     /**
-     * @return The HTTP header that stores the token. Typically the Authorization header with the Bearer schema: Authorization: Bearer &#92;n&#92;n. Optional. Default is Authorization. Example: `preferredUsername`.
+     * @return The HTTP header that stores the token. Typically the Authorization header with the Bearer schema: Authorization: Bearer `&lt;token&gt;`. Optional. Default is Authorization. Example: `preferredUsername`.
      * 
      */
     public Optional<Output<String>> jwtHeader() {
@@ -184,14 +184,14 @@ public final class OpenSearchOpensearchUserConfigOpenidArgs extends com.pulumi.r
     }
 
     /**
-     * The key in the JSON payload that stores the user’s name. If not defined, the subject registered claim is used. Most IdP providers use the preferredUsername claim. Optional. Example: `preferredUsername`.
+     * The key in the JSON payload that stores the user’s name. If not defined, the subject registered claim is used. Most IdP providers use the `preferredUsername` claim. Optional. Example: `preferredUsername`.
      * 
      */
     @Import(name="subjectKey")
     private @Nullable Output<String> subjectKey;
 
     /**
-     * @return The key in the JSON payload that stores the user’s name. If not defined, the subject registered claim is used. Most IdP providers use the preferredUsername claim. Optional. Example: `preferredUsername`.
+     * @return The key in the JSON payload that stores the user’s name. If not defined, the subject registered claim is used. Most IdP providers use the `preferredUsername` claim. Optional. Example: `preferredUsername`.
      * 
      */
     public Optional<Output<String>> subjectKey() {
@@ -339,7 +339,7 @@ public final class OpenSearchOpensearchUserConfigOpenidArgs extends com.pulumi.r
         }
 
         /**
-         * @param jwtHeader The HTTP header that stores the token. Typically the Authorization header with the Bearer schema: Authorization: Bearer &#92;n&#92;n. Optional. Default is Authorization. Example: `preferredUsername`.
+         * @param jwtHeader The HTTP header that stores the token. Typically the Authorization header with the Bearer schema: Authorization: Bearer `&lt;token&gt;`. Optional. Default is Authorization. Example: `preferredUsername`.
          * 
          * @return builder
          * 
@@ -350,7 +350,7 @@ public final class OpenSearchOpensearchUserConfigOpenidArgs extends com.pulumi.r
         }
 
         /**
-         * @param jwtHeader The HTTP header that stores the token. Typically the Authorization header with the Bearer schema: Authorization: Bearer &#92;n&#92;n. Optional. Default is Authorization. Example: `preferredUsername`.
+         * @param jwtHeader The HTTP header that stores the token. Typically the Authorization header with the Bearer schema: Authorization: Bearer `&lt;token&gt;`. Optional. Default is Authorization. Example: `preferredUsername`.
          * 
          * @return builder
          * 
@@ -465,7 +465,7 @@ public final class OpenSearchOpensearchUserConfigOpenidArgs extends com.pulumi.r
         }
 
         /**
-         * @param subjectKey The key in the JSON payload that stores the user’s name. If not defined, the subject registered claim is used. Most IdP providers use the preferredUsername claim. Optional. Example: `preferredUsername`.
+         * @param subjectKey The key in the JSON payload that stores the user’s name. If not defined, the subject registered claim is used. Most IdP providers use the `preferredUsername` claim. Optional. Example: `preferredUsername`.
          * 
          * @return builder
          * 
@@ -476,7 +476,7 @@ public final class OpenSearchOpensearchUserConfigOpenidArgs extends com.pulumi.r
         }
 
         /**
-         * @param subjectKey The key in the JSON payload that stores the user’s name. If not defined, the subject registered claim is used. Most IdP providers use the preferredUsername claim. Optional. Example: `preferredUsername`.
+         * @param subjectKey The key in the JSON payload that stores the user’s name. If not defined, the subject registered claim is used. Most IdP providers use the `preferredUsername` claim. Optional. Example: `preferredUsername`.
          * 
          * @return builder
          * 

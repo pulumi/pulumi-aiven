@@ -4,10 +4,9 @@
 package com.pulumi.aiven.outputs;
 
 import com.pulumi.core.annotations.CustomType;
+import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
 import java.util.Objects;
-import java.util.Optional;
-import javax.annotation.Nullable;
 
 @CustomType
 public final class GetServiceIntegrationEndpointPrometheusUserConfig {
@@ -15,27 +14,27 @@ public final class GetServiceIntegrationEndpointPrometheusUserConfig {
      * @return Prometheus basic authentication password. Example: `fhyFNBjj3R`.
      * 
      */
-    private @Nullable String basicAuthPassword;
+    private String basicAuthPassword;
     /**
      * @return Prometheus basic authentication username. Example: `prom4851`.
      * 
      */
-    private @Nullable String basicAuthUsername;
+    private String basicAuthUsername;
 
     private GetServiceIntegrationEndpointPrometheusUserConfig() {}
     /**
      * @return Prometheus basic authentication password. Example: `fhyFNBjj3R`.
      * 
      */
-    public Optional<String> basicAuthPassword() {
-        return Optional.ofNullable(this.basicAuthPassword);
+    public String basicAuthPassword() {
+        return this.basicAuthPassword;
     }
     /**
      * @return Prometheus basic authentication username. Example: `prom4851`.
      * 
      */
-    public Optional<String> basicAuthUsername() {
-        return Optional.ofNullable(this.basicAuthUsername);
+    public String basicAuthUsername() {
+        return this.basicAuthUsername;
     }
 
     public static Builder builder() {
@@ -47,8 +46,8 @@ public final class GetServiceIntegrationEndpointPrometheusUserConfig {
     }
     @CustomType.Builder
     public static final class Builder {
-        private @Nullable String basicAuthPassword;
-        private @Nullable String basicAuthUsername;
+        private String basicAuthPassword;
+        private String basicAuthUsername;
         public Builder() {}
         public Builder(GetServiceIntegrationEndpointPrometheusUserConfig defaults) {
     	      Objects.requireNonNull(defaults);
@@ -57,14 +56,18 @@ public final class GetServiceIntegrationEndpointPrometheusUserConfig {
         }
 
         @CustomType.Setter
-        public Builder basicAuthPassword(@Nullable String basicAuthPassword) {
-
+        public Builder basicAuthPassword(String basicAuthPassword) {
+            if (basicAuthPassword == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationEndpointPrometheusUserConfig", "basicAuthPassword");
+            }
             this.basicAuthPassword = basicAuthPassword;
             return this;
         }
         @CustomType.Setter
-        public Builder basicAuthUsername(@Nullable String basicAuthUsername) {
-
+        public Builder basicAuthUsername(String basicAuthUsername) {
+            if (basicAuthUsername == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationEndpointPrometheusUserConfig", "basicAuthUsername");
+            }
             this.basicAuthUsername = basicAuthUsername;
             return this;
         }

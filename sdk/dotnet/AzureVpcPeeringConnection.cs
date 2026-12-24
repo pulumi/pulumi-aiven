@@ -10,7 +10,11 @@ using Pulumi.Serialization;
 namespace Pulumi.Aiven
 {
     /// <summary>
-    /// Creates and manages an Azure VPC peering connection with an Aiven VPC.
+    /// Creates and manages an Azure VPC peering connection with an Aiven VPC. Configure either `VpcId` or both `Project` and `ProjectVpcId` to select the Aiven VPC.
+    /// 
+    /// The import ID does not include the resource group. Import requires a unique subscription and VNet name among the Aiven VPC's peering connections, even when `PeerResourceGroup` is configured.
+    /// 
+    /// If creation succeeds but the readiness check fails, Terraform keeps the connection in state for replacement. To retry with the same peer identifiers, use destroy-before-create for the recovery apply. With `CreateBeforeDestroy`, the existing connection prevents creation of its replacement. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
     /// 
     /// ## Example Usage
     /// 
@@ -22,21 +26,15 @@ namespace Pulumi.Aiven
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var exampleVpc = new Aiven.ProjectVpc("example_vpc", new()
+    ///     var example = new Aiven.AzureVpcPeeringConnection("example", new()
     ///     {
-    ///         Project = exampleProject.Project,
-    ///         CloudName = "google-europe-west1",
-    ///         NetworkCidr = "192.168.1.0/24",
-    ///     });
-    /// 
-    ///     var azureToAivenPeering = new Aiven.AzureVpcPeeringConnection("azure_to_aiven_peering", new()
-    ///     {
-    ///         VpcId = exampleVpc.Id,
-    ///         AzureSubscriptionId = "00000000-0000-0000-0000-000000000000",
-    ///         PeerResourceGroup = "example-resource-group",
-    ///         VnetName = "example-vnet",
-    ///         PeerAzureAppId = "00000000-0000-0000-0000-000000000000",
-    ///         PeerAzureTenantId = "00000000-0000-0000-0000-000000000000",
+    ///         Project = "example-project",
+    ///         ProjectVpcId = "1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d",
+    ///         AzureSubscriptionId = "1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d",
+    ///         VnetName = "my-vnet",
+    ///         PeerAzureAppId = "1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d",
+    ///         PeerAzureTenantId = "1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d",
+    ///         PeerResourceGroup = "my-resource-group",
     ///     });
     /// 
     /// });
@@ -45,44 +43,64 @@ namespace Pulumi.Aiven
     /// ## Import
     /// 
     /// ```sh
-    /// $ pulumi import aiven:index/azureVpcPeeringConnection:AzureVpcPeeringConnection azure_to_aiven_peering PROJECT/VPC_ID/AZURE_SUBSCRIPTION_ID/VNET_NAME
+    /// $ pulumi import aiven:index/azureVpcPeeringConnection:AzureVpcPeeringConnection example PROJECT/PROJECT_VPC_ID/AZURE_SUBSCRIPTION_ID/VNET_NAME
     /// ```
+    /// 
+    /// With Terraform 1.12 or later, you can also import using resource identity:
     /// </summary>
     [AivenResourceType("aiven:index/azureVpcPeeringConnection:AzureVpcPeeringConnection")]
     public partial class AzureVpcPeeringConnection : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The ID of the Azure subscription in UUID4 format. Changing this property forces recreation of the resource.
+        /// The ID of the Azure subscription in UUID4 format. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`. Changing this property forces recreation of the resource.
         /// </summary>
         [Output("azureSubscriptionId")]
         public Output<string> AzureSubscriptionId { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the Azure app that is allowed to create a peering to the Azure Virtual Network (VNet) in UUID4 format. Changing this property forces recreation of the resource.
+        /// VPC peering connection creation timestamp. Re-creating a connection updates this timestamp even when its ID stays the same.
+        /// </summary>
+        [Output("createTime")]
+        public Output<string> CreateTime { get; private set; } = null!;
+
+        /// <summary>
+        /// Azure app registration id in UUID4 form that is allowed to create a peering to the peer vnet. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`. Changing this property forces recreation of the resource.
         /// </summary>
         [Output("peerAzureAppId")]
         public Output<string> PeerAzureAppId { get; private set; } = null!;
 
         /// <summary>
-        /// The Azure tenant ID in UUID4 format. Changing this property forces recreation of the resource.
+        /// Azure tenant id in UUID4 form. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`. Changing this property forces recreation of the resource.
         /// </summary>
         [Output("peerAzureTenantId")]
         public Output<string> PeerAzureTenantId { get; private set; } = null!;
 
         /// <summary>
-        /// The name of the Azure resource group associated with the VNet. Changing this property forces recreation of the resource.
+        /// Azure resource group name of the peered VPC. Maximum length: `1024`. Must match pattern: `^[a-z0-9_.()-]{0,89}[a-z0-9_()-]$`. Changing this property forces recreation of the resource.
         /// </summary>
         [Output("peerResourceGroup")]
         public Output<string> PeerResourceGroup { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the cloud provider for the peering connection.
+        /// Legacy attribute retained for state compatibility. It is not populated by the Project VPC API.
         /// </summary>
         [Output("peeringConnectionId")]
         public Output<string> PeeringConnectionId { get; private set; } = null!;
 
         /// <summary>
-        /// State of the peering connection
+        /// The name of the project the Aiven VPC belongs to. Changing the Aiven VPC forces recreation of the resource. The field is required with `ProjectVpcId`.
+        /// </summary>
+        [Output("project")]
+        public Output<string> Project { get; private set; } = null!;
+
+        /// <summary>
+        /// The ID of the Aiven VPC. Changing the Aiven VPC forces recreation of the resource. The field is required with `Project`. The field conflicts with `VpcId`. Must be a valid UUID. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
+        /// </summary>
+        [Output("projectVpcId")]
+        public Output<string> ProjectVpcId { get; private set; } = null!;
+
+        /// <summary>
+        /// Project VPC peering connection state. The possible values are `ACTIVE`, `APPROVED`, `APPROVED_PEER_REQUESTED`, `DELETED`, `DELETED_BY_PEER`, `DELETING`, `ERROR`, `INVALID_SPECIFICATION`, `PENDING_PEER` and `REJECTED_BY_PEER`.
         /// </summary>
         [Output("state")]
         public Output<string> State { get; private set; } = null!;
@@ -93,14 +111,17 @@ namespace Pulumi.Aiven
         [Output("stateInfo")]
         public Output<ImmutableDictionary<string, string>> StateInfo { get; private set; } = null!;
 
+        [Output("timeouts")]
+        public Output<Outputs.AzureVpcPeeringConnectionTimeouts?> Timeouts { get; private set; } = null!;
+
         /// <summary>
-        /// The name of the Azure VNet. Changing this property forces recreation of the resource.
+        /// The name of the Azure VNet. Maximum length: `1024`. Must match pattern: `^[a-z0-9][a-z0-9_.-]{0,62}[a-z0-9]$`. Changing this property forces recreation of the resource.
         /// </summary>
         [Output("vnetName")]
         public Output<string> VnetName { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the Aiven VPC. Changing this property forces recreation of the resource.
+        /// The ID of the Aiven VPC, in the `PROJECT/PROJECT_VPC_ID` format. Changing the Aiven VPC forces recreation of the resource; switching to `Project` and `ProjectVpcId` doesn't. Exactly one of the fields must be specified: `Project` or `VpcId`. Must match pattern: `^[^/]*/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
         /// </summary>
         [Output("vpcId")]
         public Output<string> VpcId { get; private set; } = null!;
@@ -152,40 +173,55 @@ namespace Pulumi.Aiven
     public sealed class AzureVpcPeeringConnectionArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The ID of the Azure subscription in UUID4 format. Changing this property forces recreation of the resource.
+        /// The ID of the Azure subscription in UUID4 format. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("azureSubscriptionId", required: true)]
         public Input<string> AzureSubscriptionId { get; set; } = null!;
 
         /// <summary>
-        /// The ID of the Azure app that is allowed to create a peering to the Azure Virtual Network (VNet) in UUID4 format. Changing this property forces recreation of the resource.
+        /// Azure app registration id in UUID4 form that is allowed to create a peering to the peer vnet. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("peerAzureAppId", required: true)]
         public Input<string> PeerAzureAppId { get; set; } = null!;
 
         /// <summary>
-        /// The Azure tenant ID in UUID4 format. Changing this property forces recreation of the resource.
+        /// Azure tenant id in UUID4 form. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("peerAzureTenantId", required: true)]
         public Input<string> PeerAzureTenantId { get; set; } = null!;
 
         /// <summary>
-        /// The name of the Azure resource group associated with the VNet. Changing this property forces recreation of the resource.
+        /// Azure resource group name of the peered VPC. Maximum length: `1024`. Must match pattern: `^[a-z0-9_.()-]{0,89}[a-z0-9_()-]$`. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("peerResourceGroup", required: true)]
         public Input<string> PeerResourceGroup { get; set; } = null!;
 
         /// <summary>
-        /// The name of the Azure VNet. Changing this property forces recreation of the resource.
+        /// The name of the project the Aiven VPC belongs to. Changing the Aiven VPC forces recreation of the resource. The field is required with `ProjectVpcId`.
+        /// </summary>
+        [Input("project")]
+        public Input<string>? Project { get; set; }
+
+        /// <summary>
+        /// The ID of the Aiven VPC. Changing the Aiven VPC forces recreation of the resource. The field is required with `Project`. The field conflicts with `VpcId`. Must be a valid UUID. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
+        /// </summary>
+        [Input("projectVpcId")]
+        public Input<string>? ProjectVpcId { get; set; }
+
+        [Input("timeouts")]
+        public Input<Inputs.AzureVpcPeeringConnectionTimeoutsArgs>? Timeouts { get; set; }
+
+        /// <summary>
+        /// The name of the Azure VNet. Maximum length: `1024`. Must match pattern: `^[a-z0-9][a-z0-9_.-]{0,62}[a-z0-9]$`. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("vnetName", required: true)]
         public Input<string> VnetName { get; set; } = null!;
 
         /// <summary>
-        /// The ID of the Aiven VPC. Changing this property forces recreation of the resource.
+        /// The ID of the Aiven VPC, in the `PROJECT/PROJECT_VPC_ID` format. Changing the Aiven VPC forces recreation of the resource; switching to `Project` and `ProjectVpcId` doesn't. Exactly one of the fields must be specified: `Project` or `VpcId`. Must match pattern: `^[^/]*/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
         /// </summary>
-        [Input("vpcId", required: true)]
-        public Input<string> VpcId { get; set; } = null!;
+        [Input("vpcId")]
+        public Input<string>? VpcId { get; set; }
 
         public AzureVpcPeeringConnectionArgs()
         {
@@ -196,37 +232,55 @@ namespace Pulumi.Aiven
     public sealed class AzureVpcPeeringConnectionState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The ID of the Azure subscription in UUID4 format. Changing this property forces recreation of the resource.
+        /// The ID of the Azure subscription in UUID4 format. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("azureSubscriptionId")]
         public Input<string>? AzureSubscriptionId { get; set; }
 
         /// <summary>
-        /// The ID of the Azure app that is allowed to create a peering to the Azure Virtual Network (VNet) in UUID4 format. Changing this property forces recreation of the resource.
+        /// VPC peering connection creation timestamp. Re-creating a connection updates this timestamp even when its ID stays the same.
+        /// </summary>
+        [Input("createTime")]
+        public Input<string>? CreateTime { get; set; }
+
+        /// <summary>
+        /// Azure app registration id in UUID4 form that is allowed to create a peering to the peer vnet. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("peerAzureAppId")]
         public Input<string>? PeerAzureAppId { get; set; }
 
         /// <summary>
-        /// The Azure tenant ID in UUID4 format. Changing this property forces recreation of the resource.
+        /// Azure tenant id in UUID4 form. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("peerAzureTenantId")]
         public Input<string>? PeerAzureTenantId { get; set; }
 
         /// <summary>
-        /// The name of the Azure resource group associated with the VNet. Changing this property forces recreation of the resource.
+        /// Azure resource group name of the peered VPC. Maximum length: `1024`. Must match pattern: `^[a-z0-9_.()-]{0,89}[a-z0-9_()-]$`. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("peerResourceGroup")]
         public Input<string>? PeerResourceGroup { get; set; }
 
         /// <summary>
-        /// The ID of the cloud provider for the peering connection.
+        /// Legacy attribute retained for state compatibility. It is not populated by the Project VPC API.
         /// </summary>
         [Input("peeringConnectionId")]
         public Input<string>? PeeringConnectionId { get; set; }
 
         /// <summary>
-        /// State of the peering connection
+        /// The name of the project the Aiven VPC belongs to. Changing the Aiven VPC forces recreation of the resource. The field is required with `ProjectVpcId`.
+        /// </summary>
+        [Input("project")]
+        public Input<string>? Project { get; set; }
+
+        /// <summary>
+        /// The ID of the Aiven VPC. Changing the Aiven VPC forces recreation of the resource. The field is required with `Project`. The field conflicts with `VpcId`. Must be a valid UUID. Must match pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
+        /// </summary>
+        [Input("projectVpcId")]
+        public Input<string>? ProjectVpcId { get; set; }
+
+        /// <summary>
+        /// Project VPC peering connection state. The possible values are `ACTIVE`, `APPROVED`, `APPROVED_PEER_REQUESTED`, `DELETED`, `DELETED_BY_PEER`, `DELETING`, `ERROR`, `INVALID_SPECIFICATION`, `PENDING_PEER` and `REJECTED_BY_PEER`.
         /// </summary>
         [Input("state")]
         public Input<string>? State { get; set; }
@@ -243,14 +297,17 @@ namespace Pulumi.Aiven
             set => _stateInfo = value;
         }
 
+        [Input("timeouts")]
+        public Input<Inputs.AzureVpcPeeringConnectionTimeoutsGetArgs>? Timeouts { get; set; }
+
         /// <summary>
-        /// The name of the Azure VNet. Changing this property forces recreation of the resource.
+        /// The name of the Azure VNet. Maximum length: `1024`. Must match pattern: `^[a-z0-9][a-z0-9_.-]{0,62}[a-z0-9]$`. Changing this property forces recreation of the resource.
         /// </summary>
         [Input("vnetName")]
         public Input<string>? VnetName { get; set; }
 
         /// <summary>
-        /// The ID of the Aiven VPC. Changing this property forces recreation of the resource.
+        /// The ID of the Aiven VPC, in the `PROJECT/PROJECT_VPC_ID` format. Changing the Aiven VPC forces recreation of the resource; switching to `Project` and `ProjectVpcId` doesn't. Exactly one of the fields must be specified: `Project` or `VpcId`. Must match pattern: `^[^/]*/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`.
         /// </summary>
         [Input("vpcId")]
         public Input<string>? VpcId { get; set; }

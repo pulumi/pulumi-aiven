@@ -29,7 +29,7 @@ export function getServicePlan(args: GetServicePlanArgs, opts?: pulumi.InvokeOpt
  */
 export interface GetServicePlanArgs {
     /**
-     * Backup configuration for this service plan.
+     * Backup configuration for this service plan
      */
     backupConfigs?: inputs.GetServicePlanBackupConfig[];
     /**
@@ -56,7 +56,7 @@ export interface GetServicePlanArgs {
  */
 export interface GetServicePlanResult {
     /**
-     * Backup configuration for this service plan.
+     * Backup configuration for this service plan
      */
     readonly backupConfigs?: outputs.GetServicePlanBackupConfig[];
     /**
@@ -140,7 +140,7 @@ export function getServicePlanOutput(args: GetServicePlanOutputArgs, opts?: pulu
  */
 export interface GetServicePlanOutputArgs {
     /**
-     * Backup configuration for this service plan.
+     * Backup configuration for this service plan
      */
     backupConfigs?: pulumi.Input<pulumi.Input<inputs.GetServicePlanBackupConfigArgs>[] | undefined>;
     /**

@@ -7,7 +7,7 @@ import * as outputs from "./types/output";
 import * as utilities from "./utilities";
 
 /**
- * Creates and manages a VPC for an Aiven project. If this resource is missing (for example, after a service power off), it's removed from the state and a new create plan is generated.
+ * Creates and manages a VPC for an Aiven project. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
  *
  * ## Example Usage
  *
@@ -15,41 +15,8 @@ import * as utilities from "./utilities";
  * import * as pulumi from "@pulumi/pulumi";
  * import * as aiven from "@pulumi/aiven";
  *
- * const exampleOrganization = new aiven.Organization("example", {name: "Aiven Ltd"});
- * const exampleOrganizationAddress = new aiven.OrganizationAddress("example", {
- *     organizationId: exampleOrganization.id,
- *     addressLines: [
- *         "Street 1",
- *         "Street 2",
- *     ],
- *     city: "Helsinki",
- *     countryCode: "FI",
- *     name: "Aiven Oy",
- * });
- * const exampleOrganizationBillingGroup = new aiven.OrganizationBillingGroup("example", {
- *     paymentMethod: {
- *         paymentMethodId: "pm4b1ff1ceeaa",
- *         paymentMethodType: "credit_card",
- *     },
- *     billingContactEmails: [{
- *         email: "jane@example.com",
- *     }],
- *     billingEmails: [{
- *         email: "jane@example.com",
- *     }],
- *     organizationId: exampleOrganization.id,
- *     billingAddressId: exampleOrganizationAddress.addressId,
- *     shippingAddressId: exampleOrganizationAddress.addressId,
- *     billingGroupName: "Default billing group for the organization",
- * });
- * const exampleOrganizationProject = new aiven.OrganizationProject("example", {
- *     organizationId: exampleOrganization.id,
- *     projectId: "project-1",
- *     billingGroupId: exampleOrganizationBillingGroup.billingGroupId,
- *     parentId: exampleOrganization.id,
- * });
  * const example = new aiven.ProjectVpc("example", {
- *     project: exampleOrganizationProject.projectId,
+ *     project: "my-project",
  *     cloudName: "aws-eu-central-1",
  *     networkCidr: "192.168.6.0/24",
  * });
@@ -60,6 +27,8 @@ import * as utilities from "./utilities";
  * ```sh
  * $ pulumi import aiven:index/projectVpc:ProjectVpc example PROJECT/PROJECT_VPC_ID
  * ```
+ *
+ * With Terraform 1.12 or later, you can also import using resource identity:
  */
 export class ProjectVpc extends pulumi.CustomResource {
     /**
@@ -105,7 +74,7 @@ export class ProjectVpc extends pulumi.CustomResource {
      */
     declare public readonly cloudName: pulumi.Output<string>;
     /**
-     * IPv4 network range CIDR. Maximum length: `18`. Changing this property forces recreation of the resource.
+     * IPv4 network range CIDR. Must be a valid IPv4 CIDR block, for example `10.0.0.0/24`. Changing this property forces recreation of the resource.
      */
     declare public readonly networkCidr: pulumi.Output<string>;
     /**
@@ -173,7 +142,7 @@ export interface ProjectVpcState {
      */
     cloudName?: pulumi.Input<string | undefined>;
     /**
-     * IPv4 network range CIDR. Maximum length: `18`. Changing this property forces recreation of the resource.
+     * IPv4 network range CIDR. Must be a valid IPv4 CIDR block, for example `10.0.0.0/24`. Changing this property forces recreation of the resource.
      */
     networkCidr?: pulumi.Input<string | undefined>;
     /**
@@ -200,7 +169,7 @@ export interface ProjectVpcArgs {
      */
     cloudName: pulumi.Input<string>;
     /**
-     * IPv4 network range CIDR. Maximum length: `18`. Changing this property forces recreation of the resource.
+     * IPv4 network range CIDR. Must be a valid IPv4 CIDR block, for example `10.0.0.0/24`. Changing this property forces recreation of the resource.
      */
     networkCidr: pulumi.Input<string>;
     /**

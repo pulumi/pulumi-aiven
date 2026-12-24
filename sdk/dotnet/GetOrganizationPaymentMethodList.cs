@@ -97,7 +97,7 @@ namespace Pulumi.Aiven
         private List<Inputs.GetOrganizationPaymentMethodListPaymentMethodArgs>? _paymentMethods;
 
         /// <summary>
-        /// Payment Methods.
+        /// Payment Methods
         /// </summary>
         public List<Inputs.GetOrganizationPaymentMethodListPaymentMethodArgs> PaymentMethods
         {
@@ -126,7 +126,7 @@ namespace Pulumi.Aiven
         private InputList<Inputs.GetOrganizationPaymentMethodListPaymentMethodInputArgs>? _paymentMethods;
 
         /// <summary>
-        /// Payment Methods.
+        /// Payment Methods
         /// </summary>
         public InputList<Inputs.GetOrganizationPaymentMethodListPaymentMethodInputArgs> PaymentMethods
         {
@@ -156,7 +156,7 @@ namespace Pulumi.Aiven
         /// </summary>
         public readonly string OrganizationId;
         /// <summary>
-        /// Payment Methods.
+        /// Payment Methods
         /// </summary>
         public readonly ImmutableArray<Outputs.GetOrganizationPaymentMethodListPaymentMethodResult> PaymentMethods;
         public readonly Outputs.GetOrganizationPaymentMethodListTimeoutsResult? Timeouts;

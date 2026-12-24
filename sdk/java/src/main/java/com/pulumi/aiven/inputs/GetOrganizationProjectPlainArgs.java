@@ -49,14 +49,14 @@ public final class GetOrganizationProjectPlainArgs extends com.pulumi.resources.
     }
 
     /**
-     * Tags are key-value pairs that allow you to categorize projects.
+     * Tags are key-value pairs that allow you to categorize projects
      * 
      */
     @Import(name="tags")
     private @Nullable List<GetOrganizationProjectTag> tags;
 
     /**
-     * @return Tags are key-value pairs that allow you to categorize projects.
+     * @return Tags are key-value pairs that allow you to categorize projects
      * 
      */
     public Optional<List<GetOrganizationProjectTag>> tags() {
@@ -120,7 +120,7 @@ public final class GetOrganizationProjectPlainArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param tags Tags are key-value pairs that allow you to categorize projects.
+         * @param tags Tags are key-value pairs that allow you to categorize projects
          * 
          * @return builder
          * 
@@ -131,7 +131,7 @@ public final class GetOrganizationProjectPlainArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param tags Tags are key-value pairs that allow you to categorize projects.
+         * @param tags Tags are key-value pairs that allow you to categorize projects
          * 
          * @return builder
          * 

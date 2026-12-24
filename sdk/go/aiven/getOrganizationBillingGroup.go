@@ -29,7 +29,7 @@ import (
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := aiven.GetOrganizationBillingGroup(ctx, &aiven.LookupOrganizationBillingGroupArgs{
 //				OrganizationId: "org1a23f456789",
-//				BillingGroupId: "1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d",
+//				BillingGroupId: "1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d",
 //			}, nil)
 //			if err != nil {
 //				return err
@@ -51,15 +51,15 @@ func LookupOrganizationBillingGroup(ctx *pulumi.Context, args *LookupOrganizatio
 
 // A collection of arguments for invoking getOrganizationBillingGroup.
 type LookupOrganizationBillingGroupArgs struct {
-	// List of billing contact emails.
+	// List of billing contact emails
 	BillingContactEmails []GetOrganizationBillingGroupBillingContactEmail `pulumi:"billingContactEmails"`
-	// List of billing contact emails.
+	// List of billing contact emails
 	BillingEmails []GetOrganizationBillingGroupBillingEmail `pulumi:"billingEmails"`
 	// Billing group ID.
 	BillingGroupId string `pulumi:"billingGroupId"`
 	// ID of an organization.
 	OrganizationId string `pulumi:"organizationId"`
-	// Payment method.
+	// Payment method
 	PaymentMethods []GetOrganizationBillingGroupPaymentMethod `pulumi:"paymentMethods"`
 	Timeouts       *GetOrganizationBillingGroupTimeouts       `pulumi:"timeouts"`
 }
@@ -68,9 +68,9 @@ type LookupOrganizationBillingGroupArgs struct {
 type LookupOrganizationBillingGroupResult struct {
 	// Billing address ID.
 	BillingAddressId string `pulumi:"billingAddressId"`
-	// List of billing contact emails.
+	// List of billing contact emails
 	BillingContactEmails []GetOrganizationBillingGroupBillingContactEmail `pulumi:"billingContactEmails"`
-	// List of billing contact emails.
+	// List of billing contact emails
 	BillingEmails []GetOrganizationBillingGroupBillingEmail `pulumi:"billingEmails"`
 	// Billing group ID.
 	BillingGroupId string `pulumi:"billingGroupId"`
@@ -84,7 +84,7 @@ type LookupOrganizationBillingGroupResult struct {
 	Id string `pulumi:"id"`
 	// ID of an organization.
 	OrganizationId string `pulumi:"organizationId"`
-	// Payment method.
+	// Payment method
 	PaymentMethods []GetOrganizationBillingGroupPaymentMethod `pulumi:"paymentMethods"`
 	// Shipping address ID.
 	ShippingAddressId string                               `pulumi:"shippingAddressId"`
@@ -100,15 +100,15 @@ func LookupOrganizationBillingGroupOutput(ctx *pulumi.Context, args LookupOrgani
 
 // A collection of arguments for invoking getOrganizationBillingGroup.
 type LookupOrganizationBillingGroupOutputArgs struct {
-	// List of billing contact emails.
+	// List of billing contact emails
 	BillingContactEmails GetOrganizationBillingGroupBillingContactEmailArrayInput `pulumi:"billingContactEmails"`
-	// List of billing contact emails.
+	// List of billing contact emails
 	BillingEmails GetOrganizationBillingGroupBillingEmailArrayInput `pulumi:"billingEmails"`
 	// Billing group ID.
 	BillingGroupId pulumi.StringInput `pulumi:"billingGroupId"`
 	// ID of an organization.
 	OrganizationId pulumi.StringInput `pulumi:"organizationId"`
-	// Payment method.
+	// Payment method
 	PaymentMethods GetOrganizationBillingGroupPaymentMethodArrayInput `pulumi:"paymentMethods"`
 	Timeouts       GetOrganizationBillingGroupTimeoutsPtrInput        `pulumi:"timeouts"`
 }
@@ -137,14 +137,14 @@ func (o LookupOrganizationBillingGroupResultOutput) BillingAddressId() pulumi.St
 	return o.ApplyT(func(v LookupOrganizationBillingGroupResult) string { return v.BillingAddressId }).(pulumi.StringOutput)
 }
 
-// List of billing contact emails.
+// List of billing contact emails
 func (o LookupOrganizationBillingGroupResultOutput) BillingContactEmails() GetOrganizationBillingGroupBillingContactEmailArrayOutput {
 	return o.ApplyT(func(v LookupOrganizationBillingGroupResult) []GetOrganizationBillingGroupBillingContactEmail {
 		return v.BillingContactEmails
 	}).(GetOrganizationBillingGroupBillingContactEmailArrayOutput)
 }
 
-// List of billing contact emails.
+// List of billing contact emails
 func (o LookupOrganizationBillingGroupResultOutput) BillingEmails() GetOrganizationBillingGroupBillingEmailArrayOutput {
 	return o.ApplyT(func(v LookupOrganizationBillingGroupResult) []GetOrganizationBillingGroupBillingEmail {
 		return v.BillingEmails
@@ -181,7 +181,7 @@ func (o LookupOrganizationBillingGroupResultOutput) OrganizationId() pulumi.Stri
 	return o.ApplyT(func(v LookupOrganizationBillingGroupResult) string { return v.OrganizationId }).(pulumi.StringOutput)
 }
 
-// Payment method.
+// Payment method
 func (o LookupOrganizationBillingGroupResultOutput) PaymentMethods() GetOrganizationBillingGroupPaymentMethodArrayOutput {
 	return o.ApplyT(func(v LookupOrganizationBillingGroupResult) []GetOrganizationBillingGroupPaymentMethod {
 		return v.PaymentMethods

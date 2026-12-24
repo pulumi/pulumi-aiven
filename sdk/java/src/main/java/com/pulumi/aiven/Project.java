@@ -47,7 +47,7 @@ public class Project extends com.pulumi.resources.CustomResource {
         return this.accountId;
     }
     /**
-     * If parentId is set, grant account owner team admin access to the new project. The default value is `true`.
+     * If `parentId` is set, grant account owner team admin access to the new project. The default value is `true`.
      * 
      * @deprecated This field is deprecated and will be removed in the next major release. Currently, it will always be set to true, regardless of the value set in the manifest.
      * 
@@ -57,7 +57,7 @@ public class Project extends com.pulumi.resources.CustomResource {
     private Output</* @Nullable */ Boolean> addAccountOwnersAdminAccess;
 
     /**
-     * @return If parentId is set, grant account owner team admin access to the new project. The default value is `true`.
+     * @return If `parentId` is set, grant account owner team admin access to the new project. The default value is `true`.
      * 
      */
     public Output<Optional<Boolean>> addAccountOwnersAdminAccess() {

@@ -52,7 +52,7 @@ func GetOrganizationPaymentMethodList(ctx *pulumi.Context, args *GetOrganization
 type GetOrganizationPaymentMethodListArgs struct {
 	// ID of an organization.
 	OrganizationId string `pulumi:"organizationId"`
-	// Payment Methods.
+	// Payment Methods
 	PaymentMethods []GetOrganizationPaymentMethodListPaymentMethod `pulumi:"paymentMethods"`
 	Timeouts       *GetOrganizationPaymentMethodListTimeouts       `pulumi:"timeouts"`
 }
@@ -63,7 +63,7 @@ type GetOrganizationPaymentMethodListResult struct {
 	Id string `pulumi:"id"`
 	// ID of an organization.
 	OrganizationId string `pulumi:"organizationId"`
-	// Payment Methods.
+	// Payment Methods
 	PaymentMethods []GetOrganizationPaymentMethodListPaymentMethod `pulumi:"paymentMethods"`
 	Timeouts       *GetOrganizationPaymentMethodListTimeouts       `pulumi:"timeouts"`
 }
@@ -77,7 +77,7 @@ func GetOrganizationPaymentMethodListOutput(ctx *pulumi.Context, args GetOrganiz
 type GetOrganizationPaymentMethodListOutputArgs struct {
 	// ID of an organization.
 	OrganizationId pulumi.StringInput `pulumi:"organizationId"`
-	// Payment Methods.
+	// Payment Methods
 	PaymentMethods GetOrganizationPaymentMethodListPaymentMethodArrayInput `pulumi:"paymentMethods"`
 	Timeouts       GetOrganizationPaymentMethodListTimeoutsPtrInput        `pulumi:"timeouts"`
 }
@@ -111,7 +111,7 @@ func (o GetOrganizationPaymentMethodListResultOutput) OrganizationId() pulumi.St
 	return o.ApplyT(func(v GetOrganizationPaymentMethodListResult) string { return v.OrganizationId }).(pulumi.StringOutput)
 }
 
-// Payment Methods.
+// Payment Methods
 func (o GetOrganizationPaymentMethodListResultOutput) PaymentMethods() GetOrganizationPaymentMethodListPaymentMethodArrayOutput {
 	return o.ApplyT(func(v GetOrganizationPaymentMethodListResult) []GetOrganizationPaymentMethodListPaymentMethod {
 		return v.PaymentMethods

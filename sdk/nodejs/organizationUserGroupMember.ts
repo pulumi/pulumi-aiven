@@ -15,14 +15,16 @@ import * as utilities from "./utilities";
  * import * as pulumi from "@pulumi/pulumi";
  * import * as aiven from "@pulumi/aiven";
  *
- * const exampleOrganization = new aiven.Organization("example", {name: "Aiven Ltd"});
+ * const example = aiven.getOrganization({
+ *     name: "Aiven Ltd",
+ * });
  * const exampleOrganizationUserGroup = new aiven.OrganizationUserGroup("example", {
- *     organizationId: exampleOrganization.id,
+ *     organizationId: example.then(example => example.id),
  *     description: "The group of admins for the organization",
  *     name: "Admin Users",
  * });
- * const example = new aiven.OrganizationUserGroupMember("example", {
- *     organizationId: exampleOrganization.id,
+ * const exampleOrganizationUserGroupMember = new aiven.OrganizationUserGroupMember("example", {
+ *     organizationId: example.then(example => example.id),
  *     groupId: exampleOrganizationUserGroup.groupId,
  *     userId: "foo",
  * });
@@ -33,6 +35,8 @@ import * as utilities from "./utilities";
  * ```sh
  * $ pulumi import aiven:index/organizationUserGroupMember:OrganizationUserGroupMember example ORGANIZATION_ID/GROUP_ID/USER_ID
  * ```
+ *
+ * With Terraform 1.12 or later, you can also import using resource identity:
  */
 export class OrganizationUserGroupMember extends pulumi.CustomResource {
     /**

@@ -34,7 +34,7 @@ namespace Pulumi.Aiven.Outputs
         /// </summary>
         public readonly string? Header;
         /// <summary>
-        /// The HTTP header that stores the token. Typically the Authorization header with the Bearer schema: Authorization: Bearer &lt;token&gt;. Optional. Default is Authorization. Example: `PreferredUsername`.
+        /// The HTTP header that stores the token. Typically the Authorization header with the Bearer schema: Authorization: Bearer `&lt;token&gt;`. Optional. Default is Authorization. Example: `PreferredUsername`.
         /// </summary>
         public readonly string? JwtHeader;
         /// <summary>
@@ -58,7 +58,7 @@ namespace Pulumi.Aiven.Outputs
         /// </summary>
         public readonly string? Scope;
         /// <summary>
-        /// The key in the JSON payload that stores the user’s name. If not defined, the subject registered claim is used. Most IdP providers use the PreferredUsername claim. Optional. Example: `PreferredUsername`.
+        /// The key in the JSON payload that stores the user’s name. If not defined, the subject registered claim is used. Most IdP providers use the `PreferredUsername` claim. Optional. Example: `PreferredUsername`.
         /// </summary>
         public readonly string? SubjectKey;
 

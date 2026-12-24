@@ -14,101 +14,101 @@ namespace Pulumi.Aiven.Outputs
     public sealed class GetServiceIntegrationClickhouseKafkaUserConfigTableResult
     {
         /// <summary>
-        /// Enum: `Beginning`, `Earliest`, `End`, `Largest`, `Latest`, `Smallest`. Determines where to start reading from Kafka when no offset is stored or the stored offset is out of range. `Earliest` starts from the beginning, `Latest` starts from the end. Default: `Earliest`.
+        /// Determines where to start reading from Kafka when no offset is stored or the stored offset is out of range. `Earliest` starts from the beginning, `Latest` starts from the end. The possible values are `Beginning`, `Earliest`, `End`, `Largest`, `Latest` and `Smallest`. The default value is `Earliest`.
         /// </summary>
-        public readonly string? AutoOffsetReset;
+        public readonly string AutoOffsetReset;
         /// <summary>
-        /// When set to a non-zero value and there are no committed offsets, the consumer starts from the offset corresponding to (now - auto_offset_reset_by_duration_ms). This overrides AutoOffsetReset when set. Requires ClickHouse &gt;= 25.8. Default: `0`.
+        /// When set to a non-zero value and there are no committed offsets, the consumer starts from the offset corresponding to (now - `AutoOffsetResetByDurationMs`). This overrides `AutoOffsetReset` when set. Requires ClickHouse &gt;= `25.8`. The default value is `0`.
         /// </summary>
-        public readonly int? AutoOffsetResetByDurationMs;
+        public readonly int AutoOffsetResetByDurationMs;
         /// <summary>
         /// Array of column definitions that specify the structure of the ClickHouse table. Each column maps to a field in the Kafka messages
         /// </summary>
         public readonly ImmutableArray<Outputs.GetServiceIntegrationClickhouseKafkaUserConfigTableColumnResult> Columns;
         /// <summary>
-        /// Enum: `Avro`, `AvroConfluent`, `CSV`, `JSONAsString`, `JSONCompactEachRow`, `JSONCompactStringsEachRow`, `JSONEachRow`, `JSONStringsEachRow`, `MsgPack`, `Parquet`, `RawBLOB`, `TSKV`, `TSV`, `TabSeparated`. The format of the messages in the Kafka topics. Determines how ClickHouse parses and serializes the data (e.g., JSON, CSV, Avro). Default: `JSONEachRow`.
+        /// The format of the messages in the Kafka topics. Determines how ClickHouse parses and serializes the data (e.g., JSON, CSV, Avro). The possible values are `Avro`, `AvroConfluent`, `CSV`, `JSONAsString`, `JSONCompactEachRow`, `JSONCompactStringsEachRow`, `JSONEachRow`, `JSONStringsEachRow`, `MsgPack`, `Parquet`, `RawBLOB`, `TSKV`, `TSV` and `TabSeparated`. The default value is `JSONEachRow`.
         /// </summary>
         public readonly string DataFormat;
         /// <summary>
-        /// Enum: `Basic`, `BestEffort`, `BestEffortUs`. Specifies how ClickHouse should parse DateTime values from text-based input formats. `Basic` uses simple parsing, `BestEffort` attempts more flexible parsing. Default: `Basic`.
+        /// Specifies how ClickHouse should parse DateTime values from text-based input formats. `Basic` uses simple parsing, `BestEffort` attempts more flexible parsing. The possible values are `Basic`, `BestEffort` and `BestEffortUs`. The default value is `Basic`.
         /// </summary>
-        public readonly string? DateTimeInputFormat;
+        public readonly string DateTimeInputFormat;
         /// <summary>
-        /// The Kafka consumer group name. Multiple consumers with the same group name will share the workload and maintain offset positions. Default: `Clickhouse`.
+        /// The Kafka consumer group name. Multiple consumers with the same group name will share the workload and maintain offset positions. The default value is `Clickhouse`.
         /// </summary>
         public readonly string GroupName;
         /// <summary>
-        /// Enum: `DeadLetterQueue`, `Default`, `Stream`. Defines how ClickHouse should handle errors when processing Kafka messages. `Default` stops on errors, `Stream` continues processing and logs errors, `DeadLetterQueue` saves error data to system.dead_letter_queue (requires ClickHouse 25.8+). Default: `Default`.
+        /// Defines how ClickHouse should handle errors when processing Kafka messages. `Default` stops on errors, `Stream` continues processing and logs errors, `DeadLetterQueue` saves error data to `system.dead_letter_queue` (requires ClickHouse 25.8+). The possible values are `DeadLetterQueue`, `Default` and `Stream`. The default value is `Default`.
         /// </summary>
-        public readonly string? HandleErrorMode;
+        public readonly string HandleErrorMode;
         /// <summary>
         /// Optional materialized view that persists data from the Kafka engine table into a MergeTree-family table. When specified, a ClickHouse materialized view is created that automatically reads from the Kafka table and inserts into a durable target table
         /// </summary>
         public readonly Outputs.GetServiceIntegrationClickhouseKafkaUserConfigTableMaterializedViewResult? MaterializedView;
         /// <summary>
-        /// Maximum number of rows to collect before flushing data between Kafka and ClickHouse. Default: `0`.
+        /// Maximum number of rows to collect before flushing data between Kafka and ClickHouse. The default value is `0`.
         /// </summary>
-        public readonly int? MaxBlockSize;
+        public readonly int MaxBlockSize;
         /// <summary>
-        /// Maximum number of rows that can be processed from a single Kafka message for row-based formats. Useful for controlling memory usage. Default: `1`.
+        /// Maximum number of rows that can be processed from a single Kafka message for row-based formats. Useful for controlling memory usage. The default value is `1`.
         /// </summary>
-        public readonly int? MaxRowsPerMessage;
+        public readonly int MaxRowsPerMessage;
         /// <summary>
         /// The name of the ClickHouse table to be created. This table can consume data from and write data to the specified Kafka topics. Example: `Events`.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// Number of Kafka consumers to run per table per replica. Increasing this can improve throughput but may increase resource usage. Default: `1`.
+        /// Number of Kafka consumers to run per table per replica. Increasing this can improve throughput but may increase resource usage. The default value is `1`.
         /// </summary>
-        public readonly int? NumConsumers;
+        public readonly int NumConsumers;
         /// <summary>
-        /// Maximum number of messages to fetch in a single Kafka poll operation for reading. Default: `0`.
+        /// Maximum number of messages to fetch in a single Kafka poll operation for reading. The default value is `0`.
         /// </summary>
-        public readonly int? PollMaxBatchSize;
+        public readonly int PollMaxBatchSize;
         /// <summary>
-        /// Timeout in milliseconds for a single poll from Kafka. Takes the value of the StreamFlushIntervalMs server setting by default (500ms). Default: `0`.
+        /// Timeout in milliseconds for a single poll from Kafka. Takes the value of the `StreamFlushIntervalMs` server setting by default (500ms). The default value is `0`.
         /// </summary>
-        public readonly int? PollMaxTimeoutMs;
+        public readonly int PollMaxTimeoutMs;
         /// <summary>
-        /// The maximum number of messages in a batch sent to Kafka. If the number of messages exceeds this value, the batch is sent. Default: `10000`.
+        /// The maximum number of messages in a batch sent to Kafka. If the number of messages exceeds this value, the batch is sent. The default value is `10000`.
         /// </summary>
-        public readonly int? ProducerBatchNumMessages;
+        public readonly int ProducerBatchNumMessages;
         /// <summary>
-        /// The maximum size in bytes of a batch of messages sent to Kafka. If the batch size is exceeded, the batch is sent.
+        /// The maximum size in bytes of a batch of messages sent to Kafka. If the batch size is exceeded, the batch is sent. The default value is `1000000`.
         /// </summary>
-        public readonly int? ProducerBatchSize;
+        public readonly int ProducerBatchSize;
         /// <summary>
-        /// Enum: `Gzip`, `Lz4`, `None`, `Snappy`, `Zstd`. The compression codec to use when sending a batch of messages to Kafka. Default: `None`.
+        /// The compression codec to use when sending a batch of messages to Kafka. The possible values are `Gzip`, `Lz4`, `None`, `Snappy` and `Zstd`. The default value is `None`.
         /// </summary>
-        public readonly string? ProducerCompressionCodec;
+        public readonly string ProducerCompressionCodec;
         /// <summary>
-        /// The compression level to use when sending a batch of messages to Kafka. Usable range is algorithm-dependent: [0-9] for gzip; [0-12] for lz4; only 0 for snappy; -1 = codec-dependent default compression level. Default: `-1`.
+        /// The compression level to use when sending a batch of messages to Kafka. Usable range is algorithm-dependent: [0-9] for gzip; [0-12] for lz4; only 0 for snappy; `-1` = codec-dependent default compression level. The default value is `-1`.
         /// </summary>
-        public readonly int? ProducerCompressionLevel;
+        public readonly int ProducerCompressionLevel;
         /// <summary>
-        /// The time in milliseconds to wait for additional messages before sending a batch. If the time is exceeded, the batch is sent. Default: `5`.
+        /// The time in milliseconds to wait for additional messages before sending a batch. If the time is exceeded, the batch is sent. The default value is `5`.
         /// </summary>
-        public readonly int? ProducerLingerMs;
+        public readonly int ProducerLingerMs;
         /// <summary>
-        /// The maximum size of the buffer in kilobytes before sending.
+        /// The maximum size of the buffer in kilobytes before sending. The default value is `1048576`.
         /// </summary>
-        public readonly int? ProducerQueueBufferingMaxKbytes;
+        public readonly int ProducerQueueBufferingMaxKbytes;
         /// <summary>
-        /// The maximum number of messages to buffer before sending. Default: `100000`.
+        /// The maximum number of messages to buffer before sending. The default value is `100000`.
         /// </summary>
-        public readonly int? ProducerQueueBufferingMaxMessages;
+        public readonly int ProducerQueueBufferingMaxMessages;
         /// <summary>
-        /// The number of acknowledgements the leader broker must receive from ISR brokers before responding to the request: 0=Broker does not send any response/ack to client, -1 will block until message is committed by all in sync replicas (ISRs). Default: `-1`.
+        /// The number of acknowledgements the leader broker must receive from ISR brokers before responding to the request: 0=Broker does not send any response/ack to client, `-1` will block until message is committed by all in sync replicas (ISRs). The default value is `-1`.
         /// </summary>
-        public readonly int? ProducerRequestRequiredAcks;
+        public readonly int ProducerRequestRequiredAcks;
         /// <summary>
-        /// Number of broken messages to skip before stopping processing when reading from Kafka. Useful for handling corrupted data without failing the entire integration. Default: `0`.
+        /// Number of broken messages to skip before stopping processing when reading from Kafka. Useful for handling corrupted data without failing the entire integration. The default value is `0`.
         /// </summary>
-        public readonly int? SkipBrokenMessages;
+        public readonly int SkipBrokenMessages;
         /// <summary>
-        /// When enabled, each consumer runs in its own thread, providing better isolation and potentially better performance for high-throughput scenarios. Default: `False`.
+        /// When enabled, each consumer runs in its own thread, providing better isolation and potentially better performance for high-throughput scenarios. The default value is `False`.
         /// </summary>
-        public readonly bool? ThreadPerConsumer;
+        public readonly bool ThreadPerConsumer;
         /// <summary>
         /// Array of Kafka topics that this table will read data from or write data to. Messages from all specified topics will be inserted into this table, and data inserted into this table will be published to the topics
         /// </summary>
@@ -116,53 +116,53 @@ namespace Pulumi.Aiven.Outputs
 
         [OutputConstructor]
         private GetServiceIntegrationClickhouseKafkaUserConfigTableResult(
-            string? autoOffsetReset,
+            string autoOffsetReset,
 
-            int? autoOffsetResetByDurationMs,
+            int autoOffsetResetByDurationMs,
 
             ImmutableArray<Outputs.GetServiceIntegrationClickhouseKafkaUserConfigTableColumnResult> columns,
 
             string dataFormat,
 
-            string? dateTimeInputFormat,
+            string dateTimeInputFormat,
 
             string groupName,
 
-            string? handleErrorMode,
+            string handleErrorMode,
 
             Outputs.GetServiceIntegrationClickhouseKafkaUserConfigTableMaterializedViewResult? materializedView,
 
-            int? maxBlockSize,
+            int maxBlockSize,
 
-            int? maxRowsPerMessage,
+            int maxRowsPerMessage,
 
             string name,
 
-            int? numConsumers,
+            int numConsumers,
 
-            int? pollMaxBatchSize,
+            int pollMaxBatchSize,
 
-            int? pollMaxTimeoutMs,
+            int pollMaxTimeoutMs,
 
-            int? producerBatchNumMessages,
+            int producerBatchNumMessages,
 
-            int? producerBatchSize,
+            int producerBatchSize,
 
-            string? producerCompressionCodec,
+            string producerCompressionCodec,
 
-            int? producerCompressionLevel,
+            int producerCompressionLevel,
 
-            int? producerLingerMs,
+            int producerLingerMs,
 
-            int? producerQueueBufferingMaxKbytes,
+            int producerQueueBufferingMaxKbytes,
 
-            int? producerQueueBufferingMaxMessages,
+            int producerQueueBufferingMaxMessages,
 
-            int? producerRequestRequiredAcks,
+            int producerRequestRequiredAcks,
 
-            int? skipBrokenMessages,
+            int skipBrokenMessages,
 
-            bool? threadPerConsumer,
+            bool threadPerConsumer,
 
             ImmutableArray<Outputs.GetServiceIntegrationClickhouseKafkaUserConfigTableTopicResult> topics)
         {

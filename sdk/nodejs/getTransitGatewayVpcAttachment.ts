@@ -16,7 +16,8 @@ import * as utilities from "./utilities";
  * import * as aiven from "@pulumi/aiven";
  *
  * const example = aiven.getTransitGatewayVpcAttachment({
- *     vpcId: "example-project/example-vpc",
+ *     project: "my-project",
+ *     projectVpcId: "1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d",
  *     peerCloudAccount: "123456789012",
  *     peerVpc: "tgw-0123456789abcdef0",
  *     peerRegion: "us-east-1",
@@ -29,6 +30,8 @@ export function getTransitGatewayVpcAttachment(args: GetTransitGatewayVpcAttachm
         "peerCloudAccount": args.peerCloudAccount,
         "peerRegion": args.peerRegion,
         "peerVpc": args.peerVpc,
+        "project": args.project,
+        "projectVpcId": args.projectVpcId,
         "timeouts": args.timeouts,
         "vpcId": args.vpcId,
     }, opts);
@@ -50,11 +53,19 @@ export interface GetTransitGatewayVpcAttachmentArgs {
      * AWS Transit Gateway ID.
      */
     peerVpc: string;
+    /**
+     * The name of the project the Aiven VPC belongs to. The field is required with `projectVpcId`.
+     */
+    project?: string;
+    /**
+     * The ID of the Aiven VPC. The field is required with `project`. The field conflicts with `vpcId`.
+     */
+    projectVpcId?: string;
     timeouts?: inputs.GetTransitGatewayVpcAttachmentTimeouts;
     /**
-     * Aiven project VPC ID in the `PROJECT/VPC_ID` format.
+     * Aiven project VPC ID in the `PROJECT/PROJECT_VPC_ID` format. Exactly one of the fields must be specified: `project` or `vpcId`.
      */
-    vpcId: string;
+    vpcId?: string;
 }
 
 /**
@@ -62,7 +73,7 @@ export interface GetTransitGatewayVpcAttachmentArgs {
  */
 export interface GetTransitGatewayVpcAttachmentResult {
     /**
-     * Terraform identifier for the VPC peering connection.
+     * Resource ID composed as: `project/project_vpc_id/peer_cloud_account/peer_vpc/peer_region`.
      */
     readonly id: string;
     /**
@@ -82,6 +93,14 @@ export interface GetTransitGatewayVpcAttachmentResult {
      */
     readonly peeringConnectionId: string;
     /**
+     * The name of the project the Aiven VPC belongs to. The field is required with `projectVpcId`.
+     */
+    readonly project: string;
+    /**
+     * The ID of the Aiven VPC. The field is required with `project`. The field conflicts with `vpcId`.
+     */
+    readonly projectVpcId: string;
+    /**
      * Project VPC peering connection state. The possible values are `ACTIVE`, `APPROVED`, `APPROVED_PEER_REQUESTED`, `DELETED`, `DELETED_BY_PEER`, `DELETING`, `ERROR`, `INVALID_SPECIFICATION`, `PENDING_PEER` and `REJECTED_BY_PEER`.
      */
     readonly state: string;
@@ -95,7 +114,7 @@ export interface GetTransitGatewayVpcAttachmentResult {
      */
     readonly userPeerNetworkCidrs: string[];
     /**
-     * Aiven project VPC ID in the `PROJECT/VPC_ID` format.
+     * Aiven project VPC ID in the `PROJECT/PROJECT_VPC_ID` format. Exactly one of the fields must be specified: `project` or `vpcId`.
      */
     readonly vpcId: string;
 }
@@ -109,7 +128,8 @@ export interface GetTransitGatewayVpcAttachmentResult {
  * import * as aiven from "@pulumi/aiven";
  *
  * const example = aiven.getTransitGatewayVpcAttachment({
- *     vpcId: "example-project/example-vpc",
+ *     project: "my-project",
+ *     projectVpcId: "1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d",
  *     peerCloudAccount: "123456789012",
  *     peerVpc: "tgw-0123456789abcdef0",
  *     peerRegion: "us-east-1",
@@ -122,6 +142,8 @@ export function getTransitGatewayVpcAttachmentOutput(args: GetTransitGatewayVpcA
         "peerCloudAccount": args.peerCloudAccount,
         "peerRegion": args.peerRegion,
         "peerVpc": args.peerVpc,
+        "project": args.project,
+        "projectVpcId": args.projectVpcId,
         "timeouts": args.timeouts,
         "vpcId": args.vpcId,
     }, opts);
@@ -143,9 +165,17 @@ export interface GetTransitGatewayVpcAttachmentOutputArgs {
      * AWS Transit Gateway ID.
      */
     peerVpc: pulumi.Input<string>;
+    /**
+     * The name of the project the Aiven VPC belongs to. The field is required with `projectVpcId`.
+     */
+    project?: pulumi.Input<string | undefined>;
+    /**
+     * The ID of the Aiven VPC. The field is required with `project`. The field conflicts with `vpcId`.
+     */
+    projectVpcId?: pulumi.Input<string | undefined>;
     timeouts?: pulumi.Input<inputs.GetTransitGatewayVpcAttachmentTimeoutsArgs | undefined>;
     /**
-     * Aiven project VPC ID in the `PROJECT/VPC_ID` format.
+     * Aiven project VPC ID in the `PROJECT/PROJECT_VPC_ID` format. Exactly one of the fields must be specified: `project` or `vpcId`.
      */
-    vpcId: pulumi.Input<string>;
+    vpcId?: pulumi.Input<string | undefined>;
 }

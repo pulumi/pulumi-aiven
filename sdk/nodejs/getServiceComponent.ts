@@ -48,7 +48,7 @@ export interface GetServiceComponentArgs {
      */
     component: string;
     /**
-     * Kafka authentication method. This is a value specific to the 'kafka' service component. The possible values are `certificate` and `sasl`.
+     * Kafka authentication method. This is a value specific to the `kafka` service component. The possible values are `certificate` and `sasl`.
      */
     kafkaAuthenticationMethod?: string;
     /**
@@ -76,7 +76,7 @@ export interface GetServiceComponentArgs {
      */
     ssl?: boolean;
     /**
-     * DNS usage name. The possible values are `disasterRecovery`, `haReplica`, `primary` and `replica`.
+     * DNS usage name. The possible values are `disasterRecovery`, `haReplica`, `node`, `primary`, `replica` and `shard`.
      */
     usage?: string;
 }
@@ -98,7 +98,7 @@ export interface GetServiceComponentResult {
      */
     readonly id: string;
     /**
-     * Kafka authentication method. This is a value specific to the 'kafka' service component. The possible values are `certificate` and `sasl`.
+     * Kafka authentication method. This is a value specific to the `kafka` service component. The possible values are `certificate` and `sasl`.
      */
     readonly kafkaAuthenticationMethod?: string;
     /**
@@ -130,7 +130,7 @@ export interface GetServiceComponentResult {
      */
     readonly ssl?: boolean;
     /**
-     * DNS usage name. The possible values are `disasterRecovery`, `haReplica`, `primary` and `replica`.
+     * DNS usage name. The possible values are `disasterRecovery`, `haReplica`, `node`, `primary`, `replica` and `shard`.
      */
     readonly usage?: string;
 }
@@ -178,7 +178,7 @@ export interface GetServiceComponentOutputArgs {
      */
     component: pulumi.Input<string>;
     /**
-     * Kafka authentication method. This is a value specific to the 'kafka' service component. The possible values are `certificate` and `sasl`.
+     * Kafka authentication method. This is a value specific to the `kafka` service component. The possible values are `certificate` and `sasl`.
      */
     kafkaAuthenticationMethod?: pulumi.Input<string | undefined>;
     /**
@@ -206,7 +206,7 @@ export interface GetServiceComponentOutputArgs {
      */
     ssl?: pulumi.Input<boolean | undefined>;
     /**
-     * DNS usage name. The possible values are `disasterRecovery`, `haReplica`, `primary` and `replica`.
+     * DNS usage name. The possible values are `disasterRecovery`, `haReplica`, `node`, `primary`, `replica` and `shard`.
      */
     usage?: pulumi.Input<string | undefined>;
 }

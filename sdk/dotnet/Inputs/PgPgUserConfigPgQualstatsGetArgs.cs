@@ -13,7 +13,7 @@ namespace Pulumi.Aiven.Inputs
     public sealed class PgPgUserConfigPgQualstatsGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Enable / Disable pg_qualstats. Default: `False`.
+        /// Enable / Disable `PgQualstats`. Default: `False`.
         /// </summary>
         [Input("enabled")]
         [Obsolete(@"This property is deprecated.")]
@@ -34,7 +34,7 @@ namespace Pulumi.Aiven.Inputs
         public Input<int>? MinErrEstimateRatio { get; set; }
 
         /// <summary>
-        /// Enable / Disable PgQualstats constants tracking. Default: `True`.
+        /// Enable / Disable `PgQualstats` constants tracking. Default: `True`.
         /// </summary>
         [Input("trackConstants")]
         [Obsolete(@"This property is deprecated.")]

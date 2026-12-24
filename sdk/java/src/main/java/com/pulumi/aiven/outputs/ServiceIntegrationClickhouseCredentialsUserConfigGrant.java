@@ -11,14 +11,14 @@ import java.util.Objects;
 @CustomType
 public final class ServiceIntegrationClickhouseCredentialsUserConfigGrant {
     /**
-     * @return User or role to assign the grant to. Example: `alice`.
+     * @return User or role to assign the grant to. Length must be between `1` and `64`. Example: `alice`.
      * 
      */
     private String user;
 
     private ServiceIntegrationClickhouseCredentialsUserConfigGrant() {}
     /**
-     * @return User or role to assign the grant to. Example: `alice`.
+     * @return User or role to assign the grant to. Length must be between `1` and `64`. Example: `alice`.
      * 
      */
     public String user() {

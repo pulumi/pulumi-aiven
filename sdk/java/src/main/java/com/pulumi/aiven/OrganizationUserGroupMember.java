@@ -27,8 +27,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
- * import com.pulumi.aiven.Organization;
- * import com.pulumi.aiven.OrganizationArgs;
+ * import com.pulumi.aiven.AivenFunctions;
+ * import com.pulumi.aiven.inputs.GetOrganizationArgs;
  * import com.pulumi.aiven.OrganizationUserGroup;
  * import com.pulumi.aiven.OrganizationUserGroupArgs;
  * import com.pulumi.aiven.OrganizationUserGroupMember;
@@ -46,18 +46,18 @@ import javax.annotation.Nullable;
  *     }
  * 
  *     public static void stack(Context ctx) {
- *         var exampleOrganization = new Organization("exampleOrganization", OrganizationArgs.builder()
+ *         final var example = AivenFunctions.getOrganization(GetOrganizationArgs.builder()
  *             .name("Aiven Ltd")
  *             .build());
  * 
  *         var exampleOrganizationUserGroup = new OrganizationUserGroup("exampleOrganizationUserGroup", OrganizationUserGroupArgs.builder()
- *             .organizationId(exampleOrganization.id())
+ *             .organizationId(example.id())
  *             .description("The group of admins for the organization")
  *             .name("Admin Users")
  *             .build());
  * 
- *         var example = new OrganizationUserGroupMember("example", OrganizationUserGroupMemberArgs.builder()
- *             .organizationId(exampleOrganization.id())
+ *         var exampleOrganizationUserGroupMember = new OrganizationUserGroupMember("exampleOrganizationUserGroupMember", OrganizationUserGroupMemberArgs.builder()
+ *             .organizationId(example.id())
  *             .groupId(exampleOrganizationUserGroup.groupId())
  *             .userId("foo")
  *             .build());
@@ -72,6 +72,8 @@ import javax.annotation.Nullable;
  * ```sh
  * $ pulumi import aiven:index/organizationUserGroupMember:OrganizationUserGroupMember example ORGANIZATION_ID/GROUP_ID/USER_ID
  * ```
+ * 
+ * With Terraform 1.12 or later, you can also import using resource identity:
  * 
  */
 @ResourceType(type="aiven:index/organizationUserGroupMember:OrganizationUserGroupMember")

@@ -22,14 +22,14 @@ namespace Pulumi.Aiven
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var exampleOrganization = new Aiven.Organization("example", new()
+    ///     var example = Aiven.GetOrganization.Invoke(new()
     ///     {
     ///         Name = "Aiven Ltd",
     ///     });
     /// 
     ///     var exampleOrganizationAddress = new Aiven.OrganizationAddress("example", new()
     ///     {
-    ///         OrganizationId = exampleOrganization.Id,
+    ///         OrganizationId = example.Apply(getOrganizationResult =&gt; getOrganizationResult.Id),
     ///         AddressLines = new[]
     ///         {
     ///             "Street 1",
@@ -61,13 +61,13 @@ namespace Pulumi.Aiven
     ///                 Email = "jane@example.com",
     ///             },
     ///         },
-    ///         OrganizationId = exampleOrganization.Id,
+    ///         OrganizationId = example.Apply(getOrganizationResult =&gt; getOrganizationResult.Id),
     ///         BillingAddressId = exampleOrganizationAddress.AddressId,
     ///         ShippingAddressId = exampleOrganizationAddress.AddressId,
     ///         BillingGroupName = "Default billing group for the organization",
     ///     });
     /// 
-    ///     var example = new Aiven.OrganizationProject("example", new()
+    ///     var exampleOrganizationProject = new Aiven.OrganizationProject("example", new()
     ///     {
     ///         Tags = new[]
     ///         {
@@ -77,10 +77,10 @@ namespace Pulumi.Aiven
     ///                 Value = "foo",
     ///             },
     ///         },
-    ///         OrganizationId = exampleOrganization.Id,
-    ///         ProjectId = "project-1",
+    ///         OrganizationId = example.Apply(getOrganizationResult =&gt; getOrganizationResult.Id),
+    ///         ProjectId = "my-project",
     ///         BillingGroupId = exampleOrganizationBillingGroup.BillingGroupId,
-    ///         ParentId = exampleOrganization.Id,
+    ///         ParentId = example.Apply(getOrganizationResult =&gt; getOrganizationResult.Id),
     ///         BasePort = 10000,
     ///         TechnicalEmails = new[]
     ///         {
@@ -96,6 +96,8 @@ namespace Pulumi.Aiven
     /// ```sh
     /// $ pulumi import aiven:index/organizationProject:OrganizationProject example ORGANIZATION_ID/PROJECT_ID
     /// ```
+    /// 
+    /// With Terraform 1.12 or later, you can also import using resource identity:
     /// </summary>
     [AivenResourceType("aiven:index/organizationProject:OrganizationProject")]
     public partial class OrganizationProject : global::Pulumi.CustomResource
@@ -107,7 +109,7 @@ namespace Pulumi.Aiven
         public Output<int> BasePort { get; private set; } = null!;
 
         /// <summary>
-        /// Billing group ID to assign to the project. It's required when moving projects between organizations. Minimum length: `1`.
+        /// Billing group ID to assign to the project. It's required when moving projects between organizations. Must be a valid UUID.
         /// </summary>
         [Output("billingGroupId")]
         public Output<string> BillingGroupId { get; private set; } = null!;
@@ -137,7 +139,7 @@ namespace Pulumi.Aiven
         public Output<string> ProjectId { get; private set; } = null!;
 
         /// <summary>
-        /// Tags are key-value pairs that allow you to categorize projects.
+        /// Tags are key-value pairs that allow you to categorize projects
         /// </summary>
         [Output("tags")]
         public Output<ImmutableArray<Outputs.OrganizationProjectTag>> Tags { get; private set; } = null!;
@@ -208,7 +210,7 @@ namespace Pulumi.Aiven
         public Input<int>? BasePort { get; set; }
 
         /// <summary>
-        /// Billing group ID to assign to the project. It's required when moving projects between organizations. Minimum length: `1`.
+        /// Billing group ID to assign to the project. It's required when moving projects between organizations. Must be a valid UUID.
         /// </summary>
         [Input("billingGroupId", required: true)]
         public Input<string> BillingGroupId { get; set; } = null!;
@@ -235,7 +237,7 @@ namespace Pulumi.Aiven
         private InputList<Inputs.OrganizationProjectTagArgs>? _tags;
 
         /// <summary>
-        /// Tags are key-value pairs that allow you to categorize projects.
+        /// Tags are key-value pairs that allow you to categorize projects
         /// </summary>
         public InputList<Inputs.OrganizationProjectTagArgs> Tags
         {
@@ -273,7 +275,7 @@ namespace Pulumi.Aiven
         public Input<int>? BasePort { get; set; }
 
         /// <summary>
-        /// Billing group ID to assign to the project. It's required when moving projects between organizations. Minimum length: `1`.
+        /// Billing group ID to assign to the project. It's required when moving projects between organizations. Must be a valid UUID.
         /// </summary>
         [Input("billingGroupId")]
         public Input<string>? BillingGroupId { get; set; }
@@ -316,7 +318,7 @@ namespace Pulumi.Aiven
         private InputList<Inputs.OrganizationProjectTagGetArgs>? _tags;
 
         /// <summary>
-        /// Tags are key-value pairs that allow you to categorize projects.
+        /// Tags are key-value pairs that allow you to categorize projects
         /// </summary>
         public InputList<Inputs.OrganizationProjectTagGetArgs> Tags
         {

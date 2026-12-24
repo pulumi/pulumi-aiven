@@ -7,6 +7,7 @@ import com.pulumi.aiven.KafkaSchemaArgs;
 import com.pulumi.aiven.Utilities;
 import com.pulumi.aiven.inputs.KafkaSchemaState;
 import com.pulumi.aiven.outputs.KafkaSchemaReference;
+import com.pulumi.aiven.outputs.KafkaSchemaTimeouts;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Export;
 import com.pulumi.core.annotations.ResourceType;
@@ -18,7 +19,7 @@ import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
- * The Kafka Schema resource allows the creation and management of Aiven Kafka Schemas. Schemas with references are hard deleted, while schemas without references are only soft deleted.
+ * The Kafka Schema resource allows the creation and management of Aiven Kafka Schemas. Schemas with references are hard deleted, while schemas without references are only soft deleted. If a refresh can&#39;t find this resource, it&#39;s removed from the state and a new create plan is generated.
  * 
  * ## Example Usage
  * 
@@ -29,8 +30,12 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
+ * import com.pulumi.aiven.Kafka;
+ * import com.pulumi.aiven.KafkaArgs;
+ * import com.pulumi.aiven.inputs.KafkaKafkaUserConfigArgs;
  * import com.pulumi.aiven.KafkaSchema;
  * import com.pulumi.aiven.KafkaSchemaArgs;
+ * import static com.pulumi.codegen.internal.Serialization.*;
  * import java.util.ArrayList;
  * import java.util.Arrays;
  * import java.util.Map;
@@ -38,157 +43,166 @@ import javax.annotation.Nullable;
  * import java.nio.file.Files;
  * import java.nio.file.Paths;
  * 
- * public class App }{{@code
- *     public static void main(String[] args) }{{@code
+ * public class App {
+ *     public static void main(String[] args) {
  *         Pulumi.run(App::stack);
- *     }}{@code
+ *     }
  * 
- *     public static void stack(Context ctx) }{{@code
- *         var kafka_schema1 = new KafkaSchema("kafka-schema1", KafkaSchemaArgs.builder()
- *             .project(kafka_schemas_project1.get("project"))
- *             .serviceName(kafka_service1.get("serviceName"))
- *             .subjectName("kafka-schema1")
- *             .compatibilityLevel("FORWARD")
- *             .schema("""
- *     }{{@code
- *       }&#92;{@code "doc}&#92;{@code ": }&#92;{@code "example}&#92;{@code ",
- *       }&#92;{@code "fields}&#92;{@code ": [
- *         }{{@code
- *           }&#92;{@code "default}&#92;{@code ": 5,
- *           }&#92;{@code "doc}&#92;{@code ": }&#92;{@code "my test number}&#92;{@code ",
- *           }&#92;{@code "name}&#92;{@code ": }&#92;{@code "test}&#92;{@code ",
- *           }&#92;{@code "namespace}&#92;{@code ": }&#92;{@code "test}&#92;{@code ",
- *           }&#92;{@code "type}&#92;{@code ": }&#92;{@code "int}&#92;{@code "
- *         }}{@code
- *       ],
- *       }&#92;{@code "name}&#92;{@code ": }&#92;{@code "example}&#92;{@code ",
- *       }&#92;{@code "namespace}&#92;{@code ": }&#92;{@code "example}&#92;{@code ",
- *       }&#92;{@code "type}&#92;{@code ": }&#92;{@code "record}&#92;{@code "
- *     }}{@code
- *             """)
+ *     public static void stack(Context ctx) {
+ *         var exampleKafka = new Kafka("exampleKafka", KafkaArgs.builder()
+ *             .kafkaUserConfig(KafkaKafkaUserConfigArgs.builder()
+ *                 .schemaRegistry(true)
+ *                 .build())
+ *             .project("my-project")
+ *             .plan("business-4")
+ *             .serviceName("example-kafka")
  *             .build());
  * 
- *     }}{@code
- * }}{@code
+ *         var example = new KafkaSchema("example", KafkaSchemaArgs.builder()
+ *             .project(exampleKafka.project())
+ *             .serviceName(exampleKafka.serviceName())
+ *             .subjectName("my-topic-value")
+ *             .compatibilityLevel("FULL")
+ *             .schema(serializeJson(
+ *                 jsonObject(
+ *                     jsonProperty("fields", jsonArray(jsonObject(
+ *                         jsonProperty("name", "id"),
+ *                         jsonProperty("type", "string")
+ *                     ))),
+ *                     jsonProperty("name", "Order"),
+ *                     jsonProperty("type", "record")
+ *                 )))
+ *             .build());
+ * 
+ *     }
+ * }
  * }
  * </pre>
  * 
  * ## Import
  * 
  * ```sh
- * $ pulumi import aiven:index/kafkaSchema:KafkaSchema kafka-schema1 project/service_name/subject_name
+ * $ pulumi import aiven:index/kafkaSchema:KafkaSchema example PROJECT/SERVICE_NAME/SUBJECT_NAME
  * ```
+ * 
+ * With Terraform 1.12 or later, you can also import using resource identity:
  * 
  */
 @ResourceType(type="aiven:index/kafkaSchema:KafkaSchema")
 public class KafkaSchema extends com.pulumi.resources.CustomResource {
     /**
-     * Kafka Schemas compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
+     * Compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
      * 
      */
     @Export(name="compatibilityLevel", refs={String.class}, tree="[0]")
-    private Output</* @Nullable */ String> compatibilityLevel;
+    private Output<String> compatibilityLevel;
 
     /**
-     * @return Kafka Schemas compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
+     * @return Compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
      * 
      */
-    public Output<Optional<String>> compatibilityLevel() {
-        return Codegen.optional(this.compatibilityLevel);
+    public Output<String> compatibilityLevel() {
+        return this.compatibilityLevel;
     }
     /**
-     * The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+     * Project name. Changing this property forces recreation of the resource.
      * 
      */
     @Export(name="project", refs={String.class}, tree="[0]")
     private Output<String> project;
 
     /**
-     * @return The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+     * @return Project name. Changing this property forces recreation of the resource.
      * 
      */
     public Output<String> project() {
         return this.project;
     }
     /**
-     * Schema references.
+     * Schema references
      * 
      */
     @Export(name="references", refs={List.class,KafkaSchemaReference.class}, tree="[0,1]")
     private Output</* @Nullable */ List<KafkaSchemaReference>> references;
 
     /**
-     * @return Schema references.
+     * @return Schema references
      * 
      */
     public Output<Optional<List<KafkaSchemaReference>>> references() {
         return Codegen.optional(this.references);
     }
     /**
-     * Kafka Schema configuration. Should be a valid Avro, JSON, or Protobuf schema, depending on the schema type.
+     * Kafka Schema configuration. Should be a valid Avro, JSON, or Protobuf schema, depending on the schema type. Maximum length: `1048576`.
      * 
      */
     @Export(name="schema", refs={String.class}, tree="[0]")
     private Output<String> schema;
 
     /**
-     * @return Kafka Schema configuration. Should be a valid Avro, JSON, or Protobuf schema, depending on the schema type.
+     * @return Kafka Schema configuration. Should be a valid Avro, JSON, or Protobuf schema, depending on the schema type. Maximum length: `1048576`.
      * 
      */
     public Output<String> schema() {
         return this.schema;
     }
     /**
-     * Kafka Schema configuration type. Defaults to AVRO. The possible values are `AVRO`, `JSON` and `PROTOBUF`.
+     * Schema type, `AVRO` by default. Changing it forces recreation of the resource; removing it keeps the current type. The possible values are `AVRO`, `JSON` and `PROTOBUF`.
      * 
      */
     @Export(name="schemaType", refs={String.class}, tree="[0]")
-    private Output</* @Nullable */ String> schemaType;
+    private Output<String> schemaType;
 
     /**
-     * @return Kafka Schema configuration type. Defaults to AVRO. The possible values are `AVRO`, `JSON` and `PROTOBUF`.
+     * @return Schema type, `AVRO` by default. Changing it forces recreation of the resource; removing it keeps the current type. The possible values are `AVRO`, `JSON` and `PROTOBUF`.
      * 
      */
-    public Output<Optional<String>> schemaType() {
-        return Codegen.optional(this.schemaType);
+    public Output<String> schemaType() {
+        return this.schemaType;
     }
     /**
-     * The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+     * Service name. Changing this property forces recreation of the resource.
      * 
      */
     @Export(name="serviceName", refs={String.class}, tree="[0]")
     private Output<String> serviceName;
 
     /**
-     * @return The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+     * @return Service name. Changing this property forces recreation of the resource.
      * 
      */
     public Output<String> serviceName() {
         return this.serviceName;
     }
     /**
-     * The Kafka Schema Subject name. Changing this property forces recreation of the resource.
+     * Subject name. Changing this property forces recreation of the resource.
      * 
      */
     @Export(name="subjectName", refs={String.class}, tree="[0]")
     private Output<String> subjectName;
 
     /**
-     * @return The Kafka Schema Subject name. Changing this property forces recreation of the resource.
+     * @return Subject name. Changing this property forces recreation of the resource.
      * 
      */
     public Output<String> subjectName() {
         return this.subjectName;
     }
+    @Export(name="timeouts", refs={KafkaSchemaTimeouts.class}, tree="[0]")
+    private Output</* @Nullable */ KafkaSchemaTimeouts> timeouts;
+
+    public Output<Optional<KafkaSchemaTimeouts>> timeouts() {
+        return Codegen.optional(this.timeouts);
+    }
     /**
-     * Kafka Schema configuration version.
+     * Version.
      * 
      */
     @Export(name="version", refs={Integer.class}, tree="[0]")
     private Output<Integer> version;
 
     /**
-     * @return Kafka Schema configuration version.
+     * @return Version.
      * 
      */
     public Output<Integer> version() {

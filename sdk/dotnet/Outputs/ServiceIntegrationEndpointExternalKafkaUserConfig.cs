@@ -14,48 +14,48 @@ namespace Pulumi.Aiven.Outputs
     public sealed class ServiceIntegrationEndpointExternalKafkaUserConfig
     {
         /// <summary>
-        /// Bootstrap servers. Example: `10.0.0.1:9092,10.0.0.2:9092`.
+        /// Bootstrap servers. Length must be between `3` and `256`. Example: `10.0.0.1:9092,10.0.0.2:9092`.
         /// </summary>
         public readonly string BootstrapServers;
         /// <summary>
-        /// Enum: `PLAIN`, `SCRAM-SHA-256`, `SCRAM-SHA-512`. SASL mechanism used for connections to the Kafka server.
+        /// SASL mechanism used for connections to the Kafka server. The possible values are `PLAIN`, `SCRAM-SHA-256` and `SCRAM-SHA-512`.
         /// </summary>
         public readonly string? SaslMechanism;
         /// <summary>
-        /// Password for SASL PLAIN mechanism in the Kafka server. Example: `Admin`.
+        /// Password for SASL PLAIN mechanism in the Kafka server. Length must be between `1` and `256`. Example: `Admin`.
         /// </summary>
         public readonly string? SaslPlainPassword;
         /// <summary>
-        /// Username for SASL PLAIN mechanism in the Kafka server. Example: `Admin`.
+        /// Username for SASL PLAIN mechanism in the Kafka server. Length must be between `1` and `256`. Example: `Admin`.
         /// </summary>
         public readonly string? SaslPlainUsername;
         /// <summary>
-        /// Enum: `PLAINTEXT`, `SASL_PLAINTEXT`, `SASL_SSL`, `SSL`. Security protocol.
+        /// Security protocol. The possible values are `PLAINTEXT`, `SASL_PLAINTEXT`, `SASL_SSL` and `SSL`.
         /// </summary>
         public readonly string SecurityProtocol;
         /// <summary>
-        /// PEM-encoded CA certificate. Example: `-----BEGIN CERTIFICATE-----
+        /// PEM-encoded CA certificate. Maximum length: `16384`. Example: `-----BEGIN CERTIFICATE-----
         /// ...
         /// -----END CERTIFICATE-----
         /// `.
         /// </summary>
         public readonly string? SslCaCert;
         /// <summary>
-        /// PEM-encoded client certificate. Example: `-----BEGIN CERTIFICATE-----
+        /// PEM-encoded client certificate. Maximum length: `16384`. Example: `-----BEGIN CERTIFICATE-----
         /// ...
         /// -----END CERTIFICATE-----
         /// `.
         /// </summary>
         public readonly string? SslClientCert;
         /// <summary>
-        /// PEM-encoded client key. Example: `-----BEGIN PRIVATE KEY-----
+        /// PEM-encoded client key. Maximum length: `16384`. Example: `-----BEGIN PRIVATE KEY-----
         /// ...
         /// -----END PRIVATE KEY-----
         /// `.
         /// </summary>
         public readonly string? SslClientKey;
         /// <summary>
-        /// Enum: `Https`. The endpoint identification algorithm to validate server hostname using server certificate.
+        /// The endpoint identification algorithm to validate server hostname using server certificate. The possible value is `Https`.
         /// </summary>
         public readonly string? SslEndpointIdentificationAlgorithm;
 

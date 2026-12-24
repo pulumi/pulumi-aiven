@@ -17,7 +17,7 @@ public final class KafkaConnectKafkaConnectUserConfigPrivatelinkAccess {
      */
     private @Nullable Boolean jolokia;
     /**
-     * @return Enable kafka_connect.
+     * @return Enable `kafkaConnect`.
      * 
      */
     private @Nullable Boolean kafkaConnect;
@@ -36,7 +36,7 @@ public final class KafkaConnectKafkaConnectUserConfigPrivatelinkAccess {
         return Optional.ofNullable(this.jolokia);
     }
     /**
-     * @return Enable kafka_connect.
+     * @return Enable `kafkaConnect`.
      * 
      */
     public Optional<Boolean> kafkaConnect() {

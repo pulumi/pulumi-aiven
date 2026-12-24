@@ -28,7 +28,7 @@ namespace Pulumi.Aiven.Inputs
         private List<Inputs.GetOrganizationUserGroupMemberListMemberUserInfoArgs>? _userInfos;
 
         /// <summary>
-        /// OrganizationUserInfo.
+        /// OrganizationUserInfo
         /// </summary>
         public List<Inputs.GetOrganizationUserGroupMemberListMemberUserInfoArgs> UserInfos
         {

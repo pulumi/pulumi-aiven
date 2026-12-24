@@ -16,7 +16,7 @@ namespace Pulumi.Aiven.Inputs
         private InputList<Inputs.ServiceIntegrationExternalAwsCloudwatchMetricsUserConfigDroppedMetricGetArgs>? _droppedMetrics;
 
         /// <summary>
-        /// Metrics to not send to AWS CloudWatch (takes precedence over extra*metrics)
+        /// Metrics to not send to AWS CloudWatch (takes precedence over `ExtraMetrics`)
         /// </summary>
         public InputList<Inputs.ServiceIntegrationExternalAwsCloudwatchMetricsUserConfigDroppedMetricGetArgs> DroppedMetrics
         {

@@ -59,6 +59,8 @@ import javax.annotation.Nullable;
  * $ pulumi import aiven:index/organizationApplicationUser:OrganizationApplicationUser example ORGANIZATION_ID/USER_ID
  * ```
  * 
+ * With Terraform 1.12 or later, you can also import using resource identity:
+ * 
  */
 @ResourceType(type="aiven:index/organizationApplicationUser:OrganizationApplicationUser")
 public class OrganizationApplicationUser extends com.pulumi.resources.CustomResource {

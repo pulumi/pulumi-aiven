@@ -16,13 +16,13 @@ namespace Pulumi.Aiven.Outputs
         /// <summary>
         /// Name of a single relation to collect metrics for. Example: `Orders`.
         /// </summary>
-        public readonly string? RelationName;
+        public readonly string RelationName;
         /// <summary>
         /// Regular expression matching the names of the relations to collect metrics for. Example: `^orders_.*`.
         /// </summary>
-        public readonly string? RelationRegex;
+        public readonly string RelationRegex;
         /// <summary>
-        /// Only collect lock metrics for these relation kinds. Applies to ordinary tables when unset. Accepted values are the `Relkind` values of `PgClass`: `R` (ordinary table), `I` (index), `S` (sequence), `T` (TOAST table), `M` (materialized view), `C` (composite type), `F` (foreign table), `P` (partitioned table).
+        /// Only collect lock metrics for these relation kinds. Applies to ordinary tables when unset. Accepted values are the `Relkind` values of `PgClass`: `R` (ordinary table), `I` (index), `S` (sequence), `T` (TOAST table), `M` (materialized view), `C` (composite type), `F` (foreign table), `P` (partitioned table). The possible values are `S`, `C`, `F`, `I`, `M`, `P`, `R` and `T`.
         /// </summary>
         public readonly ImmutableArray<string> Relkinds;
         /// <summary>
@@ -32,9 +32,9 @@ namespace Pulumi.Aiven.Outputs
 
         [OutputConstructor]
         private GetServiceIntegrationDatadogUserConfigDatadogPgRelationResult(
-            string? relationName,
+            string relationName,
 
-            string? relationRegex,
+            string relationRegex,
 
             ImmutableArray<string> relkinds,
 

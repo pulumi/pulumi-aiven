@@ -82,7 +82,7 @@ class GetServicePlanResult:
     @pulumi.getter(name="backupConfigs")
     def backup_configs(self) -> Optional[Sequence['outputs.GetServicePlanBackupConfigResult']]:
         """
-        Backup configuration for this service plan.
+        Backup configuration for this service plan
         """
         return pulumi.get(self, "backup_configs")
 
@@ -242,7 +242,7 @@ def get_service_plan(backup_configs: Optional[Sequence[Union['GetServicePlanBack
     This data source is in the beta stage and may change without notice. Set the `PROVIDER_AIVEN_ENABLE_BETA` environment variable to use the data source.
 
 
-    :param Sequence[Union['GetServicePlanBackupConfigArgs', 'GetServicePlanBackupConfigArgsDict', 'outputs.GetServicePlanBackupConfigResult']] backup_configs: Backup configuration for this service plan.
+    :param Sequence[Union['GetServicePlanBackupConfigArgs', 'GetServicePlanBackupConfigArgsDict', 'outputs.GetServicePlanBackupConfigResult']] backup_configs: Backup configuration for this service plan
     :param _builtins.str cloud_name: Cloud region name.
     :param _builtins.str project: Project name.
     :param _builtins.str service_plan: Service plan name.
@@ -289,7 +289,7 @@ def get_service_plan_output(backup_configs: pulumi.Input[Optional[Sequence[pulum
     This data source is in the beta stage and may change without notice. Set the `PROVIDER_AIVEN_ENABLE_BETA` environment variable to use the data source.
 
 
-    :param Sequence[Union['GetServicePlanBackupConfigArgs', 'GetServicePlanBackupConfigArgsDict', 'outputs.GetServicePlanBackupConfigResult']] backup_configs: Backup configuration for this service plan.
+    :param Sequence[Union['GetServicePlanBackupConfigArgs', 'GetServicePlanBackupConfigArgsDict', 'outputs.GetServicePlanBackupConfigResult']] backup_configs: Backup configuration for this service plan
     :param _builtins.str cloud_name: Cloud region name.
     :param _builtins.str project: Project name.
     :param _builtins.str service_plan: Service plan name.

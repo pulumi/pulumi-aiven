@@ -38,7 +38,7 @@ namespace Pulumi.Aiven.Outputs
         /// </summary>
         public readonly int MaxCount;
         /// <summary>
-        /// Mechanism how backups can be restored. 'basic' means a backup is restored as is so that the system is restored to the state it was when the backup was generated. 'pitr' means point-in-time-recovery, which allows restoring the system to any state since the first available full snapshot. The possible values are `Basic` and `Pitr`.
+        /// Mechanism how backups can be restored. `Basic` means a backup is restored as is so that the system is restored to the state it was when the backup was generated. `Pitr` means point-in-time-recovery, which allows restoring the system to any state since the first available full snapshot. The possible values are `Basic` and `Pitr`.
         /// </summary>
         public readonly string RecoveryMode;
 

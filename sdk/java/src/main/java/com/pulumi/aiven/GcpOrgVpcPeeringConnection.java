@@ -16,7 +16,7 @@ import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
- * Creates and manages a Google Cloud VPC peering connection. If this resource is missing (for example, after a service power off), it&#39;s removed from the state and a new create plan is generated.
+ * Creates and manages a Google Cloud VPC peering connection. If a refresh can&#39;t find this resource, it&#39;s removed from the state and a new create plan is generated.
  * 
  * ## Example Usage
  * 
@@ -27,8 +27,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
- * import com.pulumi.aiven.Organization;
- * import com.pulumi.aiven.OrganizationArgs;
+ * import com.pulumi.aiven.AivenFunctions;
+ * import com.pulumi.aiven.inputs.GetOrganizationArgs;
  * import com.pulumi.aiven.OrganizationVpc;
  * import com.pulumi.aiven.OrganizationVpcArgs;
  * import com.pulumi.aiven.GcpOrgVpcPeeringConnection;
@@ -46,18 +46,18 @@ import javax.annotation.Nullable;
  *     }
  * 
  *     public static void stack(Context ctx) {
- *         var exampleOrganization = new Organization("exampleOrganization", OrganizationArgs.builder()
+ *         final var example = AivenFunctions.getOrganization(GetOrganizationArgs.builder()
  *             .name("Aiven Ltd")
  *             .build());
  * 
  *         var exampleOrganizationVpc = new OrganizationVpc("exampleOrganizationVpc", OrganizationVpcArgs.builder()
- *             .organizationId(exampleOrganization.id())
+ *             .organizationId(example.id())
  *             .cloudName("aws-eu-west-1")
  *             .networkCidr("10.0.0.0/24")
  *             .build());
  * 
- *         var example = new GcpOrgVpcPeeringConnection("example", GcpOrgVpcPeeringConnectionArgs.builder()
- *             .organizationId(exampleOrganization.id())
+ *         var exampleGcpOrgVpcPeeringConnection = new GcpOrgVpcPeeringConnection("exampleGcpOrgVpcPeeringConnection", GcpOrgVpcPeeringConnectionArgs.builder()
+ *             .organizationId(example.id())
  *             .organizationVpcId(exampleOrganizationVpc.organizationVpcId())
  *             .gcpProjectId("my-gcp-project")
  *             .peerVpc("my-vpc")
@@ -73,6 +73,8 @@ import javax.annotation.Nullable;
  * ```sh
  * $ pulumi import aiven:index/gcpOrgVpcPeeringConnection:GcpOrgVpcPeeringConnection example ORGANIZATION_ID/ORGANIZATION_VPC_ID/GCP_PROJECT_ID/PEER_VPC
  * ```
+ * 
+ * With Terraform 1.12 or later, you can also import using resource identity:
  * 
  */
 @ResourceType(type="aiven:index/gcpOrgVpcPeeringConnection:GcpOrgVpcPeeringConnection")
@@ -106,14 +108,14 @@ public class GcpOrgVpcPeeringConnection extends com.pulumi.resources.CustomResou
         return this.organizationId;
     }
     /**
-     * Organization VPC ID. Changing this property forces recreation of the resource.
+     * Organization VPC ID. Must be a valid UUID. Changing this property forces recreation of the resource.
      * 
      */
     @Export(name="organizationVpcId", refs={String.class}, tree="[0]")
     private Output<String> organizationVpcId;
 
     /**
-     * @return Organization VPC ID. Changing this property forces recreation of the resource.
+     * @return Organization VPC ID. Must be a valid UUID. Changing this property forces recreation of the resource.
      * 
      */
     public Output<String> organizationVpcId() {

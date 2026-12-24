@@ -46,7 +46,7 @@ namespace Pulumi.Aiven.Inputs
         private InputMap<Inputs.GetServicePlanListServicePlanRegionsInputArgs>? _regions;
 
         /// <summary>
-        /// Service plan hourly price per cloud region.
+        /// Service plan hourly price per cloud region
         /// </summary>
         public InputMap<Inputs.GetServicePlanListServicePlanRegionsInputArgs> Regions
         {

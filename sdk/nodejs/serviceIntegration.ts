@@ -11,16 +11,14 @@ import * as utilities from "./utilities";
  *
  * > Services integrations are not supported for services running on hobbyist plans.
  *
- * You can set up an integration between two Aiven services or an Aiven service and an external
- * service. For example, you can send metrics from an Aiven service to a Grafana service to show dashboards, or create an observability pipeline by shipping logs
- * into Aiven for OpenSearch or Aiven for Clickhouse. For external integrations, you also need an
- * integration endpoint.
+ * You can set up an integration between two Aiven services or an Aiven service and an external service. For example, you can send metrics from an Aiven service to a Grafana service to show dashboards, or create an observability pipeline by shipping logs into Aiven for OpenSearch or Aiven for Clickhouse. For external integrations, you also need an integration endpoint.
  *
  * You can also use service integrations to enable and use the disk autoscaler.
  *
- * > **Warning**
- * For services managed by Terraform, removing an autoscaler integration on services with `additionalDiskSpace` resets the service disk space to the service plan's disk size.
+ * > **Warning:** For services managed by Terraform, removing an autoscaler integration on services with `additionalDiskSpace` resets the service disk space to the service plan's disk size.
  * See [Remove the autoscaler](https://www.terraform.io/providers/aiven/aiven/latest/docs/guides/disk-autoscaler#remove-the-autoscaler) for more.
+ *
+ * If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
  *
  * ## Example Usage
  *
@@ -58,8 +56,10 @@ import * as utilities from "./utilities";
  * ## Import
  *
  * ```sh
- * $ pulumi import aiven:index/serviceIntegration:ServiceIntegration example_integration PROJECT/INTEGRATION_ID
+ * $ pulumi import aiven:index/serviceIntegration:ServiceIntegration example PROJECT/INTEGRATION_ID
  * ```
+ *
+ * With Terraform 1.12 or later, you can also import using resource identity:
  */
 export class ServiceIntegration extends pulumi.CustomResource {
     /**
@@ -101,6 +101,10 @@ export class ServiceIntegration extends pulumi.CustomResource {
     }
 
     /**
+     * True when integration is active.
+     */
+    declare public /*out*/ readonly active: pulumi.Output<boolean>;
+    /**
      * ClickhouseCredentials user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
      */
     declare public readonly clickhouseCredentialsUserConfig: pulumi.Output<outputs.ServiceIntegrationClickhouseCredentialsUserConfig | undefined>;
@@ -117,17 +121,29 @@ export class ServiceIntegration extends pulumi.CustomResource {
      */
     declare public readonly datadogUserConfig: pulumi.Output<outputs.ServiceIntegrationDatadogUserConfig | undefined>;
     /**
-     * Destination endpoint for the integration.
+     * Description of the integration.
+     */
+    declare public /*out*/ readonly description: pulumi.Output<string>;
+    /**
+     * Integration destination endpoint ID. The field conflicts with `destinationServiceName`. Maximum length: `100`. Must match pattern: `^[a-zA-Z0-9_-]*&#47;[a-zA-Z0-9_-]*$`. Changing this property forces recreation of the resource.
      */
     declare public readonly destinationEndpointId: pulumi.Output<string | undefined>;
     /**
-     * Destination service for the integration.
+     * Destination endpoint name.
+     */
+    declare public /*out*/ readonly destinationEndpointName: pulumi.Output<string>;
+    /**
+     * Destination service name. Maximum length: `64`. Changing this property forces recreation of the resource.
      */
     declare public readonly destinationServiceName: pulumi.Output<string | undefined>;
     /**
-     * Destination service project name
+     * Destination service project name. Defaults to `project`. Maximum length: `63`. Changing this property forces recreation of the resource.
      */
     declare public readonly destinationServiceProject: pulumi.Output<string>;
+    /**
+     * Service type code.
+     */
+    declare public /*out*/ readonly destinationServiceType: pulumi.Output<string>;
     /**
      * ExternalAwsCloudwatchLogs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
      */
@@ -149,11 +165,11 @@ export class ServiceIntegration extends pulumi.CustomResource {
      */
     declare public readonly flinkExternalPostgresqlUserConfig: pulumi.Output<outputs.ServiceIntegrationFlinkExternalPostgresqlUserConfig | undefined>;
     /**
-     * The ID of the Aiven service integration.
+     * Integration ID.
      */
     declare public /*out*/ readonly integrationId: pulumi.Output<string>;
     /**
-     * Type of the service integration. The possible values are `alertTriageKafka`, `alertmanager`, `autoscaler`, `caching`, `clickhouseCredentials`, `clickhouseKafka`, `clickhousePostgresql`, `dashboard`, `datadog`, `datahubMetadataIngestion`, `datasource`, `disasterRecovery`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalElasticsearchLogs`, `externalGoogleCloudLogging`, `externalOpensearchLogs`, `flink`, `flinkExternalBigquery`, `flinkExternalKafka`, `flinkExternalPostgresql`, `internalConnectivity`, `jolokia`, `kafkaConnect`, `kafkaConnectPostgresql`, `kafkaLogs`, `kafkaMirrormaker`, `logs`, `metrics`, `opensearchCrossClusterReplication`, `opensearchCrossClusterSearch`, `opentelemetry`, `pgForAnalyticsCredentials`, `postgresqlClickhouseCdc`, `prometheus`, `readReplica`, `rsyslog`, `schemaRegistryProxy`, `serviceComposition`, `stresstester`, `thanosDistributedQuery`, `thanosMigrate`, `thanosObjectStorage`, `thanoscompactor`, `thanosquery`, `thanosruler`, `thanosstore`, `vector` and `vmalert`.
+     * Service integration type. The possible values are `alertTriageKafka`, `alertmanager`, `autoscaler`, `caching`, `clickhouseCredentials`, `clickhouseKafka`, `clickhousePostgresql`, `contextCatalogPostgresql`, `dashboard`, `datadog`, `datahubMetadataIngestion`, `datasource`, `disasterRecovery`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalElasticsearchLogs`, `externalGoogleCloudLogging`, `externalOpensearchLogs`, `flink`, `flinkExternalBigquery`, `flinkExternalKafka`, `flinkExternalPostgresql`, `internalConnectivity`, `jolokia`, `kafkaConnect`, `kafkaConnectPostgresql`, `kafkaLogs`, `kafkaMirrormaker`, `logs`, `metrics`, `opensearchCrossClusterReplication`, `opensearchCrossClusterSearch`, `opentelemetry`, `pgForAnalyticsCredentials`, `postgresqlClickhouseCdc`, `prometheus`, `readReplica`, `rsyslog`, `schemaRegistryProxy`, `serviceComposition`, `stresstester`, `thanosDistributedQuery`, `thanosMigrate`, `thanosObjectStorage`, `thanoscompactor`, `thanosquery`, `thanosruler`, `thanosstore`, `vector` and `vmalert`. Changing this property forces recreation of the resource.
      */
     declare public readonly integrationType: pulumi.Output<string>;
     /**
@@ -177,7 +193,7 @@ export class ServiceIntegration extends pulumi.CustomResource {
      */
     declare public readonly metricsUserConfig: pulumi.Output<outputs.ServiceIntegrationMetricsUserConfig | undefined>;
     /**
-     * Project the integration belongs to.
+     * Project name. Changing this property forces recreation of the resource.
      */
     declare public readonly project: pulumi.Output<string>;
     /**
@@ -189,17 +205,26 @@ export class ServiceIntegration extends pulumi.CustomResource {
      */
     declare public readonly rsyslogUserConfig: pulumi.Output<outputs.ServiceIntegrationRsyslogUserConfig | undefined>;
     /**
-     * Source endpoint for the integration.
+     * Integration source endpoint ID. The field conflicts with `sourceServiceName`. Maximum length: `100`. Must match pattern: `^[a-zA-Z0-9_-]*&#47;[a-zA-Z0-9_-]*$`. Changing this property forces recreation of the resource.
      */
     declare public readonly sourceEndpointId: pulumi.Output<string | undefined>;
     /**
-     * Source service for the integration (if any)
+     * Source endpoint name.
+     */
+    declare public /*out*/ readonly sourceEndpointName: pulumi.Output<string>;
+    /**
+     * Source service name. Maximum length: `64`. Changing this property forces recreation of the resource.
      */
     declare public readonly sourceServiceName: pulumi.Output<string>;
     /**
-     * Source service project name
+     * Source service project name. Defaults to `project`. Maximum length: `63`. Changing this property forces recreation of the resource.
      */
     declare public readonly sourceServiceProject: pulumi.Output<string>;
+    /**
+     * Service type code.
+     */
+    declare public /*out*/ readonly sourceServiceType: pulumi.Output<string>;
+    declare public readonly timeouts: pulumi.Output<outputs.ServiceIntegrationTimeouts | undefined>;
 
     /**
      * Create a ServiceIntegration resource with the given unique name, arguments, and options.
@@ -214,13 +239,17 @@ export class ServiceIntegration extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as ServiceIntegrationState | undefined;
+            resourceInputs["active"] = state?.active;
             resourceInputs["clickhouseCredentialsUserConfig"] = state?.clickhouseCredentialsUserConfig;
             resourceInputs["clickhouseKafkaUserConfig"] = state?.clickhouseKafkaUserConfig;
             resourceInputs["clickhousePostgresqlUserConfig"] = state?.clickhousePostgresqlUserConfig;
             resourceInputs["datadogUserConfig"] = state?.datadogUserConfig;
+            resourceInputs["description"] = state?.description;
             resourceInputs["destinationEndpointId"] = state?.destinationEndpointId;
+            resourceInputs["destinationEndpointName"] = state?.destinationEndpointName;
             resourceInputs["destinationServiceName"] = state?.destinationServiceName;
             resourceInputs["destinationServiceProject"] = state?.destinationServiceProject;
+            resourceInputs["destinationServiceType"] = state?.destinationServiceType;
             resourceInputs["externalAwsCloudwatchLogsUserConfig"] = state?.externalAwsCloudwatchLogsUserConfig;
             resourceInputs["externalAwsCloudwatchMetricsUserConfig"] = state?.externalAwsCloudwatchMetricsUserConfig;
             resourceInputs["externalElasticsearchLogsUserConfig"] = state?.externalElasticsearchLogsUserConfig;
@@ -237,8 +266,11 @@ export class ServiceIntegration extends pulumi.CustomResource {
             resourceInputs["prometheusUserConfig"] = state?.prometheusUserConfig;
             resourceInputs["rsyslogUserConfig"] = state?.rsyslogUserConfig;
             resourceInputs["sourceEndpointId"] = state?.sourceEndpointId;
+            resourceInputs["sourceEndpointName"] = state?.sourceEndpointName;
             resourceInputs["sourceServiceName"] = state?.sourceServiceName;
             resourceInputs["sourceServiceProject"] = state?.sourceServiceProject;
+            resourceInputs["sourceServiceType"] = state?.sourceServiceType;
+            resourceInputs["timeouts"] = state?.timeouts;
         } else {
             const args = argsOrState as ServiceIntegrationArgs | undefined;
             if (args?.integrationType === undefined && !opts.urn) {
@@ -271,7 +303,14 @@ export class ServiceIntegration extends pulumi.CustomResource {
             resourceInputs["sourceEndpointId"] = args?.sourceEndpointId;
             resourceInputs["sourceServiceName"] = args?.sourceServiceName;
             resourceInputs["sourceServiceProject"] = args?.sourceServiceProject;
+            resourceInputs["timeouts"] = args?.timeouts;
+            resourceInputs["active"] = undefined /*out*/;
+            resourceInputs["description"] = undefined /*out*/;
+            resourceInputs["destinationEndpointName"] = undefined /*out*/;
+            resourceInputs["destinationServiceType"] = undefined /*out*/;
             resourceInputs["integrationId"] = undefined /*out*/;
+            resourceInputs["sourceEndpointName"] = undefined /*out*/;
+            resourceInputs["sourceServiceType"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(ServiceIntegration.__pulumiType, name, resourceInputs, opts);
@@ -282,6 +321,10 @@ export class ServiceIntegration extends pulumi.CustomResource {
  * Input properties used for looking up and filtering ServiceIntegration resources.
  */
 export interface ServiceIntegrationState {
+    /**
+     * True when integration is active.
+     */
+    active?: pulumi.Input<boolean | undefined>;
     /**
      * ClickhouseCredentials user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
      */
@@ -299,17 +342,29 @@ export interface ServiceIntegrationState {
      */
     datadogUserConfig?: pulumi.Input<inputs.ServiceIntegrationDatadogUserConfig | undefined>;
     /**
-     * Destination endpoint for the integration.
+     * Description of the integration.
+     */
+    description?: pulumi.Input<string | undefined>;
+    /**
+     * Integration destination endpoint ID. The field conflicts with `destinationServiceName`. Maximum length: `100`. Must match pattern: `^[a-zA-Z0-9_-]*&#47;[a-zA-Z0-9_-]*$`. Changing this property forces recreation of the resource.
      */
     destinationEndpointId?: pulumi.Input<string | undefined>;
     /**
-     * Destination service for the integration.
+     * Destination endpoint name.
+     */
+    destinationEndpointName?: pulumi.Input<string | undefined>;
+    /**
+     * Destination service name. Maximum length: `64`. Changing this property forces recreation of the resource.
      */
     destinationServiceName?: pulumi.Input<string | undefined>;
     /**
-     * Destination service project name
+     * Destination service project name. Defaults to `project`. Maximum length: `63`. Changing this property forces recreation of the resource.
      */
     destinationServiceProject?: pulumi.Input<string | undefined>;
+    /**
+     * Service type code.
+     */
+    destinationServiceType?: pulumi.Input<string | undefined>;
     /**
      * ExternalAwsCloudwatchLogs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
      */
@@ -331,11 +386,11 @@ export interface ServiceIntegrationState {
      */
     flinkExternalPostgresqlUserConfig?: pulumi.Input<inputs.ServiceIntegrationFlinkExternalPostgresqlUserConfig | undefined>;
     /**
-     * The ID of the Aiven service integration.
+     * Integration ID.
      */
     integrationId?: pulumi.Input<string | undefined>;
     /**
-     * Type of the service integration. The possible values are `alertTriageKafka`, `alertmanager`, `autoscaler`, `caching`, `clickhouseCredentials`, `clickhouseKafka`, `clickhousePostgresql`, `dashboard`, `datadog`, `datahubMetadataIngestion`, `datasource`, `disasterRecovery`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalElasticsearchLogs`, `externalGoogleCloudLogging`, `externalOpensearchLogs`, `flink`, `flinkExternalBigquery`, `flinkExternalKafka`, `flinkExternalPostgresql`, `internalConnectivity`, `jolokia`, `kafkaConnect`, `kafkaConnectPostgresql`, `kafkaLogs`, `kafkaMirrormaker`, `logs`, `metrics`, `opensearchCrossClusterReplication`, `opensearchCrossClusterSearch`, `opentelemetry`, `pgForAnalyticsCredentials`, `postgresqlClickhouseCdc`, `prometheus`, `readReplica`, `rsyslog`, `schemaRegistryProxy`, `serviceComposition`, `stresstester`, `thanosDistributedQuery`, `thanosMigrate`, `thanosObjectStorage`, `thanoscompactor`, `thanosquery`, `thanosruler`, `thanosstore`, `vector` and `vmalert`.
+     * Service integration type. The possible values are `alertTriageKafka`, `alertmanager`, `autoscaler`, `caching`, `clickhouseCredentials`, `clickhouseKafka`, `clickhousePostgresql`, `contextCatalogPostgresql`, `dashboard`, `datadog`, `datahubMetadataIngestion`, `datasource`, `disasterRecovery`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalElasticsearchLogs`, `externalGoogleCloudLogging`, `externalOpensearchLogs`, `flink`, `flinkExternalBigquery`, `flinkExternalKafka`, `flinkExternalPostgresql`, `internalConnectivity`, `jolokia`, `kafkaConnect`, `kafkaConnectPostgresql`, `kafkaLogs`, `kafkaMirrormaker`, `logs`, `metrics`, `opensearchCrossClusterReplication`, `opensearchCrossClusterSearch`, `opentelemetry`, `pgForAnalyticsCredentials`, `postgresqlClickhouseCdc`, `prometheus`, `readReplica`, `rsyslog`, `schemaRegistryProxy`, `serviceComposition`, `stresstester`, `thanosDistributedQuery`, `thanosMigrate`, `thanosObjectStorage`, `thanoscompactor`, `thanosquery`, `thanosruler`, `thanosstore`, `vector` and `vmalert`. Changing this property forces recreation of the resource.
      */
     integrationType?: pulumi.Input<string | undefined>;
     /**
@@ -359,7 +414,7 @@ export interface ServiceIntegrationState {
      */
     metricsUserConfig?: pulumi.Input<inputs.ServiceIntegrationMetricsUserConfig | undefined>;
     /**
-     * Project the integration belongs to.
+     * Project name. Changing this property forces recreation of the resource.
      */
     project?: pulumi.Input<string | undefined>;
     /**
@@ -371,17 +426,26 @@ export interface ServiceIntegrationState {
      */
     rsyslogUserConfig?: pulumi.Input<inputs.ServiceIntegrationRsyslogUserConfig | undefined>;
     /**
-     * Source endpoint for the integration.
+     * Integration source endpoint ID. The field conflicts with `sourceServiceName`. Maximum length: `100`. Must match pattern: `^[a-zA-Z0-9_-]*&#47;[a-zA-Z0-9_-]*$`. Changing this property forces recreation of the resource.
      */
     sourceEndpointId?: pulumi.Input<string | undefined>;
     /**
-     * Source service for the integration (if any)
+     * Source endpoint name.
+     */
+    sourceEndpointName?: pulumi.Input<string | undefined>;
+    /**
+     * Source service name. Maximum length: `64`. Changing this property forces recreation of the resource.
      */
     sourceServiceName?: pulumi.Input<string | undefined>;
     /**
-     * Source service project name
+     * Source service project name. Defaults to `project`. Maximum length: `63`. Changing this property forces recreation of the resource.
      */
     sourceServiceProject?: pulumi.Input<string | undefined>;
+    /**
+     * Service type code.
+     */
+    sourceServiceType?: pulumi.Input<string | undefined>;
+    timeouts?: pulumi.Input<inputs.ServiceIntegrationTimeouts | undefined>;
 }
 
 /**
@@ -405,15 +469,15 @@ export interface ServiceIntegrationArgs {
      */
     datadogUserConfig?: pulumi.Input<inputs.ServiceIntegrationDatadogUserConfig | undefined>;
     /**
-     * Destination endpoint for the integration.
+     * Integration destination endpoint ID. The field conflicts with `destinationServiceName`. Maximum length: `100`. Must match pattern: `^[a-zA-Z0-9_-]*&#47;[a-zA-Z0-9_-]*$`. Changing this property forces recreation of the resource.
      */
     destinationEndpointId?: pulumi.Input<string | undefined>;
     /**
-     * Destination service for the integration.
+     * Destination service name. Maximum length: `64`. Changing this property forces recreation of the resource.
      */
     destinationServiceName?: pulumi.Input<string | undefined>;
     /**
-     * Destination service project name
+     * Destination service project name. Defaults to `project`. Maximum length: `63`. Changing this property forces recreation of the resource.
      */
     destinationServiceProject?: pulumi.Input<string | undefined>;
     /**
@@ -437,7 +501,7 @@ export interface ServiceIntegrationArgs {
      */
     flinkExternalPostgresqlUserConfig?: pulumi.Input<inputs.ServiceIntegrationFlinkExternalPostgresqlUserConfig | undefined>;
     /**
-     * Type of the service integration. The possible values are `alertTriageKafka`, `alertmanager`, `autoscaler`, `caching`, `clickhouseCredentials`, `clickhouseKafka`, `clickhousePostgresql`, `dashboard`, `datadog`, `datahubMetadataIngestion`, `datasource`, `disasterRecovery`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalElasticsearchLogs`, `externalGoogleCloudLogging`, `externalOpensearchLogs`, `flink`, `flinkExternalBigquery`, `flinkExternalKafka`, `flinkExternalPostgresql`, `internalConnectivity`, `jolokia`, `kafkaConnect`, `kafkaConnectPostgresql`, `kafkaLogs`, `kafkaMirrormaker`, `logs`, `metrics`, `opensearchCrossClusterReplication`, `opensearchCrossClusterSearch`, `opentelemetry`, `pgForAnalyticsCredentials`, `postgresqlClickhouseCdc`, `prometheus`, `readReplica`, `rsyslog`, `schemaRegistryProxy`, `serviceComposition`, `stresstester`, `thanosDistributedQuery`, `thanosMigrate`, `thanosObjectStorage`, `thanoscompactor`, `thanosquery`, `thanosruler`, `thanosstore`, `vector` and `vmalert`.
+     * Service integration type. The possible values are `alertTriageKafka`, `alertmanager`, `autoscaler`, `caching`, `clickhouseCredentials`, `clickhouseKafka`, `clickhousePostgresql`, `contextCatalogPostgresql`, `dashboard`, `datadog`, `datahubMetadataIngestion`, `datasource`, `disasterRecovery`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalElasticsearchLogs`, `externalGoogleCloudLogging`, `externalOpensearchLogs`, `flink`, `flinkExternalBigquery`, `flinkExternalKafka`, `flinkExternalPostgresql`, `internalConnectivity`, `jolokia`, `kafkaConnect`, `kafkaConnectPostgresql`, `kafkaLogs`, `kafkaMirrormaker`, `logs`, `metrics`, `opensearchCrossClusterReplication`, `opensearchCrossClusterSearch`, `opentelemetry`, `pgForAnalyticsCredentials`, `postgresqlClickhouseCdc`, `prometheus`, `readReplica`, `rsyslog`, `schemaRegistryProxy`, `serviceComposition`, `stresstester`, `thanosDistributedQuery`, `thanosMigrate`, `thanosObjectStorage`, `thanoscompactor`, `thanosquery`, `thanosruler`, `thanosstore`, `vector` and `vmalert`. Changing this property forces recreation of the resource.
      */
     integrationType: pulumi.Input<string>;
     /**
@@ -461,7 +525,7 @@ export interface ServiceIntegrationArgs {
      */
     metricsUserConfig?: pulumi.Input<inputs.ServiceIntegrationMetricsUserConfig | undefined>;
     /**
-     * Project the integration belongs to.
+     * Project name. Changing this property forces recreation of the resource.
      */
     project: pulumi.Input<string>;
     /**
@@ -473,15 +537,16 @@ export interface ServiceIntegrationArgs {
      */
     rsyslogUserConfig?: pulumi.Input<inputs.ServiceIntegrationRsyslogUserConfig | undefined>;
     /**
-     * Source endpoint for the integration.
+     * Integration source endpoint ID. The field conflicts with `sourceServiceName`. Maximum length: `100`. Must match pattern: `^[a-zA-Z0-9_-]*&#47;[a-zA-Z0-9_-]*$`. Changing this property forces recreation of the resource.
      */
     sourceEndpointId?: pulumi.Input<string | undefined>;
     /**
-     * Source service for the integration (if any)
+     * Source service name. Maximum length: `64`. Changing this property forces recreation of the resource.
      */
     sourceServiceName?: pulumi.Input<string | undefined>;
     /**
-     * Source service project name
+     * Source service project name. Defaults to `project`. Maximum length: `63`. Changing this property forces recreation of the resource.
      */
     sourceServiceProject?: pulumi.Input<string | undefined>;
+    timeouts?: pulumi.Input<inputs.ServiceIntegrationTimeouts | undefined>;
 }

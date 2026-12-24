@@ -14,12 +14,12 @@ namespace Pulumi.Aiven.Outputs
     public sealed class GetServiceIntegrationDatadogUserConfigRedisResult
     {
         /// <summary>
-        /// Enable CommandStats option in the agent's configuration. Default: `False`.
+        /// Enable `CommandStats` option in the agent's configuration. The default value is `False`.
         /// </summary>
-        public readonly bool? CommandStatsEnabled;
+        public readonly bool CommandStatsEnabled;
 
         [OutputConstructor]
-        private GetServiceIntegrationDatadogUserConfigRedisResult(bool? commandStatsEnabled)
+        private GetServiceIntegrationDatadogUserConfigRedisResult(bool commandStatsEnabled)
         {
             CommandStatsEnabled = commandStatsEnabled;
         }

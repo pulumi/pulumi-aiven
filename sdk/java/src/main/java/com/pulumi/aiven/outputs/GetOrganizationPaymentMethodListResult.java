@@ -26,7 +26,7 @@ public final class GetOrganizationPaymentMethodListResult {
      */
     private String organizationId;
     /**
-     * @return Payment Methods.
+     * @return Payment Methods
      * 
      */
     private @Nullable List<GetOrganizationPaymentMethodListPaymentMethod> paymentMethods;
@@ -48,7 +48,7 @@ public final class GetOrganizationPaymentMethodListResult {
         return this.organizationId;
     }
     /**
-     * @return Payment Methods.
+     * @return Payment Methods
      * 
      */
     public List<GetOrganizationPaymentMethodListPaymentMethod> paymentMethods() {

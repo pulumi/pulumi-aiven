@@ -19,19 +19,19 @@ namespace Pulumi.Aiven.Outputs
         /// -----END CERTIFICATE-----
         /// `.
         /// </summary>
-        public readonly string? Ca;
+        public readonly string Ca;
         /// <summary>
-        /// Maximum number of days of logs to keep. Default: `3`.
+        /// Maximum number of days of logs to keep. The default value is `3`.
         /// </summary>
-        public readonly int? IndexDaysMax;
+        public readonly int IndexDaysMax;
         /// <summary>
-        /// OpenSearch index prefix. Default: `Logs`.
+        /// OpenSearch index prefix. The default value is `Logs`.
         /// </summary>
         public readonly string IndexPrefix;
         /// <summary>
-        /// OpenSearch request timeout limit. Default: `10`.
+        /// OpenSearch request timeout limit. The default value is `10`.
         /// </summary>
-        public readonly double? Timeout;
+        public readonly double Timeout;
         /// <summary>
         /// OpenSearch connection URL. Example: `https://user:passwd@logs.example.com/`.
         /// </summary>
@@ -39,13 +39,13 @@ namespace Pulumi.Aiven.Outputs
 
         [OutputConstructor]
         private GetServiceIntegrationEndpointExternalOpensearchLogsUserConfigResult(
-            string? ca,
+            string ca,
 
-            int? indexDaysMax,
+            int indexDaysMax,
 
             string indexPrefix,
 
-            double? timeout,
+            double timeout,
 
             string url)
         {

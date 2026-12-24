@@ -43,7 +43,7 @@ export interface GetServiceListArgs {
      */
     project: string;
     /**
-     * List of services under the project.
+     * List of services under the project
      */
     services?: inputs.GetServiceListService[];
     timeouts?: inputs.GetServiceListTimeouts;
@@ -62,7 +62,7 @@ export interface GetServiceListResult {
      */
     readonly project: string;
     /**
-     * List of services under the project.
+     * List of services under the project
      */
     readonly services?: outputs.GetServiceListService[];
     readonly timeouts?: outputs.GetServiceListTimeouts;
@@ -104,7 +104,7 @@ export interface GetServiceListOutputArgs {
      */
     project: pulumi.Input<string>;
     /**
-     * List of services under the project.
+     * List of services under the project
      */
     services?: pulumi.Input<pulumi.Input<inputs.GetServiceListServiceArgs>[] | undefined>;
     timeouts?: pulumi.Input<inputs.GetServiceListTimeoutsArgs | undefined>;

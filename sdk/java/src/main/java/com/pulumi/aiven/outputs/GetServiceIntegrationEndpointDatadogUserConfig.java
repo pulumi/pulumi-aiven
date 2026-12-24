@@ -11,7 +11,6 @@ import java.lang.Integer;
 import java.lang.String;
 import java.util.List;
 import java.util.Objects;
-import java.util.Optional;
 import javax.annotation.Nullable;
 
 @CustomType
@@ -30,32 +29,32 @@ public final class GetServiceIntegrationEndpointDatadogUserConfig {
      * @return Disable consumer group metrics.
      * 
      */
-    private @Nullable Boolean disableConsumerStats;
+    private Boolean disableConsumerStats;
     /**
      * @return Extra tags prefix. Defaults to aiven.
      * 
      */
-    private @Nullable String extraTagsPrefix;
+    private String extraTagsPrefix;
     /**
      * @return Number of separate instances to fetch kafka consumer statistics with. Example: `8`.
      * 
      */
-    private @Nullable Integer kafkaConsumerCheckInstances;
+    private Integer kafkaConsumerCheckInstances;
     /**
      * @return Number of seconds that datadog will wait to get consumer statistics from brokers. Example: `60`.
      * 
      */
-    private @Nullable Integer kafkaConsumerStatsTimeout;
+    private Integer kafkaConsumerStatsTimeout;
     /**
      * @return Maximum number of partition contexts to send. Example: `32000`.
      * 
      */
-    private @Nullable Integer maxPartitionContexts;
+    private Integer maxPartitionContexts;
     /**
-     * @return Enum: `ap1.datadoghq.com`, `ap2.datadoghq.com`, `datadoghq.com`, `datadoghq.eu`, `ddog-gov.com`, `us2.ddog-gov.com`, `us3.datadoghq.com`, `us5.datadoghq.com`. Datadog intake site. Defaults to datadoghq.com.
+     * @return Datadog intake site. Defaults to `datadoghq.com`. The possible values are `ap1.datadoghq.com`, `ap2.datadoghq.com`, `datadoghq.com`, `datadoghq.eu`, `ddog-gov.com`, `us2.ddog-gov.com`, `us3.datadoghq.com` and `us5.datadoghq.com`.
      * 
      */
-    private @Nullable String site;
+    private String site;
 
     private GetServiceIntegrationEndpointDatadogUserConfig() {}
     /**
@@ -76,43 +75,43 @@ public final class GetServiceIntegrationEndpointDatadogUserConfig {
      * @return Disable consumer group metrics.
      * 
      */
-    public Optional<Boolean> disableConsumerStats() {
-        return Optional.ofNullable(this.disableConsumerStats);
+    public Boolean disableConsumerStats() {
+        return this.disableConsumerStats;
     }
     /**
      * @return Extra tags prefix. Defaults to aiven.
      * 
      */
-    public Optional<String> extraTagsPrefix() {
-        return Optional.ofNullable(this.extraTagsPrefix);
+    public String extraTagsPrefix() {
+        return this.extraTagsPrefix;
     }
     /**
      * @return Number of separate instances to fetch kafka consumer statistics with. Example: `8`.
      * 
      */
-    public Optional<Integer> kafkaConsumerCheckInstances() {
-        return Optional.ofNullable(this.kafkaConsumerCheckInstances);
+    public Integer kafkaConsumerCheckInstances() {
+        return this.kafkaConsumerCheckInstances;
     }
     /**
      * @return Number of seconds that datadog will wait to get consumer statistics from brokers. Example: `60`.
      * 
      */
-    public Optional<Integer> kafkaConsumerStatsTimeout() {
-        return Optional.ofNullable(this.kafkaConsumerStatsTimeout);
+    public Integer kafkaConsumerStatsTimeout() {
+        return this.kafkaConsumerStatsTimeout;
     }
     /**
      * @return Maximum number of partition contexts to send. Example: `32000`.
      * 
      */
-    public Optional<Integer> maxPartitionContexts() {
-        return Optional.ofNullable(this.maxPartitionContexts);
+    public Integer maxPartitionContexts() {
+        return this.maxPartitionContexts;
     }
     /**
-     * @return Enum: `ap1.datadoghq.com`, `ap2.datadoghq.com`, `datadoghq.com`, `datadoghq.eu`, `ddog-gov.com`, `us2.ddog-gov.com`, `us3.datadoghq.com`, `us5.datadoghq.com`. Datadog intake site. Defaults to datadoghq.com.
+     * @return Datadog intake site. Defaults to `datadoghq.com`. The possible values are `ap1.datadoghq.com`, `ap2.datadoghq.com`, `datadoghq.com`, `datadoghq.eu`, `ddog-gov.com`, `us2.ddog-gov.com`, `us3.datadoghq.com` and `us5.datadoghq.com`.
      * 
      */
-    public Optional<String> site() {
-        return Optional.ofNullable(this.site);
+    public String site() {
+        return this.site;
     }
 
     public static Builder builder() {
@@ -126,12 +125,12 @@ public final class GetServiceIntegrationEndpointDatadogUserConfig {
     public static final class Builder {
         private String datadogApiKey;
         private @Nullable List<GetServiceIntegrationEndpointDatadogUserConfigDatadogTag> datadogTags;
-        private @Nullable Boolean disableConsumerStats;
-        private @Nullable String extraTagsPrefix;
-        private @Nullable Integer kafkaConsumerCheckInstances;
-        private @Nullable Integer kafkaConsumerStatsTimeout;
-        private @Nullable Integer maxPartitionContexts;
-        private @Nullable String site;
+        private Boolean disableConsumerStats;
+        private String extraTagsPrefix;
+        private Integer kafkaConsumerCheckInstances;
+        private Integer kafkaConsumerStatsTimeout;
+        private Integer maxPartitionContexts;
+        private String site;
         public Builder() {}
         public Builder(GetServiceIntegrationEndpointDatadogUserConfig defaults) {
     	      Objects.requireNonNull(defaults);
@@ -163,38 +162,50 @@ public final class GetServiceIntegrationEndpointDatadogUserConfig {
             return datadogTags(List.of(datadogTags));
         }
         @CustomType.Setter
-        public Builder disableConsumerStats(@Nullable Boolean disableConsumerStats) {
-
+        public Builder disableConsumerStats(Boolean disableConsumerStats) {
+            if (disableConsumerStats == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationEndpointDatadogUserConfig", "disableConsumerStats");
+            }
             this.disableConsumerStats = disableConsumerStats;
             return this;
         }
         @CustomType.Setter
-        public Builder extraTagsPrefix(@Nullable String extraTagsPrefix) {
-
+        public Builder extraTagsPrefix(String extraTagsPrefix) {
+            if (extraTagsPrefix == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationEndpointDatadogUserConfig", "extraTagsPrefix");
+            }
             this.extraTagsPrefix = extraTagsPrefix;
             return this;
         }
         @CustomType.Setter
-        public Builder kafkaConsumerCheckInstances(@Nullable Integer kafkaConsumerCheckInstances) {
-
+        public Builder kafkaConsumerCheckInstances(Integer kafkaConsumerCheckInstances) {
+            if (kafkaConsumerCheckInstances == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationEndpointDatadogUserConfig", "kafkaConsumerCheckInstances");
+            }
             this.kafkaConsumerCheckInstances = kafkaConsumerCheckInstances;
             return this;
         }
         @CustomType.Setter
-        public Builder kafkaConsumerStatsTimeout(@Nullable Integer kafkaConsumerStatsTimeout) {
-
+        public Builder kafkaConsumerStatsTimeout(Integer kafkaConsumerStatsTimeout) {
+            if (kafkaConsumerStatsTimeout == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationEndpointDatadogUserConfig", "kafkaConsumerStatsTimeout");
+            }
             this.kafkaConsumerStatsTimeout = kafkaConsumerStatsTimeout;
             return this;
         }
         @CustomType.Setter
-        public Builder maxPartitionContexts(@Nullable Integer maxPartitionContexts) {
-
+        public Builder maxPartitionContexts(Integer maxPartitionContexts) {
+            if (maxPartitionContexts == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationEndpointDatadogUserConfig", "maxPartitionContexts");
+            }
             this.maxPartitionContexts = maxPartitionContexts;
             return this;
         }
         @CustomType.Setter
-        public Builder site(@Nullable String site) {
-
+        public Builder site(String site) {
+            if (site == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationEndpointDatadogUserConfig", "site");
+            }
             this.site = site;
             return this;
         }

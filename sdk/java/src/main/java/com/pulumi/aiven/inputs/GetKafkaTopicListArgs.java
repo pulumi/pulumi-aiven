@@ -57,14 +57,14 @@ public final class GetKafkaTopicListArgs extends com.pulumi.resources.InvokeArgs
     }
 
     /**
-     * List of Kafka topics.
+     * List of Kafka topics
      * 
      */
     @Import(name="topics")
     private @Nullable Output<List<GetKafkaTopicListTopicArgs>> topics;
 
     /**
-     * @return List of Kafka topics.
+     * @return List of Kafka topics
      * 
      */
     public Optional<Output<List<GetKafkaTopicListTopicArgs>>> topics() {
@@ -150,7 +150,7 @@ public final class GetKafkaTopicListArgs extends com.pulumi.resources.InvokeArgs
         }
 
         /**
-         * @param topics List of Kafka topics.
+         * @param topics List of Kafka topics
          * 
          * @return builder
          * 
@@ -161,7 +161,7 @@ public final class GetKafkaTopicListArgs extends com.pulumi.resources.InvokeArgs
         }
 
         /**
-         * @param topics List of Kafka topics.
+         * @param topics List of Kafka topics
          * 
          * @return builder
          * 
@@ -171,7 +171,7 @@ public final class GetKafkaTopicListArgs extends com.pulumi.resources.InvokeArgs
         }
 
         /**
-         * @param topics List of Kafka topics.
+         * @param topics List of Kafka topics
          * 
          * @return builder
          * 

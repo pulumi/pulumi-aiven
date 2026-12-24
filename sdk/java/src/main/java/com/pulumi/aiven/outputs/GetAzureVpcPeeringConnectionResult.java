@@ -3,46 +3,64 @@
 
 package com.pulumi.aiven.outputs;
 
+import com.pulumi.aiven.outputs.GetAzureVpcPeeringConnectionTimeouts;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
+import javax.annotation.Nullable;
 
 @CustomType
 public final class GetAzureVpcPeeringConnectionResult {
     /**
-     * @return The ID of the Azure subscription in UUID4 format. Changing this property forces recreation of the resource.
+     * @return The ID of the Azure subscription in UUID4 format.
      * 
      */
     private String azureSubscriptionId;
     /**
-     * @return The provider-assigned unique ID for this managed resource.
+     * @return VPC peering connection creation timestamp. Re-creating a connection updates this timestamp even when its ID stays the same.
+     * 
+     */
+    private String createTime;
+    /**
+     * @return Resource ID composed as: `project/project_vpc_id/azure_subscription_id/vnet_name`.
      * 
      */
     private String id;
     /**
-     * @return The ID of the Azure app that is allowed to create a peering to the Azure Virtual Network (VNet) in UUID4 format. Changing this property forces recreation of the resource.
+     * @return Azure app registration id in UUID4 form that is allowed to create a peering to the peer vnet.
      * 
      */
     private String peerAzureAppId;
     /**
-     * @return The Azure tenant ID in UUID4 format. Changing this property forces recreation of the resource.
+     * @return Azure tenant id in UUID4 form.
      * 
      */
     private String peerAzureTenantId;
     /**
-     * @return The name of the Azure resource group associated with the VNet. Changing this property forces recreation of the resource.
+     * @return Azure resource group name of the peered VPC.
      * 
      */
     private String peerResourceGroup;
     /**
-     * @return The ID of the cloud provider for the peering connection.
+     * @return Legacy attribute retained for state compatibility. It is not populated by the Project VPC API.
      * 
      */
     private String peeringConnectionId;
     /**
-     * @return State of the peering connection
+     * @return The name of the project the Aiven VPC belongs to. The field is required with `projectVpcId`.
+     * 
+     */
+    private String project;
+    /**
+     * @return The ID of the Aiven VPC. The field is required with `project`. The field conflicts with `vpcId`.
+     * 
+     */
+    private String projectVpcId;
+    /**
+     * @return Project VPC peering connection state. The possible values are `ACTIVE`, `APPROVED`, `APPROVED_PEER_REQUESTED`, `DELETED`, `DELETED_BY_PEER`, `DELETING`, `ERROR`, `INVALID_SPECIFICATION`, `PENDING_PEER` and `REJECTED_BY_PEER`.
      * 
      */
     private String state;
@@ -51,62 +69,84 @@ public final class GetAzureVpcPeeringConnectionResult {
      * 
      */
     private Map<String,String> stateInfo;
+    private @Nullable GetAzureVpcPeeringConnectionTimeouts timeouts;
     /**
-     * @return The name of the Azure VNet. Changing this property forces recreation of the resource.
+     * @return The name of the Azure VNet.
      * 
      */
     private String vnetName;
     /**
-     * @return The ID of the Aiven VPC. Changing this property forces recreation of the resource.
+     * @return The ID of the Aiven VPC, in the `PROJECT/PROJECT_VPC_ID` format. Exactly one of the fields must be specified: `project` or `vpcId`.
      * 
      */
     private String vpcId;
 
     private GetAzureVpcPeeringConnectionResult() {}
     /**
-     * @return The ID of the Azure subscription in UUID4 format. Changing this property forces recreation of the resource.
+     * @return The ID of the Azure subscription in UUID4 format.
      * 
      */
     public String azureSubscriptionId() {
         return this.azureSubscriptionId;
     }
     /**
-     * @return The provider-assigned unique ID for this managed resource.
+     * @return VPC peering connection creation timestamp. Re-creating a connection updates this timestamp even when its ID stays the same.
+     * 
+     */
+    public String createTime() {
+        return this.createTime;
+    }
+    /**
+     * @return Resource ID composed as: `project/project_vpc_id/azure_subscription_id/vnet_name`.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The ID of the Azure app that is allowed to create a peering to the Azure Virtual Network (VNet) in UUID4 format. Changing this property forces recreation of the resource.
+     * @return Azure app registration id in UUID4 form that is allowed to create a peering to the peer vnet.
      * 
      */
     public String peerAzureAppId() {
         return this.peerAzureAppId;
     }
     /**
-     * @return The Azure tenant ID in UUID4 format. Changing this property forces recreation of the resource.
+     * @return Azure tenant id in UUID4 form.
      * 
      */
     public String peerAzureTenantId() {
         return this.peerAzureTenantId;
     }
     /**
-     * @return The name of the Azure resource group associated with the VNet. Changing this property forces recreation of the resource.
+     * @return Azure resource group name of the peered VPC.
      * 
      */
     public String peerResourceGroup() {
         return this.peerResourceGroup;
     }
     /**
-     * @return The ID of the cloud provider for the peering connection.
+     * @return Legacy attribute retained for state compatibility. It is not populated by the Project VPC API.
      * 
      */
     public String peeringConnectionId() {
         return this.peeringConnectionId;
     }
     /**
-     * @return State of the peering connection
+     * @return The name of the project the Aiven VPC belongs to. The field is required with `projectVpcId`.
+     * 
+     */
+    public String project() {
+        return this.project;
+    }
+    /**
+     * @return The ID of the Aiven VPC. The field is required with `project`. The field conflicts with `vpcId`.
+     * 
+     */
+    public String projectVpcId() {
+        return this.projectVpcId;
+    }
+    /**
+     * @return Project VPC peering connection state. The possible values are `ACTIVE`, `APPROVED`, `APPROVED_PEER_REQUESTED`, `DELETED`, `DELETED_BY_PEER`, `DELETING`, `ERROR`, `INVALID_SPECIFICATION`, `PENDING_PEER` and `REJECTED_BY_PEER`.
      * 
      */
     public String state() {
@@ -119,15 +159,18 @@ public final class GetAzureVpcPeeringConnectionResult {
     public Map<String,String> stateInfo() {
         return this.stateInfo;
     }
+    public Optional<GetAzureVpcPeeringConnectionTimeouts> timeouts() {
+        return Optional.ofNullable(this.timeouts);
+    }
     /**
-     * @return The name of the Azure VNet. Changing this property forces recreation of the resource.
+     * @return The name of the Azure VNet.
      * 
      */
     public String vnetName() {
         return this.vnetName;
     }
     /**
-     * @return The ID of the Aiven VPC. Changing this property forces recreation of the resource.
+     * @return The ID of the Aiven VPC, in the `PROJECT/PROJECT_VPC_ID` format. Exactly one of the fields must be specified: `project` or `vpcId`.
      * 
      */
     public String vpcId() {
@@ -144,26 +187,34 @@ public final class GetAzureVpcPeeringConnectionResult {
     @CustomType.Builder
     public static final class Builder {
         private String azureSubscriptionId;
+        private String createTime;
         private String id;
         private String peerAzureAppId;
         private String peerAzureTenantId;
         private String peerResourceGroup;
         private String peeringConnectionId;
+        private String project;
+        private String projectVpcId;
         private String state;
         private Map<String,String> stateInfo;
+        private @Nullable GetAzureVpcPeeringConnectionTimeouts timeouts;
         private String vnetName;
         private String vpcId;
         public Builder() {}
         public Builder(GetAzureVpcPeeringConnectionResult defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.azureSubscriptionId = defaults.azureSubscriptionId;
+    	      this.createTime = defaults.createTime;
     	      this.id = defaults.id;
     	      this.peerAzureAppId = defaults.peerAzureAppId;
     	      this.peerAzureTenantId = defaults.peerAzureTenantId;
     	      this.peerResourceGroup = defaults.peerResourceGroup;
     	      this.peeringConnectionId = defaults.peeringConnectionId;
+    	      this.project = defaults.project;
+    	      this.projectVpcId = defaults.projectVpcId;
     	      this.state = defaults.state;
     	      this.stateInfo = defaults.stateInfo;
+    	      this.timeouts = defaults.timeouts;
     	      this.vnetName = defaults.vnetName;
     	      this.vpcId = defaults.vpcId;
         }
@@ -174,6 +225,14 @@ public final class GetAzureVpcPeeringConnectionResult {
               throw new MissingRequiredPropertyException("GetAzureVpcPeeringConnectionResult", "azureSubscriptionId");
             }
             this.azureSubscriptionId = azureSubscriptionId;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder createTime(String createTime) {
+            if (createTime == null) {
+              throw new MissingRequiredPropertyException("GetAzureVpcPeeringConnectionResult", "createTime");
+            }
+            this.createTime = createTime;
             return this;
         }
         @CustomType.Setter
@@ -217,6 +276,22 @@ public final class GetAzureVpcPeeringConnectionResult {
             return this;
         }
         @CustomType.Setter
+        public Builder project(String project) {
+            if (project == null) {
+              throw new MissingRequiredPropertyException("GetAzureVpcPeeringConnectionResult", "project");
+            }
+            this.project = project;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder projectVpcId(String projectVpcId) {
+            if (projectVpcId == null) {
+              throw new MissingRequiredPropertyException("GetAzureVpcPeeringConnectionResult", "projectVpcId");
+            }
+            this.projectVpcId = projectVpcId;
+            return this;
+        }
+        @CustomType.Setter
         public Builder state(String state) {
             if (state == null) {
               throw new MissingRequiredPropertyException("GetAzureVpcPeeringConnectionResult", "state");
@@ -230,6 +305,12 @@ public final class GetAzureVpcPeeringConnectionResult {
               throw new MissingRequiredPropertyException("GetAzureVpcPeeringConnectionResult", "stateInfo");
             }
             this.stateInfo = stateInfo;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder timeouts(@Nullable GetAzureVpcPeeringConnectionTimeouts timeouts) {
+
+            this.timeouts = timeouts;
             return this;
         }
         @CustomType.Setter
@@ -251,13 +332,17 @@ public final class GetAzureVpcPeeringConnectionResult {
         public GetAzureVpcPeeringConnectionResult build() {
             final var _resultValue = new GetAzureVpcPeeringConnectionResult();
             _resultValue.azureSubscriptionId = azureSubscriptionId;
+            _resultValue.createTime = createTime;
             _resultValue.id = id;
             _resultValue.peerAzureAppId = peerAzureAppId;
             _resultValue.peerAzureTenantId = peerAzureTenantId;
             _resultValue.peerResourceGroup = peerResourceGroup;
             _resultValue.peeringConnectionId = peeringConnectionId;
+            _resultValue.project = project;
+            _resultValue.projectVpcId = projectVpcId;
             _resultValue.state = state;
             _resultValue.stateInfo = stateInfo;
+            _resultValue.timeouts = timeouts;
             _resultValue.vnetName = vnetName;
             _resultValue.vpcId = vpcId;
             return _resultValue;

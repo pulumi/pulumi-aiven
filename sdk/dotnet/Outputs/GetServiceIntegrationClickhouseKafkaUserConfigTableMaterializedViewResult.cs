@@ -14,33 +14,33 @@ namespace Pulumi.Aiven.Outputs
     public sealed class GetServiceIntegrationClickhouseKafkaUserConfigTableMaterializedViewResult
     {
         /// <summary>
-        /// The database to create the materialized view in. Must not be the Kafka integration database as it is not replicated and may be dropped. Default: `Default`.
+        /// The database to create the materialized view in. Must not be the Kafka integration database as it is not replicated and may be dropped. The default value is `Default`.
         /// </summary>
-        public readonly string? DatabaseName;
+        public readonly string DatabaseName;
         /// <summary>
-        /// Enum: `AggregatingMergeTree`, `CollapsingMergeTree`, `MergeTree`, `ReplacingMergeTree`, `SummingMergeTree`, `VersionedCollapsingMergeTree`. The MergeTree-family engine for the materialized view's target table. Default: `MergeTree`.
+        /// The MergeTree-family engine for the materialized view's target table. The possible values are `AggregatingMergeTree`, `CollapsingMergeTree`, `MergeTree`, `ReplacingMergeTree`, `SummingMergeTree` and `VersionedCollapsingMergeTree`. The default value is `MergeTree`.
         /// </summary>
-        public readonly string? Engine;
+        public readonly string Engine;
         /// <summary>
         /// Column names passed as engine arguments, e.g. the sign column for CollapsingMergeTree or the sign and version columns for VersionedCollapsingMergeTree.
         /// </summary>
         public readonly ImmutableArray<string> EngineParams;
         /// <summary>
-        /// Number of days after which data is moved from local disk to remote storage (tiered storage). Must be specified together with ttl_column. Example: `7`.
+        /// Number of days after which data is moved from local disk to remote storage (tiered storage). Must be specified together with `TtlColumn`. Example: `7`.
         /// </summary>
-        public readonly int? LocalDiskTtlDays;
+        public readonly int LocalDiskTtlDays;
         /// <summary>
         /// Columns for the ORDER BY clause of the target table. Determines the sort order and primary index.
         /// </summary>
         public readonly ImmutableArray<string> OrderBies;
         /// <summary>
-        /// Date or DateTime column used for both row deletion TTL and local disk tiered storage TTL. Must be specified when TtlDays or LocalDiskTtlDays is set. Example: `CreatedAt`.
+        /// Date or DateTime column used for both row deletion TTL and local disk tiered storage TTL. Must be specified when `TtlDays` or `LocalDiskTtlDays` is set. Example: `CreatedAt`.
         /// </summary>
-        public readonly string? TtlColumn;
+        public readonly string TtlColumn;
         /// <summary>
-        /// Number of days after which rows are deleted, calculated from the TTL column value. Must be specified together with ttl_column. Example: `30`.
+        /// Number of days after which rows are deleted, calculated from the TTL column value. Must be specified together with `TtlColumn`. Example: `30`.
         /// </summary>
-        public readonly int? TtlDays;
+        public readonly int TtlDays;
         /// <summary>
         /// The name of the materialized view to create. Example: `EventsMv`.
         /// </summary>
@@ -48,19 +48,19 @@ namespace Pulumi.Aiven.Outputs
 
         [OutputConstructor]
         private GetServiceIntegrationClickhouseKafkaUserConfigTableMaterializedViewResult(
-            string? databaseName,
+            string databaseName,
 
-            string? engine,
+            string engine,
 
             ImmutableArray<string> engineParams,
 
-            int? localDiskTtlDays,
+            int localDiskTtlDays,
 
             ImmutableArray<string> orderBies,
 
-            string? ttlColumn,
+            string ttlColumn,
 
-            int? ttlDays,
+            int ttlDays,
 
             string viewName)
         {

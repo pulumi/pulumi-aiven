@@ -308,14 +308,14 @@ public final class ClickhouseClickhouseUserConfigArgs extends com.pulumi.resourc
     }
 
     /**
-     * The percentage of free disk space required on local storage before data is moved to object storage. A value of 0.2 means data is moved when local storage has less than 20% free space. Default: `0.2`.
+     * The percentage of free disk space required on local storage before data is moved to object storage. A value of `0.2` means data is moved when local storage has less than 20% free space. Default: `0.2`.
      * 
      */
     @Import(name="tieredStorageMoveFactor")
     private @Nullable Output<Double> tieredStorageMoveFactor;
 
     /**
-     * @return The percentage of free disk space required on local storage before data is moved to object storage. A value of 0.2 means data is moved when local storage has less than 20% free space. Default: `0.2`.
+     * @return The percentage of free disk space required on local storage before data is moved to object storage. A value of `0.2` means data is moved when local storage has less than 20% free space. Default: `0.2`.
      * 
      */
     public Optional<Output<Double>> tieredStorageMoveFactor() {
@@ -788,7 +788,7 @@ public final class ClickhouseClickhouseUserConfigArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param tieredStorageMoveFactor The percentage of free disk space required on local storage before data is moved to object storage. A value of 0.2 means data is moved when local storage has less than 20% free space. Default: `0.2`.
+         * @param tieredStorageMoveFactor The percentage of free disk space required on local storage before data is moved to object storage. A value of `0.2` means data is moved when local storage has less than 20% free space. Default: `0.2`.
          * 
          * @return builder
          * 
@@ -799,7 +799,7 @@ public final class ClickhouseClickhouseUserConfigArgs extends com.pulumi.resourc
         }
 
         /**
-         * @param tieredStorageMoveFactor The percentage of free disk space required on local storage before data is moved to object storage. A value of 0.2 means data is moved when local storage has less than 20% free space. Default: `0.2`.
+         * @param tieredStorageMoveFactor The percentage of free disk space required on local storage before data is moved to object storage. A value of `0.2` means data is moved when local storage has less than 20% free space. Default: `0.2`.
          * 
          * @return builder
          * 

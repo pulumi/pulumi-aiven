@@ -23,14 +23,14 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableArgs extends 
     public static final ServiceIntegrationClickhouseKafkaUserConfigTableArgs Empty = new ServiceIntegrationClickhouseKafkaUserConfigTableArgs();
 
     /**
-     * Enum: `beginning`, `earliest`, `end`, `largest`, `latest`, `smallest`. Determines where to start reading from Kafka when no offset is stored or the stored offset is out of range. `earliest` starts from the beginning, `latest` starts from the end. Default: `earliest`.
+     * Determines where to start reading from Kafka when no offset is stored or the stored offset is out of range. `earliest` starts from the beginning, `latest` starts from the end. The possible values are `beginning`, `earliest`, `end`, `largest`, `latest` and `smallest`. The default value is `earliest`.
      * 
      */
     @Import(name="autoOffsetReset")
     private @Nullable Output<String> autoOffsetReset;
 
     /**
-     * @return Enum: `beginning`, `earliest`, `end`, `largest`, `latest`, `smallest`. Determines where to start reading from Kafka when no offset is stored or the stored offset is out of range. `earliest` starts from the beginning, `latest` starts from the end. Default: `earliest`.
+     * @return Determines where to start reading from Kafka when no offset is stored or the stored offset is out of range. `earliest` starts from the beginning, `latest` starts from the end. The possible values are `beginning`, `earliest`, `end`, `largest`, `latest` and `smallest`. The default value is `earliest`.
      * 
      */
     public Optional<Output<String>> autoOffsetReset() {
@@ -38,14 +38,14 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableArgs extends 
     }
 
     /**
-     * When set to a non-zero value and there are no committed offsets, the consumer starts from the offset corresponding to (now - auto*offset*reset*by*duration*ms). This overrides auto*offset_reset when set. Requires ClickHouse &gt;= 25.8. Default: `0`.
+     * When set to a non-zero value and there are no committed offsets, the consumer starts from the offset corresponding to (now - `autoOffsetResetByDurationMs`). This overrides `autoOffsetReset` when set. Requires ClickHouse &gt;= `25.8`. Maximum value: `2147483647`. The default value is `0`.
      * 
      */
     @Import(name="autoOffsetResetByDurationMs")
     private @Nullable Output<Integer> autoOffsetResetByDurationMs;
 
     /**
-     * @return When set to a non-zero value and there are no committed offsets, the consumer starts from the offset corresponding to (now - auto*offset*reset*by*duration*ms). This overrides auto*offset_reset when set. Requires ClickHouse &gt;= 25.8. Default: `0`.
+     * @return When set to a non-zero value and there are no committed offsets, the consumer starts from the offset corresponding to (now - `autoOffsetResetByDurationMs`). This overrides `autoOffsetReset` when set. Requires ClickHouse &gt;= `25.8`. Maximum value: `2147483647`. The default value is `0`.
      * 
      */
     public Optional<Output<Integer>> autoOffsetResetByDurationMs() {
@@ -68,14 +68,14 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableArgs extends 
     }
 
     /**
-     * Enum: `Avro`, `AvroConfluent`, `CSV`, `JSONAsString`, `JSONCompactEachRow`, `JSONCompactStringsEachRow`, `JSONEachRow`, `JSONStringsEachRow`, `MsgPack`, `Parquet`, `RawBLOB`, `TSKV`, `TSV`, `TabSeparated`. The format of the messages in the Kafka topics. Determines how ClickHouse parses and serializes the data (e.g., JSON, CSV, Avro). Default: `JSONEachRow`.
+     * The format of the messages in the Kafka topics. Determines how ClickHouse parses and serializes the data (e.g., JSON, CSV, Avro). The possible values are `Avro`, `AvroConfluent`, `CSV`, `JSONAsString`, `JSONCompactEachRow`, `JSONCompactStringsEachRow`, `JSONEachRow`, `JSONStringsEachRow`, `MsgPack`, `Parquet`, `RawBLOB`, `TSKV`, `TSV` and `TabSeparated`. The default value is `JSONEachRow`.
      * 
      */
     @Import(name="dataFormat", required=true)
     private Output<String> dataFormat;
 
     /**
-     * @return Enum: `Avro`, `AvroConfluent`, `CSV`, `JSONAsString`, `JSONCompactEachRow`, `JSONCompactStringsEachRow`, `JSONEachRow`, `JSONStringsEachRow`, `MsgPack`, `Parquet`, `RawBLOB`, `TSKV`, `TSV`, `TabSeparated`. The format of the messages in the Kafka topics. Determines how ClickHouse parses and serializes the data (e.g., JSON, CSV, Avro). Default: `JSONEachRow`.
+     * @return The format of the messages in the Kafka topics. Determines how ClickHouse parses and serializes the data (e.g., JSON, CSV, Avro). The possible values are `Avro`, `AvroConfluent`, `CSV`, `JSONAsString`, `JSONCompactEachRow`, `JSONCompactStringsEachRow`, `JSONEachRow`, `JSONStringsEachRow`, `MsgPack`, `Parquet`, `RawBLOB`, `TSKV`, `TSV` and `TabSeparated`. The default value is `JSONEachRow`.
      * 
      */
     public Output<String> dataFormat() {
@@ -83,14 +83,14 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableArgs extends 
     }
 
     /**
-     * Enum: `basic`, `bestEffort`, `bestEffortUs`. Specifies how ClickHouse should parse DateTime values from text-based input formats. `basic` uses simple parsing, `bestEffort` attempts more flexible parsing. Default: `basic`.
+     * Specifies how ClickHouse should parse DateTime values from text-based input formats. `basic` uses simple parsing, `bestEffort` attempts more flexible parsing. The possible values are `basic`, `bestEffort` and `bestEffortUs`. The default value is `basic`.
      * 
      */
     @Import(name="dateTimeInputFormat")
     private @Nullable Output<String> dateTimeInputFormat;
 
     /**
-     * @return Enum: `basic`, `bestEffort`, `bestEffortUs`. Specifies how ClickHouse should parse DateTime values from text-based input formats. `basic` uses simple parsing, `bestEffort` attempts more flexible parsing. Default: `basic`.
+     * @return Specifies how ClickHouse should parse DateTime values from text-based input formats. `basic` uses simple parsing, `bestEffort` attempts more flexible parsing. The possible values are `basic`, `bestEffort` and `bestEffortUs`. The default value is `basic`.
      * 
      */
     public Optional<Output<String>> dateTimeInputFormat() {
@@ -98,14 +98,14 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableArgs extends 
     }
 
     /**
-     * The Kafka consumer group name. Multiple consumers with the same group name will share the workload and maintain offset positions. Default: `clickhouse`.
+     * The Kafka consumer group name. Multiple consumers with the same group name will share the workload and maintain offset positions. Length must be between `1` and `249`. The default value is `clickhouse`.
      * 
      */
     @Import(name="groupName", required=true)
     private Output<String> groupName;
 
     /**
-     * @return The Kafka consumer group name. Multiple consumers with the same group name will share the workload and maintain offset positions. Default: `clickhouse`.
+     * @return The Kafka consumer group name. Multiple consumers with the same group name will share the workload and maintain offset positions. Length must be between `1` and `249`. The default value is `clickhouse`.
      * 
      */
     public Output<String> groupName() {
@@ -113,14 +113,14 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableArgs extends 
     }
 
     /**
-     * Enum: `deadLetterQueue`, `default`, `stream`. Defines how ClickHouse should handle errors when processing Kafka messages. `default` stops on errors, `stream` continues processing and logs errors, `deadLetterQueue` saves error data to system.dead*letter*queue (requires ClickHouse 25.8+). Default: `default`.
+     * Defines how ClickHouse should handle errors when processing Kafka messages. `default` stops on errors, `stream` continues processing and logs errors, `deadLetterQueue` saves error data to `system.dead_letter_queue` (requires ClickHouse 25.8+). The possible values are `deadLetterQueue`, `default` and `stream`. The default value is `default`.
      * 
      */
     @Import(name="handleErrorMode")
     private @Nullable Output<String> handleErrorMode;
 
     /**
-     * @return Enum: `deadLetterQueue`, `default`, `stream`. Defines how ClickHouse should handle errors when processing Kafka messages. `default` stops on errors, `stream` continues processing and logs errors, `deadLetterQueue` saves error data to system.dead*letter*queue (requires ClickHouse 25.8+). Default: `default`.
+     * @return Defines how ClickHouse should handle errors when processing Kafka messages. `default` stops on errors, `stream` continues processing and logs errors, `deadLetterQueue` saves error data to `system.dead_letter_queue` (requires ClickHouse 25.8+). The possible values are `deadLetterQueue`, `default` and `stream`. The default value is `default`.
      * 
      */
     public Optional<Output<String>> handleErrorMode() {
@@ -143,14 +143,14 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableArgs extends 
     }
 
     /**
-     * Maximum number of rows to collect before flushing data between Kafka and ClickHouse. Default: `0`.
+     * Maximum number of rows to collect before flushing data between Kafka and ClickHouse. Maximum value: `1000000000`. The default value is `0`.
      * 
      */
     @Import(name="maxBlockSize")
     private @Nullable Output<Integer> maxBlockSize;
 
     /**
-     * @return Maximum number of rows to collect before flushing data between Kafka and ClickHouse. Default: `0`.
+     * @return Maximum number of rows to collect before flushing data between Kafka and ClickHouse. Maximum value: `1000000000`. The default value is `0`.
      * 
      */
     public Optional<Output<Integer>> maxBlockSize() {
@@ -158,14 +158,14 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableArgs extends 
     }
 
     /**
-     * Maximum number of rows that can be processed from a single Kafka message for row-based formats. Useful for controlling memory usage. Default: `1`.
+     * Maximum number of rows that can be processed from a single Kafka message for row-based formats. Useful for controlling memory usage. Value must be between `1` and `1000000000`. The default value is `1`.
      * 
      */
     @Import(name="maxRowsPerMessage")
     private @Nullable Output<Integer> maxRowsPerMessage;
 
     /**
-     * @return Maximum number of rows that can be processed from a single Kafka message for row-based formats. Useful for controlling memory usage. Default: `1`.
+     * @return Maximum number of rows that can be processed from a single Kafka message for row-based formats. Useful for controlling memory usage. Value must be between `1` and `1000000000`. The default value is `1`.
      * 
      */
     public Optional<Output<Integer>> maxRowsPerMessage() {
@@ -173,14 +173,14 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableArgs extends 
     }
 
     /**
-     * The name of the ClickHouse table to be created. This table can consume data from and write data to the specified Kafka topics. Example: `events`.
+     * The name of the ClickHouse table to be created. This table can consume data from and write data to the specified Kafka topics. Length must be between `1` and `40`. Example: `events`.
      * 
      */
     @Import(name="name", required=true)
     private Output<String> name;
 
     /**
-     * @return The name of the ClickHouse table to be created. This table can consume data from and write data to the specified Kafka topics. Example: `events`.
+     * @return The name of the ClickHouse table to be created. This table can consume data from and write data to the specified Kafka topics. Length must be between `1` and `40`. Example: `events`.
      * 
      */
     public Output<String> name() {
@@ -188,14 +188,14 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableArgs extends 
     }
 
     /**
-     * Number of Kafka consumers to run per table per replica. Increasing this can improve throughput but may increase resource usage. Default: `1`.
+     * Number of Kafka consumers to run per table per replica. Increasing this can improve throughput but may increase resource usage. Value must be between `1` and `10`. The default value is `1`.
      * 
      */
     @Import(name="numConsumers")
     private @Nullable Output<Integer> numConsumers;
 
     /**
-     * @return Number of Kafka consumers to run per table per replica. Increasing this can improve throughput but may increase resource usage. Default: `1`.
+     * @return Number of Kafka consumers to run per table per replica. Increasing this can improve throughput but may increase resource usage. Value must be between `1` and `10`. The default value is `1`.
      * 
      */
     public Optional<Output<Integer>> numConsumers() {
@@ -203,14 +203,14 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableArgs extends 
     }
 
     /**
-     * Maximum number of messages to fetch in a single Kafka poll operation for reading. Default: `0`.
+     * Maximum number of messages to fetch in a single Kafka poll operation for reading. Maximum value: `1000000000`. The default value is `0`.
      * 
      */
     @Import(name="pollMaxBatchSize")
     private @Nullable Output<Integer> pollMaxBatchSize;
 
     /**
-     * @return Maximum number of messages to fetch in a single Kafka poll operation for reading. Default: `0`.
+     * @return Maximum number of messages to fetch in a single Kafka poll operation for reading. Maximum value: `1000000000`. The default value is `0`.
      * 
      */
     public Optional<Output<Integer>> pollMaxBatchSize() {
@@ -218,14 +218,14 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableArgs extends 
     }
 
     /**
-     * Timeout in milliseconds for a single poll from Kafka. Takes the value of the stream*flush*interval_ms server setting by default (500ms). Default: `0`.
+     * Timeout in milliseconds for a single poll from Kafka. Takes the value of the `streamFlushIntervalMs` server setting by default (500ms). Maximum value: `30000`. The default value is `0`.
      * 
      */
     @Import(name="pollMaxTimeoutMs")
     private @Nullable Output<Integer> pollMaxTimeoutMs;
 
     /**
-     * @return Timeout in milliseconds for a single poll from Kafka. Takes the value of the stream*flush*interval_ms server setting by default (500ms). Default: `0`.
+     * @return Timeout in milliseconds for a single poll from Kafka. Takes the value of the `streamFlushIntervalMs` server setting by default (500ms). Maximum value: `30000`. The default value is `0`.
      * 
      */
     public Optional<Output<Integer>> pollMaxTimeoutMs() {
@@ -233,14 +233,14 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableArgs extends 
     }
 
     /**
-     * The maximum number of messages in a batch sent to Kafka. If the number of messages exceeds this value, the batch is sent. Default: `10000`.
+     * The maximum number of messages in a batch sent to Kafka. If the number of messages exceeds this value, the batch is sent. Value must be between `1` and `1000000`. The default value is `10000`.
      * 
      */
     @Import(name="producerBatchNumMessages")
     private @Nullable Output<Integer> producerBatchNumMessages;
 
     /**
-     * @return The maximum number of messages in a batch sent to Kafka. If the number of messages exceeds this value, the batch is sent. Default: `10000`.
+     * @return The maximum number of messages in a batch sent to Kafka. If the number of messages exceeds this value, the batch is sent. Value must be between `1` and `1000000`. The default value is `10000`.
      * 
      */
     public Optional<Output<Integer>> producerBatchNumMessages() {
@@ -248,14 +248,14 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableArgs extends 
     }
 
     /**
-     * The maximum size in bytes of a batch of messages sent to Kafka. If the batch size is exceeded, the batch is sent.
+     * The maximum size in bytes of a batch of messages sent to Kafka. If the batch size is exceeded, the batch is sent. Maximum value: `2147483647`. The default value is `1000000`.
      * 
      */
     @Import(name="producerBatchSize")
     private @Nullable Output<Integer> producerBatchSize;
 
     /**
-     * @return The maximum size in bytes of a batch of messages sent to Kafka. If the batch size is exceeded, the batch is sent.
+     * @return The maximum size in bytes of a batch of messages sent to Kafka. If the batch size is exceeded, the batch is sent. Maximum value: `2147483647`. The default value is `1000000`.
      * 
      */
     public Optional<Output<Integer>> producerBatchSize() {
@@ -263,14 +263,14 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableArgs extends 
     }
 
     /**
-     * Enum: `gzip`, `lz4`, `none`, `snappy`, `zstd`. The compression codec to use when sending a batch of messages to Kafka. Default: `none`.
+     * The compression codec to use when sending a batch of messages to Kafka. The possible values are `gzip`, `lz4`, `none`, `snappy` and `zstd`. The default value is `none`.
      * 
      */
     @Import(name="producerCompressionCodec")
     private @Nullable Output<String> producerCompressionCodec;
 
     /**
-     * @return Enum: `gzip`, `lz4`, `none`, `snappy`, `zstd`. The compression codec to use when sending a batch of messages to Kafka. Default: `none`.
+     * @return The compression codec to use when sending a batch of messages to Kafka. The possible values are `gzip`, `lz4`, `none`, `snappy` and `zstd`. The default value is `none`.
      * 
      */
     public Optional<Output<String>> producerCompressionCodec() {
@@ -278,14 +278,14 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableArgs extends 
     }
 
     /**
-     * The compression level to use when sending a batch of messages to Kafka. Usable range is algorithm-dependent: [0-9] for gzip; [0-12] for lz4; only 0 for snappy; -1 = codec-dependent default compression level. Default: `-1`.
+     * The compression level to use when sending a batch of messages to Kafka. Usable range is algorithm-dependent: [0-9] for gzip; [0-12] for lz4; only 0 for snappy; `-1` = codec-dependent default compression level. Maximum value: `12`. The default value is `-1`.
      * 
      */
     @Import(name="producerCompressionLevel")
     private @Nullable Output<Integer> producerCompressionLevel;
 
     /**
-     * @return The compression level to use when sending a batch of messages to Kafka. Usable range is algorithm-dependent: [0-9] for gzip; [0-12] for lz4; only 0 for snappy; -1 = codec-dependent default compression level. Default: `-1`.
+     * @return The compression level to use when sending a batch of messages to Kafka. Usable range is algorithm-dependent: [0-9] for gzip; [0-12] for lz4; only 0 for snappy; `-1` = codec-dependent default compression level. Maximum value: `12`. The default value is `-1`.
      * 
      */
     public Optional<Output<Integer>> producerCompressionLevel() {
@@ -293,14 +293,14 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableArgs extends 
     }
 
     /**
-     * The time in milliseconds to wait for additional messages before sending a batch. If the time is exceeded, the batch is sent. Default: `5`.
+     * The time in milliseconds to wait for additional messages before sending a batch. If the time is exceeded, the batch is sent. Maximum value: `900000`. The default value is `5`.
      * 
      */
     @Import(name="producerLingerMs")
     private @Nullable Output<Integer> producerLingerMs;
 
     /**
-     * @return The time in milliseconds to wait for additional messages before sending a batch. If the time is exceeded, the batch is sent. Default: `5`.
+     * @return The time in milliseconds to wait for additional messages before sending a batch. If the time is exceeded, the batch is sent. Maximum value: `900000`. The default value is `5`.
      * 
      */
     public Optional<Output<Integer>> producerLingerMs() {
@@ -308,14 +308,14 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableArgs extends 
     }
 
     /**
-     * The maximum size of the buffer in kilobytes before sending.
+     * The maximum size of the buffer in kilobytes before sending. Maximum value: `2147483647`. The default value is `1048576`.
      * 
      */
     @Import(name="producerQueueBufferingMaxKbytes")
     private @Nullable Output<Integer> producerQueueBufferingMaxKbytes;
 
     /**
-     * @return The maximum size of the buffer in kilobytes before sending.
+     * @return The maximum size of the buffer in kilobytes before sending. Maximum value: `2147483647`. The default value is `1048576`.
      * 
      */
     public Optional<Output<Integer>> producerQueueBufferingMaxKbytes() {
@@ -323,14 +323,14 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableArgs extends 
     }
 
     /**
-     * The maximum number of messages to buffer before sending. Default: `100000`.
+     * The maximum number of messages to buffer before sending. Maximum value: `2147483647`. The default value is `100000`.
      * 
      */
     @Import(name="producerQueueBufferingMaxMessages")
     private @Nullable Output<Integer> producerQueueBufferingMaxMessages;
 
     /**
-     * @return The maximum number of messages to buffer before sending. Default: `100000`.
+     * @return The maximum number of messages to buffer before sending. Maximum value: `2147483647`. The default value is `100000`.
      * 
      */
     public Optional<Output<Integer>> producerQueueBufferingMaxMessages() {
@@ -338,14 +338,14 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableArgs extends 
     }
 
     /**
-     * The number of acknowledgements the leader broker must receive from ISR brokers before responding to the request: 0=Broker does not send any response/ack to client, -1 will block until message is committed by all in sync replicas (ISRs). Default: `-1`.
+     * The number of acknowledgements the leader broker must receive from ISR brokers before responding to the request: 0=Broker does not send any response/ack to client, `-1` will block until message is committed by all in sync replicas (ISRs). Maximum value: `1000`. The default value is `-1`.
      * 
      */
     @Import(name="producerRequestRequiredAcks")
     private @Nullable Output<Integer> producerRequestRequiredAcks;
 
     /**
-     * @return The number of acknowledgements the leader broker must receive from ISR brokers before responding to the request: 0=Broker does not send any response/ack to client, -1 will block until message is committed by all in sync replicas (ISRs). Default: `-1`.
+     * @return The number of acknowledgements the leader broker must receive from ISR brokers before responding to the request: 0=Broker does not send any response/ack to client, `-1` will block until message is committed by all in sync replicas (ISRs). Maximum value: `1000`. The default value is `-1`.
      * 
      */
     public Optional<Output<Integer>> producerRequestRequiredAcks() {
@@ -353,14 +353,14 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableArgs extends 
     }
 
     /**
-     * Number of broken messages to skip before stopping processing when reading from Kafka. Useful for handling corrupted data without failing the entire integration. Default: `0`.
+     * Number of broken messages to skip before stopping processing when reading from Kafka. Useful for handling corrupted data without failing the entire integration. Maximum value: `1000000000`. The default value is `0`.
      * 
      */
     @Import(name="skipBrokenMessages")
     private @Nullable Output<Integer> skipBrokenMessages;
 
     /**
-     * @return Number of broken messages to skip before stopping processing when reading from Kafka. Useful for handling corrupted data without failing the entire integration. Default: `0`.
+     * @return Number of broken messages to skip before stopping processing when reading from Kafka. Useful for handling corrupted data without failing the entire integration. Maximum value: `1000000000`. The default value is `0`.
      * 
      */
     public Optional<Output<Integer>> skipBrokenMessages() {
@@ -368,14 +368,14 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableArgs extends 
     }
 
     /**
-     * When enabled, each consumer runs in its own thread, providing better isolation and potentially better performance for high-throughput scenarios. Default: `false`.
+     * When enabled, each consumer runs in its own thread, providing better isolation and potentially better performance for high-throughput scenarios. The default value is `false`.
      * 
      */
     @Import(name="threadPerConsumer")
     private @Nullable Output<Boolean> threadPerConsumer;
 
     /**
-     * @return When enabled, each consumer runs in its own thread, providing better isolation and potentially better performance for high-throughput scenarios. Default: `false`.
+     * @return When enabled, each consumer runs in its own thread, providing better isolation and potentially better performance for high-throughput scenarios. The default value is `false`.
      * 
      */
     public Optional<Output<Boolean>> threadPerConsumer() {
@@ -446,7 +446,7 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableArgs extends 
         }
 
         /**
-         * @param autoOffsetReset Enum: `beginning`, `earliest`, `end`, `largest`, `latest`, `smallest`. Determines where to start reading from Kafka when no offset is stored or the stored offset is out of range. `earliest` starts from the beginning, `latest` starts from the end. Default: `earliest`.
+         * @param autoOffsetReset Determines where to start reading from Kafka when no offset is stored or the stored offset is out of range. `earliest` starts from the beginning, `latest` starts from the end. The possible values are `beginning`, `earliest`, `end`, `largest`, `latest` and `smallest`. The default value is `earliest`.
          * 
          * @return builder
          * 
@@ -457,7 +457,7 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableArgs extends 
         }
 
         /**
-         * @param autoOffsetReset Enum: `beginning`, `earliest`, `end`, `largest`, `latest`, `smallest`. Determines where to start reading from Kafka when no offset is stored or the stored offset is out of range. `earliest` starts from the beginning, `latest` starts from the end. Default: `earliest`.
+         * @param autoOffsetReset Determines where to start reading from Kafka when no offset is stored or the stored offset is out of range. `earliest` starts from the beginning, `latest` starts from the end. The possible values are `beginning`, `earliest`, `end`, `largest`, `latest` and `smallest`. The default value is `earliest`.
          * 
          * @return builder
          * 
@@ -467,7 +467,7 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableArgs extends 
         }
 
         /**
-         * @param autoOffsetResetByDurationMs When set to a non-zero value and there are no committed offsets, the consumer starts from the offset corresponding to (now - auto*offset*reset*by*duration*ms). This overrides auto*offset_reset when set. Requires ClickHouse &gt;= 25.8. Default: `0`.
+         * @param autoOffsetResetByDurationMs When set to a non-zero value and there are no committed offsets, the consumer starts from the offset corresponding to (now - `autoOffsetResetByDurationMs`). This overrides `autoOffsetReset` when set. Requires ClickHouse &gt;= `25.8`. Maximum value: `2147483647`. The default value is `0`.
          * 
          * @return builder
          * 
@@ -478,7 +478,7 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableArgs extends 
         }
 
         /**
-         * @param autoOffsetResetByDurationMs When set to a non-zero value and there are no committed offsets, the consumer starts from the offset corresponding to (now - auto*offset*reset*by*duration*ms). This overrides auto*offset_reset when set. Requires ClickHouse &gt;= 25.8. Default: `0`.
+         * @param autoOffsetResetByDurationMs When set to a non-zero value and there are no committed offsets, the consumer starts from the offset corresponding to (now - `autoOffsetResetByDurationMs`). This overrides `autoOffsetReset` when set. Requires ClickHouse &gt;= `25.8`. Maximum value: `2147483647`. The default value is `0`.
          * 
          * @return builder
          * 
@@ -519,7 +519,7 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableArgs extends 
         }
 
         /**
-         * @param dataFormat Enum: `Avro`, `AvroConfluent`, `CSV`, `JSONAsString`, `JSONCompactEachRow`, `JSONCompactStringsEachRow`, `JSONEachRow`, `JSONStringsEachRow`, `MsgPack`, `Parquet`, `RawBLOB`, `TSKV`, `TSV`, `TabSeparated`. The format of the messages in the Kafka topics. Determines how ClickHouse parses and serializes the data (e.g., JSON, CSV, Avro). Default: `JSONEachRow`.
+         * @param dataFormat The format of the messages in the Kafka topics. Determines how ClickHouse parses and serializes the data (e.g., JSON, CSV, Avro). The possible values are `Avro`, `AvroConfluent`, `CSV`, `JSONAsString`, `JSONCompactEachRow`, `JSONCompactStringsEachRow`, `JSONEachRow`, `JSONStringsEachRow`, `MsgPack`, `Parquet`, `RawBLOB`, `TSKV`, `TSV` and `TabSeparated`. The default value is `JSONEachRow`.
          * 
          * @return builder
          * 
@@ -530,7 +530,7 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableArgs extends 
         }
 
         /**
-         * @param dataFormat Enum: `Avro`, `AvroConfluent`, `CSV`, `JSONAsString`, `JSONCompactEachRow`, `JSONCompactStringsEachRow`, `JSONEachRow`, `JSONStringsEachRow`, `MsgPack`, `Parquet`, `RawBLOB`, `TSKV`, `TSV`, `TabSeparated`. The format of the messages in the Kafka topics. Determines how ClickHouse parses and serializes the data (e.g., JSON, CSV, Avro). Default: `JSONEachRow`.
+         * @param dataFormat The format of the messages in the Kafka topics. Determines how ClickHouse parses and serializes the data (e.g., JSON, CSV, Avro). The possible values are `Avro`, `AvroConfluent`, `CSV`, `JSONAsString`, `JSONCompactEachRow`, `JSONCompactStringsEachRow`, `JSONEachRow`, `JSONStringsEachRow`, `MsgPack`, `Parquet`, `RawBLOB`, `TSKV`, `TSV` and `TabSeparated`. The default value is `JSONEachRow`.
          * 
          * @return builder
          * 
@@ -540,7 +540,7 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableArgs extends 
         }
 
         /**
-         * @param dateTimeInputFormat Enum: `basic`, `bestEffort`, `bestEffortUs`. Specifies how ClickHouse should parse DateTime values from text-based input formats. `basic` uses simple parsing, `bestEffort` attempts more flexible parsing. Default: `basic`.
+         * @param dateTimeInputFormat Specifies how ClickHouse should parse DateTime values from text-based input formats. `basic` uses simple parsing, `bestEffort` attempts more flexible parsing. The possible values are `basic`, `bestEffort` and `bestEffortUs`. The default value is `basic`.
          * 
          * @return builder
          * 
@@ -551,7 +551,7 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableArgs extends 
         }
 
         /**
-         * @param dateTimeInputFormat Enum: `basic`, `bestEffort`, `bestEffortUs`. Specifies how ClickHouse should parse DateTime values from text-based input formats. `basic` uses simple parsing, `bestEffort` attempts more flexible parsing. Default: `basic`.
+         * @param dateTimeInputFormat Specifies how ClickHouse should parse DateTime values from text-based input formats. `basic` uses simple parsing, `bestEffort` attempts more flexible parsing. The possible values are `basic`, `bestEffort` and `bestEffortUs`. The default value is `basic`.
          * 
          * @return builder
          * 
@@ -561,7 +561,7 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableArgs extends 
         }
 
         /**
-         * @param groupName The Kafka consumer group name. Multiple consumers with the same group name will share the workload and maintain offset positions. Default: `clickhouse`.
+         * @param groupName The Kafka consumer group name. Multiple consumers with the same group name will share the workload and maintain offset positions. Length must be between `1` and `249`. The default value is `clickhouse`.
          * 
          * @return builder
          * 
@@ -572,7 +572,7 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableArgs extends 
         }
 
         /**
-         * @param groupName The Kafka consumer group name. Multiple consumers with the same group name will share the workload and maintain offset positions. Default: `clickhouse`.
+         * @param groupName The Kafka consumer group name. Multiple consumers with the same group name will share the workload and maintain offset positions. Length must be between `1` and `249`. The default value is `clickhouse`.
          * 
          * @return builder
          * 
@@ -582,7 +582,7 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableArgs extends 
         }
 
         /**
-         * @param handleErrorMode Enum: `deadLetterQueue`, `default`, `stream`. Defines how ClickHouse should handle errors when processing Kafka messages. `default` stops on errors, `stream` continues processing and logs errors, `deadLetterQueue` saves error data to system.dead*letter*queue (requires ClickHouse 25.8+). Default: `default`.
+         * @param handleErrorMode Defines how ClickHouse should handle errors when processing Kafka messages. `default` stops on errors, `stream` continues processing and logs errors, `deadLetterQueue` saves error data to `system.dead_letter_queue` (requires ClickHouse 25.8+). The possible values are `deadLetterQueue`, `default` and `stream`. The default value is `default`.
          * 
          * @return builder
          * 
@@ -593,7 +593,7 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableArgs extends 
         }
 
         /**
-         * @param handleErrorMode Enum: `deadLetterQueue`, `default`, `stream`. Defines how ClickHouse should handle errors when processing Kafka messages. `default` stops on errors, `stream` continues processing and logs errors, `deadLetterQueue` saves error data to system.dead*letter*queue (requires ClickHouse 25.8+). Default: `default`.
+         * @param handleErrorMode Defines how ClickHouse should handle errors when processing Kafka messages. `default` stops on errors, `stream` continues processing and logs errors, `deadLetterQueue` saves error data to `system.dead_letter_queue` (requires ClickHouse 25.8+). The possible values are `deadLetterQueue`, `default` and `stream`. The default value is `default`.
          * 
          * @return builder
          * 
@@ -624,7 +624,7 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableArgs extends 
         }
 
         /**
-         * @param maxBlockSize Maximum number of rows to collect before flushing data between Kafka and ClickHouse. Default: `0`.
+         * @param maxBlockSize Maximum number of rows to collect before flushing data between Kafka and ClickHouse. Maximum value: `1000000000`. The default value is `0`.
          * 
          * @return builder
          * 
@@ -635,7 +635,7 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableArgs extends 
         }
 
         /**
-         * @param maxBlockSize Maximum number of rows to collect before flushing data between Kafka and ClickHouse. Default: `0`.
+         * @param maxBlockSize Maximum number of rows to collect before flushing data between Kafka and ClickHouse. Maximum value: `1000000000`. The default value is `0`.
          * 
          * @return builder
          * 
@@ -645,7 +645,7 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableArgs extends 
         }
 
         /**
-         * @param maxRowsPerMessage Maximum number of rows that can be processed from a single Kafka message for row-based formats. Useful for controlling memory usage. Default: `1`.
+         * @param maxRowsPerMessage Maximum number of rows that can be processed from a single Kafka message for row-based formats. Useful for controlling memory usage. Value must be between `1` and `1000000000`. The default value is `1`.
          * 
          * @return builder
          * 
@@ -656,7 +656,7 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableArgs extends 
         }
 
         /**
-         * @param maxRowsPerMessage Maximum number of rows that can be processed from a single Kafka message for row-based formats. Useful for controlling memory usage. Default: `1`.
+         * @param maxRowsPerMessage Maximum number of rows that can be processed from a single Kafka message for row-based formats. Useful for controlling memory usage. Value must be between `1` and `1000000000`. The default value is `1`.
          * 
          * @return builder
          * 
@@ -666,7 +666,7 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableArgs extends 
         }
 
         /**
-         * @param name The name of the ClickHouse table to be created. This table can consume data from and write data to the specified Kafka topics. Example: `events`.
+         * @param name The name of the ClickHouse table to be created. This table can consume data from and write data to the specified Kafka topics. Length must be between `1` and `40`. Example: `events`.
          * 
          * @return builder
          * 
@@ -677,7 +677,7 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableArgs extends 
         }
 
         /**
-         * @param name The name of the ClickHouse table to be created. This table can consume data from and write data to the specified Kafka topics. Example: `events`.
+         * @param name The name of the ClickHouse table to be created. This table can consume data from and write data to the specified Kafka topics. Length must be between `1` and `40`. Example: `events`.
          * 
          * @return builder
          * 
@@ -687,7 +687,7 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableArgs extends 
         }
 
         /**
-         * @param numConsumers Number of Kafka consumers to run per table per replica. Increasing this can improve throughput but may increase resource usage. Default: `1`.
+         * @param numConsumers Number of Kafka consumers to run per table per replica. Increasing this can improve throughput but may increase resource usage. Value must be between `1` and `10`. The default value is `1`.
          * 
          * @return builder
          * 
@@ -698,7 +698,7 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableArgs extends 
         }
 
         /**
-         * @param numConsumers Number of Kafka consumers to run per table per replica. Increasing this can improve throughput but may increase resource usage. Default: `1`.
+         * @param numConsumers Number of Kafka consumers to run per table per replica. Increasing this can improve throughput but may increase resource usage. Value must be between `1` and `10`. The default value is `1`.
          * 
          * @return builder
          * 
@@ -708,7 +708,7 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableArgs extends 
         }
 
         /**
-         * @param pollMaxBatchSize Maximum number of messages to fetch in a single Kafka poll operation for reading. Default: `0`.
+         * @param pollMaxBatchSize Maximum number of messages to fetch in a single Kafka poll operation for reading. Maximum value: `1000000000`. The default value is `0`.
          * 
          * @return builder
          * 
@@ -719,7 +719,7 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableArgs extends 
         }
 
         /**
-         * @param pollMaxBatchSize Maximum number of messages to fetch in a single Kafka poll operation for reading. Default: `0`.
+         * @param pollMaxBatchSize Maximum number of messages to fetch in a single Kafka poll operation for reading. Maximum value: `1000000000`. The default value is `0`.
          * 
          * @return builder
          * 
@@ -729,7 +729,7 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableArgs extends 
         }
 
         /**
-         * @param pollMaxTimeoutMs Timeout in milliseconds for a single poll from Kafka. Takes the value of the stream*flush*interval_ms server setting by default (500ms). Default: `0`.
+         * @param pollMaxTimeoutMs Timeout in milliseconds for a single poll from Kafka. Takes the value of the `streamFlushIntervalMs` server setting by default (500ms). Maximum value: `30000`. The default value is `0`.
          * 
          * @return builder
          * 
@@ -740,7 +740,7 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableArgs extends 
         }
 
         /**
-         * @param pollMaxTimeoutMs Timeout in milliseconds for a single poll from Kafka. Takes the value of the stream*flush*interval_ms server setting by default (500ms). Default: `0`.
+         * @param pollMaxTimeoutMs Timeout in milliseconds for a single poll from Kafka. Takes the value of the `streamFlushIntervalMs` server setting by default (500ms). Maximum value: `30000`. The default value is `0`.
          * 
          * @return builder
          * 
@@ -750,7 +750,7 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableArgs extends 
         }
 
         /**
-         * @param producerBatchNumMessages The maximum number of messages in a batch sent to Kafka. If the number of messages exceeds this value, the batch is sent. Default: `10000`.
+         * @param producerBatchNumMessages The maximum number of messages in a batch sent to Kafka. If the number of messages exceeds this value, the batch is sent. Value must be between `1` and `1000000`. The default value is `10000`.
          * 
          * @return builder
          * 
@@ -761,7 +761,7 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableArgs extends 
         }
 
         /**
-         * @param producerBatchNumMessages The maximum number of messages in a batch sent to Kafka. If the number of messages exceeds this value, the batch is sent. Default: `10000`.
+         * @param producerBatchNumMessages The maximum number of messages in a batch sent to Kafka. If the number of messages exceeds this value, the batch is sent. Value must be between `1` and `1000000`. The default value is `10000`.
          * 
          * @return builder
          * 
@@ -771,7 +771,7 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableArgs extends 
         }
 
         /**
-         * @param producerBatchSize The maximum size in bytes of a batch of messages sent to Kafka. If the batch size is exceeded, the batch is sent.
+         * @param producerBatchSize The maximum size in bytes of a batch of messages sent to Kafka. If the batch size is exceeded, the batch is sent. Maximum value: `2147483647`. The default value is `1000000`.
          * 
          * @return builder
          * 
@@ -782,7 +782,7 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableArgs extends 
         }
 
         /**
-         * @param producerBatchSize The maximum size in bytes of a batch of messages sent to Kafka. If the batch size is exceeded, the batch is sent.
+         * @param producerBatchSize The maximum size in bytes of a batch of messages sent to Kafka. If the batch size is exceeded, the batch is sent. Maximum value: `2147483647`. The default value is `1000000`.
          * 
          * @return builder
          * 
@@ -792,7 +792,7 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableArgs extends 
         }
 
         /**
-         * @param producerCompressionCodec Enum: `gzip`, `lz4`, `none`, `snappy`, `zstd`. The compression codec to use when sending a batch of messages to Kafka. Default: `none`.
+         * @param producerCompressionCodec The compression codec to use when sending a batch of messages to Kafka. The possible values are `gzip`, `lz4`, `none`, `snappy` and `zstd`. The default value is `none`.
          * 
          * @return builder
          * 
@@ -803,7 +803,7 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableArgs extends 
         }
 
         /**
-         * @param producerCompressionCodec Enum: `gzip`, `lz4`, `none`, `snappy`, `zstd`. The compression codec to use when sending a batch of messages to Kafka. Default: `none`.
+         * @param producerCompressionCodec The compression codec to use when sending a batch of messages to Kafka. The possible values are `gzip`, `lz4`, `none`, `snappy` and `zstd`. The default value is `none`.
          * 
          * @return builder
          * 
@@ -813,7 +813,7 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableArgs extends 
         }
 
         /**
-         * @param producerCompressionLevel The compression level to use when sending a batch of messages to Kafka. Usable range is algorithm-dependent: [0-9] for gzip; [0-12] for lz4; only 0 for snappy; -1 = codec-dependent default compression level. Default: `-1`.
+         * @param producerCompressionLevel The compression level to use when sending a batch of messages to Kafka. Usable range is algorithm-dependent: [0-9] for gzip; [0-12] for lz4; only 0 for snappy; `-1` = codec-dependent default compression level. Maximum value: `12`. The default value is `-1`.
          * 
          * @return builder
          * 
@@ -824,7 +824,7 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableArgs extends 
         }
 
         /**
-         * @param producerCompressionLevel The compression level to use when sending a batch of messages to Kafka. Usable range is algorithm-dependent: [0-9] for gzip; [0-12] for lz4; only 0 for snappy; -1 = codec-dependent default compression level. Default: `-1`.
+         * @param producerCompressionLevel The compression level to use when sending a batch of messages to Kafka. Usable range is algorithm-dependent: [0-9] for gzip; [0-12] for lz4; only 0 for snappy; `-1` = codec-dependent default compression level. Maximum value: `12`. The default value is `-1`.
          * 
          * @return builder
          * 
@@ -834,7 +834,7 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableArgs extends 
         }
 
         /**
-         * @param producerLingerMs The time in milliseconds to wait for additional messages before sending a batch. If the time is exceeded, the batch is sent. Default: `5`.
+         * @param producerLingerMs The time in milliseconds to wait for additional messages before sending a batch. If the time is exceeded, the batch is sent. Maximum value: `900000`. The default value is `5`.
          * 
          * @return builder
          * 
@@ -845,7 +845,7 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableArgs extends 
         }
 
         /**
-         * @param producerLingerMs The time in milliseconds to wait for additional messages before sending a batch. If the time is exceeded, the batch is sent. Default: `5`.
+         * @param producerLingerMs The time in milliseconds to wait for additional messages before sending a batch. If the time is exceeded, the batch is sent. Maximum value: `900000`. The default value is `5`.
          * 
          * @return builder
          * 
@@ -855,7 +855,7 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableArgs extends 
         }
 
         /**
-         * @param producerQueueBufferingMaxKbytes The maximum size of the buffer in kilobytes before sending.
+         * @param producerQueueBufferingMaxKbytes The maximum size of the buffer in kilobytes before sending. Maximum value: `2147483647`. The default value is `1048576`.
          * 
          * @return builder
          * 
@@ -866,7 +866,7 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableArgs extends 
         }
 
         /**
-         * @param producerQueueBufferingMaxKbytes The maximum size of the buffer in kilobytes before sending.
+         * @param producerQueueBufferingMaxKbytes The maximum size of the buffer in kilobytes before sending. Maximum value: `2147483647`. The default value is `1048576`.
          * 
          * @return builder
          * 
@@ -876,7 +876,7 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableArgs extends 
         }
 
         /**
-         * @param producerQueueBufferingMaxMessages The maximum number of messages to buffer before sending. Default: `100000`.
+         * @param producerQueueBufferingMaxMessages The maximum number of messages to buffer before sending. Maximum value: `2147483647`. The default value is `100000`.
          * 
          * @return builder
          * 
@@ -887,7 +887,7 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableArgs extends 
         }
 
         /**
-         * @param producerQueueBufferingMaxMessages The maximum number of messages to buffer before sending. Default: `100000`.
+         * @param producerQueueBufferingMaxMessages The maximum number of messages to buffer before sending. Maximum value: `2147483647`. The default value is `100000`.
          * 
          * @return builder
          * 
@@ -897,7 +897,7 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableArgs extends 
         }
 
         /**
-         * @param producerRequestRequiredAcks The number of acknowledgements the leader broker must receive from ISR brokers before responding to the request: 0=Broker does not send any response/ack to client, -1 will block until message is committed by all in sync replicas (ISRs). Default: `-1`.
+         * @param producerRequestRequiredAcks The number of acknowledgements the leader broker must receive from ISR brokers before responding to the request: 0=Broker does not send any response/ack to client, `-1` will block until message is committed by all in sync replicas (ISRs). Maximum value: `1000`. The default value is `-1`.
          * 
          * @return builder
          * 
@@ -908,7 +908,7 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableArgs extends 
         }
 
         /**
-         * @param producerRequestRequiredAcks The number of acknowledgements the leader broker must receive from ISR brokers before responding to the request: 0=Broker does not send any response/ack to client, -1 will block until message is committed by all in sync replicas (ISRs). Default: `-1`.
+         * @param producerRequestRequiredAcks The number of acknowledgements the leader broker must receive from ISR brokers before responding to the request: 0=Broker does not send any response/ack to client, `-1` will block until message is committed by all in sync replicas (ISRs). Maximum value: `1000`. The default value is `-1`.
          * 
          * @return builder
          * 
@@ -918,7 +918,7 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableArgs extends 
         }
 
         /**
-         * @param skipBrokenMessages Number of broken messages to skip before stopping processing when reading from Kafka. Useful for handling corrupted data without failing the entire integration. Default: `0`.
+         * @param skipBrokenMessages Number of broken messages to skip before stopping processing when reading from Kafka. Useful for handling corrupted data without failing the entire integration. Maximum value: `1000000000`. The default value is `0`.
          * 
          * @return builder
          * 
@@ -929,7 +929,7 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableArgs extends 
         }
 
         /**
-         * @param skipBrokenMessages Number of broken messages to skip before stopping processing when reading from Kafka. Useful for handling corrupted data without failing the entire integration. Default: `0`.
+         * @param skipBrokenMessages Number of broken messages to skip before stopping processing when reading from Kafka. Useful for handling corrupted data without failing the entire integration. Maximum value: `1000000000`. The default value is `0`.
          * 
          * @return builder
          * 
@@ -939,7 +939,7 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableArgs extends 
         }
 
         /**
-         * @param threadPerConsumer When enabled, each consumer runs in its own thread, providing better isolation and potentially better performance for high-throughput scenarios. Default: `false`.
+         * @param threadPerConsumer When enabled, each consumer runs in its own thread, providing better isolation and potentially better performance for high-throughput scenarios. The default value is `false`.
          * 
          * @return builder
          * 
@@ -950,7 +950,7 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableArgs extends 
         }
 
         /**
-         * @param threadPerConsumer When enabled, each consumer runs in its own thread, providing better isolation and potentially better performance for high-throughput scenarios. Default: `false`.
+         * @param threadPerConsumer When enabled, each consumer runs in its own thread, providing better isolation and potentially better performance for high-throughput scenarios. The default value is `false`.
          * 
          * @return builder
          * 

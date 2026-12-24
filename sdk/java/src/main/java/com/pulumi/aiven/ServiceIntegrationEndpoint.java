@@ -27,6 +27,7 @@ import com.pulumi.aiven.outputs.ServiceIntegrationEndpointJolokiaUserConfig;
 import com.pulumi.aiven.outputs.ServiceIntegrationEndpointOpentelemetryUserConfig;
 import com.pulumi.aiven.outputs.ServiceIntegrationEndpointPrometheusUserConfig;
 import com.pulumi.aiven.outputs.ServiceIntegrationEndpointRsyslogUserConfig;
+import com.pulumi.aiven.outputs.ServiceIntegrationEndpointTimeouts;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Export;
 import com.pulumi.core.annotations.ResourceType;
@@ -41,7 +42,7 @@ import javax.annotation.Nullable;
  * 
  * Integration endpoints let you send data like metrics and logs from Aiven services to external systems. The `autoscaler` endpoint lets you automatically scale the disk space on your services.
  * 
- * After creating an endpoint, use the service integration resource to connect it to a service.
+ * After creating an endpoint, use the service integration resource to connect it to a service. If a refresh can&#39;t find this resource, it&#39;s removed from the state and a new create plan is generated.
  * 
  * ## Example Usage
  * 
@@ -54,6 +55,7 @@ import javax.annotation.Nullable;
  * import com.pulumi.core.Output;
  * import com.pulumi.aiven.ServiceIntegrationEndpoint;
  * import com.pulumi.aiven.ServiceIntegrationEndpointArgs;
+ * import com.pulumi.aiven.inputs.ServiceIntegrationEndpointDatadogUserConfigArgs;
  * import com.pulumi.aiven.inputs.ServiceIntegrationEndpointAutoscalerUserConfigArgs;
  * import com.pulumi.aiven.inputs.ServiceIntegrationEndpointAutoscalerUserConfigAutoscalingArgs;
  * import java.util.ArrayList;
@@ -71,6 +73,9 @@ import javax.annotation.Nullable;
  *     public static void stack(Context ctx) {
  *         // Datadog endpoint
  *         var exampleEndpoint = new ServiceIntegrationEndpoint("exampleEndpoint", ServiceIntegrationEndpointArgs.builder()
+ *             .datadogUserConfig(ServiceIntegrationEndpointDatadogUserConfigArgs.builder()
+ *                 .datadogApiKey(datadogApiKey)
+ *                 .build())
  *             .project(exampleProject.get("project"))
  *             .endpointName("Datadog endpoint")
  *             .endpointType("datadog")
@@ -97,8 +102,10 @@ import javax.annotation.Nullable;
  * ## Import
  * 
  * ```sh
- * $ pulumi import aiven:index/serviceIntegrationEndpoint:ServiceIntegrationEndpoint example_endpoint PROJECT/ID
+ * $ pulumi import aiven:index/serviceIntegrationEndpoint:ServiceIntegrationEndpoint example PROJECT/ENDPOINT_ID
  * ```
+ * 
+ * With Terraform 1.12 or later, you can also import using resource identity:
  * 
  */
 @ResourceType(type="aiven:index/serviceIntegrationEndpoint:ServiceIntegrationEndpoint")
@@ -132,42 +139,56 @@ public class ServiceIntegrationEndpoint extends com.pulumi.resources.CustomResou
         return Codegen.optional(this.datadogUserConfig);
     }
     /**
-     * Backend configuration for the endpoint.
+     * Service integration endpoint backend settings.
      * 
      */
     @Export(name="endpointConfig", refs={Map.class,String.class}, tree="[0,1,1]")
     private Output<Map<String,String>> endpointConfig;
 
     /**
-     * @return Backend configuration for the endpoint.
+     * @return Service integration endpoint backend settings.
      * 
      */
     public Output<Map<String,String>> endpointConfig() {
         return this.endpointConfig;
     }
     /**
-     * Name of the service integration endpoint.
+     * Integration endpoint ID.
+     * 
+     */
+    @Export(name="endpointId", refs={String.class}, tree="[0]")
+    private Output<String> endpointId;
+
+    /**
+     * @return Integration endpoint ID.
+     * 
+     */
+    public Output<String> endpointId() {
+        return this.endpointId;
+    }
+    /**
+     * Integration endpoint name. Length must be between `1` and `40`. Changing this property forces recreation of the resource.
      * 
      */
     @Export(name="endpointName", refs={String.class}, tree="[0]")
     private Output<String> endpointName;
 
     /**
-     * @return Name of the service integration endpoint.
+     * @return Integration endpoint name. Length must be between `1` and `40`. Changing this property forces recreation of the resource.
      * 
      */
     public Output<String> endpointName() {
         return this.endpointName;
     }
     /**
-     * The type of service integration endpoint. The possible values are `autoscaler`, `datadog`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalAwsS3`, `externalAzureBlobStorage`, `externalClickhouse`, `externalElasticsearchLogs`, `externalGoogleCloudBigquery`, `externalGoogleCloudLogging`, `externalKafka`, `externalMysql`, `externalObjectStorageConfig`, `externalOpensearchLogs`, `externalPostgresql`, `externalPrometheus`, `externalRedis`, `externalSchemaRegistry`, `externalSumologicLogs`, `jolokia`, `opentelemetry`, `prometheus` and `rsyslog`.
+     * Service integration endpoint type. The possible values are `autoscaler`, `datadog`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalAwsS3`, `externalAzureBlobStorage`, `externalClickhouse`, `externalElasticsearchLogs`, `externalGoogleCloudBigquery`, `externalGoogleCloudLogging`, `externalKafka`, `externalMysql`, `externalObjectStorageConfig`, `externalOpensearchLogs`, `externalPostgresql`, `externalPrometheus`, `externalRedis`, `externalSchemaRegistry`, `externalSumologicLogs`, `jolokia`, `opentelemetry`, `prometheus` and `rsyslog`. Changing this property forces recreation of the resource.
      * 
      */
     @Export(name="endpointType", refs={String.class}, tree="[0]")
     private Output<String> endpointType;
 
     /**
-     * @return The type of service integration endpoint. The possible values are `autoscaler`, `datadog`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalAwsS3`, `externalAzureBlobStorage`, `externalClickhouse`, `externalElasticsearchLogs`, `externalGoogleCloudBigquery`, `externalGoogleCloudLogging`, `externalKafka`, `externalMysql`, `externalObjectStorageConfig`, `externalOpensearchLogs`, `externalPostgresql`, `externalPrometheus`, `externalRedis`, `externalSchemaRegistry`, `externalSumologicLogs`, `jolokia`, `opentelemetry`, `prometheus` and `rsyslog`.
+     * @return Service integration endpoint type. The possible values are `autoscaler`, `datadog`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalAwsS3`, `externalAzureBlobStorage`, `externalClickhouse`, `externalElasticsearchLogs`, `externalGoogleCloudBigquery`, `externalGoogleCloudLogging`, `externalKafka`, `externalMysql`, `externalObjectStorageConfig`, `externalOpensearchLogs`, `externalPostgresql`, `externalPrometheus`, `externalRedis`, `externalSchemaRegistry`, `externalSumologicLogs`, `jolokia`, `opentelemetry`, `prometheus` and `rsyslog`. Changing this property forces recreation of the resource.
      * 
      */
     public Output<String> endpointType() {
@@ -412,14 +433,14 @@ public class ServiceIntegrationEndpoint extends com.pulumi.resources.CustomResou
         return Codegen.optional(this.opentelemetryUserConfig);
     }
     /**
-     * Project the service integration endpoint is in.
+     * Project name. Changing this property forces recreation of the resource.
      * 
      */
     @Export(name="project", refs={String.class}, tree="[0]")
     private Output<String> project;
 
     /**
-     * @return Project the service integration endpoint is in.
+     * @return Project name. Changing this property forces recreation of the resource.
      * 
      */
     public Output<String> project() {
@@ -452,6 +473,12 @@ public class ServiceIntegrationEndpoint extends com.pulumi.resources.CustomResou
      */
     public Output<Optional<ServiceIntegrationEndpointRsyslogUserConfig>> rsyslogUserConfig() {
         return Codegen.optional(this.rsyslogUserConfig);
+    }
+    @Export(name="timeouts", refs={ServiceIntegrationEndpointTimeouts.class}, tree="[0]")
+    private Output</* @Nullable */ ServiceIntegrationEndpointTimeouts> timeouts;
+
+    public Output<Optional<ServiceIntegrationEndpointTimeouts>> timeouts() {
+        return Codegen.optional(this.timeouts);
     }
 
     /**

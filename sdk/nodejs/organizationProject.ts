@@ -15,9 +15,11 @@ import * as utilities from "./utilities";
  * import * as pulumi from "@pulumi/pulumi";
  * import * as aiven from "@pulumi/aiven";
  *
- * const exampleOrganization = new aiven.Organization("example", {name: "Aiven Ltd"});
+ * const example = aiven.getOrganization({
+ *     name: "Aiven Ltd",
+ * });
  * const exampleOrganizationAddress = new aiven.OrganizationAddress("example", {
- *     organizationId: exampleOrganization.id,
+ *     organizationId: example.then(example => example.id),
  *     addressLines: [
  *         "Street 1",
  *         "Street 2",
@@ -37,20 +39,20 @@ import * as utilities from "./utilities";
  *     billingEmails: [{
  *         email: "jane@example.com",
  *     }],
- *     organizationId: exampleOrganization.id,
+ *     organizationId: example.then(example => example.id),
  *     billingAddressId: exampleOrganizationAddress.addressId,
  *     shippingAddressId: exampleOrganizationAddress.addressId,
  *     billingGroupName: "Default billing group for the organization",
  * });
- * const example = new aiven.OrganizationProject("example", {
+ * const exampleOrganizationProject = new aiven.OrganizationProject("example", {
  *     tags: [{
  *         key: "foo",
  *         value: "foo",
  *     }],
- *     organizationId: exampleOrganization.id,
- *     projectId: "project-1",
+ *     organizationId: example.then(example => example.id),
+ *     projectId: "my-project",
  *     billingGroupId: exampleOrganizationBillingGroup.billingGroupId,
- *     parentId: exampleOrganization.id,
+ *     parentId: example.then(example => example.id),
  *     basePort: 10000,
  *     technicalEmails: ["foo@example.com"],
  * });
@@ -61,6 +63,8 @@ import * as utilities from "./utilities";
  * ```sh
  * $ pulumi import aiven:index/organizationProject:OrganizationProject example ORGANIZATION_ID/PROJECT_ID
  * ```
+ *
+ * With Terraform 1.12 or later, you can also import using resource identity:
  */
 export class OrganizationProject extends pulumi.CustomResource {
     /**
@@ -106,7 +110,7 @@ export class OrganizationProject extends pulumi.CustomResource {
      */
     declare public readonly basePort: pulumi.Output<number>;
     /**
-     * Billing group ID to assign to the project. It's required when moving projects between organizations. Minimum length: `1`.
+     * Billing group ID to assign to the project. It's required when moving projects between organizations. Must be a valid UUID.
      */
     declare public readonly billingGroupId: pulumi.Output<string>;
     /**
@@ -126,7 +130,7 @@ export class OrganizationProject extends pulumi.CustomResource {
      */
     declare public readonly projectId: pulumi.Output<string>;
     /**
-     * Tags are key-value pairs that allow you to categorize projects.
+     * Tags are key-value pairs that allow you to categorize projects
      */
     declare public readonly tags: pulumi.Output<outputs.OrganizationProjectTag[] | undefined>;
     /**
@@ -197,7 +201,7 @@ export interface OrganizationProjectState {
      */
     basePort?: pulumi.Input<number | undefined>;
     /**
-     * Billing group ID to assign to the project. It's required when moving projects between organizations. Minimum length: `1`.
+     * Billing group ID to assign to the project. It's required when moving projects between organizations. Must be a valid UUID.
      */
     billingGroupId?: pulumi.Input<string | undefined>;
     /**
@@ -217,7 +221,7 @@ export interface OrganizationProjectState {
      */
     projectId?: pulumi.Input<string | undefined>;
     /**
-     * Tags are key-value pairs that allow you to categorize projects.
+     * Tags are key-value pairs that allow you to categorize projects
      */
     tags?: pulumi.Input<pulumi.Input<inputs.OrganizationProjectTag>[] | undefined>;
     /**
@@ -236,7 +240,7 @@ export interface OrganizationProjectArgs {
      */
     basePort?: pulumi.Input<number | undefined>;
     /**
-     * Billing group ID to assign to the project. It's required when moving projects between organizations. Minimum length: `1`.
+     * Billing group ID to assign to the project. It's required when moving projects between organizations. Must be a valid UUID.
      */
     billingGroupId: pulumi.Input<string>;
     /**
@@ -252,7 +256,7 @@ export interface OrganizationProjectArgs {
      */
     projectId: pulumi.Input<string>;
     /**
-     * Tags are key-value pairs that allow you to categorize projects.
+     * Tags are key-value pairs that allow you to categorize projects
      */
     tags?: pulumi.Input<pulumi.Input<inputs.OrganizationProjectTag>[] | undefined>;
     /**

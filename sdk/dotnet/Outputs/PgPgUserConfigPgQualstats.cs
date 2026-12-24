@@ -14,7 +14,7 @@ namespace Pulumi.Aiven.Outputs
     public sealed class PgPgUserConfigPgQualstats
     {
         /// <summary>
-        /// Enable / Disable pg_qualstats. Default: `False`.
+        /// Enable / Disable `PgQualstats`. Default: `False`.
         /// </summary>
         [Obsolete(@"This property is deprecated.")]
         public readonly bool? Enabled;
@@ -29,7 +29,7 @@ namespace Pulumi.Aiven.Outputs
         [Obsolete(@"This property is deprecated.")]
         public readonly int? MinErrEstimateRatio;
         /// <summary>
-        /// Enable / Disable PgQualstats constants tracking. Default: `True`.
+        /// Enable / Disable `PgQualstats` constants tracking. Default: `True`.
         /// </summary>
         [Obsolete(@"This property is deprecated.")]
         public readonly bool? TrackConstants;

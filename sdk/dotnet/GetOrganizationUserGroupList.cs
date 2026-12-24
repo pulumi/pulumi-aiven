@@ -100,7 +100,7 @@ namespace Pulumi.Aiven
         private List<Inputs.GetOrganizationUserGroupListUserGroupArgs>? _userGroups;
 
         /// <summary>
-        /// User Groups.
+        /// User Groups
         /// </summary>
         public List<Inputs.GetOrganizationUserGroupListUserGroupArgs> UserGroups
         {
@@ -129,7 +129,7 @@ namespace Pulumi.Aiven
         private InputList<Inputs.GetOrganizationUserGroupListUserGroupInputArgs>? _userGroups;
 
         /// <summary>
-        /// User Groups.
+        /// User Groups
         /// </summary>
         public InputList<Inputs.GetOrganizationUserGroupListUserGroupInputArgs> UserGroups
         {
@@ -157,7 +157,7 @@ namespace Pulumi.Aiven
         public readonly string OrganizationId;
         public readonly Outputs.GetOrganizationUserGroupListTimeoutsResult? Timeouts;
         /// <summary>
-        /// User Groups.
+        /// User Groups
         /// </summary>
         public readonly ImmutableArray<Outputs.GetOrganizationUserGroupListUserGroupResult> UserGroups;
 

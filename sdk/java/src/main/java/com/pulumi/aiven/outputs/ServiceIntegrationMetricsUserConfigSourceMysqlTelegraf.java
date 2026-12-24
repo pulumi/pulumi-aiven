@@ -13,37 +13,37 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ServiceIntegrationMetricsUserConfigSourceMysqlTelegraf {
     /**
-     * @return Gather metrics from PERFORMANCE*SCHEMA.EVENT*WAITS.
+     * @return Gather metrics from `PERFORMANCE_SCHEMA.EVENT_WAITS`.
      * 
      */
     private @Nullable Boolean gatherEventWaits;
     /**
-     * @return Gather metrics from PERFORMANCE*SCHEMA.FILE*SUMMARY*BY*EVENT_NAME.
+     * @return Gather metrics from `PERFORMANCE_SCHEMA.FILE_SUMMARY_BY_EVENT_NAME`.
      * 
      */
     private @Nullable Boolean gatherFileEventsStats;
     /**
-     * @return Gather metrics from PERFORMANCE*SCHEMA.TABLE*IO*WAITS*SUMMARY*BY*INDEX_USAGE.
+     * @return Gather metrics from `PERFORMANCE_SCHEMA.TABLE_IO_WAITS_SUMMARY_BY_INDEX_USAGE`.
      * 
      */
     private @Nullable Boolean gatherIndexIoWaits;
     /**
-     * @return Gather autoIncrement columns and max values from information schema.
+     * @return Gather `autoIncrement` columns and max values from information schema.
      * 
      */
     private @Nullable Boolean gatherInfoSchemaAutoInc;
     /**
-     * @return Gather metrics from INFORMATION*SCHEMA.INNODB*METRICS.
+     * @return Gather metrics from `INFORMATION_SCHEMA.INNODB_METRICS`.
      * 
      */
     private @Nullable Boolean gatherInnodbMetrics;
     /**
-     * @return Gather metrics from PERFORMANCE*SCHEMA.EVENTS*STATEMENTS*SUMMARY*BY_DIGEST.
+     * @return Gather metrics from `PERFORMANCE_SCHEMA.EVENTS_STATEMENTS_SUMMARY_BY_DIGEST`.
      * 
      */
     private @Nullable Boolean gatherPerfEventsStatements;
     /**
-     * @return Gather thread state counts from INFORMATION_SCHEMA.PROCESSLIST.
+     * @return Gather thread state counts from `INFORMATION_SCHEMA.PROCESSLIST`.
      * 
      */
     private @Nullable Boolean gatherProcessList;
@@ -58,81 +58,81 @@ public final class ServiceIntegrationMetricsUserConfigSourceMysqlTelegraf {
      */
     private @Nullable Boolean gatherSlaveStatus;
     /**
-     * @return Gather metrics from PERFORMANCE*SCHEMA.TABLE*IO*WAITS*SUMMARY*BY*TABLE.
+     * @return Gather metrics from `PERFORMANCE_SCHEMA.TABLE_IO_WAITS_SUMMARY_BY_TABLE`.
      * 
      */
     private @Nullable Boolean gatherTableIoWaits;
     /**
-     * @return Gather metrics from PERFORMANCE*SCHEMA.TABLE*LOCK_WAITS.
+     * @return Gather metrics from `PERFORMANCE_SCHEMA.TABLE_LOCK_WAITS`.
      * 
      */
     private @Nullable Boolean gatherTableLockWaits;
     /**
-     * @return Gather metrics from INFORMATION_SCHEMA.TABLES.
+     * @return Gather metrics from `INFORMATION_SCHEMA.TABLES`.
      * 
      */
     private @Nullable Boolean gatherTableSchema;
     /**
-     * @return Truncates digest text from perf*events*statements into this many characters. Example: `120`.
+     * @return Truncates digest text from `perfEventsStatements` into this many characters. Value must be between `1` and `2048`. Example: `120`.
      * 
      */
     private @Nullable Integer perfEventsStatementsDigestTextLimit;
     /**
-     * @return Limits metrics from perf*events*statements. Example: `250`.
+     * @return Limits metrics from `perfEventsStatements`. Value must be between `1` and `4000`. Example: `250`.
      * 
      */
     private @Nullable Integer perfEventsStatementsLimit;
     /**
-     * @return Only include perf*events*statements whose last seen is less than this many seconds. Example: `86400`.
+     * @return Only include `perfEventsStatements` whose last seen is less than this many seconds. Value must be between `1` and `2592000`. Example: `86400`.
      * 
      */
     private @Nullable Integer perfEventsStatementsTimeLimit;
 
     private ServiceIntegrationMetricsUserConfigSourceMysqlTelegraf() {}
     /**
-     * @return Gather metrics from PERFORMANCE*SCHEMA.EVENT*WAITS.
+     * @return Gather metrics from `PERFORMANCE_SCHEMA.EVENT_WAITS`.
      * 
      */
     public Optional<Boolean> gatherEventWaits() {
         return Optional.ofNullable(this.gatherEventWaits);
     }
     /**
-     * @return Gather metrics from PERFORMANCE*SCHEMA.FILE*SUMMARY*BY*EVENT_NAME.
+     * @return Gather metrics from `PERFORMANCE_SCHEMA.FILE_SUMMARY_BY_EVENT_NAME`.
      * 
      */
     public Optional<Boolean> gatherFileEventsStats() {
         return Optional.ofNullable(this.gatherFileEventsStats);
     }
     /**
-     * @return Gather metrics from PERFORMANCE*SCHEMA.TABLE*IO*WAITS*SUMMARY*BY*INDEX_USAGE.
+     * @return Gather metrics from `PERFORMANCE_SCHEMA.TABLE_IO_WAITS_SUMMARY_BY_INDEX_USAGE`.
      * 
      */
     public Optional<Boolean> gatherIndexIoWaits() {
         return Optional.ofNullable(this.gatherIndexIoWaits);
     }
     /**
-     * @return Gather autoIncrement columns and max values from information schema.
+     * @return Gather `autoIncrement` columns and max values from information schema.
      * 
      */
     public Optional<Boolean> gatherInfoSchemaAutoInc() {
         return Optional.ofNullable(this.gatherInfoSchemaAutoInc);
     }
     /**
-     * @return Gather metrics from INFORMATION*SCHEMA.INNODB*METRICS.
+     * @return Gather metrics from `INFORMATION_SCHEMA.INNODB_METRICS`.
      * 
      */
     public Optional<Boolean> gatherInnodbMetrics() {
         return Optional.ofNullable(this.gatherInnodbMetrics);
     }
     /**
-     * @return Gather metrics from PERFORMANCE*SCHEMA.EVENTS*STATEMENTS*SUMMARY*BY_DIGEST.
+     * @return Gather metrics from `PERFORMANCE_SCHEMA.EVENTS_STATEMENTS_SUMMARY_BY_DIGEST`.
      * 
      */
     public Optional<Boolean> gatherPerfEventsStatements() {
         return Optional.ofNullable(this.gatherPerfEventsStatements);
     }
     /**
-     * @return Gather thread state counts from INFORMATION_SCHEMA.PROCESSLIST.
+     * @return Gather thread state counts from `INFORMATION_SCHEMA.PROCESSLIST`.
      * 
      */
     public Optional<Boolean> gatherProcessList() {
@@ -153,42 +153,42 @@ public final class ServiceIntegrationMetricsUserConfigSourceMysqlTelegraf {
         return Optional.ofNullable(this.gatherSlaveStatus);
     }
     /**
-     * @return Gather metrics from PERFORMANCE*SCHEMA.TABLE*IO*WAITS*SUMMARY*BY*TABLE.
+     * @return Gather metrics from `PERFORMANCE_SCHEMA.TABLE_IO_WAITS_SUMMARY_BY_TABLE`.
      * 
      */
     public Optional<Boolean> gatherTableIoWaits() {
         return Optional.ofNullable(this.gatherTableIoWaits);
     }
     /**
-     * @return Gather metrics from PERFORMANCE*SCHEMA.TABLE*LOCK_WAITS.
+     * @return Gather metrics from `PERFORMANCE_SCHEMA.TABLE_LOCK_WAITS`.
      * 
      */
     public Optional<Boolean> gatherTableLockWaits() {
         return Optional.ofNullable(this.gatherTableLockWaits);
     }
     /**
-     * @return Gather metrics from INFORMATION_SCHEMA.TABLES.
+     * @return Gather metrics from `INFORMATION_SCHEMA.TABLES`.
      * 
      */
     public Optional<Boolean> gatherTableSchema() {
         return Optional.ofNullable(this.gatherTableSchema);
     }
     /**
-     * @return Truncates digest text from perf*events*statements into this many characters. Example: `120`.
+     * @return Truncates digest text from `perfEventsStatements` into this many characters. Value must be between `1` and `2048`. Example: `120`.
      * 
      */
     public Optional<Integer> perfEventsStatementsDigestTextLimit() {
         return Optional.ofNullable(this.perfEventsStatementsDigestTextLimit);
     }
     /**
-     * @return Limits metrics from perf*events*statements. Example: `250`.
+     * @return Limits metrics from `perfEventsStatements`. Value must be between `1` and `4000`. Example: `250`.
      * 
      */
     public Optional<Integer> perfEventsStatementsLimit() {
         return Optional.ofNullable(this.perfEventsStatementsLimit);
     }
     /**
-     * @return Only include perf*events*statements whose last seen is less than this many seconds. Example: `86400`.
+     * @return Only include `perfEventsStatements` whose last seen is less than this many seconds. Value must be between `1` and `2592000`. Example: `86400`.
      * 
      */
     public Optional<Integer> perfEventsStatementsTimeLimit() {

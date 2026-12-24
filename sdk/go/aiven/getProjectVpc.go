@@ -29,7 +29,7 @@ import (
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := aiven.GetProjectVpc(ctx, &aiven.LookupProjectVpcArgs{
 //				Project:      pulumi.StringRef("my-project"),
-//				ProjectVpcId: pulumi.StringRef("1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d"),
+//				ProjectVpcId: pulumi.StringRef("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d"),
 //			}, nil)
 //			if err != nil {
 //				return err

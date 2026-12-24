@@ -13,6 +13,8 @@ if sys.version_info >= (3, 11):
 else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
 from . import _utilities
+from . import outputs
+from ._inputs import *
 
 __all__ = [
     'GetGcpVpcPeeringConnectionResult',
@@ -26,7 +28,10 @@ class GetGcpVpcPeeringConnectionResult:
     """
     A collection of values returned by getGcpVpcPeeringConnection.
     """
-    def __init__(__self__, gcp_project_id=None, id=None, peer_vpc=None, self_link=None, state=None, state_info=None, vpc_id=None):
+    def __init__(__self__, create_time=None, gcp_project_id=None, id=None, peer_vpc=None, project=None, project_vpc_id=None, self_link=None, state=None, state_info=None, timeouts=None, vpc_id=None):
+        if create_time and not isinstance(create_time, str):
+            raise TypeError("Expected argument 'create_time' to be a str")
+        pulumi.set(__self__, "create_time", create_time)
         if gcp_project_id and not isinstance(gcp_project_id, str):
             raise TypeError("Expected argument 'gcp_project_id' to be a str")
         pulumi.set(__self__, "gcp_project_id", gcp_project_id)
@@ -36,6 +41,12 @@ class GetGcpVpcPeeringConnectionResult:
         if peer_vpc and not isinstance(peer_vpc, str):
             raise TypeError("Expected argument 'peer_vpc' to be a str")
         pulumi.set(__self__, "peer_vpc", peer_vpc)
+        if project and not isinstance(project, str):
+            raise TypeError("Expected argument 'project' to be a str")
+        pulumi.set(__self__, "project", project)
+        if project_vpc_id and not isinstance(project_vpc_id, str):
+            raise TypeError("Expected argument 'project_vpc_id' to be a str")
+        pulumi.set(__self__, "project_vpc_id", project_vpc_id)
         if self_link and not isinstance(self_link, str):
             raise TypeError("Expected argument 'self_link' to be a str")
         pulumi.set(__self__, "self_link", self_link)
@@ -45,15 +56,26 @@ class GetGcpVpcPeeringConnectionResult:
         if state_info and not isinstance(state_info, dict):
             raise TypeError("Expected argument 'state_info' to be a dict")
         pulumi.set(__self__, "state_info", state_info)
+        if timeouts and not isinstance(timeouts, dict):
+            raise TypeError("Expected argument 'timeouts' to be a dict")
+        pulumi.set(__self__, "timeouts", timeouts)
         if vpc_id and not isinstance(vpc_id, str):
             raise TypeError("Expected argument 'vpc_id' to be a str")
         pulumi.set(__self__, "vpc_id", vpc_id)
 
     @_builtins.property
+    @pulumi.getter(name="createTime")
+    def create_time(self) -> _builtins.str:
+        """
+        VPC peering connection creation timestamp. Re-creating a connection updates this timestamp even when its ID stays the same. May be `null` for legacy connections whose creation time is unknown.
+        """
+        return pulumi.get(self, "create_time")
+
+    @_builtins.property
     @pulumi.getter(name="gcpProjectId")
     def gcp_project_id(self) -> _builtins.str:
         """
-        Google Cloud project ID. Changing this property forces recreation of the resource.
+        Google Cloud project ID.
         """
         return pulumi.get(self, "gcp_project_id")
 
@@ -61,7 +83,7 @@ class GetGcpVpcPeeringConnectionResult:
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The provider-assigned unique ID for this managed resource.
+        Resource ID composed as: `project/project_vpc_id/gcp_project_id/peer_vpc`.
         """
         return pulumi.get(self, "id")
 
@@ -69,9 +91,25 @@ class GetGcpVpcPeeringConnectionResult:
     @pulumi.getter(name="peerVpc")
     def peer_vpc(self) -> _builtins.str:
         """
-        Google Cloud VPC network name. Changing this property forces recreation of the resource.
+        Google Cloud VPC network name.
         """
         return pulumi.get(self, "peer_vpc")
+
+    @_builtins.property
+    @pulumi.getter
+    def project(self) -> _builtins.str:
+        """
+        The name of the project the Aiven VPC belongs to. The field is required with `project_vpc_id`.
+        """
+        return pulumi.get(self, "project")
+
+    @_builtins.property
+    @pulumi.getter(name="projectVpcId")
+    def project_vpc_id(self) -> _builtins.str:
+        """
+        The ID of the Aiven VPC. The field is required with `project`. The field conflicts with `vpc_id`.
+        """
+        return pulumi.get(self, "project_vpc_id")
 
     @_builtins.property
     @pulumi.getter(name="selfLink")
@@ -85,7 +123,7 @@ class GetGcpVpcPeeringConnectionResult:
     @pulumi.getter
     def state(self) -> _builtins.str:
         """
-        State of the peering connection.
+        Project VPC peering connection state. The possible values are `ACTIVE`, `APPROVED`, `APPROVED_PEER_REQUESTED`, `DELETED`, `DELETED_BY_PEER`, `DELETING`, `ERROR`, `INVALID_SPECIFICATION`, `PENDING_PEER` and `REJECTED_BY_PEER`.
         """
         return pulumi.get(self, "state")
 
@@ -98,10 +136,15 @@ class GetGcpVpcPeeringConnectionResult:
         return pulumi.get(self, "state_info")
 
     @_builtins.property
+    @pulumi.getter
+    def timeouts(self) -> Optional['outputs.GetGcpVpcPeeringConnectionTimeoutsResult']:
+        return pulumi.get(self, "timeouts")
+
+    @_builtins.property
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> _builtins.str:
         """
-        The VPC the peering connection belongs to. Changing this property forces recreation of the resource.
+        The VPC the peering connection belongs to, in the `PROJECT/PROJECT_VPC_ID` format. Exactly one of the fields must be specified: `project` or `vpc_id`.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -112,17 +155,24 @@ class AwaitableGetGcpVpcPeeringConnectionResult(GetGcpVpcPeeringConnectionResult
         if False:
             yield self
         return GetGcpVpcPeeringConnectionResult(
+            create_time=self.create_time,
             gcp_project_id=self.gcp_project_id,
             id=self.id,
             peer_vpc=self.peer_vpc,
+            project=self.project,
+            project_vpc_id=self.project_vpc_id,
             self_link=self.self_link,
             state=self.state,
             state_info=self.state_info,
+            timeouts=self.timeouts,
             vpc_id=self.vpc_id)
 
 
 def get_gcp_vpc_peering_connection(gcp_project_id: Optional[_builtins.str] = None,
                                    peer_vpc: Optional[_builtins.str] = None,
+                                   project: Optional[_builtins.str] = None,
+                                   project_vpc_id: Optional[_builtins.str] = None,
+                                   timeouts: Optional[Union['GetGcpVpcPeeringConnectionTimeoutsArgs', 'GetGcpVpcPeeringConnectionTimeoutsArgsDict', 'outputs.GetGcpVpcPeeringConnectionTimeoutsResult']] = None,
                                    vpc_id: Optional[_builtins.str] = None,
                                    opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetGcpVpcPeeringConnectionResult:
     """
@@ -134,33 +184,46 @@ def get_gcp_vpc_peering_connection(gcp_project_id: Optional[_builtins.str] = Non
     import pulumi
     import pulumi_aiven as aiven
 
-    main = aiven.get_gcp_vpc_peering_connection(vpc_id=vpc["id"],
-        gcp_project_id="example-project",
-        peer_vpc="example-network")
+    example = aiven.get_gcp_vpc_peering_connection(project="example-project",
+        project_vpc_id="1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d",
+        gcp_project_id="my-gcp-project",
+        peer_vpc="my-vpc")
     ```
 
 
-    :param _builtins.str gcp_project_id: Google Cloud project ID. Changing this property forces recreation of the resource.
-    :param _builtins.str peer_vpc: Google Cloud VPC network name. Changing this property forces recreation of the resource.
-    :param _builtins.str vpc_id: The VPC the peering connection belongs to. Changing this property forces recreation of the resource.
+    :param _builtins.str gcp_project_id: Google Cloud project ID.
+    :param _builtins.str peer_vpc: Google Cloud VPC network name.
+    :param _builtins.str project: The name of the project the Aiven VPC belongs to. The field is required with `project_vpc_id`.
+    :param _builtins.str project_vpc_id: The ID of the Aiven VPC. The field is required with `project`. The field conflicts with `vpc_id`.
+    :param _builtins.str vpc_id: The VPC the peering connection belongs to, in the `PROJECT/PROJECT_VPC_ID` format. Exactly one of the fields must be specified: `project` or `vpc_id`.
     """
     __args__ = dict()
     __args__['gcpProjectId'] = gcp_project_id
     __args__['peerVpc'] = peer_vpc
+    __args__['project'] = project
+    __args__['projectVpcId'] = project_vpc_id
+    __args__['timeouts'] = timeouts
     __args__['vpcId'] = vpc_id
     opts = pulumi.InvokeOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke('aiven:index/getGcpVpcPeeringConnection:getGcpVpcPeeringConnection', __args__, opts=opts, typ=GetGcpVpcPeeringConnectionResult).value
 
     return AwaitableGetGcpVpcPeeringConnectionResult(
+        create_time=pulumi.get(__ret__, 'create_time'),
         gcp_project_id=pulumi.get(__ret__, 'gcp_project_id'),
         id=pulumi.get(__ret__, 'id'),
         peer_vpc=pulumi.get(__ret__, 'peer_vpc'),
+        project=pulumi.get(__ret__, 'project'),
+        project_vpc_id=pulumi.get(__ret__, 'project_vpc_id'),
         self_link=pulumi.get(__ret__, 'self_link'),
         state=pulumi.get(__ret__, 'state'),
         state_info=pulumi.get(__ret__, 'state_info'),
+        timeouts=pulumi.get(__ret__, 'timeouts'),
         vpc_id=pulumi.get(__ret__, 'vpc_id'))
 def get_gcp_vpc_peering_connection_output(gcp_project_id: pulumi.Input[Optional[_builtins.str]] = None,
                                           peer_vpc: pulumi.Input[Optional[_builtins.str]] = None,
+                                          project: pulumi.Input[Optional[_builtins.str]] = None,
+                                          project_vpc_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                          timeouts: pulumi.Input[Optional[Union['GetGcpVpcPeeringConnectionTimeoutsArgs', 'GetGcpVpcPeeringConnectionTimeoutsArgsDict', 'outputs.GetGcpVpcPeeringConnectionTimeoutsResult']]] = None,
                                           vpc_id: pulumi.Input[Optional[_builtins.str]] = None,
                                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetGcpVpcPeeringConnectionResult]:
     """
@@ -172,27 +235,37 @@ def get_gcp_vpc_peering_connection_output(gcp_project_id: pulumi.Input[Optional[
     import pulumi
     import pulumi_aiven as aiven
 
-    main = aiven.get_gcp_vpc_peering_connection(vpc_id=vpc["id"],
-        gcp_project_id="example-project",
-        peer_vpc="example-network")
+    example = aiven.get_gcp_vpc_peering_connection(project="example-project",
+        project_vpc_id="1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d",
+        gcp_project_id="my-gcp-project",
+        peer_vpc="my-vpc")
     ```
 
 
-    :param _builtins.str gcp_project_id: Google Cloud project ID. Changing this property forces recreation of the resource.
-    :param _builtins.str peer_vpc: Google Cloud VPC network name. Changing this property forces recreation of the resource.
-    :param _builtins.str vpc_id: The VPC the peering connection belongs to. Changing this property forces recreation of the resource.
+    :param _builtins.str gcp_project_id: Google Cloud project ID.
+    :param _builtins.str peer_vpc: Google Cloud VPC network name.
+    :param _builtins.str project: The name of the project the Aiven VPC belongs to. The field is required with `project_vpc_id`.
+    :param _builtins.str project_vpc_id: The ID of the Aiven VPC. The field is required with `project`. The field conflicts with `vpc_id`.
+    :param _builtins.str vpc_id: The VPC the peering connection belongs to, in the `PROJECT/PROJECT_VPC_ID` format. Exactly one of the fields must be specified: `project` or `vpc_id`.
     """
     __args__ = dict()
     __args__['gcpProjectId'] = gcp_project_id
     __args__['peerVpc'] = peer_vpc
+    __args__['project'] = project
+    __args__['projectVpcId'] = project_vpc_id
+    __args__['timeouts'] = timeouts
     __args__['vpcId'] = vpc_id
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke_output('aiven:index/getGcpVpcPeeringConnection:getGcpVpcPeeringConnection', __args__, opts=opts, typ=GetGcpVpcPeeringConnectionResult)
     return __ret__.apply(lambda __response__: GetGcpVpcPeeringConnectionResult(
+        create_time=pulumi.get(__response__, 'create_time'),
         gcp_project_id=pulumi.get(__response__, 'gcp_project_id'),
         id=pulumi.get(__response__, 'id'),
         peer_vpc=pulumi.get(__response__, 'peer_vpc'),
+        project=pulumi.get(__response__, 'project'),
+        project_vpc_id=pulumi.get(__response__, 'project_vpc_id'),
         self_link=pulumi.get(__response__, 'self_link'),
         state=pulumi.get(__response__, 'state'),
         state_info=pulumi.get(__response__, 'state_info'),
+        timeouts=pulumi.get(__response__, 'timeouts'),
         vpc_id=pulumi.get(__response__, 'vpc_id')))

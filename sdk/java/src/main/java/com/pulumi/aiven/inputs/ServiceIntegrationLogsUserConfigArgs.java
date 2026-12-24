@@ -18,14 +18,14 @@ public final class ServiceIntegrationLogsUserConfigArgs extends com.pulumi.resou
     public static final ServiceIntegrationLogsUserConfigArgs Empty = new ServiceIntegrationLogsUserConfigArgs();
 
     /**
-     * Elasticsearch index retention limit. Default: `3`.
+     * Elasticsearch index retention limit. Value must be between `1` and `10000`. The default value is `3`.
      * 
      */
     @Import(name="elasticsearchIndexDaysMax")
     private @Nullable Output<Integer> elasticsearchIndexDaysMax;
 
     /**
-     * @return Elasticsearch index retention limit. Default: `3`.
+     * @return Elasticsearch index retention limit. Value must be between `1` and `10000`. The default value is `3`.
      * 
      */
     public Optional<Output<Integer>> elasticsearchIndexDaysMax() {
@@ -33,14 +33,14 @@ public final class ServiceIntegrationLogsUserConfigArgs extends com.pulumi.resou
     }
 
     /**
-     * Elasticsearch index prefix. Default: `logs`.
+     * Elasticsearch index prefix. Length must be between `1` and `1024`. Must match pattern: `^[a-z0-9][a-z0-9-_.]+$`. The default value is `logs`.
      * 
      */
     @Import(name="elasticsearchIndexPrefix")
     private @Nullable Output<String> elasticsearchIndexPrefix;
 
     /**
-     * @return Elasticsearch index prefix. Default: `logs`.
+     * @return Elasticsearch index prefix. Length must be between `1` and `1024`. Must match pattern: `^[a-z0-9][a-z0-9-_.]+$`. The default value is `logs`.
      * 
      */
     public Optional<Output<String>> elasticsearchIndexPrefix() {
@@ -48,14 +48,14 @@ public final class ServiceIntegrationLogsUserConfigArgs extends com.pulumi.resou
     }
 
     /**
-     * The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent.
+     * The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent. The possible values are `HOSTNAME`, `PRIORITY`, `REALTIME_TIMESTAMP`, `SYSTEMD_UNIT` and `serviceName`.
      * 
      */
     @Import(name="selectedLogFields")
     private @Nullable Output<List<String>> selectedLogFields;
 
     /**
-     * @return The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent.
+     * @return The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent. The possible values are `HOSTNAME`, `PRIORITY`, `REALTIME_TIMESTAMP`, `SYSTEMD_UNIT` and `serviceName`.
      * 
      */
     public Optional<Output<List<String>>> selectedLogFields() {
@@ -89,7 +89,7 @@ public final class ServiceIntegrationLogsUserConfigArgs extends com.pulumi.resou
         }
 
         /**
-         * @param elasticsearchIndexDaysMax Elasticsearch index retention limit. Default: `3`.
+         * @param elasticsearchIndexDaysMax Elasticsearch index retention limit. Value must be between `1` and `10000`. The default value is `3`.
          * 
          * @return builder
          * 
@@ -100,7 +100,7 @@ public final class ServiceIntegrationLogsUserConfigArgs extends com.pulumi.resou
         }
 
         /**
-         * @param elasticsearchIndexDaysMax Elasticsearch index retention limit. Default: `3`.
+         * @param elasticsearchIndexDaysMax Elasticsearch index retention limit. Value must be between `1` and `10000`. The default value is `3`.
          * 
          * @return builder
          * 
@@ -110,7 +110,7 @@ public final class ServiceIntegrationLogsUserConfigArgs extends com.pulumi.resou
         }
 
         /**
-         * @param elasticsearchIndexPrefix Elasticsearch index prefix. Default: `logs`.
+         * @param elasticsearchIndexPrefix Elasticsearch index prefix. Length must be between `1` and `1024`. Must match pattern: `^[a-z0-9][a-z0-9-_.]+$`. The default value is `logs`.
          * 
          * @return builder
          * 
@@ -121,7 +121,7 @@ public final class ServiceIntegrationLogsUserConfigArgs extends com.pulumi.resou
         }
 
         /**
-         * @param elasticsearchIndexPrefix Elasticsearch index prefix. Default: `logs`.
+         * @param elasticsearchIndexPrefix Elasticsearch index prefix. Length must be between `1` and `1024`. Must match pattern: `^[a-z0-9][a-z0-9-_.]+$`. The default value is `logs`.
          * 
          * @return builder
          * 
@@ -131,7 +131,7 @@ public final class ServiceIntegrationLogsUserConfigArgs extends com.pulumi.resou
         }
 
         /**
-         * @param selectedLogFields The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent.
+         * @param selectedLogFields The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent. The possible values are `HOSTNAME`, `PRIORITY`, `REALTIME_TIMESTAMP`, `SYSTEMD_UNIT` and `serviceName`.
          * 
          * @return builder
          * 
@@ -142,7 +142,7 @@ public final class ServiceIntegrationLogsUserConfigArgs extends com.pulumi.resou
         }
 
         /**
-         * @param selectedLogFields The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent.
+         * @param selectedLogFields The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent. The possible values are `HOSTNAME`, `PRIORITY`, `REALTIME_TIMESTAMP`, `SYSTEMD_UNIT` and `serviceName`.
          * 
          * @return builder
          * 
@@ -152,7 +152,7 @@ public final class ServiceIntegrationLogsUserConfigArgs extends com.pulumi.resou
         }
 
         /**
-         * @param selectedLogFields The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent.
+         * @param selectedLogFields The list of logging fields that will be sent to the integration logging service. The MESSAGE and timestamp fields are always sent. The possible values are `HOSTNAME`, `PRIORITY`, `REALTIME_TIMESTAMP`, `SYSTEMD_UNIT` and `serviceName`.
          * 
          * @return builder
          * 

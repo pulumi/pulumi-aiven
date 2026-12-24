@@ -18,14 +18,14 @@ public final class FlinkJarApplicationVersionArgs extends com.pulumi.resources.R
     public static final FlinkJarApplicationVersionArgs Empty = new FlinkJarApplicationVersionArgs();
 
     /**
-     * Application Id. Changing this property forces recreation of the resource.
+     * Application Id. Must be a valid UUID. Changing this property forces recreation of the resource.
      * 
      */
     @Import(name="applicationId", required=true)
     private Output<String> applicationId;
 
     /**
-     * @return Application Id. Changing this property forces recreation of the resource.
+     * @return Application Id. Must be a valid UUID. Changing this property forces recreation of the resource.
      * 
      */
     public Output<String> applicationId() {
@@ -113,7 +113,7 @@ public final class FlinkJarApplicationVersionArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param applicationId Application Id. Changing this property forces recreation of the resource.
+         * @param applicationId Application Id. Must be a valid UUID. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -124,7 +124,7 @@ public final class FlinkJarApplicationVersionArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param applicationId Application Id. Changing this property forces recreation of the resource.
+         * @param applicationId Application Id. Must be a valid UUID. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 

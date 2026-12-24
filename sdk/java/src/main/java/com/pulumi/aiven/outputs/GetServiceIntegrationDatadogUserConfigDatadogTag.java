@@ -7,8 +7,6 @@ import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
 import java.util.Objects;
-import java.util.Optional;
-import javax.annotation.Nullable;
 
 @CustomType
 public final class GetServiceIntegrationDatadogUserConfigDatadogTag {
@@ -16,7 +14,7 @@ public final class GetServiceIntegrationDatadogUserConfigDatadogTag {
      * @return Optional tag explanation. Example: `Used to tag primary replica metrics`.
      * 
      */
-    private @Nullable String comment;
+    private String comment;
     /**
      * @return Tag format and usage are described here: https://docs.datadoghq.com/getting_started/tagging. Tags with prefix `aiven-` are reserved for Aiven. Example: `replica:primary`.
      * 
@@ -28,8 +26,8 @@ public final class GetServiceIntegrationDatadogUserConfigDatadogTag {
      * @return Optional tag explanation. Example: `Used to tag primary replica metrics`.
      * 
      */
-    public Optional<String> comment() {
-        return Optional.ofNullable(this.comment);
+    public String comment() {
+        return this.comment;
     }
     /**
      * @return Tag format and usage are described here: https://docs.datadoghq.com/getting_started/tagging. Tags with prefix `aiven-` are reserved for Aiven. Example: `replica:primary`.
@@ -48,7 +46,7 @@ public final class GetServiceIntegrationDatadogUserConfigDatadogTag {
     }
     @CustomType.Builder
     public static final class Builder {
-        private @Nullable String comment;
+        private String comment;
         private String tag;
         public Builder() {}
         public Builder(GetServiceIntegrationDatadogUserConfigDatadogTag defaults) {
@@ -58,8 +56,10 @@ public final class GetServiceIntegrationDatadogUserConfigDatadogTag {
         }
 
         @CustomType.Setter
-        public Builder comment(@Nullable String comment) {
-
+        public Builder comment(String comment) {
+            if (comment == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationDatadogUserConfigDatadogTag", "comment");
+            }
             this.comment = comment;
             return this;
         }

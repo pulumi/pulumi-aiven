@@ -42,7 +42,7 @@ public final class GetServicePlanBackupConfig {
      */
     private Integer maxCount;
     /**
-     * @return Mechanism how backups can be restored. &#39;basic&#39; means a backup is restored as is so that the system is restored to the state it was when the backup was generated. &#39;pitr&#39; means point-in-time-recovery, which allows restoring the system to any state since the first available full snapshot. The possible values are `basic` and `pitr`.
+     * @return Mechanism how backups can be restored. `basic` means a backup is restored as is so that the system is restored to the state it was when the backup was generated. `pitr` means point-in-time-recovery, which allows restoring the system to any state since the first available full snapshot. The possible values are `basic` and `pitr`.
      * 
      */
     private String recoveryMode;
@@ -91,7 +91,7 @@ public final class GetServicePlanBackupConfig {
         return this.maxCount;
     }
     /**
-     * @return Mechanism how backups can be restored. &#39;basic&#39; means a backup is restored as is so that the system is restored to the state it was when the backup was generated. &#39;pitr&#39; means point-in-time-recovery, which allows restoring the system to any state since the first available full snapshot. The possible values are `basic` and `pitr`.
+     * @return Mechanism how backups can be restored. `basic` means a backup is restored as is so that the system is restored to the state it was when the backup was generated. `pitr` means point-in-time-recovery, which allows restoring the system to any state since the first available full snapshot. The possible values are `basic` and `pitr`.
      * 
      */
     public String recoveryMode() {

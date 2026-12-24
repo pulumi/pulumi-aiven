@@ -24,11 +24,10 @@ namespace Pulumi.Aiven
         /// 
         /// return await Deployment.RunAsync(() =&gt; 
         /// {
-        ///     var config = new Aiven.KafkaSchemaConfiguration("config", new()
+        ///     var example = Aiven.GetKafkaSchemaConfiguration.Invoke(new()
         ///     {
-        ///         Project = kafka_schemas_project1.Project,
-        ///         ServiceName = kafka_service1.ServiceName,
-        ///         CompatibilityLevel = "BACKWARD",
+        ///         Project = "my-project",
+        ///         ServiceName = "my-kafka",
         ///     });
         /// 
         /// });
@@ -50,11 +49,10 @@ namespace Pulumi.Aiven
         /// 
         /// return await Deployment.RunAsync(() =&gt; 
         /// {
-        ///     var config = new Aiven.KafkaSchemaConfiguration("config", new()
+        ///     var example = Aiven.GetKafkaSchemaConfiguration.Invoke(new()
         ///     {
-        ///         Project = kafka_schemas_project1.Project,
-        ///         ServiceName = kafka_service1.ServiceName,
-        ///         CompatibilityLevel = "BACKWARD",
+        ///         Project = "my-project",
+        ///         ServiceName = "my-kafka",
         ///     });
         /// 
         /// });
@@ -76,11 +74,10 @@ namespace Pulumi.Aiven
         /// 
         /// return await Deployment.RunAsync(() =&gt; 
         /// {
-        ///     var config = new Aiven.KafkaSchemaConfiguration("config", new()
+        ///     var example = Aiven.GetKafkaSchemaConfiguration.Invoke(new()
         ///     {
-        ///         Project = kafka_schemas_project1.Project,
-        ///         ServiceName = kafka_service1.ServiceName,
-        ///         CompatibilityLevel = "BACKWARD",
+        ///         Project = "my-project",
+        ///         ServiceName = "my-kafka",
         ///     });
         /// 
         /// });
@@ -94,16 +91,19 @@ namespace Pulumi.Aiven
     public sealed class GetKafkaSchemaConfigurationArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+        /// Project name.
         /// </summary>
         [Input("project", required: true)]
         public string Project { get; set; } = null!;
 
         /// <summary>
-        /// The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+        /// Service name.
         /// </summary>
         [Input("serviceName", required: true)]
         public string ServiceName { get; set; } = null!;
+
+        [Input("timeouts")]
+        public Inputs.GetKafkaSchemaConfigurationTimeoutsArgs? Timeouts { get; set; }
 
         public GetKafkaSchemaConfigurationArgs()
         {
@@ -114,16 +114,19 @@ namespace Pulumi.Aiven
     public sealed class GetKafkaSchemaConfigurationInvokeArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+        /// Project name.
         /// </summary>
         [Input("project", required: true)]
         public Input<string> Project { get; set; } = null!;
 
         /// <summary>
-        /// The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+        /// Service name.
         /// </summary>
         [Input("serviceName", required: true)]
         public Input<string> ServiceName { get; set; } = null!;
+
+        [Input("timeouts")]
+        public Input<Inputs.GetKafkaSchemaConfigurationTimeoutsInputArgs>? Timeouts { get; set; }
 
         public GetKafkaSchemaConfigurationInvokeArgs()
         {
@@ -136,41 +139,22 @@ namespace Pulumi.Aiven
     public sealed class GetKafkaSchemaConfigurationResult
     {
         /// <summary>
-        /// Kafka Schemas compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
+        /// Compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
         /// </summary>
         public readonly string CompatibilityLevel;
         /// <summary>
-        /// The provider-assigned unique ID for this managed resource.
+        /// Resource ID composed as: `project/service_name`.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+        /// Project name.
         /// </summary>
         public readonly string Project;
         /// <summary>
-        /// Schema references.
-        /// </summary>
-        public readonly ImmutableArray<Outputs.GetKafkaSchemaConfigurationReferenceResult> References;
-        /// <summary>
-        /// Kafka Schema configuration. Should be a valid Avro, JSON, or Protobuf schema, depending on the schema type.
-        /// </summary>
-        public readonly string Schema;
-        /// <summary>
-        /// Kafka Schema configuration type. Defaults to AVRO. The possible values are `AVRO`, `JSON` and `PROTOBUF`.
-        /// </summary>
-        public readonly string SchemaType;
-        /// <summary>
-        /// The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+        /// Service name.
         /// </summary>
         public readonly string ServiceName;
-        /// <summary>
-        /// The Kafka Schema Subject name. Changing this property forces recreation of the resource.
-        /// </summary>
-        public readonly string SubjectName;
-        /// <summary>
-        /// Kafka Schema configuration version.
-        /// </summary>
-        public readonly int Version;
+        public readonly Outputs.GetKafkaSchemaConfigurationTimeoutsResult? Timeouts;
 
         [OutputConstructor]
         private GetKafkaSchemaConfigurationResult(
@@ -180,27 +164,15 @@ namespace Pulumi.Aiven
 
             string project,
 
-            ImmutableArray<Outputs.GetKafkaSchemaConfigurationReferenceResult> references,
-
-            string schema,
-
-            string schemaType,
-
             string serviceName,
 
-            string subjectName,
-
-            int version)
+            Outputs.GetKafkaSchemaConfigurationTimeoutsResult? timeouts)
         {
             CompatibilityLevel = compatibilityLevel;
             Id = id;
             Project = project;
-            References = references;
-            Schema = schema;
-            SchemaType = schemaType;
             ServiceName = serviceName;
-            SubjectName = subjectName;
-            Version = version;
+            Timeouts = timeouts;
         }
     }
 }

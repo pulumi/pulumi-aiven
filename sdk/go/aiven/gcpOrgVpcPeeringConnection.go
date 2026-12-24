@@ -12,7 +12,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// Creates and manages a Google Cloud VPC peering connection. If this resource is missing (for example, after a service power off), it's removed from the state and a new create plan is generated.
+// Creates and manages a Google Cloud VPC peering connection. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
 //
 // ## Example Usage
 //
@@ -28,14 +28,14 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			exampleOrganization, err := aiven.NewOrganization(ctx, "example", &aiven.OrganizationArgs{
-//				Name: pulumi.String("Aiven Ltd"),
-//			})
+//			example, err := aiven.GetOrganization(ctx, &aiven.LookupOrganizationArgs{
+//				Name: pulumi.StringRef("Aiven Ltd"),
+//			}, nil)
 //			if err != nil {
 //				return err
 //			}
 //			exampleOrganizationVpc, err := aiven.NewOrganizationVpc(ctx, "example", &aiven.OrganizationVpcArgs{
-//				OrganizationId: exampleOrganization.ID(),
+//				OrganizationId: pulumi.String(example.Id),
 //				CloudName:      pulumi.String("aws-eu-west-1"),
 //				NetworkCidr:    pulumi.String("10.0.0.0/24"),
 //			})
@@ -43,7 +43,7 @@ import (
 //				return err
 //			}
 //			_, err = aiven.NewGcpOrgVpcPeeringConnection(ctx, "example", &aiven.GcpOrgVpcPeeringConnectionArgs{
-//				OrganizationId:    exampleOrganization.ID(),
+//				OrganizationId:    pulumi.String(example.Id),
 //				OrganizationVpcId: exampleOrganizationVpc.OrganizationVpcId,
 //				GcpProjectId:      pulumi.String("my-gcp-project"),
 //				PeerVpc:           pulumi.String("my-vpc"),
@@ -62,6 +62,8 @@ import (
 // ```sh
 // $ pulumi import aiven:index/gcpOrgVpcPeeringConnection:GcpOrgVpcPeeringConnection example ORGANIZATION_ID/ORGANIZATION_VPC_ID/GCP_PROJECT_ID/PEER_VPC
 // ```
+//
+// With Terraform 1.12 or later, you can also import using resource identity:
 type GcpOrgVpcPeeringConnection struct {
 	pulumi.CustomResourceState
 
@@ -69,7 +71,7 @@ type GcpOrgVpcPeeringConnection struct {
 	GcpProjectId pulumi.StringOutput `pulumi:"gcpProjectId"`
 	// ID of an organization. Changing this property forces recreation of the resource.
 	OrganizationId pulumi.StringOutput `pulumi:"organizationId"`
-	// Organization VPC ID. Changing this property forces recreation of the resource.
+	// Organization VPC ID. Must be a valid UUID. Changing this property forces recreation of the resource.
 	OrganizationVpcId pulumi.StringOutput `pulumi:"organizationVpcId"`
 	// Google Cloud VPC network name. Maximum length: `1024`. Changing this property forces recreation of the resource.
 	PeerVpc pulumi.StringOutput `pulumi:"peerVpc"`
@@ -126,7 +128,7 @@ type gcpOrgVpcPeeringConnectionState struct {
 	GcpProjectId *string `pulumi:"gcpProjectId"`
 	// ID of an organization. Changing this property forces recreation of the resource.
 	OrganizationId *string `pulumi:"organizationId"`
-	// Organization VPC ID. Changing this property forces recreation of the resource.
+	// Organization VPC ID. Must be a valid UUID. Changing this property forces recreation of the resource.
 	OrganizationVpcId *string `pulumi:"organizationVpcId"`
 	// Google Cloud VPC network name. Maximum length: `1024`. Changing this property forces recreation of the resource.
 	PeerVpc *string `pulumi:"peerVpc"`
@@ -142,7 +144,7 @@ type GcpOrgVpcPeeringConnectionState struct {
 	GcpProjectId pulumi.StringPtrInput
 	// ID of an organization. Changing this property forces recreation of the resource.
 	OrganizationId pulumi.StringPtrInput
-	// Organization VPC ID. Changing this property forces recreation of the resource.
+	// Organization VPC ID. Must be a valid UUID. Changing this property forces recreation of the resource.
 	OrganizationVpcId pulumi.StringPtrInput
 	// Google Cloud VPC network name. Maximum length: `1024`. Changing this property forces recreation of the resource.
 	PeerVpc pulumi.StringPtrInput
@@ -168,7 +170,7 @@ type gcpOrgVpcPeeringConnectionArgs struct {
 	GcpProjectId string `pulumi:"gcpProjectId"`
 	// ID of an organization. Changing this property forces recreation of the resource.
 	OrganizationId string `pulumi:"organizationId"`
-	// Organization VPC ID. Changing this property forces recreation of the resource.
+	// Organization VPC ID. Must be a valid UUID. Changing this property forces recreation of the resource.
 	OrganizationVpcId string `pulumi:"organizationVpcId"`
 	// Google Cloud VPC network name. Maximum length: `1024`. Changing this property forces recreation of the resource.
 	PeerVpc  string                              `pulumi:"peerVpc"`
@@ -181,7 +183,7 @@ type GcpOrgVpcPeeringConnectionArgs struct {
 	GcpProjectId pulumi.StringInput
 	// ID of an organization. Changing this property forces recreation of the resource.
 	OrganizationId pulumi.StringInput
-	// Organization VPC ID. Changing this property forces recreation of the resource.
+	// Organization VPC ID. Must be a valid UUID. Changing this property forces recreation of the resource.
 	OrganizationVpcId pulumi.StringInput
 	// Google Cloud VPC network name. Maximum length: `1024`. Changing this property forces recreation of the resource.
 	PeerVpc  pulumi.StringInput
@@ -285,7 +287,7 @@ func (o GcpOrgVpcPeeringConnectionOutput) OrganizationId() pulumi.StringOutput {
 	return o.ApplyT(func(v *GcpOrgVpcPeeringConnection) pulumi.StringOutput { return v.OrganizationId }).(pulumi.StringOutput)
 }
 
-// Organization VPC ID. Changing this property forces recreation of the resource.
+// Organization VPC ID. Must be a valid UUID. Changing this property forces recreation of the resource.
 func (o GcpOrgVpcPeeringConnectionOutput) OrganizationVpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v *GcpOrgVpcPeeringConnection) pulumi.StringOutput { return v.OrganizationVpcId }).(pulumi.StringOutput)
 }

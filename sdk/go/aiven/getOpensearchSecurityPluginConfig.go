@@ -60,7 +60,7 @@ type LookupOpensearchSecurityPluginConfigArgs struct {
 
 // A collection of values returned by getOpensearchSecurityPluginConfig.
 type LookupOpensearchSecurityPluginConfigResult struct {
-	// security plugin admin defined.
+	// Security plugin admin defined.
 	AdminEnabled bool `pulumi:"adminEnabled"`
 	// Current os-sec-admin password.
 	AdminPassword string `pulumi:"adminPassword"`
@@ -110,7 +110,7 @@ func (o LookupOpensearchSecurityPluginConfigResultOutput) ToLookupOpensearchSecu
 	return o
 }
 
-// security plugin admin defined.
+// Security plugin admin defined.
 func (o LookupOpensearchSecurityPluginConfigResultOutput) AdminEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v LookupOpensearchSecurityPluginConfigResult) bool { return v.AdminEnabled }).(pulumi.BoolOutput)
 }

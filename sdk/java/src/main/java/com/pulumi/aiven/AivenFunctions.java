@@ -44,8 +44,6 @@ import com.pulumi.aiven.inputs.GetCmkAccessorOciArgs;
 import com.pulumi.aiven.inputs.GetCmkAccessorOciPlainArgs;
 import com.pulumi.aiven.inputs.GetConnectionPoolArgs;
 import com.pulumi.aiven.inputs.GetConnectionPoolPlainArgs;
-import com.pulumi.aiven.inputs.GetDragonflyArgs;
-import com.pulumi.aiven.inputs.GetDragonflyPlainArgs;
 import com.pulumi.aiven.inputs.GetExternalIdentityArgs;
 import com.pulumi.aiven.inputs.GetExternalIdentityPlainArgs;
 import com.pulumi.aiven.inputs.GetFlinkApplicationArgs;
@@ -182,7 +180,6 @@ import com.pulumi.aiven.outputs.GetCmkAccessorAzureResult;
 import com.pulumi.aiven.outputs.GetCmkAccessorGcpResult;
 import com.pulumi.aiven.outputs.GetCmkAccessorOciResult;
 import com.pulumi.aiven.outputs.GetConnectionPoolResult;
-import com.pulumi.aiven.outputs.GetDragonflyResult;
 import com.pulumi.aiven.outputs.GetExternalIdentityResult;
 import com.pulumi.aiven.outputs.GetFlinkApplicationResult;
 import com.pulumi.aiven.outputs.GetFlinkApplicationVersionResult;
@@ -768,7 +765,7 @@ public final class AivenFunctions {
      *     public static void stack(Context ctx) {
      *         final var example = AivenFunctions.getAwsOrgVpcPeeringConnection(GetAwsOrgVpcPeeringConnectionArgs.builder()
      *             .organizationId("org1a23f456789")
-     *             .organizationVpcId("1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d")
+     *             .organizationVpcId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
      *             .awsAccountId("123456789012")
      *             .awsVpcId("vpc-2f09a348")
      *             .awsVpcRegion("us-east-1")
@@ -812,7 +809,7 @@ public final class AivenFunctions {
      *     public static void stack(Context ctx) {
      *         final var example = AivenFunctions.getAwsOrgVpcPeeringConnection(GetAwsOrgVpcPeeringConnectionArgs.builder()
      *             .organizationId("org1a23f456789")
-     *             .organizationVpcId("1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d")
+     *             .organizationVpcId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
      *             .awsAccountId("123456789012")
      *             .awsVpcId("vpc-2f09a348")
      *             .awsVpcRegion("us-east-1")
@@ -856,7 +853,7 @@ public final class AivenFunctions {
      *     public static void stack(Context ctx) {
      *         final var example = AivenFunctions.getAwsOrgVpcPeeringConnection(GetAwsOrgVpcPeeringConnectionArgs.builder()
      *             .organizationId("org1a23f456789")
-     *             .organizationVpcId("1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d")
+     *             .organizationVpcId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
      *             .awsAccountId("123456789012")
      *             .awsVpcId("vpc-2f09a348")
      *             .awsVpcRegion("us-east-1")
@@ -900,7 +897,7 @@ public final class AivenFunctions {
      *     public static void stack(Context ctx) {
      *         final var example = AivenFunctions.getAwsOrgVpcPeeringConnection(GetAwsOrgVpcPeeringConnectionArgs.builder()
      *             .organizationId("org1a23f456789")
-     *             .organizationVpcId("1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d")
+     *             .organizationVpcId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
      *             .awsAccountId("123456789012")
      *             .awsVpcId("vpc-2f09a348")
      *             .awsVpcRegion("us-east-1")
@@ -944,7 +941,7 @@ public final class AivenFunctions {
      *     public static void stack(Context ctx) {
      *         final var example = AivenFunctions.getAwsOrgVpcPeeringConnection(GetAwsOrgVpcPeeringConnectionArgs.builder()
      *             .organizationId("org1a23f456789")
-     *             .organizationVpcId("1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d")
+     *             .organizationVpcId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
      *             .awsAccountId("123456789012")
      *             .awsVpcId("vpc-2f09a348")
      *             .awsVpcRegion("us-east-1")
@@ -1176,8 +1173,6 @@ public final class AivenFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.aiven.ProjectVpc;
-     * import com.pulumi.aiven.ProjectVpcArgs;
      * import com.pulumi.aiven.AivenFunctions;
      * import com.pulumi.aiven.inputs.GetAwsVpcPeeringConnectionArgs;
      * import java.util.ArrayList;
@@ -1193,17 +1188,12 @@ public final class AivenFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         var exampleVpc = new ProjectVpc("exampleVpc", ProjectVpcArgs.builder()
-     *             .project(exampleProject.get("project"))
-     *             .cloudName("google-europe-west1")
-     *             .networkCidr("192.168.1.0/24")
-     *             .build());
-     * 
-     *         final var awsToAivenPeering = AivenFunctions.getAwsVpcPeeringConnection(GetAwsVpcPeeringConnectionArgs.builder()
-     *             .vpcId(exampleVpc.id())
-     *             .awsAccountId(awsId)
-     *             .awsVpcId("vpc-1a2b3c4d5e6f7g8h9")
-     *             .awsVpcRegion("aws-us-east-2")
+     *         final var example = AivenFunctions.getAwsVpcPeeringConnection(GetAwsVpcPeeringConnectionArgs.builder()
+     *             .project("my-project")
+     *             .projectVpcId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
+     *             .awsAccountId("123456789012")
+     *             .awsVpcId("vpc-0123456789abcdef0")
+     *             .awsVpcRegion("eu-west-1")
      *             .build());
      * 
      *     }
@@ -1227,8 +1217,6 @@ public final class AivenFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.aiven.ProjectVpc;
-     * import com.pulumi.aiven.ProjectVpcArgs;
      * import com.pulumi.aiven.AivenFunctions;
      * import com.pulumi.aiven.inputs.GetAwsVpcPeeringConnectionArgs;
      * import java.util.ArrayList;
@@ -1244,17 +1232,12 @@ public final class AivenFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         var exampleVpc = new ProjectVpc("exampleVpc", ProjectVpcArgs.builder()
-     *             .project(exampleProject.get("project"))
-     *             .cloudName("google-europe-west1")
-     *             .networkCidr("192.168.1.0/24")
-     *             .build());
-     * 
-     *         final var awsToAivenPeering = AivenFunctions.getAwsVpcPeeringConnection(GetAwsVpcPeeringConnectionArgs.builder()
-     *             .vpcId(exampleVpc.id())
-     *             .awsAccountId(awsId)
-     *             .awsVpcId("vpc-1a2b3c4d5e6f7g8h9")
-     *             .awsVpcRegion("aws-us-east-2")
+     *         final var example = AivenFunctions.getAwsVpcPeeringConnection(GetAwsVpcPeeringConnectionArgs.builder()
+     *             .project("my-project")
+     *             .projectVpcId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
+     *             .awsAccountId("123456789012")
+     *             .awsVpcId("vpc-0123456789abcdef0")
+     *             .awsVpcRegion("eu-west-1")
      *             .build());
      * 
      *     }
@@ -1278,8 +1261,6 @@ public final class AivenFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.aiven.ProjectVpc;
-     * import com.pulumi.aiven.ProjectVpcArgs;
      * import com.pulumi.aiven.AivenFunctions;
      * import com.pulumi.aiven.inputs.GetAwsVpcPeeringConnectionArgs;
      * import java.util.ArrayList;
@@ -1295,17 +1276,12 @@ public final class AivenFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         var exampleVpc = new ProjectVpc("exampleVpc", ProjectVpcArgs.builder()
-     *             .project(exampleProject.get("project"))
-     *             .cloudName("google-europe-west1")
-     *             .networkCidr("192.168.1.0/24")
-     *             .build());
-     * 
-     *         final var awsToAivenPeering = AivenFunctions.getAwsVpcPeeringConnection(GetAwsVpcPeeringConnectionArgs.builder()
-     *             .vpcId(exampleVpc.id())
-     *             .awsAccountId(awsId)
-     *             .awsVpcId("vpc-1a2b3c4d5e6f7g8h9")
-     *             .awsVpcRegion("aws-us-east-2")
+     *         final var example = AivenFunctions.getAwsVpcPeeringConnection(GetAwsVpcPeeringConnectionArgs.builder()
+     *             .project("my-project")
+     *             .projectVpcId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
+     *             .awsAccountId("123456789012")
+     *             .awsVpcId("vpc-0123456789abcdef0")
+     *             .awsVpcRegion("eu-west-1")
      *             .build());
      * 
      *     }
@@ -1329,8 +1305,6 @@ public final class AivenFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.aiven.ProjectVpc;
-     * import com.pulumi.aiven.ProjectVpcArgs;
      * import com.pulumi.aiven.AivenFunctions;
      * import com.pulumi.aiven.inputs.GetAwsVpcPeeringConnectionArgs;
      * import java.util.ArrayList;
@@ -1346,17 +1320,12 @@ public final class AivenFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         var exampleVpc = new ProjectVpc("exampleVpc", ProjectVpcArgs.builder()
-     *             .project(exampleProject.get("project"))
-     *             .cloudName("google-europe-west1")
-     *             .networkCidr("192.168.1.0/24")
-     *             .build());
-     * 
-     *         final var awsToAivenPeering = AivenFunctions.getAwsVpcPeeringConnection(GetAwsVpcPeeringConnectionArgs.builder()
-     *             .vpcId(exampleVpc.id())
-     *             .awsAccountId(awsId)
-     *             .awsVpcId("vpc-1a2b3c4d5e6f7g8h9")
-     *             .awsVpcRegion("aws-us-east-2")
+     *         final var example = AivenFunctions.getAwsVpcPeeringConnection(GetAwsVpcPeeringConnectionArgs.builder()
+     *             .project("my-project")
+     *             .projectVpcId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
+     *             .awsAccountId("123456789012")
+     *             .awsVpcId("vpc-0123456789abcdef0")
+     *             .awsVpcRegion("eu-west-1")
      *             .build());
      * 
      *     }
@@ -1380,8 +1349,6 @@ public final class AivenFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.aiven.ProjectVpc;
-     * import com.pulumi.aiven.ProjectVpcArgs;
      * import com.pulumi.aiven.AivenFunctions;
      * import com.pulumi.aiven.inputs.GetAwsVpcPeeringConnectionArgs;
      * import java.util.ArrayList;
@@ -1397,17 +1364,12 @@ public final class AivenFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         var exampleVpc = new ProjectVpc("exampleVpc", ProjectVpcArgs.builder()
-     *             .project(exampleProject.get("project"))
-     *             .cloudName("google-europe-west1")
-     *             .networkCidr("192.168.1.0/24")
-     *             .build());
-     * 
-     *         final var awsToAivenPeering = AivenFunctions.getAwsVpcPeeringConnection(GetAwsVpcPeeringConnectionArgs.builder()
-     *             .vpcId(exampleVpc.id())
-     *             .awsAccountId(awsId)
-     *             .awsVpcId("vpc-1a2b3c4d5e6f7g8h9")
-     *             .awsVpcRegion("aws-us-east-2")
+     *         final var example = AivenFunctions.getAwsVpcPeeringConnection(GetAwsVpcPeeringConnectionArgs.builder()
+     *             .project("my-project")
+     *             .projectVpcId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
+     *             .awsAccountId("123456789012")
+     *             .awsVpcId("vpc-0123456789abcdef0")
+     *             .awsVpcRegion("eu-west-1")
      *             .build());
      * 
      *     }
@@ -1448,8 +1410,8 @@ public final class AivenFunctions {
      *     public static void stack(Context ctx) {
      *         final var example = AivenFunctions.getAzureOrgVpcPeeringConnection(GetAzureOrgVpcPeeringConnectionArgs.builder()
      *             .organizationId("org1a23f456789")
-     *             .organizationVpcId("1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d")
-     *             .azureSubscriptionId("12345678-1234-1234-1234-123456789012")
+     *             .organizationVpcId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
+     *             .azureSubscriptionId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
      *             .vnetName("my-vnet")
      *             .peerResourceGroup("my-resource-group")
      *             .build());
@@ -1492,8 +1454,8 @@ public final class AivenFunctions {
      *     public static void stack(Context ctx) {
      *         final var example = AivenFunctions.getAzureOrgVpcPeeringConnection(GetAzureOrgVpcPeeringConnectionArgs.builder()
      *             .organizationId("org1a23f456789")
-     *             .organizationVpcId("1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d")
-     *             .azureSubscriptionId("12345678-1234-1234-1234-123456789012")
+     *             .organizationVpcId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
+     *             .azureSubscriptionId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
      *             .vnetName("my-vnet")
      *             .peerResourceGroup("my-resource-group")
      *             .build());
@@ -1536,8 +1498,8 @@ public final class AivenFunctions {
      *     public static void stack(Context ctx) {
      *         final var example = AivenFunctions.getAzureOrgVpcPeeringConnection(GetAzureOrgVpcPeeringConnectionArgs.builder()
      *             .organizationId("org1a23f456789")
-     *             .organizationVpcId("1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d")
-     *             .azureSubscriptionId("12345678-1234-1234-1234-123456789012")
+     *             .organizationVpcId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
+     *             .azureSubscriptionId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
      *             .vnetName("my-vnet")
      *             .peerResourceGroup("my-resource-group")
      *             .build());
@@ -1580,8 +1542,8 @@ public final class AivenFunctions {
      *     public static void stack(Context ctx) {
      *         final var example = AivenFunctions.getAzureOrgVpcPeeringConnection(GetAzureOrgVpcPeeringConnectionArgs.builder()
      *             .organizationId("org1a23f456789")
-     *             .organizationVpcId("1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d")
-     *             .azureSubscriptionId("12345678-1234-1234-1234-123456789012")
+     *             .organizationVpcId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
+     *             .azureSubscriptionId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
      *             .vnetName("my-vnet")
      *             .peerResourceGroup("my-resource-group")
      *             .build());
@@ -1624,8 +1586,8 @@ public final class AivenFunctions {
      *     public static void stack(Context ctx) {
      *         final var example = AivenFunctions.getAzureOrgVpcPeeringConnection(GetAzureOrgVpcPeeringConnectionArgs.builder()
      *             .organizationId("org1a23f456789")
-     *             .organizationVpcId("1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d")
-     *             .azureSubscriptionId("12345678-1234-1234-1234-123456789012")
+     *             .organizationVpcId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
+     *             .azureSubscriptionId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
      *             .vnetName("my-vnet")
      *             .peerResourceGroup("my-resource-group")
      *             .build());
@@ -1845,7 +1807,7 @@ public final class AivenFunctions {
         return Deployment.getInstance().invokeAsync("aiven:index/getAzurePrivatelink:getAzurePrivatelink", TypeShape.of(GetAzurePrivatelinkResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * Gets information about about an Azure VPC peering connection.
+     * Gets information about an Azure VPC peering connection.
      * 
      * ## Example Usage
      * 
@@ -1871,13 +1833,14 @@ public final class AivenFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         final var azureToAivenPeering = AivenFunctions.getAzureVpcPeeringConnection(GetAzureVpcPeeringConnectionArgs.builder()
-     *             .vpcId(exampleVpc.get("id"))
-     *             .azureSubscriptionId("00000000-0000-0000-0000-000000000000")
-     *             .peerResourceGroup("example-resource-group")
-     *             .vnetName("example-vnet")
-     *             .peerAzureAppId("00000000-0000-0000-0000-000000000000")
-     *             .peerAzureTenantId("00000000-0000-0000-0000-000000000000")
+     *         final var example = AivenFunctions.getAzureVpcPeeringConnection(GetAzureVpcPeeringConnectionArgs.builder()
+     *             .project("example-project")
+     *             .projectVpcId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
+     *             .azureSubscriptionId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
+     *             .vnetName("my-vnet")
+     *             .peerAzureAppId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
+     *             .peerAzureTenantId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
+     *             .peerResourceGroup("my-resource-group")
      *             .build());
      * 
      *     }
@@ -1890,7 +1853,7 @@ public final class AivenFunctions {
         return getAzureVpcPeeringConnection(args, InvokeOptions.Empty);
     }
     /**
-     * Gets information about about an Azure VPC peering connection.
+     * Gets information about an Azure VPC peering connection.
      * 
      * ## Example Usage
      * 
@@ -1916,13 +1879,14 @@ public final class AivenFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         final var azureToAivenPeering = AivenFunctions.getAzureVpcPeeringConnection(GetAzureVpcPeeringConnectionArgs.builder()
-     *             .vpcId(exampleVpc.get("id"))
-     *             .azureSubscriptionId("00000000-0000-0000-0000-000000000000")
-     *             .peerResourceGroup("example-resource-group")
-     *             .vnetName("example-vnet")
-     *             .peerAzureAppId("00000000-0000-0000-0000-000000000000")
-     *             .peerAzureTenantId("00000000-0000-0000-0000-000000000000")
+     *         final var example = AivenFunctions.getAzureVpcPeeringConnection(GetAzureVpcPeeringConnectionArgs.builder()
+     *             .project("example-project")
+     *             .projectVpcId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
+     *             .azureSubscriptionId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
+     *             .vnetName("my-vnet")
+     *             .peerAzureAppId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
+     *             .peerAzureTenantId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
+     *             .peerResourceGroup("my-resource-group")
      *             .build());
      * 
      *     }
@@ -1935,7 +1899,7 @@ public final class AivenFunctions {
         return getAzureVpcPeeringConnectionPlain(args, InvokeOptions.Empty);
     }
     /**
-     * Gets information about about an Azure VPC peering connection.
+     * Gets information about an Azure VPC peering connection.
      * 
      * ## Example Usage
      * 
@@ -1961,13 +1925,14 @@ public final class AivenFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         final var azureToAivenPeering = AivenFunctions.getAzureVpcPeeringConnection(GetAzureVpcPeeringConnectionArgs.builder()
-     *             .vpcId(exampleVpc.get("id"))
-     *             .azureSubscriptionId("00000000-0000-0000-0000-000000000000")
-     *             .peerResourceGroup("example-resource-group")
-     *             .vnetName("example-vnet")
-     *             .peerAzureAppId("00000000-0000-0000-0000-000000000000")
-     *             .peerAzureTenantId("00000000-0000-0000-0000-000000000000")
+     *         final var example = AivenFunctions.getAzureVpcPeeringConnection(GetAzureVpcPeeringConnectionArgs.builder()
+     *             .project("example-project")
+     *             .projectVpcId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
+     *             .azureSubscriptionId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
+     *             .vnetName("my-vnet")
+     *             .peerAzureAppId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
+     *             .peerAzureTenantId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
+     *             .peerResourceGroup("my-resource-group")
      *             .build());
      * 
      *     }
@@ -1980,7 +1945,7 @@ public final class AivenFunctions {
         return Deployment.getInstance().invoke("aiven:index/getAzureVpcPeeringConnection:getAzureVpcPeeringConnection", TypeShape.of(GetAzureVpcPeeringConnectionResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * Gets information about about an Azure VPC peering connection.
+     * Gets information about an Azure VPC peering connection.
      * 
      * ## Example Usage
      * 
@@ -2006,13 +1971,14 @@ public final class AivenFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         final var azureToAivenPeering = AivenFunctions.getAzureVpcPeeringConnection(GetAzureVpcPeeringConnectionArgs.builder()
-     *             .vpcId(exampleVpc.get("id"))
-     *             .azureSubscriptionId("00000000-0000-0000-0000-000000000000")
-     *             .peerResourceGroup("example-resource-group")
-     *             .vnetName("example-vnet")
-     *             .peerAzureAppId("00000000-0000-0000-0000-000000000000")
-     *             .peerAzureTenantId("00000000-0000-0000-0000-000000000000")
+     *         final var example = AivenFunctions.getAzureVpcPeeringConnection(GetAzureVpcPeeringConnectionArgs.builder()
+     *             .project("example-project")
+     *             .projectVpcId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
+     *             .azureSubscriptionId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
+     *             .vnetName("my-vnet")
+     *             .peerAzureAppId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
+     *             .peerAzureTenantId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
+     *             .peerResourceGroup("my-resource-group")
      *             .build());
      * 
      *     }
@@ -2025,7 +1991,7 @@ public final class AivenFunctions {
         return Deployment.getInstance().invoke("aiven:index/getAzureVpcPeeringConnection:getAzureVpcPeeringConnection", TypeShape.of(GetAzureVpcPeeringConnectionResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * Gets information about about an Azure VPC peering connection.
+     * Gets information about an Azure VPC peering connection.
      * 
      * ## Example Usage
      * 
@@ -2051,13 +2017,14 @@ public final class AivenFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         final var azureToAivenPeering = AivenFunctions.getAzureVpcPeeringConnection(GetAzureVpcPeeringConnectionArgs.builder()
-     *             .vpcId(exampleVpc.get("id"))
-     *             .azureSubscriptionId("00000000-0000-0000-0000-000000000000")
-     *             .peerResourceGroup("example-resource-group")
-     *             .vnetName("example-vnet")
-     *             .peerAzureAppId("00000000-0000-0000-0000-000000000000")
-     *             .peerAzureTenantId("00000000-0000-0000-0000-000000000000")
+     *         final var example = AivenFunctions.getAzureVpcPeeringConnection(GetAzureVpcPeeringConnectionArgs.builder()
+     *             .project("example-project")
+     *             .projectVpcId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
+     *             .azureSubscriptionId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
+     *             .vnetName("my-vnet")
+     *             .peerAzureAppId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
+     *             .peerAzureTenantId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
+     *             .peerResourceGroup("my-resource-group")
      *             .build());
      * 
      *     }
@@ -2100,7 +2067,7 @@ public final class AivenFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = AivenFunctions.getBillingGroup(GetBillingGroupArgs.builder()
-     *             .billingGroupId("1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d")
+     *             .billingGroupId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
      *             .build());
      * 
      *     }
@@ -2143,7 +2110,7 @@ public final class AivenFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = AivenFunctions.getBillingGroup(GetBillingGroupArgs.builder()
-     *             .billingGroupId("1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d")
+     *             .billingGroupId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
      *             .build());
      * 
      *     }
@@ -2186,7 +2153,7 @@ public final class AivenFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = AivenFunctions.getBillingGroup(GetBillingGroupArgs.builder()
-     *             .billingGroupId("1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d")
+     *             .billingGroupId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
      *             .build());
      * 
      *     }
@@ -2229,7 +2196,7 @@ public final class AivenFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = AivenFunctions.getBillingGroup(GetBillingGroupArgs.builder()
-     *             .billingGroupId("1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d")
+     *             .billingGroupId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
      *             .build());
      * 
      *     }
@@ -2272,7 +2239,7 @@ public final class AivenFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = AivenFunctions.getBillingGroup(GetBillingGroupArgs.builder()
-     *             .billingGroupId("1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d")
+     *             .billingGroupId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
      *             .build());
      * 
      *     }
@@ -2729,7 +2696,7 @@ public final class AivenFunctions {
      *         final var example = AivenFunctions.getClickhouseUser(GetClickhouseUserArgs.builder()
      *             .project("my-project")
      *             .serviceName("my-clickhouse")
-     *             .uuid("1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d")
+     *             .uuid("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
      *             .build());
      * 
      *     }
@@ -2771,7 +2738,7 @@ public final class AivenFunctions {
      *         final var example = AivenFunctions.getClickhouseUser(GetClickhouseUserArgs.builder()
      *             .project("my-project")
      *             .serviceName("my-clickhouse")
-     *             .uuid("1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d")
+     *             .uuid("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
      *             .build());
      * 
      *     }
@@ -2813,7 +2780,7 @@ public final class AivenFunctions {
      *         final var example = AivenFunctions.getClickhouseUser(GetClickhouseUserArgs.builder()
      *             .project("my-project")
      *             .serviceName("my-clickhouse")
-     *             .uuid("1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d")
+     *             .uuid("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
      *             .build());
      * 
      *     }
@@ -2855,7 +2822,7 @@ public final class AivenFunctions {
      *         final var example = AivenFunctions.getClickhouseUser(GetClickhouseUserArgs.builder()
      *             .project("my-project")
      *             .serviceName("my-clickhouse")
-     *             .uuid("1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d")
+     *             .uuid("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
      *             .build());
      * 
      *     }
@@ -2897,7 +2864,7 @@ public final class AivenFunctions {
      *         final var example = AivenFunctions.getClickhouseUser(GetClickhouseUserArgs.builder()
      *             .project("my-project")
      *             .serviceName("my-clickhouse")
-     *             .uuid("1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d")
+     *             .uuid("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
      *             .build());
      * 
      *     }
@@ -3920,211 +3887,6 @@ public final class AivenFunctions {
         return Deployment.getInstance().invokeAsync("aiven:index/getConnectionPool:getConnectionPool", TypeShape.of(GetConnectionPoolResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * Gets information about an Aiven for Dragonfly® service.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.aiven.AivenFunctions;
-     * import com.pulumi.aiven.inputs.GetDragonflyArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var exampleDragonfly = AivenFunctions.getDragonfly(GetDragonflyArgs.builder()
-     *             .project(exampleProject.get("project"))
-     *             .serviceName("example-dragonfly-service")
-     *             .build());
-     * 
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static Output<GetDragonflyResult> getDragonfly(GetDragonflyArgs args) {
-        return getDragonfly(args, InvokeOptions.Empty);
-    }
-    /**
-     * Gets information about an Aiven for Dragonfly® service.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.aiven.AivenFunctions;
-     * import com.pulumi.aiven.inputs.GetDragonflyArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var exampleDragonfly = AivenFunctions.getDragonfly(GetDragonflyArgs.builder()
-     *             .project(exampleProject.get("project"))
-     *             .serviceName("example-dragonfly-service")
-     *             .build());
-     * 
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static CompletableFuture<GetDragonflyResult> getDragonflyPlain(GetDragonflyPlainArgs args) {
-        return getDragonflyPlain(args, InvokeOptions.Empty);
-    }
-    /**
-     * Gets information about an Aiven for Dragonfly® service.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.aiven.AivenFunctions;
-     * import com.pulumi.aiven.inputs.GetDragonflyArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var exampleDragonfly = AivenFunctions.getDragonfly(GetDragonflyArgs.builder()
-     *             .project(exampleProject.get("project"))
-     *             .serviceName("example-dragonfly-service")
-     *             .build());
-     * 
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static Output<GetDragonflyResult> getDragonfly(GetDragonflyArgs args, InvokeOptions options) {
-        return Deployment.getInstance().invoke("aiven:index/getDragonfly:getDragonfly", TypeShape.of(GetDragonflyResult.class), args, Utilities.withVersion(options));
-    }
-    /**
-     * Gets information about an Aiven for Dragonfly® service.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.aiven.AivenFunctions;
-     * import com.pulumi.aiven.inputs.GetDragonflyArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var exampleDragonfly = AivenFunctions.getDragonfly(GetDragonflyArgs.builder()
-     *             .project(exampleProject.get("project"))
-     *             .serviceName("example-dragonfly-service")
-     *             .build());
-     * 
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static Output<GetDragonflyResult> getDragonfly(GetDragonflyArgs args, InvokeOutputOptions options) {
-        return Deployment.getInstance().invoke("aiven:index/getDragonfly:getDragonfly", TypeShape.of(GetDragonflyResult.class), args, Utilities.withVersion(options));
-    }
-    /**
-     * Gets information about an Aiven for Dragonfly® service.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.aiven.AivenFunctions;
-     * import com.pulumi.aiven.inputs.GetDragonflyArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var exampleDragonfly = AivenFunctions.getDragonfly(GetDragonflyArgs.builder()
-     *             .project(exampleProject.get("project"))
-     *             .serviceName("example-dragonfly-service")
-     *             .build());
-     * 
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static CompletableFuture<GetDragonflyResult> getDragonflyPlain(GetDragonflyPlainArgs args, InvokeOptions options) {
-        return Deployment.getInstance().invokeAsync("aiven:index/getDragonfly:getDragonfly", TypeShape.of(GetDragonflyResult.class), args, Utilities.withVersion(options));
-    }
-    /**
      * Links external usernames to Aiven users, ensuring that requesters and approvers are correctly identified for Aiven for Apache Kafka® Governance approval workflows.
      * 
      * **This resource is in the beta stage and may change without notice.** Set
@@ -4409,7 +4171,7 @@ public final class AivenFunctions {
      *         final var example = AivenFunctions.getFlinkApplication(GetFlinkApplicationArgs.builder()
      *             .project("my-project")
      *             .serviceName("my-application")
-     *             .applicationId("1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d")
+     *             .applicationId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
      *             .build());
      * 
      *     }
@@ -4451,7 +4213,7 @@ public final class AivenFunctions {
      *         final var example = AivenFunctions.getFlinkApplication(GetFlinkApplicationArgs.builder()
      *             .project("my-project")
      *             .serviceName("my-application")
-     *             .applicationId("1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d")
+     *             .applicationId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
      *             .build());
      * 
      *     }
@@ -4493,7 +4255,7 @@ public final class AivenFunctions {
      *         final var example = AivenFunctions.getFlinkApplication(GetFlinkApplicationArgs.builder()
      *             .project("my-project")
      *             .serviceName("my-application")
-     *             .applicationId("1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d")
+     *             .applicationId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
      *             .build());
      * 
      *     }
@@ -4535,7 +4297,7 @@ public final class AivenFunctions {
      *         final var example = AivenFunctions.getFlinkApplication(GetFlinkApplicationArgs.builder()
      *             .project("my-project")
      *             .serviceName("my-application")
-     *             .applicationId("1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d")
+     *             .applicationId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
      *             .build());
      * 
      *     }
@@ -4577,7 +4339,7 @@ public final class AivenFunctions {
      *         final var example = AivenFunctions.getFlinkApplication(GetFlinkApplicationArgs.builder()
      *             .project("my-project")
      *             .serviceName("my-application")
-     *             .applicationId("1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d")
+     *             .applicationId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
      *             .build());
      * 
      *     }
@@ -4833,7 +4595,7 @@ public final class AivenFunctions {
      *     public static void stack(Context ctx) {
      *         final var example = AivenFunctions.getGcpOrgVpcPeeringConnection(GetGcpOrgVpcPeeringConnectionArgs.builder()
      *             .organizationId("org1a23f456789")
-     *             .organizationVpcId("1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d")
+     *             .organizationVpcId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
      *             .gcpProjectId("my-gcp-project")
      *             .peerVpc("my-vpc")
      *             .build());
@@ -4876,7 +4638,7 @@ public final class AivenFunctions {
      *     public static void stack(Context ctx) {
      *         final var example = AivenFunctions.getGcpOrgVpcPeeringConnection(GetGcpOrgVpcPeeringConnectionArgs.builder()
      *             .organizationId("org1a23f456789")
-     *             .organizationVpcId("1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d")
+     *             .organizationVpcId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
      *             .gcpProjectId("my-gcp-project")
      *             .peerVpc("my-vpc")
      *             .build());
@@ -4919,7 +4681,7 @@ public final class AivenFunctions {
      *     public static void stack(Context ctx) {
      *         final var example = AivenFunctions.getGcpOrgVpcPeeringConnection(GetGcpOrgVpcPeeringConnectionArgs.builder()
      *             .organizationId("org1a23f456789")
-     *             .organizationVpcId("1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d")
+     *             .organizationVpcId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
      *             .gcpProjectId("my-gcp-project")
      *             .peerVpc("my-vpc")
      *             .build());
@@ -4962,7 +4724,7 @@ public final class AivenFunctions {
      *     public static void stack(Context ctx) {
      *         final var example = AivenFunctions.getGcpOrgVpcPeeringConnection(GetGcpOrgVpcPeeringConnectionArgs.builder()
      *             .organizationId("org1a23f456789")
-     *             .organizationVpcId("1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d")
+     *             .organizationVpcId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
      *             .gcpProjectId("my-gcp-project")
      *             .peerVpc("my-vpc")
      *             .build());
@@ -5005,7 +4767,7 @@ public final class AivenFunctions {
      *     public static void stack(Context ctx) {
      *         final var example = AivenFunctions.getGcpOrgVpcPeeringConnection(GetGcpOrgVpcPeeringConnectionArgs.builder()
      *             .organizationId("org1a23f456789")
-     *             .organizationVpcId("1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d")
+     *             .organizationVpcId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
      *             .gcpProjectId("my-gcp-project")
      *             .peerVpc("my-vpc")
      *             .build());
@@ -5251,10 +5013,11 @@ public final class AivenFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         final var main = AivenFunctions.getGcpVpcPeeringConnection(GetGcpVpcPeeringConnectionArgs.builder()
-     *             .vpcId(vpc.get("id"))
-     *             .gcpProjectId("example-project")
-     *             .peerVpc("example-network")
+     *         final var example = AivenFunctions.getGcpVpcPeeringConnection(GetGcpVpcPeeringConnectionArgs.builder()
+     *             .project("example-project")
+     *             .projectVpcId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
+     *             .gcpProjectId("my-gcp-project")
+     *             .peerVpc("my-vpc")
      *             .build());
      * 
      *     }
@@ -5293,10 +5056,11 @@ public final class AivenFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         final var main = AivenFunctions.getGcpVpcPeeringConnection(GetGcpVpcPeeringConnectionArgs.builder()
-     *             .vpcId(vpc.get("id"))
-     *             .gcpProjectId("example-project")
-     *             .peerVpc("example-network")
+     *         final var example = AivenFunctions.getGcpVpcPeeringConnection(GetGcpVpcPeeringConnectionArgs.builder()
+     *             .project("example-project")
+     *             .projectVpcId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
+     *             .gcpProjectId("my-gcp-project")
+     *             .peerVpc("my-vpc")
      *             .build());
      * 
      *     }
@@ -5335,10 +5099,11 @@ public final class AivenFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         final var main = AivenFunctions.getGcpVpcPeeringConnection(GetGcpVpcPeeringConnectionArgs.builder()
-     *             .vpcId(vpc.get("id"))
-     *             .gcpProjectId("example-project")
-     *             .peerVpc("example-network")
+     *         final var example = AivenFunctions.getGcpVpcPeeringConnection(GetGcpVpcPeeringConnectionArgs.builder()
+     *             .project("example-project")
+     *             .projectVpcId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
+     *             .gcpProjectId("my-gcp-project")
+     *             .peerVpc("my-vpc")
      *             .build());
      * 
      *     }
@@ -5377,10 +5142,11 @@ public final class AivenFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         final var main = AivenFunctions.getGcpVpcPeeringConnection(GetGcpVpcPeeringConnectionArgs.builder()
-     *             .vpcId(vpc.get("id"))
-     *             .gcpProjectId("example-project")
-     *             .peerVpc("example-network")
+     *         final var example = AivenFunctions.getGcpVpcPeeringConnection(GetGcpVpcPeeringConnectionArgs.builder()
+     *             .project("example-project")
+     *             .projectVpcId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
+     *             .gcpProjectId("my-gcp-project")
+     *             .peerVpc("my-vpc")
      *             .build());
      * 
      *     }
@@ -5419,10 +5185,11 @@ public final class AivenFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         final var main = AivenFunctions.getGcpVpcPeeringConnection(GetGcpVpcPeeringConnectionArgs.builder()
-     *             .vpcId(vpc.get("id"))
-     *             .gcpProjectId("example-project")
-     *             .peerVpc("example-network")
+     *         final var example = AivenFunctions.getGcpVpcPeeringConnection(GetGcpVpcPeeringConnectionArgs.builder()
+     *             .project("example-project")
+     *             .projectVpcId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
+     *             .gcpProjectId("my-gcp-project")
+     *             .peerVpc("my-vpc")
      *             .build());
      * 
      *     }
@@ -6687,7 +6454,7 @@ public final class AivenFunctions {
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
      * import com.pulumi.aiven.AivenFunctions;
-     * import com.pulumi.aiven.inputs.GetKafkaSchemaConfigurationArgs;
+     * import com.pulumi.aiven.inputs.GetKafkaSchemaArgs;
      * import java.util.ArrayList;
      * import java.util.Arrays;
      * import java.util.Map;
@@ -6701,9 +6468,10 @@ public final class AivenFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         final var config = AivenFunctions.getKafkaSchemaConfiguration(GetKafkaSchemaConfigurationArgs.builder()
-     *             .project(kafka_schemas_project1.get("project"))
-     *             .serviceName(kafka_service1.get("serviceName"))
+     *         final var example = AivenFunctions.getKafkaSchema(GetKafkaSchemaArgs.builder()
+     *             .project("my-project")
+     *             .serviceName("my-kafka")
+     *             .subjectName("my-topic-value")
      *             .build());
      * 
      *     }
@@ -6728,7 +6496,7 @@ public final class AivenFunctions {
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
      * import com.pulumi.aiven.AivenFunctions;
-     * import com.pulumi.aiven.inputs.GetKafkaSchemaConfigurationArgs;
+     * import com.pulumi.aiven.inputs.GetKafkaSchemaArgs;
      * import java.util.ArrayList;
      * import java.util.Arrays;
      * import java.util.Map;
@@ -6742,9 +6510,10 @@ public final class AivenFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         final var config = AivenFunctions.getKafkaSchemaConfiguration(GetKafkaSchemaConfigurationArgs.builder()
-     *             .project(kafka_schemas_project1.get("project"))
-     *             .serviceName(kafka_service1.get("serviceName"))
+     *         final var example = AivenFunctions.getKafkaSchema(GetKafkaSchemaArgs.builder()
+     *             .project("my-project")
+     *             .serviceName("my-kafka")
+     *             .subjectName("my-topic-value")
      *             .build());
      * 
      *     }
@@ -6769,7 +6538,7 @@ public final class AivenFunctions {
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
      * import com.pulumi.aiven.AivenFunctions;
-     * import com.pulumi.aiven.inputs.GetKafkaSchemaConfigurationArgs;
+     * import com.pulumi.aiven.inputs.GetKafkaSchemaArgs;
      * import java.util.ArrayList;
      * import java.util.Arrays;
      * import java.util.Map;
@@ -6783,9 +6552,10 @@ public final class AivenFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         final var config = AivenFunctions.getKafkaSchemaConfiguration(GetKafkaSchemaConfigurationArgs.builder()
-     *             .project(kafka_schemas_project1.get("project"))
-     *             .serviceName(kafka_service1.get("serviceName"))
+     *         final var example = AivenFunctions.getKafkaSchema(GetKafkaSchemaArgs.builder()
+     *             .project("my-project")
+     *             .serviceName("my-kafka")
+     *             .subjectName("my-topic-value")
      *             .build());
      * 
      *     }
@@ -6810,7 +6580,7 @@ public final class AivenFunctions {
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
      * import com.pulumi.aiven.AivenFunctions;
-     * import com.pulumi.aiven.inputs.GetKafkaSchemaConfigurationArgs;
+     * import com.pulumi.aiven.inputs.GetKafkaSchemaArgs;
      * import java.util.ArrayList;
      * import java.util.Arrays;
      * import java.util.Map;
@@ -6824,9 +6594,10 @@ public final class AivenFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         final var config = AivenFunctions.getKafkaSchemaConfiguration(GetKafkaSchemaConfigurationArgs.builder()
-     *             .project(kafka_schemas_project1.get("project"))
-     *             .serviceName(kafka_service1.get("serviceName"))
+     *         final var example = AivenFunctions.getKafkaSchema(GetKafkaSchemaArgs.builder()
+     *             .project("my-project")
+     *             .serviceName("my-kafka")
+     *             .subjectName("my-topic-value")
      *             .build());
      * 
      *     }
@@ -6840,6 +6611,48 @@ public final class AivenFunctions {
     }
     /**
      * The Kafka Schema data source provides information about the existing Aiven Kafka Schema.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.aiven.AivenFunctions;
+     * import com.pulumi.aiven.inputs.GetKafkaSchemaArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = AivenFunctions.getKafkaSchema(GetKafkaSchemaArgs.builder()
+     *             .project("my-project")
+     *             .serviceName("my-kafka")
+     *             .subjectName("my-topic-value")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetKafkaSchemaResult> getKafkaSchemaPlain(GetKafkaSchemaPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("aiven:index/getKafkaSchema:getKafkaSchema", TypeShape.of(GetKafkaSchemaResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * The Kafka Schema Configuration data source provides information about the existing Aiven Kafka Schema Configuration.
      * 
      * ## Example Usage
      * 
@@ -6865,51 +6678,9 @@ public final class AivenFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         final var config = AivenFunctions.getKafkaSchemaConfiguration(GetKafkaSchemaConfigurationArgs.builder()
-     *             .project(kafka_schemas_project1.get("project"))
-     *             .serviceName(kafka_service1.get("serviceName"))
-     *             .build());
-     * 
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static CompletableFuture<GetKafkaSchemaResult> getKafkaSchemaPlain(GetKafkaSchemaPlainArgs args, InvokeOptions options) {
-        return Deployment.getInstance().invokeAsync("aiven:index/getKafkaSchema:getKafkaSchema", TypeShape.of(GetKafkaSchemaResult.class), args, Utilities.withVersion(options));
-    }
-    /**
-     * The Kafka Schema Configuration data source provides information about the existing Aiven Kafka Schema Configuration.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.aiven.KafkaSchemaConfiguration;
-     * import com.pulumi.aiven.KafkaSchemaConfigurationArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         var config = new KafkaSchemaConfiguration("config", KafkaSchemaConfigurationArgs.builder()
-     *             .project(kafka_schemas_project1.get("project"))
-     *             .serviceName(kafka_service1.get("serviceName"))
-     *             .compatibilityLevel("BACKWARD")
+     *         final var example = AivenFunctions.getKafkaSchemaConfiguration(GetKafkaSchemaConfigurationArgs.builder()
+     *             .project("my-project")
+     *             .serviceName("my-kafka")
      *             .build());
      * 
      *     }
@@ -6933,8 +6704,8 @@ public final class AivenFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.aiven.KafkaSchemaConfiguration;
-     * import com.pulumi.aiven.KafkaSchemaConfigurationArgs;
+     * import com.pulumi.aiven.AivenFunctions;
+     * import com.pulumi.aiven.inputs.GetKafkaSchemaConfigurationArgs;
      * import java.util.ArrayList;
      * import java.util.Arrays;
      * import java.util.Map;
@@ -6948,10 +6719,9 @@ public final class AivenFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         var config = new KafkaSchemaConfiguration("config", KafkaSchemaConfigurationArgs.builder()
-     *             .project(kafka_schemas_project1.get("project"))
-     *             .serviceName(kafka_service1.get("serviceName"))
-     *             .compatibilityLevel("BACKWARD")
+     *         final var example = AivenFunctions.getKafkaSchemaConfiguration(GetKafkaSchemaConfigurationArgs.builder()
+     *             .project("my-project")
+     *             .serviceName("my-kafka")
      *             .build());
      * 
      *     }
@@ -6975,8 +6745,8 @@ public final class AivenFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.aiven.KafkaSchemaConfiguration;
-     * import com.pulumi.aiven.KafkaSchemaConfigurationArgs;
+     * import com.pulumi.aiven.AivenFunctions;
+     * import com.pulumi.aiven.inputs.GetKafkaSchemaConfigurationArgs;
      * import java.util.ArrayList;
      * import java.util.Arrays;
      * import java.util.Map;
@@ -6990,10 +6760,9 @@ public final class AivenFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         var config = new KafkaSchemaConfiguration("config", KafkaSchemaConfigurationArgs.builder()
-     *             .project(kafka_schemas_project1.get("project"))
-     *             .serviceName(kafka_service1.get("serviceName"))
-     *             .compatibilityLevel("BACKWARD")
+     *         final var example = AivenFunctions.getKafkaSchemaConfiguration(GetKafkaSchemaConfigurationArgs.builder()
+     *             .project("my-project")
+     *             .serviceName("my-kafka")
      *             .build());
      * 
      *     }
@@ -7017,8 +6786,8 @@ public final class AivenFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.aiven.KafkaSchemaConfiguration;
-     * import com.pulumi.aiven.KafkaSchemaConfigurationArgs;
+     * import com.pulumi.aiven.AivenFunctions;
+     * import com.pulumi.aiven.inputs.GetKafkaSchemaConfigurationArgs;
      * import java.util.ArrayList;
      * import java.util.Arrays;
      * import java.util.Map;
@@ -7032,10 +6801,9 @@ public final class AivenFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         var config = new KafkaSchemaConfiguration("config", KafkaSchemaConfigurationArgs.builder()
-     *             .project(kafka_schemas_project1.get("project"))
-     *             .serviceName(kafka_service1.get("serviceName"))
-     *             .compatibilityLevel("BACKWARD")
+     *         final var example = AivenFunctions.getKafkaSchemaConfiguration(GetKafkaSchemaConfigurationArgs.builder()
+     *             .project("my-project")
+     *             .serviceName("my-kafka")
      *             .build());
      * 
      *     }
@@ -7059,8 +6827,8 @@ public final class AivenFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
-     * import com.pulumi.aiven.KafkaSchemaConfiguration;
-     * import com.pulumi.aiven.KafkaSchemaConfigurationArgs;
+     * import com.pulumi.aiven.AivenFunctions;
+     * import com.pulumi.aiven.inputs.GetKafkaSchemaConfigurationArgs;
      * import java.util.ArrayList;
      * import java.util.Arrays;
      * import java.util.Map;
@@ -7074,10 +6842,9 @@ public final class AivenFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         var config = new KafkaSchemaConfiguration("config", KafkaSchemaConfigurationArgs.builder()
-     *             .project(kafka_schemas_project1.get("project"))
-     *             .serviceName(kafka_service1.get("serviceName"))
-     *             .compatibilityLevel("BACKWARD")
+     *         final var example = AivenFunctions.getKafkaSchemaConfiguration(GetKafkaSchemaConfigurationArgs.builder()
+     *             .project("my-project")
+     *             .serviceName("my-kafka")
      *             .build());
      * 
      *     }
@@ -10353,7 +10120,7 @@ public final class AivenFunctions {
      *     public static void stack(Context ctx) {
      *         final var example = AivenFunctions.getOrganizationBillingGroup(GetOrganizationBillingGroupArgs.builder()
      *             .organizationId("org1a23f456789")
-     *             .billingGroupId("1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d")
+     *             .billingGroupId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
      *             .build());
      * 
      *     }
@@ -10394,7 +10161,7 @@ public final class AivenFunctions {
      *     public static void stack(Context ctx) {
      *         final var example = AivenFunctions.getOrganizationBillingGroup(GetOrganizationBillingGroupArgs.builder()
      *             .organizationId("org1a23f456789")
-     *             .billingGroupId("1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d")
+     *             .billingGroupId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
      *             .build());
      * 
      *     }
@@ -10435,7 +10202,7 @@ public final class AivenFunctions {
      *     public static void stack(Context ctx) {
      *         final var example = AivenFunctions.getOrganizationBillingGroup(GetOrganizationBillingGroupArgs.builder()
      *             .organizationId("org1a23f456789")
-     *             .billingGroupId("1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d")
+     *             .billingGroupId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
      *             .build());
      * 
      *     }
@@ -10476,7 +10243,7 @@ public final class AivenFunctions {
      *     public static void stack(Context ctx) {
      *         final var example = AivenFunctions.getOrganizationBillingGroup(GetOrganizationBillingGroupArgs.builder()
      *             .organizationId("org1a23f456789")
-     *             .billingGroupId("1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d")
+     *             .billingGroupId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
      *             .build());
      * 
      *     }
@@ -10517,7 +10284,7 @@ public final class AivenFunctions {
      *     public static void stack(Context ctx) {
      *         final var example = AivenFunctions.getOrganizationBillingGroup(GetOrganizationBillingGroupArgs.builder()
      *             .organizationId("org1a23f456789")
-     *             .billingGroupId("1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d")
+     *             .billingGroupId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
      *             .build());
      * 
      *     }
@@ -10958,7 +10725,7 @@ public final class AivenFunctions {
      *     public static void stack(Context ctx) {
      *         final var example = AivenFunctions.getOrganizationProject(GetOrganizationProjectArgs.builder()
      *             .organizationId("org1234abcd")
-     *             .projectId("project-1")
+     *             .projectId("my-project")
      *             .build());
      * 
      *     }
@@ -10999,7 +10766,7 @@ public final class AivenFunctions {
      *     public static void stack(Context ctx) {
      *         final var example = AivenFunctions.getOrganizationProject(GetOrganizationProjectArgs.builder()
      *             .organizationId("org1234abcd")
-     *             .projectId("project-1")
+     *             .projectId("my-project")
      *             .build());
      * 
      *     }
@@ -11040,7 +10807,7 @@ public final class AivenFunctions {
      *     public static void stack(Context ctx) {
      *         final var example = AivenFunctions.getOrganizationProject(GetOrganizationProjectArgs.builder()
      *             .organizationId("org1234abcd")
-     *             .projectId("project-1")
+     *             .projectId("my-project")
      *             .build());
      * 
      *     }
@@ -11081,7 +10848,7 @@ public final class AivenFunctions {
      *     public static void stack(Context ctx) {
      *         final var example = AivenFunctions.getOrganizationProject(GetOrganizationProjectArgs.builder()
      *             .organizationId("org1234abcd")
-     *             .projectId("project-1")
+     *             .projectId("my-project")
      *             .build());
      * 
      *     }
@@ -11122,7 +10889,7 @@ public final class AivenFunctions {
      *     public static void stack(Context ctx) {
      *         final var example = AivenFunctions.getOrganizationProject(GetOrganizationProjectArgs.builder()
      *             .organizationId("org1234abcd")
-     *             .projectId("project-1")
+     *             .projectId("my-project")
      *             .build());
      * 
      *     }
@@ -12088,7 +11855,7 @@ public final class AivenFunctions {
      *     public static void stack(Context ctx) {
      *         final var example = AivenFunctions.getOrganizationVpc(GetOrganizationVpcArgs.builder()
      *             .organizationId("org1a23f456789")
-     *             .organizationVpcId("1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d")
+     *             .organizationVpcId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
      *             .build());
      * 
      *     }
@@ -12129,7 +11896,7 @@ public final class AivenFunctions {
      *     public static void stack(Context ctx) {
      *         final var example = AivenFunctions.getOrganizationVpc(GetOrganizationVpcArgs.builder()
      *             .organizationId("org1a23f456789")
-     *             .organizationVpcId("1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d")
+     *             .organizationVpcId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
      *             .build());
      * 
      *     }
@@ -12170,7 +11937,7 @@ public final class AivenFunctions {
      *     public static void stack(Context ctx) {
      *         final var example = AivenFunctions.getOrganizationVpc(GetOrganizationVpcArgs.builder()
      *             .organizationId("org1a23f456789")
-     *             .organizationVpcId("1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d")
+     *             .organizationVpcId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
      *             .build());
      * 
      *     }
@@ -12211,7 +11978,7 @@ public final class AivenFunctions {
      *     public static void stack(Context ctx) {
      *         final var example = AivenFunctions.getOrganizationVpc(GetOrganizationVpcArgs.builder()
      *             .organizationId("org1a23f456789")
-     *             .organizationVpcId("1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d")
+     *             .organizationVpcId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
      *             .build());
      * 
      *     }
@@ -12252,7 +12019,7 @@ public final class AivenFunctions {
      *     public static void stack(Context ctx) {
      *         final var example = AivenFunctions.getOrganizationVpc(GetOrganizationVpcArgs.builder()
      *             .organizationId("org1a23f456789")
-     *             .organizationVpcId("1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d")
+     *             .organizationVpcId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
      *             .build());
      * 
      *     }
@@ -13628,7 +13395,7 @@ public final class AivenFunctions {
      *     public static void stack(Context ctx) {
      *         final var example = AivenFunctions.getProjectVpc(GetProjectVpcArgs.builder()
      *             .project("my-project")
-     *             .projectVpcId("1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d")
+     *             .projectVpcId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
      *             .build());
      * 
      *     }
@@ -13669,7 +13436,7 @@ public final class AivenFunctions {
      *     public static void stack(Context ctx) {
      *         final var example = AivenFunctions.getProjectVpc(GetProjectVpcArgs.builder()
      *             .project("my-project")
-     *             .projectVpcId("1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d")
+     *             .projectVpcId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
      *             .build());
      * 
      *     }
@@ -13710,7 +13477,7 @@ public final class AivenFunctions {
      *     public static void stack(Context ctx) {
      *         final var example = AivenFunctions.getProjectVpc(GetProjectVpcArgs.builder()
      *             .project("my-project")
-     *             .projectVpcId("1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d")
+     *             .projectVpcId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
      *             .build());
      * 
      *     }
@@ -13751,7 +13518,7 @@ public final class AivenFunctions {
      *     public static void stack(Context ctx) {
      *         final var example = AivenFunctions.getProjectVpc(GetProjectVpcArgs.builder()
      *             .project("my-project")
-     *             .projectVpcId("1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d")
+     *             .projectVpcId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
      *             .build());
      * 
      *     }
@@ -13792,7 +13559,7 @@ public final class AivenFunctions {
      *     public static void stack(Context ctx) {
      *         final var example = AivenFunctions.getProjectVpc(GetProjectVpcArgs.builder()
      *             .project("my-project")
-     *             .projectVpcId("1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d")
+     *             .projectVpcId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
      *             .build());
      * 
      *     }
@@ -13833,7 +13600,7 @@ public final class AivenFunctions {
      *     public static void stack(Context ctx) {
      *         final var example = AivenFunctions.getProjectVpc(GetProjectVpcArgs.builder()
      *             .project("my-project")
-     *             .projectVpcId("1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d")
+     *             .projectVpcId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
      *             .build());
      * 
      *     }
@@ -13874,7 +13641,7 @@ public final class AivenFunctions {
      *     public static void stack(Context ctx) {
      *         final var example = AivenFunctions.getProjectVpc(GetProjectVpcArgs.builder()
      *             .project("my-project")
-     *             .projectVpcId("1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d")
+     *             .projectVpcId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
      *             .build());
      * 
      *     }
@@ -14899,7 +14666,8 @@ public final class AivenFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = AivenFunctions.getTransitGatewayVpcAttachment(GetTransitGatewayVpcAttachmentArgs.builder()
-     *             .vpcId("example-project/example-vpc")
+     *             .project("my-project")
+     *             .projectVpcId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
      *             .peerCloudAccount("123456789012")
      *             .peerVpc("tgw-0123456789abcdef0")
      *             .peerRegion("us-east-1")
@@ -14942,7 +14710,8 @@ public final class AivenFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = AivenFunctions.getTransitGatewayVpcAttachment(GetTransitGatewayVpcAttachmentArgs.builder()
-     *             .vpcId("example-project/example-vpc")
+     *             .project("my-project")
+     *             .projectVpcId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
      *             .peerCloudAccount("123456789012")
      *             .peerVpc("tgw-0123456789abcdef0")
      *             .peerRegion("us-east-1")
@@ -14985,7 +14754,8 @@ public final class AivenFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = AivenFunctions.getTransitGatewayVpcAttachment(GetTransitGatewayVpcAttachmentArgs.builder()
-     *             .vpcId("example-project/example-vpc")
+     *             .project("my-project")
+     *             .projectVpcId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
      *             .peerCloudAccount("123456789012")
      *             .peerVpc("tgw-0123456789abcdef0")
      *             .peerRegion("us-east-1")
@@ -15028,7 +14798,8 @@ public final class AivenFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = AivenFunctions.getTransitGatewayVpcAttachment(GetTransitGatewayVpcAttachmentArgs.builder()
-     *             .vpcId("example-project/example-vpc")
+     *             .project("my-project")
+     *             .projectVpcId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
      *             .peerCloudAccount("123456789012")
      *             .peerVpc("tgw-0123456789abcdef0")
      *             .peerRegion("us-east-1")
@@ -15071,7 +14842,8 @@ public final class AivenFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var example = AivenFunctions.getTransitGatewayVpcAttachment(GetTransitGatewayVpcAttachmentArgs.builder()
-     *             .vpcId("example-project/example-vpc")
+     *             .project("my-project")
+     *             .projectVpcId("1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d")
      *             .peerCloudAccount("123456789012")
      *             .peerVpc("tgw-0123456789abcdef0")
      *             .peerRegion("us-east-1")

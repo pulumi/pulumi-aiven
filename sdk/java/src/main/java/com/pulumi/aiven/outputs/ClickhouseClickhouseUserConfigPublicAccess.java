@@ -17,17 +17,17 @@ public final class ClickhouseClickhouseUserConfigPublicAccess {
      */
     private @Nullable Boolean clickhouse;
     /**
-     * @return Allow clients to connect to clickhouseArrowflight from the public internet for service nodes that are in a project VPC or another type of private network.
+     * @return Allow clients to connect to `clickhouseArrowflight` from the public internet for service nodes that are in a project VPC or another type of private network.
      * 
      */
     private @Nullable Boolean clickhouseArrowflight;
     /**
-     * @return Allow clients to connect to clickhouseHttps from the public internet for service nodes that are in a project VPC or another type of private network.
+     * @return Allow clients to connect to `clickhouseHttps` from the public internet for service nodes that are in a project VPC or another type of private network.
      * 
      */
     private @Nullable Boolean clickhouseHttps;
     /**
-     * @return Allow clients to connect to clickhouseMysql from the public internet for service nodes that are in a project VPC or another type of private network.
+     * @return Allow clients to connect to `clickhouseMysql` from the public internet for service nodes that are in a project VPC or another type of private network.
      * 
      */
     private @Nullable Boolean clickhouseMysql;
@@ -46,21 +46,21 @@ public final class ClickhouseClickhouseUserConfigPublicAccess {
         return Optional.ofNullable(this.clickhouse);
     }
     /**
-     * @return Allow clients to connect to clickhouseArrowflight from the public internet for service nodes that are in a project VPC or another type of private network.
+     * @return Allow clients to connect to `clickhouseArrowflight` from the public internet for service nodes that are in a project VPC or another type of private network.
      * 
      */
     public Optional<Boolean> clickhouseArrowflight() {
         return Optional.ofNullable(this.clickhouseArrowflight);
     }
     /**
-     * @return Allow clients to connect to clickhouseHttps from the public internet for service nodes that are in a project VPC or another type of private network.
+     * @return Allow clients to connect to `clickhouseHttps` from the public internet for service nodes that are in a project VPC or another type of private network.
      * 
      */
     public Optional<Boolean> clickhouseHttps() {
         return Optional.ofNullable(this.clickhouseHttps);
     }
     /**
-     * @return Allow clients to connect to clickhouseMysql from the public internet for service nodes that are in a project VPC or another type of private network.
+     * @return Allow clients to connect to `clickhouseMysql` from the public internet for service nodes that are in a project VPC or another type of private network.
      * 
      */
     public Optional<Boolean> clickhouseMysql() {

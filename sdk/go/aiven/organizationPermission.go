@@ -34,9 +34,9 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			exampleOrganization, err := aiven.NewOrganization(ctx, "example", &aiven.OrganizationArgs{
-//				Name: pulumi.String("Aiven Ltd"),
-//			})
+//			example, err := aiven.GetOrganization(ctx, &aiven.LookupOrganizationArgs{
+//				Name: pulumi.StringRef("Aiven Ltd"),
+//			}, nil)
 //			if err != nil {
 //				return err
 //			}
@@ -50,7 +50,7 @@ import (
 //						PrincipalType: pulumi.String("user"),
 //					},
 //				},
-//				OrganizationId: exampleOrganization.ID(),
+//				OrganizationId: pulumi.String(example.Id),
 //				ResourceType:   pulumi.String("organization"),
 //				ResourceId:     pulumi.String("foo"),
 //			})
@@ -68,12 +68,14 @@ import (
 // ```sh
 // $ pulumi import aiven:index/organizationPermission:OrganizationPermission example ORGANIZATION_ID/RESOURCE_TYPE/RESOURCE_ID
 // ```
+//
+// With Terraform 1.12 or later, you can also import using resource identity:
 type OrganizationPermission struct {
 	pulumi.CustomResourceState
 
 	// ID of an organization. Changing this property forces recreation of the resource.
 	OrganizationId pulumi.StringOutput `pulumi:"organizationId"`
-	// List of roles to set.
+	// List of roles to set
 	Permissions OrganizationPermissionPermissionArrayOutput `pulumi:"permissions"`
 	// The ID of the organization, unit, or project to grant permissions for. The project ID is the name of the project. Changing this property forces recreation of the resource.
 	ResourceId pulumi.StringOutput `pulumi:"resourceId"`
@@ -126,7 +128,7 @@ func GetOrganizationPermission(ctx *pulumi.Context,
 type organizationPermissionState struct {
 	// ID of an organization. Changing this property forces recreation of the resource.
 	OrganizationId *string `pulumi:"organizationId"`
-	// List of roles to set.
+	// List of roles to set
 	Permissions []OrganizationPermissionPermission `pulumi:"permissions"`
 	// The ID of the organization, unit, or project to grant permissions for. The project ID is the name of the project. Changing this property forces recreation of the resource.
 	ResourceId *string `pulumi:"resourceId"`
@@ -138,7 +140,7 @@ type organizationPermissionState struct {
 type OrganizationPermissionState struct {
 	// ID of an organization. Changing this property forces recreation of the resource.
 	OrganizationId pulumi.StringPtrInput
-	// List of roles to set.
+	// List of roles to set
 	Permissions OrganizationPermissionPermissionArrayInput
 	// The ID of the organization, unit, or project to grant permissions for. The project ID is the name of the project. Changing this property forces recreation of the resource.
 	ResourceId pulumi.StringPtrInput
@@ -160,7 +162,7 @@ func OrganizationPermissionExists(ctx *pulumi.Context,
 type organizationPermissionArgs struct {
 	// ID of an organization. Changing this property forces recreation of the resource.
 	OrganizationId string `pulumi:"organizationId"`
-	// List of roles to set.
+	// List of roles to set
 	Permissions []OrganizationPermissionPermission `pulumi:"permissions"`
 	// The ID of the organization, unit, or project to grant permissions for. The project ID is the name of the project. Changing this property forces recreation of the resource.
 	ResourceId string `pulumi:"resourceId"`
@@ -173,7 +175,7 @@ type organizationPermissionArgs struct {
 type OrganizationPermissionArgs struct {
 	// ID of an organization. Changing this property forces recreation of the resource.
 	OrganizationId pulumi.StringInput
-	// List of roles to set.
+	// List of roles to set
 	Permissions OrganizationPermissionPermissionArrayInput
 	// The ID of the organization, unit, or project to grant permissions for. The project ID is the name of the project. Changing this property forces recreation of the resource.
 	ResourceId pulumi.StringInput
@@ -274,7 +276,7 @@ func (o OrganizationPermissionOutput) OrganizationId() pulumi.StringOutput {
 	return o.ApplyT(func(v *OrganizationPermission) pulumi.StringOutput { return v.OrganizationId }).(pulumi.StringOutput)
 }
 
-// List of roles to set.
+// List of roles to set
 func (o OrganizationPermissionOutput) Permissions() OrganizationPermissionPermissionArrayOutput {
 	return o.ApplyT(func(v *OrganizationPermission) OrganizationPermissionPermissionArrayOutput { return v.Permissions }).(OrganizationPermissionPermissionArrayOutput)
 }

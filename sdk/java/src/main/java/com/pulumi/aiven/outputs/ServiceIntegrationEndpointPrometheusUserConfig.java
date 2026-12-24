@@ -12,26 +12,26 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ServiceIntegrationEndpointPrometheusUserConfig {
     /**
-     * @return Prometheus basic authentication password. Example: `fhyFNBjj3R`.
+     * @return Prometheus basic authentication password. Length must be between `8` and `256`. Example: `fhyFNBjj3R`.
      * 
      */
     private @Nullable String basicAuthPassword;
     /**
-     * @return Prometheus basic authentication username. Example: `prom4851`.
+     * @return Prometheus basic authentication username. Length must be between `5` and `32`. Must match pattern: `^[a-z0-9-{@literal @}_]{5,32}$`. Example: `prom4851`.
      * 
      */
     private @Nullable String basicAuthUsername;
 
     private ServiceIntegrationEndpointPrometheusUserConfig() {}
     /**
-     * @return Prometheus basic authentication password. Example: `fhyFNBjj3R`.
+     * @return Prometheus basic authentication password. Length must be between `8` and `256`. Example: `fhyFNBjj3R`.
      * 
      */
     public Optional<String> basicAuthPassword() {
         return Optional.ofNullable(this.basicAuthPassword);
     }
     /**
-     * @return Prometheus basic authentication username. Example: `prom4851`.
+     * @return Prometheus basic authentication username. Length must be between `5` and `32`. Must match pattern: `^[a-z0-9-{@literal @}_]{5,32}$`. Example: `prom4851`.
      * 
      */
     public Optional<String> basicAuthUsername() {

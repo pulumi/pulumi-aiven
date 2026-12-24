@@ -19,86 +19,110 @@ import com.pulumi.aiven.outputs.GetServiceIntegrationLogsUserConfig;
 import com.pulumi.aiven.outputs.GetServiceIntegrationMetricsUserConfig;
 import com.pulumi.aiven.outputs.GetServiceIntegrationPrometheusUserConfig;
 import com.pulumi.aiven.outputs.GetServiceIntegrationRsyslogUserConfig;
+import com.pulumi.aiven.outputs.GetServiceIntegrationTimeouts;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
+import java.lang.Boolean;
 import java.lang.String;
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
+import javax.annotation.Nullable;
 
 @CustomType
 public final class GetServiceIntegrationResult {
     /**
+     * @return True when integration is active.
+     * 
+     */
+    private Boolean active;
+    /**
      * @return ClickhouseCredentials user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
      * 
      */
-    private List<GetServiceIntegrationClickhouseCredentialsUserConfig> clickhouseCredentialsUserConfigs;
+    private @Nullable List<GetServiceIntegrationClickhouseCredentialsUserConfig> clickhouseCredentialsUserConfigs;
     /**
      * @return ClickhouseKafka user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
      * 
      */
-    private List<GetServiceIntegrationClickhouseKafkaUserConfig> clickhouseKafkaUserConfigs;
+    private @Nullable List<GetServiceIntegrationClickhouseKafkaUserConfig> clickhouseKafkaUserConfigs;
     /**
      * @return ClickhousePostgresql user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
      * 
      */
-    private List<GetServiceIntegrationClickhousePostgresqlUserConfig> clickhousePostgresqlUserConfigs;
+    private @Nullable List<GetServiceIntegrationClickhousePostgresqlUserConfig> clickhousePostgresqlUserConfigs;
     /**
      * @return Datadog user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
      * 
      */
-    private List<GetServiceIntegrationDatadogUserConfig> datadogUserConfigs;
+    private @Nullable List<GetServiceIntegrationDatadogUserConfig> datadogUserConfigs;
     /**
-     * @return Destination endpoint for the integration.
+     * @return Description of the integration.
+     * 
+     */
+    private String description;
+    /**
+     * @return Integration destination endpoint ID. The field conflicts with `destinationServiceName`.
      * 
      */
     private String destinationEndpointId;
     /**
-     * @return Destination service for the integration.
+     * @return Destination endpoint name.
+     * 
+     */
+    private String destinationEndpointName;
+    /**
+     * @return Destination service name. Provide either `integrationId`, or all of `destinationServiceName`, `integrationType` and `sourceServiceName` together.
      * 
      */
     private String destinationServiceName;
     /**
-     * @return Destination service project name
+     * @return Destination service project name. Defaults to `project`.
      * 
      */
     private String destinationServiceProject;
     /**
+     * @return Service type code.
+     * 
+     */
+    private String destinationServiceType;
+    /**
      * @return ExternalAwsCloudwatchLogs user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
      * 
      */
-    private List<GetServiceIntegrationExternalAwsCloudwatchLogsUserConfig> externalAwsCloudwatchLogsUserConfigs;
+    private @Nullable List<GetServiceIntegrationExternalAwsCloudwatchLogsUserConfig> externalAwsCloudwatchLogsUserConfigs;
     /**
      * @return ExternalAwsCloudwatchMetrics user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
      * 
      */
-    private List<GetServiceIntegrationExternalAwsCloudwatchMetricsUserConfig> externalAwsCloudwatchMetricsUserConfigs;
+    private @Nullable List<GetServiceIntegrationExternalAwsCloudwatchMetricsUserConfig> externalAwsCloudwatchMetricsUserConfigs;
     /**
      * @return ExternalElasticsearchLogs user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
      * 
      */
-    private List<GetServiceIntegrationExternalElasticsearchLogsUserConfig> externalElasticsearchLogsUserConfigs;
+    private @Nullable List<GetServiceIntegrationExternalElasticsearchLogsUserConfig> externalElasticsearchLogsUserConfigs;
     /**
      * @return ExternalOpensearchLogs user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
      * 
      */
-    private List<GetServiceIntegrationExternalOpensearchLogsUserConfig> externalOpensearchLogsUserConfigs;
+    private @Nullable List<GetServiceIntegrationExternalOpensearchLogsUserConfig> externalOpensearchLogsUserConfigs;
     /**
      * @return FlinkExternalPostgresql user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
      * 
      */
-    private List<GetServiceIntegrationFlinkExternalPostgresqlUserConfig> flinkExternalPostgresqlUserConfigs;
+    private @Nullable List<GetServiceIntegrationFlinkExternalPostgresqlUserConfig> flinkExternalPostgresqlUserConfigs;
     /**
-     * @return The provider-assigned unique ID for this managed resource.
+     * @return Resource ID composed as: `project/integration_id`.
      * 
      */
     private String id;
     /**
-     * @return The ID of the Aiven service integration.
+     * @return Integration ID. Provide either `integrationId`, or all of `destinationServiceName`, `integrationType` and `sourceServiceName` together.
      * 
      */
     private String integrationId;
     /**
-     * @return Type of the service integration. The possible values are `alertTriageKafka`, `alertmanager`, `autoscaler`, `caching`, `clickhouseCredentials`, `clickhouseKafka`, `clickhousePostgresql`, `dashboard`, `datadog`, `datahubMetadataIngestion`, `datasource`, `disasterRecovery`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalElasticsearchLogs`, `externalGoogleCloudLogging`, `externalOpensearchLogs`, `flink`, `flinkExternalBigquery`, `flinkExternalKafka`, `flinkExternalPostgresql`, `internalConnectivity`, `jolokia`, `kafkaConnect`, `kafkaConnectPostgresql`, `kafkaLogs`, `kafkaMirrormaker`, `logs`, `metrics`, `opensearchCrossClusterReplication`, `opensearchCrossClusterSearch`, `opentelemetry`, `pgForAnalyticsCredentials`, `postgresqlClickhouseCdc`, `prometheus`, `readReplica`, `rsyslog`, `schemaRegistryProxy`, `serviceComposition`, `stresstester`, `thanosDistributedQuery`, `thanosMigrate`, `thanosObjectStorage`, `thanoscompactor`, `thanosquery`, `thanosruler`, `thanosstore`, `vector` and `vmalert`.
+     * @return Service integration type. The possible values are `alertTriageKafka`, `alertmanager`, `autoscaler`, `caching`, `clickhouseCredentials`, `clickhouseKafka`, `clickhousePostgresql`, `contextCatalogPostgresql`, `dashboard`, `datadog`, `datahubMetadataIngestion`, `datasource`, `disasterRecovery`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalElasticsearchLogs`, `externalGoogleCloudLogging`, `externalOpensearchLogs`, `flink`, `flinkExternalBigquery`, `flinkExternalKafka`, `flinkExternalPostgresql`, `internalConnectivity`, `jolokia`, `kafkaConnect`, `kafkaConnectPostgresql`, `kafkaLogs`, `kafkaMirrormaker`, `logs`, `metrics`, `opensearchCrossClusterReplication`, `opensearchCrossClusterSearch`, `opentelemetry`, `pgForAnalyticsCredentials`, `postgresqlClickhouseCdc`, `prometheus`, `readReplica`, `rsyslog`, `schemaRegistryProxy`, `serviceComposition`, `stresstester`, `thanosDistributedQuery`, `thanosMigrate`, `thanosObjectStorage`, `thanoscompactor`, `thanosquery`, `thanosruler`, `thanosstore`, `vector` and `vmalert`. Provide either `integrationId`, or all of `destinationServiceName`, `integrationType` and `sourceServiceName` together.
      * 
      */
     private String integrationType;
@@ -106,29 +130,29 @@ public final class GetServiceIntegrationResult {
      * @return KafkaConnect user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
      * 
      */
-    private List<GetServiceIntegrationKafkaConnectUserConfig> kafkaConnectUserConfigs;
+    private @Nullable List<GetServiceIntegrationKafkaConnectUserConfig> kafkaConnectUserConfigs;
     /**
      * @return KafkaLogs user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
      * 
      */
-    private List<GetServiceIntegrationKafkaLogsUserConfig> kafkaLogsUserConfigs;
+    private @Nullable List<GetServiceIntegrationKafkaLogsUserConfig> kafkaLogsUserConfigs;
     /**
      * @return KafkaMirrormaker user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
      * 
      */
-    private List<GetServiceIntegrationKafkaMirrormakerUserConfig> kafkaMirrormakerUserConfigs;
+    private @Nullable List<GetServiceIntegrationKafkaMirrormakerUserConfig> kafkaMirrormakerUserConfigs;
     /**
      * @return Logs user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
      * 
      */
-    private List<GetServiceIntegrationLogsUserConfig> logsUserConfigs;
+    private @Nullable List<GetServiceIntegrationLogsUserConfig> logsUserConfigs;
     /**
      * @return Metrics user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
      * 
      */
-    private List<GetServiceIntegrationMetricsUserConfig> metricsUserConfigs;
+    private @Nullable List<GetServiceIntegrationMetricsUserConfig> metricsUserConfigs;
     /**
-     * @return Project the integration belongs to.
+     * @return Project name.
      * 
      */
     private String project;
@@ -136,129 +160,168 @@ public final class GetServiceIntegrationResult {
      * @return Prometheus user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
      * 
      */
-    private List<GetServiceIntegrationPrometheusUserConfig> prometheusUserConfigs;
+    private @Nullable List<GetServiceIntegrationPrometheusUserConfig> prometheusUserConfigs;
     /**
      * @return Rsyslog user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
      * 
      */
-    private List<GetServiceIntegrationRsyslogUserConfig> rsyslogUserConfigs;
+    private @Nullable List<GetServiceIntegrationRsyslogUserConfig> rsyslogUserConfigs;
     /**
-     * @return Source endpoint for the integration.
+     * @return Integration source endpoint ID. The field conflicts with `sourceServiceName`.
      * 
      */
     private String sourceEndpointId;
     /**
-     * @return Source service for the integration (if any)
+     * @return Source endpoint name.
+     * 
+     */
+    private String sourceEndpointName;
+    /**
+     * @return Source service name. Provide either `integrationId`, or all of `destinationServiceName`, `integrationType` and `sourceServiceName` together.
      * 
      */
     private String sourceServiceName;
     /**
-     * @return Source service project name
+     * @return Source service project name. Defaults to `project`.
      * 
      */
     private String sourceServiceProject;
+    /**
+     * @return Service type code.
+     * 
+     */
+    private String sourceServiceType;
+    private @Nullable GetServiceIntegrationTimeouts timeouts;
 
     private GetServiceIntegrationResult() {}
+    /**
+     * @return True when integration is active.
+     * 
+     */
+    public Boolean active() {
+        return this.active;
+    }
     /**
      * @return ClickhouseCredentials user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
      * 
      */
     public List<GetServiceIntegrationClickhouseCredentialsUserConfig> clickhouseCredentialsUserConfigs() {
-        return this.clickhouseCredentialsUserConfigs;
+        return this.clickhouseCredentialsUserConfigs == null ? List.of() : this.clickhouseCredentialsUserConfigs;
     }
     /**
      * @return ClickhouseKafka user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
      * 
      */
     public List<GetServiceIntegrationClickhouseKafkaUserConfig> clickhouseKafkaUserConfigs() {
-        return this.clickhouseKafkaUserConfigs;
+        return this.clickhouseKafkaUserConfigs == null ? List.of() : this.clickhouseKafkaUserConfigs;
     }
     /**
      * @return ClickhousePostgresql user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
      * 
      */
     public List<GetServiceIntegrationClickhousePostgresqlUserConfig> clickhousePostgresqlUserConfigs() {
-        return this.clickhousePostgresqlUserConfigs;
+        return this.clickhousePostgresqlUserConfigs == null ? List.of() : this.clickhousePostgresqlUserConfigs;
     }
     /**
      * @return Datadog user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
      * 
      */
     public List<GetServiceIntegrationDatadogUserConfig> datadogUserConfigs() {
-        return this.datadogUserConfigs;
+        return this.datadogUserConfigs == null ? List.of() : this.datadogUserConfigs;
     }
     /**
-     * @return Destination endpoint for the integration.
+     * @return Description of the integration.
+     * 
+     */
+    public String description() {
+        return this.description;
+    }
+    /**
+     * @return Integration destination endpoint ID. The field conflicts with `destinationServiceName`.
      * 
      */
     public String destinationEndpointId() {
         return this.destinationEndpointId;
     }
     /**
-     * @return Destination service for the integration.
+     * @return Destination endpoint name.
+     * 
+     */
+    public String destinationEndpointName() {
+        return this.destinationEndpointName;
+    }
+    /**
+     * @return Destination service name. Provide either `integrationId`, or all of `destinationServiceName`, `integrationType` and `sourceServiceName` together.
      * 
      */
     public String destinationServiceName() {
         return this.destinationServiceName;
     }
     /**
-     * @return Destination service project name
+     * @return Destination service project name. Defaults to `project`.
      * 
      */
     public String destinationServiceProject() {
         return this.destinationServiceProject;
     }
     /**
+     * @return Service type code.
+     * 
+     */
+    public String destinationServiceType() {
+        return this.destinationServiceType;
+    }
+    /**
      * @return ExternalAwsCloudwatchLogs user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
      * 
      */
     public List<GetServiceIntegrationExternalAwsCloudwatchLogsUserConfig> externalAwsCloudwatchLogsUserConfigs() {
-        return this.externalAwsCloudwatchLogsUserConfigs;
+        return this.externalAwsCloudwatchLogsUserConfigs == null ? List.of() : this.externalAwsCloudwatchLogsUserConfigs;
     }
     /**
      * @return ExternalAwsCloudwatchMetrics user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
      * 
      */
     public List<GetServiceIntegrationExternalAwsCloudwatchMetricsUserConfig> externalAwsCloudwatchMetricsUserConfigs() {
-        return this.externalAwsCloudwatchMetricsUserConfigs;
+        return this.externalAwsCloudwatchMetricsUserConfigs == null ? List.of() : this.externalAwsCloudwatchMetricsUserConfigs;
     }
     /**
      * @return ExternalElasticsearchLogs user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
      * 
      */
     public List<GetServiceIntegrationExternalElasticsearchLogsUserConfig> externalElasticsearchLogsUserConfigs() {
-        return this.externalElasticsearchLogsUserConfigs;
+        return this.externalElasticsearchLogsUserConfigs == null ? List.of() : this.externalElasticsearchLogsUserConfigs;
     }
     /**
      * @return ExternalOpensearchLogs user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
      * 
      */
     public List<GetServiceIntegrationExternalOpensearchLogsUserConfig> externalOpensearchLogsUserConfigs() {
-        return this.externalOpensearchLogsUserConfigs;
+        return this.externalOpensearchLogsUserConfigs == null ? List.of() : this.externalOpensearchLogsUserConfigs;
     }
     /**
      * @return FlinkExternalPostgresql user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
      * 
      */
     public List<GetServiceIntegrationFlinkExternalPostgresqlUserConfig> flinkExternalPostgresqlUserConfigs() {
-        return this.flinkExternalPostgresqlUserConfigs;
+        return this.flinkExternalPostgresqlUserConfigs == null ? List.of() : this.flinkExternalPostgresqlUserConfigs;
     }
     /**
-     * @return The provider-assigned unique ID for this managed resource.
+     * @return Resource ID composed as: `project/integration_id`.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The ID of the Aiven service integration.
+     * @return Integration ID. Provide either `integrationId`, or all of `destinationServiceName`, `integrationType` and `sourceServiceName` together.
      * 
      */
     public String integrationId() {
         return this.integrationId;
     }
     /**
-     * @return Type of the service integration. The possible values are `alertTriageKafka`, `alertmanager`, `autoscaler`, `caching`, `clickhouseCredentials`, `clickhouseKafka`, `clickhousePostgresql`, `dashboard`, `datadog`, `datahubMetadataIngestion`, `datasource`, `disasterRecovery`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalElasticsearchLogs`, `externalGoogleCloudLogging`, `externalOpensearchLogs`, `flink`, `flinkExternalBigquery`, `flinkExternalKafka`, `flinkExternalPostgresql`, `internalConnectivity`, `jolokia`, `kafkaConnect`, `kafkaConnectPostgresql`, `kafkaLogs`, `kafkaMirrormaker`, `logs`, `metrics`, `opensearchCrossClusterReplication`, `opensearchCrossClusterSearch`, `opentelemetry`, `pgForAnalyticsCredentials`, `postgresqlClickhouseCdc`, `prometheus`, `readReplica`, `rsyslog`, `schemaRegistryProxy`, `serviceComposition`, `stresstester`, `thanosDistributedQuery`, `thanosMigrate`, `thanosObjectStorage`, `thanoscompactor`, `thanosquery`, `thanosruler`, `thanosstore`, `vector` and `vmalert`.
+     * @return Service integration type. The possible values are `alertTriageKafka`, `alertmanager`, `autoscaler`, `caching`, `clickhouseCredentials`, `clickhouseKafka`, `clickhousePostgresql`, `contextCatalogPostgresql`, `dashboard`, `datadog`, `datahubMetadataIngestion`, `datasource`, `disasterRecovery`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalElasticsearchLogs`, `externalGoogleCloudLogging`, `externalOpensearchLogs`, `flink`, `flinkExternalBigquery`, `flinkExternalKafka`, `flinkExternalPostgresql`, `internalConnectivity`, `jolokia`, `kafkaConnect`, `kafkaConnectPostgresql`, `kafkaLogs`, `kafkaMirrormaker`, `logs`, `metrics`, `opensearchCrossClusterReplication`, `opensearchCrossClusterSearch`, `opentelemetry`, `pgForAnalyticsCredentials`, `postgresqlClickhouseCdc`, `prometheus`, `readReplica`, `rsyslog`, `schemaRegistryProxy`, `serviceComposition`, `stresstester`, `thanosDistributedQuery`, `thanosMigrate`, `thanosObjectStorage`, `thanoscompactor`, `thanosquery`, `thanosruler`, `thanosstore`, `vector` and `vmalert`. Provide either `integrationId`, or all of `destinationServiceName`, `integrationType` and `sourceServiceName` together.
      * 
      */
     public String integrationType() {
@@ -269,38 +332,38 @@ public final class GetServiceIntegrationResult {
      * 
      */
     public List<GetServiceIntegrationKafkaConnectUserConfig> kafkaConnectUserConfigs() {
-        return this.kafkaConnectUserConfigs;
+        return this.kafkaConnectUserConfigs == null ? List.of() : this.kafkaConnectUserConfigs;
     }
     /**
      * @return KafkaLogs user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
      * 
      */
     public List<GetServiceIntegrationKafkaLogsUserConfig> kafkaLogsUserConfigs() {
-        return this.kafkaLogsUserConfigs;
+        return this.kafkaLogsUserConfigs == null ? List.of() : this.kafkaLogsUserConfigs;
     }
     /**
      * @return KafkaMirrormaker user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
      * 
      */
     public List<GetServiceIntegrationKafkaMirrormakerUserConfig> kafkaMirrormakerUserConfigs() {
-        return this.kafkaMirrormakerUserConfigs;
+        return this.kafkaMirrormakerUserConfigs == null ? List.of() : this.kafkaMirrormakerUserConfigs;
     }
     /**
      * @return Logs user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
      * 
      */
     public List<GetServiceIntegrationLogsUserConfig> logsUserConfigs() {
-        return this.logsUserConfigs;
+        return this.logsUserConfigs == null ? List.of() : this.logsUserConfigs;
     }
     /**
      * @return Metrics user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
      * 
      */
     public List<GetServiceIntegrationMetricsUserConfig> metricsUserConfigs() {
-        return this.metricsUserConfigs;
+        return this.metricsUserConfigs == null ? List.of() : this.metricsUserConfigs;
     }
     /**
-     * @return Project the integration belongs to.
+     * @return Project name.
      * 
      */
     public String project() {
@@ -311,35 +374,52 @@ public final class GetServiceIntegrationResult {
      * 
      */
     public List<GetServiceIntegrationPrometheusUserConfig> prometheusUserConfigs() {
-        return this.prometheusUserConfigs;
+        return this.prometheusUserConfigs == null ? List.of() : this.prometheusUserConfigs;
     }
     /**
      * @return Rsyslog user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
      * 
      */
     public List<GetServiceIntegrationRsyslogUserConfig> rsyslogUserConfigs() {
-        return this.rsyslogUserConfigs;
+        return this.rsyslogUserConfigs == null ? List.of() : this.rsyslogUserConfigs;
     }
     /**
-     * @return Source endpoint for the integration.
+     * @return Integration source endpoint ID. The field conflicts with `sourceServiceName`.
      * 
      */
     public String sourceEndpointId() {
         return this.sourceEndpointId;
     }
     /**
-     * @return Source service for the integration (if any)
+     * @return Source endpoint name.
+     * 
+     */
+    public String sourceEndpointName() {
+        return this.sourceEndpointName;
+    }
+    /**
+     * @return Source service name. Provide either `integrationId`, or all of `destinationServiceName`, `integrationType` and `sourceServiceName` together.
      * 
      */
     public String sourceServiceName() {
         return this.sourceServiceName;
     }
     /**
-     * @return Source service project name
+     * @return Source service project name. Defaults to `project`.
      * 
      */
     public String sourceServiceProject() {
         return this.sourceServiceProject;
+    }
+    /**
+     * @return Service type code.
+     * 
+     */
+    public String sourceServiceType() {
+        return this.sourceServiceType;
+    }
+    public Optional<GetServiceIntegrationTimeouts> timeouts() {
+        return Optional.ofNullable(this.timeouts);
     }
 
     public static Builder builder() {
@@ -351,42 +431,53 @@ public final class GetServiceIntegrationResult {
     }
     @CustomType.Builder
     public static final class Builder {
-        private List<GetServiceIntegrationClickhouseCredentialsUserConfig> clickhouseCredentialsUserConfigs;
-        private List<GetServiceIntegrationClickhouseKafkaUserConfig> clickhouseKafkaUserConfigs;
-        private List<GetServiceIntegrationClickhousePostgresqlUserConfig> clickhousePostgresqlUserConfigs;
-        private List<GetServiceIntegrationDatadogUserConfig> datadogUserConfigs;
+        private Boolean active;
+        private @Nullable List<GetServiceIntegrationClickhouseCredentialsUserConfig> clickhouseCredentialsUserConfigs;
+        private @Nullable List<GetServiceIntegrationClickhouseKafkaUserConfig> clickhouseKafkaUserConfigs;
+        private @Nullable List<GetServiceIntegrationClickhousePostgresqlUserConfig> clickhousePostgresqlUserConfigs;
+        private @Nullable List<GetServiceIntegrationDatadogUserConfig> datadogUserConfigs;
+        private String description;
         private String destinationEndpointId;
+        private String destinationEndpointName;
         private String destinationServiceName;
         private String destinationServiceProject;
-        private List<GetServiceIntegrationExternalAwsCloudwatchLogsUserConfig> externalAwsCloudwatchLogsUserConfigs;
-        private List<GetServiceIntegrationExternalAwsCloudwatchMetricsUserConfig> externalAwsCloudwatchMetricsUserConfigs;
-        private List<GetServiceIntegrationExternalElasticsearchLogsUserConfig> externalElasticsearchLogsUserConfigs;
-        private List<GetServiceIntegrationExternalOpensearchLogsUserConfig> externalOpensearchLogsUserConfigs;
-        private List<GetServiceIntegrationFlinkExternalPostgresqlUserConfig> flinkExternalPostgresqlUserConfigs;
+        private String destinationServiceType;
+        private @Nullable List<GetServiceIntegrationExternalAwsCloudwatchLogsUserConfig> externalAwsCloudwatchLogsUserConfigs;
+        private @Nullable List<GetServiceIntegrationExternalAwsCloudwatchMetricsUserConfig> externalAwsCloudwatchMetricsUserConfigs;
+        private @Nullable List<GetServiceIntegrationExternalElasticsearchLogsUserConfig> externalElasticsearchLogsUserConfigs;
+        private @Nullable List<GetServiceIntegrationExternalOpensearchLogsUserConfig> externalOpensearchLogsUserConfigs;
+        private @Nullable List<GetServiceIntegrationFlinkExternalPostgresqlUserConfig> flinkExternalPostgresqlUserConfigs;
         private String id;
         private String integrationId;
         private String integrationType;
-        private List<GetServiceIntegrationKafkaConnectUserConfig> kafkaConnectUserConfigs;
-        private List<GetServiceIntegrationKafkaLogsUserConfig> kafkaLogsUserConfigs;
-        private List<GetServiceIntegrationKafkaMirrormakerUserConfig> kafkaMirrormakerUserConfigs;
-        private List<GetServiceIntegrationLogsUserConfig> logsUserConfigs;
-        private List<GetServiceIntegrationMetricsUserConfig> metricsUserConfigs;
+        private @Nullable List<GetServiceIntegrationKafkaConnectUserConfig> kafkaConnectUserConfigs;
+        private @Nullable List<GetServiceIntegrationKafkaLogsUserConfig> kafkaLogsUserConfigs;
+        private @Nullable List<GetServiceIntegrationKafkaMirrormakerUserConfig> kafkaMirrormakerUserConfigs;
+        private @Nullable List<GetServiceIntegrationLogsUserConfig> logsUserConfigs;
+        private @Nullable List<GetServiceIntegrationMetricsUserConfig> metricsUserConfigs;
         private String project;
-        private List<GetServiceIntegrationPrometheusUserConfig> prometheusUserConfigs;
-        private List<GetServiceIntegrationRsyslogUserConfig> rsyslogUserConfigs;
+        private @Nullable List<GetServiceIntegrationPrometheusUserConfig> prometheusUserConfigs;
+        private @Nullable List<GetServiceIntegrationRsyslogUserConfig> rsyslogUserConfigs;
         private String sourceEndpointId;
+        private String sourceEndpointName;
         private String sourceServiceName;
         private String sourceServiceProject;
+        private String sourceServiceType;
+        private @Nullable GetServiceIntegrationTimeouts timeouts;
         public Builder() {}
         public Builder(GetServiceIntegrationResult defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.active = defaults.active;
     	      this.clickhouseCredentialsUserConfigs = defaults.clickhouseCredentialsUserConfigs;
     	      this.clickhouseKafkaUserConfigs = defaults.clickhouseKafkaUserConfigs;
     	      this.clickhousePostgresqlUserConfigs = defaults.clickhousePostgresqlUserConfigs;
     	      this.datadogUserConfigs = defaults.datadogUserConfigs;
+    	      this.description = defaults.description;
     	      this.destinationEndpointId = defaults.destinationEndpointId;
+    	      this.destinationEndpointName = defaults.destinationEndpointName;
     	      this.destinationServiceName = defaults.destinationServiceName;
     	      this.destinationServiceProject = defaults.destinationServiceProject;
+    	      this.destinationServiceType = defaults.destinationServiceType;
     	      this.externalAwsCloudwatchLogsUserConfigs = defaults.externalAwsCloudwatchLogsUserConfigs;
     	      this.externalAwsCloudwatchMetricsUserConfigs = defaults.externalAwsCloudwatchMetricsUserConfigs;
     	      this.externalElasticsearchLogsUserConfigs = defaults.externalElasticsearchLogsUserConfigs;
@@ -404,15 +495,24 @@ public final class GetServiceIntegrationResult {
     	      this.prometheusUserConfigs = defaults.prometheusUserConfigs;
     	      this.rsyslogUserConfigs = defaults.rsyslogUserConfigs;
     	      this.sourceEndpointId = defaults.sourceEndpointId;
+    	      this.sourceEndpointName = defaults.sourceEndpointName;
     	      this.sourceServiceName = defaults.sourceServiceName;
     	      this.sourceServiceProject = defaults.sourceServiceProject;
+    	      this.sourceServiceType = defaults.sourceServiceType;
+    	      this.timeouts = defaults.timeouts;
         }
 
         @CustomType.Setter
-        public Builder clickhouseCredentialsUserConfigs(List<GetServiceIntegrationClickhouseCredentialsUserConfig> clickhouseCredentialsUserConfigs) {
-            if (clickhouseCredentialsUserConfigs == null) {
-              throw new MissingRequiredPropertyException("GetServiceIntegrationResult", "clickhouseCredentialsUserConfigs");
+        public Builder active(Boolean active) {
+            if (active == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationResult", "active");
             }
+            this.active = active;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder clickhouseCredentialsUserConfigs(@Nullable List<GetServiceIntegrationClickhouseCredentialsUserConfig> clickhouseCredentialsUserConfigs) {
+
             this.clickhouseCredentialsUserConfigs = clickhouseCredentialsUserConfigs;
             return this;
         }
@@ -420,10 +520,8 @@ public final class GetServiceIntegrationResult {
             return clickhouseCredentialsUserConfigs(List.of(clickhouseCredentialsUserConfigs));
         }
         @CustomType.Setter
-        public Builder clickhouseKafkaUserConfigs(List<GetServiceIntegrationClickhouseKafkaUserConfig> clickhouseKafkaUserConfigs) {
-            if (clickhouseKafkaUserConfigs == null) {
-              throw new MissingRequiredPropertyException("GetServiceIntegrationResult", "clickhouseKafkaUserConfigs");
-            }
+        public Builder clickhouseKafkaUserConfigs(@Nullable List<GetServiceIntegrationClickhouseKafkaUserConfig> clickhouseKafkaUserConfigs) {
+
             this.clickhouseKafkaUserConfigs = clickhouseKafkaUserConfigs;
             return this;
         }
@@ -431,10 +529,8 @@ public final class GetServiceIntegrationResult {
             return clickhouseKafkaUserConfigs(List.of(clickhouseKafkaUserConfigs));
         }
         @CustomType.Setter
-        public Builder clickhousePostgresqlUserConfigs(List<GetServiceIntegrationClickhousePostgresqlUserConfig> clickhousePostgresqlUserConfigs) {
-            if (clickhousePostgresqlUserConfigs == null) {
-              throw new MissingRequiredPropertyException("GetServiceIntegrationResult", "clickhousePostgresqlUserConfigs");
-            }
+        public Builder clickhousePostgresqlUserConfigs(@Nullable List<GetServiceIntegrationClickhousePostgresqlUserConfig> clickhousePostgresqlUserConfigs) {
+
             this.clickhousePostgresqlUserConfigs = clickhousePostgresqlUserConfigs;
             return this;
         }
@@ -442,10 +538,8 @@ public final class GetServiceIntegrationResult {
             return clickhousePostgresqlUserConfigs(List.of(clickhousePostgresqlUserConfigs));
         }
         @CustomType.Setter
-        public Builder datadogUserConfigs(List<GetServiceIntegrationDatadogUserConfig> datadogUserConfigs) {
-            if (datadogUserConfigs == null) {
-              throw new MissingRequiredPropertyException("GetServiceIntegrationResult", "datadogUserConfigs");
-            }
+        public Builder datadogUserConfigs(@Nullable List<GetServiceIntegrationDatadogUserConfig> datadogUserConfigs) {
+
             this.datadogUserConfigs = datadogUserConfigs;
             return this;
         }
@@ -453,11 +547,27 @@ public final class GetServiceIntegrationResult {
             return datadogUserConfigs(List.of(datadogUserConfigs));
         }
         @CustomType.Setter
+        public Builder description(String description) {
+            if (description == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationResult", "description");
+            }
+            this.description = description;
+            return this;
+        }
+        @CustomType.Setter
         public Builder destinationEndpointId(String destinationEndpointId) {
             if (destinationEndpointId == null) {
               throw new MissingRequiredPropertyException("GetServiceIntegrationResult", "destinationEndpointId");
             }
             this.destinationEndpointId = destinationEndpointId;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder destinationEndpointName(String destinationEndpointName) {
+            if (destinationEndpointName == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationResult", "destinationEndpointName");
+            }
+            this.destinationEndpointName = destinationEndpointName;
             return this;
         }
         @CustomType.Setter
@@ -477,10 +587,16 @@ public final class GetServiceIntegrationResult {
             return this;
         }
         @CustomType.Setter
-        public Builder externalAwsCloudwatchLogsUserConfigs(List<GetServiceIntegrationExternalAwsCloudwatchLogsUserConfig> externalAwsCloudwatchLogsUserConfigs) {
-            if (externalAwsCloudwatchLogsUserConfigs == null) {
-              throw new MissingRequiredPropertyException("GetServiceIntegrationResult", "externalAwsCloudwatchLogsUserConfigs");
+        public Builder destinationServiceType(String destinationServiceType) {
+            if (destinationServiceType == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationResult", "destinationServiceType");
             }
+            this.destinationServiceType = destinationServiceType;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder externalAwsCloudwatchLogsUserConfigs(@Nullable List<GetServiceIntegrationExternalAwsCloudwatchLogsUserConfig> externalAwsCloudwatchLogsUserConfigs) {
+
             this.externalAwsCloudwatchLogsUserConfigs = externalAwsCloudwatchLogsUserConfigs;
             return this;
         }
@@ -488,10 +604,8 @@ public final class GetServiceIntegrationResult {
             return externalAwsCloudwatchLogsUserConfigs(List.of(externalAwsCloudwatchLogsUserConfigs));
         }
         @CustomType.Setter
-        public Builder externalAwsCloudwatchMetricsUserConfigs(List<GetServiceIntegrationExternalAwsCloudwatchMetricsUserConfig> externalAwsCloudwatchMetricsUserConfigs) {
-            if (externalAwsCloudwatchMetricsUserConfigs == null) {
-              throw new MissingRequiredPropertyException("GetServiceIntegrationResult", "externalAwsCloudwatchMetricsUserConfigs");
-            }
+        public Builder externalAwsCloudwatchMetricsUserConfigs(@Nullable List<GetServiceIntegrationExternalAwsCloudwatchMetricsUserConfig> externalAwsCloudwatchMetricsUserConfigs) {
+
             this.externalAwsCloudwatchMetricsUserConfigs = externalAwsCloudwatchMetricsUserConfigs;
             return this;
         }
@@ -499,10 +613,8 @@ public final class GetServiceIntegrationResult {
             return externalAwsCloudwatchMetricsUserConfigs(List.of(externalAwsCloudwatchMetricsUserConfigs));
         }
         @CustomType.Setter
-        public Builder externalElasticsearchLogsUserConfigs(List<GetServiceIntegrationExternalElasticsearchLogsUserConfig> externalElasticsearchLogsUserConfigs) {
-            if (externalElasticsearchLogsUserConfigs == null) {
-              throw new MissingRequiredPropertyException("GetServiceIntegrationResult", "externalElasticsearchLogsUserConfigs");
-            }
+        public Builder externalElasticsearchLogsUserConfigs(@Nullable List<GetServiceIntegrationExternalElasticsearchLogsUserConfig> externalElasticsearchLogsUserConfigs) {
+
             this.externalElasticsearchLogsUserConfigs = externalElasticsearchLogsUserConfigs;
             return this;
         }
@@ -510,10 +622,8 @@ public final class GetServiceIntegrationResult {
             return externalElasticsearchLogsUserConfigs(List.of(externalElasticsearchLogsUserConfigs));
         }
         @CustomType.Setter
-        public Builder externalOpensearchLogsUserConfigs(List<GetServiceIntegrationExternalOpensearchLogsUserConfig> externalOpensearchLogsUserConfigs) {
-            if (externalOpensearchLogsUserConfigs == null) {
-              throw new MissingRequiredPropertyException("GetServiceIntegrationResult", "externalOpensearchLogsUserConfigs");
-            }
+        public Builder externalOpensearchLogsUserConfigs(@Nullable List<GetServiceIntegrationExternalOpensearchLogsUserConfig> externalOpensearchLogsUserConfigs) {
+
             this.externalOpensearchLogsUserConfigs = externalOpensearchLogsUserConfigs;
             return this;
         }
@@ -521,10 +631,8 @@ public final class GetServiceIntegrationResult {
             return externalOpensearchLogsUserConfigs(List.of(externalOpensearchLogsUserConfigs));
         }
         @CustomType.Setter
-        public Builder flinkExternalPostgresqlUserConfigs(List<GetServiceIntegrationFlinkExternalPostgresqlUserConfig> flinkExternalPostgresqlUserConfigs) {
-            if (flinkExternalPostgresqlUserConfigs == null) {
-              throw new MissingRequiredPropertyException("GetServiceIntegrationResult", "flinkExternalPostgresqlUserConfigs");
-            }
+        public Builder flinkExternalPostgresqlUserConfigs(@Nullable List<GetServiceIntegrationFlinkExternalPostgresqlUserConfig> flinkExternalPostgresqlUserConfigs) {
+
             this.flinkExternalPostgresqlUserConfigs = flinkExternalPostgresqlUserConfigs;
             return this;
         }
@@ -556,10 +664,8 @@ public final class GetServiceIntegrationResult {
             return this;
         }
         @CustomType.Setter
-        public Builder kafkaConnectUserConfigs(List<GetServiceIntegrationKafkaConnectUserConfig> kafkaConnectUserConfigs) {
-            if (kafkaConnectUserConfigs == null) {
-              throw new MissingRequiredPropertyException("GetServiceIntegrationResult", "kafkaConnectUserConfigs");
-            }
+        public Builder kafkaConnectUserConfigs(@Nullable List<GetServiceIntegrationKafkaConnectUserConfig> kafkaConnectUserConfigs) {
+
             this.kafkaConnectUserConfigs = kafkaConnectUserConfigs;
             return this;
         }
@@ -567,10 +673,8 @@ public final class GetServiceIntegrationResult {
             return kafkaConnectUserConfigs(List.of(kafkaConnectUserConfigs));
         }
         @CustomType.Setter
-        public Builder kafkaLogsUserConfigs(List<GetServiceIntegrationKafkaLogsUserConfig> kafkaLogsUserConfigs) {
-            if (kafkaLogsUserConfigs == null) {
-              throw new MissingRequiredPropertyException("GetServiceIntegrationResult", "kafkaLogsUserConfigs");
-            }
+        public Builder kafkaLogsUserConfigs(@Nullable List<GetServiceIntegrationKafkaLogsUserConfig> kafkaLogsUserConfigs) {
+
             this.kafkaLogsUserConfigs = kafkaLogsUserConfigs;
             return this;
         }
@@ -578,10 +682,8 @@ public final class GetServiceIntegrationResult {
             return kafkaLogsUserConfigs(List.of(kafkaLogsUserConfigs));
         }
         @CustomType.Setter
-        public Builder kafkaMirrormakerUserConfigs(List<GetServiceIntegrationKafkaMirrormakerUserConfig> kafkaMirrormakerUserConfigs) {
-            if (kafkaMirrormakerUserConfigs == null) {
-              throw new MissingRequiredPropertyException("GetServiceIntegrationResult", "kafkaMirrormakerUserConfigs");
-            }
+        public Builder kafkaMirrormakerUserConfigs(@Nullable List<GetServiceIntegrationKafkaMirrormakerUserConfig> kafkaMirrormakerUserConfigs) {
+
             this.kafkaMirrormakerUserConfigs = kafkaMirrormakerUserConfigs;
             return this;
         }
@@ -589,10 +691,8 @@ public final class GetServiceIntegrationResult {
             return kafkaMirrormakerUserConfigs(List.of(kafkaMirrormakerUserConfigs));
         }
         @CustomType.Setter
-        public Builder logsUserConfigs(List<GetServiceIntegrationLogsUserConfig> logsUserConfigs) {
-            if (logsUserConfigs == null) {
-              throw new MissingRequiredPropertyException("GetServiceIntegrationResult", "logsUserConfigs");
-            }
+        public Builder logsUserConfigs(@Nullable List<GetServiceIntegrationLogsUserConfig> logsUserConfigs) {
+
             this.logsUserConfigs = logsUserConfigs;
             return this;
         }
@@ -600,10 +700,8 @@ public final class GetServiceIntegrationResult {
             return logsUserConfigs(List.of(logsUserConfigs));
         }
         @CustomType.Setter
-        public Builder metricsUserConfigs(List<GetServiceIntegrationMetricsUserConfig> metricsUserConfigs) {
-            if (metricsUserConfigs == null) {
-              throw new MissingRequiredPropertyException("GetServiceIntegrationResult", "metricsUserConfigs");
-            }
+        public Builder metricsUserConfigs(@Nullable List<GetServiceIntegrationMetricsUserConfig> metricsUserConfigs) {
+
             this.metricsUserConfigs = metricsUserConfigs;
             return this;
         }
@@ -619,10 +717,8 @@ public final class GetServiceIntegrationResult {
             return this;
         }
         @CustomType.Setter
-        public Builder prometheusUserConfigs(List<GetServiceIntegrationPrometheusUserConfig> prometheusUserConfigs) {
-            if (prometheusUserConfigs == null) {
-              throw new MissingRequiredPropertyException("GetServiceIntegrationResult", "prometheusUserConfigs");
-            }
+        public Builder prometheusUserConfigs(@Nullable List<GetServiceIntegrationPrometheusUserConfig> prometheusUserConfigs) {
+
             this.prometheusUserConfigs = prometheusUserConfigs;
             return this;
         }
@@ -630,10 +726,8 @@ public final class GetServiceIntegrationResult {
             return prometheusUserConfigs(List.of(prometheusUserConfigs));
         }
         @CustomType.Setter
-        public Builder rsyslogUserConfigs(List<GetServiceIntegrationRsyslogUserConfig> rsyslogUserConfigs) {
-            if (rsyslogUserConfigs == null) {
-              throw new MissingRequiredPropertyException("GetServiceIntegrationResult", "rsyslogUserConfigs");
-            }
+        public Builder rsyslogUserConfigs(@Nullable List<GetServiceIntegrationRsyslogUserConfig> rsyslogUserConfigs) {
+
             this.rsyslogUserConfigs = rsyslogUserConfigs;
             return this;
         }
@@ -646,6 +740,14 @@ public final class GetServiceIntegrationResult {
               throw new MissingRequiredPropertyException("GetServiceIntegrationResult", "sourceEndpointId");
             }
             this.sourceEndpointId = sourceEndpointId;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder sourceEndpointName(String sourceEndpointName) {
+            if (sourceEndpointName == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationResult", "sourceEndpointName");
+            }
+            this.sourceEndpointName = sourceEndpointName;
             return this;
         }
         @CustomType.Setter
@@ -664,15 +766,33 @@ public final class GetServiceIntegrationResult {
             this.sourceServiceProject = sourceServiceProject;
             return this;
         }
+        @CustomType.Setter
+        public Builder sourceServiceType(String sourceServiceType) {
+            if (sourceServiceType == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationResult", "sourceServiceType");
+            }
+            this.sourceServiceType = sourceServiceType;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder timeouts(@Nullable GetServiceIntegrationTimeouts timeouts) {
+
+            this.timeouts = timeouts;
+            return this;
+        }
         public GetServiceIntegrationResult build() {
             final var _resultValue = new GetServiceIntegrationResult();
+            _resultValue.active = active;
             _resultValue.clickhouseCredentialsUserConfigs = clickhouseCredentialsUserConfigs;
             _resultValue.clickhouseKafkaUserConfigs = clickhouseKafkaUserConfigs;
             _resultValue.clickhousePostgresqlUserConfigs = clickhousePostgresqlUserConfigs;
             _resultValue.datadogUserConfigs = datadogUserConfigs;
+            _resultValue.description = description;
             _resultValue.destinationEndpointId = destinationEndpointId;
+            _resultValue.destinationEndpointName = destinationEndpointName;
             _resultValue.destinationServiceName = destinationServiceName;
             _resultValue.destinationServiceProject = destinationServiceProject;
+            _resultValue.destinationServiceType = destinationServiceType;
             _resultValue.externalAwsCloudwatchLogsUserConfigs = externalAwsCloudwatchLogsUserConfigs;
             _resultValue.externalAwsCloudwatchMetricsUserConfigs = externalAwsCloudwatchMetricsUserConfigs;
             _resultValue.externalElasticsearchLogsUserConfigs = externalElasticsearchLogsUserConfigs;
@@ -690,8 +810,11 @@ public final class GetServiceIntegrationResult {
             _resultValue.prometheusUserConfigs = prometheusUserConfigs;
             _resultValue.rsyslogUserConfigs = rsyslogUserConfigs;
             _resultValue.sourceEndpointId = sourceEndpointId;
+            _resultValue.sourceEndpointName = sourceEndpointName;
             _resultValue.sourceServiceName = sourceServiceName;
             _resultValue.sourceServiceProject = sourceServiceProject;
+            _resultValue.sourceServiceType = sourceServiceType;
+            _resultValue.timeouts = timeouts;
             return _resultValue;
         }
     }

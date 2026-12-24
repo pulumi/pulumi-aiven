@@ -7,7 +7,7 @@ import * as outputs from "./types/output";
 import * as utilities from "./utilities";
 
 /**
- * The Kafka Schema resource allows the creation and management of Aiven Kafka Schemas. Schemas with references are hard deleted, while schemas without references are only soft deleted.
+ * The Kafka Schema resource allows the creation and management of Aiven Kafka Schemas. Schemas with references are hard deleted, while schemas without references are only soft deleted. If a refresh can't find this resource, it's removed from the state and a new create plan is generated.
  *
  * ## Example Usage
  *
@@ -15,35 +15,37 @@ import * as utilities from "./utilities";
  * import * as pulumi from "@pulumi/pulumi";
  * import * as aiven from "@pulumi/aiven";
  *
- * const kafka_schema1 = new aiven.KafkaSchema("kafka-schema1", {
- *     project: kafka_schemas_project1.project,
- *     serviceName: kafka_service1.serviceName,
- *     subjectName: "kafka-schema1",
- *     compatibilityLevel: "FORWARD",
- *     schema: `    {
- *       \\"doc\\": \\"example\\",
- *       \\"fields\\": [
- *         {
- *           \\"default\\": 5,
- *           \\"doc\\": \\"my test number\\",
- *           \\"name\\": \\"test\\",
- *           \\"namespace\\": \\"test\\",
- *           \\"type\\": \\"int\\"
- *         }
- *       ],
- *       \\"name\\": \\"example\\",
- *       \\"namespace\\": \\"example\\",
- *       \\"type\\": \\"record\\"
- *     }
- * `,
+ * const exampleKafka = new aiven.Kafka("example_kafka", {
+ *     kafkaUserConfig: {
+ *         schemaRegistry: true,
+ *     },
+ *     project: "my-project",
+ *     plan: "business-4",
+ *     serviceName: "example-kafka",
+ * });
+ * const example = new aiven.KafkaSchema("example", {
+ *     project: exampleKafka.project,
+ *     serviceName: exampleKafka.serviceName,
+ *     subjectName: "my-topic-value",
+ *     compatibilityLevel: "FULL",
+ *     schema: JSON.stringify({
+ *         fields: [{
+ *             name: "id",
+ *             type: "string",
+ *         }],
+ *         name: "Order",
+ *         type: "record",
+ *     }),
  * });
  * ```
  *
  * ## Import
  *
  * ```sh
- * $ pulumi import aiven:index/kafkaSchema:KafkaSchema kafka-schema1 project/service_name/subject_name
+ * $ pulumi import aiven:index/kafkaSchema:KafkaSchema example PROJECT/SERVICE_NAME/SUBJECT_NAME
  * ```
+ *
+ * With Terraform 1.12 or later, you can also import using resource identity:
  */
 export class KafkaSchema extends pulumi.CustomResource {
     /**
@@ -85,35 +87,36 @@ export class KafkaSchema extends pulumi.CustomResource {
     }
 
     /**
-     * Kafka Schemas compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
+     * Compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
      */
-    declare public readonly compatibilityLevel: pulumi.Output<string | undefined>;
+    declare public readonly compatibilityLevel: pulumi.Output<string>;
     /**
-     * The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+     * Project name. Changing this property forces recreation of the resource.
      */
     declare public readonly project: pulumi.Output<string>;
     /**
-     * Schema references.
+     * Schema references
      */
     declare public readonly references: pulumi.Output<outputs.KafkaSchemaReference[] | undefined>;
     /**
-     * Kafka Schema configuration. Should be a valid Avro, JSON, or Protobuf schema, depending on the schema type.
+     * Kafka Schema configuration. Should be a valid Avro, JSON, or Protobuf schema, depending on the schema type. Maximum length: `1048576`.
      */
     declare public readonly schema: pulumi.Output<string>;
     /**
-     * Kafka Schema configuration type. Defaults to AVRO. The possible values are `AVRO`, `JSON` and `PROTOBUF`.
+     * Schema type, `AVRO` by default. Changing it forces recreation of the resource; removing it keeps the current type. The possible values are `AVRO`, `JSON` and `PROTOBUF`.
      */
-    declare public readonly schemaType: pulumi.Output<string | undefined>;
+    declare public readonly schemaType: pulumi.Output<string>;
     /**
-     * The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+     * Service name. Changing this property forces recreation of the resource.
      */
     declare public readonly serviceName: pulumi.Output<string>;
     /**
-     * The Kafka Schema Subject name. Changing this property forces recreation of the resource.
+     * Subject name. Changing this property forces recreation of the resource.
      */
     declare public readonly subjectName: pulumi.Output<string>;
+    declare public readonly timeouts: pulumi.Output<outputs.KafkaSchemaTimeouts | undefined>;
     /**
-     * Kafka Schema configuration version.
+     * Version.
      */
     declare public /*out*/ readonly version: pulumi.Output<number>;
 
@@ -137,6 +140,7 @@ export class KafkaSchema extends pulumi.CustomResource {
             resourceInputs["schemaType"] = state?.schemaType;
             resourceInputs["serviceName"] = state?.serviceName;
             resourceInputs["subjectName"] = state?.subjectName;
+            resourceInputs["timeouts"] = state?.timeouts;
             resourceInputs["version"] = state?.version;
         } else {
             const args = argsOrState as KafkaSchemaArgs | undefined;
@@ -159,6 +163,7 @@ export class KafkaSchema extends pulumi.CustomResource {
             resourceInputs["schemaType"] = args?.schemaType;
             resourceInputs["serviceName"] = args?.serviceName;
             resourceInputs["subjectName"] = args?.subjectName;
+            resourceInputs["timeouts"] = args?.timeouts;
             resourceInputs["version"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
@@ -171,35 +176,36 @@ export class KafkaSchema extends pulumi.CustomResource {
  */
 export interface KafkaSchemaState {
     /**
-     * Kafka Schemas compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
+     * Compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
      */
     compatibilityLevel?: pulumi.Input<string | undefined>;
     /**
-     * The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+     * Project name. Changing this property forces recreation of the resource.
      */
     project?: pulumi.Input<string | undefined>;
     /**
-     * Schema references.
+     * Schema references
      */
     references?: pulumi.Input<pulumi.Input<inputs.KafkaSchemaReference>[] | undefined>;
     /**
-     * Kafka Schema configuration. Should be a valid Avro, JSON, or Protobuf schema, depending on the schema type.
+     * Kafka Schema configuration. Should be a valid Avro, JSON, or Protobuf schema, depending on the schema type. Maximum length: `1048576`.
      */
     schema?: pulumi.Input<string | undefined>;
     /**
-     * Kafka Schema configuration type. Defaults to AVRO. The possible values are `AVRO`, `JSON` and `PROTOBUF`.
+     * Schema type, `AVRO` by default. Changing it forces recreation of the resource; removing it keeps the current type. The possible values are `AVRO`, `JSON` and `PROTOBUF`.
      */
     schemaType?: pulumi.Input<string | undefined>;
     /**
-     * The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+     * Service name. Changing this property forces recreation of the resource.
      */
     serviceName?: pulumi.Input<string | undefined>;
     /**
-     * The Kafka Schema Subject name. Changing this property forces recreation of the resource.
+     * Subject name. Changing this property forces recreation of the resource.
      */
     subjectName?: pulumi.Input<string | undefined>;
+    timeouts?: pulumi.Input<inputs.KafkaSchemaTimeouts | undefined>;
     /**
-     * Kafka Schema configuration version.
+     * Version.
      */
     version?: pulumi.Input<number | undefined>;
 }
@@ -209,31 +215,32 @@ export interface KafkaSchemaState {
  */
 export interface KafkaSchemaArgs {
     /**
-     * Kafka Schemas compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
+     * Compatibility level. The possible values are `BACKWARD`, `BACKWARD_TRANSITIVE`, `FORWARD`, `FORWARD_TRANSITIVE`, `FULL`, `FULL_TRANSITIVE` and `NONE`.
      */
     compatibilityLevel?: pulumi.Input<string | undefined>;
     /**
-     * The name of the project this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+     * Project name. Changing this property forces recreation of the resource.
      */
     project: pulumi.Input<string>;
     /**
-     * Schema references.
+     * Schema references
      */
     references?: pulumi.Input<pulumi.Input<inputs.KafkaSchemaReference>[] | undefined>;
     /**
-     * Kafka Schema configuration. Should be a valid Avro, JSON, or Protobuf schema, depending on the schema type.
+     * Kafka Schema configuration. Should be a valid Avro, JSON, or Protobuf schema, depending on the schema type. Maximum length: `1048576`.
      */
     schema: pulumi.Input<string>;
     /**
-     * Kafka Schema configuration type. Defaults to AVRO. The possible values are `AVRO`, `JSON` and `PROTOBUF`.
+     * Schema type, `AVRO` by default. Changing it forces recreation of the resource; removing it keeps the current type. The possible values are `AVRO`, `JSON` and `PROTOBUF`.
      */
     schemaType?: pulumi.Input<string | undefined>;
     /**
-     * The name of the service that this resource belongs to. To set up proper dependencies please refer to this variable as a reference. Changing this property forces recreation of the resource.
+     * Service name. Changing this property forces recreation of the resource.
      */
     serviceName: pulumi.Input<string>;
     /**
-     * The Kafka Schema Subject name. Changing this property forces recreation of the resource.
+     * Subject name. Changing this property forces recreation of the resource.
      */
     subjectName: pulumi.Input<string>;
+    timeouts?: pulumi.Input<inputs.KafkaSchemaTimeouts | undefined>;
 }

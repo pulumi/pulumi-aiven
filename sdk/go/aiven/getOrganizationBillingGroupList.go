@@ -50,7 +50,7 @@ func GetOrganizationBillingGroupList(ctx *pulumi.Context, args *GetOrganizationB
 
 // A collection of arguments for invoking getOrganizationBillingGroupList.
 type GetOrganizationBillingGroupListArgs struct {
-	// A list of all billing groups belonging to the organization.
+	// A list of all billing groups belonging to the organization
 	BillingGroups []GetOrganizationBillingGroupListBillingGroup `pulumi:"billingGroups"`
 	// ID of an organization.
 	OrganizationId string                                   `pulumi:"organizationId"`
@@ -59,7 +59,7 @@ type GetOrganizationBillingGroupListArgs struct {
 
 // A collection of values returned by getOrganizationBillingGroupList.
 type GetOrganizationBillingGroupListResult struct {
-	// A list of all billing groups belonging to the organization.
+	// A list of all billing groups belonging to the organization
 	BillingGroups []GetOrganizationBillingGroupListBillingGroup `pulumi:"billingGroups"`
 	// Resource ID, equal to `organizationId`.
 	Id string `pulumi:"id"`
@@ -75,7 +75,7 @@ func GetOrganizationBillingGroupListOutput(ctx *pulumi.Context, args GetOrganiza
 
 // A collection of arguments for invoking getOrganizationBillingGroupList.
 type GetOrganizationBillingGroupListOutputArgs struct {
-	// A list of all billing groups belonging to the organization.
+	// A list of all billing groups belonging to the organization
 	BillingGroups GetOrganizationBillingGroupListBillingGroupArrayInput `pulumi:"billingGroups"`
 	// ID of an organization.
 	OrganizationId pulumi.StringInput                              `pulumi:"organizationId"`
@@ -101,7 +101,7 @@ func (o GetOrganizationBillingGroupListResultOutput) ToGetOrganizationBillingGro
 	return o
 }
 
-// A list of all billing groups belonging to the organization.
+// A list of all billing groups belonging to the organization
 func (o GetOrganizationBillingGroupListResultOutput) BillingGroups() GetOrganizationBillingGroupListBillingGroupArrayOutput {
 	return o.ApplyT(func(v GetOrganizationBillingGroupListResult) []GetOrganizationBillingGroupListBillingGroup {
 		return v.BillingGroups

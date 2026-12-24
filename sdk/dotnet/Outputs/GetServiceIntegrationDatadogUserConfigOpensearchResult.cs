@@ -16,29 +16,29 @@ namespace Pulumi.Aiven.Outputs
         /// <summary>
         /// Enable Datadog Opensearch Cluster Monitoring.
         /// </summary>
-        public readonly bool? ClusterStatsEnabled;
+        public readonly bool ClusterStatsEnabled;
         /// <summary>
         /// Enable Datadog Opensearch Index Monitoring.
         /// </summary>
-        public readonly bool? IndexStatsEnabled;
+        public readonly bool IndexStatsEnabled;
         /// <summary>
         /// Enable Datadog Opensearch Pending Task Monitoring.
         /// </summary>
-        public readonly bool? PendingTaskStatsEnabled;
+        public readonly bool PendingTaskStatsEnabled;
         /// <summary>
         /// Enable Datadog Opensearch Primary Shard Monitoring.
         /// </summary>
-        public readonly bool? PshardStatsEnabled;
+        public readonly bool PshardStatsEnabled;
 
         [OutputConstructor]
         private GetServiceIntegrationDatadogUserConfigOpensearchResult(
-            bool? clusterStatsEnabled,
+            bool clusterStatsEnabled,
 
-            bool? indexStatsEnabled,
+            bool indexStatsEnabled,
 
-            bool? pendingTaskStatsEnabled,
+            bool pendingTaskStatsEnabled,
 
-            bool? pshardStatsEnabled)
+            bool pshardStatsEnabled)
         {
             ClusterStatsEnabled = clusterStatsEnabled;
             IndexStatsEnabled = indexStatsEnabled;

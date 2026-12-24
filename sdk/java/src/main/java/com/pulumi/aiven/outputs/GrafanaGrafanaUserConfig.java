@@ -32,7 +32,7 @@ public final class GrafanaGrafanaUserConfig {
      */
     private @Nullable String additionalBackupRegions;
     /**
-     * @return Setting has no effect with Grafana 11 and onward. Enable or disable Grafana legacy alerting functionality. This should not be enabled with unified*alerting*enabled.
+     * @return Setting has no effect with Grafana 11 and onward. Enable or disable Grafana legacy alerting functionality. This should not be enabled with `unifiedAlertingEnabled`.
      * 
      */
     private @Nullable Boolean alertingEnabled;
@@ -92,17 +92,17 @@ public final class GrafanaGrafanaUserConfig {
      */
     private @Nullable String cookieSamesite;
     /**
-     * @return Serve the web frontend using a custom CNAME pointing to the Aiven DNS name. When you set a custom domain for a service deployed in a VPC, the service certificate is only created for the public-* hostname and the custom domain. Example: `grafana.example.org`.
+     * @return Serve the web frontend using a custom CNAME pointing to the Aiven DNS name. When you set a custom domain for a service deployed in a VPC, the service certificate is only created for the `public-*` hostname and the custom domain. Example: `grafana.example.org`.
      * 
      */
     private @Nullable String customDomain;
     /**
-     * @return Enable browsing of dashboards in grid (pictures) mode. This feature is new in Grafana 9 and is quite resource intensive. It may cause low-end plans to work more slowly while the dashboard previews are rendering.
+     * @return Setting has no effect. Dashboard previews were removed from Grafana upstream, and Aiven for Grafana no longer ships the image renderer plugin that this setting used to enable.
      * 
      */
     private @Nullable Boolean dashboardPreviewsEnabled;
     /**
-     * @return Enable use of the Grafana Scenes Library as the dashboard engine. i.e. the `dashboardScene` feature flag. Upstream blog post at https://grafana.com/blog/2024/10/31/grafana-dashboards-are-now-powered-by-scenes-big-changes-same-ui/.
+     * @return Setting has no effect with Grafana 11 and onward. Grafana renders dashboards with the Scenes Library by default.
      * 
      */
     private @Nullable Boolean dashboardScenesEnabled;
@@ -152,7 +152,7 @@ public final class GrafanaGrafanaUserConfig {
      */
     private @Nullable String googleAnalyticsUaId;
     /**
-     * @return Enum: `11`, and newer. Grafana major version.
+     * @return Enum: `11`, `12`, `13`, and newer. Grafana major version.
      * 
      */
     private @Nullable String grafanaVersion;
@@ -174,6 +174,11 @@ public final class GrafanaGrafanaUserConfig {
      */
     @Deprecated
     private @Nullable List<String> ipFilters;
+    /**
+     * @return Do not collect the `grafana_stat_total_*` and `grafana_stat_totals_*` metrics, which require periodic database queries. Defaults to true, unless `metricsEnabled` is set.
+     * 
+     */
+    private @Nullable Boolean metricsDisableTotalStats;
     /**
      * @return Enable Grafana&#39;s /metrics endpoint.
      * 
@@ -230,7 +235,7 @@ public final class GrafanaGrafanaUserConfig {
      */
     private @Nullable Boolean staticIps;
     /**
-     * @return Enable or disable Grafana unified alerting functionality. By default this is enabled and any legacy alerts will be migrated on upgrade to Grafana 9+. To stay on legacy alerting, set unified*alerting*enabled to false and alertingEnabled to true. See https://grafana.com/docs/grafana/latest/alerting/ for more details.
+     * @return Enable or disable Grafana unified alerting functionality. By default this is enabled and any legacy alerts will be migrated on upgrade to Grafana 9+. To stay on legacy alerting, set `unifiedAlertingEnabled` to false and `alertingEnabled` to true. See https://grafana.com/docs/grafana/latest/alerting/ for more details.
      * 
      */
     private @Nullable Boolean unifiedAlertingEnabled;
@@ -264,7 +269,7 @@ public final class GrafanaGrafanaUserConfig {
         return Optional.ofNullable(this.additionalBackupRegions);
     }
     /**
-     * @return Setting has no effect with Grafana 11 and onward. Enable or disable Grafana legacy alerting functionality. This should not be enabled with unified*alerting*enabled.
+     * @return Setting has no effect with Grafana 11 and onward. Enable or disable Grafana legacy alerting functionality. This should not be enabled with `unifiedAlertingEnabled`.
      * 
      */
     public Optional<Boolean> alertingEnabled() {
@@ -348,21 +353,21 @@ public final class GrafanaGrafanaUserConfig {
         return Optional.ofNullable(this.cookieSamesite);
     }
     /**
-     * @return Serve the web frontend using a custom CNAME pointing to the Aiven DNS name. When you set a custom domain for a service deployed in a VPC, the service certificate is only created for the public-* hostname and the custom domain. Example: `grafana.example.org`.
+     * @return Serve the web frontend using a custom CNAME pointing to the Aiven DNS name. When you set a custom domain for a service deployed in a VPC, the service certificate is only created for the `public-*` hostname and the custom domain. Example: `grafana.example.org`.
      * 
      */
     public Optional<String> customDomain() {
         return Optional.ofNullable(this.customDomain);
     }
     /**
-     * @return Enable browsing of dashboards in grid (pictures) mode. This feature is new in Grafana 9 and is quite resource intensive. It may cause low-end plans to work more slowly while the dashboard previews are rendering.
+     * @return Setting has no effect. Dashboard previews were removed from Grafana upstream, and Aiven for Grafana no longer ships the image renderer plugin that this setting used to enable.
      * 
      */
     public Optional<Boolean> dashboardPreviewsEnabled() {
         return Optional.ofNullable(this.dashboardPreviewsEnabled);
     }
     /**
-     * @return Enable use of the Grafana Scenes Library as the dashboard engine. i.e. the `dashboardScene` feature flag. Upstream blog post at https://grafana.com/blog/2024/10/31/grafana-dashboards-are-now-powered-by-scenes-big-changes-same-ui/.
+     * @return Setting has no effect with Grafana 11 and onward. Grafana renders dashboards with the Scenes Library by default.
      * 
      */
     public Optional<Boolean> dashboardScenesEnabled() {
@@ -432,7 +437,7 @@ public final class GrafanaGrafanaUserConfig {
         return Optional.ofNullable(this.googleAnalyticsUaId);
     }
     /**
-     * @return Enum: `11`, and newer. Grafana major version.
+     * @return Enum: `11`, `12`, `13`, and newer. Grafana major version.
      * 
      */
     public Optional<String> grafanaVersion() {
@@ -461,6 +466,13 @@ public final class GrafanaGrafanaUserConfig {
     @Deprecated
     public List<String> ipFilters() {
         return this.ipFilters == null ? List.of() : this.ipFilters;
+    }
+    /**
+     * @return Do not collect the `grafana_stat_total_*` and `grafana_stat_totals_*` metrics, which require periodic database queries. Defaults to true, unless `metricsEnabled` is set.
+     * 
+     */
+    public Optional<Boolean> metricsDisableTotalStats() {
+        return Optional.ofNullable(this.metricsDisableTotalStats);
     }
     /**
      * @return Enable Grafana&#39;s /metrics endpoint.
@@ -540,7 +552,7 @@ public final class GrafanaGrafanaUserConfig {
         return Optional.ofNullable(this.staticIps);
     }
     /**
-     * @return Enable or disable Grafana unified alerting functionality. By default this is enabled and any legacy alerts will be migrated on upgrade to Grafana 9+. To stay on legacy alerting, set unified*alerting*enabled to false and alertingEnabled to true. See https://grafana.com/docs/grafana/latest/alerting/ for more details.
+     * @return Enable or disable Grafana unified alerting functionality. By default this is enabled and any legacy alerts will be migrated on upgrade to Grafana 9+. To stay on legacy alerting, set `unifiedAlertingEnabled` to false and `alertingEnabled` to true. See https://grafana.com/docs/grafana/latest/alerting/ for more details.
      * 
      */
     public Optional<Boolean> unifiedAlertingEnabled() {
@@ -613,6 +625,7 @@ public final class GrafanaGrafanaUserConfig {
         private @Nullable List<GrafanaGrafanaUserConfigIpFilterObject> ipFilterObjects;
         private @Nullable List<String> ipFilterStrings;
         private @Nullable List<String> ipFilters;
+        private @Nullable Boolean metricsDisableTotalStats;
         private @Nullable Boolean metricsEnabled;
         private @Nullable Boolean oauthAllowInsecureEmailLookup;
         private @Nullable GrafanaGrafanaUserConfigPrivateAccess privateAccess;
@@ -661,6 +674,7 @@ public final class GrafanaGrafanaUserConfig {
     	      this.ipFilterObjects = defaults.ipFilterObjects;
     	      this.ipFilterStrings = defaults.ipFilterStrings;
     	      this.ipFilters = defaults.ipFilters;
+    	      this.metricsDisableTotalStats = defaults.metricsDisableTotalStats;
     	      this.metricsEnabled = defaults.metricsEnabled;
     	      this.oauthAllowInsecureEmailLookup = defaults.oauthAllowInsecureEmailLookup;
     	      this.privateAccess = defaults.privateAccess;
@@ -863,6 +877,12 @@ public final class GrafanaGrafanaUserConfig {
             return ipFilters(List.of(ipFilters));
         }
         @CustomType.Setter
+        public Builder metricsDisableTotalStats(@Nullable Boolean metricsDisableTotalStats) {
+
+            this.metricsDisableTotalStats = metricsDisableTotalStats;
+            return this;
+        }
+        @CustomType.Setter
         public Builder metricsEnabled(@Nullable Boolean metricsEnabled) {
 
             this.metricsEnabled = metricsEnabled;
@@ -989,6 +1009,7 @@ public final class GrafanaGrafanaUserConfig {
             _resultValue.ipFilterObjects = ipFilterObjects;
             _resultValue.ipFilterStrings = ipFilterStrings;
             _resultValue.ipFilters = ipFilters;
+            _resultValue.metricsDisableTotalStats = metricsDisableTotalStats;
             _resultValue.metricsEnabled = metricsEnabled;
             _resultValue.oauthAllowInsecureEmailLookup = oauthAllowInsecureEmailLookup;
             _resultValue.privateAccess = privateAccess;

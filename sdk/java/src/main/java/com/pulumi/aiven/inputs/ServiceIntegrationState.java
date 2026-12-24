@@ -19,8 +19,10 @@ import com.pulumi.aiven.inputs.ServiceIntegrationLogsUserConfigArgs;
 import com.pulumi.aiven.inputs.ServiceIntegrationMetricsUserConfigArgs;
 import com.pulumi.aiven.inputs.ServiceIntegrationPrometheusUserConfigArgs;
 import com.pulumi.aiven.inputs.ServiceIntegrationRsyslogUserConfigArgs;
+import com.pulumi.aiven.inputs.ServiceIntegrationTimeoutsArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
+import java.lang.Boolean;
 import java.lang.String;
 import java.util.Objects;
 import java.util.Optional;
@@ -30,6 +32,21 @@ import javax.annotation.Nullable;
 public final class ServiceIntegrationState extends com.pulumi.resources.ResourceArgs {
 
     public static final ServiceIntegrationState Empty = new ServiceIntegrationState();
+
+    /**
+     * True when integration is active.
+     * 
+     */
+    @Import(name="active")
+    private @Nullable Output<Boolean> active;
+
+    /**
+     * @return True when integration is active.
+     * 
+     */
+    public Optional<Output<Boolean>> active() {
+        return Optional.ofNullable(this.active);
+    }
 
     /**
      * ClickhouseCredentials user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
@@ -92,14 +109,29 @@ public final class ServiceIntegrationState extends com.pulumi.resources.Resource
     }
 
     /**
-     * Destination endpoint for the integration.
+     * Description of the integration.
+     * 
+     */
+    @Import(name="description")
+    private @Nullable Output<String> description;
+
+    /**
+     * @return Description of the integration.
+     * 
+     */
+    public Optional<Output<String>> description() {
+        return Optional.ofNullable(this.description);
+    }
+
+    /**
+     * Integration destination endpoint ID. The field conflicts with `destinationServiceName`. Maximum length: `100`. Must match pattern: `^[a-zA-Z0-9_-]*&#47;[a-zA-Z0-9_-]*$`. Changing this property forces recreation of the resource.
      * 
      */
     @Import(name="destinationEndpointId")
     private @Nullable Output<String> destinationEndpointId;
 
     /**
-     * @return Destination endpoint for the integration.
+     * @return Integration destination endpoint ID. The field conflicts with `destinationServiceName`. Maximum length: `100`. Must match pattern: `^[a-zA-Z0-9_-]*&#47;[a-zA-Z0-9_-]*$`. Changing this property forces recreation of the resource.
      * 
      */
     public Optional<Output<String>> destinationEndpointId() {
@@ -107,14 +139,29 @@ public final class ServiceIntegrationState extends com.pulumi.resources.Resource
     }
 
     /**
-     * Destination service for the integration.
+     * Destination endpoint name.
+     * 
+     */
+    @Import(name="destinationEndpointName")
+    private @Nullable Output<String> destinationEndpointName;
+
+    /**
+     * @return Destination endpoint name.
+     * 
+     */
+    public Optional<Output<String>> destinationEndpointName() {
+        return Optional.ofNullable(this.destinationEndpointName);
+    }
+
+    /**
+     * Destination service name. Maximum length: `64`. Changing this property forces recreation of the resource.
      * 
      */
     @Import(name="destinationServiceName")
     private @Nullable Output<String> destinationServiceName;
 
     /**
-     * @return Destination service for the integration.
+     * @return Destination service name. Maximum length: `64`. Changing this property forces recreation of the resource.
      * 
      */
     public Optional<Output<String>> destinationServiceName() {
@@ -122,18 +169,33 @@ public final class ServiceIntegrationState extends com.pulumi.resources.Resource
     }
 
     /**
-     * Destination service project name
+     * Destination service project name. Defaults to `project`. Maximum length: `63`. Changing this property forces recreation of the resource.
      * 
      */
     @Import(name="destinationServiceProject")
     private @Nullable Output<String> destinationServiceProject;
 
     /**
-     * @return Destination service project name
+     * @return Destination service project name. Defaults to `project`. Maximum length: `63`. Changing this property forces recreation of the resource.
      * 
      */
     public Optional<Output<String>> destinationServiceProject() {
         return Optional.ofNullable(this.destinationServiceProject);
+    }
+
+    /**
+     * Service type code.
+     * 
+     */
+    @Import(name="destinationServiceType")
+    private @Nullable Output<String> destinationServiceType;
+
+    /**
+     * @return Service type code.
+     * 
+     */
+    public Optional<Output<String>> destinationServiceType() {
+        return Optional.ofNullable(this.destinationServiceType);
     }
 
     /**
@@ -212,14 +274,14 @@ public final class ServiceIntegrationState extends com.pulumi.resources.Resource
     }
 
     /**
-     * The ID of the Aiven service integration.
+     * Integration ID.
      * 
      */
     @Import(name="integrationId")
     private @Nullable Output<String> integrationId;
 
     /**
-     * @return The ID of the Aiven service integration.
+     * @return Integration ID.
      * 
      */
     public Optional<Output<String>> integrationId() {
@@ -227,14 +289,14 @@ public final class ServiceIntegrationState extends com.pulumi.resources.Resource
     }
 
     /**
-     * Type of the service integration. The possible values are `alertTriageKafka`, `alertmanager`, `autoscaler`, `caching`, `clickhouseCredentials`, `clickhouseKafka`, `clickhousePostgresql`, `dashboard`, `datadog`, `datahubMetadataIngestion`, `datasource`, `disasterRecovery`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalElasticsearchLogs`, `externalGoogleCloudLogging`, `externalOpensearchLogs`, `flink`, `flinkExternalBigquery`, `flinkExternalKafka`, `flinkExternalPostgresql`, `internalConnectivity`, `jolokia`, `kafkaConnect`, `kafkaConnectPostgresql`, `kafkaLogs`, `kafkaMirrormaker`, `logs`, `metrics`, `opensearchCrossClusterReplication`, `opensearchCrossClusterSearch`, `opentelemetry`, `pgForAnalyticsCredentials`, `postgresqlClickhouseCdc`, `prometheus`, `readReplica`, `rsyslog`, `schemaRegistryProxy`, `serviceComposition`, `stresstester`, `thanosDistributedQuery`, `thanosMigrate`, `thanosObjectStorage`, `thanoscompactor`, `thanosquery`, `thanosruler`, `thanosstore`, `vector` and `vmalert`.
+     * Service integration type. The possible values are `alertTriageKafka`, `alertmanager`, `autoscaler`, `caching`, `clickhouseCredentials`, `clickhouseKafka`, `clickhousePostgresql`, `contextCatalogPostgresql`, `dashboard`, `datadog`, `datahubMetadataIngestion`, `datasource`, `disasterRecovery`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalElasticsearchLogs`, `externalGoogleCloudLogging`, `externalOpensearchLogs`, `flink`, `flinkExternalBigquery`, `flinkExternalKafka`, `flinkExternalPostgresql`, `internalConnectivity`, `jolokia`, `kafkaConnect`, `kafkaConnectPostgresql`, `kafkaLogs`, `kafkaMirrormaker`, `logs`, `metrics`, `opensearchCrossClusterReplication`, `opensearchCrossClusterSearch`, `opentelemetry`, `pgForAnalyticsCredentials`, `postgresqlClickhouseCdc`, `prometheus`, `readReplica`, `rsyslog`, `schemaRegistryProxy`, `serviceComposition`, `stresstester`, `thanosDistributedQuery`, `thanosMigrate`, `thanosObjectStorage`, `thanoscompactor`, `thanosquery`, `thanosruler`, `thanosstore`, `vector` and `vmalert`. Changing this property forces recreation of the resource.
      * 
      */
     @Import(name="integrationType")
     private @Nullable Output<String> integrationType;
 
     /**
-     * @return Type of the service integration. The possible values are `alertTriageKafka`, `alertmanager`, `autoscaler`, `caching`, `clickhouseCredentials`, `clickhouseKafka`, `clickhousePostgresql`, `dashboard`, `datadog`, `datahubMetadataIngestion`, `datasource`, `disasterRecovery`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalElasticsearchLogs`, `externalGoogleCloudLogging`, `externalOpensearchLogs`, `flink`, `flinkExternalBigquery`, `flinkExternalKafka`, `flinkExternalPostgresql`, `internalConnectivity`, `jolokia`, `kafkaConnect`, `kafkaConnectPostgresql`, `kafkaLogs`, `kafkaMirrormaker`, `logs`, `metrics`, `opensearchCrossClusterReplication`, `opensearchCrossClusterSearch`, `opentelemetry`, `pgForAnalyticsCredentials`, `postgresqlClickhouseCdc`, `prometheus`, `readReplica`, `rsyslog`, `schemaRegistryProxy`, `serviceComposition`, `stresstester`, `thanosDistributedQuery`, `thanosMigrate`, `thanosObjectStorage`, `thanoscompactor`, `thanosquery`, `thanosruler`, `thanosstore`, `vector` and `vmalert`.
+     * @return Service integration type. The possible values are `alertTriageKafka`, `alertmanager`, `autoscaler`, `caching`, `clickhouseCredentials`, `clickhouseKafka`, `clickhousePostgresql`, `contextCatalogPostgresql`, `dashboard`, `datadog`, `datahubMetadataIngestion`, `datasource`, `disasterRecovery`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalElasticsearchLogs`, `externalGoogleCloudLogging`, `externalOpensearchLogs`, `flink`, `flinkExternalBigquery`, `flinkExternalKafka`, `flinkExternalPostgresql`, `internalConnectivity`, `jolokia`, `kafkaConnect`, `kafkaConnectPostgresql`, `kafkaLogs`, `kafkaMirrormaker`, `logs`, `metrics`, `opensearchCrossClusterReplication`, `opensearchCrossClusterSearch`, `opentelemetry`, `pgForAnalyticsCredentials`, `postgresqlClickhouseCdc`, `prometheus`, `readReplica`, `rsyslog`, `schemaRegistryProxy`, `serviceComposition`, `stresstester`, `thanosDistributedQuery`, `thanosMigrate`, `thanosObjectStorage`, `thanoscompactor`, `thanosquery`, `thanosruler`, `thanosstore`, `vector` and `vmalert`. Changing this property forces recreation of the resource.
      * 
      */
     public Optional<Output<String>> integrationType() {
@@ -317,14 +379,14 @@ public final class ServiceIntegrationState extends com.pulumi.resources.Resource
     }
 
     /**
-     * Project the integration belongs to.
+     * Project name. Changing this property forces recreation of the resource.
      * 
      */
     @Import(name="project")
     private @Nullable Output<String> project;
 
     /**
-     * @return Project the integration belongs to.
+     * @return Project name. Changing this property forces recreation of the resource.
      * 
      */
     public Optional<Output<String>> project() {
@@ -362,14 +424,14 @@ public final class ServiceIntegrationState extends com.pulumi.resources.Resource
     }
 
     /**
-     * Source endpoint for the integration.
+     * Integration source endpoint ID. The field conflicts with `sourceServiceName`. Maximum length: `100`. Must match pattern: `^[a-zA-Z0-9_-]*&#47;[a-zA-Z0-9_-]*$`. Changing this property forces recreation of the resource.
      * 
      */
     @Import(name="sourceEndpointId")
     private @Nullable Output<String> sourceEndpointId;
 
     /**
-     * @return Source endpoint for the integration.
+     * @return Integration source endpoint ID. The field conflicts with `sourceServiceName`. Maximum length: `100`. Must match pattern: `^[a-zA-Z0-9_-]*&#47;[a-zA-Z0-9_-]*$`. Changing this property forces recreation of the resource.
      * 
      */
     public Optional<Output<String>> sourceEndpointId() {
@@ -377,14 +439,29 @@ public final class ServiceIntegrationState extends com.pulumi.resources.Resource
     }
 
     /**
-     * Source service for the integration (if any)
+     * Source endpoint name.
+     * 
+     */
+    @Import(name="sourceEndpointName")
+    private @Nullable Output<String> sourceEndpointName;
+
+    /**
+     * @return Source endpoint name.
+     * 
+     */
+    public Optional<Output<String>> sourceEndpointName() {
+        return Optional.ofNullable(this.sourceEndpointName);
+    }
+
+    /**
+     * Source service name. Maximum length: `64`. Changing this property forces recreation of the resource.
      * 
      */
     @Import(name="sourceServiceName")
     private @Nullable Output<String> sourceServiceName;
 
     /**
-     * @return Source service for the integration (if any)
+     * @return Source service name. Maximum length: `64`. Changing this property forces recreation of the resource.
      * 
      */
     public Optional<Output<String>> sourceServiceName() {
@@ -392,30 +469,56 @@ public final class ServiceIntegrationState extends com.pulumi.resources.Resource
     }
 
     /**
-     * Source service project name
+     * Source service project name. Defaults to `project`. Maximum length: `63`. Changing this property forces recreation of the resource.
      * 
      */
     @Import(name="sourceServiceProject")
     private @Nullable Output<String> sourceServiceProject;
 
     /**
-     * @return Source service project name
+     * @return Source service project name. Defaults to `project`. Maximum length: `63`. Changing this property forces recreation of the resource.
      * 
      */
     public Optional<Output<String>> sourceServiceProject() {
         return Optional.ofNullable(this.sourceServiceProject);
     }
 
+    /**
+     * Service type code.
+     * 
+     */
+    @Import(name="sourceServiceType")
+    private @Nullable Output<String> sourceServiceType;
+
+    /**
+     * @return Service type code.
+     * 
+     */
+    public Optional<Output<String>> sourceServiceType() {
+        return Optional.ofNullable(this.sourceServiceType);
+    }
+
+    @Import(name="timeouts")
+    private @Nullable Output<ServiceIntegrationTimeoutsArgs> timeouts;
+
+    public Optional<Output<ServiceIntegrationTimeoutsArgs>> timeouts() {
+        return Optional.ofNullable(this.timeouts);
+    }
+
     private ServiceIntegrationState() {}
 
     private ServiceIntegrationState(ServiceIntegrationState $) {
+        this.active = $.active;
         this.clickhouseCredentialsUserConfig = $.clickhouseCredentialsUserConfig;
         this.clickhouseKafkaUserConfig = $.clickhouseKafkaUserConfig;
         this.clickhousePostgresqlUserConfig = $.clickhousePostgresqlUserConfig;
         this.datadogUserConfig = $.datadogUserConfig;
+        this.description = $.description;
         this.destinationEndpointId = $.destinationEndpointId;
+        this.destinationEndpointName = $.destinationEndpointName;
         this.destinationServiceName = $.destinationServiceName;
         this.destinationServiceProject = $.destinationServiceProject;
+        this.destinationServiceType = $.destinationServiceType;
         this.externalAwsCloudwatchLogsUserConfig = $.externalAwsCloudwatchLogsUserConfig;
         this.externalAwsCloudwatchMetricsUserConfig = $.externalAwsCloudwatchMetricsUserConfig;
         this.externalElasticsearchLogsUserConfig = $.externalElasticsearchLogsUserConfig;
@@ -432,8 +535,11 @@ public final class ServiceIntegrationState extends com.pulumi.resources.Resource
         this.prometheusUserConfig = $.prometheusUserConfig;
         this.rsyslogUserConfig = $.rsyslogUserConfig;
         this.sourceEndpointId = $.sourceEndpointId;
+        this.sourceEndpointName = $.sourceEndpointName;
         this.sourceServiceName = $.sourceServiceName;
         this.sourceServiceProject = $.sourceServiceProject;
+        this.sourceServiceType = $.sourceServiceType;
+        this.timeouts = $.timeouts;
     }
 
     public static Builder builder() {
@@ -452,6 +558,27 @@ public final class ServiceIntegrationState extends com.pulumi.resources.Resource
 
         public Builder(ServiceIntegrationState defaults) {
             $ = new ServiceIntegrationState(Objects.requireNonNull(defaults));
+        }
+
+        /**
+         * @param active True when integration is active.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder active(@Nullable Output<Boolean> active) {
+            $.active = active;
+            return this;
+        }
+
+        /**
+         * @param active True when integration is active.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder active(Boolean active) {
+            return active(Output.of(active));
         }
 
         /**
@@ -539,7 +666,28 @@ public final class ServiceIntegrationState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param destinationEndpointId Destination endpoint for the integration.
+         * @param description Description of the integration.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder description(@Nullable Output<String> description) {
+            $.description = description;
+            return this;
+        }
+
+        /**
+         * @param description Description of the integration.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder description(String description) {
+            return description(Output.of(description));
+        }
+
+        /**
+         * @param destinationEndpointId Integration destination endpoint ID. The field conflicts with `destinationServiceName`. Maximum length: `100`. Must match pattern: `^[a-zA-Z0-9_-]*&#47;[a-zA-Z0-9_-]*$`. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -550,7 +698,7 @@ public final class ServiceIntegrationState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param destinationEndpointId Destination endpoint for the integration.
+         * @param destinationEndpointId Integration destination endpoint ID. The field conflicts with `destinationServiceName`. Maximum length: `100`. Must match pattern: `^[a-zA-Z0-9_-]*&#47;[a-zA-Z0-9_-]*$`. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -560,7 +708,28 @@ public final class ServiceIntegrationState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param destinationServiceName Destination service for the integration.
+         * @param destinationEndpointName Destination endpoint name.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder destinationEndpointName(@Nullable Output<String> destinationEndpointName) {
+            $.destinationEndpointName = destinationEndpointName;
+            return this;
+        }
+
+        /**
+         * @param destinationEndpointName Destination endpoint name.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder destinationEndpointName(String destinationEndpointName) {
+            return destinationEndpointName(Output.of(destinationEndpointName));
+        }
+
+        /**
+         * @param destinationServiceName Destination service name. Maximum length: `64`. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -571,7 +740,7 @@ public final class ServiceIntegrationState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param destinationServiceName Destination service for the integration.
+         * @param destinationServiceName Destination service name. Maximum length: `64`. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -581,7 +750,7 @@ public final class ServiceIntegrationState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param destinationServiceProject Destination service project name
+         * @param destinationServiceProject Destination service project name. Defaults to `project`. Maximum length: `63`. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -592,13 +761,34 @@ public final class ServiceIntegrationState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param destinationServiceProject Destination service project name
+         * @param destinationServiceProject Destination service project name. Defaults to `project`. Maximum length: `63`. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
          */
         public Builder destinationServiceProject(String destinationServiceProject) {
             return destinationServiceProject(Output.of(destinationServiceProject));
+        }
+
+        /**
+         * @param destinationServiceType Service type code.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder destinationServiceType(@Nullable Output<String> destinationServiceType) {
+            $.destinationServiceType = destinationServiceType;
+            return this;
+        }
+
+        /**
+         * @param destinationServiceType Service type code.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder destinationServiceType(String destinationServiceType) {
+            return destinationServiceType(Output.of(destinationServiceType));
         }
 
         /**
@@ -707,7 +897,7 @@ public final class ServiceIntegrationState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param integrationId The ID of the Aiven service integration.
+         * @param integrationId Integration ID.
          * 
          * @return builder
          * 
@@ -718,7 +908,7 @@ public final class ServiceIntegrationState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param integrationId The ID of the Aiven service integration.
+         * @param integrationId Integration ID.
          * 
          * @return builder
          * 
@@ -728,7 +918,7 @@ public final class ServiceIntegrationState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param integrationType Type of the service integration. The possible values are `alertTriageKafka`, `alertmanager`, `autoscaler`, `caching`, `clickhouseCredentials`, `clickhouseKafka`, `clickhousePostgresql`, `dashboard`, `datadog`, `datahubMetadataIngestion`, `datasource`, `disasterRecovery`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalElasticsearchLogs`, `externalGoogleCloudLogging`, `externalOpensearchLogs`, `flink`, `flinkExternalBigquery`, `flinkExternalKafka`, `flinkExternalPostgresql`, `internalConnectivity`, `jolokia`, `kafkaConnect`, `kafkaConnectPostgresql`, `kafkaLogs`, `kafkaMirrormaker`, `logs`, `metrics`, `opensearchCrossClusterReplication`, `opensearchCrossClusterSearch`, `opentelemetry`, `pgForAnalyticsCredentials`, `postgresqlClickhouseCdc`, `prometheus`, `readReplica`, `rsyslog`, `schemaRegistryProxy`, `serviceComposition`, `stresstester`, `thanosDistributedQuery`, `thanosMigrate`, `thanosObjectStorage`, `thanoscompactor`, `thanosquery`, `thanosruler`, `thanosstore`, `vector` and `vmalert`.
+         * @param integrationType Service integration type. The possible values are `alertTriageKafka`, `alertmanager`, `autoscaler`, `caching`, `clickhouseCredentials`, `clickhouseKafka`, `clickhousePostgresql`, `contextCatalogPostgresql`, `dashboard`, `datadog`, `datahubMetadataIngestion`, `datasource`, `disasterRecovery`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalElasticsearchLogs`, `externalGoogleCloudLogging`, `externalOpensearchLogs`, `flink`, `flinkExternalBigquery`, `flinkExternalKafka`, `flinkExternalPostgresql`, `internalConnectivity`, `jolokia`, `kafkaConnect`, `kafkaConnectPostgresql`, `kafkaLogs`, `kafkaMirrormaker`, `logs`, `metrics`, `opensearchCrossClusterReplication`, `opensearchCrossClusterSearch`, `opentelemetry`, `pgForAnalyticsCredentials`, `postgresqlClickhouseCdc`, `prometheus`, `readReplica`, `rsyslog`, `schemaRegistryProxy`, `serviceComposition`, `stresstester`, `thanosDistributedQuery`, `thanosMigrate`, `thanosObjectStorage`, `thanoscompactor`, `thanosquery`, `thanosruler`, `thanosstore`, `vector` and `vmalert`. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -739,7 +929,7 @@ public final class ServiceIntegrationState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param integrationType Type of the service integration. The possible values are `alertTriageKafka`, `alertmanager`, `autoscaler`, `caching`, `clickhouseCredentials`, `clickhouseKafka`, `clickhousePostgresql`, `dashboard`, `datadog`, `datahubMetadataIngestion`, `datasource`, `disasterRecovery`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalElasticsearchLogs`, `externalGoogleCloudLogging`, `externalOpensearchLogs`, `flink`, `flinkExternalBigquery`, `flinkExternalKafka`, `flinkExternalPostgresql`, `internalConnectivity`, `jolokia`, `kafkaConnect`, `kafkaConnectPostgresql`, `kafkaLogs`, `kafkaMirrormaker`, `logs`, `metrics`, `opensearchCrossClusterReplication`, `opensearchCrossClusterSearch`, `opentelemetry`, `pgForAnalyticsCredentials`, `postgresqlClickhouseCdc`, `prometheus`, `readReplica`, `rsyslog`, `schemaRegistryProxy`, `serviceComposition`, `stresstester`, `thanosDistributedQuery`, `thanosMigrate`, `thanosObjectStorage`, `thanoscompactor`, `thanosquery`, `thanosruler`, `thanosstore`, `vector` and `vmalert`.
+         * @param integrationType Service integration type. The possible values are `alertTriageKafka`, `alertmanager`, `autoscaler`, `caching`, `clickhouseCredentials`, `clickhouseKafka`, `clickhousePostgresql`, `contextCatalogPostgresql`, `dashboard`, `datadog`, `datahubMetadataIngestion`, `datasource`, `disasterRecovery`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalElasticsearchLogs`, `externalGoogleCloudLogging`, `externalOpensearchLogs`, `flink`, `flinkExternalBigquery`, `flinkExternalKafka`, `flinkExternalPostgresql`, `internalConnectivity`, `jolokia`, `kafkaConnect`, `kafkaConnectPostgresql`, `kafkaLogs`, `kafkaMirrormaker`, `logs`, `metrics`, `opensearchCrossClusterReplication`, `opensearchCrossClusterSearch`, `opentelemetry`, `pgForAnalyticsCredentials`, `postgresqlClickhouseCdc`, `prometheus`, `readReplica`, `rsyslog`, `schemaRegistryProxy`, `serviceComposition`, `stresstester`, `thanosDistributedQuery`, `thanosMigrate`, `thanosObjectStorage`, `thanoscompactor`, `thanosquery`, `thanosruler`, `thanosstore`, `vector` and `vmalert`. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -854,7 +1044,7 @@ public final class ServiceIntegrationState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param project Project the integration belongs to.
+         * @param project Project name. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -865,7 +1055,7 @@ public final class ServiceIntegrationState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param project Project the integration belongs to.
+         * @param project Project name. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -917,7 +1107,7 @@ public final class ServiceIntegrationState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param sourceEndpointId Source endpoint for the integration.
+         * @param sourceEndpointId Integration source endpoint ID. The field conflicts with `sourceServiceName`. Maximum length: `100`. Must match pattern: `^[a-zA-Z0-9_-]*&#47;[a-zA-Z0-9_-]*$`. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -928,7 +1118,7 @@ public final class ServiceIntegrationState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param sourceEndpointId Source endpoint for the integration.
+         * @param sourceEndpointId Integration source endpoint ID. The field conflicts with `sourceServiceName`. Maximum length: `100`. Must match pattern: `^[a-zA-Z0-9_-]*&#47;[a-zA-Z0-9_-]*$`. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -938,7 +1128,28 @@ public final class ServiceIntegrationState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param sourceServiceName Source service for the integration (if any)
+         * @param sourceEndpointName Source endpoint name.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder sourceEndpointName(@Nullable Output<String> sourceEndpointName) {
+            $.sourceEndpointName = sourceEndpointName;
+            return this;
+        }
+
+        /**
+         * @param sourceEndpointName Source endpoint name.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder sourceEndpointName(String sourceEndpointName) {
+            return sourceEndpointName(Output.of(sourceEndpointName));
+        }
+
+        /**
+         * @param sourceServiceName Source service name. Maximum length: `64`. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -949,7 +1160,7 @@ public final class ServiceIntegrationState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param sourceServiceName Source service for the integration (if any)
+         * @param sourceServiceName Source service name. Maximum length: `64`. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -959,7 +1170,7 @@ public final class ServiceIntegrationState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param sourceServiceProject Source service project name
+         * @param sourceServiceProject Source service project name. Defaults to `project`. Maximum length: `63`. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -970,13 +1181,43 @@ public final class ServiceIntegrationState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param sourceServiceProject Source service project name
+         * @param sourceServiceProject Source service project name. Defaults to `project`. Maximum length: `63`. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
          */
         public Builder sourceServiceProject(String sourceServiceProject) {
             return sourceServiceProject(Output.of(sourceServiceProject));
+        }
+
+        /**
+         * @param sourceServiceType Service type code.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder sourceServiceType(@Nullable Output<String> sourceServiceType) {
+            $.sourceServiceType = sourceServiceType;
+            return this;
+        }
+
+        /**
+         * @param sourceServiceType Service type code.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder sourceServiceType(String sourceServiceType) {
+            return sourceServiceType(Output.of(sourceServiceType));
+        }
+
+        public Builder timeouts(@Nullable Output<ServiceIntegrationTimeoutsArgs> timeouts) {
+            $.timeouts = timeouts;
+            return this;
+        }
+
+        public Builder timeouts(ServiceIntegrationTimeoutsArgs timeouts) {
+            return timeouts(Output.of(timeouts));
         }
 
         public ServiceIntegrationState build() {

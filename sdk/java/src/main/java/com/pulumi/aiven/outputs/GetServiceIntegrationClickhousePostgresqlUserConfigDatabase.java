@@ -4,38 +4,37 @@
 package com.pulumi.aiven.outputs;
 
 import com.pulumi.core.annotations.CustomType;
+import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
 import java.util.Objects;
-import java.util.Optional;
-import javax.annotation.Nullable;
 
 @CustomType
 public final class GetServiceIntegrationClickhousePostgresqlUserConfigDatabase {
     /**
-     * @return PostgreSQL database to expose. Default: `defaultdb`.
+     * @return PostgreSQL database to expose. The default value is `defaultdb`.
      * 
      */
-    private @Nullable String database;
+    private String database;
     /**
-     * @return PostgreSQL schema to expose. Default: `public`.
+     * @return PostgreSQL schema to expose. The default value is `public`.
      * 
      */
-    private @Nullable String schema;
+    private String schema;
 
     private GetServiceIntegrationClickhousePostgresqlUserConfigDatabase() {}
     /**
-     * @return PostgreSQL database to expose. Default: `defaultdb`.
+     * @return PostgreSQL database to expose. The default value is `defaultdb`.
      * 
      */
-    public Optional<String> database() {
-        return Optional.ofNullable(this.database);
+    public String database() {
+        return this.database;
     }
     /**
-     * @return PostgreSQL schema to expose. Default: `public`.
+     * @return PostgreSQL schema to expose. The default value is `public`.
      * 
      */
-    public Optional<String> schema() {
-        return Optional.ofNullable(this.schema);
+    public String schema() {
+        return this.schema;
     }
 
     public static Builder builder() {
@@ -47,8 +46,8 @@ public final class GetServiceIntegrationClickhousePostgresqlUserConfigDatabase {
     }
     @CustomType.Builder
     public static final class Builder {
-        private @Nullable String database;
-        private @Nullable String schema;
+        private String database;
+        private String schema;
         public Builder() {}
         public Builder(GetServiceIntegrationClickhousePostgresqlUserConfigDatabase defaults) {
     	      Objects.requireNonNull(defaults);
@@ -57,14 +56,18 @@ public final class GetServiceIntegrationClickhousePostgresqlUserConfigDatabase {
         }
 
         @CustomType.Setter
-        public Builder database(@Nullable String database) {
-
+        public Builder database(String database) {
+            if (database == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationClickhousePostgresqlUserConfigDatabase", "database");
+            }
             this.database = database;
             return this;
         }
         @CustomType.Setter
-        public Builder schema(@Nullable String schema) {
-
+        public Builder schema(String schema) {
+            if (schema == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationClickhousePostgresqlUserConfigDatabase", "schema");
+            }
             this.schema = schema;
             return this;
         }

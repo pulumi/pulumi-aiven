@@ -14,19 +14,19 @@ namespace Pulumi.Aiven.Outputs
     public sealed class ServiceIntegrationEndpointExternalClickhouseUserConfig
     {
         /// <summary>
-        /// Hostname or IP address of the server. Example: `my.server.com`.
+        /// Hostname or IP address of the server. Maximum length: `255`. Example: `my.server.com`.
         /// </summary>
         public readonly string Host;
         /// <summary>
-        /// Password. Example: `jjKk45Nnd`.
+        /// Password. Maximum length: `256`. Example: `jjKk45Nnd`.
         /// </summary>
         public readonly string Password;
         /// <summary>
-        /// Secure TCP server port. Example: `9440`.
+        /// Secure TCP server port. Value must be between `1` and `65535`. Example: `9440`.
         /// </summary>
         public readonly int Port;
         /// <summary>
-        /// User name. Example: `Default`.
+        /// User name. Maximum length: `64`. Example: `Default`.
         /// </summary>
         public readonly string Username;
 

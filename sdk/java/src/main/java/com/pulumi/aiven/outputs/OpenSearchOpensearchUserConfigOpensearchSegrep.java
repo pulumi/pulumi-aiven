@@ -30,7 +30,7 @@ public final class OpenSearchOpensearchUserConfigOpensearchSegrep {
      */
     private @Nullable Double pressureReplicaStaleLimit;
     /**
-     * @return The maximum amount of time that a replica shard can take to copy from the primary shard. Once segrep.pressure.time.limit is breached along with segrep.pressure.checkpoint.limit, the segment replication backpressure mechanism is initiated. Default is 5 minutes. Default: `5m`.
+     * @return The maximum amount of time that a replica shard can take to copy from the primary shard. Once `segrep.pressure.time.limit` is breached along with `segrep.pressure.checkpoint.limit`, the segment replication backpressure mechanism is initiated. Default is 5 minutes. Default: `5m`.
      * 
      */
     private @Nullable String pressureTimeLimit;
@@ -58,7 +58,7 @@ public final class OpenSearchOpensearchUserConfigOpensearchSegrep {
         return Optional.ofNullable(this.pressureReplicaStaleLimit);
     }
     /**
-     * @return The maximum amount of time that a replica shard can take to copy from the primary shard. Once segrep.pressure.time.limit is breached along with segrep.pressure.checkpoint.limit, the segment replication backpressure mechanism is initiated. Default is 5 minutes. Default: `5m`.
+     * @return The maximum amount of time that a replica shard can take to copy from the primary shard. Once `segrep.pressure.time.limit` is breached along with `segrep.pressure.checkpoint.limit`, the segment replication backpressure mechanism is initiated. Default is 5 minutes. Default: `5m`.
      * 
      */
     public Optional<String> pressureTimeLimit() {

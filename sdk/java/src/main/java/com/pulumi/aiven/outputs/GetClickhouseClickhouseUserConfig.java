@@ -118,7 +118,7 @@ public final class GetClickhouseClickhouseUserConfig {
      */
     private @Nullable Boolean staticIps;
     /**
-     * @return The percentage of free disk space required on local storage before data is moved to object storage. A value of 0.2 means data is moved when local storage has less than 20% free space. Default: `0.2`.
+     * @return The percentage of free disk space required on local storage before data is moved to object storage. A value of `0.2` means data is moved when local storage has less than 20% free space. Default: `0.2`.
      * 
      */
     private @Nullable Double tieredStorageMoveFactor;
@@ -257,7 +257,7 @@ public final class GetClickhouseClickhouseUserConfig {
         return Optional.ofNullable(this.staticIps);
     }
     /**
-     * @return The percentage of free disk space required on local storage before data is moved to object storage. A value of 0.2 means data is moved when local storage has less than 20% free space. Default: `0.2`.
+     * @return The percentage of free disk space required on local storage before data is moved to object storage. A value of `0.2` means data is moved when local storage has less than 20% free space. Default: `0.2`.
      * 
      */
     public Optional<Double> tieredStorageMoveFactor() {

@@ -25,13 +25,13 @@ namespace Pulumi.Aiven.Inputs
         public Input<bool>? Kafka { get; set; }
 
         /// <summary>
-        /// Enable kafka_connect.
+        /// Enable `KafkaConnect`.
         /// </summary>
         [Input("kafkaConnect")]
         public Input<bool>? KafkaConnect { get; set; }
 
         /// <summary>
-        /// Enable kafka_rest.
+        /// Enable `KafkaRest`.
         /// </summary>
         [Input("kafkaRest")]
         public Input<bool>? KafkaRest { get; set; }
@@ -43,7 +43,7 @@ namespace Pulumi.Aiven.Inputs
         public Input<bool>? Prometheus { get; set; }
 
         /// <summary>
-        /// Enable schema_registry.
+        /// Enable `SchemaRegistry`.
         /// </summary>
         [Input("schemaRegistry")]
         public Input<bool>? SchemaRegistry { get; set; }

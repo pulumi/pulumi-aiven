@@ -20,14 +20,14 @@ public final class GetKafkaTopicPlainArgs extends com.pulumi.resources.InvokeArg
     public static final GetKafkaTopicPlainArgs Empty = new GetKafkaTopicPlainArgs();
 
     /**
-     * [Advanced parameters](https://aiven.io/docs/products/kafka/reference/advanced-params) to configure topics. Removing the block won&#39;t reset the topic configuration to default values. Instead, the topic will retain its last known configuration.
+     * [Advanced parameters](https://aiven.io/docs/products/kafka/reference/advanced-params) to configure topics. Removing the block won&#39;t reset the topic configuration to default values. Instead, the topic will retain its last known configuration
      * 
      */
     @Import(name="configs")
     private @Nullable List<GetKafkaTopicConfig> configs;
 
     /**
-     * @return [Advanced parameters](https://aiven.io/docs/products/kafka/reference/advanced-params) to configure topics. Removing the block won&#39;t reset the topic configuration to default values. Instead, the topic will retain its last known configuration.
+     * @return [Advanced parameters](https://aiven.io/docs/products/kafka/reference/advanced-params) to configure topics. Removing the block won&#39;t reset the topic configuration to default values. Instead, the topic will retain its last known configuration
      * 
      */
     public Optional<List<GetKafkaTopicConfig>> configs() {
@@ -65,14 +65,14 @@ public final class GetKafkaTopicPlainArgs extends com.pulumi.resources.InvokeArg
     }
 
     /**
-     * Topic tags.
+     * Topic tags
      * 
      */
     @Import(name="tags")
     private @Nullable List<GetKafkaTopicTag> tags;
 
     /**
-     * @return Topic tags.
+     * @return Topic tags
      * 
      */
     public Optional<List<GetKafkaTopicTag>> tags() {
@@ -131,7 +131,7 @@ public final class GetKafkaTopicPlainArgs extends com.pulumi.resources.InvokeArg
         }
 
         /**
-         * @param configs [Advanced parameters](https://aiven.io/docs/products/kafka/reference/advanced-params) to configure topics. Removing the block won&#39;t reset the topic configuration to default values. Instead, the topic will retain its last known configuration.
+         * @param configs [Advanced parameters](https://aiven.io/docs/products/kafka/reference/advanced-params) to configure topics. Removing the block won&#39;t reset the topic configuration to default values. Instead, the topic will retain its last known configuration
          * 
          * @return builder
          * 
@@ -142,7 +142,7 @@ public final class GetKafkaTopicPlainArgs extends com.pulumi.resources.InvokeArg
         }
 
         /**
-         * @param configs [Advanced parameters](https://aiven.io/docs/products/kafka/reference/advanced-params) to configure topics. Removing the block won&#39;t reset the topic configuration to default values. Instead, the topic will retain its last known configuration.
+         * @param configs [Advanced parameters](https://aiven.io/docs/products/kafka/reference/advanced-params) to configure topics. Removing the block won&#39;t reset the topic configuration to default values. Instead, the topic will retain its last known configuration
          * 
          * @return builder
          * 
@@ -174,7 +174,7 @@ public final class GetKafkaTopicPlainArgs extends com.pulumi.resources.InvokeArg
         }
 
         /**
-         * @param tags Topic tags.
+         * @param tags Topic tags
          * 
          * @return builder
          * 
@@ -185,7 +185,7 @@ public final class GetKafkaTopicPlainArgs extends com.pulumi.resources.InvokeArg
         }
 
         /**
-         * @param tags Topic tags.
+         * @param tags Topic tags
          * 
          * @return builder
          * 

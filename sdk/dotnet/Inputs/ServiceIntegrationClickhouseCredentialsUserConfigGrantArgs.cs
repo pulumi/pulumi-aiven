@@ -13,7 +13,7 @@ namespace Pulumi.Aiven.Inputs
     public sealed class ServiceIntegrationClickhouseCredentialsUserConfigGrantArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// User or role to assign the grant to. Example: `Alice`.
+        /// User or role to assign the grant to. Length must be between `1` and `64`. Example: `Alice`.
         /// </summary>
         [Input("user", required: true)]
         public Input<string> User { get; set; } = null!;

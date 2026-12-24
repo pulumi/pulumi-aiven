@@ -31,9 +31,9 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			exampleOrganization, err := aiven.NewOrganization(ctx, "example", &aiven.OrganizationArgs{
-//				Name: pulumi.String("Aiven Ltd"),
-//			})
+//			example, err := aiven.GetOrganization(ctx, &aiven.LookupOrganizationArgs{
+//				Name: pulumi.StringRef("Aiven Ltd"),
+//			}, nil)
 //			if err != nil {
 //				return err
 //			}
@@ -52,7 +52,7 @@ import (
 //					ServiceName: pulumi.String("service-1"),
 //					Username:    pulumi.String("api3"),
 //				},
-//				OrganizationId:   exampleOrganization.ID(),
+//				OrganizationId:   pulumi.String(example.Id),
 //				AccessName:       pulumi.String("My Access"),
 //				AccessType:       pulumi.String("KAFKA"),
 //				OwnerUserGroupId: pulumi.String("ug22ba494e096"),
@@ -71,10 +71,12 @@ import (
 // ```sh
 // $ pulumi import aiven:index/governanceAccess:GovernanceAccess example ORGANIZATION_ID/ACCESS_ID
 // ```
+//
+// With Terraform 1.12 or later, you can also import using resource identity:
 type GovernanceAccess struct {
 	pulumi.CustomResourceState
 
-	// access type specific data. Changing this property forces recreation of the resource.
+	// Access type specific data. Changing this property forces recreation of the resource
 	AccessData GovernanceAccessAccessDataOutput `pulumi:"accessData"`
 	// The ID of the access.
 	AccessId pulumi.StringOutput `pulumi:"accessId"`
@@ -131,7 +133,7 @@ func GetGovernanceAccess(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering GovernanceAccess resources.
 type governanceAccessState struct {
-	// access type specific data. Changing this property forces recreation of the resource.
+	// Access type specific data. Changing this property forces recreation of the resource
 	AccessData *GovernanceAccessAccessData `pulumi:"accessData"`
 	// The ID of the access.
 	AccessId *string `pulumi:"accessId"`
@@ -147,7 +149,7 @@ type governanceAccessState struct {
 }
 
 type GovernanceAccessState struct {
-	// access type specific data. Changing this property forces recreation of the resource.
+	// Access type specific data. Changing this property forces recreation of the resource
 	AccessData GovernanceAccessAccessDataPtrInput
 	// The ID of the access.
 	AccessId pulumi.StringPtrInput
@@ -173,7 +175,7 @@ func GovernanceAccessExists(ctx *pulumi.Context,
 }
 
 type governanceAccessArgs struct {
-	// access type specific data. Changing this property forces recreation of the resource.
+	// Access type specific data. Changing this property forces recreation of the resource
 	AccessData GovernanceAccessAccessData `pulumi:"accessData"`
 	// Label to describe the access. Changing this property forces recreation of the resource.
 	AccessName string `pulumi:"accessName"`
@@ -188,7 +190,7 @@ type governanceAccessArgs struct {
 
 // The set of arguments for constructing a GovernanceAccess resource.
 type GovernanceAccessArgs struct {
-	// access type specific data. Changing this property forces recreation of the resource.
+	// Access type specific data. Changing this property forces recreation of the resource
 	AccessData GovernanceAccessAccessDataInput
 	// Label to describe the access. Changing this property forces recreation of the resource.
 	AccessName pulumi.StringInput
@@ -288,7 +290,7 @@ func (o GovernanceAccessOutput) ToGovernanceAccessOutputWithContext(ctx context.
 	return o
 }
 
-// access type specific data. Changing this property forces recreation of the resource.
+// Access type specific data. Changing this property forces recreation of the resource
 func (o GovernanceAccessOutput) AccessData() GovernanceAccessAccessDataOutput {
 	return o.ApplyT(func(v *GovernanceAccess) GovernanceAccessAccessDataOutput { return v.AccessData }).(GovernanceAccessAccessDataOutput)
 }

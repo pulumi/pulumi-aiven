@@ -24,12 +24,15 @@ import com.pulumi.aiven.outputs.GetServiceIntegrationEndpointJolokiaUserConfig;
 import com.pulumi.aiven.outputs.GetServiceIntegrationEndpointOpentelemetryUserConfig;
 import com.pulumi.aiven.outputs.GetServiceIntegrationEndpointPrometheusUserConfig;
 import com.pulumi.aiven.outputs.GetServiceIntegrationEndpointRsyslogUserConfig;
+import com.pulumi.aiven.outputs.GetServiceIntegrationEndpointTimeouts;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
+import javax.annotation.Nullable;
 
 @CustomType
 public final class GetServiceIntegrationEndpointResult {
@@ -37,24 +40,29 @@ public final class GetServiceIntegrationEndpointResult {
      * @return Autoscaler user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
      * 
      */
-    private List<GetServiceIntegrationEndpointAutoscalerUserConfig> autoscalerUserConfigs;
+    private @Nullable List<GetServiceIntegrationEndpointAutoscalerUserConfig> autoscalerUserConfigs;
     /**
      * @return Datadog user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
      * 
      */
-    private List<GetServiceIntegrationEndpointDatadogUserConfig> datadogUserConfigs;
+    private @Nullable List<GetServiceIntegrationEndpointDatadogUserConfig> datadogUserConfigs;
     /**
-     * @return Backend configuration for the endpoint.
+     * @return Service integration endpoint backend settings.
      * 
      */
     private Map<String,String> endpointConfig;
     /**
-     * @return Name of the service integration endpoint.
+     * @return Integration endpoint ID. Exactly one of the fields must be specified: `endpointId` or `endpointName`.
+     * 
+     */
+    private String endpointId;
+    /**
+     * @return Integration endpoint name. Exactly one of the fields must be specified: `endpointId` or `endpointName`.
      * 
      */
     private String endpointName;
     /**
-     * @return The type of service integration endpoint. The possible values are `autoscaler`, `datadog`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalAwsS3`, `externalAzureBlobStorage`, `externalClickhouse`, `externalElasticsearchLogs`, `externalGoogleCloudBigquery`, `externalGoogleCloudLogging`, `externalKafka`, `externalMysql`, `externalObjectStorageConfig`, `externalOpensearchLogs`, `externalPostgresql`, `externalPrometheus`, `externalRedis`, `externalSchemaRegistry`, `externalSumologicLogs`, `jolokia`, `opentelemetry`, `prometheus` and `rsyslog`.
+     * @return Service integration endpoint type. The possible values are `autoscaler`, `datadog`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalAwsS3`, `externalAzureBlobStorage`, `externalClickhouse`, `externalElasticsearchLogs`, `externalGoogleCloudBigquery`, `externalGoogleCloudLogging`, `externalKafka`, `externalMysql`, `externalObjectStorageConfig`, `externalOpensearchLogs`, `externalPostgresql`, `externalPrometheus`, `externalRedis`, `externalSchemaRegistry`, `externalSumologicLogs`, `jolokia`, `opentelemetry`, `prometheus` and `rsyslog`.
      * 
      */
     private String endpointType;
@@ -62,79 +70,79 @@ public final class GetServiceIntegrationEndpointResult {
      * @return ExternalAwsCloudwatchLogs user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
      * 
      */
-    private List<GetServiceIntegrationEndpointExternalAwsCloudwatchLogsUserConfig> externalAwsCloudwatchLogsUserConfigs;
+    private @Nullable List<GetServiceIntegrationEndpointExternalAwsCloudwatchLogsUserConfig> externalAwsCloudwatchLogsUserConfigs;
     /**
      * @return ExternalAwsCloudwatchMetrics user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
      * 
      */
-    private List<GetServiceIntegrationEndpointExternalAwsCloudwatchMetricsUserConfig> externalAwsCloudwatchMetricsUserConfigs;
+    private @Nullable List<GetServiceIntegrationEndpointExternalAwsCloudwatchMetricsUserConfig> externalAwsCloudwatchMetricsUserConfigs;
     /**
      * @return ExternalAwsS3 user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
      * 
      */
-    private List<GetServiceIntegrationEndpointExternalAwsS3UserConfig> externalAwsS3UserConfigs;
+    private @Nullable List<GetServiceIntegrationEndpointExternalAwsS3UserConfig> externalAwsS3UserConfigs;
     /**
      * @return ExternalAzureBlobStorage user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
      * 
      */
-    private List<GetServiceIntegrationEndpointExternalAzureBlobStorageUserConfig> externalAzureBlobStorageUserConfigs;
+    private @Nullable List<GetServiceIntegrationEndpointExternalAzureBlobStorageUserConfig> externalAzureBlobStorageUserConfigs;
     /**
      * @return ExternalClickhouse user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
      * 
      */
-    private List<GetServiceIntegrationEndpointExternalClickhouseUserConfig> externalClickhouseUserConfigs;
+    private @Nullable List<GetServiceIntegrationEndpointExternalClickhouseUserConfig> externalClickhouseUserConfigs;
     /**
      * @return ExternalElasticsearchLogs user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
      * 
      */
-    private List<GetServiceIntegrationEndpointExternalElasticsearchLogsUserConfig> externalElasticsearchLogsUserConfigs;
+    private @Nullable List<GetServiceIntegrationEndpointExternalElasticsearchLogsUserConfig> externalElasticsearchLogsUserConfigs;
     /**
      * @return ExternalGoogleCloudBigquery user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
      * 
      */
-    private List<GetServiceIntegrationEndpointExternalGoogleCloudBigquery> externalGoogleCloudBigqueries;
+    private @Nullable List<GetServiceIntegrationEndpointExternalGoogleCloudBigquery> externalGoogleCloudBigqueries;
     /**
      * @return ExternalGoogleCloudLogging user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
      * 
      */
-    private List<GetServiceIntegrationEndpointExternalGoogleCloudLoggingUserConfig> externalGoogleCloudLoggingUserConfigs;
+    private @Nullable List<GetServiceIntegrationEndpointExternalGoogleCloudLoggingUserConfig> externalGoogleCloudLoggingUserConfigs;
     /**
      * @return ExternalKafka user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
      * 
      */
-    private List<GetServiceIntegrationEndpointExternalKafkaUserConfig> externalKafkaUserConfigs;
+    private @Nullable List<GetServiceIntegrationEndpointExternalKafkaUserConfig> externalKafkaUserConfigs;
     /**
      * @return ExternalMysql user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
      * 
      */
-    private List<GetServiceIntegrationEndpointExternalMysqlUserConfig> externalMysqlUserConfigs;
+    private @Nullable List<GetServiceIntegrationEndpointExternalMysqlUserConfig> externalMysqlUserConfigs;
     /**
      * @return ExternalObjectStorageConfig user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
      * 
      */
-    private List<GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfig> externalObjectStorageConfigUserConfigs;
+    private @Nullable List<GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfig> externalObjectStorageConfigUserConfigs;
     /**
      * @return ExternalOpensearchLogs user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
      * 
      */
-    private List<GetServiceIntegrationEndpointExternalOpensearchLogsUserConfig> externalOpensearchLogsUserConfigs;
+    private @Nullable List<GetServiceIntegrationEndpointExternalOpensearchLogsUserConfig> externalOpensearchLogsUserConfigs;
     /**
      * @return ExternalPostgresql user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
      * 
      */
-    private List<GetServiceIntegrationEndpointExternalPostgresql> externalPostgresqls;
+    private @Nullable List<GetServiceIntegrationEndpointExternalPostgresql> externalPostgresqls;
     /**
      * @return ExternalPrometheus user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
      * 
      */
-    private List<GetServiceIntegrationEndpointExternalPrometheusUserConfig> externalPrometheusUserConfigs;
+    private @Nullable List<GetServiceIntegrationEndpointExternalPrometheusUserConfig> externalPrometheusUserConfigs;
     /**
      * @return ExternalSchemaRegistry user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
      * 
      */
-    private List<GetServiceIntegrationEndpointExternalSchemaRegistryUserConfig> externalSchemaRegistryUserConfigs;
+    private @Nullable List<GetServiceIntegrationEndpointExternalSchemaRegistryUserConfig> externalSchemaRegistryUserConfigs;
     /**
-     * @return The provider-assigned unique ID for this managed resource.
+     * @return Resource ID composed as: `project/endpoint_id`.
      * 
      */
     private String id;
@@ -142,14 +150,14 @@ public final class GetServiceIntegrationEndpointResult {
      * @return Jolokia user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
      * 
      */
-    private List<GetServiceIntegrationEndpointJolokiaUserConfig> jolokiaUserConfigs;
+    private @Nullable List<GetServiceIntegrationEndpointJolokiaUserConfig> jolokiaUserConfigs;
     /**
      * @return Opentelemetry user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
      * 
      */
-    private List<GetServiceIntegrationEndpointOpentelemetryUserConfig> opentelemetryUserConfigs;
+    private @Nullable List<GetServiceIntegrationEndpointOpentelemetryUserConfig> opentelemetryUserConfigs;
     /**
-     * @return Project the service integration endpoint is in.
+     * @return Project name.
      * 
      */
     private String project;
@@ -157,12 +165,13 @@ public final class GetServiceIntegrationEndpointResult {
      * @return Prometheus user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
      * 
      */
-    private List<GetServiceIntegrationEndpointPrometheusUserConfig> prometheusUserConfigs;
+    private @Nullable List<GetServiceIntegrationEndpointPrometheusUserConfig> prometheusUserConfigs;
     /**
      * @return Rsyslog user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
      * 
      */
-    private List<GetServiceIntegrationEndpointRsyslogUserConfig> rsyslogUserConfigs;
+    private @Nullable List<GetServiceIntegrationEndpointRsyslogUserConfig> rsyslogUserConfigs;
+    private @Nullable GetServiceIntegrationEndpointTimeouts timeouts;
 
     private GetServiceIntegrationEndpointResult() {}
     /**
@@ -170,31 +179,38 @@ public final class GetServiceIntegrationEndpointResult {
      * 
      */
     public List<GetServiceIntegrationEndpointAutoscalerUserConfig> autoscalerUserConfigs() {
-        return this.autoscalerUserConfigs;
+        return this.autoscalerUserConfigs == null ? List.of() : this.autoscalerUserConfigs;
     }
     /**
      * @return Datadog user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
      * 
      */
     public List<GetServiceIntegrationEndpointDatadogUserConfig> datadogUserConfigs() {
-        return this.datadogUserConfigs;
+        return this.datadogUserConfigs == null ? List.of() : this.datadogUserConfigs;
     }
     /**
-     * @return Backend configuration for the endpoint.
+     * @return Service integration endpoint backend settings.
      * 
      */
     public Map<String,String> endpointConfig() {
         return this.endpointConfig;
     }
     /**
-     * @return Name of the service integration endpoint.
+     * @return Integration endpoint ID. Exactly one of the fields must be specified: `endpointId` or `endpointName`.
+     * 
+     */
+    public String endpointId() {
+        return this.endpointId;
+    }
+    /**
+     * @return Integration endpoint name. Exactly one of the fields must be specified: `endpointId` or `endpointName`.
      * 
      */
     public String endpointName() {
         return this.endpointName;
     }
     /**
-     * @return The type of service integration endpoint. The possible values are `autoscaler`, `datadog`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalAwsS3`, `externalAzureBlobStorage`, `externalClickhouse`, `externalElasticsearchLogs`, `externalGoogleCloudBigquery`, `externalGoogleCloudLogging`, `externalKafka`, `externalMysql`, `externalObjectStorageConfig`, `externalOpensearchLogs`, `externalPostgresql`, `externalPrometheus`, `externalRedis`, `externalSchemaRegistry`, `externalSumologicLogs`, `jolokia`, `opentelemetry`, `prometheus` and `rsyslog`.
+     * @return Service integration endpoint type. The possible values are `autoscaler`, `datadog`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalAwsS3`, `externalAzureBlobStorage`, `externalClickhouse`, `externalElasticsearchLogs`, `externalGoogleCloudBigquery`, `externalGoogleCloudLogging`, `externalKafka`, `externalMysql`, `externalObjectStorageConfig`, `externalOpensearchLogs`, `externalPostgresql`, `externalPrometheus`, `externalRedis`, `externalSchemaRegistry`, `externalSumologicLogs`, `jolokia`, `opentelemetry`, `prometheus` and `rsyslog`.
      * 
      */
     public String endpointType() {
@@ -205,108 +221,108 @@ public final class GetServiceIntegrationEndpointResult {
      * 
      */
     public List<GetServiceIntegrationEndpointExternalAwsCloudwatchLogsUserConfig> externalAwsCloudwatchLogsUserConfigs() {
-        return this.externalAwsCloudwatchLogsUserConfigs;
+        return this.externalAwsCloudwatchLogsUserConfigs == null ? List.of() : this.externalAwsCloudwatchLogsUserConfigs;
     }
     /**
      * @return ExternalAwsCloudwatchMetrics user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
      * 
      */
     public List<GetServiceIntegrationEndpointExternalAwsCloudwatchMetricsUserConfig> externalAwsCloudwatchMetricsUserConfigs() {
-        return this.externalAwsCloudwatchMetricsUserConfigs;
+        return this.externalAwsCloudwatchMetricsUserConfigs == null ? List.of() : this.externalAwsCloudwatchMetricsUserConfigs;
     }
     /**
      * @return ExternalAwsS3 user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
      * 
      */
     public List<GetServiceIntegrationEndpointExternalAwsS3UserConfig> externalAwsS3UserConfigs() {
-        return this.externalAwsS3UserConfigs;
+        return this.externalAwsS3UserConfigs == null ? List.of() : this.externalAwsS3UserConfigs;
     }
     /**
      * @return ExternalAzureBlobStorage user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
      * 
      */
     public List<GetServiceIntegrationEndpointExternalAzureBlobStorageUserConfig> externalAzureBlobStorageUserConfigs() {
-        return this.externalAzureBlobStorageUserConfigs;
+        return this.externalAzureBlobStorageUserConfigs == null ? List.of() : this.externalAzureBlobStorageUserConfigs;
     }
     /**
      * @return ExternalClickhouse user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
      * 
      */
     public List<GetServiceIntegrationEndpointExternalClickhouseUserConfig> externalClickhouseUserConfigs() {
-        return this.externalClickhouseUserConfigs;
+        return this.externalClickhouseUserConfigs == null ? List.of() : this.externalClickhouseUserConfigs;
     }
     /**
      * @return ExternalElasticsearchLogs user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
      * 
      */
     public List<GetServiceIntegrationEndpointExternalElasticsearchLogsUserConfig> externalElasticsearchLogsUserConfigs() {
-        return this.externalElasticsearchLogsUserConfigs;
+        return this.externalElasticsearchLogsUserConfigs == null ? List.of() : this.externalElasticsearchLogsUserConfigs;
     }
     /**
      * @return ExternalGoogleCloudBigquery user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
      * 
      */
     public List<GetServiceIntegrationEndpointExternalGoogleCloudBigquery> externalGoogleCloudBigqueries() {
-        return this.externalGoogleCloudBigqueries;
+        return this.externalGoogleCloudBigqueries == null ? List.of() : this.externalGoogleCloudBigqueries;
     }
     /**
      * @return ExternalGoogleCloudLogging user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
      * 
      */
     public List<GetServiceIntegrationEndpointExternalGoogleCloudLoggingUserConfig> externalGoogleCloudLoggingUserConfigs() {
-        return this.externalGoogleCloudLoggingUserConfigs;
+        return this.externalGoogleCloudLoggingUserConfigs == null ? List.of() : this.externalGoogleCloudLoggingUserConfigs;
     }
     /**
      * @return ExternalKafka user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
      * 
      */
     public List<GetServiceIntegrationEndpointExternalKafkaUserConfig> externalKafkaUserConfigs() {
-        return this.externalKafkaUserConfigs;
+        return this.externalKafkaUserConfigs == null ? List.of() : this.externalKafkaUserConfigs;
     }
     /**
      * @return ExternalMysql user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
      * 
      */
     public List<GetServiceIntegrationEndpointExternalMysqlUserConfig> externalMysqlUserConfigs() {
-        return this.externalMysqlUserConfigs;
+        return this.externalMysqlUserConfigs == null ? List.of() : this.externalMysqlUserConfigs;
     }
     /**
      * @return ExternalObjectStorageConfig user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
      * 
      */
     public List<GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfig> externalObjectStorageConfigUserConfigs() {
-        return this.externalObjectStorageConfigUserConfigs;
+        return this.externalObjectStorageConfigUserConfigs == null ? List.of() : this.externalObjectStorageConfigUserConfigs;
     }
     /**
      * @return ExternalOpensearchLogs user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
      * 
      */
     public List<GetServiceIntegrationEndpointExternalOpensearchLogsUserConfig> externalOpensearchLogsUserConfigs() {
-        return this.externalOpensearchLogsUserConfigs;
+        return this.externalOpensearchLogsUserConfigs == null ? List.of() : this.externalOpensearchLogsUserConfigs;
     }
     /**
      * @return ExternalPostgresql user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
      * 
      */
     public List<GetServiceIntegrationEndpointExternalPostgresql> externalPostgresqls() {
-        return this.externalPostgresqls;
+        return this.externalPostgresqls == null ? List.of() : this.externalPostgresqls;
     }
     /**
      * @return ExternalPrometheus user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
      * 
      */
     public List<GetServiceIntegrationEndpointExternalPrometheusUserConfig> externalPrometheusUserConfigs() {
-        return this.externalPrometheusUserConfigs;
+        return this.externalPrometheusUserConfigs == null ? List.of() : this.externalPrometheusUserConfigs;
     }
     /**
      * @return ExternalSchemaRegistry user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
      * 
      */
     public List<GetServiceIntegrationEndpointExternalSchemaRegistryUserConfig> externalSchemaRegistryUserConfigs() {
-        return this.externalSchemaRegistryUserConfigs;
+        return this.externalSchemaRegistryUserConfigs == null ? List.of() : this.externalSchemaRegistryUserConfigs;
     }
     /**
-     * @return The provider-assigned unique ID for this managed resource.
+     * @return Resource ID composed as: `project/endpoint_id`.
      * 
      */
     public String id() {
@@ -317,17 +333,17 @@ public final class GetServiceIntegrationEndpointResult {
      * 
      */
     public List<GetServiceIntegrationEndpointJolokiaUserConfig> jolokiaUserConfigs() {
-        return this.jolokiaUserConfigs;
+        return this.jolokiaUserConfigs == null ? List.of() : this.jolokiaUserConfigs;
     }
     /**
      * @return Opentelemetry user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
      * 
      */
     public List<GetServiceIntegrationEndpointOpentelemetryUserConfig> opentelemetryUserConfigs() {
-        return this.opentelemetryUserConfigs;
+        return this.opentelemetryUserConfigs == null ? List.of() : this.opentelemetryUserConfigs;
     }
     /**
-     * @return Project the service integration endpoint is in.
+     * @return Project name.
      * 
      */
     public String project() {
@@ -338,14 +354,17 @@ public final class GetServiceIntegrationEndpointResult {
      * 
      */
     public List<GetServiceIntegrationEndpointPrometheusUserConfig> prometheusUserConfigs() {
-        return this.prometheusUserConfigs;
+        return this.prometheusUserConfigs == null ? List.of() : this.prometheusUserConfigs;
     }
     /**
      * @return Rsyslog user configurable settings. **Warning:** There&#39;s no way to reset advanced configuration options to default. Options that you add cannot be removed later
      * 
      */
     public List<GetServiceIntegrationEndpointRsyslogUserConfig> rsyslogUserConfigs() {
-        return this.rsyslogUserConfigs;
+        return this.rsyslogUserConfigs == null ? List.of() : this.rsyslogUserConfigs;
+    }
+    public Optional<GetServiceIntegrationEndpointTimeouts> timeouts() {
+        return Optional.ofNullable(this.timeouts);
     }
 
     public static Builder builder() {
@@ -357,38 +376,41 @@ public final class GetServiceIntegrationEndpointResult {
     }
     @CustomType.Builder
     public static final class Builder {
-        private List<GetServiceIntegrationEndpointAutoscalerUserConfig> autoscalerUserConfigs;
-        private List<GetServiceIntegrationEndpointDatadogUserConfig> datadogUserConfigs;
+        private @Nullable List<GetServiceIntegrationEndpointAutoscalerUserConfig> autoscalerUserConfigs;
+        private @Nullable List<GetServiceIntegrationEndpointDatadogUserConfig> datadogUserConfigs;
         private Map<String,String> endpointConfig;
+        private String endpointId;
         private String endpointName;
         private String endpointType;
-        private List<GetServiceIntegrationEndpointExternalAwsCloudwatchLogsUserConfig> externalAwsCloudwatchLogsUserConfigs;
-        private List<GetServiceIntegrationEndpointExternalAwsCloudwatchMetricsUserConfig> externalAwsCloudwatchMetricsUserConfigs;
-        private List<GetServiceIntegrationEndpointExternalAwsS3UserConfig> externalAwsS3UserConfigs;
-        private List<GetServiceIntegrationEndpointExternalAzureBlobStorageUserConfig> externalAzureBlobStorageUserConfigs;
-        private List<GetServiceIntegrationEndpointExternalClickhouseUserConfig> externalClickhouseUserConfigs;
-        private List<GetServiceIntegrationEndpointExternalElasticsearchLogsUserConfig> externalElasticsearchLogsUserConfigs;
-        private List<GetServiceIntegrationEndpointExternalGoogleCloudBigquery> externalGoogleCloudBigqueries;
-        private List<GetServiceIntegrationEndpointExternalGoogleCloudLoggingUserConfig> externalGoogleCloudLoggingUserConfigs;
-        private List<GetServiceIntegrationEndpointExternalKafkaUserConfig> externalKafkaUserConfigs;
-        private List<GetServiceIntegrationEndpointExternalMysqlUserConfig> externalMysqlUserConfigs;
-        private List<GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfig> externalObjectStorageConfigUserConfigs;
-        private List<GetServiceIntegrationEndpointExternalOpensearchLogsUserConfig> externalOpensearchLogsUserConfigs;
-        private List<GetServiceIntegrationEndpointExternalPostgresql> externalPostgresqls;
-        private List<GetServiceIntegrationEndpointExternalPrometheusUserConfig> externalPrometheusUserConfigs;
-        private List<GetServiceIntegrationEndpointExternalSchemaRegistryUserConfig> externalSchemaRegistryUserConfigs;
+        private @Nullable List<GetServiceIntegrationEndpointExternalAwsCloudwatchLogsUserConfig> externalAwsCloudwatchLogsUserConfigs;
+        private @Nullable List<GetServiceIntegrationEndpointExternalAwsCloudwatchMetricsUserConfig> externalAwsCloudwatchMetricsUserConfigs;
+        private @Nullable List<GetServiceIntegrationEndpointExternalAwsS3UserConfig> externalAwsS3UserConfigs;
+        private @Nullable List<GetServiceIntegrationEndpointExternalAzureBlobStorageUserConfig> externalAzureBlobStorageUserConfigs;
+        private @Nullable List<GetServiceIntegrationEndpointExternalClickhouseUserConfig> externalClickhouseUserConfigs;
+        private @Nullable List<GetServiceIntegrationEndpointExternalElasticsearchLogsUserConfig> externalElasticsearchLogsUserConfigs;
+        private @Nullable List<GetServiceIntegrationEndpointExternalGoogleCloudBigquery> externalGoogleCloudBigqueries;
+        private @Nullable List<GetServiceIntegrationEndpointExternalGoogleCloudLoggingUserConfig> externalGoogleCloudLoggingUserConfigs;
+        private @Nullable List<GetServiceIntegrationEndpointExternalKafkaUserConfig> externalKafkaUserConfigs;
+        private @Nullable List<GetServiceIntegrationEndpointExternalMysqlUserConfig> externalMysqlUserConfigs;
+        private @Nullable List<GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfig> externalObjectStorageConfigUserConfigs;
+        private @Nullable List<GetServiceIntegrationEndpointExternalOpensearchLogsUserConfig> externalOpensearchLogsUserConfigs;
+        private @Nullable List<GetServiceIntegrationEndpointExternalPostgresql> externalPostgresqls;
+        private @Nullable List<GetServiceIntegrationEndpointExternalPrometheusUserConfig> externalPrometheusUserConfigs;
+        private @Nullable List<GetServiceIntegrationEndpointExternalSchemaRegistryUserConfig> externalSchemaRegistryUserConfigs;
         private String id;
-        private List<GetServiceIntegrationEndpointJolokiaUserConfig> jolokiaUserConfigs;
-        private List<GetServiceIntegrationEndpointOpentelemetryUserConfig> opentelemetryUserConfigs;
+        private @Nullable List<GetServiceIntegrationEndpointJolokiaUserConfig> jolokiaUserConfigs;
+        private @Nullable List<GetServiceIntegrationEndpointOpentelemetryUserConfig> opentelemetryUserConfigs;
         private String project;
-        private List<GetServiceIntegrationEndpointPrometheusUserConfig> prometheusUserConfigs;
-        private List<GetServiceIntegrationEndpointRsyslogUserConfig> rsyslogUserConfigs;
+        private @Nullable List<GetServiceIntegrationEndpointPrometheusUserConfig> prometheusUserConfigs;
+        private @Nullable List<GetServiceIntegrationEndpointRsyslogUserConfig> rsyslogUserConfigs;
+        private @Nullable GetServiceIntegrationEndpointTimeouts timeouts;
         public Builder() {}
         public Builder(GetServiceIntegrationEndpointResult defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.autoscalerUserConfigs = defaults.autoscalerUserConfigs;
     	      this.datadogUserConfigs = defaults.datadogUserConfigs;
     	      this.endpointConfig = defaults.endpointConfig;
+    	      this.endpointId = defaults.endpointId;
     	      this.endpointName = defaults.endpointName;
     	      this.endpointType = defaults.endpointType;
     	      this.externalAwsCloudwatchLogsUserConfigs = defaults.externalAwsCloudwatchLogsUserConfigs;
@@ -412,13 +434,12 @@ public final class GetServiceIntegrationEndpointResult {
     	      this.project = defaults.project;
     	      this.prometheusUserConfigs = defaults.prometheusUserConfigs;
     	      this.rsyslogUserConfigs = defaults.rsyslogUserConfigs;
+    	      this.timeouts = defaults.timeouts;
         }
 
         @CustomType.Setter
-        public Builder autoscalerUserConfigs(List<GetServiceIntegrationEndpointAutoscalerUserConfig> autoscalerUserConfigs) {
-            if (autoscalerUserConfigs == null) {
-              throw new MissingRequiredPropertyException("GetServiceIntegrationEndpointResult", "autoscalerUserConfigs");
-            }
+        public Builder autoscalerUserConfigs(@Nullable List<GetServiceIntegrationEndpointAutoscalerUserConfig> autoscalerUserConfigs) {
+
             this.autoscalerUserConfigs = autoscalerUserConfigs;
             return this;
         }
@@ -426,10 +447,8 @@ public final class GetServiceIntegrationEndpointResult {
             return autoscalerUserConfigs(List.of(autoscalerUserConfigs));
         }
         @CustomType.Setter
-        public Builder datadogUserConfigs(List<GetServiceIntegrationEndpointDatadogUserConfig> datadogUserConfigs) {
-            if (datadogUserConfigs == null) {
-              throw new MissingRequiredPropertyException("GetServiceIntegrationEndpointResult", "datadogUserConfigs");
-            }
+        public Builder datadogUserConfigs(@Nullable List<GetServiceIntegrationEndpointDatadogUserConfig> datadogUserConfigs) {
+
             this.datadogUserConfigs = datadogUserConfigs;
             return this;
         }
@@ -442,6 +461,14 @@ public final class GetServiceIntegrationEndpointResult {
               throw new MissingRequiredPropertyException("GetServiceIntegrationEndpointResult", "endpointConfig");
             }
             this.endpointConfig = endpointConfig;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder endpointId(String endpointId) {
+            if (endpointId == null) {
+              throw new MissingRequiredPropertyException("GetServiceIntegrationEndpointResult", "endpointId");
+            }
+            this.endpointId = endpointId;
             return this;
         }
         @CustomType.Setter
@@ -461,10 +488,8 @@ public final class GetServiceIntegrationEndpointResult {
             return this;
         }
         @CustomType.Setter
-        public Builder externalAwsCloudwatchLogsUserConfigs(List<GetServiceIntegrationEndpointExternalAwsCloudwatchLogsUserConfig> externalAwsCloudwatchLogsUserConfigs) {
-            if (externalAwsCloudwatchLogsUserConfigs == null) {
-              throw new MissingRequiredPropertyException("GetServiceIntegrationEndpointResult", "externalAwsCloudwatchLogsUserConfigs");
-            }
+        public Builder externalAwsCloudwatchLogsUserConfigs(@Nullable List<GetServiceIntegrationEndpointExternalAwsCloudwatchLogsUserConfig> externalAwsCloudwatchLogsUserConfigs) {
+
             this.externalAwsCloudwatchLogsUserConfigs = externalAwsCloudwatchLogsUserConfigs;
             return this;
         }
@@ -472,10 +497,8 @@ public final class GetServiceIntegrationEndpointResult {
             return externalAwsCloudwatchLogsUserConfigs(List.of(externalAwsCloudwatchLogsUserConfigs));
         }
         @CustomType.Setter
-        public Builder externalAwsCloudwatchMetricsUserConfigs(List<GetServiceIntegrationEndpointExternalAwsCloudwatchMetricsUserConfig> externalAwsCloudwatchMetricsUserConfigs) {
-            if (externalAwsCloudwatchMetricsUserConfigs == null) {
-              throw new MissingRequiredPropertyException("GetServiceIntegrationEndpointResult", "externalAwsCloudwatchMetricsUserConfigs");
-            }
+        public Builder externalAwsCloudwatchMetricsUserConfigs(@Nullable List<GetServiceIntegrationEndpointExternalAwsCloudwatchMetricsUserConfig> externalAwsCloudwatchMetricsUserConfigs) {
+
             this.externalAwsCloudwatchMetricsUserConfigs = externalAwsCloudwatchMetricsUserConfigs;
             return this;
         }
@@ -483,10 +506,8 @@ public final class GetServiceIntegrationEndpointResult {
             return externalAwsCloudwatchMetricsUserConfigs(List.of(externalAwsCloudwatchMetricsUserConfigs));
         }
         @CustomType.Setter
-        public Builder externalAwsS3UserConfigs(List<GetServiceIntegrationEndpointExternalAwsS3UserConfig> externalAwsS3UserConfigs) {
-            if (externalAwsS3UserConfigs == null) {
-              throw new MissingRequiredPropertyException("GetServiceIntegrationEndpointResult", "externalAwsS3UserConfigs");
-            }
+        public Builder externalAwsS3UserConfigs(@Nullable List<GetServiceIntegrationEndpointExternalAwsS3UserConfig> externalAwsS3UserConfigs) {
+
             this.externalAwsS3UserConfigs = externalAwsS3UserConfigs;
             return this;
         }
@@ -494,10 +515,8 @@ public final class GetServiceIntegrationEndpointResult {
             return externalAwsS3UserConfigs(List.of(externalAwsS3UserConfigs));
         }
         @CustomType.Setter
-        public Builder externalAzureBlobStorageUserConfigs(List<GetServiceIntegrationEndpointExternalAzureBlobStorageUserConfig> externalAzureBlobStorageUserConfigs) {
-            if (externalAzureBlobStorageUserConfigs == null) {
-              throw new MissingRequiredPropertyException("GetServiceIntegrationEndpointResult", "externalAzureBlobStorageUserConfigs");
-            }
+        public Builder externalAzureBlobStorageUserConfigs(@Nullable List<GetServiceIntegrationEndpointExternalAzureBlobStorageUserConfig> externalAzureBlobStorageUserConfigs) {
+
             this.externalAzureBlobStorageUserConfigs = externalAzureBlobStorageUserConfigs;
             return this;
         }
@@ -505,10 +524,8 @@ public final class GetServiceIntegrationEndpointResult {
             return externalAzureBlobStorageUserConfigs(List.of(externalAzureBlobStorageUserConfigs));
         }
         @CustomType.Setter
-        public Builder externalClickhouseUserConfigs(List<GetServiceIntegrationEndpointExternalClickhouseUserConfig> externalClickhouseUserConfigs) {
-            if (externalClickhouseUserConfigs == null) {
-              throw new MissingRequiredPropertyException("GetServiceIntegrationEndpointResult", "externalClickhouseUserConfigs");
-            }
+        public Builder externalClickhouseUserConfigs(@Nullable List<GetServiceIntegrationEndpointExternalClickhouseUserConfig> externalClickhouseUserConfigs) {
+
             this.externalClickhouseUserConfigs = externalClickhouseUserConfigs;
             return this;
         }
@@ -516,10 +533,8 @@ public final class GetServiceIntegrationEndpointResult {
             return externalClickhouseUserConfigs(List.of(externalClickhouseUserConfigs));
         }
         @CustomType.Setter
-        public Builder externalElasticsearchLogsUserConfigs(List<GetServiceIntegrationEndpointExternalElasticsearchLogsUserConfig> externalElasticsearchLogsUserConfigs) {
-            if (externalElasticsearchLogsUserConfigs == null) {
-              throw new MissingRequiredPropertyException("GetServiceIntegrationEndpointResult", "externalElasticsearchLogsUserConfigs");
-            }
+        public Builder externalElasticsearchLogsUserConfigs(@Nullable List<GetServiceIntegrationEndpointExternalElasticsearchLogsUserConfig> externalElasticsearchLogsUserConfigs) {
+
             this.externalElasticsearchLogsUserConfigs = externalElasticsearchLogsUserConfigs;
             return this;
         }
@@ -527,10 +542,8 @@ public final class GetServiceIntegrationEndpointResult {
             return externalElasticsearchLogsUserConfigs(List.of(externalElasticsearchLogsUserConfigs));
         }
         @CustomType.Setter
-        public Builder externalGoogleCloudBigqueries(List<GetServiceIntegrationEndpointExternalGoogleCloudBigquery> externalGoogleCloudBigqueries) {
-            if (externalGoogleCloudBigqueries == null) {
-              throw new MissingRequiredPropertyException("GetServiceIntegrationEndpointResult", "externalGoogleCloudBigqueries");
-            }
+        public Builder externalGoogleCloudBigqueries(@Nullable List<GetServiceIntegrationEndpointExternalGoogleCloudBigquery> externalGoogleCloudBigqueries) {
+
             this.externalGoogleCloudBigqueries = externalGoogleCloudBigqueries;
             return this;
         }
@@ -538,10 +551,8 @@ public final class GetServiceIntegrationEndpointResult {
             return externalGoogleCloudBigqueries(List.of(externalGoogleCloudBigqueries));
         }
         @CustomType.Setter
-        public Builder externalGoogleCloudLoggingUserConfigs(List<GetServiceIntegrationEndpointExternalGoogleCloudLoggingUserConfig> externalGoogleCloudLoggingUserConfigs) {
-            if (externalGoogleCloudLoggingUserConfigs == null) {
-              throw new MissingRequiredPropertyException("GetServiceIntegrationEndpointResult", "externalGoogleCloudLoggingUserConfigs");
-            }
+        public Builder externalGoogleCloudLoggingUserConfigs(@Nullable List<GetServiceIntegrationEndpointExternalGoogleCloudLoggingUserConfig> externalGoogleCloudLoggingUserConfigs) {
+
             this.externalGoogleCloudLoggingUserConfigs = externalGoogleCloudLoggingUserConfigs;
             return this;
         }
@@ -549,10 +560,8 @@ public final class GetServiceIntegrationEndpointResult {
             return externalGoogleCloudLoggingUserConfigs(List.of(externalGoogleCloudLoggingUserConfigs));
         }
         @CustomType.Setter
-        public Builder externalKafkaUserConfigs(List<GetServiceIntegrationEndpointExternalKafkaUserConfig> externalKafkaUserConfigs) {
-            if (externalKafkaUserConfigs == null) {
-              throw new MissingRequiredPropertyException("GetServiceIntegrationEndpointResult", "externalKafkaUserConfigs");
-            }
+        public Builder externalKafkaUserConfigs(@Nullable List<GetServiceIntegrationEndpointExternalKafkaUserConfig> externalKafkaUserConfigs) {
+
             this.externalKafkaUserConfigs = externalKafkaUserConfigs;
             return this;
         }
@@ -560,10 +569,8 @@ public final class GetServiceIntegrationEndpointResult {
             return externalKafkaUserConfigs(List.of(externalKafkaUserConfigs));
         }
         @CustomType.Setter
-        public Builder externalMysqlUserConfigs(List<GetServiceIntegrationEndpointExternalMysqlUserConfig> externalMysqlUserConfigs) {
-            if (externalMysqlUserConfigs == null) {
-              throw new MissingRequiredPropertyException("GetServiceIntegrationEndpointResult", "externalMysqlUserConfigs");
-            }
+        public Builder externalMysqlUserConfigs(@Nullable List<GetServiceIntegrationEndpointExternalMysqlUserConfig> externalMysqlUserConfigs) {
+
             this.externalMysqlUserConfigs = externalMysqlUserConfigs;
             return this;
         }
@@ -571,10 +578,8 @@ public final class GetServiceIntegrationEndpointResult {
             return externalMysqlUserConfigs(List.of(externalMysqlUserConfigs));
         }
         @CustomType.Setter
-        public Builder externalObjectStorageConfigUserConfigs(List<GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfig> externalObjectStorageConfigUserConfigs) {
-            if (externalObjectStorageConfigUserConfigs == null) {
-              throw new MissingRequiredPropertyException("GetServiceIntegrationEndpointResult", "externalObjectStorageConfigUserConfigs");
-            }
+        public Builder externalObjectStorageConfigUserConfigs(@Nullable List<GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfig> externalObjectStorageConfigUserConfigs) {
+
             this.externalObjectStorageConfigUserConfigs = externalObjectStorageConfigUserConfigs;
             return this;
         }
@@ -582,10 +587,8 @@ public final class GetServiceIntegrationEndpointResult {
             return externalObjectStorageConfigUserConfigs(List.of(externalObjectStorageConfigUserConfigs));
         }
         @CustomType.Setter
-        public Builder externalOpensearchLogsUserConfigs(List<GetServiceIntegrationEndpointExternalOpensearchLogsUserConfig> externalOpensearchLogsUserConfigs) {
-            if (externalOpensearchLogsUserConfigs == null) {
-              throw new MissingRequiredPropertyException("GetServiceIntegrationEndpointResult", "externalOpensearchLogsUserConfigs");
-            }
+        public Builder externalOpensearchLogsUserConfigs(@Nullable List<GetServiceIntegrationEndpointExternalOpensearchLogsUserConfig> externalOpensearchLogsUserConfigs) {
+
             this.externalOpensearchLogsUserConfigs = externalOpensearchLogsUserConfigs;
             return this;
         }
@@ -593,10 +596,8 @@ public final class GetServiceIntegrationEndpointResult {
             return externalOpensearchLogsUserConfigs(List.of(externalOpensearchLogsUserConfigs));
         }
         @CustomType.Setter
-        public Builder externalPostgresqls(List<GetServiceIntegrationEndpointExternalPostgresql> externalPostgresqls) {
-            if (externalPostgresqls == null) {
-              throw new MissingRequiredPropertyException("GetServiceIntegrationEndpointResult", "externalPostgresqls");
-            }
+        public Builder externalPostgresqls(@Nullable List<GetServiceIntegrationEndpointExternalPostgresql> externalPostgresqls) {
+
             this.externalPostgresqls = externalPostgresqls;
             return this;
         }
@@ -604,10 +605,8 @@ public final class GetServiceIntegrationEndpointResult {
             return externalPostgresqls(List.of(externalPostgresqls));
         }
         @CustomType.Setter
-        public Builder externalPrometheusUserConfigs(List<GetServiceIntegrationEndpointExternalPrometheusUserConfig> externalPrometheusUserConfigs) {
-            if (externalPrometheusUserConfigs == null) {
-              throw new MissingRequiredPropertyException("GetServiceIntegrationEndpointResult", "externalPrometheusUserConfigs");
-            }
+        public Builder externalPrometheusUserConfigs(@Nullable List<GetServiceIntegrationEndpointExternalPrometheusUserConfig> externalPrometheusUserConfigs) {
+
             this.externalPrometheusUserConfigs = externalPrometheusUserConfigs;
             return this;
         }
@@ -615,10 +614,8 @@ public final class GetServiceIntegrationEndpointResult {
             return externalPrometheusUserConfigs(List.of(externalPrometheusUserConfigs));
         }
         @CustomType.Setter
-        public Builder externalSchemaRegistryUserConfigs(List<GetServiceIntegrationEndpointExternalSchemaRegistryUserConfig> externalSchemaRegistryUserConfigs) {
-            if (externalSchemaRegistryUserConfigs == null) {
-              throw new MissingRequiredPropertyException("GetServiceIntegrationEndpointResult", "externalSchemaRegistryUserConfigs");
-            }
+        public Builder externalSchemaRegistryUserConfigs(@Nullable List<GetServiceIntegrationEndpointExternalSchemaRegistryUserConfig> externalSchemaRegistryUserConfigs) {
+
             this.externalSchemaRegistryUserConfigs = externalSchemaRegistryUserConfigs;
             return this;
         }
@@ -634,10 +631,8 @@ public final class GetServiceIntegrationEndpointResult {
             return this;
         }
         @CustomType.Setter
-        public Builder jolokiaUserConfigs(List<GetServiceIntegrationEndpointJolokiaUserConfig> jolokiaUserConfigs) {
-            if (jolokiaUserConfigs == null) {
-              throw new MissingRequiredPropertyException("GetServiceIntegrationEndpointResult", "jolokiaUserConfigs");
-            }
+        public Builder jolokiaUserConfigs(@Nullable List<GetServiceIntegrationEndpointJolokiaUserConfig> jolokiaUserConfigs) {
+
             this.jolokiaUserConfigs = jolokiaUserConfigs;
             return this;
         }
@@ -645,10 +640,8 @@ public final class GetServiceIntegrationEndpointResult {
             return jolokiaUserConfigs(List.of(jolokiaUserConfigs));
         }
         @CustomType.Setter
-        public Builder opentelemetryUserConfigs(List<GetServiceIntegrationEndpointOpentelemetryUserConfig> opentelemetryUserConfigs) {
-            if (opentelemetryUserConfigs == null) {
-              throw new MissingRequiredPropertyException("GetServiceIntegrationEndpointResult", "opentelemetryUserConfigs");
-            }
+        public Builder opentelemetryUserConfigs(@Nullable List<GetServiceIntegrationEndpointOpentelemetryUserConfig> opentelemetryUserConfigs) {
+
             this.opentelemetryUserConfigs = opentelemetryUserConfigs;
             return this;
         }
@@ -664,10 +657,8 @@ public final class GetServiceIntegrationEndpointResult {
             return this;
         }
         @CustomType.Setter
-        public Builder prometheusUserConfigs(List<GetServiceIntegrationEndpointPrometheusUserConfig> prometheusUserConfigs) {
-            if (prometheusUserConfigs == null) {
-              throw new MissingRequiredPropertyException("GetServiceIntegrationEndpointResult", "prometheusUserConfigs");
-            }
+        public Builder prometheusUserConfigs(@Nullable List<GetServiceIntegrationEndpointPrometheusUserConfig> prometheusUserConfigs) {
+
             this.prometheusUserConfigs = prometheusUserConfigs;
             return this;
         }
@@ -675,21 +666,26 @@ public final class GetServiceIntegrationEndpointResult {
             return prometheusUserConfigs(List.of(prometheusUserConfigs));
         }
         @CustomType.Setter
-        public Builder rsyslogUserConfigs(List<GetServiceIntegrationEndpointRsyslogUserConfig> rsyslogUserConfigs) {
-            if (rsyslogUserConfigs == null) {
-              throw new MissingRequiredPropertyException("GetServiceIntegrationEndpointResult", "rsyslogUserConfigs");
-            }
+        public Builder rsyslogUserConfigs(@Nullable List<GetServiceIntegrationEndpointRsyslogUserConfig> rsyslogUserConfigs) {
+
             this.rsyslogUserConfigs = rsyslogUserConfigs;
             return this;
         }
         public Builder rsyslogUserConfigs(GetServiceIntegrationEndpointRsyslogUserConfig... rsyslogUserConfigs) {
             return rsyslogUserConfigs(List.of(rsyslogUserConfigs));
         }
+        @CustomType.Setter
+        public Builder timeouts(@Nullable GetServiceIntegrationEndpointTimeouts timeouts) {
+
+            this.timeouts = timeouts;
+            return this;
+        }
         public GetServiceIntegrationEndpointResult build() {
             final var _resultValue = new GetServiceIntegrationEndpointResult();
             _resultValue.autoscalerUserConfigs = autoscalerUserConfigs;
             _resultValue.datadogUserConfigs = datadogUserConfigs;
             _resultValue.endpointConfig = endpointConfig;
+            _resultValue.endpointId = endpointId;
             _resultValue.endpointName = endpointName;
             _resultValue.endpointType = endpointType;
             _resultValue.externalAwsCloudwatchLogsUserConfigs = externalAwsCloudwatchLogsUserConfigs;
@@ -713,6 +709,7 @@ public final class GetServiceIntegrationEndpointResult {
             _resultValue.project = project;
             _resultValue.prometheusUserConfigs = prometheusUserConfigs;
             _resultValue.rsyslogUserConfigs = rsyslogUserConfigs;
+            _resultValue.timeouts = timeouts;
             return _resultValue;
         }
     }

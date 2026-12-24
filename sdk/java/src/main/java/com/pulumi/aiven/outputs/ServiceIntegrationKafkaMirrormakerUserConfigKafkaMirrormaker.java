@@ -13,182 +13,182 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormaker {
     /**
-     * @return Enum: `earliest`, `latest`. Set where consumer starts to consume data. Value `earliest`: Start replication from the earliest offset. Value `latest`: Start replication from the latest offset. Default is `earliest`.
+     * @return Set where consumer starts to consume data. Value `earliest`: Start replication from the earliest offset. Value `latest`: Start replication from the latest offset. Default is `earliest`. The possible values are `earliest` and `latest`.
      * 
      */
     private @Nullable String consumerAutoOffsetReset;
     /**
-     * @return The maximum amount of data the server should return for a fetch request. Default is `52428800` (50MiB).
+     * @return The maximum amount of data the server should return for a fetch request. Default is `52428800` (50MiB). Maximum value: `104857600`.
      * 
      */
     private @Nullable Integer consumerFetchMaxBytes;
     /**
-     * @return The maximum amount of time the server will block before answering the fetch request if there isn&#39;t sufficient data to immediately satisfy `consumerFetchMinBytes`. Default is `500`.
+     * @return The maximum amount of time the server will block before answering the fetch request if there isn&#39;t sufficient data to immediately satisfy `consumerFetchMinBytes`. Default is `500`. Maximum value: `600000`.
      * 
      */
     private @Nullable Integer consumerFetchMaxWaitMs;
     /**
-     * @return The minimum amount of data the server should return for a fetch request. Default is `1`. Example: `1024`.
+     * @return The minimum amount of data the server should return for a fetch request. Default is `1`. Value must be between `1` and `5242880`. Example: `1024`.
      * 
      */
     private @Nullable Integer consumerFetchMinBytes;
     /**
-     * @return The maximum amount of data per partition the server will return. Default is `1048576` (1MiB).
+     * @return The maximum amount of data per partition the server will return. Default is `1048576` (1MiB). Maximum value: `104857600`.
      * 
      */
     private @Nullable Integer consumerMaxPartitionFetchBytes;
     /**
-     * @return Set consumer max.poll.records. Default is `500`.
+     * @return Set consumer `max.poll.records`. Default is `500`. Value must be between `100` and `20000`.
      * 
      */
     private @Nullable Integer consumerMaxPollRecords;
     /**
-     * @return The size of the TCP receive buffer (SO_RCVBUF) to use when reading data. Default is `65536` (64KiB). `-1` uses the OS default.
+     * @return The size of the TCP receive buffer (`SO_RCVBUF`) to use when reading data. Default is `65536` (64KiB). `-1` uses the OS default. Maximum value: `104857600`.
      * 
      */
     private @Nullable Integer consumerReceiveBufferBytes;
     /**
-     * @return The maximum time the client will wait for a response to a request. Default is `30000` (30s).
+     * @return The maximum time the client will wait for a response to a request. Default is `30000` (30s). Maximum value: `600000`.
      * 
      */
     private @Nullable Integer consumerRequestTimeoutMs;
     /**
-     * @return The batch size in bytes producer will attempt to collect before publishing to broker. Default is `16384` (16KiB).
+     * @return The batch size in bytes producer will attempt to collect before publishing to broker. Default is `16384` (16KiB). Maximum value: `5242880`.
      * 
      */
     private @Nullable Integer producerBatchSize;
     /**
-     * @return The amount of bytes producer can use for buffering data before publishing to broker. Default is `33554432` (32MiB).
+     * @return The amount of bytes producer can use for buffering data before publishing to broker. Default is `33554432` (32MiB). Value must be between `5242880` and `134217728`.
      * 
      */
     private @Nullable Integer producerBufferMemory;
     /**
-     * @return Enum: `gzip`, `lz4`, `none`, `snappy`, `zstd`. Specify the default compression type for producers. This configuration accepts the standard compression codecs (`gzip`, `snappy`, `lz4`, `zstd`). It additionally accepts `none` which is the default and equivalent to no compression.
+     * @return Specify the default compression type for producers. This configuration accepts the standard compression codecs (`gzip`, `snappy`, `lz4`, `zstd`). It additionally accepts `none` which is the default and equivalent to no compression. The possible values are `gzip`, `lz4`, `none`, `snappy` and `zstd`.
      * 
      */
     private @Nullable String producerCompressionType;
     /**
-     * @return The linger time (ms) for waiting new data to arrive for publishing. Default is `0`. Example: `100`.
+     * @return The linger time (ms) for waiting new data to arrive for publishing. Default is `0`. Maximum value: `5000`. Example: `100`.
      * 
      */
     private @Nullable Integer producerLingerMs;
     /**
-     * @return The maximum request size in bytes. Default is `1048576` (1MiB).
+     * @return The maximum request size in bytes. Default is `1048576` (1MiB). Maximum value: `268435456`.
      * 
      */
     private @Nullable Integer producerMaxRequestSize;
     /**
-     * @return The maximum time the client will wait for a response to a request. Default is `30000` (30s).
+     * @return The maximum time the client will wait for a response to a request. Default is `30000` (30s). Maximum value: `600000`.
      * 
      */
     private @Nullable Integer producerRequestTimeoutMs;
     /**
-     * @return The size of the TCP send buffer (SO_SNDBUF) to use when sending data. Default is `131072` (128KiB). `-1` uses the OS default.
+     * @return The size of the TCP send buffer (`SO_SNDBUF`) to use when sending data. Default is `131072` (128KiB). `-1` uses the OS default. Maximum value: `104857600`.
      * 
      */
     private @Nullable Integer producerSendBufferBytes;
 
     private ServiceIntegrationKafkaMirrormakerUserConfigKafkaMirrormaker() {}
     /**
-     * @return Enum: `earliest`, `latest`. Set where consumer starts to consume data. Value `earliest`: Start replication from the earliest offset. Value `latest`: Start replication from the latest offset. Default is `earliest`.
+     * @return Set where consumer starts to consume data. Value `earliest`: Start replication from the earliest offset. Value `latest`: Start replication from the latest offset. Default is `earliest`. The possible values are `earliest` and `latest`.
      * 
      */
     public Optional<String> consumerAutoOffsetReset() {
         return Optional.ofNullable(this.consumerAutoOffsetReset);
     }
     /**
-     * @return The maximum amount of data the server should return for a fetch request. Default is `52428800` (50MiB).
+     * @return The maximum amount of data the server should return for a fetch request. Default is `52428800` (50MiB). Maximum value: `104857600`.
      * 
      */
     public Optional<Integer> consumerFetchMaxBytes() {
         return Optional.ofNullable(this.consumerFetchMaxBytes);
     }
     /**
-     * @return The maximum amount of time the server will block before answering the fetch request if there isn&#39;t sufficient data to immediately satisfy `consumerFetchMinBytes`. Default is `500`.
+     * @return The maximum amount of time the server will block before answering the fetch request if there isn&#39;t sufficient data to immediately satisfy `consumerFetchMinBytes`. Default is `500`. Maximum value: `600000`.
      * 
      */
     public Optional<Integer> consumerFetchMaxWaitMs() {
         return Optional.ofNullable(this.consumerFetchMaxWaitMs);
     }
     /**
-     * @return The minimum amount of data the server should return for a fetch request. Default is `1`. Example: `1024`.
+     * @return The minimum amount of data the server should return for a fetch request. Default is `1`. Value must be between `1` and `5242880`. Example: `1024`.
      * 
      */
     public Optional<Integer> consumerFetchMinBytes() {
         return Optional.ofNullable(this.consumerFetchMinBytes);
     }
     /**
-     * @return The maximum amount of data per partition the server will return. Default is `1048576` (1MiB).
+     * @return The maximum amount of data per partition the server will return. Default is `1048576` (1MiB). Maximum value: `104857600`.
      * 
      */
     public Optional<Integer> consumerMaxPartitionFetchBytes() {
         return Optional.ofNullable(this.consumerMaxPartitionFetchBytes);
     }
     /**
-     * @return Set consumer max.poll.records. Default is `500`.
+     * @return Set consumer `max.poll.records`. Default is `500`. Value must be between `100` and `20000`.
      * 
      */
     public Optional<Integer> consumerMaxPollRecords() {
         return Optional.ofNullable(this.consumerMaxPollRecords);
     }
     /**
-     * @return The size of the TCP receive buffer (SO_RCVBUF) to use when reading data. Default is `65536` (64KiB). `-1` uses the OS default.
+     * @return The size of the TCP receive buffer (`SO_RCVBUF`) to use when reading data. Default is `65536` (64KiB). `-1` uses the OS default. Maximum value: `104857600`.
      * 
      */
     public Optional<Integer> consumerReceiveBufferBytes() {
         return Optional.ofNullable(this.consumerReceiveBufferBytes);
     }
     /**
-     * @return The maximum time the client will wait for a response to a request. Default is `30000` (30s).
+     * @return The maximum time the client will wait for a response to a request. Default is `30000` (30s). Maximum value: `600000`.
      * 
      */
     public Optional<Integer> consumerRequestTimeoutMs() {
         return Optional.ofNullable(this.consumerRequestTimeoutMs);
     }
     /**
-     * @return The batch size in bytes producer will attempt to collect before publishing to broker. Default is `16384` (16KiB).
+     * @return The batch size in bytes producer will attempt to collect before publishing to broker. Default is `16384` (16KiB). Maximum value: `5242880`.
      * 
      */
     public Optional<Integer> producerBatchSize() {
         return Optional.ofNullable(this.producerBatchSize);
     }
     /**
-     * @return The amount of bytes producer can use for buffering data before publishing to broker. Default is `33554432` (32MiB).
+     * @return The amount of bytes producer can use for buffering data before publishing to broker. Default is `33554432` (32MiB). Value must be between `5242880` and `134217728`.
      * 
      */
     public Optional<Integer> producerBufferMemory() {
         return Optional.ofNullable(this.producerBufferMemory);
     }
     /**
-     * @return Enum: `gzip`, `lz4`, `none`, `snappy`, `zstd`. Specify the default compression type for producers. This configuration accepts the standard compression codecs (`gzip`, `snappy`, `lz4`, `zstd`). It additionally accepts `none` which is the default and equivalent to no compression.
+     * @return Specify the default compression type for producers. This configuration accepts the standard compression codecs (`gzip`, `snappy`, `lz4`, `zstd`). It additionally accepts `none` which is the default and equivalent to no compression. The possible values are `gzip`, `lz4`, `none`, `snappy` and `zstd`.
      * 
      */
     public Optional<String> producerCompressionType() {
         return Optional.ofNullable(this.producerCompressionType);
     }
     /**
-     * @return The linger time (ms) for waiting new data to arrive for publishing. Default is `0`. Example: `100`.
+     * @return The linger time (ms) for waiting new data to arrive for publishing. Default is `0`. Maximum value: `5000`. Example: `100`.
      * 
      */
     public Optional<Integer> producerLingerMs() {
         return Optional.ofNullable(this.producerLingerMs);
     }
     /**
-     * @return The maximum request size in bytes. Default is `1048576` (1MiB).
+     * @return The maximum request size in bytes. Default is `1048576` (1MiB). Maximum value: `268435456`.
      * 
      */
     public Optional<Integer> producerMaxRequestSize() {
         return Optional.ofNullable(this.producerMaxRequestSize);
     }
     /**
-     * @return The maximum time the client will wait for a response to a request. Default is `30000` (30s).
+     * @return The maximum time the client will wait for a response to a request. Default is `30000` (30s). Maximum value: `600000`.
      * 
      */
     public Optional<Integer> producerRequestTimeoutMs() {
         return Optional.ofNullable(this.producerRequestTimeoutMs);
     }
     /**
-     * @return The size of the TCP send buffer (SO_SNDBUF) to use when sending data. Default is `131072` (128KiB). `-1` uses the OS default.
+     * @return The size of the TCP send buffer (`SO_SNDBUF`) to use when sending data. Default is `131072` (128KiB). `-1` uses the OS default. Maximum value: `104857600`.
      * 
      */
     public Optional<Integer> producerSendBufferBytes() {

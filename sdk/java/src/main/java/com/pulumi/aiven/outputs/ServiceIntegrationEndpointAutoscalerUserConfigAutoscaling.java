@@ -12,26 +12,26 @@ import java.util.Objects;
 @CustomType
 public final class ServiceIntegrationEndpointAutoscalerUserConfigAutoscaling {
     /**
-     * @return The maximum total disk size (in gb) to allow autoscaler to scale up to. Example: `300`.
+     * @return The maximum total disk size (in gb) to allow autoscaler to scale up to. Value must be between `50` and `9007199254740991`. Example: `300`.
      * 
      */
     private Integer capGb;
     /**
-     * @return Enum: `autoscaleDisk`. Type of autoscale event.
+     * @return Type of autoscale event. The possible values are `autoscaleCpuFraction` and `autoscaleDisk`.
      * 
      */
     private String type;
 
     private ServiceIntegrationEndpointAutoscalerUserConfigAutoscaling() {}
     /**
-     * @return The maximum total disk size (in gb) to allow autoscaler to scale up to. Example: `300`.
+     * @return The maximum total disk size (in gb) to allow autoscaler to scale up to. Value must be between `50` and `9007199254740991`. Example: `300`.
      * 
      */
     public Integer capGb() {
         return this.capGb;
     }
     /**
-     * @return Enum: `autoscaleDisk`. Type of autoscale event.
+     * @return Type of autoscale event. The possible values are `autoscaleCpuFraction` and `autoscaleDisk`.
      * 
      */
     public String type() {

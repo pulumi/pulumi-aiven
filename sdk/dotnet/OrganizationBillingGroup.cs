@@ -22,14 +22,14 @@ namespace Pulumi.Aiven
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var exampleOrganization = new Aiven.Organization("example", new()
+    ///     var example = Aiven.GetOrganization.Invoke(new()
     ///     {
     ///         Name = "Aiven Ltd",
     ///     });
     /// 
     ///     var exampleOrganizationAddress = new Aiven.OrganizationAddress("example", new()
     ///     {
-    ///         OrganizationId = exampleOrganization.Id,
+    ///         OrganizationId = example.Apply(getOrganizationResult =&gt; getOrganizationResult.Id),
     ///         AddressLines = new[]
     ///         {
     ///             "Street 1",
@@ -40,7 +40,7 @@ namespace Pulumi.Aiven
     ///         Name = "Aiven Oy",
     ///     });
     /// 
-    ///     var example = new Aiven.OrganizationBillingGroup("example", new()
+    ///     var exampleOrganizationBillingGroup = new Aiven.OrganizationBillingGroup("example", new()
     ///     {
     ///         PaymentMethod = new Aiven.Inputs.OrganizationBillingGroupPaymentMethodArgs
     ///         {
@@ -61,7 +61,7 @@ namespace Pulumi.Aiven
     ///                 Email = "jane@example.com",
     ///             },
     ///         },
-    ///         OrganizationId = exampleOrganization.Id,
+    ///         OrganizationId = example.Apply(getOrganizationResult =&gt; getOrganizationResult.Id),
     ///         BillingAddressId = exampleOrganizationAddress.AddressId,
     ///         ShippingAddressId = exampleOrganizationAddress.AddressId,
     ///         BillingGroupName = "Default billing group for the organization",
@@ -77,6 +77,8 @@ namespace Pulumi.Aiven
     /// ```sh
     /// $ pulumi import aiven:index/organizationBillingGroup:OrganizationBillingGroup example ORGANIZATION_ID/BILLING_GROUP_ID
     /// ```
+    /// 
+    /// With Terraform 1.12 or later, you can also import using resource identity:
     /// </summary>
     [AivenResourceType("aiven:index/organizationBillingGroup:OrganizationBillingGroup")]
     public partial class OrganizationBillingGroup : global::Pulumi.CustomResource
@@ -88,13 +90,13 @@ namespace Pulumi.Aiven
         public Output<string> BillingAddressId { get; private set; } = null!;
 
         /// <summary>
-        /// List of billing contact emails.
+        /// List of billing contact emails
         /// </summary>
         [Output("billingContactEmails")]
         public Output<ImmutableArray<Outputs.OrganizationBillingGroupBillingContactEmail>> BillingContactEmails { get; private set; } = null!;
 
         /// <summary>
-        /// List of billing contact emails.
+        /// List of billing contact emails
         /// </summary>
         [Output("billingEmails")]
         public Output<ImmutableArray<Outputs.OrganizationBillingGroupBillingEmail>> BillingEmails { get; private set; } = null!;
@@ -130,7 +132,7 @@ namespace Pulumi.Aiven
         public Output<string> OrganizationId { get; private set; } = null!;
 
         /// <summary>
-        /// Payment method.
+        /// Payment method
         /// </summary>
         [Output("paymentMethod")]
         public Output<Outputs.OrganizationBillingGroupPaymentMethod> PaymentMethod { get; private set; } = null!;
@@ -206,7 +208,7 @@ namespace Pulumi.Aiven
         private InputList<Inputs.OrganizationBillingGroupBillingContactEmailArgs>? _billingContactEmails;
 
         /// <summary>
-        /// List of billing contact emails.
+        /// List of billing contact emails
         /// </summary>
         public InputList<Inputs.OrganizationBillingGroupBillingContactEmailArgs> BillingContactEmails
         {
@@ -218,7 +220,7 @@ namespace Pulumi.Aiven
         private InputList<Inputs.OrganizationBillingGroupBillingEmailArgs>? _billingEmails;
 
         /// <summary>
-        /// List of billing contact emails.
+        /// List of billing contact emails
         /// </summary>
         public InputList<Inputs.OrganizationBillingGroupBillingEmailArgs> BillingEmails
         {
@@ -245,7 +247,7 @@ namespace Pulumi.Aiven
         public Input<string> OrganizationId { get; set; } = null!;
 
         /// <summary>
-        /// Payment method.
+        /// Payment method
         /// </summary>
         [Input("paymentMethod", required: true)]
         public Input<Inputs.OrganizationBillingGroupPaymentMethodArgs> PaymentMethod { get; set; } = null!;
@@ -283,7 +285,7 @@ namespace Pulumi.Aiven
         private InputList<Inputs.OrganizationBillingGroupBillingContactEmailGetArgs>? _billingContactEmails;
 
         /// <summary>
-        /// List of billing contact emails.
+        /// List of billing contact emails
         /// </summary>
         public InputList<Inputs.OrganizationBillingGroupBillingContactEmailGetArgs> BillingContactEmails
         {
@@ -295,7 +297,7 @@ namespace Pulumi.Aiven
         private InputList<Inputs.OrganizationBillingGroupBillingEmailGetArgs>? _billingEmails;
 
         /// <summary>
-        /// List of billing contact emails.
+        /// List of billing contact emails
         /// </summary>
         public InputList<Inputs.OrganizationBillingGroupBillingEmailGetArgs> BillingEmails
         {
@@ -334,7 +336,7 @@ namespace Pulumi.Aiven
         public Input<string>? OrganizationId { get; set; }
 
         /// <summary>
-        /// Payment method.
+        /// Payment method
         /// </summary>
         [Input("paymentMethod")]
         public Input<Inputs.OrganizationBillingGroupPaymentMethodGetArgs>? PaymentMethod { get; set; }

@@ -22,7 +22,7 @@ namespace Pulumi.Aiven.Inputs
         private List<Inputs.GetOrganizationBillingGroupListBillingGroupBillingContactEmailArgs>? _billingContactEmails;
 
         /// <summary>
-        /// List of billing contact emails.
+        /// List of billing contact emails
         /// </summary>
         public List<Inputs.GetOrganizationBillingGroupListBillingGroupBillingContactEmailArgs> BillingContactEmails
         {
@@ -34,7 +34,7 @@ namespace Pulumi.Aiven.Inputs
         private List<Inputs.GetOrganizationBillingGroupListBillingGroupBillingEmailArgs>? _billingEmails;
 
         /// <summary>
-        /// List of billing contact emails.
+        /// List of billing contact emails
         /// </summary>
         public List<Inputs.GetOrganizationBillingGroupListBillingGroupBillingEmailArgs> BillingEmails
         {
@@ -76,7 +76,7 @@ namespace Pulumi.Aiven.Inputs
         private List<Inputs.GetOrganizationBillingGroupListBillingGroupPaymentMethodArgs>? _paymentMethods;
 
         /// <summary>
-        /// Payment method.
+        /// Payment method
         /// </summary>
         public List<Inputs.GetOrganizationBillingGroupListBillingGroupPaymentMethodArgs> PaymentMethods
         {

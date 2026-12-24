@@ -25,7 +25,7 @@ public final class GetValkeyUserResult {
      */
     private String password;
     /**
-     * @return The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. &#39;unknown&#39; is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
+     * @return The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. `unknown` is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
      * 
      */
     private String passwordEncryptionType;
@@ -66,6 +66,11 @@ public final class GetValkeyUserResult {
      */
     private List<String> valkeyAclCommands;
     /**
+     * @return Database ids the user can access. Requires Valkey `9.1` or later. Leave empty to grant all databases, or set the only item to `alldbs` to grant all databases or `resetdbs` to grant none.
+     * 
+     */
+    private List<String> valkeyAclDatabases;
+    /**
      * @return Key access rules. Entries are defined as standard glob patterns. The field is required with `valkeyAclCategories` and `valkeyAclCommands`.
      * 
      */
@@ -87,7 +92,7 @@ public final class GetValkeyUserResult {
         return this.password;
     }
     /**
-     * @return The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. &#39;unknown&#39; is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
+     * @return The password hashing algorithm used for this PostgreSQL user, derived from the stored password hash. `unknown` is reported when the hash is missing or uses an unrecognised format. The possible values are `md5`, `scram-sha-256` and `unknown`.
      * 
      */
     public String passwordEncryptionType() {
@@ -146,6 +151,13 @@ public final class GetValkeyUserResult {
         return this.valkeyAclCommands;
     }
     /**
+     * @return Database ids the user can access. Requires Valkey `9.1` or later. Leave empty to grant all databases, or set the only item to `alldbs` to grant all databases or `resetdbs` to grant none.
+     * 
+     */
+    public List<String> valkeyAclDatabases() {
+        return this.valkeyAclDatabases;
+    }
+    /**
      * @return Key access rules. Entries are defined as standard glob patterns. The field is required with `valkeyAclCategories` and `valkeyAclCommands`.
      * 
      */
@@ -173,6 +185,7 @@ public final class GetValkeyUserResult {
         private List<String> valkeyAclCategories;
         private List<String> valkeyAclChannels;
         private List<String> valkeyAclCommands;
+        private List<String> valkeyAclDatabases;
         private List<String> valkeyAclKeys;
         public Builder() {}
         public Builder(GetValkeyUserResult defaults) {
@@ -188,6 +201,7 @@ public final class GetValkeyUserResult {
     	      this.valkeyAclCategories = defaults.valkeyAclCategories;
     	      this.valkeyAclChannels = defaults.valkeyAclChannels;
     	      this.valkeyAclCommands = defaults.valkeyAclCommands;
+    	      this.valkeyAclDatabases = defaults.valkeyAclDatabases;
     	      this.valkeyAclKeys = defaults.valkeyAclKeys;
         }
 
@@ -287,6 +301,17 @@ public final class GetValkeyUserResult {
             return valkeyAclCommands(List.of(valkeyAclCommands));
         }
         @CustomType.Setter
+        public Builder valkeyAclDatabases(List<String> valkeyAclDatabases) {
+            if (valkeyAclDatabases == null) {
+              throw new MissingRequiredPropertyException("GetValkeyUserResult", "valkeyAclDatabases");
+            }
+            this.valkeyAclDatabases = valkeyAclDatabases;
+            return this;
+        }
+        public Builder valkeyAclDatabases(String... valkeyAclDatabases) {
+            return valkeyAclDatabases(List.of(valkeyAclDatabases));
+        }
+        @CustomType.Setter
         public Builder valkeyAclKeys(List<String> valkeyAclKeys) {
             if (valkeyAclKeys == null) {
               throw new MissingRequiredPropertyException("GetValkeyUserResult", "valkeyAclKeys");
@@ -310,6 +335,7 @@ public final class GetValkeyUserResult {
             _resultValue.valkeyAclCategories = valkeyAclCategories;
             _resultValue.valkeyAclChannels = valkeyAclChannels;
             _resultValue.valkeyAclCommands = valkeyAclCommands;
+            _resultValue.valkeyAclDatabases = valkeyAclDatabases;
             _resultValue.valkeyAclKeys = valkeyAclKeys;
             return _resultValue;
         }

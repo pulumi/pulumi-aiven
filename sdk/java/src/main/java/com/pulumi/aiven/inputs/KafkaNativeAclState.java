@@ -32,14 +32,14 @@ public final class KafkaNativeAclState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * the host or `*` for all hosts. Maximum length: `256`. The default value is `*`. Changing this property forces recreation of the resource.
+     * The host or `*` for all hosts. Maximum length: `256`. The default value is `*`. Changing this property forces recreation of the resource.
      * 
      */
     @Import(name="host")
     private @Nullable Output<String> host;
 
     /**
-     * @return the host or `*` for all hosts. Maximum length: `256`. The default value is `*`. Changing this property forces recreation of the resource.
+     * @return The host or `*` for all hosts. Maximum length: `256`. The default value is `*`. Changing this property forces recreation of the resource.
      * 
      */
     public Optional<Output<String>> host() {
@@ -92,14 +92,14 @@ public final class KafkaNativeAclState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * principal is in &#39;principalType:name&#39; format. Maximum length: `256`. Changing this property forces recreation of the resource.
+     * Principal is in `principalType:name` format. Maximum length: `256`. Changing this property forces recreation of the resource.
      * 
      */
     @Import(name="principal")
     private @Nullable Output<String> principal;
 
     /**
-     * @return principal is in &#39;principalType:name&#39; format. Maximum length: `256`. Changing this property forces recreation of the resource.
+     * @return Principal is in `principalType:name` format. Maximum length: `256`. Changing this property forces recreation of the resource.
      * 
      */
     public Optional<Output<String>> principal() {
@@ -229,7 +229,7 @@ public final class KafkaNativeAclState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param host the host or `*` for all hosts. Maximum length: `256`. The default value is `*`. Changing this property forces recreation of the resource.
+         * @param host The host or `*` for all hosts. Maximum length: `256`. The default value is `*`. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -240,7 +240,7 @@ public final class KafkaNativeAclState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param host the host or `*` for all hosts. Maximum length: `256`. The default value is `*`. Changing this property forces recreation of the resource.
+         * @param host The host or `*` for all hosts. Maximum length: `256`. The default value is `*`. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -313,7 +313,7 @@ public final class KafkaNativeAclState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param principal principal is in &#39;principalType:name&#39; format. Maximum length: `256`. Changing this property forces recreation of the resource.
+         * @param principal Principal is in `principalType:name` format. Maximum length: `256`. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 
@@ -324,7 +324,7 @@ public final class KafkaNativeAclState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param principal principal is in &#39;principalType:name&#39; format. Maximum length: `256`. Changing this property forces recreation of the resource.
+         * @param principal Principal is in `principalType:name` format. Maximum length: `256`. Changing this property forces recreation of the resource.
          * 
          * @return builder
          * 

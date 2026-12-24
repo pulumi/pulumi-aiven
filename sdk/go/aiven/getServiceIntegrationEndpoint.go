@@ -29,7 +29,7 @@ import (
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := aiven.GetServiceIntegrationEndpoint(ctx, &aiven.LookupServiceIntegrationEndpointArgs{
 //				Project:      exampleProject.Project,
-//				EndpointName: "Datadog endpoint",
+//				EndpointName: pulumi.StringRef("Datadog endpoint"),
 //			}, nil)
 //			if err != nil {
 //				return err
@@ -51,10 +51,55 @@ func LookupServiceIntegrationEndpoint(ctx *pulumi.Context, args *LookupServiceIn
 
 // A collection of arguments for invoking getServiceIntegrationEndpoint.
 type LookupServiceIntegrationEndpointArgs struct {
-	// Name of the service integration endpoint.
-	EndpointName string `pulumi:"endpointName"`
-	// Project the service integration endpoint is in.
+	// Autoscaler user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+	AutoscalerUserConfigs []GetServiceIntegrationEndpointAutoscalerUserConfig `pulumi:"autoscalerUserConfigs"`
+	// Datadog user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+	DatadogUserConfigs []GetServiceIntegrationEndpointDatadogUserConfig `pulumi:"datadogUserConfigs"`
+	// Integration endpoint ID. Exactly one of the fields must be specified: `endpointId` or `endpointName`.
+	EndpointId *string `pulumi:"endpointId"`
+	// Integration endpoint name. Exactly one of the fields must be specified: `endpointId` or `endpointName`.
+	EndpointName *string `pulumi:"endpointName"`
+	// ExternalAwsCloudwatchLogs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+	ExternalAwsCloudwatchLogsUserConfigs []GetServiceIntegrationEndpointExternalAwsCloudwatchLogsUserConfig `pulumi:"externalAwsCloudwatchLogsUserConfigs"`
+	// ExternalAwsCloudwatchMetrics user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+	ExternalAwsCloudwatchMetricsUserConfigs []GetServiceIntegrationEndpointExternalAwsCloudwatchMetricsUserConfig `pulumi:"externalAwsCloudwatchMetricsUserConfigs"`
+	// ExternalAwsS3 user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+	ExternalAwsS3UserConfigs []GetServiceIntegrationEndpointExternalAwsS3UserConfig `pulumi:"externalAwsS3UserConfigs"`
+	// ExternalAzureBlobStorage user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+	ExternalAzureBlobStorageUserConfigs []GetServiceIntegrationEndpointExternalAzureBlobStorageUserConfig `pulumi:"externalAzureBlobStorageUserConfigs"`
+	// ExternalClickhouse user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+	ExternalClickhouseUserConfigs []GetServiceIntegrationEndpointExternalClickhouseUserConfig `pulumi:"externalClickhouseUserConfigs"`
+	// ExternalElasticsearchLogs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+	ExternalElasticsearchLogsUserConfigs []GetServiceIntegrationEndpointExternalElasticsearchLogsUserConfig `pulumi:"externalElasticsearchLogsUserConfigs"`
+	// ExternalGoogleCloudBigquery user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+	ExternalGoogleCloudBigqueries []GetServiceIntegrationEndpointExternalGoogleCloudBigquery `pulumi:"externalGoogleCloudBigqueries"`
+	// ExternalGoogleCloudLogging user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+	ExternalGoogleCloudLoggingUserConfigs []GetServiceIntegrationEndpointExternalGoogleCloudLoggingUserConfig `pulumi:"externalGoogleCloudLoggingUserConfigs"`
+	// ExternalKafka user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+	ExternalKafkaUserConfigs []GetServiceIntegrationEndpointExternalKafkaUserConfig `pulumi:"externalKafkaUserConfigs"`
+	// ExternalMysql user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+	ExternalMysqlUserConfigs []GetServiceIntegrationEndpointExternalMysqlUserConfig `pulumi:"externalMysqlUserConfigs"`
+	// ExternalObjectStorageConfig user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+	ExternalObjectStorageConfigUserConfigs []GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfig `pulumi:"externalObjectStorageConfigUserConfigs"`
+	// ExternalOpensearchLogs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+	ExternalOpensearchLogsUserConfigs []GetServiceIntegrationEndpointExternalOpensearchLogsUserConfig `pulumi:"externalOpensearchLogsUserConfigs"`
+	// ExternalPostgresql user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+	ExternalPostgresqls []GetServiceIntegrationEndpointExternalPostgresql `pulumi:"externalPostgresqls"`
+	// ExternalPrometheus user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+	ExternalPrometheusUserConfigs []GetServiceIntegrationEndpointExternalPrometheusUserConfig `pulumi:"externalPrometheusUserConfigs"`
+	// ExternalSchemaRegistry user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+	ExternalSchemaRegistryUserConfigs []GetServiceIntegrationEndpointExternalSchemaRegistryUserConfig `pulumi:"externalSchemaRegistryUserConfigs"`
+	// Jolokia user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+	JolokiaUserConfigs []GetServiceIntegrationEndpointJolokiaUserConfig `pulumi:"jolokiaUserConfigs"`
+	// Opentelemetry user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+	OpentelemetryUserConfigs []GetServiceIntegrationEndpointOpentelemetryUserConfig `pulumi:"opentelemetryUserConfigs"`
+	// Project name.
 	Project string `pulumi:"project"`
+	// Prometheus user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+	PrometheusUserConfigs []GetServiceIntegrationEndpointPrometheusUserConfig `pulumi:"prometheusUserConfigs"`
+	// Rsyslog user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+	RsyslogUserConfigs []GetServiceIntegrationEndpointRsyslogUserConfig `pulumi:"rsyslogUserConfigs"`
+	Timeouts           *GetServiceIntegrationEndpointTimeouts           `pulumi:"timeouts"`
 }
 
 // A collection of values returned by getServiceIntegrationEndpoint.
@@ -63,11 +108,13 @@ type LookupServiceIntegrationEndpointResult struct {
 	AutoscalerUserConfigs []GetServiceIntegrationEndpointAutoscalerUserConfig `pulumi:"autoscalerUserConfigs"`
 	// Datadog user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
 	DatadogUserConfigs []GetServiceIntegrationEndpointDatadogUserConfig `pulumi:"datadogUserConfigs"`
-	// Backend configuration for the endpoint.
+	// Service integration endpoint backend settings.
 	EndpointConfig map[string]string `pulumi:"endpointConfig"`
-	// Name of the service integration endpoint.
+	// Integration endpoint ID. Exactly one of the fields must be specified: `endpointId` or `endpointName`.
+	EndpointId string `pulumi:"endpointId"`
+	// Integration endpoint name. Exactly one of the fields must be specified: `endpointId` or `endpointName`.
 	EndpointName string `pulumi:"endpointName"`
-	// The type of service integration endpoint. The possible values are `autoscaler`, `datadog`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalAwsS3`, `externalAzureBlobStorage`, `externalClickhouse`, `externalElasticsearchLogs`, `externalGoogleCloudBigquery`, `externalGoogleCloudLogging`, `externalKafka`, `externalMysql`, `externalObjectStorageConfig`, `externalOpensearchLogs`, `externalPostgresql`, `externalPrometheus`, `externalRedis`, `externalSchemaRegistry`, `externalSumologicLogs`, `jolokia`, `opentelemetry`, `prometheus` and `rsyslog`.
+	// Service integration endpoint type. The possible values are `autoscaler`, `datadog`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalAwsS3`, `externalAzureBlobStorage`, `externalClickhouse`, `externalElasticsearchLogs`, `externalGoogleCloudBigquery`, `externalGoogleCloudLogging`, `externalKafka`, `externalMysql`, `externalObjectStorageConfig`, `externalOpensearchLogs`, `externalPostgresql`, `externalPrometheus`, `externalRedis`, `externalSchemaRegistry`, `externalSumologicLogs`, `jolokia`, `opentelemetry`, `prometheus` and `rsyslog`.
 	EndpointType string `pulumi:"endpointType"`
 	// ExternalAwsCloudwatchLogs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
 	ExternalAwsCloudwatchLogsUserConfigs []GetServiceIntegrationEndpointExternalAwsCloudwatchLogsUserConfig `pulumi:"externalAwsCloudwatchLogsUserConfigs"`
@@ -99,18 +146,19 @@ type LookupServiceIntegrationEndpointResult struct {
 	ExternalPrometheusUserConfigs []GetServiceIntegrationEndpointExternalPrometheusUserConfig `pulumi:"externalPrometheusUserConfigs"`
 	// ExternalSchemaRegistry user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
 	ExternalSchemaRegistryUserConfigs []GetServiceIntegrationEndpointExternalSchemaRegistryUserConfig `pulumi:"externalSchemaRegistryUserConfigs"`
-	// The provider-assigned unique ID for this managed resource.
+	// Resource ID composed as: `project/endpoint_id`.
 	Id string `pulumi:"id"`
 	// Jolokia user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
 	JolokiaUserConfigs []GetServiceIntegrationEndpointJolokiaUserConfig `pulumi:"jolokiaUserConfigs"`
 	// Opentelemetry user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
 	OpentelemetryUserConfigs []GetServiceIntegrationEndpointOpentelemetryUserConfig `pulumi:"opentelemetryUserConfigs"`
-	// Project the service integration endpoint is in.
+	// Project name.
 	Project string `pulumi:"project"`
 	// Prometheus user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
 	PrometheusUserConfigs []GetServiceIntegrationEndpointPrometheusUserConfig `pulumi:"prometheusUserConfigs"`
 	// Rsyslog user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
 	RsyslogUserConfigs []GetServiceIntegrationEndpointRsyslogUserConfig `pulumi:"rsyslogUserConfigs"`
+	Timeouts           *GetServiceIntegrationEndpointTimeouts           `pulumi:"timeouts"`
 }
 
 func LookupServiceIntegrationEndpointOutput(ctx *pulumi.Context, args LookupServiceIntegrationEndpointOutputArgs, opts ...pulumi.InvokeOption) LookupServiceIntegrationEndpointResultOutput {
@@ -120,10 +168,55 @@ func LookupServiceIntegrationEndpointOutput(ctx *pulumi.Context, args LookupServ
 
 // A collection of arguments for invoking getServiceIntegrationEndpoint.
 type LookupServiceIntegrationEndpointOutputArgs struct {
-	// Name of the service integration endpoint.
-	EndpointName pulumi.StringInput `pulumi:"endpointName"`
-	// Project the service integration endpoint is in.
+	// Autoscaler user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+	AutoscalerUserConfigs GetServiceIntegrationEndpointAutoscalerUserConfigArrayInput `pulumi:"autoscalerUserConfigs"`
+	// Datadog user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+	DatadogUserConfigs GetServiceIntegrationEndpointDatadogUserConfigArrayInput `pulumi:"datadogUserConfigs"`
+	// Integration endpoint ID. Exactly one of the fields must be specified: `endpointId` or `endpointName`.
+	EndpointId pulumi.StringPtrInput `pulumi:"endpointId"`
+	// Integration endpoint name. Exactly one of the fields must be specified: `endpointId` or `endpointName`.
+	EndpointName pulumi.StringPtrInput `pulumi:"endpointName"`
+	// ExternalAwsCloudwatchLogs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+	ExternalAwsCloudwatchLogsUserConfigs GetServiceIntegrationEndpointExternalAwsCloudwatchLogsUserConfigArrayInput `pulumi:"externalAwsCloudwatchLogsUserConfigs"`
+	// ExternalAwsCloudwatchMetrics user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+	ExternalAwsCloudwatchMetricsUserConfigs GetServiceIntegrationEndpointExternalAwsCloudwatchMetricsUserConfigArrayInput `pulumi:"externalAwsCloudwatchMetricsUserConfigs"`
+	// ExternalAwsS3 user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+	ExternalAwsS3UserConfigs GetServiceIntegrationEndpointExternalAwsS3UserConfigArrayInput `pulumi:"externalAwsS3UserConfigs"`
+	// ExternalAzureBlobStorage user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+	ExternalAzureBlobStorageUserConfigs GetServiceIntegrationEndpointExternalAzureBlobStorageUserConfigArrayInput `pulumi:"externalAzureBlobStorageUserConfigs"`
+	// ExternalClickhouse user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+	ExternalClickhouseUserConfigs GetServiceIntegrationEndpointExternalClickhouseUserConfigArrayInput `pulumi:"externalClickhouseUserConfigs"`
+	// ExternalElasticsearchLogs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+	ExternalElasticsearchLogsUserConfigs GetServiceIntegrationEndpointExternalElasticsearchLogsUserConfigArrayInput `pulumi:"externalElasticsearchLogsUserConfigs"`
+	// ExternalGoogleCloudBigquery user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+	ExternalGoogleCloudBigqueries GetServiceIntegrationEndpointExternalGoogleCloudBigqueryArrayInput `pulumi:"externalGoogleCloudBigqueries"`
+	// ExternalGoogleCloudLogging user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+	ExternalGoogleCloudLoggingUserConfigs GetServiceIntegrationEndpointExternalGoogleCloudLoggingUserConfigArrayInput `pulumi:"externalGoogleCloudLoggingUserConfigs"`
+	// ExternalKafka user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+	ExternalKafkaUserConfigs GetServiceIntegrationEndpointExternalKafkaUserConfigArrayInput `pulumi:"externalKafkaUserConfigs"`
+	// ExternalMysql user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+	ExternalMysqlUserConfigs GetServiceIntegrationEndpointExternalMysqlUserConfigArrayInput `pulumi:"externalMysqlUserConfigs"`
+	// ExternalObjectStorageConfig user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+	ExternalObjectStorageConfigUserConfigs GetServiceIntegrationEndpointExternalObjectStorageConfigUserConfigArrayInput `pulumi:"externalObjectStorageConfigUserConfigs"`
+	// ExternalOpensearchLogs user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+	ExternalOpensearchLogsUserConfigs GetServiceIntegrationEndpointExternalOpensearchLogsUserConfigArrayInput `pulumi:"externalOpensearchLogsUserConfigs"`
+	// ExternalPostgresql user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+	ExternalPostgresqls GetServiceIntegrationEndpointExternalPostgresqlArrayInput `pulumi:"externalPostgresqls"`
+	// ExternalPrometheus user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+	ExternalPrometheusUserConfigs GetServiceIntegrationEndpointExternalPrometheusUserConfigArrayInput `pulumi:"externalPrometheusUserConfigs"`
+	// ExternalSchemaRegistry user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+	ExternalSchemaRegistryUserConfigs GetServiceIntegrationEndpointExternalSchemaRegistryUserConfigArrayInput `pulumi:"externalSchemaRegistryUserConfigs"`
+	// Jolokia user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+	JolokiaUserConfigs GetServiceIntegrationEndpointJolokiaUserConfigArrayInput `pulumi:"jolokiaUserConfigs"`
+	// Opentelemetry user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+	OpentelemetryUserConfigs GetServiceIntegrationEndpointOpentelemetryUserConfigArrayInput `pulumi:"opentelemetryUserConfigs"`
+	// Project name.
 	Project pulumi.StringInput `pulumi:"project"`
+	// Prometheus user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+	PrometheusUserConfigs GetServiceIntegrationEndpointPrometheusUserConfigArrayInput `pulumi:"prometheusUserConfigs"`
+	// Rsyslog user configurable settings. **Warning:** There's no way to reset advanced configuration options to default. Options that you add cannot be removed later
+	RsyslogUserConfigs GetServiceIntegrationEndpointRsyslogUserConfigArrayInput `pulumi:"rsyslogUserConfigs"`
+	Timeouts           GetServiceIntegrationEndpointTimeoutsPtrInput            `pulumi:"timeouts"`
 }
 
 func (LookupServiceIntegrationEndpointOutputArgs) ElementType() reflect.Type {
@@ -159,17 +252,22 @@ func (o LookupServiceIntegrationEndpointResultOutput) DatadogUserConfigs() GetSe
 	}).(GetServiceIntegrationEndpointDatadogUserConfigArrayOutput)
 }
 
-// Backend configuration for the endpoint.
+// Service integration endpoint backend settings.
 func (o LookupServiceIntegrationEndpointResultOutput) EndpointConfig() pulumi.StringMapOutput {
 	return o.ApplyT(func(v LookupServiceIntegrationEndpointResult) map[string]string { return v.EndpointConfig }).(pulumi.StringMapOutput)
 }
 
-// Name of the service integration endpoint.
+// Integration endpoint ID. Exactly one of the fields must be specified: `endpointId` or `endpointName`.
+func (o LookupServiceIntegrationEndpointResultOutput) EndpointId() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupServiceIntegrationEndpointResult) string { return v.EndpointId }).(pulumi.StringOutput)
+}
+
+// Integration endpoint name. Exactly one of the fields must be specified: `endpointId` or `endpointName`.
 func (o LookupServiceIntegrationEndpointResultOutput) EndpointName() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupServiceIntegrationEndpointResult) string { return v.EndpointName }).(pulumi.StringOutput)
 }
 
-// The type of service integration endpoint. The possible values are `autoscaler`, `datadog`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalAwsS3`, `externalAzureBlobStorage`, `externalClickhouse`, `externalElasticsearchLogs`, `externalGoogleCloudBigquery`, `externalGoogleCloudLogging`, `externalKafka`, `externalMysql`, `externalObjectStorageConfig`, `externalOpensearchLogs`, `externalPostgresql`, `externalPrometheus`, `externalRedis`, `externalSchemaRegistry`, `externalSumologicLogs`, `jolokia`, `opentelemetry`, `prometheus` and `rsyslog`.
+// Service integration endpoint type. The possible values are `autoscaler`, `datadog`, `externalAwsCloudwatchLogs`, `externalAwsCloudwatchMetrics`, `externalAwsS3`, `externalAzureBlobStorage`, `externalClickhouse`, `externalElasticsearchLogs`, `externalGoogleCloudBigquery`, `externalGoogleCloudLogging`, `externalKafka`, `externalMysql`, `externalObjectStorageConfig`, `externalOpensearchLogs`, `externalPostgresql`, `externalPrometheus`, `externalRedis`, `externalSchemaRegistry`, `externalSumologicLogs`, `jolokia`, `opentelemetry`, `prometheus` and `rsyslog`.
 func (o LookupServiceIntegrationEndpointResultOutput) EndpointType() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupServiceIntegrationEndpointResult) string { return v.EndpointType }).(pulumi.StringOutput)
 }
@@ -279,7 +377,7 @@ func (o LookupServiceIntegrationEndpointResultOutput) ExternalSchemaRegistryUser
 	}).(GetServiceIntegrationEndpointExternalSchemaRegistryUserConfigArrayOutput)
 }
 
-// The provider-assigned unique ID for this managed resource.
+// Resource ID composed as: `project/endpoint_id`.
 func (o LookupServiceIntegrationEndpointResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupServiceIntegrationEndpointResult) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -298,7 +396,7 @@ func (o LookupServiceIntegrationEndpointResultOutput) OpentelemetryUserConfigs()
 	}).(GetServiceIntegrationEndpointOpentelemetryUserConfigArrayOutput)
 }
 
-// Project the service integration endpoint is in.
+// Project name.
 func (o LookupServiceIntegrationEndpointResultOutput) Project() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupServiceIntegrationEndpointResult) string { return v.Project }).(pulumi.StringOutput)
 }
@@ -315,6 +413,12 @@ func (o LookupServiceIntegrationEndpointResultOutput) RsyslogUserConfigs() GetSe
 	return o.ApplyT(func(v LookupServiceIntegrationEndpointResult) []GetServiceIntegrationEndpointRsyslogUserConfig {
 		return v.RsyslogUserConfigs
 	}).(GetServiceIntegrationEndpointRsyslogUserConfigArrayOutput)
+}
+
+func (o LookupServiceIntegrationEndpointResultOutput) Timeouts() GetServiceIntegrationEndpointTimeoutsPtrOutput {
+	return o.ApplyT(func(v LookupServiceIntegrationEndpointResult) *GetServiceIntegrationEndpointTimeouts {
+		return v.Timeouts
+	}).(GetServiceIntegrationEndpointTimeoutsPtrOutput)
 }
 
 func init() {

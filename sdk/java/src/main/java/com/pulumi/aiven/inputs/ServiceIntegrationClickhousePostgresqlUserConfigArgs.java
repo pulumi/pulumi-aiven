@@ -17,14 +17,14 @@ public final class ServiceIntegrationClickhousePostgresqlUserConfigArgs extends 
     public static final ServiceIntegrationClickhousePostgresqlUserConfigArgs Empty = new ServiceIntegrationClickhousePostgresqlUserConfigArgs();
 
     /**
-     * Databases to expose
+     * Databases to expose. The default value is `[map[database:defaultdb schema:public]]`
      * 
      */
     @Import(name="databases")
     private @Nullable Output<List<ServiceIntegrationClickhousePostgresqlUserConfigDatabaseArgs>> databases;
 
     /**
-     * @return Databases to expose
+     * @return Databases to expose. The default value is `[map[database:defaultdb schema:public]]`
      * 
      */
     public Optional<Output<List<ServiceIntegrationClickhousePostgresqlUserConfigDatabaseArgs>>> databases() {
@@ -56,7 +56,7 @@ public final class ServiceIntegrationClickhousePostgresqlUserConfigArgs extends 
         }
 
         /**
-         * @param databases Databases to expose
+         * @param databases Databases to expose. The default value is `[map[database:defaultdb schema:public]]`
          * 
          * @return builder
          * 
@@ -67,7 +67,7 @@ public final class ServiceIntegrationClickhousePostgresqlUserConfigArgs extends 
         }
 
         /**
-         * @param databases Databases to expose
+         * @param databases Databases to expose. The default value is `[map[database:defaultdb schema:public]]`
          * 
          * @return builder
          * 
@@ -77,7 +77,7 @@ public final class ServiceIntegrationClickhousePostgresqlUserConfigArgs extends 
         }
 
         /**
-         * @param databases Databases to expose
+         * @param databases Databases to expose. The default value is `[map[database:defaultdb schema:public]]`
          * 
          * @return builder
          * 

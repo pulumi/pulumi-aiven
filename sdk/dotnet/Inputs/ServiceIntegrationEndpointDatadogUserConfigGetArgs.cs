@@ -16,7 +16,7 @@ namespace Pulumi.Aiven.Inputs
         private Input<string>? _datadogApiKey;
 
         /// <summary>
-        /// Datadog API key. Example: `848f30907c15c55d601fe45487cce9b6`.
+        /// Datadog API key. Length must be between `1` and `256`. Must match pattern: `^[A-Za-z0-9]{1,256}$`. Example: `848f30907c15c55d601fe45487cce9b6`.
         /// </summary>
         public Input<string>? DatadogApiKey
         {
@@ -47,31 +47,31 @@ namespace Pulumi.Aiven.Inputs
         public Input<bool>? DisableConsumerStats { get; set; }
 
         /// <summary>
-        /// Extra tags prefix. Defaults to aiven.
+        /// Extra tags prefix. Defaults to aiven. Maximum length: `64`. Must match pattern: `^[A-Za-z0-9-]{0,64}$`.
         /// </summary>
         [Input("extraTagsPrefix")]
         public Input<string>? ExtraTagsPrefix { get; set; }
 
         /// <summary>
-        /// Number of separate instances to fetch kafka consumer statistics with. Example: `8`.
+        /// Number of separate instances to fetch kafka consumer statistics with. Value must be between `1` and `100`. Example: `8`.
         /// </summary>
         [Input("kafkaConsumerCheckInstances")]
         public Input<int>? KafkaConsumerCheckInstances { get; set; }
 
         /// <summary>
-        /// Number of seconds that datadog will wait to get consumer statistics from brokers. Example: `60`.
+        /// Number of seconds that datadog will wait to get consumer statistics from brokers. Value must be between `2` and `298`. Example: `60`.
         /// </summary>
         [Input("kafkaConsumerStatsTimeout")]
         public Input<int>? KafkaConsumerStatsTimeout { get; set; }
 
         /// <summary>
-        /// Maximum number of partition contexts to send. Example: `32000`.
+        /// Maximum number of partition contexts to send. Value must be between `200` and `200000`. Example: `32000`.
         /// </summary>
         [Input("maxPartitionContexts")]
         public Input<int>? MaxPartitionContexts { get; set; }
 
         /// <summary>
-        /// Enum: `ap1.datadoghq.com`, `ap2.datadoghq.com`, `datadoghq.com`, `datadoghq.eu`, `ddog-gov.com`, `us2.ddog-gov.com`, `us3.datadoghq.com`, `us5.datadoghq.com`. Datadog intake site. Defaults to datadoghq.com.
+        /// Datadog intake site. Defaults to `datadoghq.com`. The possible values are `ap1.datadoghq.com`, `ap2.datadoghq.com`, `datadoghq.com`, `datadoghq.eu`, `ddog-gov.com`, `us2.ddog-gov.com`, `us3.datadoghq.com` and `us5.datadoghq.com`.
         /// </summary>
         [Input("site")]
         public Input<string>? Site { get; set; }

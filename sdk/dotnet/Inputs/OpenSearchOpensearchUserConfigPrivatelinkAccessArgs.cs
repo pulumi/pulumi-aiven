@@ -19,7 +19,7 @@ namespace Pulumi.Aiven.Inputs
         public Input<bool>? Opensearch { get; set; }
 
         /// <summary>
-        /// Enable opensearch_dashboards.
+        /// Enable `OpensearchDashboards`.
         /// </summary>
         [Input("opensearchDashboards")]
         public Input<bool>? OpensearchDashboards { get; set; }

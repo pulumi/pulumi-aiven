@@ -19,14 +19,14 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableMaterializedV
     public static final ServiceIntegrationClickhouseKafkaUserConfigTableMaterializedViewArgs Empty = new ServiceIntegrationClickhouseKafkaUserConfigTableMaterializedViewArgs();
 
     /**
-     * The database to create the materialized view in. Must not be the Kafka integration database as it is not replicated and may be dropped. Default: `default`.
+     * The database to create the materialized view in. Must not be the Kafka integration database as it is not replicated and may be dropped. Length must be between `1` and `40`. The default value is `default`.
      * 
      */
     @Import(name="databaseName")
     private @Nullable Output<String> databaseName;
 
     /**
-     * @return The database to create the materialized view in. Must not be the Kafka integration database as it is not replicated and may be dropped. Default: `default`.
+     * @return The database to create the materialized view in. Must not be the Kafka integration database as it is not replicated and may be dropped. Length must be between `1` and `40`. The default value is `default`.
      * 
      */
     public Optional<Output<String>> databaseName() {
@@ -34,14 +34,14 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableMaterializedV
     }
 
     /**
-     * Enum: `AggregatingMergeTree`, `CollapsingMergeTree`, `MergeTree`, `ReplacingMergeTree`, `SummingMergeTree`, `VersionedCollapsingMergeTree`. The MergeTree-family engine for the materialized view&#39;s target table. Default: `MergeTree`.
+     * The MergeTree-family engine for the materialized view&#39;s target table. The possible values are `AggregatingMergeTree`, `CollapsingMergeTree`, `MergeTree`, `ReplacingMergeTree`, `SummingMergeTree` and `VersionedCollapsingMergeTree`. The default value is `MergeTree`.
      * 
      */
     @Import(name="engine")
     private @Nullable Output<String> engine;
 
     /**
-     * @return Enum: `AggregatingMergeTree`, `CollapsingMergeTree`, `MergeTree`, `ReplacingMergeTree`, `SummingMergeTree`, `VersionedCollapsingMergeTree`. The MergeTree-family engine for the materialized view&#39;s target table. Default: `MergeTree`.
+     * @return The MergeTree-family engine for the materialized view&#39;s target table. The possible values are `AggregatingMergeTree`, `CollapsingMergeTree`, `MergeTree`, `ReplacingMergeTree`, `SummingMergeTree` and `VersionedCollapsingMergeTree`. The default value is `MergeTree`.
      * 
      */
     public Optional<Output<String>> engine() {
@@ -64,14 +64,14 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableMaterializedV
     }
 
     /**
-     * Number of days after which data is moved from local disk to remote storage (tiered storage). Must be specified together with ttl_column. Example: `7`.
+     * Number of days after which data is moved from local disk to remote storage (tiered storage). Must be specified together with `ttlColumn`. Value must be between `1` and `36500`. Example: `7`.
      * 
      */
     @Import(name="localDiskTtlDays")
     private @Nullable Output<Integer> localDiskTtlDays;
 
     /**
-     * @return Number of days after which data is moved from local disk to remote storage (tiered storage). Must be specified together with ttl_column. Example: `7`.
+     * @return Number of days after which data is moved from local disk to remote storage (tiered storage). Must be specified together with `ttlColumn`. Value must be between `1` and `36500`. Example: `7`.
      * 
      */
     public Optional<Output<Integer>> localDiskTtlDays() {
@@ -94,14 +94,14 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableMaterializedV
     }
 
     /**
-     * Date or DateTime column used for both row deletion TTL and local disk tiered storage TTL. Must be specified when ttl*days or local*disk*ttl*days is set. Example: `createdAt`.
+     * Date or DateTime column used for both row deletion TTL and local disk tiered storage TTL. Must be specified when `ttlDays` or `localDiskTtlDays` is set. Length must be between `1` and `40`. Example: `createdAt`.
      * 
      */
     @Import(name="ttlColumn")
     private @Nullable Output<String> ttlColumn;
 
     /**
-     * @return Date or DateTime column used for both row deletion TTL and local disk tiered storage TTL. Must be specified when ttl*days or local*disk*ttl*days is set. Example: `createdAt`.
+     * @return Date or DateTime column used for both row deletion TTL and local disk tiered storage TTL. Must be specified when `ttlDays` or `localDiskTtlDays` is set. Length must be between `1` and `40`. Example: `createdAt`.
      * 
      */
     public Optional<Output<String>> ttlColumn() {
@@ -109,14 +109,14 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableMaterializedV
     }
 
     /**
-     * Number of days after which rows are deleted, calculated from the TTL column value. Must be specified together with ttl_column. Example: `30`.
+     * Number of days after which rows are deleted, calculated from the TTL column value. Must be specified together with `ttlColumn`. Value must be between `1` and `36500`. Example: `30`.
      * 
      */
     @Import(name="ttlDays")
     private @Nullable Output<Integer> ttlDays;
 
     /**
-     * @return Number of days after which rows are deleted, calculated from the TTL column value. Must be specified together with ttl_column. Example: `30`.
+     * @return Number of days after which rows are deleted, calculated from the TTL column value. Must be specified together with `ttlColumn`. Value must be between `1` and `36500`. Example: `30`.
      * 
      */
     public Optional<Output<Integer>> ttlDays() {
@@ -124,14 +124,14 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableMaterializedV
     }
 
     /**
-     * The name of the materialized view to create. Example: `eventsMv`.
+     * The name of the materialized view to create. Length must be between `1` and `40`. Example: `eventsMv`.
      * 
      */
     @Import(name="viewName", required=true)
     private Output<String> viewName;
 
     /**
-     * @return The name of the materialized view to create. Example: `eventsMv`.
+     * @return The name of the materialized view to create. Length must be between `1` and `40`. Example: `eventsMv`.
      * 
      */
     public Output<String> viewName() {
@@ -170,7 +170,7 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableMaterializedV
         }
 
         /**
-         * @param databaseName The database to create the materialized view in. Must not be the Kafka integration database as it is not replicated and may be dropped. Default: `default`.
+         * @param databaseName The database to create the materialized view in. Must not be the Kafka integration database as it is not replicated and may be dropped. Length must be between `1` and `40`. The default value is `default`.
          * 
          * @return builder
          * 
@@ -181,7 +181,7 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableMaterializedV
         }
 
         /**
-         * @param databaseName The database to create the materialized view in. Must not be the Kafka integration database as it is not replicated and may be dropped. Default: `default`.
+         * @param databaseName The database to create the materialized view in. Must not be the Kafka integration database as it is not replicated and may be dropped. Length must be between `1` and `40`. The default value is `default`.
          * 
          * @return builder
          * 
@@ -191,7 +191,7 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableMaterializedV
         }
 
         /**
-         * @param engine Enum: `AggregatingMergeTree`, `CollapsingMergeTree`, `MergeTree`, `ReplacingMergeTree`, `SummingMergeTree`, `VersionedCollapsingMergeTree`. The MergeTree-family engine for the materialized view&#39;s target table. Default: `MergeTree`.
+         * @param engine The MergeTree-family engine for the materialized view&#39;s target table. The possible values are `AggregatingMergeTree`, `CollapsingMergeTree`, `MergeTree`, `ReplacingMergeTree`, `SummingMergeTree` and `VersionedCollapsingMergeTree`. The default value is `MergeTree`.
          * 
          * @return builder
          * 
@@ -202,7 +202,7 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableMaterializedV
         }
 
         /**
-         * @param engine Enum: `AggregatingMergeTree`, `CollapsingMergeTree`, `MergeTree`, `ReplacingMergeTree`, `SummingMergeTree`, `VersionedCollapsingMergeTree`. The MergeTree-family engine for the materialized view&#39;s target table. Default: `MergeTree`.
+         * @param engine The MergeTree-family engine for the materialized view&#39;s target table. The possible values are `AggregatingMergeTree`, `CollapsingMergeTree`, `MergeTree`, `ReplacingMergeTree`, `SummingMergeTree` and `VersionedCollapsingMergeTree`. The default value is `MergeTree`.
          * 
          * @return builder
          * 
@@ -243,7 +243,7 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableMaterializedV
         }
 
         /**
-         * @param localDiskTtlDays Number of days after which data is moved from local disk to remote storage (tiered storage). Must be specified together with ttl_column. Example: `7`.
+         * @param localDiskTtlDays Number of days after which data is moved from local disk to remote storage (tiered storage). Must be specified together with `ttlColumn`. Value must be between `1` and `36500`. Example: `7`.
          * 
          * @return builder
          * 
@@ -254,7 +254,7 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableMaterializedV
         }
 
         /**
-         * @param localDiskTtlDays Number of days after which data is moved from local disk to remote storage (tiered storage). Must be specified together with ttl_column. Example: `7`.
+         * @param localDiskTtlDays Number of days after which data is moved from local disk to remote storage (tiered storage). Must be specified together with `ttlColumn`. Value must be between `1` and `36500`. Example: `7`.
          * 
          * @return builder
          * 
@@ -295,7 +295,7 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableMaterializedV
         }
 
         /**
-         * @param ttlColumn Date or DateTime column used for both row deletion TTL and local disk tiered storage TTL. Must be specified when ttl*days or local*disk*ttl*days is set. Example: `createdAt`.
+         * @param ttlColumn Date or DateTime column used for both row deletion TTL and local disk tiered storage TTL. Must be specified when `ttlDays` or `localDiskTtlDays` is set. Length must be between `1` and `40`. Example: `createdAt`.
          * 
          * @return builder
          * 
@@ -306,7 +306,7 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableMaterializedV
         }
 
         /**
-         * @param ttlColumn Date or DateTime column used for both row deletion TTL and local disk tiered storage TTL. Must be specified when ttl*days or local*disk*ttl*days is set. Example: `createdAt`.
+         * @param ttlColumn Date or DateTime column used for both row deletion TTL and local disk tiered storage TTL. Must be specified when `ttlDays` or `localDiskTtlDays` is set. Length must be between `1` and `40`. Example: `createdAt`.
          * 
          * @return builder
          * 
@@ -316,7 +316,7 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableMaterializedV
         }
 
         /**
-         * @param ttlDays Number of days after which rows are deleted, calculated from the TTL column value. Must be specified together with ttl_column. Example: `30`.
+         * @param ttlDays Number of days after which rows are deleted, calculated from the TTL column value. Must be specified together with `ttlColumn`. Value must be between `1` and `36500`. Example: `30`.
          * 
          * @return builder
          * 
@@ -327,7 +327,7 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableMaterializedV
         }
 
         /**
-         * @param ttlDays Number of days after which rows are deleted, calculated from the TTL column value. Must be specified together with ttl_column. Example: `30`.
+         * @param ttlDays Number of days after which rows are deleted, calculated from the TTL column value. Must be specified together with `ttlColumn`. Value must be between `1` and `36500`. Example: `30`.
          * 
          * @return builder
          * 
@@ -337,7 +337,7 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableMaterializedV
         }
 
         /**
-         * @param viewName The name of the materialized view to create. Example: `eventsMv`.
+         * @param viewName The name of the materialized view to create. Length must be between `1` and `40`. Example: `eventsMv`.
          * 
          * @return builder
          * 
@@ -348,7 +348,7 @@ public final class ServiceIntegrationClickhouseKafkaUserConfigTableMaterializedV
         }
 
         /**
-         * @param viewName The name of the materialized view to create. Example: `eventsMv`.
+         * @param viewName The name of the materialized view to create. Length must be between `1` and `40`. Example: `eventsMv`.
          * 
          * @return builder
          * 
